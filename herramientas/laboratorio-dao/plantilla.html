@@ -171,7 +171,8 @@
   const deco = b => Proyecto.decodificar(b);
   async function textoDe(nombre, bytes) { return /\.pdf$/i.test(nombre) ? textoDePdf(bytes) : deco(bytes); }
   async function cargarEnun(f) { S.enun = { nombre: f.name, texto: await textoDe(f.name, new Uint8Array(await f.arrayBuffer())) }; guardar(); pintar(); }
-  async function cargarVarios(fs, donde) { for (const f of fs) S[donde][f.name] = deco(new Uint8Array(await f.arrayBuffer())); guardar(); pintar(); }
+  // lo que se carga reemplaza lo de antes de ese tipo (los CSV o los tests): si no, quedarían los de otro parcial mezclados
+  async function cargarVarios(fs, donde) { if (!fs.length) return; S[donde] = {}; for (const f of fs) S[donde][f.name] = deco(new Uint8Array(await f.arrayBuffer())); memo = { k: null, r: null }; guardar(); pintar(); }
   // el ZIP del parcial: el enunciado, los CSV y los tests (sin las soluciones que a veces vienen adentro)
   async function cargarZip(f) {
     const a = await Proyecto.leerZip(new Uint8Array(await f.arrayBuffer()));
@@ -179,7 +180,9 @@
     const rutas = Object.keys(a).filter(r => !sol(r) && !/(^|\/)(__pycache__|\.git|\.pytest_cache)\//.test(r));
     const enun = rutas.filter(r => /\.(md|txt|pdf)$/i.test(r) && !/(^|\/)(LEEME|LICENSE|requirements)[^/]*$/i.test(r) && !/\.csv$/i.test(r))
       .sort((x, y) => (/enunciado|consigna|readme/i.test(y) - /enunciado|consigna|readme/i.test(x)) || (/\.pdf$/i.test(x) - /\.pdf$/i.test(y)))[0];
-    if (enun) S.enun = { nombre: enun.split('/').pop(), texto: await textoDe(enun, a[enun]) };
+    // un ZIP es un parcial entero: reemplaza todo lo que había cargado
+    S.enun = enun ? { nombre: enun.split('/').pop(), texto: await textoDe(enun, a[enun]) } : null;
+    S.csvs = {}; S.tests = {}; S.archivo = null; memo = { k: null, r: null };
     for (const r of rutas) if (/\.csv$/i.test(r)) S.csvs[r.split('/').pop()] = deco(a[r]);
     for (const r of rutas) if (/(^|\/)test[^/]*\.py$/i.test(r)) S.tests[r.split('/').pop()] = deco(a[r]);
     // si los CSV vienen en su propia carpeta (data/), el programa los busca ahí
@@ -203,12 +206,13 @@
   addEventListener('drop', async e => {
     e.preventDefault(); arrastre = 0; $('#soltar').style.display = 'none';
     try {
-      for (const f of e.dataTransfer.files) {
-        if (/\.zip$/i.test(f.name)) await cargarZip(f);
-        else if (/\.csv$/i.test(f.name)) await cargarVarios([f], 'csvs');
-        else if (/\.py$/i.test(f.name)) await cargarVarios([f], 'tests');
-        else if (/\.(pdf|md|txt|markdown)$/i.test(f.name)) await cargarEnun(f);
-      }
+      // un ZIP reemplaza todo; si no, cada tipo que se suelta (los CSV juntos, los tests juntos) reemplaza el de antes
+      const fs = [...e.dataTransfer.files], zip = fs.find(f => /\.zip$/i.test(f.name));
+      if (zip) { await cargarZip(zip); return; }
+      await cargarVarios(fs.filter(f => /\.csv$/i.test(f.name)), 'csvs');
+      await cargarVarios(fs.filter(f => /\.py$/i.test(f.name)), 'tests');
+      const en = fs.find(f => /\.(pdf|md|txt|markdown)$/i.test(f.name));
+      if (en) await cargarEnun(en);
     } catch (x) { avisar(x); }
   });
   let error = null;
