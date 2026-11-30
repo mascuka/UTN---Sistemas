@@ -10,6 +10,10 @@
   const NUM = (v, real) => ({ k: 'num', v, real: !!real });
   const STR = v => ({ k: 'str', v }), BOOL = v => ({ k: 'bool', v }), NONE = { k: 'none' };
   const sym = (op, x) => ({ k: 'sym', op, ...x });
+  // los verbos de agregar y de sacar algo de una colección (los dos módulos usan los mismos)
+  const AGREGA = /^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir|vender|asignar|alojar|inscribir|anotar|reservar|depositar|estacionar|embarcar|admitir|internar|prestar|alquilar|comprar|aceptar|encolar|apilar|append|push)/i;
+  const QUITA = /^(bajar|quitar|sacar|eliminar|remover|borrar|retirar|descargar|devolver|anular|cancelar|liberar|desasignar|egresar|dar_de_baja|baja|desinscribir|desanotar|desencolar|desapilar|pop)/i;
+  const CONSULTA = /^(es|esta|tiene|contiene|existe|incluye|puede|hay|buscar|get|obtener|calcular|contar|cantidad|total|comparar|mostrar|listar|detalle|ver|precio|costo)(_|$)/i;
 
   function analizar(textos) {
     const R = { imports: {}, modulos: new Set(), clases: {}, objetos: [], asserts: [], raises: [], mainUsa: {}, constantes: {}, errores: [] };
@@ -119,9 +123,12 @@
           if (o.k === 'obj') {
             const c = clase(o.clase);
             (c.metodos[m] || (c.metodos[m] = { llamadas: [] })).llamadas.push({ obj: o, args, kws, l: e.l });
-            if (/^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir)/i.test(m) && args[0] && args[0].k === 'obj') { o.agregados.push(args[0]); o.tuvo = true; }
-            // «bajar_carga(caja)», «quitar(x)»: sale de lo agregado
-            else if (/^(bajar|quitar|sacar|eliminar|remover|borrar|retirar|descargar)/i.test(m) && args[0] && args[0].k === 'obj') { const i = o.agregados.indexOf(args[0]); if (i >= 0) o.agregados.splice(i, 1); }
+            // «bajar_carga(caja)», «devolver_entrada(e)»: sale de lo agregado; cualquier otro verbo que recibe un objeto del
+            // ejercicio («agregar», «subir_carga», «vender_entrada», «alojar»…) lo agrega, salvo que sea una consulta («contiene(x)»)
+            // «vaciar()», «limpiar()»: sale todo
+            if (!args.length && /^(vaciar|limpiar|quitar_todos|sacar_todos|borrar_todo)/i.test(m)) o.agregados.length = 0;
+            else if (args[0] && args[0].k === 'obj' && QUITA.test(m)) { const i = o.agregados.indexOf(args[0]); if (i >= 0) o.agregados.splice(i, 1); c.quita = c.quita || m; }
+            else if (args[0] && args[0].k === 'obj' && (AGREGA.test(m) || !CONSULTA.test(m))) { o.agregados.push(args[0]); o.tuvo = true; c.agrega = c.agrega || m; }
             return sym('call', { obj: o, n: m, args, kws });
           }
           if (o.k === 'clase') return sym('callClase', { clase: o.n, n: m, args });
@@ -228,5 +235,5 @@
       default: return v.k;
     }
   }
-  return { analizar, texto };
+  return { analizar, texto, AGREGA, QUITA, CONSULTA };
 });

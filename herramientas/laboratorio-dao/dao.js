@@ -13,13 +13,30 @@
   const sinTildes = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
   const bajo = s => sinTildes(s).toLowerCase();
   const capital = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-  const palabrasDe = n => String(n).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase().split(/\s+/).filter(Boolean).map(bajo);
+  const palabrasDe = n => String(n).replace(/([a-z])([0-9])/g, '$1 $2').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([0-9])([A-Z][a-z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase().split(/\s+/).filter(Boolean).map(bajo);
   const snake = s => bajo(s).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
   const singular = w => w.replace(/(?<=[^aeiou])es$/, '').replace(/(?<=[aeiou])s$/, '').replace(/(?<=[bcdfgkmpt])s$/, '');
-  const plural = w => /[aeiou]$/.test(w) ? w + 's' : w + 'es';
+  // (las palabras que terminan como no termina ninguna española llevan solo «s»: pallet → pallets, robot → robots)
+  const plural = w => /[aeiou]$/.test(w) ? w + 's' : /[bcfgkpt]$/.test(w) ? w + 's' : /z$/.test(w) ? w.slice(0, -1) + 'ces' : w + 'es';
+  // el singular para nombrar una clase («aves» → ave, «clientes» → cliente, «camiones» → camion, «lapices» → lapiz)
+  const singularNombre = w => /(?:ss|us|is)$/.test(w) ? w : /[bcdfgkpt][lr]es$/.test(w) ? w.slice(0, -1) : /[lnrdjy]es$/.test(w) ? w.slice(0, -2) : /[aeiou]ces$/.test(w) ? w.slice(0, -3) + 'z' : /s$/.test(w) ? w.slice(0, -1) : w;
+  // la misma palabra en singular o plural: «noches» y «noche», «clientes» y «cliente» (singular saca el «es» entero)
+  const mismaPal = (a, b) => { const x = singular(a), y = singular(b); return x === y || a === b + 's' || b === a + 's' || Math.min(x.length, y.length) >= 4 && x.replace(/e$/, '') === y.replace(/e$/, ''); };
   const num = s => Number(String(s).replace(/\$/g, '').replace(/[._](?=\d{3}\b)/g, '').replace(',', '.'));
   const NUMRE = '\\$?\\s*(\\d+(?:[.,_]\\d{3})*(?:[.,]\\d+)?)';
   const ORDINALES = { primer: 1, primero: 1, segundo: 2, tercer: 3, tercero: 3, cuarto: 4, quinto: 5, sexto: 6, septimo: 7, octavo: 8, noveno: 9, decimo: 10 };
+  // el nombre de un dato a partir de cómo se dice: «una cantidad de butacas» → butacas, «el nombre del cliente» → cliente,
+  // «un límite de compra» → limite_compra, «un peso máximo en kg» → peso_maximo
+  const nombreDato = p => {
+    const x = bajo(p).replace(/^(?:y\s+)?(?:admite|acepta|soporta|permite|tiene)\s+(?:hasta\s+)?/, '').replace(/^(?:un|una|el|la|los|las)\s+/, '')
+      .replace(/\s+(?:en|medid[oa]s?\s+en)\s+(?:kg|kilos|pesos|litros|metros|m2|toneladas|horas|minutos)\b.*$/, '').replace(/^(?:cantidad|numero|total)\s+de\s+(?=[a-z]{4,})/, '').replace(/^nombre\s+del?\s+/, '').trim();
+    return snake(x.split(/\s+/).filter(w => w && !['de', 'del', 'la', 'el', 'los', 'las', 'en'].includes(w)).slice(0, 2).join(' '));
+  };
+  const datosDelContenedor = (tb, cw) => {
+    const fr = (tb.match(new RegExp('(?:^|[.\\n:])\\s*(?:cada|el|la|un|una)\\s+' + cw + '(?:s|es)?\\s+(?:tiene|posee|cuenta\\s+con|lleva|se\\s+identifica\\s+con)\\s+([^.\\n]+)')) || [])[1];
+    if (!fr) return [];
+    return fr.split(/,\s*|\s+y\s+(?=(?:un|una|el|la|los|las|admite|acepta|soporta|permite)\b)|\s+(?=admite\b|acepta\b|soporta\b|permite\b)/).map(x => x.trim()).filter(Boolean).map(nombreDato).filter(Boolean);
+  };
   const VACIAS = new Set('de del la el los las un una que en con por para a al se le les su sus y o es son lo cuyo cuya cual'.split(' '));
   // palabras del enunciado que nombran a un dato con otro nombre
   const SINONIMOS = { duracion: ['horas', 'parada', 'duracion', 'tiempo'], ganancia: ['resultado', 'ganancia'], rentable: ['indice', 'rentabilidad', 'rentable'], rentabilidad: ['indice', 'rentabilidad'],
@@ -37,17 +54,19 @@
       // la viñeta principal de un PDF: «●» o la «l» que deja la fuente de símbolos («l Subir una carga…»)
       .replace(/^[ \t]*(?:[●▪■◆]|l(?=\s+[A-ZÁÉÍÓÚÑ¿]))[ \t]+/gm, '● ');
   }
-  // los ítems numerados del texto («1. Algo: …», «2. Otro»), también los que vienen en la misma línea
+  // los ítems numerados del texto («1. Algo: …», «2. Otro»), también los que vienen en la misma línea, y los que van
+  // con letras («a) El total facturado», «b. La cantidad…»)
   function items(t) {
     const out = [];
     const ls = t.split('\n');
+    const nro = x => /^\d+$/.test(x) ? Number(x) : x.charCodeAt(0) - 96;
     for (let i = 0; i < ls.length; i++) {
       const l = ls[i].trim();
-      if (/^(\d+)[.)-]\s+\S/.test(l)) {
+      if (/^(\d+)[.)-]\s+\S/.test(l) || /^\(?([a-h])[.)]\s+[A-ZÁÉÍÓÚ¿]/.test(l)) {
         const partes = l.split(/\s+(?=\d+[.)]\s+[A-ZÁÉÍÓÚ¿])/);
-        for (const p of partes) { const m = p.match(/^(\d+)[.)-]\s+(.*)$/); if (m) out.push({ n: Number(m[1]), texto: m[2].trim(), linea: i }); }
+        for (const p of partes) { const m = p.match(/^\(?(\d+|[a-h])[.)-]?\)?\s+(.*)$/); if (m) out.push({ n: nro(m[1]), texto: m[2].trim(), linea: i }); }
         // la continuación en la línea siguiente (si no es otro ítem ni una línea en blanco)
-        while (ls[i + 1] && ls[i + 1].trim() && !/^(\d+)[.)-]\s/.test(ls[i + 1].trim()) && !/^[-*•●]\s/.test(ls[i + 1].trim()) && /^\s{2,}|^[a-záéíóú(]/.test(ls[i + 1])) { out[out.length - 1].texto += ' ' + ls[i + 1].trim(); i++; }
+        while (ls[i + 1] && ls[i + 1].trim() && !/^(\d+)[.)-]\s/.test(ls[i + 1].trim()) && !/^\(?[a-h][.)]\s/.test(ls[i + 1].trim()) && !/^[-*•●]\s/.test(ls[i + 1].trim()) && /^\s{2,}|^[a-záéíóú(]/.test(ls[i + 1])) { out[out.length - 1].texto += ' ' + ls[i + 1].trim(); i++; }
       }
     }
     return out;
@@ -87,8 +106,18 @@
     // los códigos de tipo: «Tipo 1 = común; tipo 2 = express», «1 para casas y 2 para departamentos»
     const etiquetas = {};
     for (const m of texto.matchAll(/(\d+)\s*(?:=|:|para|->|→)\s*(?:los\s+|las\s+|el\s+|la\s+|un\s+|una\s+)?[“"«]?([A-Za-záéíóúñ]+)/g)) if (!(m[1] in etiquetas) && !/^(el|la|cada|que|los|las|si)$/i.test(m[2])) etiquetas[m[1]] = bajo(m[2]);
+    // «tipo (1 físico, 2 digital, 3 suscripción)»
+    for (const p of texto.matchAll(/\btipo\s*\(([^)]*)\)/gi)) for (const m of p[1].matchAll(/(?:^|,\s*|\s+(?:y|o)\s+)(\d+)\s+([A-Za-záéíóúñ]{3,})/g)) if (!(m[1] in etiquetas)) etiquetas[m[1]] = bajo(m[2]);
     const principal = info.find(i => tb.includes(bajo(i.n))) || info[0];
     const iTipo = principal ? Math.max(0, principal.cab.findIndex(h => /^(tipo|categoria|clase|modalidad|rubro)$/i.test(bajo(h)))) : 0;
+    // códigos con letras o palabras: «S para simple, D para doble y U para suite», o la columna ya dice «general», «3d», «vip»
+    const valsT = principal ? [...new Set(principal.filas.map(f => f[iTipo]).filter(Boolean))] : [];
+    if (Object.keys(etiquetas).length < 2 && valsT.length >= 2 && valsT.length <= 8 && valsT.some(v => !/^\d+$/.test(v)) && valsT.every(v => /^[A-Za-z0-9]{1,12}$/.test(v)))
+    {
+      const dice = Object.fromEntries(valsT.map(v => [v, (texto.match(new RegExp('(?:^|[^A-Za-z0-9])' + v + '\\s*(?:=|:|para|->|→|\\()\\s*(?:los\\s+|las\\s+|el\\s+|la\\s+|un\\s+|una\\s+)?[“"«]?([A-Za-záéíóúñ]+)')) || [])[1]]));
+      const conNombre = principal.cab.some(h => /^(tipo|categoria|clase|modalidad|rubro)$/i.test(bajo(h)));
+      if (conNombre || valsT.filter(v => dice[v]).length >= 2) for (const v of valsT) etiquetas[v] = bajo(dice[v] || v);
+    }
     const conTipo = principal && Object.keys(etiquetas).length >= 2 && principal.filas.every(f => f[iTipo] == null || f[iTipo] in etiquetas || f[iTipo] === '');
     const nones = k => Array.from({ length: k }, () => 'None').join(', ');
     // el método que cada objeto calcula a su manera: «Calcular el importe final de cada envío según su tipo», «El peso de un
@@ -99,12 +128,68 @@
       const limpio = t => t.replace(/^(?:calcular|calcule|informar|informe|mostrar|muestre|obtener|determinar)\s+/, '').replace(/^(?:el|la|los|las)\s+/, '')
         .split(/\s+(?:de\s+cada|segun|mediante|aplicando|usando|con)\b|\s*\(|[.:]/)[0].trim();
       if (poli && limpio(poli)) return [snake(limpio(poli))];
-      const f = tb.match(/\b(?:el|la)\s+([a-z]+(?:\s+[a-z]+)?)\s+de\s+(?:un|una|cada)\s+[a-z]+\s+es\b/);
+      const f = tb.match(/\b(?:el|la)\s+([a-z]+(?:\s+[a-z]+)?)\s+de\s+(?:un|una|cada)\s+(?:[a-z0-9]+\s+){1,3}?(?:es|cuesta|vale|sale)\b/);
       if (f) return [snake(f[1])];
       const g = tb.match(/:\s*(?:el|la)\s+([a-z]+(?:\s+[a-z]+)?)\s+(?:es|son)\b/) || tb.match(/:\s*(?:paga|cobra|abona|cuesta|vale)\s+(?:el|la|los|las)\s+([a-z]+)/);
       return [g ? snake(g[1]) : 'importe'];
     };
     let base = null, subs = [], colector = null, ctorCol = [], metCol = [], metEnt = [];
+    // el contenedor (con cualquier forma de CSV): «Subir una carga al camión», «Vender una entrada en la sala»
+    const buscarContenedor = b0 => {
+      const bw = b0 ? singular(b0) : '[a-z]+';
+      const cont = (tb.match(new RegExp('\\b(?:subir|agregar|cargar|bajar|quitar|sacar|vender|asignar|alojar|inscribir|anotar|reservar|depositar|estacionar|embarcar|ingresar|guardar|meter|poner)\\s+(?:un|una)\\s+' + bw + '\\s+(?:al|del|en\\s+el|a\\s+la|de\\s+la|en\\s+la)\\s+([a-z]+)')) || [])[1];
+      if (cont && base) {
+        const lista = plural(snake(b0)), medida = metEnt[0];
+        colector = { n: Cl(cont), lista };
+        // sus datos: «cada camión puede llevar hasta una carga máxima medida en kg»
+        const dato = (tb.match(new RegExp('cada\\s+' + cont + '\\s+[a-z ]{0,30}?hasta\\s+(?:un|una)\\s+([a-z]+\\s+[a-z]+)')) || [])[1];
+        const ident = (tb.match(new RegExp('cada\\s+' + cont + '\\s+(?:tiene|posee|cuenta\\s+con|se\\s+identifica\\s+con|lleva)\\s+(?:un|una)\\s+([a-z]+)')) || [])[1];
+        const dd = datosDelContenedor(tb, cont);
+        ctorCol = dd.length ? dd : (ident && !(dato && snake(dato).startsWith(ident)) ? [ident] : []).concat(dato ? [snake(dato)] : []);
+        colector.texto = ident && ctorCol[0] === ident && !/^(numero|nro)$/.test(ident) ? 0 : -1;
+        // cada requerimiento en viñeta, con un nombre: verbo + lo que nombra
+        const vin = [];
+        let deEstado = false, hdr = null;
+        for (const l of texto.split('\n')) {
+          const m = l.trim().match(/^([-*•●])\s+(.*)$/);
+          if (!m) continue;
+          const v = bajo(m[2]), ind = l.match(/^\s*/)[0].length;
+          // los cambios de estado son las viñetas de abajo de «Cambiar el estado …:» (más adentro, o con otra viñeta)
+          const debajo = hdr && (ind > hdr.ind || m[1] !== hdr.v);
+          if (m[1] === '●' || /:\s*$/.test(v)) { deEstado = /\bestado\b/.test(v) && /:\s*$/.test(v); hdr = deEstado ? { ind, v: m[1] } : null; }
+          else if (deEstado && debajo && v.split(' ').length <= 9) { vin.push({ v, estado: true }); continue; }
+          else deEstado = false;
+          vin.push({ v, estado: false });
+        }
+        const pon = (n, ps) => { if (!metCol.some(x => x.n === n)) metCol.push({ n, params: ps }); };
+        for (const { v, estado } of vin) {
+          let m;
+          // «Termina la función y pasa a limpieza» → termina_funcion; «Vuelve a estar en venta» → vuelve_venta; «Se cierra» → se_cierra
+          if (estado) {
+            const ws = v.replace(/^(?:esta|o|y)\s+/, '').split(/,\s*(?=solo|solamente|unicamente|siempre|si\b|cuando|mientras)/)[0].replace(/[,.]/g, ' ').split(/\s+/).filter(Boolean);
+            const cw = ws.filter(w => !VACIAS.has(w) && !/^(estar|pasa|pasar|queda|quedar)$/.test(w));
+            pon(snake(cw.length >= 2 ? cw.slice(0, 2).join(' ') : ws.join(' ')), []); continue;
+          }
+          if ((m = v.match(/^([a-z]+(?:ar|er|ir))\s+(?:un|una)\s+([a-z]+)/)) && (TestLee.AGREGA.test(m[1]) || TestLee.QUITA.test(m[1]))) pon(`${m[1]}_${snake(m[2])}`, [snake(m[2])]);
+          else if ((m = v.match(/^saber\s+si\s+(?:un|una|el|la)?\s*([a-z]+)\s+(?:esta|es)\s+([a-z ]+?)(?:,|\s+que\b|:|$)/))) pon(snake((mismaPal(m[1], cont) ? '' : m[1] + ' ') + m[2]), []);
+          else if (/^vaciar\b/.test(v)) pon('vaciar', []);
+          else if ((m = v.match(/^(?:conocer|obtener|saber|informar|devolver)\s+(?:cual\s+es\s+)?(?:el|la)\s+([a-z]+)\s+(mas\s+[a-z]+|de\s+mayor\s+[a-z]+|de\s+menor\s+[a-z]+)/))) pon(snake(m[1] + ' ' + m[2].replace(/^de\s+/, '')), []);
+          else if (/^(conocer|saber|obtener|informar|calcular)\b.*\b(?:total|cantidad)\s+de\s+/.test(v)) {
+            pon(`cantidad_${lista}`, []);
+            if (medida && new RegExp('\\bsu\\s+' + medida.split('_')[0]).test(v)) pon(`${medida}_${lista}`, []);
+            // lo que se pide además: «… y la recaudación de la sala», «… y el total del pedido»
+            for (const p of v.split(/\s+y\s+/).slice(1)) {
+              const m2 = p.match(/^(?:la|el|su)\s+([a-z]+)(\s+total)?/), w = m2 && m2[1];
+              if (!w || w === 'cantidad') continue;
+              // «… y el peso total del ascensor»: la suma de lo que mide cada cosa
+              if (medida && w === medida.split('_')[0]) { if (!new RegExp('\\bsu\\s+' + w).test(v)) pon(m2[2] ? `${w}_total` : `${medida}_${lista}`, []); }
+              else pon(w, []);
+            }
+          }
+          else if (/\blistado\b|\blista\s+de\b|\bdetalle\b/.test(v)) pon(`${/\bdetalle\b/.test(v) ? 'detalle' : 'listado'}_${lista}`, []);
+        }
+      }
+        };
     if (contrato.length >= 2) {
       const esCol = c => /contiene|coleccion|guarda|almacena|ofrece/.test(c.linea) || c.metodos.some(m => /^(agregar|add|cargar|registrar|subir)/.test(m.n) && m.params.length);
       colector = contrato.find(esCol) || null;
@@ -119,8 +204,10 @@
       const labs = Object.values(etiquetas).map(e => singular(e));
       const antes = labs.map(l => (tb.match(new RegExp('\\b([a-z]{4,})\\s+' + l + '\\b')) || [])[1]).filter(w => w && !VACIAS.has(w) && !/^(tipo|para|cada|como|mismo|misma)$/.test(w));
       const tipos = (tb.match(/\btipos?\s+de\s+([a-z]+)/) || [])[1], cada = (tb.match(/\bde\s+cada\s+([a-z]+)/) || [])[1];
-      const b0 = antes.length === labs.length && antes.every(w => singular(w) === singular(antes[0])) ? antes[0] : tipos || cada || singular(bajo(principal.n.replace(/\.csv$/i, '')));
-      base = Cl(singular(b0));
+      // la base: «habitación simple / habitación doble», o lo que tiene los datos («De cada reserva se conoce…»), o «tipos de envíos»
+      const conoce = (tb.match(/\bde\s+(?:cada|tod[oa]s\s+l[oa]s)\s+([a-z]{3,})\s+se\s+(?:conoce|conocen|registra|registran|sabe|saben|guarda|informa|tiene)\b/) || [])[1];
+      const b0 = antes.length === labs.length && antes.every(w => mismaPal(w, antes[0])) ? antes[0] : conoce || tipos || cada || singular(bajo(principal.n.replace(/\.csv$/i, '')));
+      base = Cl(singularNombre(b0));
       const pegado = antes.length === labs.length;
       const k = Math.max(0, principal.cab.length || Math.max(...principal.filas.map(f => f.length))) - 1;
       const est = listas(items(texto)).find(g => Math.abs(g.length - (k + 1)) <= 1 && g.some(x => /^(tipo|categoria|clase|modalidad|rubro)\b/.test(bajo(x.texto)) || /\b\d+\s*(?:=|:|para)\s*[a-z]/.test(bajo(x.texto))));
@@ -130,48 +217,18 @@
         const p = ps.find(q => q[1].includes(singular(e)) || singular(e).includes(q[1].trim().split(' ').pop()));
         return p && !/^\s*(?:0|-|vaci[oa]|nada|no\s+(?:se\s+usa|aplica|corresponde|tiene))\s*\.?$/.test(p[2]);
       }).length;
-      subs = Object.entries(etiquetas).map(([cod, e]) => ({ n: pegado ? base + Cl(singular(e)) : Cl(singular(e)), k: kDe(e), cod }));
+      // (un nombre de clase no puede empezar con un número: «3d» → Entrada3d)
+      subs = Object.entries(etiquetas).map(([cod, e]) => ({ n: pegado || /^\d/.test(e) ? base + Cl(singularNombre(e)) : Cl(singularNombre(e)), k: kDe(e), cod }));
       metEnt = calculo();
+      buscarContenedor(b0);
     } else if (info.length > 1) {
       // 3) un CSV por clase (cajas.csv, packing.csv, bidones.csv): «donde la carga puede ser un packing, una caja suelta, o un bidón»
-      const b0 = (tb.match(/\b(?:la|el|una|un|cada)\s+([a-z]{4,})\s+puede\s+ser\s+(?:un|una)\b/) || tb.match(/\btipos?\s+de\s+([a-z]+)/) || [])[1];
+      const b0 = (tb.match(/\b(?:la|el|una|un|cada)\s+([a-z]{4,})\s+puede\s+ser\s+(?:un|una)\b/) || tb.match(/\btipos?\s+de\s+([a-z]+)/) || [])[1] || (tb.match(/\bde\s+(?:cada|tod[oa]s\s+l[oa]s)\s+([a-z]{3,})\s+se\s+(?:conoce|conocen|registra|registran|sabe|saben|guarda|informa|tiene)\b/) || [])[1];
       // «producto suelto» en el texto: la clase es ProductoSuelto (si no, el nombre del CSV: cajas.csv → Caja)
-      subs = info.map(i => { const w = singular(bajo(i.n.replace(/\.csv$/i, ''))); return { n: b0 && new RegExp('\\b' + singular(b0) + '\\s+' + w).test(tb) ? Cl(singular(b0)) + Cl(w) : Cl(w), k: i.cab.length || (i.filas[0] || []).length }; });
-      base = b0 ? Cl(singular(b0)) : null;
+      subs = info.map(i => { const w = singularNombre(bajo(i.n.replace(/\.csv$/i, ''))); return { n: b0 && new RegExp('\\b' + singular(b0) + '\\s+' + w).test(tb) ? Cl(singularNombre(b0)) + Cl(w) : Cl(w), k: i.cab.length || (i.filas[0] || []).length }; });
+      base = b0 ? Cl(singularNombre(b0)) : null;
       metEnt = calculo();
-      // el contenedor: «Subir una carga al camión», «Bajar una carga del camión»
-      const bw = b0 ? singular(b0) : '[a-z]+';
-      const cont = (tb.match(new RegExp('\\b(?:subir|agregar|cargar|bajar|quitar|sacar)\\s+(?:un|una)\\s+' + bw + '\\s+(?:al|del|en\\s+el|a\\s+la|de\\s+la|en\\s+la)\\s+([a-z]+)')) || [])[1];
-      if (cont && base) {
-        const lista = plural(snake(b0)), medida = metEnt[0];
-        colector = { n: Cl(cont), lista };
-        // sus datos: «cada camión puede llevar hasta una carga máxima medida en kg»
-        const dato = (tb.match(new RegExp('cada\\s+' + cont + '\\s+[a-z ]{0,30}?hasta\\s+(?:un|una)\\s+([a-z]+\\s+[a-z]+)')) || [])[1];
-        const ident = (tb.match(new RegExp('cada\\s+' + cont + '\\s+(?:tiene|posee|cuenta\\s+con|se\\s+identifica\\s+con|lleva)\\s+(?:un|una)\\s+([a-z]+)')) || [])[1];
-        ctorCol = (ident && !(dato && snake(dato).startsWith(ident)) ? [ident] : []).concat(dato ? [snake(dato)] : []);
-        colector.texto = ident && ctorCol[0] === ident ? 0 : -1;
-        // cada requerimiento en viñeta, con un nombre: verbo + lo que nombra
-        const vin = [];
-        let deEstado = false;
-        for (const l of texto.split('\n')) {
-          const m = l.trim().match(/^([-*•●])\s+(.*)$/);
-          if (!m) continue;
-          const v = bajo(m[2]);
-          if (m[1] === '●' || /:\s*$/.test(v)) deEstado = /\bestado\b/.test(v) && /:\s*$/.test(v);
-          else if (deEstado && v.split(' ').length <= 5) { vin.push({ v, estado: true }); continue; }
-          else deEstado = false;
-          vin.push({ v, estado: false });
-        }
-        const pon = (n, ps) => { if (!metCol.some(x => x.n === n)) metCol.push({ n, params: ps }); };
-        for (const { v, estado } of vin) {
-          let m;
-          if (estado) { pon(snake(v.replace(/^(?:esta|o|y)\s+/, '').replace(/[,.]?\s*(?:o|y)?$/, '').replace(/[,.]/g, '')), []); continue; }
-          if ((m = v.match(/^(subir|agregar|cargar|anadir|incorporar|ingresar|registrar|bajar|quitar|sacar|eliminar|retirar|remover)\s+(?:un|una)\s+([a-z]+)/))) pon(`${m[1]}_${snake(m[2])}`, [snake(m[2])]);
-          else if ((m = v.match(/^saber\s+si\s+(?:un|una|el|la)?\s*[a-z]+\s+(?:esta|es)\s+([a-z ]+?)(?:,|\s+que\b|:|$)/))) pon(snake(m[1]), []);
-          else if (/^(conocer|saber|obtener|informar|calcular)\b.*\b(?:total|cantidad)\s+de\s+/.test(v)) { pon(`cantidad_${lista}`, []); if (medida && new RegExp('\\bsu\\s+' + medida.split('_')[0]).test(v)) pon(`${medida}_${lista}`, []); }
-          else if (/\blistado\b|\blista\s+de\b/.test(v)) pon(`listado_${lista}`, []);
-        }
-      }
+      buscarContenedor(b0);
     }
     if (!subs.length) return null;
     // el test: cada subclase construida (sus datos sin valores: los tipos salen del CSV), que es de la base, y sus métodos
@@ -182,7 +239,9 @@
       for (const m of metEnt) ls.push(`    x${i}.${m}()`);
     });
     if (colector) {
-      const ej = ctorCol.map((p, i) => i === colector.texto || /nombre|razon|patente|descripcion|denominacion|titulo|codigo|identific|matricula|id$/.test(p) ? JSON.stringify(colector.n.slice(0, 3).toUpperCase() + '-001') : '100.0');
+      const ej = ctorCol.map((p, i) => /^(numero|nro)$/.test(p) ? '1' : /^(butacas|plazas|lugares|asientos|cupos?|camas|cantidad|capacidad_personas|vacantes)/.test(p) ? '10'
+        : /^(cliente|titular|dueno|propietario|responsable)$/.test(p) ? JSON.stringify(capital(p) + ' 1')
+        : i === colector.texto || /nombre|razon|patente|descripcion|denominacion|titulo|codigo|identific|matricula|id$/.test(p) ? JSON.stringify(colector.n.slice(0, 3).toUpperCase() + '-001') : '100.0');
       ls.push(`    c = ${colector.n}(${ej.join(', ')})`, ...ctorCol.map((p, i) => `    assert c.${p} == ${ej[i]}`));
       if (colector.lista) ls.push(`    assert c.${colector.lista} == []`);
       for (const m of metCol) ls.push(`    c.${m.n}(${m.params.map(() => 'x0').join(', ')})`);
@@ -191,13 +250,13 @@
   }
 
   // ───────── Resolver
-  function resolver({ enunciado, csvs, tests, carpetaCsv, sinTest }) {
+  function resolver({ enunciado, csvs, tests, carpetaCsv, sinTest, ejemploAuto }) {
     const avisos = [];
     // sin test (o si se pide así): el test mínimo sale del enunciado y del CSV
     if (sinTest || !Object.keys(tests || {}).length) {
       const t = testDesdeEnunciado(enunciado, csvs);
       if (!t) return { archivos: {}, avisos: ['Sin test no pude saber qué clases armar: el enunciado no dice los tipos (como «Tipo 1 = común; tipo 2 = express») ni trae el contrato de las clases.'], resultados: null, comprobacion: { ok: 0, total: 0, fallan: [] }, sinTest: true };
-      const r = resolver({ enunciado, csvs, tests: t, carpetaCsv });
+      const r = resolver({ enunciado, csvs, tests: t, carpetaCsv, ejemploAuto: true });
       r.sinTest = true;
       r.avisos = ['Armado sin test: los nombres de las clases y de los métodos salen del enunciado. Si el parcial trae un test, cargalo: manda lo que pide el test.']
         .concat(r.avisos.filter(a => !/^El test no prueba|^El test busca|^El modelo no cumple/.test(a)));
@@ -214,7 +273,7 @@
 
     // ── las clases que usa el test
     const nombres = Object.keys(T.clases);
-    const esColector = n => { const c = T.clases[n]; return T.objetos.some(o => o.clase === n && o.agregados.length) || Object.keys(c.metodos).some(m => /^(agregar|add|anadir|añadir|cargar|registrar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir)/i.test(m)); };
+    const esColector = n => { const c = T.clases[n]; return T.objetos.some(o => o.clase === n && (o.agregados.length || o.tuvo)) || !!c.agrega || Object.keys(c.metodos).some(m => TestLee.AGREGA.test(m) && !/^(cargar|sumar)$/.test(m) && c.metodos[m].llamadas.some(l => l.args.length)); };
     const colectorN = nombres.find(esColector) || null;
     const entidades = nombres.filter(n => n !== colectorN);
     // la base: la del isinstance, la que se importa y no se construye, o la del «Tipo de X»
@@ -270,6 +329,13 @@
       const enc = pr.length > 1 && pr.every(x => /^[A-Za-z_][\w ]*$/.test(x)) && !pr.every(x => /^(true|false|si|no)$/i.test(x));
       infoCsv[n] = { n, sep: sp, primera: pr, conEncabezado: enc, filas: (enc ? ls.slice(1) : ls).map(l => l.split(sp).map(x => x.trim())), texto: t };
     }
+    // un CSV sin títulos cuyas columnas dice el enunciado: «perros.csv (nombre, dueño, peso, raza)», «gatos.csv: nombre, dueño, peso»
+    for (const x of Object.values(infoCsv)) {
+      if (x.conEncabezado) continue;
+      const m = texto.match(new RegExp(x.n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '`?\\s*(?:\\(([^)]+)\\)|:\\s*([^.\\n]+))'));
+      const cols = m ? (m[1] || m[2]).split(/\s*,\s*|\s+y\s+/).map(c => snake(bajo(c.trim()).replace(/^(?:el|la|los|las)\s+/, ''))).filter(Boolean) : null;
+      if (cols && cols.length === Math.max(0, ...x.filas.map(f => f.length)) && cols.every(c => /^[a-z][a-z0-9_]*$/.test(c))) { x.primera = cols; x.descripta = true; }
+    }
     // ── la estructura del CSV que describe el enunciado (o su encabezado)
     let estructura = null;
     const conCodigos = x => /^(tipo|categoria|clase|modalidad|rubro)\b/.test(bajo(x)) || /\b\d+\s*(?:=|:|para)\s*(?:los\s+|las\s+|el\s+|la\s+)?[a-z]{3,}/.test(bajo(x));
@@ -286,6 +352,16 @@
     const etiquetasTipo = {};
     const fuenteTipo = (estructura[iTipo] || '') + ' ' + texto;
     for (const m of fuenteTipo.matchAll(/(\d+)\s*(?:=|:|para|->|→)\s*(?:los\s+|las\s+|el\s+|la\s+|un\s+|una\s+)?[“"«]?([A-Za-záéíóúñ]+)/g)) if (!(m[1] in etiquetasTipo) && !/^(el|la|cada|que|los|las|si)$/i.test(m[2])) etiquetasTipo[m[1]] = bajo(m[2]);
+    for (const p of fuenteTipo.matchAll(/\btipo\s*\(([^)]*)\)/gi)) for (const m of p[1].matchAll(/(?:^|,\s*|\s+(?:y|o)\s+)(\d+)\s+([A-Za-záéíóúñ]{3,})/g)) if (!(m[1] in etiquetasTipo)) etiquetasTipo[m[1]] = bajo(m[2]);
+    // códigos con letras o palabras: «S para simple, D para doble y U para suite», o la columna ya dice «general», «3d», «vip»
+    const valsTipo = [...new Set(columna(iTipo))];
+    if (Object.keys(etiquetasTipo).length < 2 && valsTipo.length >= 2 && valsTipo.length <= 8 && valsTipo.some(v => !/^\d+$/.test(v))) {
+      const dice = valsTipo.filter(v => new RegExp('(?:^|[^A-Za-z0-9])' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*(?:=|:|para|->|→|\\()\\s*[“"«]?[A-Za-záéíóúñ]').test(fuenteTipo)).length;
+      if (conCodigos(estructura[iTipo] || '') && (dice >= 2 || /^(tipo|categoria|clase|modalidad|rubro)\b/.test(bajo(estructura[iTipo] || '')))) for (const v of valsTipo) {
+        const m = fuenteTipo.match(new RegExp('(?:^|[^A-Za-z0-9])' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*(?:=|:|para|->|→|\\()\\s*(?:los\\s+|las\\s+|el\\s+|la\\s+|un\\s+|una\\s+)?[“"«]?([A-Za-záéíóúñ]+)'));
+        etiquetasTipo[v] = bajo(m ? m[1] : v);
+      }
+    }
     // qué subclase es cada tipo
     const tipoDeSub = {};
     for (const [k, et] of Object.entries(etiquetasTipo)) {
@@ -295,6 +371,7 @@
       if (n && !Object.values(tipoDeSub).includes(n)) tipoDeSub[k] = n;
     }
     const valorTipoDe = n => Object.keys(tipoDeSub).find(k => tipoDeSub[k] === n);
+    const colTipo = iTipo > 0 && columna(iTipo).every(v => v in tipoDeSub) ? iTipo : 0;
     const etiquetaDe = n => { const k = valorTipoDe(n); return k ? etiquetasTipo[k] : bajo(palabrasDe(n).slice(-1)[0]); };
 
     const mismoValor = (x, y) => x && y && (x === y || (x.k !== 'obj' && y.k !== 'obj' && x.k === y.k && x.v === y.v));
@@ -320,18 +397,18 @@
     }
     // cada clase con su CSV, si hay uno por clase: por el nombre del archivo y por las columnas
     const csvDe = {};
-    const variosCsv = Object.values(infoCsv).filter(x => x.conEncabezado).length > 1 && !estructura.some(x => /^tipo\b/i.test(x));
+    const variosCsv = Object.values(infoCsv).filter(x => x.conEncabezado || x.descripta).length > 1 && !estructura.some(x => /^tipo\b/i.test(x));
     if (variosCsv) {
       const clasesCsv = subsN.concat(componentes);
       const puntos = (n, info) => {
-        const fw = bajo(info.n.replace(/\.csv$/i, '')).split(/[^a-z0-9]+/).map(singular), cw = palabrasDe(n).map(singular);
-        let p = cw.filter(w => fw.includes(w)).length * 3 - fw.filter(w => !cw.includes(w)).length;
+        const fw = bajo(info.n.replace(/\.csv$/i, '')).split(/[^a-z0-9]+/).filter(Boolean), cw = palabrasDe(n);
+        let p = cw.filter(w => fw.some(x => mismaPal(x, w))).length * 3 - fw.filter(w => !cw.some(x => mismaPal(x, w))).length;
         const nt = nombresDelTest(n).filter(Boolean).map(x => palabrasDe(x).filter(w => !VACIAS.has(w)));
         const hw = info.primera.map(h => bajo(h).split(/[^a-z0-9]+/));
         p += nt.filter(ws => hw.some(h => ws.every(w => h.includes(w)))).length;
         return p;
       };
-      const libres = Object.values(infoCsv).filter(x => x.conEncabezado);
+      const libres = Object.values(infoCsv).filter(x => x.conEncabezado || x.descripta);
       for (const n of clasesCsv.slice().sort((a, b) => Math.max(...libres.map(i => puntos(b, i))) - Math.max(...libres.map(i => puntos(a, i))))) {
         const mejor = libres.map(i => [i, puntos(n, i)]).sort((a, b) => b[1] - a[1])[0];
         if (mejor && mejor[1] > 0) { csvDe[n] = mejor[0].n; libres.splice(libres.indexOf(mejor[0]), 1); }
@@ -362,7 +439,7 @@
       let x = bajo(e).split(/:|\(|\bsi\b(?!\s+es\b)|,|\buna?\s+numero\b|\bnumero\s+de\s+tipo\b/)[0].trim();
       x = x.replace(/^(la|el|los|las|un|una)\s+/, '');
       const pre = (x.match(/^(nombre|numero|codigo)\s+(?:de|del|de\s+la)\s+([a-z]+)$/) || []);
-      if (pre[1] && [baseN, ...entidades].some(n => palabrasDe(n).some(w => singular(w) === singular(pre[2])))) return pre[1];
+      if (pre[1] && [baseN, ...entidades].some(n => palabrasDe(n).some(w => mismaPal(w, pre[2])))) return pre[1];
       x = x.replace(/\b(cantidad\s+de|nombre\s+del?|importe\s+(?:de\s+)?(?:los|las|el|la)?|total\s+(?:de\s+)?|numero\s+(?:de\s+)?)\s*/g, '').replace(/\b(que|cobro|cobró|abono|pagado)\b.*$/, '').trim();
       const ws = x.split(/\s+/).filter(w => w && !VACIAS.has(w));
       const n0 = snake(ws.slice(0, 2).join(' '));
@@ -385,7 +462,7 @@
       ns.forEach((p, j) => {
         const pw = palabrasDe(p);
         const pw2 = pw.filter(w => !VACIAS.has(w));
-        const c = libres.find(c => { const ew = bajo(c.etiqueta).split(/[^a-z0-9]+/); return pw2.every(w => ew.some(x => x === w || singular(x) === singular(w) || (SINONIMOS[x] || []).includes(w))); }) || libres.find(c => conEncabezado && primera[c.i] === p);
+        const c = libres.find(c => { const ew = bajo(c.etiqueta).split(/[^a-z0-9]+/); return pw2.every(w => ew.some(x => x === w || mismaPal(x, w) || (SINONIMOS[x] || []).includes(w))); }) || libres.find(c => conEncabezado && primera[c.i] === p);
         if (c) { asign[j] = c; libres.splice(libres.indexOf(c), 1); }
       });
       const args = muestra(n);
@@ -469,9 +546,13 @@
         // una oración puede hablar de varias subclases: se parte en cláusulas («…; en los de modalidad Mini se resta…»)
         const cls = o.split(/;\s*|\.\s+(?=[A-ZÁÉÍÓÚ])/);
         for (const c of cls) {
+          const suj = (bajo(c).match(/^(?:[-*•●]\s*)?(.{3,60}?)\s+(?:es|son|cuesta|cuestan|vale|valen|paga|pagan|cobra|cobran|abona|abonan|se\s+calcula)\b/) || [])[1];
+          const dueños = suj ? subsN.filter(x => hablaDe(suj, x)) : [];
+          if (dueños.length === 1) { if (dueños[0] === n) out.push(c); continue; }
           // «Alquiler premium: el mismo importe que el estándar…» empieza nombrando a esta subclase: es suya aunque nombre a otra
           const cabeza = c.includes(':') ? c.split(':')[0] : null;
           if (cabeza && hablaDe(cabeza, n) && !subsN.some(x => x !== n && hablaDe(cabeza, x) && etiquetaDe(x).length > etiquetaDe(n).length)) { out.push(c); continue; }
+          if (cabeza && cabeza.length < 40 && !hablaDe(cabeza, n) && subsN.some(x => x !== n && hablaDe(cabeza, x))) continue;
           if (hablaDe(c, n) && !subsN.some(x => x !== n && hablaDe(c, x) && !formasDe(n).some(f => formasDe(x).includes(f)) && etiquetaDe(x).length > etiquetaDe(n).length && bajo(c).includes(etiquetaDe(x)))) out.push(c);
         }
       }
@@ -483,6 +564,13 @@
         if (os2.length < 2 || delCsv(os2[0]) || !estricto(os2[0], n) || subsN.some(x => x !== n && os2.some(o => estricto(o, x)))) continue;
         for (const o of os2.slice(1)) if (!out.includes(o) && !delCsv(o)) out.push(o);
       }
+      // en una viñeta, las oraciones que siguen a la que nombra la subclase también son suyas, si no nombran otra
+      // («- Suite: el importe es …, con un recargo del 25%. Si la estadía es de 7 noches o más, se hace un descuento…»)
+      for (const bl0 of texto.split(/\n(?=[ \t]*[-*•●][ \t])/)) {
+        const os3 = oraciones(bl0.split(/\n\s*\n/)[0]);
+        if (os3.length < 2 || !out.some(c => os3[0].includes(c) || c.includes(os3[0]))) continue;
+        for (const o of os3.slice(1)) if (!out.includes(o) && !delCsv(o) && !subsN.some(x => x !== n && hablaDe(o, x))) out.push(o);
+      }
       if (contrato[n]) out.push(contrato[n].linea.replace(/^.*?\)\s*[—–-]\s*/, ''));
       return out;
     };
@@ -491,7 +579,7 @@
       const fw = bajo(frase).split(/[^a-z0-9]+/).filter(w => w && !VACIAS.has(w));
       const cw = palabrasDe(c.n).concat(bajo(c.etiqueta || '').split(/[^a-z0-9]+/).filter(w => w.length > 3 && !VACIAS.has(w) && !deLasClases.has(w) && !palabrasDe(c.n).includes(w)));
       let p = 0;
-      for (const w of fw) for (const x of cw) { if (x === w || singular(x) === singular(w)) p += 2; else if ((SINONIMOS[w] || []).includes(x) || (SINONIMOS[x] || []).includes(w)) p += 1; else if (w.length >= 5 && x.length >= 5 && (x.startsWith(w.slice(0, 5)) || w.startsWith(x.slice(0, 5)))) p += 1; }
+      for (const w of fw) for (const x of cw) { if (x === w || mismaPal(x, w)) p += 2; else if ((SINONIMOS[w] || []).includes(x) || (SINONIMOS[x] || []).includes(w)) p += 1; else if (w.length >= 5 && x.length >= 5 && (x.startsWith(w.slice(0, 5)) || w.startsWith(x.slice(0, 5)))) p += 1; }
       return p;
     }
     function campoDe(frase, n, soloTipo) {
@@ -509,13 +597,13 @@
     // la estructura, no el peso)
     function campoFormula(txt, sub, metodo) {
       const ws = bajo(txt).split(/[^a-z0-9_]+/).filter(w => w && !VACIAS.has(w) && !/^(su|sus|cada|total|valor|dato)$/.test(w));
-      const mw = palabrasDe(metodo || ''), otras = ws.filter(w => !mw.some(x => x === w || singular(x) === singular(w)));
+      const mw = palabrasDe(metodo || ''), otras = ws.filter(w => !mw.some(x => x === w || mismaPal(x, w)));
       let mejor = null, pm = 0;
       for (const c of todosCampos(sub).filter(c => c.tipo === 'int' || c.tipo === 'float')) {
         let p = puntosCampo(ws.join(' '), c) + 2 * puntosCampo(otras.join(' '), c);
-        p -= palabrasDe(c.n).filter(x => !VACIAS.has(x) && !ws.some(w => w === x || singular(w) === singular(x))).length;
+        p -= palabrasDe(c.n).filter(x => !VACIAS.has(x) && !ws.some(w => w === x || mismaPal(w, x))).length;
         const c0 = palabrasDe(c.n)[0];
-        if (ws[0] && otras[0] === ws[0] && (ws[0] === c0 || singular(ws[0]) === singular(c0))) p += 2;
+        if (ws[0] && otras[0] === ws[0] && (ws[0] === c0 || mismaPal(ws[0], c0))) p += 2;
         if (p > pm) { pm = p; mejor = c; }
       }
       return pm >= 2 ? mejor : null;
@@ -544,10 +632,17 @@
       resto(t.slice(k));
       if (!toks.some(x => x.op && x.op !== '(' && x.op !== ')')) return null;
       let i = 0;
-      const operando = x => {
-        const g = x.match(/§(\d+)§/); if (g) return C(guard[+g[1]].n);
+      const operando = x0 => {
+        const g = x0.match(/§(\d+)§/); if (g) return C(guard[+g[1]].n);
+        const x = x0.replace(/^(?:el|la|los|las|un|una)\s+/, '');
+        // «el 1% del valor del vehículo»: un porcentaje de un dato
+        const pd = x.match(new RegExp('^' + NUMRE + '\\s*%\\s+(?:del?|sobre)\\s+(.+)$'));
+        if (pd) { const c = campoFormula(pd[2], sub, metodo); if (c) return B('*', N(num(pd[1]) / 100), C(c.n)); }
         const nm = x.match(new RegExp('^' + NUMRE + '\\s*(%)?')); if (nm) return N(nm[2] ? num(nm[1]) / 100 : num(nm[1]));
-        const c = campoFormula(x, sub, metodo); return c ? C(c.n) : null;
+        const c = campoFormula(x, sub, metodo); if (c) return C(c.n);
+        // «una cuota fija de $8.000», «un cargo de $500»: un monto
+        const mm = x.match(/(?:^|\s)(\$\s*\d+(?:[.,_]\d{3})*(?:[.,]\d+)?)/);
+        return mm ? N(num(mm[1])) : null;
       };
       const factor = () => {
         const x = toks[i];
@@ -556,26 +651,40 @@
         if (x.op) return null;
         i++; return operando(x.txt);
       };
-      const producto = () => { let e = factor(); while (e && toks[i] && (toks[i].op === '*' || toks[i].op === '/')) { const op = toks[i++].op, b = factor(); e = b ? B(op, e, b) : null; } return e; };
+      const producto = () => { let e = factor(); while (e && toks[i] && (toks[i].op === '*' || toks[i].op === '/')) { const op = toks[i++].op, j = i, b = factor(); e = b ? B(op, e, b) : op === '*' && e.t === 'num' && i === j + 1 && toks[j] && toks[j].txt && /^(?:el|la|los|las|su|sus)\s/.test(toks[j].txt) ? e : null; } return e; };
       const suma = () => { let e = producto(); while (e && toks[i] && (toks[i].op === '+' || toks[i].op === '-')) { const op = toks[i++].op, b = producto(); e = b ? B(op, e, b) : null; } return e; };
       const e = suma();
       return e && i === toks.length && e.t === 'bin' ? e : null;
     }
+    // lo que sigue a la cuenta son ajustes (un porcentaje, una condición): «…, con un recargo del 25%. Si son 7 noches o más…»
+    // los métodos que son plata: «paga…», «cuesta…» los calculan aunque no se nombren
+    const PLATA = /importe|precio|costo|cuota|tarifa|monto|pago|cobro|alquiler|multa|consulta|total|valor|abono|factura/;
+    const conAjustes = t => { const cab = t.split(/,(?!\d)|;|\.\s/)[0]; return /%|\bsi\b|\bcuando\b|descuento|recargo/.test(t.slice(cab.length)); };
     function formulaDe(sub, metodo) {
       const mw = palabrasDe(metodo).filter(w => !VACIAS.has(w));
       for (const o0 of [...new Set(fraseDe(sub).concat(ors.filter(o => hablaDe(o, sub))))]) {
         const o = bajo(o0).replace(/\s+/g, ' ').replace(/^[-*•●]\s*/, '');
-        const m = o.match(/\b(?:el|la)\s+([a-z ]+?)\s+de\s+(?:un|una|cada|el|la|los|las)\s+([a-z ]+?)\s+(?:es|son|equivale\s+a|se\s+calcula\s+como|resulta\s+de)\s+(?:igual\s+a\s+)?(.+?)\.?$/);
-        if (!m || !mw.every(w => m[1].split(' ').some(x => x === w || singular(x) === singular(w)))) continue;
-        if (!formasDe(sub).some(fm => m[2].split(' ').some(x => x === fm || singular(x) === singular(fm)))) continue;
+        const m = o.match(/\b(?:el|la)\s+([a-z ]+?)\s+de\s+(?:un|una|cada|el|la|los|las)\s+([a-z0-9 ]+?)\s+(?:es|son|equivale\s+a|se\s+calcula\s+como|resulta\s+de)\s+(?:igual\s+a\s+)?(.+?)\.?$/);
+        if (!m || !mw.every(w => m[1].split(' ').some(x => x === w || mismaPal(x, w)))) continue;
+        if (!formasDe(sub).some(fm => m[2].split(' ').some(x => x === fm || mismaPal(x, fm)))) continue;
+        if (conAjustes(m[3])) continue;
         const e = expresion(m[3], sub, metodo);
+        if (e) return e;
+      }
+      // «Las motos pagan una cuota fija de $8.000 más el 2% del valor», «La consulta de un perro cuesta $6.000 más $150 por cada kilo»
+      for (const o0 of fraseDe(sub)) {
+        const o = bajo(o0).replace(/\s+/g, ' ');
+        const m = o.match(/^(.*?)\b(?:paga|pagan|cobra|cobran|cuesta|cuestan|abona|abonan|vale|valen)\s+(.+?)\.?$/);
+        if (!m || !(mw.every(w => o.split(/[^a-z]+/).some(x => mismaPal(x, w))) || PLATA.test(mw.join(' '))) || conAjustes(m[2])) continue;
+        const e = expresion(m[2], sub, metodo);
         if (e) return e;
       }
       // «Tipo: el importe es …», en una frase que ya habla de esa subclase
       for (const o0 of fraseDe(sub)) {
         const o = bajo(o0).replace(/\s+/g, ' ');
         const m = o.match(/(?:^|:\s*)(?:[-*•●]\s*)?(?:el|la)\s+([a-z ]+?)\s+(?:es|son|equivale\s+a|se\s+calcula\s+como)\s+(?!igual\b)(.+?)\.?$/);
-        if (!m || !mw.every(w => m[1].split(' ').some(x => x === w || singular(x) === singular(w)))) continue;
+        if (!m || !mw.every(w => m[1].split(' ').some(x => x === w || mismaPal(x, w)))) continue;
+        if (conAjustes(m[2])) continue;
         const e = expresion(m[2], sub, metodo);
         if (e) return e;
       }
@@ -588,8 +697,9 @@
       const fo = formulaDe(sub, metodo);
       if (fo) cands.push(fo);
       const conBase = () => { const c = todosCampos(sub).find(c => /base/.test(c.n)) || todosCampos(sub).find(c => /base/.test(bajo(c.etiqueta || ''))); return c ? C(c.n) : null; };
-      const ps = pasosDe(sub);
-      if (ps) cands.push(ps);
+      const ps0 = pasosDe(sub, metodo), ps = ps0 && ps0.pasos.length ? ps0 : null, sola = ps0 && !ps0.pasos.length ? ps0.inicio : null;
+      if (ps && fo && JSON.stringify(ps.inicio) === JSON.stringify(fo)) cands.unshift(ps);
+      else if (ps) cands.push(ps);
       let inicio = null, sumas = [], factor = null, deOtra = null;
       for (const f0 of fr) {
         const f = f0.replace(/\s+/g, ' ');
@@ -600,7 +710,10 @@
         const sm = f.match(/como\s+([a-z_]+(?:\s*[+-]\s*[a-z_]+)+)/);
         if (sm) { const ps = sm[1].split(/\s*([+-])\s*/); let e = null; for (let k = 0; k < ps.length; k += 2) { const c = campoDe(ps[k], sub, ['int', 'float']); if (!c) { e = null; break; } e = e ? B(ps[k - 1], e, C(c.n)) : C(c.n); } if (e) inicio = e; }
         // «mismo importe +10%»: la cuenta de la otra subclase
-        if (/\b(?:mismo|misma)\b[^.;]*?\bque\b|\bigual\s+que\b/.test(f) || /\b(?:mismo|misma)\b/.test(f) && /%|recargo|adicional|descuento|\+|\bmas\b/.test(f)) {
+        const elDe = f.match(/\b(?:es|son|cuesta|vale)\s+(?:el|la|lo)\s+(?:de|que\s+(?:paga|cuesta))\s+(?:un|una|el|la)\s+([a-z0-9]+(?:\s+[a-z0-9]+)?)/);
+        const otraDe = elDe && subsN.find(x => x !== sub && formasDe(x).some(fm => elDe[1].split(' ').some(w => mismaPal(w, fm))));
+        if (otraDe) deOtra = otraDe;
+        else if (/\b(?:mismo|misma)\b[^.;]*?\bque\b|\bigual\s+que\b/.test(f) || /\b(?:mismo|misma)\b/.test(f) && /%|recargo|adicional|descuento|\+|\bmas\b/.test(f)) {
           // «mismo importe que el equipaje común»: la subclase que nombra; si no nombra, la que dice cómo se calcula
           const nombrada = subsN.find(x => x !== sub && new RegExp('(?:mismo|misma|igual)\\s+[a-z ]{0,30}?que\\s+(?:el|la|los|las)?\\s*[a-z ]*?' + etiquetaDe(x)).test(f));
           const otra = nombrada || subsN.find(x => x !== sub && fr.length && fraseDe(x).some(o => /×|\*|\+|equivalente|igual\s+a/.test(bajo(o))));
@@ -628,6 +741,11 @@
         for (const m of f.matchAll(new RegExp(NUMRE + '\\s+por\\s+(cada\\s+)?([a-z]+)', 'g'))) {
           if (!m[2] && !SINONIMOS[m[3]]) continue;   // «por cada X», o una unidad conocida (kg, km, hora…)
           const c = campoDe(m[3], sub, ['int', 'float']); if (c) sumas.push(B('*', N(num(m[1])), C(c.n)));
+        }
+        // «más $15.000 de limpieza», «más $3.000 de envío»: un monto fijo que se suma (o se resta)
+        for (const m of f.matchAll(new RegExp('\\b(mas|menos)\\s+(?:un\\s+(?:monto\\s+|cargo\\s+)?(?:fijo\\s+)?de\\s+)?' + NUMRE + '(?!\\s*%)(?![\\d.,])(?!\\s*(?:por|si)\\b)(?!\\s+[a-z]+\\s+por\\b)', 'g'))) {
+          if (!/\$/.test(m[0]) && !/^\s*de\s+[a-z]/.test(f.slice(m.index + m[0].length))) continue;   // «$…», o «20 kg de la tarima»
+          sumas.push(m[1] === 'menos' ? { t: 'resta', e: N(num(m[2])) } : N(num(m[2])));
         }
         // «$100.000 si posee pileta», «en $20.000 si se encuentran en un piso inferior al tercero»
         for (const m of f.matchAll(new RegExp(NUMRE + '\\s+si\\s+(?:se\\s+encuentran?\\s+en\\s+(?:un|una|el|la)?\\s*|posee[n]?\\s+|tiene[n]?\\s+|es\\s+|cuenta[n]?\\s+con\\s+)?([a-z ]+?)(?:\\s+(inferior|menor|superior|mayor)(?:es)?\\s+(?:al?|que)\\s+(?:el\\s+|la\\s+)?([a-z0-9]+))?(?=[,.;]|\\s+y\\s|$)', 'g'))) {
@@ -672,9 +790,19 @@
       // «De cada caja suelta se informa el peso»: el método devuelve el dato que se llama igual
       const mismo = todosCampos(sub).find(c => c.n === metodo && (c.tipo === 'int' || c.tipo === 'float'));
       if (!cands.length && mismo) cands.push(C(mismo.n));
+      if (sola && !cands.some(c => JSON.stringify(c) === JSON.stringify(sola))) cands.push(sola);
       return cands;
     }
+    // el dato que se mide en esa unidad: «meses» → cantidad, si la cuenta dice «la cantidad de meses»
+    const deUnidad = (u, sub) => {
+      for (const o of fraseDe(sub).map(bajo)) for (const m of o.matchAll(new RegExp('\\b([a-z]+(?:\\s+[a-z]+)?)\\s+de\\s+(?:los\\s+|las\\s+)?' + u + '\\b', 'g'))) {
+        const c = campoDe(m[1], sub, ['int', 'float']); if (c && puntosCampo(m[1], c) >= 2) return c;
+      }
+      return null;
+    };
     function condicion(t, sub) {
+      const m0 = t.match(new RegExp('(?:de\\s+)?' + NUMRE + '\\s*([a-z]+)?\\s+o\\s+(mas|menos)\\b'));
+      if (m0) { const c = campoDe(m0[2] || t, sub, ['int', 'float']) || (m0[2] ? deUnidad(m0[2], sub) : null); if (c) return CMP(m0[3] === 'mas' ? '>=' : '<=', C(c.n), N(num(m0[1]))); }
       const m1 = t.match(new RegExp('(mas|menos)\\s+de\\s+' + NUMRE + '\\s*([a-z]+(?:\\s+[a-z]+)?)?'));
       if (m1) { const c = campoDe(m1[3] || t, sub, ['int', 'float']); if (c) return CMP(m1[1] === 'mas' ? '>' : '<', C(c.n), N(num(m1[2]))); }
       const m2 = t.match(new RegExp('([a-z ]+?)\\s+(?:es\\s+|sea\\s+)?(mayor|menor|superior|inferior)(?:es)?\\s+(o\\s+igual\\s+)?(?:a|al|que)\\s+' + NUMRE));
@@ -688,28 +816,49 @@
       }
       return null;
     }
-    function pasosDe(sub) {
-      let inicio = null;
+    function pasosDe(sub, metodo) {
+      let inicio = null, deFormula = false;
       const pasos = [];
+      const mw = palabrasDe(metodo || '').filter(w => !VACIAS.has(w));
       for (const f0 of fraseDe(sub).map(bajo)) {
         const f = f0.replace(/\s+/g, ' ');
+        // «el importe es la cantidad de noches por el precio por noche, con un recargo del 25%»: la cuenta, después los ajustes
+        const hm = !inicio && mw.length && (f.match(/(?:^|[:,]\s*|\.\s+)(?:[-*•●]\s*)?(?:el|la)\s+([a-z ]+?)\s+(?:es|son|se\s+calcula\s+como)\s+(?!igual\b)(.+?)(?=,(?!\d)|;|\.\s|\.?$)/)
+          || f.match(/(?:^|[:,]\s*|\.\s+)(?:[-*•●]\s*)?((?:[a-z ]*?\s)?)(?:paga|pagan|cobra|cobran|cuesta|cuestan|abona|abonan|vale|valen)\s+(.+?)(?=,(?!\d)|;|\.\s|\.?$)/));
+        if (hm && (mw.every(w => (hm[1] + ' ' + hm[2]).split(/[^a-z]+/).some(x => x === w || mismaPal(x, w))) || !/\b(?:es|son)\b/.test(hm[0]) && PLATA.test(mw.join(' ')))) {
+          const c = campoDe(hm[2], sub, ['int', 'float']);
+          const k = hm[2].match(new RegExp('^(?:(?:una?|el|la)\\s+)?(?:[a-z]+\\s+){0,3}?(?:de\\s+)?' + NUMRE + '(?!\\s*%)\\s*$'));
+          const e = expresion(hm[2], sub, metodo) || (k && /\$|^\s*\d/.test(hm[2]) ? N(num(k[1])) : null) || (() => { const x = expresion(hm[2] + ' * 1', sub, metodo); return x && x.t === 'bin' && x.b.t === 'num' && x.b.v === 1 && x.a.t === 'bin' ? x.a : null; })()
+            || (c && puntosCampo(hm[2], c) >= 2 && !/\b(?:por|mas|menos)\b/.test(hm[2]) ? C(c.n) : null);
+          if (e) { inicio = e; deFormula = true; }
+        }
         const ap = f.match(/a\s+partir\s+(?:del|de\s+la|de\s+los|de\s+las|de)\s+([a-z ]+?)(?=[.,;(]|$)/);
         if (ap && !inicio) { const c = campoDe(ap[1], sub, ['int', 'float']); if (c) inicio = C(c.n); }
         const rd = f.match(/(?:realiza|aplica|hace|resta)\w*\s+el\s+descuento\s+del?\s+([a-z ]+?)(?=[.,;(]|\s+cuyo|$)/);
         if (rd && !/%/.test(f)) { const c = campoDe(rd[1], sub, ['int', 'float']); if (c) pasos.push({ cond: null, op: '-', v: C(c.n) }); }
-        for (const cl of f.split(/;\s*/)) {
-          const pc = cl.match(/(\d+(?:[.,]\d+)?)\s*%/);
-          if (!pc) continue;
+        for (const cl of f.split(/;\s*|\.\s+/)) {
+          // «tiene un descuento de $500», «un recargo de $2.000»: un monto fijo (con su condición, si tiene)
+          const fx = cl.match(new RegExp('(descuento|recargo|adicional|bonificacion|rebaja|aumento|extra|cargo)\\s+(?:fijo\\s+)?de\\s+' + NUMRE + '(?!\\s*%)'));
+          // un porcentaje que es de un dato («el 1% del valor») es parte de la cuenta, no un ajuste
+          const pc = [...cl.matchAll(/(\d+(?:[.,]\d+)?)\s*%/g)].find(p => {
+            if (/(?:recargo|descuento|bonificacion|aumento|incremento|rebaja|adicional)\s+(?:del?\s+)?(?:un\s+)?$/.test(cl.slice(0, p.index))) return true;
+            const dd = cl.slice(p.index + p[0].length).match(/^\s+(?:del?|sobre)\s+(?:la\s+|el\s+|los\s+|las\s+)?([a-z ]+?)(?=[,.;]|$|\s+(?:mas|menos|y|si)\s)/);
+            if (!dd || /\b(?:ese|este|dicho|total)\b/.test(dd[1])) return true;
+            const c = campoDe(dd[1], sub, ['int', 'float']); return !(c && puntosCampo(dd[1], c) >= 2);
+          });
+          if (!pc && !fx) continue;
           const condTxt = (cl.match(/(?:\bsi|en\s+caso\s+(?:de\s+)?que|cuando)\s+(.+?)(?:\s+(?:se\s+le|se\s+les|se\s)|,|$)/) || [])[1];
           const cond = condTxt ? condicion(condTxt, sub) : null;
           if (condTxt && !cond) continue;
+          if (!pc) { pasos.push({ cond, op: /descuento|bonificacion|rebaja/.test(fx[1]) ? '-' : '+', v: N(num(fx[2])) }); continue; }
           const v = num(pc[1]), mas = /\bmas\b|increment|recargo|aument/.test(cl) && !/descuento/.test(cl);
           pasos.push({ cond, op: '*', v: N(Math.round((1 + (mas ? v : -v) / 100) * 1e6) / 1e6) });
         }
       }
       // sin «a partir de…»: la cuenta arranca del dato base («paga la cuota base, con un descuento del 10% si…»)
       if (!inicio && pasos.some(p => p.cond)) { const c = todosCampos(sub).find(c => /base/.test(c.n)) || todosCampos(sub).find(c => /base/.test(bajo(c.etiqueta || ''))); if (c) inicio = C(c.n); }
-      return inicio && pasos.some(p => p.cond) ? { t: 'pasos', inicio, pasos } : null;
+      // («La consulta de un ave cuesta $4.000, sin importar el peso»: la cuenta sola, sin ajustes; va como última lectura)
+      return inicio && (pasos.some(p => p.cond) || deFormula) ? { t: 'pasos', inicio, pasos } : null;
     }
     // los métodos que devuelven verdadero o falso: «es rentable si su índice es mayor a 50»
     function booleano(metodo, sub, helper) {
@@ -762,26 +911,30 @@
 
     // ── la clase que guarda la colección y sus métodos
     const col = colectorN ? T.clases[colectorN] : null;
-    const deTexto = (tb.match(/\b(?:una|un|la|el)\s+([a-z]{4,})\s+(?:registra|tiene|gestiona|administra|maneja|lleva|necesita|desea|quiere|posee|cuenta\s+con)\b/) || [])[1];
-    const yaUsado = w => [baseN, ...subsN].some(n => palabrasDe(n).some(x => x === w || singular(x) === singular(w)));
+    const deTexto = (tb.match(/\b(?:un|una)\s+(?:objeto|clase)\s+([a-z]{4,})\s+que\s+(?:guarde|contenga|almacene|tenga|administre|registre|maneje)\b/) || [])[1]
+      || (tb.match(/\b(?:una|un|la|el)\s+([a-z]{4,})\s+(?:registra|tiene|gestiona|administra|maneja|lleva|necesita|desea|quiere|posee|cuenta\s+con|atiende|vende|alquila|ofrece|presta|recibe|procesa|organiza|arma|asegura|transporta)\b/) || [])[1];
+    const yaUsado = w => [baseN, ...subsN].some(n => palabrasDe(n).some(x => x === w || mismaPal(x, w)));
     const nColectorFinal = colectorN || (deTexto && !yaUsado(deTexto) && !/^(programa|sistema|aplicacion|clase|archivo|persona)$/.test(deTexto) ? capital(deTexto) : /\bempresa\b/.test(tb) ? 'Empresa' : 'Gestor');
     const comoLista = a => T.asserts.some(x => x.a.k === 'sym' && x.a.op === 'attr' && x.a.n === a && x.a.obj && x.a.obj.clase === colectorN && x.b && x.b.k === 'list');
-    const deLaBase = a => palabrasDe(a).length === 1 && a !== singular(a) && [baseN, ...subsN].some(n => palabrasDe(n).some(x => singular(x) === singular(a)));
+    const deLaBase = a => palabrasDe(a).length === 1 && a !== singular(a) && [baseN, ...subsN].some(n => palabrasDe(n).some(x => mismaPal(x, a)));
     const listaN = col ? ([...col.attrsLeidos].find(comoLista) || [...col.attrsLeidos].find(deLaBase) || [...col.attrsLeidos].find(a => !/^(nombre|razon)/.test(a)) || plural(snake(baseN))) : plural(snake(baseN));
-    const agregarN = col ? (Object.keys(col.metodos).find(m => /^(agregar|add|anadir|añadir|cargar|registrar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir)/i.test(m)) || 'agregar') : 'agregar';
+    const agregarN = col ? (col.agrega || Object.keys(col.metodos).find(m => TestLee.AGREGA.test(m)) || 'agregar') : 'agregar';
     // los ítems del enunciado que piden métodos («1. Suma de alquileres: …»)
     const gMet = grupos.filter(g => g !== gEst).sort((a, b) => b.length - a.length).find(g => g.length >= 2) || [];
     // el verbo del pedido no va en el nombre ni en lo que muestra el main: «Informar la recaudación total» → recaudacion_total
-    const sinVerbo = t => t.replace(/^(?:informar|informe|calcular|calcule|mostrar|muestre|listar|liste|determinar|determine|obtener|obtenga|indicar|indique|verificar|verifique|devolver|devuelva|retornar)\s+(?:si\s+)?(?:(?:el|la|los|las)\s+)?/i, '').replace(/^./, c => c.toUpperCase());
+    const sinVerbo = t => t.replace(/^(?:informar|informe|calcular|calcule|mostrar|muestre|listar|liste|determinar|determine|obtener|obtenga|indicar|indique|verificar|verifique|devolver|devuelva|retornar)\s+(?:si\s+)?(?:(?:el|la|los|las)\s+)?/i, '')
+      .replace(/^(?:el|la|los|las)\s+(?=[a-záéíóúñ])/i, '').replace(/^si\s+(?=hay\b|existen?\b|tod[oa]s\b)/i, '').replace(/^./, c => c.toUpperCase());
     const todosPed = gMet.map(x => { const m = x.texto.match(/^([^:]{2,80}):\s*(.*)$/); return { titulo: sinVerbo(m ? m[1] : x.texto.replace(/\.$/, '')), desc: m ? m[2] : '', todo: x.texto }; });
     // el pedido de polimorfismo: lo dice, o pide algo «según su tipo» o «de cada envío» (de cada objeto, no de un grupo)
-    const deCadaUno = t => { const m = bajo(t).match(/\bde\s+cada\s+([a-z]+)/); return !!m && palabrasDe(baseN).concat(subsN.flatMap(palabrasDe)).some(w => singular(w) === singular(m[1])); };
+    // (o «el importe de cada reserva», con el método que cada subclase calcula a su manera, aunque las clases se llamen distinto)
+    const deCadaUno = t => { const m = bajo(t).match(/\bde\s+cada\s+([a-z]+)/); return !!m && (palabrasDe(baseN).concat(subsN.flatMap(palabrasDe)).some(w => mismaPal(w, m[1]))
+      || subsN.flatMap(metodosTest).filter(x => !/^(es|esta|tiene|puede)_/.test(x)).some(x => palabrasDe(x).every(w => bajo(t).split(/[^a-z]+/).some(y => mismaPal(y, w))))); };
     const esPoli = p => /polimorfismo/i.test(p.todo) || /\bsegun\s+(?:su|el)\s+tipo\b/.test(bajo(p.todo)) || deCadaUno(p.titulo);
     const pedidos = todosPed.filter(p => !esPoli(p));
     // «Informar importe de cada equipaje según su tipo (aplicando polimorfismo)»: no es un método de la colección, pero el
     // main lo muestra recorriéndola (cada objeto con su __str__, que lleva el importe)
     const pedPoli = todosPed.find(esPoli);
-    const parecido = (nm, p) => { const ws = palabrasDe(nm).filter(w => !VACIAS.has(w)); const pw = bajo(p.titulo + ' ' + p.desc).split(/[^a-z0-9]+/); return ws.filter(w => pw.some(x => x === w || singular(x) === singular(w) || x.startsWith(w.slice(0, 5)) && w.length >= 5)).length / Math.max(1, ws.length); };
+    const parecido = (nm, p) => { const ws = palabrasDe(nm).filter(w => !VACIAS.has(w)); const pw = bajo(p.titulo + ' ' + p.desc).split(/[^a-z0-9]+/); return ws.filter(w => pw.some(x => x === w || mismaPal(x, w) || x.startsWith(w.slice(0, 5)) && w.length >= 5)).length / Math.max(1, ws.length); };
     const delMain = (T.metodosDeMain || []).filter(x => colectorN && bajo(x.fn).includes(bajo(colectorN))).map(x => x.m);
     const metodosCol = col ? [...new Set(Object.keys(col.metodos).concat(delMain))].filter(m => m !== agregarN) : [];
     // los datos del colector («Del Hospital sólo interesa registrar la razón social»): los que recibe su constructor
@@ -792,7 +945,11 @@
       const ident = (tb.match(new RegExp('cada\\s+' + cw + '\\s+(?:tiene|posee|cuenta\\s+con|se\\s+identifica\\s+con|lleva)\\s+(?:un|una)\\s+([a-z]+)')) || [])[1];
       const tope = (tb.match(new RegExp('\\b' + cw + '[a-z ]{0,40}?\\bhasta\\s+(?:un|una)\\s+([a-z]+\\s+(?:maxim[oa]|minim[oa]|total|permitid[oa])|[a-z]+)')) || [])[1];
       const usados = new Set(ns.filter(Boolean));
-      const delTx = (j, a) => { const n = a && a.k === 'num' ? (tope ? snake(tope) : null) : ident || null; if (!n || usados.has(n)) return null; usados.add(n); return n; };
+      // «Cada sala tiene un número y una cantidad de butacas», «Cada pedido tiene un número, el nombre del cliente y un límite de
+      // compra», «Cada contenedor tiene una matrícula y admite hasta un peso máximo en kg»: los datos, en orden
+      const nomsCol = datosDelContenedor(tb, cw);
+      const enOrden = nomsCol.length === k ? nomsCol : null;
+      const delTx = (j, a) => { if (enOrden && !usados.has(enOrden[j])) { usados.add(enOrden[j]); return enOrden[j]; } const n = a && a.k === 'num' ? (tope ? snake(tope) : null) : ident || null; if (!n || usados.has(n)) return null; usados.add(n); return n; };
       campos[colectorN] = Array.from({ length: k }, (_, j) => { const a = col.ctores[0].args[j]; return { n: ns[j] || delTx(j, a) || (j ? 'dato' + (j + 1) : 'nombre'), tipo: a && a.k === 'num' ? (a.real ? 'float' : 'int') : a && a.k === 'bool' ? 'bool' : 'str' }; });
     } else if (col) campos[colectorN] = [];
     const paramsDe = m => { const ll = col && col.metodos[m] ? col.metodos[m].llamadas : []; return ll.length ? Math.max(...ll.map(x => x.args.length)) : 0; };
@@ -804,7 +961,7 @@
       const ex = lineas.find(x => tituloExacto(x, m));
       if (!ex && pedidos.some(p => parecido(m, p) >= 0.6)) continue;
       const ws = palabrasDe(m).filter(w => !VACIAS.has(w));
-      const l = ex || lineas.find(x => { const mm = x.match(/^([^:]{3,60}):\s*(.+)$/); if (!mm) return false; const tw = bajo(mm[1]).split(/[^a-z0-9]+/); return ws.every(w => tw.some(t => t === w || singular(t) === singular(w) || t.startsWith(w.slice(0, 5)))); });
+      const l = ex || lineas.find(x => { const mm = x.match(/^([^:]{3,60}):\s*(.+)$/); if (!mm) return false; const tw = bajo(mm[1]).split(/[^a-z0-9]+/); return ws.every(w => tw.some(t => t === w || mismaPal(t, w) || t.startsWith(w.slice(0, 5)))); });
       if (l) {
         const ls2 = texto.split('\n').map(x => x.trim()), i0 = ls2.indexOf(l);
         let desc = l.match(/^([^:]{3,60}):\s*(.+)$/)[2];
@@ -831,17 +988,19 @@
     // qué hace cada uno
     const metodoCalc = nombresMet.filter(m => !/^(es|esta|tiene|puede)$/.test(palabrasDe(m)[0]) && !/^tipo$/.test(m));
     const calcDe = frase => { const f = bajo(frase); return metodoCalc.find(m => palabrasDe(m).some(w => w.length > 3 && f.includes(singular(w).slice(0, 6)))) || (/(total|suma|recaud|import|gast|alquiler|ganancia)/.test(f) ? metodoCalc[0] : null); };
-    const subDe = frase => subsN.find(n => formasDe(n).some(fm => fm.length >= 4 && new RegExp('(^|[^a-z])' + fm).test(bajo(frase))));
+    // (una palabra corta, como «ave» o «bus», tiene que estar entera: «algún ave», no «avenida»)
+    const subDe = frase => subsN.find(n => formasDe(n).some(fm => fm.length >= 4 ? new RegExp('(^|[^a-z])' + fm).test(bajo(frase)) : fm.length === 3 && new RegExp('(^|[^a-z])' + fm + '(s|es)?(?![a-z])').test(bajo(frase))));
     // «la suma de los importes de las consultas» es el dato importe; «el promedio de los importes a cobrar», el método
     const deClases = new Set(subsN.concat(componentes, [baseN]).flatMap(n => palabrasDe(n).concat(palabrasDe(n).map(plural))));
-    const tocan = (ws, cw) => cw.filter(w => !VACIAS.has(w)).filter(w => ws.some(x => x === w || singular(x) === singular(w) || w.length >= 5 && x.startsWith(w.slice(0, 5)))).length;
+    const tocan = (ws, cw) => cw.filter(w => !VACIAS.has(w)).filter(w => ws.some(x => x === w || mismaPal(x, w) || w.length >= 5 && x.startsWith(w.slice(0, 5)))).length;
     function queCuenta(frase, sub) {
       const ws = bajo(frase).split(/[^a-z0-9]+/).filter(w => w && !VACIAS.has(w) && !deClases.has(w));
       let mejor = null, pm = 0;
       for (const m of metodoCalc) { const p = tocan(ws, palabrasDe(m)); if (p > pm) { pm = p; mejor = MET(m); } }
       for (const c of todosCampos(sub || subsN[0]).filter(c => c.tipo === 'int' || c.tipo === 'float')) {
         const p = Math.max(tocan(ws, palabrasDe(c.n)), tocan(ws, bajo(c.etiqueta || '').split(/[^a-z0-9]+/)));
-        if (p > pm && p >= 2) { pm = p; mejor = C(c.n); }
+        const todas = palabrasDe(c.n).filter(w => !VACIAS.has(w)).length;
+        if (p > pm && (p >= 2 || p === todas && tocan(ws, palabrasDe(c.n)) === todas)) { pm = p; mejor = C(c.n); }
       }
       return mejor;
     }
@@ -866,7 +1025,7 @@
       return out;
     }
     // «la ciudad con más envíos»: lo que se cuenta son los mismos objetos de la lista
-    const nombraItems = t => { const w = (t || '').split(' ')[0]; return palabrasDe(baseN).concat(subsN.flatMap(palabrasDe), palabrasDe(listaN)).some(x => x.length >= 4 && singular(x) === singular(w)); };
+    const nombraItems = t => { const w = (t || '').split(' ')[0]; return palabrasDe(baseN).concat(subsN.flatMap(palabrasDe), palabrasDe(listaN)).some(x => x.length >= 4 && mismaPal(x, w)); };
 
     // ── un contenedor con reglas («el camión»): subir y bajar con validaciones, estados, condiciones y el listado.
     // Sale de las viñetas de los requerimientos: cada viñeta principal con las de abajo («Bajar una carga del camión.» +
@@ -887,12 +1046,14 @@
         else act = null;
       }
     }
+    // un requerimiento que pregunta («Saber si el envío es gratis, que es cuando…»)
+    const esPregunta = b => /^(?:saber|indicar|determinar|verificar|consultar)\s+si\b/.test(b) || /\bque\s+es\s+cuando\b/.test(b);
     const bloqueDe = m => {
       const ws = palabrasDe(m).filter(w => !VACIAS.has(w) && w.length >= 3);
       let mejor = null, pm = 0;
       for (const b of bloquesReq) {
         const bw = bajo(b.txt).split(/[^a-z0-9]+/);
-        const p = ws.filter(w => bw.some(x => x === w || singular(x) === singular(w) || (w.length >= 5 && x.startsWith(w.slice(0, 5))))).length;
+        const p = ws.filter(w => bw.some(x => x === w || mismaPal(x, w) || (w.length >= 5 && x.startsWith(w.slice(0, 5))))).length;
         if (p > pm) { pm = p; mejor = b; }
       }
       return mejor ? bajo(mejor.txt).replace(/\s+/g, ' ') : '';
@@ -903,7 +1064,7 @@
     // disponible para la carga…, estar en reparación, o estar de viaje»); el primero que nombra es el del principio
     const cont = (() => {
       if (!col) return null;
-      const quitarN = metCol.map(mc => mc.n).find(m => /^(bajar|quitar|sacar|eliminar|remover|borrar|retirar|descargar)/.test(m)) || null;
+      const quitarN = (col.quita && metCol.some(mc => mc.n === col.quita) ? col.quita : null) || metCol.map(mc => mc.n).find(m => TestLee.QUITA.test(m) && col.metodos[m] && col.metodos[m].llamadas.some(l => l.args.length)) || null;
       const consts = new Set();
       for (const a of T.asserts) for (const x of [a.a, a.b]) if (x && x.k === 'sym' && x.op === 'attrClase' && x.clase === colectorN && /^[A-Z][A-Z0-9_]*$/.test(x.n)) consts.add(x.n);
       const nombrados = [...tb.matchAll(/\bestar\s+(?:(?:en|de|a)\s+)?([a-z]{4,})/g)].map(m => m[1]);
@@ -921,15 +1082,27 @@
       });
       // las frases de los cambios de estado («Cambiar el estado …: Se cierra, Se abre, Parte en tránsito, Llega a destino»)
       const bEst = bloquesReq.map(b => bajo(b.txt)).find(t => /\bestado\b[^:]*:/.test(t));
-      const frasesEst = bEst ? bEst.split(':').slice(1).join(':').split(/,|\s+o\s+|\.\s*$/).map(x => x.trim().replace(/^(?:o|y)\s+/, '')).filter(Boolean) : [];
+      // (lo que sigue a una coma y pone una condición es del mismo cambio: «Se cancela, solo si todavía no fue enviado»)
+      const frasesEst = bEst ? bEst.split(':').slice(1).join(':').split(/,|\s+o\s+|\.\s*$/).map(x => x.trim().replace(/^(?:o|y)\s+/, '')).filter(Boolean)
+        .reduce((a, x) => { if (a.length && /^(?:solo|solamente|unicamente|siempre\s+que|si|cuando|mientras|salvo|excepto)\b/.test(x)) a[a.length - 1] += ', ' + x; else a.push(x); return a; }, []) : [];
       const SALE = w => /^(sal(e|io|ir|ida)|termin|finaliz|vuelv|vuelt|regres|libera|llega|desocup)/.test(w) || (w.startsWith('des') && estados.some(x => mismaRaiz(w.slice(3), x.w)));
-      const transiciones = {}, fraseDeT = {};
+      const transiciones = {}, fraseDeT = {}, origenDe = {};
       for (const mc of metCol) {
         const ws = palabrasDe(mc.n);
         if (mc.n === quitarN || /^(listo|lista|puede|esta|es|tiene|hay|lleno|llena|vacio|vacia|completo|completa)$/.test(ws[0]) || (col.metodos[mc.n] && col.metodos[mc.n].llamadas.some(l => l.args.length))) continue;
+        if (esPregunta(bloqueDe(mc.n)) || /^(vaciar|limpiar|conocer|obtener|calcular|cantidad|total)$/.test(ws[0])) continue;
         // la frase del enunciado que corresponde al método («partir» → «parte en tránsito»)
-        const iF = frasesEst.findIndex(p => p.split(' ').some(x => x.length >= 4 && ws.some(w => w.length >= 4 && mismaRaiz(w, x))));
-        const W = ws.concat(iF >= 0 ? frasesEst[iF].split(' ') : []);
+        const ptsF = p => ws.reduce((t, w, j) => t + (w.length >= 4 && p.split(' ').some(x => x.length >= 4 && mismaRaiz(w, x)) ? (j ? 1 : 2) : 0), 0);
+        const iF = frasesEst.reduce((mj, p, j) => ptsF(p) > (mj < 0 ? 0 : ptsF(frasesEst[mj])) ? j : mj, -1);
+        const W = ws.concat(iF >= 0 ? frasesEst[iF].split(/,\s*(?=solo|solamente|unicamente|siempre|si\b|cuando|mientras|salvo|excepto)/)[0].split(' ') : []);
+        const aDonde = iF >= 0 && frasesEst[iF].match(/\b(?:pasa|pasar|queda|quedar|vuelve|volver|entra|entrar)\s+(?:a\s+estar\s+|al?\s+(?:estado\s+(?:de\s+)?)?|en\s+)(?:en\s+|de\s+)?([a-z]{4,})/);
+        const dest = aDonde && estados.find(x => mismaRaiz(aDonde[1], x.w));
+        if (dest) {
+          transiciones[mc.n] = dest.k; fraseDeT[mc.n] = iF;
+          const ori = estados.find(x => x !== dest && W.some(w => w.length >= 4 && !VACIAS.has(w) && mismaRaiz(w, x.w)));
+          if (ori) origenDe[mc.n] = ori.k;
+          continue;
+        }
         if (W.some(SALE)) { transiciones[mc.n] = '__inicial__'; fraseDeT[mc.n] = iF; continue; }
         const e = estados.find(x => W.some(w => w.length >= 3 && !VACIAS.has(w) && mismaRaiz(w, x.w)));
         if (e && (iF >= 0 || ws.length === 1 || /^(a|en|de|pasa|paso|poner|enviar|mandar|entra|entro|ir|va|queda|quedo|se|lo|la)$/.test(ws[0]))) { transiciones[mc.n] = e.k; fraseDeT[mc.n] = iF; }
@@ -940,15 +1113,38 @@
       const bw = palabrasDe(baseN).map(singular).join('|');
       const paraCargar = estados.find(e => new RegExp('\\b' + e.r + '[a-z]*\\s+para\\s+(?:la\\s+|el\\s+|las\\s+|los\\s+|ser\\s+)?(?:carga\\w*|subir|recib\\w*|guard\\w*|agreg\\w*|almacen\\w*|ingres\\w*|aloj\\w*|conten\\w*|' + bw + ')').test(tb));
       // volver al estado del principio exige estar en el que se sale: «salió de reparación» (en reparación), «de regreso» (de viaje)
-      const desde = {}, salidas = Object.keys(transiciones).filter(k => transiciones[k] === '__inicial__');
+      const desde = { ...origenDe }, salidas = Object.keys(transiciones).filter(k => transiciones[k] === '__inicial__');
       const deFrase = i => Object.keys(transiciones).find(k => fraseDeT[k] === i);
       for (const k of salidas) { const e = estados.find(x => x !== inicial && palabrasDe(k).concat(fraseDeT[k] >= 0 ? frasesEst[fraseDeT[k]].split(' ') : []).some(w => w.length >= 4 && mismaRaiz(w, x.w))); if (e) desde[k] = e.k; }
       // si no nombra de dónde sale: del estado del cambio anterior en la lista («Parte en tránsito, Llega a destino»)
       for (const k of salidas) if (!desde[k] && fraseDeT[k] > 0) { const ant = deFrase(fraseDeT[k] - 1); if (ant && transiciones[ant] !== '__inicial__' && transiciones[ant] !== (inicial && inicial.k)) desde[k] = transiciones[ant]; }
       for (const k of salidas) if (!desde[k]) { const libres = estados.filter(x => x !== inicial && !Object.values(desde).includes(x.k)); if (libres.length === 1) desde[k] = libres[0].k; }
       // volver al del principio sin ser una salida («Se cierra, Se abre»): desde el del cambio anterior
-      for (const k of Object.keys(transiciones)) if (inicial && transiciones[k] === inicial.k && fraseDeT[k] > 0 && !desde[k]) { const ant = deFrase(fraseDeT[k] - 1); if (ant && transiciones[ant] && transiciones[ant] !== '__inicial__' && transiciones[ant] !== inicial.k) desde[k] = transiciones[ant]; }
+      for (const k of Object.keys(transiciones)) if (inicial && transiciones[k] === inicial.k && fraseDeT[k] > 0 && !desde[k]) {
+        const prev = [];
+        for (let i = fraseDeT[k] - 1; i >= 0; i--) { const ant = deFrase(i); if (!ant || !transiciones[ant] || transiciones[ant] === '__inicial__' || transiciones[ant] === inicial.k) break; prev.unshift(transiciones[ant]); }
+        if (prev.length === 1) desde[k] = prev[0]; else if (prev.length > 1) desde[k] = [...new Set(prev)];
+      }
       for (const k of Object.keys(transiciones)) if (transiciones[k] === '__inicial__') transiciones[k] = inicial ? inicial.k : null;
+      const orden = estados.slice().sort((a, b) => a.pos - b.pos);
+      for (const k of Object.keys(transiciones)) {
+        const fr = fraseDeT[k] >= 0 ? frasesEst[fraseDeT[k]] : '';
+        const siEsta = fr.match(/\bsolo\s+si\s+(?:esta|se\s+encuentra|sigue)\s+(?:en\s+|de\s+)?([a-z]+)/);
+        const eS = siEsta && estados.find(x => mismaRaiz(siEsta[1], x.w));
+        if (eS) { desde[k] = eS.k; continue; }
+        const noFue = fr.match(/\bsolo\s+si\s+(?:todavia\s+|aun\s+)?no\s+(?:fue|esta|ha\s+sido|se\s+\w+)\s+([a-z]+)/);
+        const e = noFue && estados.find(x => mismaRaiz(noFue[1], x.w));
+        if (e) desde[k] = orden.slice(0, orden.indexOf(e)).filter(x => x.k !== transiciones[k]).map(x => x.k);
+      }
+      // el ciclo en orden («puede estar abierto, pagado, enviado o entregado» y «Se paga, Se envía, Se entrega»): cada cambio
+      // sale del estado de antes en esa lista
+      const porFrase = Object.keys(transiciones).filter(k => fraseDeT[k] >= 0).sort((a, b) => fraseDeT[a] - fraseDeT[b]);
+      if (!porFrase.some(k => inicial && transiciones[k] === inicial.k)) porFrase.forEach((k, j) => {
+        if (desde[k]) return;
+        const i = orden.findIndex(x => x.k === transiciones[k]);
+        const antes = j ? orden.findIndex(x => x.k === transiciones[porFrase[j - 1]]) : 0;
+        if (i > 0 && (j ? antes === i - 1 : i === 1 && orden[0] === inicial)) desde[k] = orden[i - 1].k;
+      });
       const attrEstado = [...col.attrsLeidos].find(a => /estado|situacion|condicion/.test(a)) || 'estado';
       return { quitarN, estados: estados.filter(e => e.k), inicial: inicial && inicial.k, transiciones, attrEstado, paraCargar: paraCargar ? paraCargar.k : null, desde, mismaRaiz };
     })();
@@ -957,25 +1153,41 @@
       // lo que mide cada carga (el método de la base: peso) y lo que suma el contenedor de eso (peso_cargas)
       const listaW = palabrasDe(listaN).map(singular);
       const esDeLista = w => listaW.includes(singular(w));
-      const medida = b => metodoCalc.find(m => palabrasDe(m).some(w => new RegExp('\\b' + w.slice(0, 4)).test(b))) || metodoCalc[0] || null;
+      const medidaExp = b => metodoCalc.find(m => palabrasDe(m).some(w => new RegExp('\\b' + w.slice(0, 4)).test(b))) || null;
+      const medida = b => medidaExp(b) || metodoCalc[0] || null;
       for (const mc of metCol) {
         const ws = palabrasDe(mc.n), b = bloqueDe(mc.n);
         if (mc.n === cont.quitarN) mc.especial = 'quitar';
         else if (cont.transiciones[mc.n]) { mc.especial = 'estado'; mc.estado = cont.transiciones[mc.n]; mc.desde = cont.desde[mc.n] || null; }
         else if (/^(esta|es)$/.test(ws[0]) && ws.length === 2 && cont.estados.some(e => mismaRaizE(ws[1], e))) { mc.especial = 'condicion'; mc.conds = [{ t: 'estado', k: cont.estados.find(e => mismaRaizE(ws[1], e)).k }]; }
+        else if ((ws.length === 1 && ws[0] === 'total' || /^(recaudacion|facturacion|ingresos?|ganancias?|monto|importe|cobrado|recaudado|facturado)$/.test(ws[0]) && ws.slice(1).every(w => VACIAS.has(w) || esDeLista(w) || /^total$/.test(w))) && metodoCalc.length) {
+          const it = metodoCalc.find(m => PLATA.test(m)) || metodoCalc[0]; mc.especial = 'suma'; mc.item = it; mc.expr = MET(it);
+        }
         else if (/^(cantidad|cant|numero|total)$/.test(ws[0]) && ws.slice(1).every(w => VACIAS.has(w) || esDeLista(w))) mc.especial = 'cuenta';
         else if (metodoCalc.includes(ws[0]) && ws.slice(1).every(w => VACIAS.has(w) || esDeLista(w) || /^total$/.test(w))) { mc.especial = 'suma'; mc.item = ws[0]; mc.expr = MET(ws[0]); }
         else if (ws.some(esDeLista) && ws.some(w => /^(orden|ordenad|listado|lista|detalle|texto|str|mostrar|imprimir|contenid)/.test(w))) mc.especial = 'listado';
-        else if (/^(listo|lista|puede|esta|es|tiene|hay|lleno|llena|vacio|vacia|completo|completa)$/.test(ws[0])) {
+        // «Vaciar el pedido (quitar todos los productos), solo si está abierto»
+        else if (/^(vaciar|limpiar)$/.test(ws[0]) || /^(quitar|sacar|eliminar|borrar)$/.test(ws[0]) && /^tod[oa]s$/.test(ws[1] || '')) {
+          mc.especial = 'vaciar';
+          const ce = b.match(/\b(?:solo|unicamente|solamente|siempre\s+que|mientras)\b[^.]*?\b(?:esta|este|se\s+encuentr[ae])\b[^.]*/);
+          mc.estados = ce ? cont.estados.filter(e => new RegExp('\\b' + e.r).test(ce[0])).map(e => e.k) : [];
+        }
+        // «Conocer el producto más caro del pedido», «la carga más pesada»: el elemento que más tiene
+        else if (/\bmas\s+(car[oa]|barat[oa]|pesad[oa]|livian[oa]|grande|chic[oa]|larg[oa]|cort[oa])|\b(?:mayor|menor)\s+(?:precio|peso|importe|valor|costo)/.test(b) && ws.some(esDeLista)) {
+          mc.especial = /\bmas\s+(barat|livian|chic|cort)|\bmenor\b/.test(b) ? 'min' : 'max';
+          mc.item = /\b(pesad|livian|peso)/.test(b) ? (metodoCalc.find(m => /peso/.test(m)) || medida(b)) : (metodoCalc.find(m => PLATA.test(m)) || metodoCalc[0]);
+        }
+        else if (/^(listo|lista|puede|esta|es|tiene|hay|lleno|llena|vacio|vacia|completo|completa)$/.test(ws[0]) || esPregunta(b)) {
           mc.especial = 'condicion';
           const conds = [];
           for (const e of cont.estados) if (new RegExp('\\b' + e.r).test(b) && !/\bestado\b/.test(e.k.toLowerCase())) conds.push({ t: 'estado', k: e.k, neg: new RegExp('\\bno\\s+(?:este|esta|se\\s+encuentre)?\\s*(?:en\\s+|de\\s+)?' + e.r).test(b) });
-          for (const m of b.matchAll(/(al\s+menos|como\s+minimo|igual\s+o\s+mayor|mayor\s+o\s+igual|mas\s+de|mayor\s+(?:a|que)|supera\w*|menos\s+de|menor\s+(?:a|que)|como\s+maximo|hasta)\s+(?:a\s+|al\s+|del?\s+|un\s+|el\s+)?(\d+(?:[.,]\d+)?)\s*(%|por\s*ciento)?(?:\s+(?:de|del)\s+(?:su|sus|la|el|los|las)?\s*([a-z ]+?))?(?=[.,;]|$|\s+y\s)/g)) {
+          for (const m of b.matchAll(/(al\s+menos|como\s+minimo|igual\s+o\s+mayor|mayor\s+o\s+igual|mas\s+de|mayor\s+(?:a|que)|supera\w*|menos\s+de|menor\s+(?:a|que)|como\s+maximo|hasta)\s+(?:a\s+|al\s+|del?\s+|un\s+|el\s+|los\s+|las\s+)?\$?\s*(\d+(?:[.,]\d{3})*(?:[.,]\d+)?)\s*(%|por\s*ciento)?(?:\s+(?:de|del)\s+(?:su|sus|la|el|los|las)?\s*([a-z ]+?))?(?=[.,;]|$|\s+y\s)/g)) {
             const op = /al\s+menos|como\s+minimo|igual\s+o\s+mayor|mayor\s+o\s+igual/.test(m[1]) ? '>=' : /mas\s+de|mayor|supera/.test(m[1]) ? '>' : /como\s+maximo|hasta/.test(m[1]) ? '<=' : '<';
             const antes = b.slice(Math.max(0, m.index - 80), m.index);
             const campo = m[4] ? campoDe(m[4], colectorN, ['int', 'float']) : null;
             const porCant = !m[3] && /\bcantidad\b|\bcuant/.test(antes) || (!m[3] && !campo && listaW.some(w => new RegExp('\\b' + w).test(b.slice(m.index, m.index + 60))));
-            conds.push({ t: 'umbral', op, v: num(m[2]), pct: !!m[3], campo: campo && campo.n, item: porCant ? null : medida(antes) });
+            const mide = medidaExp(antes.split(/\bque\s+es\b|\bcuando\b/).pop()) || (/\b(?:total|importe|monto|precio|costo|valor|peso|recaud\w*|gast\w*)\b/.test(antes.split(/\bque\s+es\b|\bcuando\b/).pop()) ? metodoCalc.find(x => PLATA.test(x)) || metodoCalc[0] : null);
+            conds.push({ t: 'umbral', op, v: num(m[2]), pct: !!m[3], campo: campo && campo.n, item: porCant || !mide && (m[3] || campo) ? null : mide || medida(antes) });
           }
           mc.conds = conds;
         }
@@ -987,11 +1199,18 @@
       cont.agregar = { tipo: true };
       const lim = bAg.match(/(?:no|nunca|jamas)\s+(?:se\s+)?(?:puede|debe|pueda|deba|podra|permite)[^.]*?\b(satur|super|exced|sobrepas|pasar|mas)\w*[^.]*/);
       if (lim) {
+        lim[0] = (bAg.slice(0, lim.index).split(/[.;]\s*/).pop() + ' ' + lim[0]).trim();
         const c = campoDe(lim[0], colectorN, ['int', 'float']);
-        const item = medida(lim[0]);
+        // (si no nombra qué se mide ni las cosas que se cuentan, es lo que mide cada una: «no se puede superar la capacidad máxima» → el peso)
+        const sinDato = c ? lim[0].replace(new RegExp('\\b' + palabrasDe(c.n).join('\\s+'), 'g'), ' ') : lim[0];
+        const porCant = !medidaExp(lim[0]) && (listaW.some(w => new RegExp('\\b' + w.slice(0, 5)).test(sinDato)) || /\bcantidad\b/.test(sinDato));
+        const item = porCant ? null : medidaExp(lim[0]) || (/\b(?:total|importe|monto|costo|precio|valor|gasto|plata)\b/.test(lim[0]) ? metodoCalc.find(m => PLATA.test(m)) || metodoCalc[0] : null) || medida(lim[0]);
         const fr = palabrasDe(c ? c.n : '').join(' ');
-        if (c && item) cont.agregar.limite = { campo: c.n, item, suma: (metCol.find(mc => mc.especial === 'suma' && mc.item === item) || {}).n || null, etiqueta: (/a$/.test(palabrasDe(c.n)[0]) ? 'la ' : 'el ') + delTexto(fr) };
+        if (c && porCant) cont.agregar.limite = { campo: c.n, item: null, porCant: true, etiqueta: (/a$/.test(palabrasDe(c.n)[0]) ? 'la ' : 'el ') + delTexto(fr) };
+        else if (c && item) cont.agregar.limite = { campo: c.n, item, suma: (metCol.find(mc => mc.especial === 'suma' && mc.item === item) || {}).n || null, etiqueta: (/a$/.test(palabrasDe(c.n)[0]) ? 'la ' : 'el ') + delTexto(fr) };
       }
+      const condEst = bAg.match(/\b(?:solo|unicamente|solamente|siempre\s+que|mientras)\b[^.]*?\b(?:esta|este|se\s+encuentr[ae]|sea)\b[^.]*/);
+      if (condEst && !cont.paraCargar) cont.agregar.estados = cont.estados.filter(e => new RegExp('\\b' + e.r).test(condEst[0])).map(e => e.k);
       // bajar: «siempre que el camión se encuentre disponible … y que la carga se encuentre presente dentro de él»
       if (cont.quitarN) {
         const bq = bloqueDe(cont.quitarN);
@@ -1041,6 +1260,8 @@
         else if (c) filtro.push({ t: 'cmp', op, e: C(c.n), v });
       }
       filtro.push(...igualdades(fd, s));
+      // «de una sola noche», «de un solo día»: igual a 1
+      for (const m of fd.matchAll(/\bde\s+(?:un|una)\s+sol[oa]\s+([a-z]+)/g)) { const c = campoDe(m[1], s || subsN[0], ['int', 'float']); if (c) filtro.push({ t: 'igual', n: c.n, v: 1 }); }
       for (const c of todosCampos(s || subsN[0]).filter(c => c.tipo === 'bool')) {
         const ws = palabrasDe(c.n).filter(w => !VACIAS.has(w) && w.length >= 4);
         const m = ws.length && fd.match(new RegExp('(\\bno\\s+(?:son\\s+|es\\s+|sean\\s+|esten\\s+|tienen\\s+|tengan\\s+)?)?\\b' + ws.map(w => singular(w).slice(0, 6)).join('[a-z]*\\s+') + '[a-z]*'));
@@ -1098,7 +1319,7 @@
         const k = ks[0] || '';
         let aux = null, met = null;
         for (const kk of ks) { aux = auxiliares.find(a => palabrasDe(a.n).some(w => kk.includes(w.slice(0, 6)) || w.startsWith(kk.slice(0, 6)))); if (aux) break; }
-        if (!aux) for (const kk of ks) { met = metodoCalc.find(mm => palabrasDe(mm).some(w => w.length > 3 && (kk.split(' ').some(x => x === w || singular(x) === singular(w)) || singular(kk).startsWith(singular(w).slice(0, 5))))) || (/definitivo|final|a\s+cobrar|calculad/.test(kk) && metodoCalc.length === 1 ? metodoCalc[0] : null); if (met) break; }
+        if (!aux) for (const kk of ks) { met = metodoCalc.find(mm => palabrasDe(mm).some(w => w.length > 3 && (kk.split(' ').some(x => x === w || mismaPal(x, w)) || singular(kk).startsWith(singular(w).slice(0, 5))))) || (/definitivo|final|a\s+cobrar|calculad/.test(kk) && metodoCalc.length === 1 ? metodoCalc[0] : null); if (met) break; }
         const c = !aux && !met ? campoDe(k, s || subsN[0], ['int', 'float']) : null;
         mc.clave = aux ? MET(aux.n) : met ? MET(met) : c ? C(c.n) : null;
         // «el cliente que más paga / consume / pesa»: el verbo dice qué se compara
@@ -1109,8 +1330,8 @@
         }
         // el adjetivo dice qué se compara: caro/barato/costoso/económico → lo que se paga; pesado/liviano → el peso
         if (!mc.clave) {
-          const adj = (f.match(/\bmas\s+(caro|barato|costos[oa]|economic[oa]|pesad[oa]|livian[oa])/) || [])[1] || '';
-          if (/caro|barat|costos|economic/.test(adj) && metodoCalc[0]) mc.clave = MET(calcDe('importe') || metodoCalc[0]);
+          const adj = (f.match(/\bmas\s+(car[oa]|barat[oa]|costos[oa]|economic[oa]|pesad[oa]|livian[oa])/) || [])[1] || '';
+          if (/^car|barat|costos|economic/.test(adj) && metodoCalc[0]) mc.clave = MET(calcDe('importe') || metodoCalc[0]);
           else if (/pesad|livian/.test(adj)) { const cp = campoDe('peso', s || subsN[0], ['int', 'float']); if (cp) mc.clave = C(cp.n); }
         }
         // qué devuelve: un dato («nombre del propietario»), dos («la fecha y el nombre del operario») o el objeto
@@ -1126,13 +1347,15 @@
       const mp = bajo(mc.pedido.titulo).match(/^(?:(?:el|la)\s+)?([a-z]+)\s+(?:con|de)\s+(mayor|menor|mas|menos)\s+(cantidad\s+de\s+[a-z ]+|[a-z ]+)$/)
         || bajo(mc.pedido.titulo).match(/^(?:(?:el|la)\s+)?([a-z]+)\s+(?:a\s+(?:la|el)\s+que\s+|al\s+que\s+|que\s+|donde\s+|en\s+(?:la|el)\s+que\s+)(?:[a-z]+\s+){0,3}?(mas|menos)\s+([a-z]+)(?:\s+[a-z]+){0,3}$/);
       const cmp = mp && campoDe(mp[1], subsN[0], ['str']);
-      if (cmp && formasDe(cmp.n).concat(palabrasDe(cmp.n)).some(w => w === mp[1] || singular(w) === singular(mp[1]))) {
+      if (cmp && formasDe(cmp.n).concat(palabrasDe(cmp.n)).some(w => w === mp[1] || mismaPal(w, mp[1]))) {
         mc.tipo = /mayor|mas/.test(mp[2]) ? 'maxpor' : 'minpor'; mc.clave = cmp; mc.devuelve = null; mc.soloValor = false; mc.decimales = false;
         mc.valorIR = /^cantidad/.test(mp[3]) || nombraItems(mp[3]) ? null : queCuenta(mp[3], s) || (metodoCalc[0] ? MET(metodoCalc[0]) : null);
       }
       if (/\bporcentaje\b/.test(bajo(mc.pedido.titulo))) mc.tipo = 'porcentaje';
       const pregunta = bajo(mc.pedido.todo || '').match(/^(?:[-*•]|\d+[.)])?\s*(?:informar|informe|determinar|determine|indicar|indique|verificar|verifique|mostrar|muestre)\s+si\s+(.*)$/);
-      if (pregunta && /^(?:existe|hay)\b|\b(?:existe|hay)\s+(?:algun|alguna|al\s+menos)/.test(pregunta[1])) { mc.tipo = 'existe'; mc.soloValor = false; mc.decimales = false; }
+      const tit0 = bajo(mc.pedido.titulo), siDesc = bajo(mc.pedido.desc || '').match(/^(?:indica|informa|informe|devuelve|retorna|dice|determina|verifica|muestra)\s+si\s+(?!no\b)(.*)$/);
+      if (pregunta && /^(?:existe|hay)\b|\b(?:existe|hay)\s+(?:algun|alguna|al\s+menos)/.test(pregunta[1]) || /^(?:si\s+)?(?:hay|existen?)\b/.test(tit0)
+        || siDesc && /\b(?:al\s+menos\s+un[oa]?|algun[oa]?|existe|hay)\b/.test(siDesc[1])) { mc.tipo = 'existe'; mc.soloValor = false; mc.decimales = false; }
       else if (pregunta && /^tod[oa]s\b/.test(pregunta[1])) { mc.tipo = 'todos'; mc.soloValor = false; mc.decimales = false; }
       if (/\b(?:diferentes|distint[oa]s|sin\s+repetir\w*|unic[oa]s)\b/.test(f)) {
         const t = bajo(mc.pedido.titulo).replace(/\b(?:cantidad|cuant[oa]s|de|las|los|la|el|diferentes|distint[oa]s|existentes|sin|repetir\w*|unic[oa]s)\b/g, ' ');
@@ -1200,7 +1423,7 @@
     const singularTexto = w => /[bcdfgkpt][lr]es$/.test(w) ? w.slice(0, -1) : /ciones$/.test(w) ? w.slice(0, -2) : /[lnrd]es$/.test(w) ? w.slice(0, -2) : /s$/.test(w) ? w.slice(0, -1) : w;
     const mostrarCada = pedPoli ? (et => /\bde\s+cada\b/.test(et) ? et : `${et || 'Importe'} de cada ${singularTexto(listaN.replace(/_/g, ' ').split(' ')[0])}`)(capital(bajo(pedPoli.titulo).replace(/\s*\([^)]*\)/g, '').replace(/\s*(?:mediante|aplicando|usando|con|por)\s+(?:el\s+)?polimorfismo/, '').replace(/\s*segun\s+(?:su|el)\s+tipo/, '').replace(/[."]/g, '').trim())) : null;
     const encapsular = Object.values(T.clases).some(c => c.attrsEscritos && c.attrsEscritos.size) || /encapsul|privad[oa]s?\b|getter|setter|@property|propiedades/.test(tb);
-    const modelo = { encapsular, contenedor: cont, baseN, subsN, componentes, campos, comunes, metodosEnt, auxiliares, colectorN: nColectorFinal, listaN, agregarN, metCol, strDe: {}, tipoDeSub, etiquetasTipo, sep, conEncabezado, csvPrincipal, csvs, unArchivo, modDe, textoCsv: csvT, mostrarCada,
+    const modelo = { encapsular, contenedor: cont, baseN, subsN, componentes, campos, comunes, metodosEnt, auxiliares, colectorN: nColectorFinal, listaN, agregarN, metCol, strDe: {}, tipoDeSub, etiquetasTipo, colTipo, sep, conEncabezado, csvPrincipal, csvs, unArchivo, modDe, textoCsv: csvT, mostrarCada,
       etiquetas, validaciones, strPartes, mainUsa: Object.fromEntries(Object.entries(T.mainUsa).map(([f, us]) => [f, Math.max(0, ...us.map(u => u.args.length))])), variosCsv, csvDe, infoCsv, carpeta,
       llamadasCol: col ? Object.fromEntries(Object.entries(col.metodos).map(([m, x]) => [m, x.llamadas[0] ? x.llamadas[0].args.map(TestLee.texto) : []])) : {} };
     const elegido = {};   // sub.metodo → IR
@@ -1381,16 +1604,33 @@
     const comprobacion = comprobar();
     if (comprobacion.total && comprobacion.ok < comprobacion.total) avisos.push(`El modelo no cumple ${comprobacion.total - comprobacion.ok} de las ${comprobacion.total} comprobaciones del test: revisá esos métodos.`);
     modelo.elegido = elegido;
+    // sin test, si en el contenedor de ejemplo algo no entraría nunca, su máximo sale de los datos: lo que pesan (o cuestan)
+    // todas las cosas del CSV, repartido entre los contenedores y redondeado (así el ejemplo reparte de verdad)
+    if (ejemploAuto && cont && cont.agregar && cont.agregar.limite && !cont.agregar.limite.porCant) {
+      const armar = (sub, d) => ({ k: 'obj', clase: sub, attrs: {}, args: campos[sub].map(c => { const x = (d[c.col] || '').trim();
+        return c.tipo === 'int' ? { k: 'num', v: parseInt(x, 10) } : c.tipo === 'float' ? { k: 'num', v: parseFloat(x), real: true } : c.tipo === 'bool' ? { k: 'bool', v: /^(true|1|si|sí|s|verdadero)$/i.test(x) } : { k: 'str', v: x }; }) });
+      const objs = [];
+      if (Object.keys(csvDe).length) { for (const sub of subsN) if (csvDe[sub]) for (const d of infoCsv[csvDe[sub]].filas) objs.push(armar(sub, d)); }
+      else for (const d of filas) { const sub = Object.keys(tipoDeSub).length ? tipoDeSub[(d[colTipo] || '').trim()] : subsN.length === 1 ? subsN[0] : null; if (sub) objs.push(armar(sub, d)); }
+      const vals = objs.map(o => { try { return llamarMet(o, cont.agregar.limite.item); } catch (e) { return null; } }).filter(v => typeof v === 'number' && isFinite(v) && v > 0);
+      const j = (campos[colectorN] || []).findIndex(c => c.n === cont.agregar.limite.campo);
+      // (solo si el de ejemplo no sirve: algo no entraría nunca)
+      const ej0 = cont.ejemplo[j] && cont.ejemplo[j].k === 'num' ? cont.ejemplo[j].v : 0;
+      if (vals.length && j >= 0 && Math.max(...vals) > ej0) {
+        const tot = vals.reduce((a, b) => a + b, 0) / (cont.cuantos || 3), p = 10 ** Math.floor(Math.log10(tot));
+        cont.ejemplo = cont.ejemplo.slice(); cont.ejemplo[j] = { k: 'num', v: Math.max(Math.ceil(tot / p) * p, Math.ceil(Math.max(...vals))), real: true };
+      }
+    }
     // Lo que muestra el main con el CSV, calculado acá (sin Python): así se ve también lo que el test no prueba
     // (lo marcado «sinTest» sale solo del enunciado). Con varios CSV o clases adentro de otras, no se calcula
     const resultados = (() => {
       try {
-        if (!nColectorFinal || variosCsv || (componentes || []).length || !csvT || !subsN.length) return null;
+        if (!nColectorFinal || variosCsv || cont || (componentes || []).length || !csvT || !subsN.length) return null;
         const filas = csvT.split('\n').filter(l => l.trim());
         if (conEncabezado) filas.shift();
         const codigos = Object.keys(tipoDeSub), objs = [];
         for (const l of filas) {
-          const d = l.split(sep), sub = codigos.length ? tipoDeSub[(d[0] || '').trim()] : subsN.length === 1 ? subsN[0] : null;
+          const d = l.split(sep), sub = codigos.length ? tipoDeSub[(d[colTipo] || '').trim()] : subsN.length === 1 ? subsN[0] : null;
           if (!sub) continue;
           const args = campos[sub].map(c => { const x = (d[c.col] || '').trim();
             return c.tipo === 'int' ? { k: 'num', v: parseInt(x, 10) } : c.tipo === 'float' ? { k: 'num', v: parseFloat(x), real: true } : c.tipo === 'bool' ? { k: 'bool', v: /^(true|1|si|s\u00ed|s|verdadero)$/i.test(x) } : { k: 'str', v: x }; });
@@ -1591,7 +1831,11 @@
       ls.push('', `    def ${M.agregarN}(self, ${x}):`);
       ls.push(`        if not isinstance(${x}, ${M.baseN}):`, `            raise TypeError("Solo se puede ${palabrasDe(M.agregarN)[0]} ${K.base}")`);
       if (K.paraCargar) ls.push(`        if self.${K.attrEstado} != ${est(K.paraCargar)}:`, `            raise ValueError("Para ${palabrasDe(M.agregarN)[0]} ${K.base}, ${K.colector} tiene que estar ${K.labels[K.paraCargar]}")`);
-      if (K.agregar.limite) {
+      else if ((K.agregar.estados || []).length) ls.push(`        if ${K.agregar.estados.map(k => `self.${K.attrEstado} != ${est(k)}`).join(' and ')}:`, `            raise ValueError("Para ${palabrasDe(M.agregarN)[0]} ${K.base}, ${K.colector} tiene que estar ${K.agregar.estados.map(k => K.labels[k]).join(' o ')}")`);
+      if (K.agregar.limite && K.agregar.limite.porCant) {
+        const l = K.agregar.limite;
+        ls.push(`        if len(self.${L}) >= self.${l.campo}:`, `            raise ValueError("No se pueden ${palabrasDe(M.agregarN)[0]} más ${palabrasDe(L).join(' ')} que ${palabrasDe(l.campo).join(' ')}")`);
+      } else if (K.agregar.limite) {
         const l = K.agregar.limite;
         ls.push(`        if ${sumaDe(l.item)} + ${x}.${l.item}() > self.${l.campo}:`, `            raise ValueError("No se puede superar ${l.etiqueta || palabrasDe(l.campo).join(' ')}")`);
       }
@@ -1607,10 +1851,16 @@
         if (!mc.especial) { ls.push('', `    def ${mc.n}(self):`, '        return None  # no encontré en el enunciado qué hace: completalo'); continue; }
         ls.push('', `    def ${mc.n}(self):`);
         if (mc.especial === 'estado') {
-          if (mc.desde) ls.push(`        if self.${K.attrEstado} != ${est(mc.desde)}:`, `            raise ValueError("${capital(K.colector)} no está ${K.labels[mc.desde]}")`);
+          if (Array.isArray(mc.desde) && mc.desde.length) ls.push(`        if self.${K.attrEstado} not in (${mc.desde.map(est).join(', ')}${mc.desde.length === 1 ? ',' : ''}):`, `            raise ValueError("${capital(K.colector)} tiene que estar ${mc.desde.map(k => K.labels[k]).join(' o ')}")`);
+          else if (mc.desde && !Array.isArray(mc.desde)) ls.push(`        if self.${K.attrEstado} != ${est(mc.desde)}:`, `            raise ValueError("${capital(K.colector)} no está ${K.labels[mc.desde]}")`);
           ls.push(`        self.${E} = ${est(mc.estado)}`);
         }
         else if (mc.especial === 'cuenta') ls.push(`        return len(self.${L})`);
+        else if (mc.especial === 'vaciar') {
+          if ((mc.estados || []).length) ls.push(`        if ${mc.estados.map(k => `self.${K.attrEstado} != ${est(k)}`).join(' and ')}:`, `            raise ValueError("Para ${palabrasDe(mc.n)[0]} ${K.colector}, tiene que estar ${mc.estados.map(k => K.labels[k]).join(' o ')}")`);
+          ls.push(`        self.${LL}.clear()`);
+        }
+        else if (mc.especial === 'max' || mc.especial === 'min') ls.push(`        if not self.${L}:`, '            return None', `        return ${mc.especial}(self.${L}, key=lambda ${v}: ${v}.${mc.item}())`);
         else if (mc.especial === 'suma') ls.push(`        return sum(${v}.${mc.item}() for ${v} in self.${L})`);
         else if (mc.especial === 'listado') ls.push(`        return "\\n".join(str(${v}) for ${v} in self.${L})`);
         else if (mc.especial === 'condicion') {
@@ -1620,10 +1870,11 @@
         }
       }
       // cómo se muestra: sus datos, el estado y lo que lleva
-      const sm = M.metCol.find(mc => mc.especial === 'suma'), tope = K.agregar.limite && K.agregar.limite.campo;
-      const id = datos.find(c => c.tipo === 'str');
-      const f = [id ? `${C0} {self.${id.n}}` : C0].concat(K.inicial ? [`{self.${K.attrEstado}}`] : [], [`${palabrasDe(L).join(' ')}: {len(self.${L})}`],
-        sm ? [`${palabrasDe(sm.item).join(' ')}: {self.${sm.n}():.2f}${tope ? ` de {self.${tope}:.2f}` : ''}`] : []);
+      const sm = M.metCol.find(mc => mc.especial === 'suma'), lim = K.agregar.limite, tope = lim && !lim.porCant && lim.campo;
+      const id = datos.find(c => c.tipo === 'int' && /^(numero|codigo|id|nro)/.test(c.n)) || datos.find(c => c.tipo === 'str');
+      const etSuma = sm && (palabrasDe(sm.n)[0] === palabrasDe(sm.item)[0] ? palabrasDe(sm.item) : palabrasDe(sm.n)).join(' ');
+      const f = [id ? `${C0} {self.${id.n}}` : C0].concat(K.inicial ? [`{self.${K.attrEstado}}`] : [], [`${palabrasDe(L).join(' ')}: {len(self.${L})}${lim && lim.porCant ? ` de {self.${lim.campo}}` : ''}`],
+        sm ? [`${etSuma}: {self.${sm.n}():.2f}${tope ? ` de {self.${tope}:.2f}` : ''}`] : []);
       ls.push('', '    def __str__(self):', `        return f"${f.join(' - ')}"`);
       return ls.join('\n');
     };
@@ -1695,11 +1946,11 @@
     lee.push('        for linea in archivo:', '            if not linea.strip():', '                continue', `            datos = linea.strip().split("${M.sep}")`);
     const tipos = Object.entries(M.tipoDeSub);
     const todosConCodigo = M.subsN.every(n => Object.values(M.tipoDeSub).includes(n));
-    if (tipos.length > 1) lee.push('            tipo = datos[0].strip()');
+    if (tipos.length > 1) lee.push(`            tipo = datos[${M.colTipo || 0}].strip()`);
     tipos.forEach(([k, sub], i) => {
       const args = M.campos[sub].map(c => conv(c, `datos[${c.col}]`));
       const ultimo = i === tipos.length - 1 && i > 0, sinCond = ultimo && !todosConCodigo;
-      const cond = tipos.length > 1 ? `tipo == "${k}"` : `datos[0].strip() == "${k}"`;
+      const cond = tipos.length > 1 ? `tipo == "${k}"` : `datos[${M.colTipo || 0}].strip() == "${k}"`;
       lee.push(`            ${i === 0 ? 'if' : sinCond ? 'else' : 'elif'}${sinCond ? '' : ' ' + cond}:`, `                ${snake(M.colectorN)}.${M.agregarN}(${sub}(${args.join(', ')}))`);
     });
     if (!tipos.length && M.subsN.length) lee.push(`            ${snake(M.colectorN)}.${M.agregarN}(${M.subsN[0]}(${M.campos[M.subsN[0]].map(c => conv(c, `datos[${c.col}]`)).join(', ')}))`);
@@ -1708,13 +1959,7 @@
     // el punto de polimorfismo: cada objeto con su importe (su __str__)
     if (M.mostrarCada) { const v = snake(M.baseN)[0]; main.push(`    print("${M.mostrarCada}:")`, `    for ${v} in ${snake(M.colectorN)}.${M.listaN}:`, `        print(${v})`); }
     main.push(`    print("Cantidad de ${M.listaN.replace(/_/g, ' ')}:", len(${snake(M.colectorN)}.${M.listaN}))`);
-    for (const mc of M.metCol) {
-      const tit = capital(nombreLegible(mc.pedido && mc.pedido.titulo ? sinTildes(mc.pedido.titulo) : mc.n)).replace(/"/g, '');
-      const llamada = `${snake(M.colectorN)}.${mc.n}()`;
-      // las sumas y los promedios, con 2 decimales (multiplicar por 1.15 deja restos como 2256160.0000000005)
-      if (mc.tipo === 'lista' && !(mc.params || []).length) { const v = snake(M.baseN)[0]; main.push(`    print("${tit}:")`, `    for ${v} in ${llamada}:`, `        print(${v})`); continue; }
-      main.push((['suma', 'promedio', 'porcentaje'].includes(mc.tipo) || mc.decimales) && !(mc.params || []).length ? `    print(f"${tit}: {${llamada}:.2f}")` : `    print("${tit}:", ${llamada})`);
-    }
+    for (const mc of M.metCol) main.push(...lineasMain(M, mc, snake(M.colectorN)));
     main.push('', '', 'if __name__ == "__main__":', '    main()');
     // armar los archivos: uno solo (si el test importa todo de un módulo) o uno por clase
     const orden = [M.baseN, ...M.subsN, ...(M.componentes || []), M.colectorN];
@@ -1740,7 +1985,7 @@
     }
     // el main va en el mismo archivo si es uno solo; si no, en main.py
     const usa = [...new Set([M.colectorN, ...M.subsN])];
-    if (M.variosCsv || Object.keys(M.mainUsa || {}).length) { archivos['main.py'] = mainConFunciones(M, modulo); return archivos; }
+    if (M.variosCsv || M.contenedor || Object.keys(M.mainUsa || {}).length) { archivos['main.py'] = mainConFunciones(M, modulo); return archivos; }
     const conOs = M.carpeta ? 'import os\n\n' : '';
     if (M.unArchivo) archivos[M.unArchivo + '.py'] = archivos[M.unArchivo + '.py'].replace(/\n$/, '') + '\n\n\n' + lee.join('\n') + '\n\n\n' + main.join('\n') + '\n';
     else archivos['main.py'] = conOs + usa.map(n => `from ${modulo(n)} import ${n}`).sort().join('\n') + '\n\n\n' + lee.join('\n') + '\n\n\n' + main.join('\n') + '\n';
@@ -1748,8 +1993,16 @@
   }
 
   // ───────── El main con una función por cosa que se carga (lo que pide el test o, si no, lo que hace falta)
+  // cómo muestra el main un pedido: el título sin tildes, las sumas y los promedios con 2 decimales (multiplicar por 1.15
+  // deja restos como 2256160.0000000005) y una lista, renglón por renglón
+  function lineasMain(M, mc, vc, args = '') {
+    const tit = capital((mc.pedido && mc.pedido.titulo ? sinTildes(mc.pedido.titulo) : mc.n).replace(/_/g, ' ')).replace(/"/g, '');
+    const llamada = `${vc}.${mc.n}(${args})`, ej = args ? '   # valores de ejemplo' : '';
+    if (mc.tipo === 'lista' && !(mc.params || []).length) { const v = snake(M.baseN)[0]; return [`    print("${tit}:")`, `    for ${v} in ${llamada}:`, `        print(${v})`]; }
+    return [((['suma', 'promedio', 'porcentaje'].includes(mc.tipo) || mc.decimales) && !(mc.params || []).length ? `    print(f"${tit}: {${llamada}:.2f}")` : `    print("${tit}:", ${llamada})`) + ej];
+  }
   function mainConFunciones(M, modulo) {
-    const mismo = (a, b) => a === b || a === b + 's' || b === a + 's' || a === plural(b) || b === plural(a) || singular(a) === singular(b);
+    const mismo = (a, b) => a === b || a === b + 's' || b === a + 's' || a === plural(b) || b === plural(a) || mismaPal(a, b);
     const igualNombre = (ws, n) => { const cw = palabrasDe(n); return ws.length === cw.length && ws.every((w, i) => mismo(w, cw[i])); };
     const fns = Object.keys(M.mainUsa || {});
     const resto = f => palabrasDe(f.replace(/^(cargar|leer|crear|armar|obtener|get|load)_?/i, ''));
@@ -1781,7 +2034,7 @@
     for (const n of clases.concat([M.colectorN])) (imp[modulo(n)] || (imp[modulo(n)] = [])).push(n);
     ls.push(...Object.keys(imp).sort().map(m => `from ${m} import ${imp[m].sort().join(', ')}`), '');
     ls.push(M.carpeta ? `CARPETA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "${M.carpeta}")` : 'CARPETA = os.path.dirname(os.path.abspath(__file__))', '', '');
-    if (fns.includes(fnBool) || clases.some(n => (M.campos[n] || []).some(c => c.tipo === 'bool'))) ls.push(`def ${fnBool}(texto):`, '    return str(texto).strip().lower() in ("true", "1", "si", "sí", "verdadero")', '', '');
+    if (fns.includes(fnBool) || clases.some(n => (M.campos[n] || []).some(c => c.tipo === 'bool'))) ls.push(`def ${fnBool}(texto):`, '    return str(texto).strip().lower() in ("true", "1", "si", "sí", "s", "verdadero")', '', '');
     ls.push('def leer_filas(nombre, separador=",", con_titulos=True):', '    with open(os.path.join(CARPETA, nombre), encoding="utf-8") as archivo:', '        filas = [linea.strip().split(separador) for linea in archivo if linea.strip()]', '    return filas[1:] if con_titulos else filas', '', '');
     const cargables = clases.filter(n => info(n));
     const orden = (M.componentes || []).filter(n => info(n)).concat(M.subsN.filter(n => info(n)));
@@ -1798,7 +2051,7 @@
         ls.push(`    ${var_(n)} = {}`, `    for datos in ${lee}:`, `        ${var_(n)}[${k}] = ${obj}`, `    return ${var_(n)}`, '', '');
       } else ls.push(`    ${var_(n)} = []`, `    for datos in ${lee}:`, `        ${var_(n)}.append(${obj})`, `    return ${var_(n)}`, '', '');
     }
-    if (M.contenedor) return ls.concat(mainContenedor(M, fns, resto, igualNombre, fnDe)).join('\n');
+    if (M.contenedor) return ls.concat(mainContenedor(M, fns, resto, igualNombre, fnDe, conv)).join('\n');
     // el colector: con sus datos (de ejemplo: el nombre de la clase) y todo lo cargado
     const vc = snake(M.colectorN), datosCol = M.campos[M.colectorN] || [];
     ls.push(`def ${fnCol}():`, `    ${vc} = ${M.colectorN}(${datosCol.map(c => c.tipo === 'str' ? JSON.stringify(M.colectorN) : c.tipo === 'bool' ? 'False' : '0').join(', ')})`);
@@ -1809,27 +2062,34 @@
     // lo que la función principal muestra: los métodos pedidos (los que reciben valores, con los del test, de ejemplo)
     ls.push('def main():', `    ${vc} = ${fnCol}()`, `    print("Cantidad de ${palabrasDe(M.listaN).join(' ')}:", len(${vc}.${M.listaN}))`);
     for (const mc of M.metCol) {
-      if (mc.tipo === 'lista') continue;
       const ej = (M.llamadasCol || {})[mc.n] || [];
-      const args = (mc.params || []).map((x, i) => ej[i] || '0').join(', ');
-      ls.push(`    print("${capital(bajo(mc.pedido && mc.pedido.titulo ? mc.pedido.titulo : mc.n).replace(/_/g, ' ').replace(/"/g, ''))}:", ${vc}.${mc.n}(${args}))${args ? '   # valores de ejemplo' : ''}`);
+      ls.push(...lineasMain(M, mc, vc, (mc.params || []).map((x, i) => ej[i] || '0').join(', ')));
     }
     ls.push('', '', 'if __name__ == "__main__":', '    main()', '');
     void cargables;
     return ls.join('\n');
   }
   // el main de un contenedor: todas las cargas juntas, los camiones (de ejemplo), repartirlas y mostrar cada uno
-  function mainContenedor(M, fns, resto, igualNombre, fnDe) {
+  function mainContenedor(M, fns, resto, igualNombre, fnDe, conv) {
     const L = M.listaN, x = snake(M.baseN), C0 = M.colectorN, c1 = snake(C0), cs = plural(c1), K = M.contenedor;
-    const fnTodas = fns.find(f => /\btod[oa]s\b|_tod[oa]s_/.test(f)) || `cargar_todas_las_${L}`;
+    // la que carga todo: «cargar_todas_las_cargas», o «cargar_entradas» (el nombre de la lista)
+    const fnTodas = fns.find(f => /\btod[oa]s\b|_tod[oa]s_/.test(f)) || fns.find(f => /^(cargar|leer|obtener|get|load)/i.test(f) && resto(f).join('_') === L) || `cargar_todas_las_${L}`;
     const fnCrear = fns.find(f => /^(crear|armar|generar)/i.test(f) && igualNombre(resto(f), C0)) || `crear_${cs}`;
     const fnRep = fns.find(f => /^(distribuir|repartir|asignar|ubicar)/i.test(f)) || `distribuir_${L}`;
     const cargables = M.subsN.filter(n => M.csvDe && M.csvDe[n]);
     const out = [];
-    out.push(`def ${fnTodas}():`, `    ${L} = []`, ...cargables.map(n => `    ${L}.extend(${fnDe(n)}())`), `    return ${L}`, '', '');
+    // un solo CSV con la columna del tipo («general», «3d», «vip»): cada renglón, de la subclase de su tipo
+    const tipos = Object.entries(M.tipoDeSub || {});
+    if (!cargables.length && tipos.length && M.csvPrincipal) {
+      const lee = `leer_filas("${M.csvPrincipal}"${M.sep !== ',' ? `, "${M.sep}"` : ''}${M.conEncabezado ? '' : ', con_titulos=False'})`;
+      out.push(`def ${fnTodas}():`, `    ${L} = []`, `    for datos in ${lee}:`, `        tipo = datos[${M.colTipo || 0}].strip()`);
+      tipos.forEach(([k, sub], i) => out.push(`        ${i ? 'elif' : 'if'} tipo == "${k}":`, `            ${L}.append(${sub}(${(M.campos[sub] || []).map(c => conv(c, `datos[${c.col}]`)).join(', ')}))`));
+      out.push(`    return ${L}`, '', '');
+    } else out.push(`def ${fnTodas}():`, `    ${L} = []`, ...cargables.map(n => `    ${L}.extend(${fnDe(n)}())`), `    return ${L}`, '', '');
     // los contenedores de ejemplo: con los datos del test, numerados («AA001AA», «AA002AA», …)
     const ej = K.ejemplo || [], lit = (a, i) => !a ? 'None' : a.k === 'str' ? JSON.stringify(/\d+/.test(a.v) ? a.v.replace(/(\d+)(?!.*\d)/, d => String(+d + i).padStart(d.length, '0')) : `${a.v} ${i + 1}`) : a.k === 'num' ? (a.real && Number.isInteger(a.v) ? a.v.toFixed(1) : String(a.v)) : a.k === 'bool' ? (a.v ? 'True' : 'False') : 'None';
-    out.push(`def ${fnCrear}():`, `    return [${Array.from({ length: K.cuantos }, (_, i) => `${C0}(${ej.map(a => lit(a, i)).join(', ')})`).join(', ')}]`, '', '');
+    const litN = (a, i, j) => j === 0 && a && a.k === 'num' && !a.real ? String(a.v + i) : lit(a, i);
+    out.push(`def ${fnCrear}():`, `    return [${Array.from({ length: K.cuantos }, (_, i) => `${C0}(${ej.map((a, j) => litN(a, i, j)).join(', ')})`).join(', ')}]`, '', '');
     const nC = (K.colector || palabrasDe(C0).join(' ')).replace(/^(el|la)\s+/, ''), fem = /^la\s/.test(K.colector || '');
     out.push(`def ${fnRep}(${cs}, ${L}):`, `    # cada ${palabrasDe(M.baseN).join(' ')} va ${fem ? 'a la primera' : 'al primer'} ${nC} donde entra; devuelve ${/a$/.test(palabrasDe(M.baseN)[0]) ? 'las' : 'los'} que no entraron en ${fem ? 'ninguna' : 'ninguno'}`,
       '    afuera = []', `    for ${x} in ${L}:`, '        subida = False', `        for ${c1} in ${cs}:`, '            try:', `                ${c1}.${M.agregarN}(${x})`, '                subida = True', '                break', '            except ValueError:', '                pass',
