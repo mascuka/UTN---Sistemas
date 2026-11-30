@@ -637,7 +637,11 @@
       // «para un paciente habitual»: el método que dice si lo es (esPacienteHabitual)
       for (const mb of booleanos) {
         const ws = palabrasDe(mb).slice(1).filter(w => !VACIAS.has(w));
-        if (!ws.length || filtro.some(x => x.e && x.e.n === mb) || !ws.every(w => new RegExp('(^|[^a-z])' + singular(w).slice(0, 6)).test(fd))) continue;
+        // la palabra tiene que estar como condición: no «el local más rentable» (eso es lo que se compara, no un filtro) ni
+        // otra palabra que empieza igual («rentabilidad» es el índice, no «rentable»)
+        const comoCondicion = w => [...fd.matchAll(new RegExp('(?:^|[^a-z])((?:mas|menos|muy)\\s+)?(' + escRe(w.slice(0, Math.max(4, w.length - 1))) + '[a-z]*)', 'g'))]
+          .some(m => !m[1] && m[2].length <= w.length + 3);
+        if (!ws.length || filtro.some(x => x.e && x.e.n === mb) || !ws.every(comoCondicion)) continue;
         const neg = new RegExp('\\bno\\s+(?:sea[n]?\\s+|es\\s+|son\\s+)?' + singular(ws.slice(-1)[0]).slice(0, 6)).test(fd);
         filtro.push(neg ? { t: 'no', e: MET(mb) } : { t: 'met', e: MET(mb) });
       }
