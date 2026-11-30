@@ -194,6 +194,25 @@ Se arma con `python3 herramientas/parcial-por-partes/recuperatorio/armar.py`: la
     - «el destino con mayor cantidad de equipajes» (o «con mayor recaudación») agrupa por ese dato y devuelve el que más tiene, usando el método «por destino» si ya está (`maxpor` / `minpor`; con empates, el primero, igual que `max` de Python);
     - la colección se llama como dice el enunciado («Una aerolínea registra…» → `Aerolinea`) si el test no trae una.
     - el punto de polimorfismo («Informar importe de cada equipaje según su tipo (aplicando polimorfismo)») no es un método de la colección, pero el main lo muestra: «Importe de cada equipaje:» y cada objeto con su `__str__`, que lleva el importe (`mostrarCada`). En el cuadro de la página va el primero y cuántos más.
+  - **Más formas de pedir** (con el parcial de envíos; cada una probada también en equipajes y consumos):
+    - «Envío común: el importe final es igual al costo base» y «Envío express: al costo base se le agrega un 30%»;
+    - «X por Y» sirve para cualquier X: «cantidad de envíos por ciudad» cuenta, «total recaudado por ciudad» suma el importe y «por tipo» agrupa por subclase (`type(e).__name__`);
+    - «el porcentaje de envíos express» es cuántos cumplen sobre el total, por 100;
+    - para el máximo y el mínimo lee:
+      - el adjetivo: más caro o barato → el importe; más pesado o liviano → el peso;
+      - el verbo: «el cliente que más paga» → el importe; «que menos consume» → el consumo;
+      - «el importe máximo» o «el mayor peso» devuelven el número, no el objeto;
+    - «el promedio de peso», «el peso promedio» y «el peso total» usan ese dato;
+    - «la ciudad con más envíos» (o «que más envíos recibe») cuenta los objetos de cada ciudad;
+    - un valor que está en el CSV filtra por ese dato:
+      - «con destino Córdoba» → `e.ciudad == "Cordoba"`;
+      - «que no son de Rosario» → `!=`;
+    - «cuyo costo base supere los 10000» (también «exceda», «sobrepase» y «no supere») es una condición, igual que «mayor a 800 kWh», que no es un máximo;
+    - «Mostrar los envíos cuyo…» devuelve la lista, y el main los muestra uno por uno;
+    - «Determinar si existe algún…» devuelve `any(...)` y «Verificar si todos los…» devuelve `all(...)`;
+    - el título que muestra el main respeta mayúsculas como en el enunciado («Cordoba», «kWh»);
+    - en el cuadro de la página, un diccionario sale con las claves en el orden del CSV y con `75660.0` o `35000` según si la cuenta da real o entera, igual que Python.
+  - **Casos de prueba** (`material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/casos-herramienta/`): una carpeta por ejercicio con `enunciado.txt`, el CSV, el test y `salida-esperada.txt` (los renglones que el main tiene que imprimir, sacados con Python directo del CSV, sin la herramienta). Están consumos, envíos y equipajes (4K1), y una variante de cada uno con otras formas de pedir (`*-variantes`). `probar.js` los corre junto con los ZIP.
   - **Los archivos que se cargan reemplazan a los de antes**: un ZIP reemplaza todo; «Cargar CSV» y «Cargar test» reemplazan solo los de ese tipo (los que se eligen juntos quedan juntos). Antes se sumaban y, al cargar otro parcial, quedaba el test del anterior mezclado.
   - **El tipo**: si cada subclase tiene su código en el enunciado («Tipo 1=residencial; 2=comercial»), el main pregunta por todos (`if tipo == "1"` / `elif tipo == "2"`), y un código que no está en el enunciado no se carga. Las sumas y los promedios se muestran con 2 decimales.
 - `variantes.js`: prueba de aguante del lector. Reescribe cada enunciado de práctica de 33 formas que podrían venir en otro parcial o en otro PDF (renglones cortados, palabras con guion, encabezado del CSV partido o con espacios, comillas tipográficas, pie de página en el medio, rangos «de X a Y», «0–100», «≥ 0 y ≤ 100», «no menor a… ni mayor a…», «desde… hasta», «ambos extremos incluidos», con %, fórmulas con el coeficiente adelante o sin paréntesis, «cabecera», «USD 40», negritas de Markdown y combinaciones) y avisa si alguna cambia lo que entiende; acepta textos extra como argumento (`node variantes.js texto.txt --detalle`). `probar.js` la corre al final. Para que pase, el lector limpia el texto antes de leer (`prepararTexto`), lee las cotas negadas al derecho y no toma como tope de una subclase ni el rango de la propia columna ni una regla de siempre del preparcial repetida.

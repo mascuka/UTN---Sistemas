@@ -1,28 +1,49 @@
 /* Prueba del laboratorio de DAO con los parciales y simulacros del repo: abre cada ZIP como lo hace la página (el
    enunciado, los CSV y los tests, sin las soluciones que traen adentro), arma la solución y mira que cumpla las
    comprobaciones del test. Si hay python3 con pytest, además la corre de verdad (los tests y el main).
+   También prueba los casos de casos-herramienta/ (una carpeta por ejercicio, con enunciado.txt, el CSV y el test): ahí
+   salida-esperada.txt tiene los renglones que el main tiene que imprimir, sacados a mano del CSV, porque esos tests no
+   prueban todo lo que pide el enunciado.
    Uso: node herramientas/laboratorio-dao/probar.js [--codigo] */
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const P = require('../laboratorio/proyecto.js'), D = require('./dao.js');
 const DIR = path.join(__dirname, '../../material/desarrollo-de-aplicaciones-con-objetos/p1/parcial');
-// lo que tiene que pasar con cada uno (los que todavía no resuelve quedan anotados como tales)
+const CASOS = path.join(DIR, 'casos-herramienta');
+// lo que tiene que pasar con cada ZIP (los que todavía no resuelve quedan anotados como tales); los casos, todos
 const ESPERADO = { '03-parcial-4k3-transporte-de-pasajeros.zip': 'todo', '04-simulacro-la-fabrica.zip': 'todo', '05-simulacro-hospital.zip': 'todo', '07-modelo-la-inmobiliaria.zip': 'todo', '08-modelo-el-supermercado.zip': 'todo' };
 const conPytest = spawnSync('python3', ['-m', 'pytest', '--version'], { encoding: 'utf8' }).status === 0;
 const deco = b => P.decodificar(b);
 let mal = 0;
+
+async function deZip(z) {
+  const a = await P.leerZip(fs.readFileSync(path.join(DIR, z)));
+  const sol = r => /soluci|resoluci|resuelt|propuesta|respuesta/i.test(r);
+  const rutas = Object.keys(a).filter(r => !sol(r));
+  const enun = rutas.filter(r => /\.(md|txt)$/i.test(r) && !/(^|\/)(LEEME|LICENSE)[^/]*$/i.test(r)).sort((x, y) => /enunciado|consigna|readme/i.test(y) - /enunciado|consigna|readme/i.test(x))[0];
+  const csvs = {}, tests = {};
+  for (const r of rutas) if (/\.csv$/i.test(r)) csvs[r.split('/').pop()] = deco(a[r]);
+  for (const r of rutas) if (/(^|\/)test[^/]*\.py$/i.test(r)) tests[r.split('/').pop()] = deco(a[r]);
+  return { nombre: z, enunciado: enun ? deco(a[enun]) : null, csvs, tests, esperado: ESPERADO[z] };
+}
+function deCarpeta(n) {
+  const d = path.join(CASOS, n), csvs = {}, tests = {};
+  for (const f of fs.readdirSync(d)) {
+    if (f.endsWith('.csv')) csvs[f] = fs.readFileSync(path.join(d, f), 'utf8');
+    if (/^test.*\.py$/.test(f)) tests[f] = fs.readFileSync(path.join(d, f), 'utf8');
+  }
+  const sal = path.join(d, 'salida-esperada.txt');
+  return { nombre: 'casos-herramienta/' + n, enunciado: fs.readFileSync(path.join(d, 'enunciado.txt'), 'utf8'), csvs, tests, esperado: 'todo',
+    lineas: fs.existsSync(sal) ? fs.readFileSync(sal, 'utf8').split('\n').map(l => l.trim()).filter(Boolean) : [] };
+}
+
 (async () => {
-  for (const z of fs.readdirSync(DIR).filter(f => f.endsWith('.zip')).sort()) {
-    const a = await P.leerZip(fs.readFileSync(path.join(DIR, z)));
-    const sol = r => /soluci|resoluci|resuelt|propuesta|respuesta/i.test(r);
-    const rutas = Object.keys(a).filter(r => !sol(r));
-    const enun = rutas.filter(r => /\.(md|txt)$/i.test(r) && !/(^|\/)(LEEME|LICENSE)[^/]*$/i.test(r)).sort((x, y) => /enunciado|consigna|readme/i.test(y) - /enunciado|consigna|readme/i.test(x))[0];
-    const csvs = {}, tests = {};
-    for (const r of rutas) if (/\.csv$/i.test(r)) csvs[r.split('/').pop()] = deco(a[r]);
-    for (const r of rutas) if (/(^|\/)test[^/]*\.py$/i.test(r)) tests[r.split('/').pop()] = deco(a[r]);
-    const esperado = ESPERADO[z];
-    if (!enun || !Object.keys(tests).length) { console.log(`· ${z}: ${!enun ? 'sin enunciado en texto (es un PDF)' : 'no trae tests'}${esperado ? ' ✗ y debía andar' : ''}`); if (esperado) mal++; continue; }
+  const casos = [];
+  for (const z of fs.readdirSync(DIR).filter(f => f.endsWith('.zip')).sort()) casos.push(await deZip(z));
+  if (fs.existsSync(CASOS)) for (const n of fs.readdirSync(CASOS).sort()) if (fs.statSync(path.join(CASOS, n)).isDirectory()) casos.push(deCarpeta(n));
+  for (const { nombre: z, enunciado, csvs, tests, esperado, lineas } of casos) {
+    if (!enunciado || !Object.keys(tests).length) { console.log(`· ${z}: ${!enunciado ? 'sin enunciado en texto (es un PDF)' : 'no trae tests'}${esperado ? ' ✗ y debía andar' : ''}`); if (esperado) mal++; continue; }
     let r;
-    try { r = D.resolver({ enunciado: deco(a[enun]), csvs, tests }); } catch (e) { console.log(`✗ ${z}: el motor falló: ${e.message}`); mal++; continue; }
+    try { r = D.resolver({ enunciado, csvs, tests }); } catch (e) { console.log(`✗ ${z}: el motor falló: ${e.message}`); mal++; continue; }
     const c = r.comprobacion, bien = c.total > 0 && c.ok === c.total;
     let py = '';
     if (conPytest) {
@@ -38,8 +59,11 @@ let mal = 0;
       const salida = (mn.stdout || '').split('\n').map(l => l.trim());
       // (el listado de cada objeto se compara por su primer renglón)
       const distintos = (r.resultados || []).filter(y => y.lista ? !(salida.includes(`${y.titulo}:`) && salida.includes(y.valor.split(' … ')[0])) : !salida.includes(`${y.titulo}: ${y.valor}`));
-      py = ` · pytest: ${(pt.stdout.match(/\d+ (?:passed|failed)[^\n]*?(?= in )/g) || ['?']).pop()}${mn.status ? ' · el main falla' : ''}${r.resultados ? (distintos.length ? ' · lo que muestra la página no es lo del main: ' + distintos.map(y => y.titulo).join(', ') : ' · la página muestra lo mismo que el main') : ''}`;
-      if (esperado && (pt.status || mn.status || distintos.length)) mal++;
+      // y en los casos, lo que tiene que dar (sacado a mano)
+      const faltan = (lineas || []).filter(l => !salida.includes(l));
+      py = ` · pytest: ${(pt.stdout.match(/\d+ (?:passed|failed)[^\n]*?(?= in )/g) || ['?']).pop()}${mn.status ? ' · el main falla' : ''}${r.resultados ? (distintos.length ? ' · lo que muestra la página no es lo del main: ' + distintos.map(y => y.titulo).join(', ') : ' · la página muestra lo mismo que el main') : ''}`
+        + (lineas && lineas.length ? (faltan.length ? `\n    ✗ el main no da lo esperado: ${faltan.join(' | ')}` : ' · da lo esperado') : '');
+      if (esperado && (pt.status || mn.status || distintos.length || faltan.length)) mal++;
       fs.rmSync(dir, { recursive: true, force: true });
     }
     if (esperado && !bien) mal++;
