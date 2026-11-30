@@ -13,7 +13,7 @@ const CASOS = path.join(DIR, 'casos-herramienta');
 // lo que tiene que pasar con cada ZIP (los que todavía no resuelve quedan anotados como tales); los casos, todos
 // (la empresa de transporte trae el enunciado en PDF y sin tests: no se resuelve sola)
 const ESPERADO = Object.fromEntries(['parcial-4k1-t2-equipajes', 'parcial-4k3-t2-envios', 'parcial-4k3-t3-transporte-de-pasajeros', 'recuperatorio-4k3-consumos-de-energia',
-  'simulacro-la-fabrica', 'simulacro-hospital', 'modelo-la-inmobiliaria', 'modelo-el-supermercado'].map(n => [n, 'todo']));
+  'simulacro-la-fabrica', 'simulacro-hospital', 'simulacro-la-inmobiliaria', 'simulacro-el-supermercado'].map(n => [n, 'todo']));
 const conPytest = spawnSync('python3', ['-m', 'pytest', '--version'], { encoding: 'utf8' }).status === 0;
 const deco = b => P.decodificar(b);
 let mal = 0;
@@ -56,6 +56,8 @@ function deCarpeta(n) {
       fs.mkdirSync(dCsv, { recursive: true });
       for (const [n, t] of Object.entries({ ...r.archivos, ...tests })) fs.writeFileSync(path.join(dir, n), t);
       for (const [n, t] of Object.entries(csvs)) fs.writeFileSync(path.join(dCsv, n), t);
+      // como en Windows y Mac (no distinguen mayúsculas): el test de la empresa de transporte busca camion.py y el módulo es Camion.py
+      for (const n of Object.keys(r.archivos)) if (n !== n.toLowerCase() && !r.archivos[n.toLowerCase()]) fs.writeFileSync(path.join(dir, n.toLowerCase()), r.archivos[n]);
       const pt = spawnSync('python3', ['-m', 'pytest', '-q', '-p', 'no:cacheprovider'], { cwd: dir, encoding: 'utf8' });
       const mn = spawnSync('python3', [r.archivos['main.py'] ? 'main.py' : Object.keys(r.archivos)[0]], { cwd: dir, encoding: 'utf8' });
       // «Lo que muestra el main» de la página tiene que ser lo mismo que imprime el main de verdad

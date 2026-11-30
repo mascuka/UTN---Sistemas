@@ -119,7 +119,9 @@
           if (o.k === 'obj') {
             const c = clase(o.clase);
             (c.metodos[m] || (c.metodos[m] = { llamadas: [] })).llamadas.push({ obj: o, args, kws, l: e.l });
-            if (/^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta)/i.test(m) && args[0] && args[0].k === 'obj') o.agregados.push(args[0]);
+            if (/^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir)/i.test(m) && args[0] && args[0].k === 'obj') o.agregados.push(args[0]);
+            // «bajar_carga(caja)», «quitar(x)»: sale de lo agregado
+            else if (/^(bajar|quitar|sacar|eliminar|remover|borrar|retirar|descargar)/i.test(m) && args[0] && args[0].k === 'obj') { const i = o.agregados.indexOf(args[0]); if (i >= 0) o.agregados.splice(i, 1); }
             return sym('call', { obj: o, n: m, args, kws });
           }
           if (o.k === 'clase') return sym('callClase', { clase: o.n, n: m, args });
