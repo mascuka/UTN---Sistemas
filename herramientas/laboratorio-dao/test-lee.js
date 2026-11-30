@@ -119,7 +119,7 @@
           if (o.k === 'obj') {
             const c = clase(o.clase);
             (c.metodos[m] || (c.metodos[m] = { llamadas: [] })).llamadas.push({ obj: o, args, kws, l: e.l });
-            if (/^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir)/i.test(m) && args[0] && args[0].k === 'obj') o.agregados.push(args[0]);
+            if (/^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir)/i.test(m) && args[0] && args[0].k === 'obj') { o.agregados.push(args[0]); o.tuvo = true; }
             // «bajar_carga(caja)», «quitar(x)»: sale de lo agregado
             else if (/^(bajar|quitar|sacar|eliminar|remover|borrar|retirar|descargar)/i.test(m) && args[0] && args[0].k === 'obj') { const i = o.agregados.indexOf(args[0]); if (i >= 0) o.agregados.splice(i, 1); }
             return sym('call', { obj: o, n: m, args, kws });
@@ -175,9 +175,11 @@
       // un assert: «a == b», «a is None», «a», «not a», «x in y», «a and b»
       function registrarAssert(e, env, l) {
         if (e.t === 'bool' && e.op === 'and') { registrarAssert(e.a, env, l); registrarAssert(e.b, env, l); return; }
-        if (e.t === 'cmp' && e.ops.length === 1) { R.asserts.push({ a: evaluar(e.a, env), op: e.ops[0], b: evaluar(e.cs[0], env), l, e }); return; }
-        if (e.t === 'not') { R.asserts.push({ a: evaluar(e.e, env), op: 'falsy', l, e }); return; }
-        R.asserts.push({ a: evaluar(e, env), op: 'truthy', l, e });
+        // (con una foto de lo agregado a cada objeto en ese momento: después se puede quitar algo)
+        const foto = () => new Map(R.objetos.filter(o => o.agregados.length || o.tuvo).map(o => [o, o.agregados.slice()]));
+        if (e.t === 'cmp' && e.ops.length === 1) { R.asserts.push({ a: evaluar(e.a, env), op: e.ops[0], b: evaluar(e.cs[0], env), l, e, foto: foto() }); return; }
+        if (e.t === 'not') { R.asserts.push({ a: evaluar(e.e, env), op: 'falsy', l, e, foto: foto() }); return; }
+        R.asserts.push({ a: evaluar(e, env), op: 'truthy', l, e, foto: foto() });
       }
 
       recorrerArriba(arbol);
