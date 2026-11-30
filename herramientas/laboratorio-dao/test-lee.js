@@ -69,7 +69,10 @@
           case 'set': return { k: 'set', items: e.items.map(x => evaluar(x, env)) };
           case 'dict': return { k: 'dict', pares: e.pares.filter(p => p.k).map(p => [evaluar(p.k, env), evaluar(p.v, env)]) };
           case 'un': { const v = evaluar(e.e, env); if (v.k === 'num' && e.op === '-') return NUM(-v.v, v.real); if (v.k === 'num') return v; return sym('un', { op: e.op, a: v }); }
-          case 'bin': { const a = evaluar(e.a, env), b = evaluar(e.b, env); if (a.k === 'num' && b.k === 'num') return aritmetica(e.op, a, b); if (a.k === 'str' && b.k === 'str' && e.op === '+') return STR(a.v + b.v); return sym('bin', { op: e.op, a, b }); }
+          case 'bin': { const a = evaluar(e.a, env), b = evaluar(e.b, env); if (a.k === 'num' && b.k === 'num') return aritmetica(e.op, a, b); if (a.k === 'str' && b.k === 'str' && e.op === '+') return STR(a.v + b.v);
+            // «"x" * 161»: el texto repetido
+            if (e.op === '*' && a.k === 'str' && b.k === 'num' && Number.isInteger(b.v) && b.v >= 0 && b.v < 100000) return STR(a.v.repeat(b.v));
+            if (e.op === '*' && b.k === 'str' && a.k === 'num' && Number.isInteger(a.v) && a.v >= 0 && a.v < 100000) return STR(b.v.repeat(a.v)); return sym('bin', { op: e.op, a, b }); }
           case 'not': return sym('not', { a: evaluar(e.e, env) });
           case 'bool': return sym('bool', { op: e.op, a: evaluar(e.a, env), b: evaluar(e.b, env), ea: e.a, eb: e.b });
           case 'ifexp': return sym('ifexp', {});
