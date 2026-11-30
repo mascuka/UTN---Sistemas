@@ -11,7 +11,7 @@
   const STR = v => ({ k: 'str', v }), BOOL = v => ({ k: 'bool', v }), NONE = { k: 'none' };
   const sym = (op, x) => ({ k: 'sym', op, ...x });
   // los verbos de agregar y de sacar algo de una colección (los dos módulos usan los mismos)
-  const AGREGA = /^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir|vender|asignar|alojar|inscribir|anotar|reservar|depositar|estacionar|embarcar|admitir|internar|prestar|alquilar|comprar|aceptar|encolar|apilar|append|push)/i;
+  const AGREGA = /^(agregar|add|anadir|añadir|cargar|registrar|sumar|insertar|incorporar|alta|subir|meter|poner|guardar|ingresar|recibir|vender|asignar|alojar|inscribir|anotar|reservar|depositar|estacionar|embarcar|admitir|internar|prestar|alquilar|comprar|aceptar|encolar|apilar|mandar|enviar|append|push)/i;
   const QUITA = /^(bajar|quitar|sacar|eliminar|remover|borrar|retirar|descargar|devolver|anular|cancelar|liberar|desasignar|egresar|dar_de_baja|baja|desinscribir|desanotar|desencolar|desapilar|pop)/i;
   const CONSULTA = /^(es|esta|tiene|contiene|existe|incluye|puede|hay|buscar|get|obtener|calcular|contar|cantidad|total|comparar|mostrar|listar|detalle|ver|precio|costo)(_|$)/i;
 
@@ -127,6 +127,15 @@
             // «bajar_carga(caja)», «devolver_entrada(e)»: sale de lo agregado; cualquier otro verbo que recibe un objeto del
             // ejercicio («agregar», «subir_carga», «vender_entrada», «alojar»…) lo agrega, salvo que sea una consulta («contiene(x)»)
             if (args.length && args.every(a => a && a.k === 'num')) (o.acciones || (o.acciones = [])).push({ m, args, fallo: dentroRaises });
+            // «imprimir_siguiente()», «atender()»: sale el primero (si no falló); «cancelar_trabajos("ana")»: salen los que tienen ese valor
+            if (!args.length && /siguiente|proxim|^atender|^desencolar|^despachar/i.test(m)) {
+              (o.acciones || (o.acciones = [])).push({ m, args, fallo: dentroRaises, primero: o.agregados[0] || null });
+              if (!dentroRaises && o.agregados.length) o.agregados.shift();
+            }
+            if (args.length === 1 && args[0] && /^(str|num)$/.test(args[0].k) && QUITA.test(m) && !dentroRaises) {
+              const quedan = o.agregados.filter(x => !(x.args || []).some(a => a && a.k === args[0].k && a.v === args[0].v));
+              if (quedan.length < o.agregados.length) { o.agregados.length = 0; o.agregados.push(...quedan); }
+            }
             // «vaciar()», «limpiar()»: sale todo
             if (!args.length && /^(vaciar|limpiar|quitar_todos|sacar_todos|borrar_todo)/i.test(m)) o.agregados.length = 0;
             else if (args[0] && args[0].k === 'obj' && QUITA.test(m)) { const i = o.agregados.indexOf(args[0]); if (i >= 0) o.agregados.splice(i, 1); c.quita = c.quita || m; }
