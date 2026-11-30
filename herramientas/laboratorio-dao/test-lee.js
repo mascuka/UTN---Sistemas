@@ -18,7 +18,7 @@
   function analizar(textos) {
     const R = { imports: {}, modulos: new Set(), clases: {}, objetos: [], asserts: [], raises: [], mainUsa: {}, constantes: {}, errores: [] };
     const clase = n => R.clases[n] || (R.clases[n] = { n, ctores: [], metodos: {}, attrsLeidos: new Set(), attrsEscritos: new Set(), bases: new Set(), strs: [] });
-    let idObj = 0;
+    let idObj = 0, dentroRaises = false;
 
     for (const [nombre, texto] of Object.entries(textos)) {
       let arbol;
@@ -84,7 +84,8 @@
           }
           case 'sub': { const o = evaluar(e.e, env), i = evaluar(e.i, env); if ((o.k === 'list' || o.k === 'tuple') && i.k === 'num') return o.items[i.v < 0 ? o.items.length + i.v : i.v] || sym('sub', { a: o, i }); return sym('sub', { a: o, i }); }
           case 'cmp': return sym('cmp', { e, a: evaluar(e.a, env), cs: e.cs.map(c => evaluar(c, env)), ops: e.ops });
-          case 'comp': return sym('comp', { e });
+          // una comprensión («[v.codigo for v in aero.ordenados_por_recaudacion()]»): lo que recorre también es una llamada que pide el test
+          case 'comp': { const its = (e.gens || []).map(g => evaluar(g.it, env)); return sym('comp', { e, its }); }
           case 'call': return llamar(e, env);
           default: return sym('desconocido', { t: e.t });
         }
@@ -125,6 +126,7 @@
             (c.metodos[m] || (c.metodos[m] = { llamadas: [] })).llamadas.push({ obj: o, args, kws, l: e.l });
             // «bajar_carga(caja)», «devolver_entrada(e)»: sale de lo agregado; cualquier otro verbo que recibe un objeto del
             // ejercicio («agregar», «subir_carga», «vender_entrada», «alojar»…) lo agrega, salvo que sea una consulta («contiene(x)»)
+            if (args.length && args.every(a => a && a.k === 'num')) (o.acciones || (o.acciones = [])).push({ m, args, fallo: dentroRaises });
             // «vaciar()», «limpiar()»: sale todo
             if (!args.length && /^(vaciar|limpiar|quitar_todos|sacar_todos|borrar_todo)/i.test(m)) o.agregados.length = 0;
             else if (args[0] && args[0].k === 'obj' && QUITA.test(m)) { const i = o.agregados.indexOf(args[0]); if (i >= 0) o.agregados.splice(i, 1); c.quita = c.quita || m; }
@@ -167,7 +169,7 @@
           else if (s.t === 'return') throw { retorno: true, v: s.e ? evaluar(s.e, env) : NONE };
           else if (s.t === 'with') {
             const it = s.items[0], v = evaluar(it.e, env);
-            if (v.k === 'raises') { const env2 = env; for (const x of s.cuerpo) { if (x.t === 'expr' || x.t === 'asig') { const val = evaluar(x.t === 'expr' ? x.e : x.e, env2); R.raises.push({ exc: v.exc, v: val, l: x.l }); if (x.t === 'asig') for (const d of x.destinos) asignar(d, val, env2); } else ejecutar([x], env2, v.exc); } }
+            if (v.k === 'raises') { const env2 = env; for (const x of s.cuerpo) { if (x.t === 'expr' || x.t === 'asig') { dentroRaises = true; let val; try { val = evaluar(x.t === 'expr' ? x.e : x.e, env2); } finally { dentroRaises = false; } R.raises.push({ exc: v.exc, v: val, l: x.l }); if (x.t === 'asig') for (const d of x.destinos) asignar(d, val, env2); } else ejecutar([x], env2, v.exc); } }
             else ejecutar(s.cuerpo, env);
           }
           else if (s.t === 'for') {
@@ -183,7 +185,7 @@
       function registrarAssert(e, env, l) {
         if (e.t === 'bool' && e.op === 'and') { registrarAssert(e.a, env, l); registrarAssert(e.b, env, l); return; }
         // (con una foto de lo agregado a cada objeto en ese momento: después se puede quitar algo)
-        const foto = () => new Map(R.objetos.filter(o => o.agregados.length || o.tuvo).map(o => [o, o.agregados.slice()]));
+        const foto = () => new Map(R.objetos.filter(o => o.agregados.length || o.tuvo || o.acciones).map(o => [o, Object.assign(o.agregados.slice(), { acc: (o.acciones || []).length })]));
         if (e.t === 'cmp' && e.ops.length === 1) { R.asserts.push({ a: evaluar(e.a, env), op: e.ops[0], b: evaluar(e.cs[0], env), l, e, foto: foto() }); return; }
         if (e.t === 'not') { R.asserts.push({ a: evaluar(e.e, env), op: 'falsy', l, e, foto: foto() }); return; }
         R.asserts.push({ a: evaluar(e, env), op: 'truthy', l, e, foto: foto() });
