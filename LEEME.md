@@ -268,7 +268,9 @@ Los PDF, ZIP y demás de `material/` están **cifrados** en el repo: quien los b
 - **Quedan sin cifrar**: los `*-version.txt` de los laboratorios (la página los consulta sola), las miniaturas y lo que está fuera de `material/` (los JSON de práctica, los quiz, `index.html`).
 - **Los originales** están en el repo **privado** `UTN---Sistemas-originales`, con `manifiesto.json` (ruta → SHA-256 del original). Las herramientas (los laboratorios, `validar.py`, las miniaturas…) necesitan los originales.
 
-**Cómo se trabaja**, desde la raíz y con los originales clonados al lado (`../UTN---Sistemas-originales`):
+**Cuándo se cifra:** por tandas, solo cuando el dueño lo pide (por ejemplo, al terminar una materia). Mientras tanto se trabaja con los archivos sin cifrar, como siempre, y la página los muestra igual: el service worker deja pasar lo que no está cifrado.
+
+**Cómo se hace una tanda**, desde la raíz y con los originales clonados al lado (`../UTN---Sistemas-originales`):
 1. `node herramientas/cifrado/cifrar.js --abrir` pone los originales en `material/`.
 2. Se usan las herramientas y se suman o cambian archivos en `material/` como siempre.
 3. Antes de cada commit: `node herramientas/cifrado/cifrar.js`. Lo que no cambió vuelve a quedar como estaba en el repo, sin cifrarlo de nuevo; lo nuevo o cambiado se guarda en los originales y se cifra; lo borrado se borra también de los originales.
