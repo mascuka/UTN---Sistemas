@@ -44,12 +44,15 @@ function deCarpeta(n) {
   for (const z of fs.readdirSync(DIR).filter(f => fs.existsSync(path.join(DIR, f, '01-enunciado.zip'))).sort()) casos.push(await deZip(z));
   if (fs.existsSync(CASOS)) for (const n of fs.readdirSync(CASOS).sort()) if (fs.statSync(path.join(CASOS, n)).isDirectory()) casos.push(deCarpeta(n));
   for (const { nombre: z, enunciado, csvs, tests, esperado, lineas } of casos) {
-    if (!enunciado || !Object.keys(tests).length) { console.log(`· ${z}: ${!enunciado ? 'sin enunciado en texto (es un PDF)' : 'no trae tests'}${esperado ? ' ✗ y debía andar' : ''}`); if (esperado) mal++; continue; }
-    let r;
-    try { r = D.resolver({ enunciado, csvs, tests }); } catch (e) { console.log(`✗ ${z}: el motor falló: ${e.message}`); mal++; continue; }
-    const c = r.comprobacion, bien = c.total > 0 && c.ok === c.total;
+    // un caso sin test (los enunciados inventados para probar que lee cualquiera de la misma onda): solo «sin test»
+    const soloSinTest = enunciado && !Object.keys(tests).length && lineas && lineas.length;
+    if (!soloSinTest && (!enunciado || !Object.keys(tests).length)) { console.log(`· ${z}: ${!enunciado ? 'sin enunciado en texto (es un PDF)' : 'no trae tests'}${esperado ? ' ✗ y debía andar' : ''}`); if (esperado) mal++; continue; }
+    if (soloSinTest) console.log(`· ${z}: no trae test`);
+    let r = { comprobacion: { ok: 0, total: 0 }, archivos: {} };
+    if (!soloSinTest) try { r = D.resolver({ enunciado, csvs, tests }); } catch (e) { console.log(`✗ ${z}: el motor falló: ${e.message}`); mal++; continue; }
+    const c = r.comprobacion, bien = soloSinTest || (c.total > 0 && c.ok === c.total);
     let py = '';
-    if (conPytest) {
+    if (conPytest && !soloSinTest) {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dao-'));
       // los CSV van en la carpeta que dice el enunciado (data/), si dice una
       const dCsv = path.join(dir, r.carpetaCsv || '.');
@@ -87,7 +90,7 @@ function deCarpeta(n) {
       console.log(`  ${mn.status || faltan.length ? '✗' : '✓'} sin test: ${mn.status ? 'el main falla: ' + (mn.stderr || '').trim().split('\n').pop() : faltan.length ? 'no da: ' + faltan.join(' | ') : 'da lo esperado'}`);
       fs.rmSync(dir, { recursive: true, force: true });
     }
-    console.log(`${bien ? '✓' : esperado ? '✗' : '·'} ${z}: cumple ${c.ok}/${c.total} comprobaciones del test${py}${!esperado ? ' (todavía no se resuelve solo)' : ''}`);
+    if (!soloSinTest) console.log(`${bien ? '✓' : esperado ? '✗' : '·'} ${z}: cumple ${c.ok}/${c.total} comprobaciones del test${py}${!esperado ? ' (todavía no se resuelve solo)' : ''}`);
     if (process.argv.includes('--codigo')) for (const [n, t] of Object.entries(r.archivos)) console.log(`\n----- ${n}\n${t}`);
   }
   console.log(mal ? `\n${mal} problemas` : '\n✓ Los parciales que tiene que resolver, resueltos');

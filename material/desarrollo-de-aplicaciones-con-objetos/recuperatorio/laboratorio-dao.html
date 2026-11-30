@@ -843,7 +843,7 @@
   const capital = s => s ? s[0].toUpperCase() + s.slice(1) : s;
   const palabrasDe = n => String(n).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z])([A-Z][a-z])/g, '$1 $2').replace(/_/g, ' ').toLowerCase().split(/\s+/).filter(Boolean).map(bajo);
   const snake = s => bajo(s).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
-  const singular = w => w.replace(/(?<=[^aeiou])es$/, '').replace(/(?<=[aeiou])s$/, '');
+  const singular = w => w.replace(/(?<=[^aeiou])es$/, '').replace(/(?<=[aeiou])s$/, '').replace(/(?<=[bcdfgkmpt])s$/, '');
   const plural = w => /[aeiou]$/.test(w) ? w + 's' : w + 'es';
   const num = s => Number(String(s).replace(/\$/g, '').replace(/[._](?=\d{3}\b)/g, '').replace(',', '.'));
   const NUMRE = '\\$?\\s*(\\d+(?:[.,_]\\d{3})*(?:[.,]\\d+)?)';
@@ -954,8 +954,9 @@
       metEnt = calculo();
     } else if (info.length > 1) {
       // 3) un CSV por clase (cajas.csv, packing.csv, bidones.csv): «donde la carga puede ser un packing, una caja suelta, o un bidón»
-      subs = info.map(i => ({ n: Cl(singular(bajo(i.n.replace(/\.csv$/i, '')))), k: i.cab.length || (i.filas[0] || []).length }));
       const b0 = (tb.match(/\b(?:la|el|una|un|cada)\s+([a-z]{4,})\s+puede\s+ser\s+(?:un|una)\b/) || tb.match(/\btipos?\s+de\s+([a-z]+)/) || [])[1];
+      // «producto suelto» en el texto: la clase es ProductoSuelto (si no, el nombre del CSV: cajas.csv → Caja)
+      subs = info.map(i => { const w = singular(bajo(i.n.replace(/\.csv$/i, ''))); return { n: b0 && new RegExp('\\b' + singular(b0) + '\\s+' + w).test(tb) ? Cl(singular(b0)) + Cl(w) : Cl(w), k: i.cab.length || (i.filas[0] || []).length }; });
       base = b0 ? Cl(singular(b0)) : null;
       metEnt = calculo();
       // el contenedor: «Subir una carga al camión», «Bajar una carga del camión»
@@ -966,7 +967,8 @@
         colector = { n: Cl(cont), lista };
         // sus datos: «cada camión puede llevar hasta una carga máxima medida en kg»
         const dato = (tb.match(new RegExp('cada\\s+' + cont + '\\s+[a-z ]{0,30}?hasta\\s+(?:un|una)\\s+([a-z]+\\s+[a-z]+)')) || [])[1];
-        ctorCol = dato ? [snake(dato)] : [];
+        const ident = (tb.match(new RegExp('cada\\s+' + cont + '\\s+(?:tiene|posee|cuenta\\s+con|se\\s+identifica\\s+con)\\s+(?:un|una)\\s+([a-z]+)')) || [])[1];
+        ctorCol = (ident && !(dato && snake(dato).startsWith(ident)) ? [ident] : []).concat(dato ? [snake(dato)] : []);
         // cada requerimiento en viñeta, con un nombre: verbo + lo que nombra
         const vin = [];
         let deEstado = false;
@@ -984,9 +986,9 @@
           let m;
           if (estado) { pon(snake(v.replace(/^(?:esta|o|y)\s+/, '').replace(/[,.]?\s*(?:o|y)?$/, '').replace(/[,.]/g, '')), []); continue; }
           if ((m = v.match(/^(subir|agregar|cargar|anadir|incorporar|ingresar|registrar|bajar|quitar|sacar|eliminar|retirar|remover)\s+(?:un|una)\s+([a-z]+)/))) pon(`${m[1]}_${snake(m[2])}`, [snake(m[2])]);
-          else if (/^(conocer|saber|obtener|informar|calcular)\b.*\btotal\s+de\s+/.test(v)) { pon(`cantidad_${lista}`, []); if (medida && new RegExp('\\bsu\\s+' + medida.split('_')[0]).test(v)) pon(`${medida}_${lista}`, []); }
-          else if (/\blistado\b|\blista\s+de\b/.test(v)) pon(`listado_${lista}`, []);
           else if ((m = v.match(/^saber\s+si\s+(?:un|una|el|la)?\s*[a-z]+\s+(?:esta|es)\s+([a-z ]+?)(?:,|\s+que\b|:|$)/))) pon(snake(m[1]), []);
+          else if (/^(conocer|saber|obtener|informar|calcular)\b.*\b(?:total|cantidad)\s+de\s+/.test(v)) { pon(`cantidad_${lista}`, []); if (medida && new RegExp('\\bsu\\s+' + medida.split('_')[0]).test(v)) pon(`${medida}_${lista}`, []); }
+          else if (/\blistado\b|\blista\s+de\b/.test(v)) pon(`listado_${lista}`, []);
         }
       }
     }
@@ -999,7 +1001,7 @@
       for (const m of metEnt) ls.push(`    x${i}.${m}()`);
     });
     if (colector) {
-      const ej = ctorCol.map((p, i) => /nombre|razon|patente|descripcion|denominacion|titulo/.test(p) ? JSON.stringify('Ejemplo ' + (i + 1)) : (100 + i).toFixed(1));
+      const ej = ctorCol.map((p, i) => /nombre|razon|patente|descripcion|denominacion|titulo|codigo|identific|id$/.test(p) ? JSON.stringify(colector.n.slice(0, 3).toUpperCase() + '-001') : '100.0');
       ls.push(`    c = ${colector.n}(${ej.join(', ')})`, ...ctorCol.map((p, i) => `    assert c.${p} == ${ej[i]}`));
       if (colector.lista) ls.push(`    assert c.${colector.lista} == []`);
       for (const m of metCol) ls.push(`    c.${m.n}(${m.params.map(() => 'x0').join(', ')})`);
@@ -1278,7 +1280,12 @@
         if (delCsv(o)) continue;
         // una oración puede hablar de varias subclases: se parte en cláusulas («…; en los de modalidad Mini se resta…»)
         const cls = o.split(/;\s*|\.\s+(?=[A-ZÁÉÍÓÚ])/);
-        for (const c of cls) if (hablaDe(c, n) && !subsN.some(x => x !== n && hablaDe(c, x) && !formasDe(n).some(f => formasDe(x).includes(f)) && etiquetaDe(x).length > etiquetaDe(n).length && bajo(c).includes(etiquetaDe(x)))) out.push(c);
+        for (const c of cls) {
+          // «Alquiler premium: el mismo importe que el estándar…» empieza nombrando a esta subclase: es suya aunque nombre a otra
+          const cabeza = c.includes(':') ? c.split(':')[0] : null;
+          if (cabeza && hablaDe(cabeza, n) && !subsN.some(x => x !== n && hablaDe(cabeza, x) && etiquetaDe(x).length > etiquetaDe(n).length)) { out.push(c); continue; }
+          if (hablaDe(c, n) && !subsN.some(x => x !== n && hablaDe(c, x) && !formasDe(n).some(f => formasDe(x).includes(f)) && etiquetaDe(x).length > etiquetaDe(n).length && bajo(c).includes(etiquetaDe(x)))) out.push(c);
+        }
       }
       // un párrafo que arranca nombrando a una sola subclase (y no es una lista) habla de ella entero
       const estricto = (o, x) => formasDe(x).some(f => new RegExp('(^|[^a-z])' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?(?![a-z])').test(bajo(o)));
@@ -1318,6 +1325,7 @@
       let mejor = null, pm = 0;
       for (const c of todosCampos(sub).filter(c => c.tipo === 'int' || c.tipo === 'float')) {
         let p = puntosCampo(ws.join(' '), c) + 2 * puntosCampo(otras.join(' '), c);
+        p -= palabrasDe(c.n).filter(x => !VACIAS.has(x) && !ws.some(w => w === x || singular(w) === singular(x))).length;
         const c0 = palabrasDe(c.n)[0];
         if (ws[0] && otras[0] === ws[0] && (ws[0] === c0 || singular(ws[0]) === singular(c0))) p += 2;
         if (p > pm) { pm = p; mejor = c; }
@@ -1330,7 +1338,10 @@
       let t = ' ' + bajo(txt).replace(/\s+/g, ' ') + ' ';
       // los datos que llevan «por» en el nombre («peso por caja») se protegen antes de partir
       const guard = [];
-      for (const c of todosCampos(sub)) { const fr = palabrasDe(c.n).join(' '); if (/\bpor\b/.test(fr) && t.includes(fr)) { t = t.split(fr).join(` §${guard.length}§ `); guard.push(c); } }
+      for (const c of todosCampos(sub)) {
+        const ws = palabrasDe(c.n), frs = [ws.join(' ')].concat(ws.length === 2 ? [`${ws[0]} por ${ws[1]}`, `${ws[0]} por cada ${ws[1]}`] : []);
+        for (const fr of frs) if (/\bpor\b/.test(fr) && t.includes(' ' + fr)) { t = t.split(fr).join(` §${guard.length}§ `); guard.push(c); }
+      }
       // un paréntesis sin cuentas adentro es una aclaración («(o sea, cuántos kg pesa un litro)»)
       t = t.replace(/\(([^()]*)\)/g, (x, d) => /[×*+\/]|\bx\b|\bpor\b|\bmas\b|\bmenos\b|dividid/.test(d) ? ` ( ${d} ) ` : ' ');
       const toks = [];
@@ -1346,7 +1357,7 @@
       if (!toks.some(x => x.op && x.op !== '(' && x.op !== ')')) return null;
       let i = 0;
       const operando = x => {
-        const g = x.match(/^§(\d+)§/); if (g) return C(guard[+g[1]].n);
+        const g = x.match(/§(\d+)§/); if (g) return C(guard[+g[1]].n);
         const nm = x.match(new RegExp('^' + NUMRE + '\\s*(%)?')); if (nm) return N(nm[2] ? num(nm[1]) / 100 : num(nm[1]));
         const c = campoFormula(x, sub, metodo); return c ? C(c.n) : null;
       };
@@ -1370,6 +1381,14 @@
         if (!m || !mw.every(w => m[1].split(' ').some(x => x === w || singular(x) === singular(w)))) continue;
         if (!formasDe(sub).some(fm => m[2].split(' ').some(x => x === fm || singular(x) === singular(fm)))) continue;
         const e = expresion(m[3], sub, metodo);
+        if (e) return e;
+      }
+      // «Tipo: el importe es …», en una frase que ya habla de esa subclase
+      for (const o0 of fraseDe(sub)) {
+        const o = bajo(o0).replace(/\s+/g, ' ');
+        const m = o.match(/(?:^|:\s*)(?:[-*•●]\s*)?(?:el|la)\s+([a-z ]+?)\s+(?:es|son|equivale\s+a|se\s+calcula\s+como)\s+(?!igual\b)(.+?)\.?$/);
+        if (!m || !mw.every(w => m[1].split(' ').some(x => x === w || singular(x) === singular(w)))) continue;
+        const e = expresion(m[2], sub, metodo);
         if (e) return e;
       }
       return null;
@@ -1683,15 +1702,15 @@
       for (const mc of metCol) {
         const ws = palabrasDe(mc.n);
         if (mc.n === quitarN || /^(listo|lista|puede|esta|es|tiene|hay|lleno|llena|vacio|vacia|completo|completa)$/.test(ws[0]) || (col.metodos[mc.n] && col.metodos[mc.n].llamadas.some(l => l.args.length))) continue;
-        if (ws.some(w => /^(sal(e|io|ir|ida)|termin|finaliz|vuelv|vuelt|regres|libera|llega|desocup)/.test(w))) { transiciones[mc.n] = '__inicial__'; continue; }
+        if (ws.some(w => /^(sal(e|io|ir|ida)|termin|finaliz|vuelv|vuelt|regres|libera|llega|desocup)/.test(w) || (w.startsWith('des') && estados.some(x => w.slice(3, 8) === x.r)))) { transiciones[mc.n] = '__inicial__'; continue; }
         const e = estados.find(x => ws.some(w => w.length >= 4 && w.slice(0, 5) === x.r));
-        if (e && /^(a|en|de|pasa|paso|poner|enviar|mandar|entra|entro|ir|va|queda|quedo)$/.test(ws[0]) || e && ws.length === 1) transiciones[mc.n] = e.k;
+        if (e && /^(a|en|de|pasa|paso|poner|enviar|mandar|entra|entro|ir|va|queda|quedo|se|lo|la)$/.test(ws[0]) || e && ws.length === 1) transiciones[mc.n] = e.k;
       }
       if (!quitarN && !Object.keys(transiciones).length) return null;
       const inicial = estados.slice().sort((a, b) => a.pos - b.pos)[0] || null;
       // «estar disponible para la carga»: para subir algo, tiene que estar en ese estado
       const bw = palabrasDe(baseN).map(singular).join('|');
-      const paraCargar = estados.find(e => new RegExp('\\b' + e.r + '[a-z]*\\s+para\\s+(?:la\\s+|el\\s+|recibir\\s+|ser\\s+)?(?:carga\\w*|subir|recib\\w*|' + bw + ')').test(tb));
+      const paraCargar = estados.find(e => new RegExp('\\b' + e.r + '[a-z]*\\s+para\\s+(?:la\\s+|el\\s+|las\\s+|los\\s+|ser\\s+)?(?:carga\\w*|subir|recib\\w*|guard\\w*|agreg\\w*|almacen\\w*|ingres\\w*|aloj\\w*|conten\\w*|' + bw + ')').test(tb));
       // volver al estado del principio exige estar en el que se sale: «salió de reparación» (en reparación), «de regreso» (de viaje)
       const desde = {}, salidas = Object.keys(transiciones).filter(k => transiciones[k] === '__inicial__');
       for (const k of salidas) { const e = estados.find(x => x !== inicial && palabrasDe(k).some(w => w.length >= 4 && w.slice(0, 5) === x.r)); if (e) desde[k] = e.k; }
@@ -2560,8 +2579,8 @@
     // los contenedores de ejemplo: con los datos del test, numerados («AA001AA», «AA002AA», …)
     const ej = K.ejemplo || [], lit = (a, i) => !a ? 'None' : a.k === 'str' ? JSON.stringify(/\d+/.test(a.v) ? a.v.replace(/(\d+)(?!.*\d)/, d => String(+d + i).padStart(d.length, '0')) : `${a.v} ${i + 1}`) : a.k === 'num' ? (a.real && Number.isInteger(a.v) ? a.v.toFixed(1) : String(a.v)) : a.k === 'bool' ? (a.v ? 'True' : 'False') : 'None';
     out.push(`def ${fnCrear}():`, `    return [${Array.from({ length: K.cuantos }, (_, i) => `${C0}(${ej.map(a => lit(a, i)).join(', ')})`).join(', ')}]`, '', '');
-    const nC = (K.colector || palabrasDe(C0).join(' ')).replace(/^(el|la)\s+/, '');
-    out.push(`def ${fnRep}(${cs}, ${L}):`, `    # cada ${palabrasDe(M.baseN).join(' ')} va al primer ${nC} donde entra; devuelve las que no entraron en ninguno`,
+    const nC = (K.colector || palabrasDe(C0).join(' ')).replace(/^(el|la)\s+/, ''), fem = /^la\s/.test(K.colector || '');
+    out.push(`def ${fnRep}(${cs}, ${L}):`, `    # cada ${palabrasDe(M.baseN).join(' ')} va ${fem ? 'a la primera' : 'al primer'} ${nC} donde entra; devuelve ${/a$/.test(palabrasDe(M.baseN)[0]) ? 'las' : 'los'} que no entraron en ${fem ? 'ninguna' : 'ninguno'}`,
       '    afuera = []', `    for ${x} in ${L}:`, '        subida = False', `        for ${c1} in ${cs}:`, '            try:', `                ${c1}.${M.agregarN}(${x})`, '                subida = True', '                break', '            except ValueError:', '                pass',
       '        if not subida:', `            afuera.append(${x})`, '    return afuera', '', '');
     out.push('def main():', `    ${L} = ${fnTodas}()`, `    ${cs} = ${fnCrear}()`, `    afuera = ${fnRep}(${cs}, ${L})`, `    print("Cantidad de ${palabrasDe(L).join(' ')}:", len(${L}))`, `    for ${c1} in ${cs}:`, `        print(${c1})`);
@@ -2572,8 +2591,8 @@
       else if (mc.especial === 'condicion') out.push(`        print("   ${tit(mc.n)}:", "sí" if ${c1}.${mc.n}() else "no")`);
     }
     const ls = M.metCol.find(mc => mc.especial === 'listado');
-    out.push(`    print("No entraron en ningún ${nC}:", len(afuera))`, `    for ${x} in afuera:`, `        print("  ", ${x})`);
-    if (ls) out.push(`    print("${tit(ls.n)} del primer ${nC}:")`, `    print(${cs}[0].${ls.n}())`);
+    out.push(`    print("No entraron en ${fem ? 'ninguna' : 'ningún'} ${nC}:", len(afuera))`, `    for ${x} in afuera:`, `        print("  ", ${x})`);
+    if (ls) out.push(`    print("${tit(ls.n)} ${fem ? 'de la primera' : 'del primer'} ${nC}:")`, `    print(${cs}[0].${ls.n}())`);
     out.push('', '', 'if __name__ == "__main__":', '    main()', '');
     return out;
   }
@@ -2587,7 +2606,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const VERSION = '50ec987';
+  const VERSION = '9d0ab1b';
   const CLAVE = 'lab-dao';
   const S = { enun: null, csvs: {}, tests: {}, archivo: null, carpeta: null, sinTest: false };
   try { const d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (d) Object.assign(S, d); } catch (e) { /* sin almacenamiento */ }
