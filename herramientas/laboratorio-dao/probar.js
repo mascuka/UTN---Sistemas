@@ -36,7 +36,8 @@ let mal = 0;
       const mn = spawnSync('python3', [r.archivos['main.py'] ? 'main.py' : Object.keys(r.archivos)[0]], { cwd: dir, encoding: 'utf8' });
       // «Lo que muestra el main» de la página tiene que ser lo mismo que imprime el main de verdad
       const salida = (mn.stdout || '').split('\n').map(l => l.trim());
-      const distintos = (r.resultados || []).filter(y => !salida.includes(`${y.titulo}: ${y.valor}`));
+      // (el listado de cada objeto se compara por su primer renglón)
+      const distintos = (r.resultados || []).filter(y => y.lista ? !(salida.includes(`${y.titulo}:`) && salida.includes(y.valor.split(' … ')[0])) : !salida.includes(`${y.titulo}: ${y.valor}`));
       py = ` · pytest: ${(pt.stdout.match(/\d+ (?:passed|failed)[^\n]*?(?= in )/g) || ['?']).pop()}${mn.status ? ' · el main falla' : ''}${r.resultados ? (distintos.length ? ' · lo que muestra la página no es lo del main: ' + distintos.map(y => y.titulo).join(', ') : ' · la página muestra lo mismo que el main') : ''}`;
       if (esperado && (pt.status || mn.status || distintos.length)) mal++;
       fs.rmSync(dir, { recursive: true, force: true });

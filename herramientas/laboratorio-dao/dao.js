@@ -502,8 +502,11 @@
     const gMet = grupos.filter(g => g !== gEst).sort((a, b) => b.length - a.length).find(g => g.length >= 2) || [];
     // el verbo del pedido no va en el nombre ni en lo que muestra el main: «Informar la recaudación total» → recaudacion_total
     const sinVerbo = t => t.replace(/^(?:informar|informe|calcular|calcule|mostrar|muestre|determinar|determine|obtener|obtenga|indicar|indique|devolver|devuelva|retornar)\s+(?:(?:el|la|los|las)\s+)?/i, '').replace(/^./, c => c.toUpperCase());
-    const pedidos = gMet.map(x => { const m = x.texto.match(/^([^:]{2,80}):\s*(.*)$/); return { titulo: sinVerbo(m ? m[1] : x.texto.replace(/\.$/, '')), desc: m ? m[2] : '', todo: x.texto }; })
-      .filter(p => !/polimorfismo/i.test(p.todo));
+    const todosPed = gMet.map(x => { const m = x.texto.match(/^([^:]{2,80}):\s*(.*)$/); return { titulo: sinVerbo(m ? m[1] : x.texto.replace(/\.$/, '')), desc: m ? m[2] : '', todo: x.texto }; });
+    const pedidos = todosPed.filter(p => !/polimorfismo/i.test(p.todo));
+    // «Informar importe de cada equipaje según su tipo (aplicando polimorfismo)»: no es un método de la colección, pero el
+    // main lo muestra recorriéndola (cada objeto con su __str__, que lleva el importe)
+    const pedPoli = todosPed.find(p => /polimorfismo/i.test(p.todo));
     const parecido = (nm, p) => { const ws = palabrasDe(nm).filter(w => !VACIAS.has(w)); const pw = bajo(p.titulo + ' ' + p.desc).split(/[^a-z0-9]+/); return ws.filter(w => pw.some(x => x === w || singular(x) === singular(w) || x.startsWith(w.slice(0, 5)) && w.length >= 5)).length / Math.max(1, ws.length); };
     const delMain = (T.metodosDeMain || []).filter(x => colectorN && bajo(x.fn).includes(bajo(colectorN))).map(x => x.m);
     const metodosCol = col ? [...new Set(Object.keys(col.metodos).concat(delMain))].filter(m => m !== agregarN) : [];
@@ -688,7 +691,10 @@
     // la carpeta de los CSV: la que dice el enunciado («se encuentran en la carpeta data/») o la del ZIP
     const mc0 = enunciado && String(enunciado).match(/\bcarpeta\s+(?:`([A-Za-z_][\w-]*)\/?`|[“"']([A-Za-z_][\w-]*)\/?[”"']|([A-Za-z_][\w-]*)\/(?![\w]))/);
     const carpeta = carpetaCsv || (mc0 ? mc0[1] || mc0[2] || mc0[3] : null);
-    const modelo = { baseN, subsN, componentes, campos, comunes, metodosEnt, auxiliares, colectorN: nColectorFinal, listaN, agregarN, metCol, strDe: {}, tipoDeSub, etiquetasTipo, sep, conEncabezado, csvPrincipal, csvs, unArchivo, modDe, textoCsv: csvT,
+    // el singular para mostrar (no el de comparar palabras): viajes → viaje, clientes → cliente, sucursales → sucursal, inmuebles → inmueble
+    const singularTexto = w => /[bcdfgkpt][lr]es$/.test(w) ? w.slice(0, -1) : /ciones$/.test(w) ? w.slice(0, -2) : /[lnrd]es$/.test(w) ? w.slice(0, -2) : /s$/.test(w) ? w.slice(0, -1) : w;
+    const mostrarCada = pedPoli ? (et => /\bde\s+cada\b/.test(et) ? et : `${et || 'Importe'} de cada ${singularTexto(listaN.replace(/_/g, ' ').split(' ')[0])}`)(capital(bajo(pedPoli.titulo).replace(/\s*\([^)]*\)/g, '').replace(/\s*(?:mediante|aplicando|usando|con|por)\s+(?:el\s+)?polimorfismo/, '').replace(/\s*segun\s+(?:su|el)\s+tipo/, '').replace(/[."]/g, '').trim())) : null;
+    const modelo = { baseN, subsN, componentes, campos, comunes, metodosEnt, auxiliares, colectorN: nColectorFinal, listaN, agregarN, metCol, strDe: {}, tipoDeSub, etiquetasTipo, sep, conEncabezado, csvPrincipal, csvs, unArchivo, modDe, textoCsv: csvT, mostrarCada,
       etiquetas, validaciones, strPartes, mainUsa: Object.fromEntries(Object.entries(T.mainUsa).map(([f, us]) => [f, Math.max(0, ...us.map(u => u.args.length))])), variosCsv, csvDe, infoCsv, carpeta,
       llamadasCol: col ? Object.fromEntries(Object.entries(col.metodos).map(([m, x]) => [m, x.llamadas[0] ? x.llamadas[0].args.map(TestLee.texto) : []])) : {} };
     const elegido = {};   // sub.metodo → IR
@@ -880,7 +886,8 @@
           : v.k === 'obj' ? (modelo.strDe[v.clase] ? modelo.strDe[v.clase](v) : nombreDe(v)) : v.k === 'lista' ? `${v.items.length}`
           : typeof v === 'object' ? '{' + Object.entries(v).map(([k, x]) => `${repr(k)}: ${repr(x)}`).join(', ') + '}' : String(v);
         const leg = mc => capital((mc.pedido && mc.pedido.titulo ? bajo(mc.pedido.titulo) : mc.n).replace(/_/g, ' '));
-        return [{ titulo: `Cantidad de ${listaN.replace(/_/g, ' ')}`, valor: String(objs.length) },
+        const cada = mostrarCada ? [{ titulo: mostrarCada, valor: (modelo.strDe[objs[0].clase] ? modelo.strDe[objs[0].clase](objs[0]) : nombreDe(objs[0])) + (objs.length > 1 ? ` … y ${objs.length - 1} más` : ''), lista: true }] : [];
+        return [...cada, { titulo: `Cantidad de ${listaN.replace(/_/g, ' ')}`, valor: String(objs.length) },
           ...metCol.filter(mc => !(mc.params || []).length).map(mc => { const v = llamarCol(col, mc); return { titulo: leg(mc), valor: ['suma', 'promedio'].includes(mc.tipo) && typeof v === 'number' ? v.toFixed(2) : fmt(v), sinTest: !!mc.sinTest }; })];
       } catch (e) { return null; }
     })();
@@ -1064,7 +1071,10 @@
     });
     if (!tipos.length && M.subsN.length) lee.push(`            ${snake(M.colectorN)}.${M.agregarN}(${M.subsN[0]}(${M.campos[M.subsN[0]].map(c => conv(c, `datos[${c.col}]`)).join(', ')}))`);
     const rutaCsv = M.carpeta ? `os.path.join(os.path.dirname(os.path.abspath(__file__)), "${M.carpeta}", "${archivoCsv}")` : `"${archivoCsv}"`;
-    const main = ['def main():', `    ${snake(M.colectorN)} = ${M.colectorN}()`, `    leer_${M.listaN}(${rutaCsv}, ${snake(M.colectorN)})`, `    print("Cantidad de ${M.listaN.replace(/_/g, ' ')}:", len(${snake(M.colectorN)}.${M.listaN}))`];
+    const main = ['def main():', `    ${snake(M.colectorN)} = ${M.colectorN}()`, `    leer_${M.listaN}(${rutaCsv}, ${snake(M.colectorN)})`];
+    // el punto de polimorfismo: cada objeto con su importe (su __str__)
+    if (M.mostrarCada) { const v = snake(M.baseN)[0]; main.push(`    print("${M.mostrarCada}:")`, `    for ${v} in ${snake(M.colectorN)}.${M.listaN}:`, `        print(${v})`); }
+    main.push(`    print("Cantidad de ${M.listaN.replace(/_/g, ' ')}:", len(${snake(M.colectorN)}.${M.listaN}))`);
     for (const mc of M.metCol) {
       const tit = capital(nombreLegible(mc.pedido && mc.pedido.titulo ? bajo(mc.pedido.titulo) : mc.n)).replace(/"/g, '');
       const llamada = `${snake(M.colectorN)}.${mc.n}()`;
