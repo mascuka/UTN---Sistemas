@@ -1936,6 +1936,10 @@
   .esc summary:hover{color:var(--text)}
   .esc summary svg{width:15px;height:15px;margin-left:auto;color:var(--muted);transition:transform .2s;flex:none}
   .esc[open] summary svg{transform:rotate(180deg)}
+  .esc-tabs{display:flex;gap:2px;margin:0 12px 10px;padding:3px;background:var(--hover);border-radius:9px}
+  .esc-tabs button{flex:1;border:0;background:none;border-radius:7px;padding:5px 8px;font:500 .8rem var(--sans);color:var(--muted);cursor:pointer}
+  .esc-tabs button.on{background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  @media (prefers-color-scheme: dark){ .esc-tabs button.on{background:var(--sel);box-shadow:none} }
   .esc-calc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:2px 12px 10px;font-size:.84rem;color:var(--muted)}
   .esc-calc input{width:64px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;text-align:center}
   .esc-calc input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -10657,30 +10661,48 @@ function calendarioInicio(){
     <div class="ic-ley">${TIPOS_FECHA.map(t => `<span>${iconoLeyenda(t)}${t}</span>`).join("")}<span><i class="ic-tent"></i>Tentativa</span><span class="ic-ayuda">Tocá un día para anotar algo</span></div>
   </section>`;
 }
-/* La escala de notas del examen final (la misma para todas las materias), con una calculadora: el porcentaje → la nota.
+/* La escala de notas, con una calculadora (el porcentaje → la nota). Hay dos: la de las materias comunes (la de los
+   parciales: se aprueba con 4, desde 55 %) y la de las electivas (desde 6, 60 %); la pestaña elegida queda guardada.
    En la compu va abierta; en el celular, plegada (ahí la columna va arriba del calendario) */
-const ESCALA = [[10, 96, 100, "Sobresaliente"], [9, 87, 95, "Distinguido"], [8, 78, 86, "Muy bueno"], [7, 69, 77, "Bueno"], [6, 60, 68, "Aprobado"]];
+const ESCALAS = {
+  comun: { t: "Materias", filas: [[10, 96, 100], [9, 87, 95], [8, 78, 86], [7, 69, 77], [6, 60, 68], [5, 58, 59], [4, 55, 57]].map(f => [...f, "Aprueba"]), bajo: ["1 a 3", "No aprueba"] },
+  electiva: { t: "Electivas", filas: [[10, 96, 100, "Sobresaliente"], [9, 87, 95, "Distinguido"], [8, 78, 86, "Muy bueno"], [7, 69, 77, "Bueno"], [6, 60, 68, "Aprobado"]], bajo: ["1 a 5", "Insuficiente"] }
+};
+const CLAVE_ESCALA = "isi-escala";
+const escalaElegida = () => ESCALAS[leerLocal(CLAVE_ESCALA)] ? leerLocal(CLAVE_ESCALA) : "comun";
+function cuerpoEscala(k){
+  const E = ESCALAS[k], min = E.filas[E.filas.length - 1][1];
+  return `<div class="esc-tabs" role="tablist">${Object.entries(ESCALAS).map(([x, e]) => `<button role="tab" aria-selected="${x === k}" class="${x === k ? "on" : ""}" data-escala="${x}">${e.t}</button>`).join("")}</div>
+    <label class="esc-calc">¿Cuánto sacaste? <input id="escPct" inputmode="decimal" maxlength="6" placeholder="%" aria-label="Porcentaje" autocomplete="off"><span class="esc-res" id="escRes" aria-live="polite"></span></label>
+    <table class="esc-t"><tbody>
+      ${E.filas.map(([n, a, b, c]) => `<tr data-esc="${n}"><td>${n}</td><td>${a === b ? `${a} %` : `${a} % a ${b} %`}</td><td>${c}</td></tr>`).join("")}
+      <tr class="insuf" data-esc="0"><td>${E.bajo[0]}</td><td>menos de ${min} %</td><td>${E.bajo[1]}</td></tr>
+    </tbody></table>`;
+}
 function escalaNotas(){
   const abierta = matchMedia("(min-width: 900px)").matches;
   return `<details class="esc"${abierta ? " open" : ""}>
-    <summary>Escala de notas · examen final<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-    <label class="esc-calc">¿Cuánto sacaste? <input id="escPct" inputmode="decimal" maxlength="6" placeholder="%" aria-label="Porcentaje del examen" autocomplete="off"><span class="esc-res" id="escRes" aria-live="polite"></span></label>
-    <table class="esc-t"><tbody>
-      ${ESCALA.map(([n, a, b, c]) => `<tr data-esc="${n}"><td>${n}</td><td>${a} % a ${b} %</td><td>${c}</td></tr>`).join("")}
-      <tr class="insuf" data-esc="0"><td>1 a 5</td><td>menos de 60 %</td><td>Insuficiente</td></tr>
-    </tbody></table>
+    <summary>Escala de notas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="esc-cuerpo">${cuerpoEscala(escalaElegida())}</div>
   </details>`;
 }
-/* La nota de un porcentaje: la fila de la escala, o entre dos (68,5 %: depende de cómo redondee la cátedra) */
-function notaDePorcentaje(txt){
-  const p = parseFloat(String(txt).replace(",", "."));
+/* La nota de un porcentaje en esa escala: su fila, o entre dos (68,5 %: depende de cómo redondee la cátedra) */
+function notaDePorcentaje(txt, k = escalaElegida()){
+  const E = ESCALAS[k], p = parseFloat(String(txt).replace(",", "."));
   if(!String(txt).trim() || Number.isNaN(p)) return { texto: "", fila: null };
   if(p < 0 || p > 100) return { texto: "Poné un porcentaje de 0 a 100", fila: null };
-  if(p < 60) return { texto: "Insuficiente (1 a 5)", fila: 0 };
-  const f = ESCALA.find(([, a, b]) => p >= a && p <= b);
-  if(f) return { texto: `Nota ${f[0]} · ${f[3]}`, fila: f[0] };
-  const abajo = ESCALA.find(([, , b]) => p > b);
+  if(p < E.filas[E.filas.length - 1][1]) return { texto: `${E.bajo[1]} (${E.bajo[0]})`, fila: 0 };
+  const f = E.filas.find(([, a, b]) => p >= a && p <= b);
+  if(f) return { texto: `Nota ${f[0]}${k === "electiva" ? " · " + f[3] : ""}`, fila: f[0] };
+  const abajo = E.filas.find(([, , b]) => p > b);
   return { texto: `Entre ${abajo[0]} y ${abajo[0] + 1}: depende de cómo redondee la cátedra`, fila: null };
+}
+function calcularEscala(){
+  const inp = $("#escPct");
+  if(!inp) return;
+  const r = notaDePorcentaje(inp.value);
+  $("#escRes").textContent = r.texto;
+  document.querySelectorAll("[data-esc]").forEach(tr => tr.classList.toggle("on", r.fila !== null && +tr.dataset.esc === r.fila));
 }
 
 /* Inicio: solo lo que viene, las próximas fechas y el calendario del mes en grande */
@@ -11466,12 +11488,15 @@ document.addEventListener("change", e => {
   else a.value = (k.startsWith("nivel:") ? anios.niveles[k.slice(6)] : anios.materias[k]) || "";
 });
 document.addEventListener("change", e => { if(e.target.matches && e.target.matches(".nt-in")) ponerNotaCursada(e.target); });
-// La calculadora de la escala de notas (Inicio): marca la fila y dice la nota mientras se escribe
-document.addEventListener("input", e => {
-  if(e.target.id !== "escPct") return;
-  const r = notaDePorcentaje(e.target.value);
-  $("#escRes").textContent = r.texto;
-  document.querySelectorAll("[data-esc]").forEach(tr => tr.classList.toggle("on", r.fila !== null && +tr.dataset.esc === r.fila));
+// La escala de notas (Inicio): la calculadora mientras se escribe, y las pestañas Materias / Electivas (con lo escrito)
+document.addEventListener("input", e => { if(e.target.id === "escPct") calcularEscala(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-escala]");
+  if(!t) return;
+  const v = $("#escPct") ? $("#escPct").value : "";
+  guardarLocal(CLAVE_ESCALA, t.dataset.escala);
+  $(".esc-cuerpo").innerHTML = cuerpoEscala(t.dataset.escala);
+  $("#escPct").value = v; calcularEscala();
 });
 document.addEventListener("change", e => { if(e.target.id === "calHasta") CR.form.hasta = e.target.value; });
 
