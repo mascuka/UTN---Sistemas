@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratorio DAO</title>
+<title>Herramienta de estudio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d8992'/%3E%3Cpath d='M20 18h14a8 8 0 0 1 0 16H26v12h-6zM26 24v4h8a2 2 0 0 0 0-4z' fill='white'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -39,8 +39,6 @@
   .env{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
   header.cab{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
   .cab h1{font:500 1.9rem/1.15 var(--serif);letter-spacing:-.015em}
-  .cab .version{display:inline-block;font-size:.78rem;color:var(--muted);margin-top:8px}
-  .cab .sello{display:inline-flex;align-items:center;font-size:.78rem;color:var(--ok);background:var(--ok-soft);border-radius:99px;padding:2px 10px;margin:8px 8px 0 0}
   .tema{margin-left:auto;flex:none;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;color:var(--muted)}
   .tema:hover{color:var(--text);background:var(--hover)}
   .tema svg{width:17px;height:17px}
@@ -91,8 +89,7 @@
   <div id="avisoVersion"></div>
   <header class="cab">
     <div>
-      <h1>Laboratorio DAO · Recuperatorio</h1>
-      <span class="sello">● Funciona sin internet</span><span class="version">Versión del 26/11/2026 · 279ae68</span>
+      <h1>Herramienta de estudio</h1>
     </div>
     <button class="tema" id="tema" title="Cambiar tema" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </header>
@@ -1375,7 +1372,26 @@
         const v = num(m[3]), op = m[2] === 'mas' ? '>' : '<';
         const cerca = (m[4] || '') + ' ' + (m[1] || '');
         const met = metodoCalc.find(mm => palabrasDe(mm).every(w => cerca.includes(w.slice(0, 5))));
-        const c = met ? null : campoDe(m[4] && !/^(metros|cuadrados|m2|pesos)$/.test(m[4].split(' ')[0]) ? m[4] : (m[4] || '') + ' ' + (m[1] || ''), s || subsN[0], ['int', 'float']);
+        let c = null;
+        if (!met) {
+          const n0 = s || subsN[0], T2 = ['int', 'float'], unidad = m[4] && /^(metros|cuadrados|m2|pesos)$/.test(m[4].split(' ')[0]);
+          c = campoDe(m[4] && !unidad ? m[4] : (m[4] || '') + ' ' + (m[1] || ''), n0, T2);
+          // «consumo de más de 500 kWh»: si lo de antes nombra un campo tanto como la unidad de después (kWh → precio_kwh), es lo de antes
+          if (m[1] && m[4] && !unidad) { const cA = campoDe(m[1], n0, T2); if (cA && cA !== c && puntosCampo(m[1], cA) >= puntosCampo(m[4], c || cA)) c = cA; }
+        }
+        if (met) filtro.push({ t: 'cmp', op, e: MET(met), v });
+        else if (c) filtro.push({ t: 'cmp', op, e: C(c.n), v });
+      }
+      // «con consumo >500 kWh», «consumo mayor a 500», «importe superior a $10.000», «al menos 3 …», «como máximo 20»:
+      // lo que se compara es lo que viene antes (el consumo), no la unidad de después (kWh)
+      for (const m of fd.matchAll(new RegExp('(?:^|[^a-z])([a-z][a-z ]{2,40}?)\\s*(>=|<=|>|<|(?:mayor|menor|superior|inferior)(?:es)?\\s+(?:o\\s+igual(?:es)?\\s+)?(?:a|al|que)|al\\s+menos|como\\s+minimo|como\\s+maximo|hasta)\\s*(?:de\\s+)?' + NUMRE + '\\s*([a-z]+(?:\\s+[a-z]+){0,2})?', 'g'))) {
+        const t = m[2], igual = /=|o\s+igual|al\s+menos|como\s+(?:minimo|maximo)|hasta/.test(t);
+        const op = (/^>|mayor|superior|al\s+menos|como\s+minimo/.test(t) ? '>' : '<') + (igual ? '=' : ''), v = num(m[3]);
+        const antes = m[1].trim();
+        const met = metodoCalc.find(mm => palabrasDe(mm).every(w => antes.includes(w.slice(0, 5))));
+        // si lo de antes no nombra un dato, lo de después: «al menos 500 kWh de consumo» → el consumo (no la unidad)
+        const deX = ((m[4] || '').match(/\bde\s+([a-z]+)/) || [])[1];
+        const c = met ? null : campoDe(antes, s || subsN[0], ['int', 'float']) || (deX ? campoDe(deX, s || subsN[0], ['int', 'float']) : null) || (m[4] ? campoDe(m[4], s || subsN[0], ['int', 'float']) : null);
         if (met) filtro.push({ t: 'cmp', op, e: MET(met), v });
         else if (c) filtro.push({ t: 'cmp', op, e: C(c.n), v });
       }
@@ -1438,6 +1454,14 @@
         const m = calcDe(f); return m ? MET(m) : null;
       })();
       mc.filtro = filtro;
+      // un pedido con una condición con número («>500 kWh», «más de 3», «al menos 2») que no se pudo leer: avisar
+      if (/\d/.test(fd) && /[<>]|\bmas\s+de\b|\bmenos\s+de\b|\bmayor|\bmenor|\bsuperior|\binferior|al\s+menos|como\s+(?:minimo|maximo)|\bhasta\b|\bentre\b/.test(fd) && !filtro.some(x => x.t === 'cmp' || x.t === 'entre'))
+        avisos.push(`${mc.n}(): no pude leer la condición de «${mc.pedido.titulo}»; revisá ese método.`);
+    }
+    // lo que pide el enunciado y el test no prueba: sale solo del enunciado, así que conviene mirar lo que da el main
+    {
+      const sinProbar = metCol.filter(mc => mc.sinTest).map(mc => mc.n + '()');
+      if (sinProbar.length) avisos.push(`El test no prueba ${sinProbar.length === 1 ? sinProbar[0] : sinProbar.slice(0, -1).join(', ') + ' ni ' + sinProbar.slice(-1)}: ${sinProbar.length === 1 ? 'lo armé' : 'los armé'} solo con el enunciado. Fijate que lo que muestra el main tenga sentido.`);
     }
 
     const usaCol = new Set();
@@ -1503,7 +1527,7 @@
     }
     function filtrar(lista, filtro, args) {
       const arg = i => valorPy((args || [])[i]);
-      return lista.filter(o => filtro.every(f => f.t === 'es' ? o.clase === f.n : f.t === 'campo' ? !!valorCampo(o, f.n) : f.t === 'no' ? !evalIR(f.e, o) : f.t === 'met' ? !!evalIR(f.e, o) : f.t === 'entre' ? (v => v >= arg(f.a) && v <= arg(f.b))(evalIR(f.e, o)) : f.t === 'cmp' ? (f.op === '>' ? evalIR(f.e, o) > f.v : evalIR(f.e, o) < f.v) : true));
+      return lista.filter(o => filtro.every(f => f.t === 'es' ? o.clase === f.n : f.t === 'campo' ? !!valorCampo(o, f.n) : f.t === 'no' ? !evalIR(f.e, o) : f.t === 'met' ? !!evalIR(f.e, o) : f.t === 'entre' ? (v => v >= arg(f.a) && v <= arg(f.b))(evalIR(f.e, o)) : f.t === 'cmp' ? (x => f.op === '>' ? x > f.v : f.op === '>=' ? x >= f.v : f.op === '<=' ? x <= f.v : x < f.v)(evalIR(f.e, o)) : true));
     }
     function llamarCol(o, mc, args) {
       const lista = filtrar(o.agregados, mc.filtro || [], args);
@@ -1755,9 +1779,11 @@
         }
         else if (mc.tipo === 'lista') ls.push(`        return [${v} for ${v} in self.${L}${donde(f)}]`);
         else if (mc.tipo === 'suma') ls.push(`        return sum(${mc.expr ? py(mc.expr, v) : '0'} for ${v} in self.${L}${donde(f)})`);
-        else if (mc.tipo === 'cuenta') ls.push(`        return len([${v} for ${v} in self.${L}${donde(f)}])`);
+        else if (mc.tipo === 'cuenta') ls.push(f.length ? `        return len([${v} for ${v} in self.${L}${donde(f)}])` : `        return len(self.${L})`);
         else if (mc.tipo === 'max' || mc.tipo === 'min') {
-          ls.push(`        candidatos = [${v} for ${v} in self.${L}${donde(f)}]`, '        if not candidatos:', '            return None', `        elegido = ${mc.tipo}(candidatos, key=lambda ${v}: ${mc.clave ? py(mc.clave, v) : '0'})`);
+          const cands = f.length ? 'candidatos' : `self.${L}`;
+          if (f.length) ls.push(`        candidatos = [${v} for ${v} in self.${L}${donde(f)}]`);
+          ls.push(`        if not ${cands}:`, '            return None', `        elegido = ${mc.tipo}(${cands}, key=lambda ${v}: ${mc.clave ? py(mc.clave, v) : '0'})`);
           ls.push(`        return ${!mc.devuelve ? 'elegido' : mc.devuelve.length === 1 ? 'elegido.' + mc.devuelve[0] : 'f"' + mc.devuelve.map(c => '{elegido.' + c + '}').join(' ') + '"'}`);
         } else if (mc.tipo === 'por') {
           const k = mc.clave ? mc.clave.n : 'tipo';
@@ -1776,15 +1802,23 @@
     if (M.conEncabezado) lee.push('        archivo.readline()   # la primera línea son los títulos');
     lee.push('        for linea in archivo:', '            if not linea.strip():', '                continue', `            datos = linea.strip().split("${M.sep}")`);
     const tipos = Object.entries(M.tipoDeSub);
+    const todosConCodigo = M.subsN.every(n => Object.values(M.tipoDeSub).includes(n));
+    if (tipos.length > 1) lee.push('            tipo = datos[0].strip()');
     tipos.forEach(([k, sub], i) => {
-      const iTipo = 0;
       const args = M.campos[sub].map(c => conv(c, `datos[${c.col}]`));
-      lee.push(`            ${i === 0 ? 'if' : i === tipos.length - 1 ? 'else' : 'elif'}${i === tipos.length - 1 && i > 0 ? '' : ` datos[${iTipo}].strip() == "${k}"`}:`, `                ${snake(M.colectorN)}.${M.agregarN}(${sub}(${args.join(', ')}))`);
+      const ultimo = i === tipos.length - 1 && i > 0, sinCond = ultimo && !todosConCodigo;
+      const cond = tipos.length > 1 ? `tipo == "${k}"` : `datos[0].strip() == "${k}"`;
+      lee.push(`            ${i === 0 ? 'if' : sinCond ? 'else' : 'elif'}${sinCond ? '' : ' ' + cond}:`, `                ${snake(M.colectorN)}.${M.agregarN}(${sub}(${args.join(', ')}))`);
     });
     if (!tipos.length && M.subsN.length) lee.push(`            ${snake(M.colectorN)}.${M.agregarN}(${M.subsN[0]}(${M.campos[M.subsN[0]].map(c => conv(c, `datos[${c.col}]`)).join(', ')}))`);
     const rutaCsv = M.carpeta ? `os.path.join(os.path.dirname(os.path.abspath(__file__)), "${M.carpeta}", "${archivoCsv}")` : `"${archivoCsv}"`;
     const main = ['def main():', `    ${snake(M.colectorN)} = ${M.colectorN}()`, `    leer_${M.listaN}(${rutaCsv}, ${snake(M.colectorN)})`, `    print("Cantidad de ${M.listaN.replace(/_/g, ' ')}:", len(${snake(M.colectorN)}.${M.listaN}))`];
-    for (const mc of M.metCol) main.push(`    print("${capital(nombreLegible(mc.pedido && mc.pedido.titulo ? bajo(mc.pedido.titulo) : mc.n)).replace(/"/g, '')}:", ${snake(M.colectorN)}.${mc.n}())`);
+    for (const mc of M.metCol) {
+      const tit = capital(nombreLegible(mc.pedido && mc.pedido.titulo ? bajo(mc.pedido.titulo) : mc.n)).replace(/"/g, '');
+      const llamada = `${snake(M.colectorN)}.${mc.n}()`;
+      // las sumas y los promedios, con 2 decimales (multiplicar por 1.15 deja restos como 2256160.0000000005)
+      main.push(['suma', 'promedio'].includes(mc.tipo) && !(mc.params || []).length ? `    print(f"${tit}: {${llamada}:.2f}")` : `    print("${tit}:", ${llamada})`);
+    }
     main.push('', '', 'if __name__ == "__main__":', '    main()');
     // armar los archivos: uno solo (si el test importa todo de un módulo) o uno por clase
     const orden = [M.baseN, ...M.subsN, ...(M.componentes || []), M.colectorN];
@@ -1896,7 +1930,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const VERSION = '279ae68';
+  const VERSION = 'cf67c76';
   const CLAVE = 'lab-dao';
   const S = { enun: null, csvs: {}, tests: {}, archivo: null, carpeta: null };
   try { const d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (d) Object.assign(S, d); } catch (e) { /* sin almacenamiento */ }
