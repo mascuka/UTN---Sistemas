@@ -1,5 +1,6 @@
-/* Prueba del laboratorio de DAO con los parciales y simulacros del repo: abre cada ZIP como lo hace la página (el
-   enunciado, los CSV y los tests, sin las soluciones que traen adentro), arma la solución y mira que cumpla las
+/* Prueba del laboratorio de DAO con los parciales y simulacros del repo: abre el 01-enunciado.zip de cada uno (en su
+   carpeta, al lado de 02-solucion.zip) como lo hace la página (el enunciado, los CSV y los tests; si trae una
+   solución adentro, la deja afuera), arma la solución y mira que cumpla las
    comprobaciones del test. Si hay python3 con pytest, además la corre de verdad (los tests y el main).
    También prueba los casos de casos-herramienta/ (una carpeta por ejercicio, con enunciado.txt, el CSV y el test): ahí
    salida-esperada.txt tiene los renglones que el main tiene que imprimir, sacados a mano del CSV, porque esos tests no
@@ -10,13 +11,15 @@ const P = require('../laboratorio/proyecto.js'), D = require('./dao.js');
 const DIR = path.join(__dirname, '../../material/desarrollo-de-aplicaciones-con-objetos/p1/parcial');
 const CASOS = path.join(DIR, 'casos-herramienta');
 // lo que tiene que pasar con cada ZIP (los que todavía no resuelve quedan anotados como tales); los casos, todos
-const ESPERADO = { '03-parcial-4k3-transporte-de-pasajeros.zip': 'todo', '04-simulacro-la-fabrica.zip': 'todo', '05-simulacro-hospital.zip': 'todo', '07-modelo-la-inmobiliaria.zip': 'todo', '08-modelo-el-supermercado.zip': 'todo' };
+// (la empresa de transporte trae el enunciado en PDF y sin tests: no se resuelve sola)
+const ESPERADO = Object.fromEntries(['parcial-4k1-t2-equipajes', 'parcial-4k3-t2-envios', 'parcial-4k3-t3-transporte-de-pasajeros', 'recuperatorio-4k3-consumos-de-energia',
+  'simulacro-la-fabrica', 'simulacro-hospital', 'modelo-la-inmobiliaria', 'modelo-el-supermercado'].map(n => [n, 'todo']));
 const conPytest = spawnSync('python3', ['-m', 'pytest', '--version'], { encoding: 'utf8' }).status === 0;
 const deco = b => P.decodificar(b);
 let mal = 0;
 
 async function deZip(z) {
-  const a = await P.leerZip(fs.readFileSync(path.join(DIR, z)));
+  const a = await P.leerZip(fs.readFileSync(path.join(DIR, z, '01-enunciado.zip')));
   const sol = r => /soluci|resoluci|resuelt|propuesta|respuesta/i.test(r);
   const rutas = Object.keys(a).filter(r => !sol(r));
   const enun = rutas.filter(r => /\.(md|txt)$/i.test(r) && !/(^|\/)(LEEME|LICENSE)[^/]*$/i.test(r)).sort((x, y) => /enunciado|consigna|readme/i.test(y) - /enunciado|consigna|readme/i.test(x))[0];
@@ -38,7 +41,7 @@ function deCarpeta(n) {
 
 (async () => {
   const casos = [];
-  for (const z of fs.readdirSync(DIR).filter(f => f.endsWith('.zip')).sort()) casos.push(await deZip(z));
+  for (const z of fs.readdirSync(DIR).filter(f => fs.existsSync(path.join(DIR, f, '01-enunciado.zip'))).sort()) casos.push(await deZip(z));
   if (fs.existsSync(CASOS)) for (const n of fs.readdirSync(CASOS).sort()) if (fs.statSync(path.join(CASOS, n)).isDirectory()) casos.push(deCarpeta(n));
   for (const { nombre: z, enunciado, csvs, tests, esperado, lineas } of casos) {
     if (!enunciado || !Object.keys(tests).length) { console.log(`· ${z}: ${!enunciado ? 'sin enunciado en texto (es un PDF)' : 'no trae tests'}${esperado ? ' ✗ y debía andar' : ''}`); if (esperado) mal++; continue; }
