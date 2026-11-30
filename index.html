@@ -1929,6 +1929,25 @@
   .in-h2 a{margin-left:auto;font-weight:400;font-size:.84rem;color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
   .in-h2 a:hover{color:var(--accent)}
   .in-nada{color:var(--text2);font-size:.92rem;padding:8px 2px;line-height:1.55}
+  /* Escala de notas del final, en Inicio */
+  .esc{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+  .esc summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font:500 .86rem var(--sans);color:var(--text2)}
+  .esc summary::-webkit-details-marker{display:none}
+  .esc summary:hover{color:var(--text)}
+  .esc summary svg{width:15px;height:15px;margin-left:auto;color:var(--muted);transition:transform .2s;flex:none}
+  .esc[open] summary svg{transform:rotate(180deg)}
+  .esc-calc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:2px 12px 10px;font-size:.84rem;color:var(--muted)}
+  .esc-calc input{width:64px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;text-align:center}
+  .esc-calc input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .esc-res{color:var(--text);font-weight:500}
+  .esc-t{width:100%;border-collapse:collapse;font-size:.84rem}
+  .esc-t td{padding:6px 12px;border-top:1px solid var(--line)}
+  .esc-t td:first-child{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .esc-t td:nth-child(2){color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .esc-t td:last-child{text-align:right}
+  .esc-t tr.on td{background:var(--accent-soft)}
+  .esc-t tr.on td:first-child{color:var(--accent)}
+  .esc-t tr.insuf td:last-child{color:var(--rojo)}
   .in-link{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
   .in .fe-f{padding:11px 2px}
   .in .fe-d{width:46px}
@@ -10638,6 +10657,32 @@ function calendarioInicio(){
     <div class="ic-ley">${TIPOS_FECHA.map(t => `<span>${iconoLeyenda(t)}${t}</span>`).join("")}<span><i class="ic-tent"></i>Tentativa</span><span class="ic-ayuda">Tocá un día para anotar algo</span></div>
   </section>`;
 }
+/* La escala de notas del examen final (la misma para todas las materias), con una calculadora: el porcentaje → la nota.
+   En la compu va abierta; en el celular, plegada (ahí la columna va arriba del calendario) */
+const ESCALA = [[10, 96, 100, "Sobresaliente"], [9, 87, 95, "Distinguido"], [8, 78, 86, "Muy bueno"], [7, 69, 77, "Bueno"], [6, 60, 68, "Aprobado"]];
+function escalaNotas(){
+  const abierta = matchMedia("(min-width: 900px)").matches;
+  return `<details class="esc"${abierta ? " open" : ""}>
+    <summary>Escala de notas · examen final<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <label class="esc-calc">¿Cuánto sacaste? <input id="escPct" inputmode="decimal" maxlength="6" placeholder="%" aria-label="Porcentaje del examen" autocomplete="off"><span class="esc-res" id="escRes" aria-live="polite"></span></label>
+    <table class="esc-t"><tbody>
+      ${ESCALA.map(([n, a, b, c]) => `<tr data-esc="${n}"><td>${n}</td><td>${a} % a ${b} %</td><td>${c}</td></tr>`).join("")}
+      <tr class="insuf" data-esc="0"><td>1 a 5</td><td>menos de 60 %</td><td>Insuficiente</td></tr>
+    </tbody></table>
+  </details>`;
+}
+/* La nota de un porcentaje: la fila de la escala, o entre dos (68,5 %: depende de cómo redondee la cátedra) */
+function notaDePorcentaje(txt){
+  const p = parseFloat(String(txt).replace(",", "."));
+  if(!String(txt).trim() || Number.isNaN(p)) return { texto: "", fila: null };
+  if(p < 0 || p > 100) return { texto: "Poné un porcentaje de 0 a 100", fila: null };
+  if(p < 60) return { texto: "Insuficiente (1 a 5)", fila: 0 };
+  const f = ESCALA.find(([, a, b]) => p >= a && p <= b);
+  if(f) return { texto: `Nota ${f[0]} · ${f[3]}`, fila: f[0] };
+  const abajo = ESCALA.find(([, , b]) => p > b);
+  return { texto: `Entre ${abajo[0]} y ${abajo[0] + 1}: depende de cómo redondee la cátedra`, fila: null };
+}
+
 /* Inicio: solo lo que viene, las próximas fechas y el calendario del mes en grande */
 function viewInicio(){
   const ahora = new Date(), h = ahora.getHours();
@@ -10656,7 +10701,7 @@ function viewInicio(){
       <h2 class="in-h2">Lo que viene<a data-go="cronograma" href="#/cronograma">Ver cronograma</a></h2>
       <div class="in-viene">
         ${calendarioInicio()}
-        <aside class="in-lista"><h3>Lo próximo que rendís</h3>${lista}</aside>
+        <aside class="in-lista"><h3>Lo próximo que rendís</h3>${lista}${escalaNotas()}</aside>
       </div>
     </div>`;
 }
@@ -11421,6 +11466,13 @@ document.addEventListener("change", e => {
   else a.value = (k.startsWith("nivel:") ? anios.niveles[k.slice(6)] : anios.materias[k]) || "";
 });
 document.addEventListener("change", e => { if(e.target.matches && e.target.matches(".nt-in")) ponerNotaCursada(e.target); });
+// La calculadora de la escala de notas (Inicio): marca la fila y dice la nota mientras se escribe
+document.addEventListener("input", e => {
+  if(e.target.id !== "escPct") return;
+  const r = notaDePorcentaje(e.target.value);
+  $("#escRes").textContent = r.texto;
+  document.querySelectorAll("[data-esc]").forEach(tr => tr.classList.toggle("on", r.fila !== null && +tr.dataset.esc === r.fila));
+});
 document.addEventListener("change", e => { if(e.target.id === "calHasta") CR.form.hasta = e.target.value; });
 
 $("#guardarToken").addEventListener("click", guardarToken);
