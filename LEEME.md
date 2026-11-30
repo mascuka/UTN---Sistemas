@@ -220,7 +220,10 @@ Se arma con `python3 herramientas/parcial-por-partes/recuperatorio/armar.py`: la
     - bajar: «siempre que el camión se encuentre disponible … y la carga se encuentre presente» (`ValueError`);
     - «listo para partir: si está disponible y el peso total … es de al menos 75% de su carga máxima» → `estado == DISPONIBLE and peso_cargas() >= 0.75 * carga_maxima`;
     - la cantidad, la suma de lo que mide cada carga (`peso_cargas`) y el listado como texto;
-    - el `main` con una función por CSV, `cargar_todas_las_cargas`, `crear_camiones` (con los datos del ejemplo del test, numerados) y `distribuir_cargas` (cada carga al primer camión donde entra).
+    - «estar disponible para la carga»: para subir, el camión tiene que estar disponible (`ValueError`);
+    - volver al estado del principio exige estar en el que se sale: «salió de reparación» solo desde en reparación, «de regreso» solo desde de viaje (el que queda sin nombrar);
+    - el `main` con una función por CSV, `cargar_todas_las_cargas`, `crear_camiones` (con los datos del ejemplo del test, numerados) y `distribuir_cargas` (cada carga al primer camión donde entra; devuelve las que no entraron y el main las muestra). Todo en snake_case (`leer_filas`), y `a_booleano` solo si hay un dato sí/no.
+  - **Encapsulado**: si el test cambia datos (`una_caja.contenido = "Pollo"`) o el enunciado habla de encapsulamiento, atributos privados o propiedades, cada dato va en `self._dato` con su `@property` y su setter (en el contenedor, el estado y la lista son de solo lectura). La clase base también tiene su `__str__`.
     Si el test busca `camion.py` en minúscula y el módulo es `Camion.py`, la herramienta avisa (en Linux hay que copiarlo; `probar.js` lo hace solo).
   - **Generar sin test**: con el enunciado y el CSV cargados y sin test, aparece el botón. `testDesdeEnunciado` arma un test mínimo, sin valores esperados: solo le dice al motor qué clases hay, con cuántos datos y qué métodos. Los nombres salen:
     - del contrato, si el enunciado lo trae («`Casa(codigo, …)` — redefine `alquiler()`»);
