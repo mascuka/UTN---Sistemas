@@ -57,7 +57,7 @@
   .l-grupo{font-size:.78rem;color:var(--muted);padding:16px 8px 4px}
   .l-mat{display:flex;align-items:center;gap:9px;padding:5px 8px;border-radius:7px;font-size:.875rem;line-height:1.35;color:var(--text2);white-space:nowrap}
   .l-mat span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .l-mat i{width:5px;height:5px;border-radius:50%;flex:none;background:var(--C, var(--muted));margin:0 5px 0 5px}
+  .l-mat .abr{flex:none;min-width:42px;margin:0;padding:2px 6px;font-size:.62rem}   /* la etiqueta de la materia, del color de la materia */
   .l-mat[data-go]:hover{background:var(--hover);color:var(--text)}
   .l-mat.abierta{color:var(--text);font-weight:500}
   .l-mat.on{background:var(--sel)}
@@ -2270,7 +2270,7 @@
   /* Materias que se confunden con otra del mismo color: rayas o cuadriculado (--P) y el puntito hueco (--Pi, --Ps); ver desempatarColores */
   html[data-tema="oscuro"] .mc{--Pa:14%}
   .cr-b:not(.opcion),.cr-dl-b,.ic-e:not(.tent),.cal-pop-ya div:not(.tent),.abr.mc,.cr-chip.activa,.cal-mats button.on,.cal-d.marca:not(.tent):not(.dos):not(.tres){background-image:var(--P,none)}
-  .l-mat i,.cr-chip i,.cr-pk-f i,.cal-mats button i,.nt-tabla tbody th i{background:var(--Pi,var(--C,var(--muted)));box-shadow:var(--Ps,none)}
+  .cr-chip i,.cr-pk-f i,.cal-mats button i,.nt-tabla tbody th i{background:var(--Pi,var(--C,var(--muted)));box-shadow:var(--Ps,none)}
   /* Íconos de tipo: la pastillita del TP (más ancha que alta, con la sigla del color del fondo) y el gris de "Otros" en las leyendas */
   .ti.ti-tp{width:auto!important;aspect-ratio:19/12}
   .ti-parcial text{fill:var(--card);stroke:none;font:800 8.6px Inter,ui-sans-serif,system-ui,sans-serif}
@@ -4656,13 +4656,15 @@ const botonTema = () => {
   const osc = document.documentElement.dataset.tema === "oscuro";
   return `<button class="tema-btn" data-cambiar-tema title="${osc ? "Pasar a modo claro" : "Pasar a modo oscuro"}" aria-label="Cambiar entre modo claro y oscuro">${osc ? ICON_SOL : ICON_LUNA}</button>`;
 };
+/* Si una materia no tiene sigla, las iniciales de las palabras largas («Arquitectura de Software» → AS) */
+const siglaLado = nom => String(nom).split(/\s+/).filter(w => w.length > 2).map(w => w[0]).join("").toUpperCase().slice(0, 4) || "·";
 function renderLado(m){
   const [a, b] = ruta.split("/");
   const item = (go, icon, t, on) => `<a class="l-item ${on ? "on" : ""}" data-go="${go || "inicio"}" href="#/${go}"${on ? ' aria-current="page"' : ""}>${icon}<span>${t}</span></a>`;
   const fila = x => {
     const abierta = m && x.n === m.n, partes = abierta ? partesMateria(m) : [];
     const link = x.n && (MATERIAS[x.n] || !x.creditos) ? ` data-go="m${x.n}" href="#/m${x.n}"` : "";
-    return `<a class="l-mat mc ${abierta ? "abierta" : ""} ${abierta && (!b || parteUnica(MATERIAS[m.n])) ? "on" : ""}"${link} style="${colorMat(x.k).css}" title="${esc(x.nombre)}"><i></i><span>${esc(x.nombre)}</span>${partes.length ? ICON_CHEV : ""}</a>
+    return `<a class="l-mat mc ${abierta ? "abierta" : ""} ${abierta && (!b || parteUnica(MATERIAS[m.n])) ? "on" : ""}"${link} style="${colorMat(x.k).css}" title="${esc(x.nombre)}"><span class="abr mc">${esc(x.abr || siglaLado(x.nombre))}</span><span>${esc(x.nombre)}</span>${partes.length ? ICON_CHEV : ""}</a>
       ${partes.length ? `<div class="l-hijos">${partes.map(h => `<a class="l-hijo ${h.on ? "on" : ""}" data-go="${h.go}" href="#/${h.go}" title="${esc(h.t)}">${esc(h.t)}</a>`).join("")}</div>` : ""}`;
   };
   const curs = cursandoLista();

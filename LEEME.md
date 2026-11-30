@@ -41,7 +41,7 @@ Colores y fuentes como Claude: fondo casi blanco (`--bg: #fcfcfb`), barra latera
 ## Barra lateral
 A la izquierda queda fija una barra (`renderLado`) con:
 - **Inicio**, **Cronograma** y **Plan de la carrera**, y el botón de modo claro/oscuro arriba.
-- **Cursando**: las materias del cronograma de este cuatrimestre o, si no hay cronograma, las marcadas como "Cursando" en el plan. Cada una con el punto de su color (el de los horarios).
+- **Cursando**: las materias del cronograma de este cuatrimestre o, si no hay cronograma, las marcadas como "Cursando" en el plan. Cada una con su etiqueta (la sigla, como en el cronograma y el plan, con el color de los horarios y el dibujo del desempate) y el nombre; si no tiene sigla, las iniciales (`siglaLado`).
 - La materia abierta se despliega con sus partes (parciales, TPI, secciones como Cuestionarios, Actividades): `partesMateria`. Tocar el nombre de la materia lleva a su página. Si abrís una materia que no estás cursando, aparece arriba en "Estás viendo".
 - Abajo, **Tu avance** (el % y cuántas materias), que lleva al plan.
 
