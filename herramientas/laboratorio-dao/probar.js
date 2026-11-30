@@ -72,6 +72,21 @@ function deCarpeta(n) {
       fs.rmSync(dir, { recursive: true, force: true });
     }
     if (esperado && !bien) mal++;
+    // sin test (el botón «Generar sin test»): con el enunciado y el CSV solos tiene que dar lo mismo (los casos con
+    // salida-esperada-sin-test.txt usan esa, porque sin test los métodos se llaman como dice el enunciado)
+    if (conPytest && lineas && lineas.length) {
+      const st = D.resolver({ enunciado, csvs, tests: {}, sinTest: true }), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dao-st-'));
+      fs.mkdirSync(path.join(dir, st.carpetaCsv || '.'), { recursive: true });
+      for (const [n, t] of Object.entries(st.archivos)) fs.writeFileSync(path.join(dir, n), t);
+      for (const [n, t] of Object.entries(csvs)) fs.writeFileSync(path.join(dir, st.carpetaCsv || '.', n), t);
+      const mn = spawnSync('python3', [st.archivos['main.py'] ? 'main.py' : Object.keys(st.archivos)[0] || 'x.py'], { cwd: dir, encoding: 'utf8' });
+      const sal = (mn.stdout || '').split('\n').map(l => l.trim()), fsin = path.join(CASOS, z.replace(/^casos-herramienta\//, ''), 'salida-esperada-sin-test.txt');
+      const esp = fs.existsSync(fsin) ? fs.readFileSync(fsin, 'utf8').split('\n').map(l => l.trim()).filter(Boolean) : lineas;
+      const faltan = esp.filter(l => !sal.includes(l));
+      if (mn.status || faltan.length) mal++;
+      console.log(`  ${mn.status || faltan.length ? '✗' : '✓'} sin test: ${mn.status ? 'el main falla: ' + (mn.stderr || '').trim().split('\n').pop() : faltan.length ? 'no da: ' + faltan.join(' | ') : 'da lo esperado'}`);
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
     console.log(`${bien ? '✓' : esperado ? '✗' : '·'} ${z}: cumple ${c.ok}/${c.total} comprobaciones del test${py}${!esperado ? ' (todavía no se resuelve solo)' : ''}`);
     if (process.argv.includes('--codigo')) for (const [n, t] of Object.entries(r.archivos)) console.log(`\n----- ${n}\n${t}`);
   }

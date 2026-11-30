@@ -82,6 +82,8 @@
   .codigo .ln i{flex:none;width:44px;text-align:right;padding-right:12px;color:var(--muted);font-style:normal;user-select:none;opacity:.7}
   .codigo .kw{color:var(--kw)} .codigo .s{color:var(--str)} .codigo .c{color:var(--com);font-style:italic} .codigo .nm{color:var(--num)}
   .vacio{color:var(--muted);font-size:.92rem;padding:18px 4px}
+  .sin-test{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 4px 16px;font-size:.9rem;color:var(--muted)}
+  .sin-test span{flex:1;min-width:220px}
   .nota{font-size:.84rem;color:var(--muted);margin-top:12px}
   .nota code{font:.8rem var(--mono);background:var(--code-bg);border-radius:5px;padding:1px 5px}
   .aviso-version{border:1px solid var(--warn);background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
@@ -131,9 +133,9 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const VERSION = '@@VERSION@@';
   const CLAVE = 'lab-dao';
-  const S = { enun: null, csvs: {}, tests: {}, archivo: null, carpeta: null };
+  const S = { enun: null, csvs: {}, tests: {}, archivo: null, carpeta: null, sinTest: false };
   try { const d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (d) Object.assign(S, d); } catch (e) { /* sin almacenamiento */ }
-  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ enun: S.enun, csvs: S.csvs, tests: S.tests, archivo: S.archivo, carpeta: S.carpeta })); } catch (e) { /* lleno o bloqueado */ } };
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify({ enun: S.enun, csvs: S.csvs, tests: S.tests, archivo: S.archivo, carpeta: S.carpeta, sinTest: S.sinTest })); } catch (e) { /* lleno o bloqueado */ } };
 
   // ───── Tema
   (function () {
@@ -182,7 +184,7 @@
       .sort((x, y) => (/enunciado|consigna|readme/i.test(y) - /enunciado|consigna|readme/i.test(x)) || (/\.pdf$/i.test(x) - /\.pdf$/i.test(y)))[0];
     // un ZIP es un parcial entero: reemplaza todo lo que había cargado
     S.enun = enun ? { nombre: enun.split('/').pop(), texto: await textoDe(enun, a[enun]) } : null;
-    S.csvs = {}; S.tests = {}; S.archivo = null; memo = { k: null, r: null };
+    S.csvs = {}; S.tests = {}; S.archivo = null; S.sinTest = false; memo = { k: null, r: null };
     for (const r of rutas) if (/\.csv$/i.test(r)) S.csvs[r.split('/').pop()] = deco(a[r]);
     for (const r of rutas) if (/(^|\/)test[^/]*\.py$/i.test(r)) S.tests[r.split('/').pop()] = deco(a[r]);
     // si los CSV vienen en su propia carpeta (data/), el programa los busca ahí
@@ -221,11 +223,12 @@
   // ───── Resolver (se vuelve a armar solo si cambia algún archivo)
   let memo = { k: null, r: null };
   function solucion() {
-    if (!S.enun || !Object.keys(S.tests).length) return null;
-    const k = JSON.stringify([S.enun.texto.length, S.enun.texto.slice(0, 200), Object.entries(S.csvs).map(([n, t]) => n + t.length), Object.entries(S.tests).map(([n, t]) => n + t.length + t.slice(-100)), S.carpeta]);
+    const conTest = Object.keys(S.tests).length > 0;
+    if (!S.enun || (!conTest && !(S.sinTest && Object.keys(S.csvs).length))) return null;
+    const k = JSON.stringify([S.enun.texto.length, S.enun.texto.slice(0, 200), Object.entries(S.csvs).map(([n, t]) => n + t.length), Object.entries(S.tests).map(([n, t]) => n + t.length + t.slice(-100)), S.carpeta, !conTest]);
     if (memo.k !== k) {
       let r;
-      try { r = Dao.resolver({ enunciado: S.enun.texto, csvs: S.csvs, tests: S.tests, carpetaCsv: S.carpeta || undefined }); }
+      try { r = Dao.resolver({ enunciado: S.enun.texto, csvs: S.csvs, tests: S.tests, carpetaCsv: S.carpeta || undefined, sinTest: !conTest }); }
       catch (e) { r = { archivos: {}, avisos: ['No pude armar la solución: ' + (e && e.message || e)], comprobacion: { ok: 0, total: 0, fallan: [] } }; }
       memo = { k, r };
     }
@@ -267,14 +270,21 @@
     let h = error ? `<div class="aviso mal">${esc(error)}</div>` : '';
     error = null;
     const r = solucion();
-    if (!r) { el.innerHTML = h + `<p class="vacio">Cargá ${falta.join(', ').replace(/, ([^,]*)$/, ' y $1')} del parcial (o el ZIP con todo, o soltalos acá) y aparece el programa en Python resuelto: las clases, la colección y el main que lee el CSV.</p>`; return; }
+    if (!r) {
+      // con el enunciado y el CSV, sin el test: se puede armar igual
+      const sinTestOk = S.enun && Object.keys(S.csvs).length && !Object.keys(S.tests).length;
+      el.innerHTML = h + `<p class="vacio">Cargá ${falta.join(', ').replace(/, ([^,]*)$/, ' y $1')} del parcial (o el ZIP con todo, o soltalos acá) y aparece el programa en Python resuelto: las clases, la colección y el main que lee el CSV.</p>`
+        + (sinTestOk ? `<div class="sin-test"><button class="btn pri" id="bSinTest">Generar sin test</button><span>¿No tenés el test? Lo armo solo con el enunciado y el CSV: los nombres de las clases y de los métodos salen del enunciado.</span></div>` : '');
+      if (sinTestOk) $('#bSinTest').onclick = () => { S.sinTest = true; guardar(); pintar(); };
+      return;
+    }
     const nombres = Object.keys(r.archivos);
     if (!nombres.length) { el.innerHTML = h + `<div class="aviso mal">${esc(r.avisos.join(' '))}</div>`; return; }
     if (!nombres.includes(S.archivo)) S.archivo = nombres[0];
     const c = r.comprobacion;
-    const estado = [`enunciado: <b>${esc(S.enun.nombre)}</b>`, `CSV: <b>${esc(Object.keys(S.csvs).join(', ') || '—')}</b>`, `test: <b>${esc(Object.keys(S.tests).join(', '))}</b>`];
+    const estado = [`enunciado: <b>${esc(S.enun.nombre)}</b>`, `CSV: <b>${esc(Object.keys(S.csvs).join(', ') || '—')}</b>`, r.sinTest ? `<b>sin test</b> (armado con el enunciado y el CSV)` : `test: <b>${esc(Object.keys(S.tests).join(', '))}</b>`];
     if (c.total) estado.push(c.ok === c.total ? `<span class="ok">✓ cumple las ${c.total} comprobaciones del test</span>` : `<span class="mal">✗ cumple ${c.ok} de ${c.total} comprobaciones del test</span>`);
-    if (falta.length) estado.push(`falta ${falta.join(' y ')}`);
+    if (falta.length && !r.sinTest) estado.push(`falta ${falta.join(' y ')}`);
     h += `<div class="s-estado">${estado.join(' · ')}</div>`;
     if (r.avisos.length) h += `<div class="aviso">Esto revisalo vos:<ul>${r.avisos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
     // lo que muestra el main con el CSV (calculado acá); «sin test»: el test no lo prueba, sale del enunciado
@@ -282,13 +292,13 @@
     const lineas = r.archivos[S.archivo].replace(/\n$/, '').split('\n');
     h += `<div class="cod-env"><div class="archivos">${nombres.map(n => `<button data-arch="${esc(n)}" class="${n === S.archivo ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
       <div class="codigo">${lineas.map((l, i) => `<div class="ln"><i>${i + 1}</i><span>${resaltar(l) || ' '}</span></div>`).join('')}</div></div>
-      <p class="nota">Para probarlo: poné estos archivos junto al test${r.carpetaCsv ? `, los CSV en la carpeta <code>${esc(r.carpetaCsv)}/</code>` : ' y al CSV'}, y corré <code>python -m pytest</code> (los tests) y <code>python ${esc(nombres.includes('main.py') ? 'main.py' : nombres[0])}</code> (los resultados). «Descargar ZIP» trae todo junto.</p>`;
+      <p class="nota">Para probarlo: poné estos archivos junto al ${r.sinTest ? 'CSV (y al test, si lo conseguís)' : 'test'}${r.carpetaCsv ? `, los CSV en la carpeta <code>${esc(r.carpetaCsv)}/</code>` : ' y al CSV'}, y corré <code>python -m pytest</code> (los tests) y <code>python ${esc(nombres.includes('main.py') ? 'main.py' : nombres[0])}</code> (los resultados). «Descargar ZIP» trae todo junto.</p>`;
     el.innerHTML = h;
     el.querySelectorAll('[data-arch]').forEach(b => b.onclick = () => { S.archivo = b.dataset.arch; guardar(); pintar(); });
     $('#bCopiar').textContent = 'Copiar ' + S.archivo;
   }
   $('#bCopiar').onclick = ev => { const r = solucion(); if (r && r.archivos[S.archivo]) copiar(r.archivos[S.archivo], ev.currentTarget); };
-  $('#bBorrar').onclick = () => { S.enun = null; S.csvs = {}; S.tests = {}; S.archivo = null; S.carpeta = null; memo = { k: null, r: null }; guardar(); pintar(); $('#bCopiar').textContent = 'Copiar'; };
+  $('#bBorrar').onclick = () => { S.enun = null; S.csvs = {}; S.tests = {}; S.archivo = null; S.carpeta = null; S.sinTest = false; memo = { k: null, r: null }; guardar(); pintar(); $('#bCopiar').textContent = 'Copiar'; };
   $('#bBajar').onclick = () => {
     const r = solucion();
     if (!r || !Object.keys(r.archivos).length) return;
