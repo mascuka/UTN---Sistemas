@@ -62,6 +62,13 @@
   .s-estado .ok{color:var(--ok);font-weight:600} .s-estado .mal{color:var(--bad);font-weight:600}
   .aviso{border-radius:10px;padding:9px 12px;font-size:.86rem;margin:0 0 12px;background:var(--warn-soft);color:var(--warn);overflow-wrap:anywhere}
   .aviso ul{margin:4px 0 0 18px}
+  .res{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:.88rem}
+  .res-t{color:var(--muted);font-size:.8rem;margin-bottom:6px}
+  .res-f{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:4px 0;border-top:1px solid var(--line)}
+  .res-f:first-of-type{border-top:0}
+  .res-f span{flex:1;min-width:0}
+  .res-f b{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere;text-align:right}
+  .res-f i{font-style:normal;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 7px;white-space:nowrap}
   .aviso.mal{background:var(--bad-soft);color:var(--bad)}
   .cod-env{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start}
   .cod-env>*{min-width:0}
@@ -1458,11 +1465,6 @@
       if (/\d/.test(fd) && /[<>]|\bmas\s+de\b|\bmenos\s+de\b|\bmayor|\bmenor|\bsuperior|\binferior|al\s+menos|como\s+(?:minimo|maximo)|\bhasta\b|\bentre\b/.test(fd) && !filtro.some(x => x.t === 'cmp' || x.t === 'entre'))
         avisos.push(`${mc.n}(): no pude leer la condición de «${mc.pedido.titulo}»; revisá ese método.`);
     }
-    // lo que pide el enunciado y el test no prueba: sale solo del enunciado, así que conviene mirar lo que da el main
-    {
-      const sinProbar = metCol.filter(mc => mc.sinTest).map(mc => mc.n + '()');
-      if (sinProbar.length) avisos.push(`El test no prueba ${sinProbar.length === 1 ? sinProbar[0] : sinProbar.slice(0, -1).join(', ') + ' ni ' + sinProbar.slice(-1)}: ${sinProbar.length === 1 ? 'lo armé' : 'los armé'} solo con el enunciado. Fijate que lo que muestra el main tenga sentido.`);
-    }
 
     const usaCol = new Set();
     for (const mc of metCol) { const sinEs = !(mc.filtro || []).some(f => f.t === 'es'); for (const x of [mc.expr, mc.clave, ...(mc.filtro || []).map(f => f.e)]) if (x && x.t === 'met' && sinEs) usaCol.add(x.n); }
@@ -1646,8 +1648,41 @@
     const comprobacion = comprobar();
     if (comprobacion.total && comprobacion.ok < comprobacion.total) avisos.push(`El modelo no cumple ${comprobacion.total - comprobacion.ok} de las ${comprobacion.total} comprobaciones del test: revisá esos métodos.`);
     modelo.elegido = elegido;
+    // Lo que muestra el main con el CSV, calculado acá (sin Python): así se ve también lo que el test no prueba
+    // (lo marcado «sinTest» sale solo del enunciado). Con varios CSV o clases adentro de otras, no se calcula
+    const resultados = (() => {
+      try {
+        if (!nColectorFinal || variosCsv || (componentes || []).length || !csvT || !subsN.length) return null;
+        const filas = csvT.split('\n').filter(l => l.trim());
+        if (conEncabezado) filas.shift();
+        const codigos = Object.keys(tipoDeSub), objs = [];
+        for (const l of filas) {
+          const d = l.split(sep), sub = codigos.length ? tipoDeSub[(d[0] || '').trim()] : subsN.length === 1 ? subsN[0] : null;
+          if (!sub) continue;
+          const args = campos[sub].map(c => { const x = (d[c.col] || '').trim();
+            return c.tipo === 'int' ? { k: 'num', v: parseInt(x, 10) } : c.tipo === 'float' ? { k: 'num', v: parseFloat(x), real: true } : c.tipo === 'bool' ? { k: 'bool', v: /^(true|1|si|s\u00ed)$/i.test(x) } : { k: 'str', v: x }; });
+          if (args.some(a => a.k === 'num' && Number.isNaN(a.v))) return null;
+          objs.push({ k: 'obj', clase: sub, args, attrs: {} });
+        }
+        if (!objs.length) return null;
+        const col = { k: 'obj', clase: nColectorFinal, args: [], agregados: objs };
+        const nombreDe = o => { const c = campos[o.clase].find(x => x.tipo === 'str' && !/tipo|codigo/.test(x.n)); return c ? valorCampo(o, c.n) : o.clase; };
+        // igual que lo imprime Python: un objeto con su __str__, un diccionario con {'clave': valor}
+        const repr = x => x == null ? 'None' : typeof x === 'string' ? `'${x}'` : typeof x === 'boolean' ? (x ? 'True' : 'False') : String(x);
+        const fmt = v => v == null ? 'None' : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : typeof v === 'boolean' ? (v ? 'True' : 'False')
+          : v.k === 'obj' ? (modelo.strDe[v.clase] ? modelo.strDe[v.clase](v) : nombreDe(v)) : v.k === 'lista' ? `${v.items.length}`
+          : typeof v === 'object' ? '{' + Object.entries(v).map(([k, x]) => `${repr(k)}: ${repr(x)}`).join(', ') + '}' : String(v);
+        const leg = mc => capital((mc.pedido && mc.pedido.titulo ? bajo(mc.pedido.titulo) : mc.n).replace(/_/g, ' '));
+        return [{ titulo: `Cantidad de ${listaN.replace(/_/g, ' ')}`, valor: String(objs.length) },
+          ...metCol.filter(mc => !(mc.params || []).length).map(mc => { const v = llamarCol(col, mc); return { titulo: leg(mc), valor: ['suma', 'promedio'].includes(mc.tipo) && typeof v === 'number' ? v.toFixed(2) : fmt(v), sinTest: !!mc.sinTest }; })];
+      } catch (e) { return null; }
+    })();
+    if (!resultados) {
+      const sinProbar = metCol.filter(mc => mc.sinTest).map(mc => mc.n + '()');
+      if (sinProbar.length) avisos.push(`El test no prueba ${sinProbar.length === 1 ? sinProbar[0] : sinProbar.slice(0, -1).join(', ') + ' ni ' + sinProbar.slice(-1)}: ${sinProbar.length === 1 ? 'sale' : 'salen'} solo del enunciado.`);
+    }
     const archivos = escribir(modelo);
-    return { archivos, avisos, carpetaCsv: carpeta, comprobacion: { ok: comprobacion.ok, total: comprobacion.total, fallan: comprobacion.fallan.map(a => `línea ${a.l}: ${TestLee.texto(a.a)} ${a.op} ${a.b ? TestLee.texto(a.b) : ''}`) }, modelo, test: T };
+    return { archivos, avisos, resultados, carpetaCsv: carpeta, comprobacion: { ok: comprobacion.ok, total: comprobacion.total, fallan: comprobacion.fallan.map(a => `línea ${a.l}: ${TestLee.texto(a.a)} ${a.op} ${a.b ? TestLee.texto(a.b) : ''}`) }, modelo, test: T };
   }
   // otras lecturas de una regla: el límite incluido o no, el redondeo del porcentaje
   function variantes(cands) {
@@ -1930,7 +1965,7 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const VERSION = 'cf67c76';
+  const VERSION = 'a723d9c';
   const CLAVE = 'lab-dao';
   const S = { enun: null, csvs: {}, tests: {}, archivo: null, carpeta: null };
   try { const d = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (d) Object.assign(S, d); } catch (e) { /* sin almacenamiento */ }
@@ -2074,6 +2109,8 @@
     if (falta.length) estado.push(`falta ${falta.join(' y ')}`);
     h += `<div class="s-estado">${estado.join(' · ')}</div>`;
     if (r.avisos.length) h += `<div class="aviso">Esto revisalo vos:<ul>${r.avisos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    // lo que muestra el main con el CSV (calculado acá); «sin test»: el test no lo prueba, sale del enunciado
+    if (r.resultados && r.resultados.length) h += `<div class="res"><div class="res-t">Lo que muestra el main con ${esc(Object.keys(S.csvs)[0] || 'el CSV')}</div>${r.resultados.map(x => `<div class="res-f"><span>${esc(x.titulo)}</span><b>${esc(x.valor)}</b>${x.sinTest ? '<i title="El test no lo prueba: sale del enunciado">sin test</i>' : ''}</div>`).join('')}</div>`;
     const lineas = r.archivos[S.archivo].replace(/\n$/, '').split('\n');
     h += `<div class="cod-env"><div class="archivos">${nombres.map(n => `<button data-arch="${esc(n)}" class="${n === S.archivo ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
       <div class="codigo">${lineas.map((l, i) => `<div class="ln"><i>${i + 1}</i><span>${resaltar(l) || ' '}</span></div>`).join('')}</div></div>

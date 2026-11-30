@@ -34,8 +34,11 @@ let mal = 0;
       for (const [n, t] of Object.entries(csvs)) fs.writeFileSync(path.join(dCsv, n), t);
       const pt = spawnSync('python3', ['-m', 'pytest', '-q', '-p', 'no:cacheprovider'], { cwd: dir, encoding: 'utf8' });
       const mn = spawnSync('python3', [r.archivos['main.py'] ? 'main.py' : Object.keys(r.archivos)[0]], { cwd: dir, encoding: 'utf8' });
-      py = ` · pytest: ${(pt.stdout.match(/\d+ (?:passed|failed)[^\n]*?(?= in )/g) || ['?']).pop()}${mn.status ? ' · el main falla' : ''}`;
-      if (esperado && (pt.status || mn.status)) mal++;
+      // «Lo que muestra el main» de la página tiene que ser lo mismo que imprime el main de verdad
+      const salida = (mn.stdout || '').split('\n').map(l => l.trim());
+      const distintos = (r.resultados || []).filter(y => !salida.includes(`${y.titulo}: ${y.valor}`));
+      py = ` · pytest: ${(pt.stdout.match(/\d+ (?:passed|failed)[^\n]*?(?= in )/g) || ['?']).pop()}${mn.status ? ' · el main falla' : ''}${r.resultados ? (distintos.length ? ' · lo que muestra la página no es lo del main: ' + distintos.map(y => y.titulo).join(', ') : ' · la página muestra lo mismo que el main') : ''}`;
+      if (esperado && (pt.status || mn.status || distintos.length)) mal++;
       fs.rmSync(dir, { recursive: true, force: true });
     }
     if (esperado && !bien) mal++;

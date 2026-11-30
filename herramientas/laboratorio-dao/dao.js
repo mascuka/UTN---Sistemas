@@ -641,11 +641,6 @@
       if (/\d/.test(fd) && /[<>]|\bmas\s+de\b|\bmenos\s+de\b|\bmayor|\bmenor|\bsuperior|\binferior|al\s+menos|como\s+(?:minimo|maximo)|\bhasta\b|\bentre\b/.test(fd) && !filtro.some(x => x.t === 'cmp' || x.t === 'entre'))
         avisos.push(`${mc.n}(): no pude leer la condición de «${mc.pedido.titulo}»; revisá ese método.`);
     }
-    // lo que pide el enunciado y el test no prueba: sale solo del enunciado, así que conviene mirar lo que da el main
-    {
-      const sinProbar = metCol.filter(mc => mc.sinTest).map(mc => mc.n + '()');
-      if (sinProbar.length) avisos.push(`El test no prueba ${sinProbar.length === 1 ? sinProbar[0] : sinProbar.slice(0, -1).join(', ') + ' ni ' + sinProbar.slice(-1)}: ${sinProbar.length === 1 ? 'lo armé' : 'los armé'} solo con el enunciado. Fijate que lo que muestra el main tenga sentido.`);
-    }
 
     const usaCol = new Set();
     for (const mc of metCol) { const sinEs = !(mc.filtro || []).some(f => f.t === 'es'); for (const x of [mc.expr, mc.clave, ...(mc.filtro || []).map(f => f.e)]) if (x && x.t === 'met' && sinEs) usaCol.add(x.n); }
@@ -829,8 +824,41 @@
     const comprobacion = comprobar();
     if (comprobacion.total && comprobacion.ok < comprobacion.total) avisos.push(`El modelo no cumple ${comprobacion.total - comprobacion.ok} de las ${comprobacion.total} comprobaciones del test: revisá esos métodos.`);
     modelo.elegido = elegido;
+    // Lo que muestra el main con el CSV, calculado acá (sin Python): así se ve también lo que el test no prueba
+    // (lo marcado «sinTest» sale solo del enunciado). Con varios CSV o clases adentro de otras, no se calcula
+    const resultados = (() => {
+      try {
+        if (!nColectorFinal || variosCsv || (componentes || []).length || !csvT || !subsN.length) return null;
+        const filas = csvT.split('\n').filter(l => l.trim());
+        if (conEncabezado) filas.shift();
+        const codigos = Object.keys(tipoDeSub), objs = [];
+        for (const l of filas) {
+          const d = l.split(sep), sub = codigos.length ? tipoDeSub[(d[0] || '').trim()] : subsN.length === 1 ? subsN[0] : null;
+          if (!sub) continue;
+          const args = campos[sub].map(c => { const x = (d[c.col] || '').trim();
+            return c.tipo === 'int' ? { k: 'num', v: parseInt(x, 10) } : c.tipo === 'float' ? { k: 'num', v: parseFloat(x), real: true } : c.tipo === 'bool' ? { k: 'bool', v: /^(true|1|si|s\u00ed)$/i.test(x) } : { k: 'str', v: x }; });
+          if (args.some(a => a.k === 'num' && Number.isNaN(a.v))) return null;
+          objs.push({ k: 'obj', clase: sub, args, attrs: {} });
+        }
+        if (!objs.length) return null;
+        const col = { k: 'obj', clase: nColectorFinal, args: [], agregados: objs };
+        const nombreDe = o => { const c = campos[o.clase].find(x => x.tipo === 'str' && !/tipo|codigo/.test(x.n)); return c ? valorCampo(o, c.n) : o.clase; };
+        // igual que lo imprime Python: un objeto con su __str__, un diccionario con {'clave': valor}
+        const repr = x => x == null ? 'None' : typeof x === 'string' ? `'${x}'` : typeof x === 'boolean' ? (x ? 'True' : 'False') : String(x);
+        const fmt = v => v == null ? 'None' : typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(2)) : typeof v === 'boolean' ? (v ? 'True' : 'False')
+          : v.k === 'obj' ? (modelo.strDe[v.clase] ? modelo.strDe[v.clase](v) : nombreDe(v)) : v.k === 'lista' ? `${v.items.length}`
+          : typeof v === 'object' ? '{' + Object.entries(v).map(([k, x]) => `${repr(k)}: ${repr(x)}`).join(', ') + '}' : String(v);
+        const leg = mc => capital((mc.pedido && mc.pedido.titulo ? bajo(mc.pedido.titulo) : mc.n).replace(/_/g, ' '));
+        return [{ titulo: `Cantidad de ${listaN.replace(/_/g, ' ')}`, valor: String(objs.length) },
+          ...metCol.filter(mc => !(mc.params || []).length).map(mc => { const v = llamarCol(col, mc); return { titulo: leg(mc), valor: ['suma', 'promedio'].includes(mc.tipo) && typeof v === 'number' ? v.toFixed(2) : fmt(v), sinTest: !!mc.sinTest }; })];
+      } catch (e) { return null; }
+    })();
+    if (!resultados) {
+      const sinProbar = metCol.filter(mc => mc.sinTest).map(mc => mc.n + '()');
+      if (sinProbar.length) avisos.push(`El test no prueba ${sinProbar.length === 1 ? sinProbar[0] : sinProbar.slice(0, -1).join(', ') + ' ni ' + sinProbar.slice(-1)}: ${sinProbar.length === 1 ? 'sale' : 'salen'} solo del enunciado.`);
+    }
     const archivos = escribir(modelo);
-    return { archivos, avisos, carpetaCsv: carpeta, comprobacion: { ok: comprobacion.ok, total: comprobacion.total, fallan: comprobacion.fallan.map(a => `línea ${a.l}: ${TestLee.texto(a.a)} ${a.op} ${a.b ? TestLee.texto(a.b) : ''}`) }, modelo, test: T };
+    return { archivos, avisos, resultados, carpetaCsv: carpeta, comprobacion: { ok: comprobacion.ok, total: comprobacion.total, fallan: comprobacion.fallan.map(a => `línea ${a.l}: ${TestLee.texto(a.a)} ${a.op} ${a.b ? TestLee.texto(a.b) : ''}`) }, modelo, test: T };
   }
   // otras lecturas de una regla: el límite incluido o no, el redondeo del porcentaje
   function variantes(cands) {

@@ -62,6 +62,13 @@
   .s-estado .ok{color:var(--ok);font-weight:600} .s-estado .mal{color:var(--bad);font-weight:600}
   .aviso{border-radius:10px;padding:9px 12px;font-size:.86rem;margin:0 0 12px;background:var(--warn-soft);color:var(--warn);overflow-wrap:anywhere}
   .aviso ul{margin:4px 0 0 18px}
+  .res{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:.88rem}
+  .res-t{color:var(--muted);font-size:.8rem;margin-bottom:6px}
+  .res-f{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:4px 0;border-top:1px solid var(--line)}
+  .res-f:first-of-type{border-top:0}
+  .res-f span{flex:1;min-width:0}
+  .res-f b{font-family:var(--mono);font-weight:600;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere;text-align:right}
+  .res-f i{font-style:normal;font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:0 7px;white-space:nowrap}
   .aviso.mal{background:var(--bad-soft);color:var(--bad)}
   .cod-env{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:start}
   .cod-env>*{min-width:0}
@@ -266,6 +273,8 @@
     if (falta.length) estado.push(`falta ${falta.join(' y ')}`);
     h += `<div class="s-estado">${estado.join(' · ')}</div>`;
     if (r.avisos.length) h += `<div class="aviso">Esto revisalo vos:<ul>${r.avisos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    // lo que muestra el main con el CSV (calculado acá); «sin test»: el test no lo prueba, sale del enunciado
+    if (r.resultados && r.resultados.length) h += `<div class="res"><div class="res-t">Lo que muestra el main con ${esc(Object.keys(S.csvs)[0] || 'el CSV')}</div>${r.resultados.map(x => `<div class="res-f"><span>${esc(x.titulo)}</span><b>${esc(x.valor)}</b>${x.sinTest ? '<i title="El test no lo prueba: sale del enunciado">sin test</i>' : ''}</div>`).join('')}</div>`;
     const lineas = r.archivos[S.archivo].replace(/\n$/, '').split('\n');
     h += `<div class="cod-env"><div class="archivos">${nombres.map(n => `<button data-arch="${esc(n)}" class="${n === S.archivo ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
       <div class="codigo">${lineas.map((l, i) => `<div class="ln"><i>${i + 1}</i><span>${resaltar(l) || ' '}</span></div>`).join('')}</div></div>
