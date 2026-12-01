@@ -5,7 +5,7 @@
    También prueba los casos de casos-herramienta/ (una carpeta por ejercicio, con enunciado.txt, el CSV y el test): ahí
    salida-esperada.txt tiene los renglones que el main tiene que imprimir, sacados a mano del CSV, porque esos tests no
    prueban todo lo que pide el enunciado.
-   Uso: node herramientas/laboratorio-dao/probar.js [--codigo] [--extra carpeta-con-casos-que-no-van-en-el-repo] */
+   Uso: node herramientas/laboratorio-dao/probar.js [--codigo] [--extra carpeta-con-casos-que-no-van-en-el-repo …] */
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const P = require('../laboratorio/proyecto.js'), D = require('./dao.js');
 const DIR = path.join(__dirname, '../../material/desarrollo-de-aplicaciones-con-objetos/p1/parcial');
@@ -43,9 +43,13 @@ function deCarpeta(n) {
   const casos = [];
   for (const z of fs.readdirSync(DIR).filter(f => fs.existsSync(path.join(DIR, f, '01-enunciado.zip'))).sort()) casos.push(await deZip(z));
   if (fs.existsSync(CASOS)) for (const n of fs.readdirSync(CASOS).sort()) if (fs.statSync(path.join(CASOS, n)).isDirectory()) casos.push(deCarpeta(n));
-  // --extra <carpeta>: casos que no van en el repo (los enunciados inventados para probar la lectura)
+  // --extra <carpeta> [<carpeta> …]: casos que no van en el repo (los enunciados inventados para probar la lectura); todas las
+  // carpetas que siguen, hasta la próxima opción
   const ie = process.argv.indexOf('--extra');
-  if (ie > 0 && process.argv[ie + 1]) { const ex = path.resolve(process.argv[ie + 1]); for (const n of fs.readdirSync(ex).sort()) if (fs.statSync(path.join(ex, n)).isDirectory()) casos.push(deCarpeta(path.relative(CASOS, path.join(ex, n)))); }
+  if (ie > 0) for (let k = ie + 1; k < process.argv.length && !process.argv[k].startsWith('--'); k++) {
+    const ex = path.resolve(process.argv[k]);
+    for (const n of fs.readdirSync(ex).sort()) if (fs.statSync(path.join(ex, n)).isDirectory()) casos.push(deCarpeta(path.relative(CASOS, path.join(ex, n))));
+  }
   for (const { nombre: z, enunciado, csvs, tests, esperado, lineas } of casos) {
     // un caso sin test (los enunciados inventados para probar que lee cualquiera de la misma onda): solo «sin test»
     const soloSinTest = enunciado && !Object.keys(tests).length && lineas && lineas.length;

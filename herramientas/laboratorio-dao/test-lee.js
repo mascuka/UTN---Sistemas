@@ -135,15 +135,18 @@
               (o.acciones || (o.acciones = [])).push({ m, args, fallo: dentroRaises, primero: o.agregados[0] || null });
               if (!dentroRaises && o.agregados.length) o.agregados.shift();
             }
+            // «retirar("AB123CD")»: sale el que tiene ese dato (y se guarda cuál salió, para saber qué devuelve)
+            let quitados = null;
             if (args.length === 1 && args[0] && /^(str|num)$/.test(args[0].k) && QUITA.test(m) && !dentroRaises) {
               const quedan = o.agregados.filter(x => !(x.args || []).some(a => a && a.k === args[0].k && a.v === args[0].v));
-              if (quedan.length < o.agregados.length) { o.agregados.length = 0; o.agregados.push(...quedan); }
+              if (quedan.length < o.agregados.length) { quitados = o.agregados.filter(x => !quedan.includes(x)); o.agregados.length = 0; o.agregados.push(...quedan); }
             }
             // «vaciar()», «limpiar()»: sale todo
             if (!args.length && /^(vaciar|limpiar|quitar_todos|sacar_todos|borrar_todo)/i.test(m)) o.agregados.length = 0;
             else if (args[0] && args[0].k === 'obj' && QUITA.test(m)) { const i = o.agregados.indexOf(args[0]); if (i >= 0) o.agregados.splice(i, 1); c.quita = c.quita || m; }
-            else if (args[0] && args[0].k === 'obj' && (AGREGA.test(m) || !CONSULTA.test(m))) { o.agregados.push(args[0]); o.tuvo = true; c.agrega = c.agrega || m; }
-            return sym('call', { obj: o, n: m, args, kws });
+            // (lo que se agrega adentro de un pytest.raises no entra: «si no quedan lugares libres, se lanza ValueError»)
+            else if (args[0] && args[0].k === 'obj' && (AGREGA.test(m) || !CONSULTA.test(m))) { if (!dentroRaises) o.agregados.push(args[0]); o.tuvo = true; c.agrega = c.agrega || m; }
+            return sym('call', { obj: o, n: m, args, kws, quitados });
           }
           if (o.k === 'clase') return sym('callClase', { clase: o.n, n: m, args });
           // un método sobre algo que devolvió otro método (local = empresa.mas_rentable(); local.tipo()) es de una entidad;
