@@ -1040,6 +1040,8 @@
   .tm-bloque li + li{margin-top:3px}
   .tm-uno h3{font-size:.92rem}
   .tm-uno ul + h3{margin-top:12px}
+  .tm-uno .tm-archs + h3, .tm-uno .tm-vids + h3{margin-top:14px}
+  .tm-uno .tm-lbl{margin:8px 0 4px}
   .tm-tema{border-bottom:1px solid var(--line)}
   .tm-tema summary{display:flex;align-items:center;gap:14px;padding:12px 4px;cursor:pointer;list-style:none}
   .tm-tema summary::-webkit-details-marker{display:none}
@@ -5856,40 +5858,25 @@ function materialDeTema(p, titulo){
 function temasParcial(m, p){
   const t = p.temas;
   if(!t || !t.unidades || !t.unidades.length) return "";
-  const plural = (n, x) => `${n} ${x}${n === 1 ? "" : "s"}`;
-  // Sin material ni videos por tema no hay nada que desplegar: van todos a la vista. Con «plano: true», siempre así y en
-  // una sola tarjeta: cada tema con su título y sus viñetas
-  const conMaterial = !t.plano && t.unidades.some(u => { const x = materialDeTema(p, u.titulo); return x.archivos.length || x.videos.length; });
-  if(t.plano) return `
-    <h2 class="mt-h2">${esc(t.titulo || "Temas que entran")}</h2>
-    <div class="tm-plano"><section class="tm-bloque tm-uno">${t.unidades.map(u => `
-      <h3>${esc(u.titulo)}</h3><ul>${u.contenidos.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`).join("")}</section></div>`;
-  if(!conMaterial) return `
-    <h2 class="mt-h2">${esc(t.titulo || "Temas que entran")}</h2>
-    <div class="tm-plano">${t.unidades.map((u, i) => `
-      <section class="tm-bloque"><h3><span class="tm-n">${i + 1}</span>${esc(u.titulo)}</h3>
-        <ul>${u.contenidos.map(c => `<li>${esc(c)}</li>`).join("")}</ul></section>`).join("")}</div>`;
+  // En todas las materias, la misma hoja: una sola tarjeta con cada tema, su título y sus viñetas (como el 1º Parcial de
+  // Backend). Si un tema tiene material o videos propios (las partes y los bloques que se llaman como el tema), van debajo
+  // de sus viñetas, dentro de la misma hoja
+  const archivoTema = f => {
+    const pdf = esPdfLocal(f), bajar = /^(ZIP|INO)$/.test(f.tipo) || f.bajar;
+    return `<a class="tm-arch" href="${esc(f.url)}" ${bajar ? `download${typeof f.bajar === "string" ? `="${esc(f.bajar)}"` : ""}` : `target="_blank" rel="noopener"`}${pdf ? ` data-pdf="${esc(f.nombre)}"` : ""}>${pdf
+      ? `<img class="mini" src="${esc(miniDe(f.url))}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="sinMini(this)">`
+      : `<span class="badge">${esc(f.tipo || "LINK")}</span>`}<span><b>${esc(f.nombre)}</b>${f.detalle ? `<small>${esc(f.detalle)}</small>` : ""}</span></a>`;
+  };
   return `
     <h2 class="mt-h2">${esc(t.titulo || "Temas que entran")}</h2>
-    <div class="tm-lista">${t.unidades.map((u, i) => {
-      const { archivos, videos } = materialDeTema(p, u.titulo);
-      const cu = [archivos.length && plural(archivos.length, "archivo"), videos.length && plural(videos.length, "video")].filter(Boolean).join(" · ");
+    <div class="tm-plano"><section class="tm-bloque tm-uno">${t.unidades.map(u => {
+      const { archivos, videos } = t.plano ? { archivos: [], videos: [] } : materialDeTema(p, u.titulo);
       return `
-      <details class="tm-tema"${t.unidades.length === 1 ? " open" : ""}>
-        <summary><span class="tm-n">${i + 1}</span><span class="tm-t"><b>${esc(u.titulo)}</b><small>${esc(u.contenidos.join(" · "))}</small></span>${cu ? `<span class="tm-c">${cu}</span>` : ""}${ICON_CHEV}</summary>
-        <div class="tm-cuerpo">
-          <ul class="tm-cont">${u.contenidos.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-          ${archivos.length ? `<div class="tm-lbl">Para leer</div><div class="tm-archs">${archivos.map(f => {
-            const pdf = esPdfLocal(f), bajar = /^(ZIP|INO)$/.test(f.tipo) || f.bajar;
-            return `<a class="tm-arch" href="${esc(f.url)}" ${bajar ? `download${typeof f.bajar === "string" ? `="${esc(f.bajar)}"` : ""}` : `target="_blank" rel="noopener"`}${pdf ? ` data-pdf="${esc(f.nombre)}"` : ""}>${pdf
-              ? `<img class="mini" src="${esc(miniDe(f.url))}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="sinMini(this)">`
-              : `<span class="badge">${esc(f.tipo || "LINK")}</span>`}<span><b>${esc(f.nombre)}</b>${f.detalle ? `<small>${esc(f.detalle)}</small>` : ""}</span></a>`;
-          }).join("")}</div>` : ""}
-          ${videos.length ? `<div class="tm-lbl">Videos</div><div class="tm-vids">${videos.map(({ v, ir }) => `
-            <span class="tm-vid" data-go="m${m.n}/${p.id}/${ir}"${ytId(v.url) ? ` data-vid="${ytId(v.url)}"` : ""}>${ICON_PLAY}${esc(v.titulo || "Video")}</span>`).join("")}</div>` : ""}
-        </div>
-      </details>`;
-    }).join("")}</div>`;
+      <h3>${esc(u.titulo)}</h3><ul>${u.contenidos.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${archivos.length ? `
+      <div class="tm-lbl">Para leer</div><div class="tm-archs">${archivos.map(archivoTema).join("")}</div>` : ""}${videos.length ? `
+      <div class="tm-lbl">Videos</div><div class="tm-vids">${videos.map(({ v, ir }) => `
+        <span class="tm-vid" data-go="m${m.n}/${p.id}/${ir}"${ytId(v.url) ? ` data-vid="${ytId(v.url)}"` : ""}>${ICON_PLAY}${esc(v.titulo || "Video")}</span>`).join("")}</div>` : ""}`;
+    }).join("")}</section></div>`;
 }
 
 /* Secciones propias de una materia (ej.: Teórico, Práctico, Cuestionarios, TPI) */
