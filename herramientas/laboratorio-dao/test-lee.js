@@ -53,7 +53,7 @@
       function asignar(d, v, env) {
         if (d.t === 'name') env.set(d.n, v);
         else if (d.t === 'tupla' || d.t === 'lista') { const items = v && (v.k === 'tuple' || v.k === 'list') ? v.items : d.items.map(() => sym('desconocido', {})); d.items.forEach((x, i) => asignar(x, items[i], env)); }
-        else if (d.t === 'attr') { const o = evaluar(d.e, env); if (o && o.k === 'obj') { o.attrs[d.n] = v; clase(o.clase).attrsEscritos.add(d.n); } }
+        else if (d.t === 'attr') { const o = evaluar(d.e, env); if (o && o.k === 'obj') { o.attrs[d.n] = v; clase(o.clase).attrsEscritos.add(d.n); } else if (o && o.k === 'yo') o.attrs[d.n] = v; }
       }
       const buscar = (n, env) => env.has(n) ? env.get(n) : glob.has(n) ? glob.get(n) : (defs[n] ? { k: 'def', d: defs[n] } : undefined);
       function evaluar(e, env) {
@@ -83,6 +83,8 @@
             if (o.k === 'mod') return { k: 'func', ext: e.n, mod: o.n };
             if (o.k === 'obj') { if (e.n in o.attrs) return o.attrs[e.n]; clase(o.clase).attrsLeidos.add(e.n); return sym('attr', { obj: o, n: e.n }); }
             if (o.k === 'clase') return sym('attrClase', { clase: o.n, n: e.n });
+            // «self.gestor» en un test de unittest: lo que se guardó en setUp
+            if (o.k === 'yo') return e.n in o.attrs ? o.attrs[e.n] : sym('nombre', { n: 'self.' + e.n });
             return sym('attr', { obj: o, n: e.n });
           }
           case 'sub': { const o = evaluar(e.e, env), i = evaluar(e.i, env); if ((o.k === 'list' || o.k === 'tuple') && i.k === 'num') return o.items[i.v < 0 ? o.items.length + i.v : i.v] || sym('sub', { a: o, i }); return sym('sub', { a: o, i }); }
@@ -98,7 +100,46 @@
         const v = op === '+' ? a.v + b.v : op === '-' ? a.v - b.v : op === '*' ? a.v * b.v : op === '/' ? a.v / b.v : op === '//' ? Math.floor(a.v / b.v) : op === '%' ? a.v % b.v : op === '**' ? a.v ** b.v : NaN;
         return NUM(v, real);
       }
+      // unittest: «self.assertEqual(a, b)», «self.assertAlmostEqual(a, b, places=2)», «self.assertIsInstance(x, C)»,
+      // «with self.assertRaises(ValueError):»… son comprobaciones como las de un assert
+      const UNI = { assertEqual: '==', assertEquals: '==', assertListEqual: '==', assertDictEqual: '==', assertTupleEqual: '==', assertSetEqual: '==', assertCountEqual: '==',
+        assertNotEqual: '!=', assertIs: 'is', assertIsNot: 'is not', assertIn: 'in', assertNotIn: 'not in', assertGreater: '>', assertGreaterEqual: '>=', assertLess: '<', assertLessEqual: '<=' };
+      function unittestAssert(e, env) {
+        const n = e.f.n, kws = Object.fromEntries(e.kws.map(k => [k.n, evaluar(k.e, env)]));
+        if (/^assertRaises/.test(n)) {
+          const exc = e.args[0] && (e.args[0].n || null);
+          if (e.args.length < 2) return { k: 'raises', exc };
+          // «self.assertRaises(ValueError, gestor.agregar, x)»: la llamada, adentro del raises
+          dentroRaises = true; let val;
+          try { val = evaluar({ t: 'call', f: e.args[1], args: e.args.slice(2), kws: [], l: e.l }, env); } finally { dentroRaises = false; }
+          R.raises.push({ exc, v: val, l: e.l });
+          return NONE;
+        }
+        const a = e.args[0] ? evaluar(e.args[0], env) : NONE, b = e.args[1] ? evaluar(e.args[1], env) : NONE;
+        const poner = (x, op, y) => R.asserts.push({ a: x, op, b: y, l: e.l, e, foto: foto() });
+        if (n in UNI) poner(a, UNI[n], b);
+        else if (/^assertAlmostEquals?$/.test(n)) poner(a, '==', { k: 'approx', v: b, abs: kws.delta || NUM(kws.places && kws.places.k === 'num' ? 0.5 * 10 ** -kws.places.v : 5e-8, true) });
+        else if (n === 'assertNotAlmostEqual') poner(a, '!=', { k: 'approx', v: b });
+        else if (n === 'assertTrue') poner(a, 'truthy');
+        else if (n === 'assertFalse') poner(a, 'falsy');
+        else if (n === 'assertIsNone') poner(a, 'is', NONE);
+        else if (n === 'assertIsNotNone') poner(a, 'is not', NONE);
+        else if (n === 'assertIsInstance' || n === 'assertNotIsInstance') {
+          const c = b; if (n === 'assertIsInstance' && a.k === 'obj' && c && c.k === 'clase') clase(a.clase).bases.add(c.n);
+          poner(sym('isinstance', { a, c: c && c.n }), n === 'assertIsInstance' ? 'truthy' : 'falsy');
+        }
+        return NONE;
+      }
       function llamar(e, env) {
+        if (e.f.t === 'attr') {
+          const yo = evaluar(e.f.e, env);
+          if (yo && yo.k === 'yo') {
+            if (/^assert/.test(e.f.n)) return unittestAssert(e, env);
+            const d = defs[yo.clase + '.' + e.f.n];
+            if (d) return correrDef(d, e.args.map(a => evaluar(a, env)), Object.fromEntries(e.kws.map(k => [k.n, evaluar(k.e, env)])), new Map([['self', yo]]));
+            return sym('llamada', { args: [] });
+          }
+        }
         const f = e.f.t === 'attr' ? (() => { const o = evaluar(e.f.e, env); return o.k === 'pytest' ? { k: 'pytest', n: e.f.n } : o.k === 'mod' ? { k: 'func', ext: e.f.n, mod: o.n } : { k: 'metodo' }; })() : evaluar(e.f, env);
         const args = e.args.map(a => evaluar(a, env)), kws = Object.fromEntries(e.kws.map(k => [k.n, evaluar(k.e, env)]));
         if (f.k === 'clase') {
@@ -196,11 +237,11 @@
         }
         return ult;
       }
+      // (con una foto de lo agregado a cada objeto en ese momento: después se puede quitar algo)
+      function foto() { return new Map(R.objetos.filter(o => o.agregados.length || o.tuvo || o.acciones).map(o => [o, Object.assign(o.agregados.slice(), { acc: (o.acciones || []).length })])); }
       // un assert: «a == b», «a is None», «a», «not a», «x in y», «a and b»
       function registrarAssert(e, env, l) {
         if (e.t === 'bool' && e.op === 'and') { registrarAssert(e.a, env, l); registrarAssert(e.b, env, l); return; }
-        // (con una foto de lo agregado a cada objeto en ese momento: después se puede quitar algo)
-        const foto = () => new Map(R.objetos.filter(o => o.agregados.length || o.tuvo || o.acciones).map(o => [o, Object.assign(o.agregados.slice(), { acc: (o.acciones || []).length })]));
         if (e.t === 'cmp' && e.ops.length === 1) { R.asserts.push({ a: evaluar(e.a, env), op: e.ops[0], b: evaluar(e.cs[0], env), l, e, foto: foto() }); return; }
         if (e.t === 'not') { R.asserts.push({ a: evaluar(e.e, env), op: 'falsy', l, e, foto: foto() }); return; }
         R.asserts.push({ a: evaluar(e, env), op: 'truthy', l, e, foto: foto() });
@@ -214,6 +255,11 @@
         for (const caso of casos) {
           fixtureCache.clear();
           const env = new Map();
+          if (d.claseTest) {
+            const yo = { k: 'yo', clase: d.claseTest, attrs: {} };
+            env.set('self', yo);
+            for (const ini of ['setUpClass', 'setUp']) { const su = defs[d.claseTest + '.' + ini]; if (su) try { correrDef(su, [], {}, new Map([['self', yo], ['cls', yo]])); } catch (x) { if (!(x && x.retorno)) R.errores.push(`${d.claseTest}.${ini}: ${x.message || x}`); } }
+          }
           for (const [n, v] of Object.entries(caso)) env.set(n, v);
           for (const p of d.params) if (p.n !== 'self' && !env.has(p.n)) env.set(p.n, resolverFixture(p.n, env));
           try { ejecutar(d.cuerpo, env); } catch (x) { if (!(x && x.retorno)) R.errores.push(`${clave}: ${x.message || x}`); }

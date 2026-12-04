@@ -12,7 +12,7 @@ const DIR = path.join(__dirname, '../../material/desarrollo-de-aplicaciones-con-
 const CASOS = path.join(DIR, 'casos-herramienta');
 // lo que tiene que pasar con cada ZIP (los que todavía no resuelve quedan anotados como tales); los casos, todos
 // (la empresa de transporte trae el enunciado en PDF y sin tests: no se resuelve sola)
-const ESPERADO = Object.fromEntries(['parcial-4k1-t2-equipajes', 'parcial-4k3-t2-envios', 'parcial-4k3-t3-transporte-de-pasajeros', 'recuperatorio-4k3-consumos-de-energia',
+const ESPERADO = Object.fromEntries(['parcial-4k1-t2-equipajes', 'parcial-4k3-t2-envios', 'parcial-4k3-t3-transporte-de-pasajeros', 'recuperatorio-4k3-consumos-de-energia', 'recuperatorio-t2-reparaciones',
   'simulacro-la-fabrica', 'simulacro-hospital', 'simulacro-la-inmobiliaria', 'simulacro-el-supermercado'].map(n => [n, 'todo']));
 const conPytest = spawnSync('python3', ['-m', 'pytest', '--version'], { encoding: 'utf8' }).status === 0;
 const deco = b => P.decodificar(b);
@@ -21,7 +21,7 @@ let mal = 0;
 async function deZip(z) {
   const a = await P.leerZip(fs.readFileSync(path.join(DIR, z, '01-enunciado.zip')));
   const sol = r => /soluci|resoluci|resuelt|propuesta|respuesta/i.test(r);
-  const rutas = Object.keys(a).filter(r => !sol(r));
+  const rutas = Object.keys(a).filter(r => !sol(r) && !/(^|\/)__MACOSX\//.test(r) && !/(^|\/)\._[^/]*$/.test(r));
   const enun = rutas.filter(r => /\.(md|txt)$/i.test(r) && !/(^|\/)(LEEME|LICENSE)[^/]*$/i.test(r)).sort((x, y) => /enunciado|consigna|readme/i.test(y) - /enunciado|consigna|readme/i.test(x))[0];
   const csvs = {}, tests = {};
   for (const r of rutas) if (/\.csv$/i.test(r)) csvs[r.split('/').pop()] = deco(a[r]);

@@ -179,7 +179,8 @@
   async function cargarZip(f) {
     const a = await Proyecto.leerZip(new Uint8Array(await f.arrayBuffer()));
     const sol = r => /soluci|resoluci|resuelt|propuesta|respuesta/i.test(r);
-    const rutas = Object.keys(a).filter(r => !sol(r) && !/(^|\/)(__pycache__|\.git|\.pytest_cache)\//.test(r));
+    // (lo que agrega una Mac al ZIP, «__MACOSX/._enunciado.md», no es del parcial)
+    const rutas = Object.keys(a).filter(r => !sol(r) && !/(^|\/)(__pycache__|\.git|\.pytest_cache|__MACOSX)\//.test(r) && !/(^|\/)\._[^/]*$/.test(r));
     const enun = rutas.filter(r => /\.(md|txt|pdf)$/i.test(r) && !/(^|\/)(LEEME|LICENSE|requirements)[^/]*$/i.test(r) && !/\.csv$/i.test(r))
       .sort((x, y) => (/enunciado|consigna|readme/i.test(y) - /enunciado|consigna|readme/i.test(x)) || (/\.pdf$/i.test(x) - /\.pdf$/i.test(y)))[0];
     // un ZIP es un parcial entero: reemplaza todo lo que había cargado

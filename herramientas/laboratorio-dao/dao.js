@@ -105,7 +105,10 @@
     }
     // los códigos de tipo: «Tipo 1 = común; tipo 2 = express», «1 para casas y 2 para departamentos»
     const etiquetas = {};
-    for (const m of texto.matchAll(/(\d+)\s*(?:=|:|para|->|→)\s*(?:los\s+|las\s+|el\s+|la\s+|un\s+|una\s+)?[“"«]?([A-Za-záéíóúñ]+)/g)) if (!(m[1] in etiquetas) && !/^(el|la|cada|que|los|las|si)$/i.test(m[2])) etiquetas[m[1]] = bajo(m[2]);
+    const segunda = {};
+    for (const m of texto.matchAll(/(\d+)\s*(?:=|:|para|->|→)\s*(?:los\s+|las\s+|el\s+|la\s+|un\s+|una\s+)?[“"«]?([A-Za-záéíóúñ]+)(?:[ \t]+(?:de\s+|del\s+)?([A-Za-záéíóúñ]{3,}))?/g)) if (!(m[1] in etiquetas) && !/^(el|la|cada|que|los|las|si)$/i.test(m[2])) { etiquetas[m[1]] = bajo(m[2]); if (m[3]) segunda[m[1]] = bajo(m[3]); }
+    // («tipo 1: reparación estándar», «tipo 2: reparación urgente»: si todos empiezan igual, lo que los distingue es lo que sigue)
+    { const ks = Object.keys(etiquetas); if (ks.length >= 2 && ks.every(k => etiquetas[k] === etiquetas[ks[0]]) && ks.every(k => segunda[k]) && new Set(ks.map(k => segunda[k])).size === ks.length) for (const k of ks) etiquetas[k] = segunda[k]; }
     // «tipo (1 físico, 2 digital, 3 suscripción)»
     for (const p of texto.matchAll(/\btipo\s*\(([^)]*)\)/gi)) for (const m of p[1].matchAll(/(?:^|,\s*|\s+(?:y|o)\s+)(\d+|[A-Z]{1,2})\s*[=:]?\s+([A-Za-záéíóúñ]{2,}(?:\s+y\s+[a-záéíóúñ]{3,}|\s+[a-záéíóúñ]{3,})?)/g)) if (!(m[1] in etiquetas)) etiquetas[m[1]] = bajo(m[2]);
     const principal = info.find(i => tb.includes(bajo(i.n)) && i.cab.some(h => /^(tipo|categoria|clase|modalidad|rubro)$/i.test(bajo(h)))) || info.find(i => tb.includes(bajo(i.n))) || info[0];
@@ -413,7 +416,10 @@
     // «1 para casas y 2 para departamentos», «Tipo 1=urbano; 2=interurbano», «1 para hiper, 2 para super y 3 para mini»
     const etiquetasTipo = {};
     const fuenteTipo = (estructura[iTipo] || '') + ' ' + texto;
-    for (const m of fuenteTipo.matchAll(/(\d+)\s*(?:=|:|para|->|→)\s*(?:los\s+|las\s+|el\s+|la\s+|un\s+|una\s+)?[“"«]?([A-Za-záéíóúñ]+)/g)) if (!(m[1] in etiquetasTipo) && !/^(el|la|cada|que|los|las|si)$/i.test(m[2])) etiquetasTipo[m[1]] = bajo(m[2]);
+    // («tipo 1: reparación estándar», «tipo 2: reparación urgente»: la palabra que distingue es la que sigue a la de la base)
+    const deLaBaseW = w => !!baseN && palabrasDe(baseN).some(b => mismaPal(b, bajo(w)) || bajo(w) === b);
+    for (const m of fuenteTipo.matchAll(/(\d+)\s*(?:=|:|para|->|→)\s*(?:los\s+|las\s+|el\s+|la\s+|un\s+|una\s+)?[“"«]?([A-Za-záéíóúñ]+)(?:[ \t]+(?:de\s+|del\s+)?([A-Za-záéíóúñ]{3,}))?/g)) if (!(m[1] in etiquetasTipo) && !/^(el|la|cada|que|los|las|si)$/i.test(m[2])) etiquetasTipo[m[1]] = bajo(deLaBaseW(m[2]) && m[3] ? m[3] : m[2]);
+    { const ks = Object.keys(etiquetasTipo); if (ks.length >= 2 && ks.every(k => etiquetasTipo[k] === etiquetasTipo[ks[0]])) for (const m of fuenteTipo.matchAll(/(\d+)\s*(?:=|:|para|->|→)\s*(?:los\s+|las\s+|el\s+|la\s+|un\s+|una\s+)?[“"«]?[A-Za-záéíóúñ]+[ \t]+(?:de\s+|del\s+)?([A-Za-záéíóúñ]{3,})/g)) if (ks.includes(m[1]) && etiquetasTipo[m[1]] === etiquetasTipo[ks[0]] && bajo(m[2]) !== etiquetasTipo[ks[0]]) etiquetasTipo[m[1]] = bajo(m[2]); }
     for (const p of fuenteTipo.matchAll(/\btipo\s*\(([^)]*)\)/gi)) for (const m of p[1].matchAll(/(?:^|,\s*|\s+(?:y|o)\s+)(\d+|[A-Z]{1,2})\s*[=:]?\s+([A-Za-záéíóúñ]{2,}(?:\s+y\s+[a-záéíóúñ]{3,}|\s+[a-záéíóúñ]{3,})?)/g)) if (!(m[1] in etiquetasTipo) && (/^\d/.test(m[1]) || columna(iTipo).includes(m[1]))) etiquetasTipo[m[1]] = bajo(m[2]);
     // códigos con letras o palabras: «S para simple, D para doble y U para suite», o la columna ya dice «general», «3d», «vip»
     const valsTipo = [...new Set(columna(iTipo))];
@@ -633,7 +639,8 @@
     const hablaDeDist = (o, n) => distintivas(n).some(f => new RegExp('(^|[^a-z])' + f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?(?![a-z])').test(bajo(o)));
     const fraseDe = n => {
       const out = [];
-      const delCsv = o => estructura.some(e => e.length > 12 && (bajo(o).includes(bajo(e).slice(0, 40)) || bajo(e).includes(bajo(o).slice(0, 30)))) || /\bsi\s+es\s+(?:un|una|de)\b|\bun\s+(?:numero\s+)?\d+\s+si\b|\bnumero\s+de\s+tipo\b|\b1\s+si\b.*\b0\s+si\b/.test(bajo(o));
+      // (una descripción de columna, «Categoría: 1 para libre y 2 para full»; un nombre de columna suelto, «electrodomestico», no)
+      const delCsv = o => estructura.some(e => e.length > 12 && /\s/.test(e.trim()) && (bajo(o).includes(bajo(e).slice(0, 40)) || bajo(e).includes(bajo(o).slice(0, 30)))) || /\bsi\s+es\s+(?:un|una|de)\b|\bun\s+(?:numero\s+)?\d+\s+si\b|\bnumero\s+de\s+tipo\b|\b1\s+si\b.*\b0\s+si\b/.test(bajo(o));
       for (const o of ors) {
         if (delCsv(o)) continue;
         // una oración puede hablar de varias subclases: se parte en cláusulas («…; en los de modalidad Mini se resta…»)
@@ -1011,6 +1018,17 @@
       return null;
     };
     function condicion(t, sub) {
+      {
+        const q = t.match(/^\s*(?:si\s+)?(?:el|la|los|las|su)?\s*([a-z ]+?)\s+(?:es|sea|son|sean|es\s+igual\s+a|=)\s+(?:un|una|el|la)?\s*[“"«']?([a-z0-9][a-z0-9 ]*?)[”"»']?\s*$/);
+        const c = q && campoDe(q[1], sub, ['str']);
+        if (c && puntosCampo(q[1], c) >= 2) {
+          // con las mayúsculas del CSV (o del texto): «Ventilador»
+          const vs = (c.col != null ? (c.csv && infoCsv[c.csv] ? infoCsv[c.csv].filas.map(f => f[c.col]) : columna(c.col)) : []).filter(Boolean);
+          const delTexto = (texto.match(new RegExp('[“"«\']([^”"»\']+)[”"»\']', 'g')) || []).map(x => x.slice(1, -1));
+          const v = vs.find(x => bajo(x) === q[2]) || delTexto.find(x => bajo(x) === q[2]);
+          if (v) return CMP('==', C(c.n), { t: 'txt', v });
+        }
+      }
       const al = t.match(/^\s*(?:si\s+)?(?:tiene|tuvo|hay|hubo|registra|registro|presenta)\s+(?:algun[oa]?\s+|al\s+menos\s+un[oa]?\s+)?([a-z ]+?)\s*$/);
       if (al) {
         const ws = al[1].split(' ').filter(w => !VACIAS.has(w));
@@ -1070,7 +1088,7 @@
             const c = campoDe(dd[1], sub, ['int', 'float']); return !(c && puntosCampo(dd[1], c) >= 2);
           });
           if (!pc && !fx) continue;
-          const condTxt = (cl.match(/(?:\bsi|en\s+caso\s+(?:de\s+)?que|cuando)\s+(.+?)(?:\s+(?:se\s+le|se\s+les|se\s)|,|$)/) || [])[1];
+          const condTxt = (cl.match(/(?:\bsi|en\s+caso\s+(?:de\s+)?que|cuando)\s+(.+?)(?:\s+(?:se\s+le|se\s+les|se\s)|\s+(?=(?:aplica|aplican|tiene|tienen|recibe|reciben|lleva|llevan|corresponde|se\s+aplica)\s+(?:un\s+|una\s+|el\s+|la\s+)?(?:descuento|recargo|bonificacion|rebaja|aumento|incremento|adicional)\b)|,|$)/) || [])[1];
           const cond = condTxt ? condicion(condTxt, sub) : null;
           if (condTxt && !cond) continue;
           if (!pc) { pasos.push({ cond, op: /descuento|bonificacion|rebaja/.test(fx[1]) ? '-' : '+', v: N(num(fx[2])) }); continue; }
@@ -1183,9 +1201,10 @@
     // ── la clase que guarda la colección y sus métodos
     const col = colectorN ? T.clases[colectorN] : null;
     const deTexto = (tb.match(/\b(?:un|una)\s+(?:objeto|clase)\s+([a-z]{4,})\s+que\s+(?:guarde|contenga|almacene|tenga|administre|registre|maneje)\b/) || [])[1]
+      || (tb.match(/\b(?:una|un|la|el)\s+([a-z]{4,}\s+(?!que\b)[a-z]{4,})\s+(?:registra|gestiona|administra|lleva)\b/) || [])[1]   // «Un servicio técnico registra…»
       || (tb.match(/\b(?:una|un|la|el)\s+([a-z]{4,})\s+(?:registra|tiene|gestiona|administra|maneja|lleva|necesita|desea|quiere|posee|cuenta\s+con|atiende|vende|alquila|ofrece|presta|recibe|procesa|organiza|arma|asegura|transporta)\b/) || [])[1];
     const yaUsado = w => [baseN, ...subsN].some(n => palabrasDe(n).some(x => x === w || mismaPal(x, w)));
-    const nColectorFinal = colectorN || (deTexto && !yaUsado(deTexto) && !/^(programa|sistema|aplicacion|clase|archivo|persona)$/.test(deTexto) ? capital(deTexto) : /\bempresa\b/.test(tb) ? 'Empresa' : 'Gestor');
+    const nColectorFinal = colectorN || (deTexto && !yaUsado(deTexto) && !/^(programa|sistema|aplicacion|clase|archivo|persona)$/.test(deTexto) ? deTexto.split(/\s+/).map(capital).join('') : /\bempresa\b/.test(tb) ? 'Empresa' : 'Gestor');
     const comoLista = a => T.asserts.some(x => x.a.k === 'sym' && x.a.op === 'attr' && x.a.n === a && x.a.obj && x.a.obj.clase === colectorN && x.b && x.b.k === 'list');
     const deLaBase = a => palabrasDe(a).length === 1 && a !== singular(a) && [baseN, ...subsN].some(n => palabrasDe(n).some(x => mismaPal(x, a)));
     const esDato = a => T.asserts.some(x => x.a && x.a.k === 'sym' && x.a.op === 'attr' && x.a.n === a && x.a.obj && x.a.obj.clase === colectorN && x.b && /^(num|str|bool)$/.test(x.b.k));
@@ -1204,7 +1223,9 @@
       if (vs.length >= 2) gMet = vs;
     }
     // el verbo del pedido no va en el nombre ni en lo que muestra el main: «Informar la recaudación total» → recaudacion_total
+    // («Informar mediante un diccionario la suma…»: cómo se devuelve no es parte del nombre)
     const sinVerbo = t => t.replace(/^(?:informar|informe|calcular|calcule|mostrar|muestre|listar|liste|determinar|determine|obtener|obtenga|indicar|indique|verificar|verifique|devolver|devuelva|retornar)\s+(?:si\s+)?(?:(?:el|la|los|las)\s+)?/i, '')
+      .replace(/^(?:mediante|usando|con|en|como)\s+(?:un|una)\s+(?:diccionario|lista|conjunto|tupla)\s+(?:(?:el|la|los|las)\s+)?/i, '')
       .replace(/^(?:el|la|los|las)\s+(?=[a-záéíóúñ])/i, '').replace(/^si\s+(?=hay\b|existen?\b|tod[oa]s\b)/i, '').replace(/^./, c => c.toUpperCase());
     const todosPed = gMet.map(x => { const m = x.texto.match(/^([^:]{2,80}):\s*(.*)$/); return { titulo: sinVerbo(m ? m[1] : x.texto.replace(/\.$/, '')), desc: m ? m[2] : '', todo: x.texto }; });
     // el pedido de polimorfismo: lo dice, o pide algo «según su tipo» o «de cada envío» (de cada objeto, no de un grupo)
@@ -1909,6 +1930,7 @@
       if (!ir) return undefined;
       switch (ir.t) {
         case 'num': return ir.v;
+        case 'txt': return ir.v;
         case 'campo': return valorCampo(o, ir.n);
         case 'met': return llamarMet(o, ir.n);
         case 'otra': { const ir2 = elegido[ir.sub + '.' + ir.metodo]; return ir2 ? evalIR(ir2, o) : undefined; }
@@ -2246,6 +2268,7 @@
     const py = (ir, yo = 'self') => {
       switch (ir.t) {
         case 'num': return Number.isInteger(ir.v) ? String(ir.v) : String(ir.v);
+        case 'txt': return JSON.stringify(ir.v);
         case 'campo': return `${yo}.${at(ir.n)}`;
         case 'met': return `${yo}.${ir.n}()`;
         case 'otra': { if (M.baseConcreta && ir.sub === M.baseN && yo === 'self') return `super().${ir.metodo}()`; const e = M.elegido[ir.sub + '.' + ir.metodo]; return e ? py(e, yo) : '0'; }
@@ -2523,7 +2546,7 @@
     // el main: lee el CSV y muestra cada resultado
     const conv = (c, x) => c.tipo === 'int' ? `int(${x})` : c.tipo === 'float' ? `float(${x})` : c.tipo === 'bool' ? `${x}.strip().lower() in ("1", "true", "si", "sí", "s", "verdadero")` : `${x}.strip()`;
     const archivoCsv = M.csvPrincipal || 'datos.csv';
-    const lee = [`def leer_${M.listaN}(nombre_archivo, ${snake(M.colectorN)}):`, '    with open(nombre_archivo, encoding="utf-8") as archivo:'];
+    const lee = [`def leer_${M.listaN}(nombre_archivo, ${palabrasDe(M.colectorN).join('_')}):`, '    with open(nombre_archivo, encoding="utf-8") as archivo:'];
     if (M.conEncabezado) lee.push('        archivo.readline()   # la primera línea son los títulos');
     lee.push('        for linea in archivo:', '            if not linea.strip():', '                continue', `            datos = linea.strip().split("${M.sep}")`);
     const tipos = Object.entries(M.tipoDeSub);
@@ -2533,24 +2556,24 @@
       const args = M.campos[sub].map(c => conv(c, `datos[${c.col}]`));
       const ultimo = i === tipos.length - 1 && i > 0, sinCond = ultimo && !todosConCodigo;
       const cond = tipos.length > 1 ? `tipo == "${k}"` : `datos[${M.colTipo || 0}].strip() == "${k}"`;
-      lee.push(`            ${i === 0 ? 'if' : sinCond ? 'else' : 'elif'}${sinCond ? '' : ' ' + cond}:`, `                ${snake(M.colectorN)}.${M.agregarN}(${sub}(${args.join(', ')}))`);
+      lee.push(`            ${i === 0 ? 'if' : sinCond ? 'else' : 'elif'}${sinCond ? '' : ' ' + cond}:`, `                ${palabrasDe(M.colectorN).join('_')}.${M.agregarN}(${sub}(${args.join(', ')}))`);
     });
-    if (!tipos.length && M.subsN.length) lee.push(`            ${snake(M.colectorN)}.${M.agregarN}(${M.subsN[0]}(${M.campos[M.subsN[0]].map(c => conv(c, `datos[${c.col}]`)).join(', ')}))`);
+    if (!tipos.length && M.subsN.length) lee.push(`            ${palabrasDe(M.colectorN).join('_')}.${M.agregarN}(${M.subsN[0]}(${M.campos[M.subsN[0]].map(c => conv(c, `datos[${c.col}]`)).join(', ')}))`);
     const rutaCsv = M.carpeta ? `os.path.join(os.path.dirname(os.path.abspath(__file__)), "${M.carpeta}", "${archivoCsv}")` : `"${archivoCsv}"`;
     // si no entra («no quedan lugares libres»), se avisa y se sigue con el resto
     if (M.limiteAgregar) {
-      const vc = snake(M.colectorN), re = new RegExp('^(\\s+)' + vc + '\\.' + M.agregarN + '\\((.*)\\)$');
+      const vc = palabrasDe(M.colectorN).join('_'), re = new RegExp('^(\\s+)' + vc + '\\.' + M.agregarN + '\\((.*)\\)$');
       const i0 = lee.findIndex(l => /^\s+datos = /.test(l));
       for (let i = 0; i < lee.length; i++) { const m = lee[i].match(re); if (m) lee[i] = `${m[1]}objeto = ${m[2]}`; }
       lee.splice(i0 + 1, 0, '            objeto = None');
       lee.push('            if objeto is not None:', '                try:', `                    ${vc}.${M.agregarN}(objeto)`, '                except ValueError as error:', '                    print("No se pudo agregar:", error)');
     }
     const ejCol = (M.argsMain || []).some(a => !a.dicho && a.k !== 'none');
-    const main = ['def main():', `    ${snake(M.colectorN)} = ${M.colectorN}(${(M.argsMain || []).map(a => a.k === 'none' ? 'None' : TestLee.texto(a)).join(', ')})${ejCol ? '   # valores de ejemplo' : ''}`, `    leer_${M.listaN}(${rutaCsv}, ${snake(M.colectorN)})`];
+    const main = ['def main():', `    ${palabrasDe(M.colectorN).join('_')} = ${M.colectorN}(${(M.argsMain || []).map(a => a.k === 'none' ? 'None' : TestLee.texto(a)).join(', ')})${ejCol ? '   # valores de ejemplo' : ''}`, `    leer_${M.listaN}(${rutaCsv}, ${palabrasDe(M.colectorN).join('_')})`];
     // el punto de polimorfismo: cada objeto con su importe (su __str__)
-    if (M.mostrarCada) { const v = snake(M.baseN)[0]; main.push(`    print("${M.mostrarCada}:")`, `    for ${v} in ${snake(M.colectorN)}.${M.listaN}:`, `        print(${v})`); }
-    main.push(`    print("Cantidad de ${M.listaN.replace(/_/g, ' ')}:", len(${snake(M.colectorN)}.${M.listaN}))`);
-    for (const mc of M.metCol) main.push(...lineasMain(M, mc, snake(M.colectorN)));
+    if (M.mostrarCada) { const v = snake(M.baseN)[0]; main.push(`    print("${M.mostrarCada}:")`, `    for ${v} in ${palabrasDe(M.colectorN).join('_')}.${M.listaN}:`, `        print(${v})`); }
+    main.push(`    print("Cantidad de ${M.listaN.replace(/_/g, ' ')}:", len(${palabrasDe(M.colectorN).join('_')}.${M.listaN}))`);
+    for (const mc of M.metCol) main.push(...lineasMain(M, mc, palabrasDe(M.colectorN).join('_')));
     main.push('', '', 'if __name__ == "__main__":', '    main()');
     // armar los archivos: uno solo (si el test importa todo de un módulo) o uno por clase
     const orden = [...new Set([M.baseN, ...M.subsN, ...(M.componentes || []), M.colectorN])];
@@ -2656,7 +2679,7 @@
     }
     if (M.contenedor) return ls.concat(mainContenedor(M, fns, resto, igualNombre, fnDe, conv)).join('\n');
     // el colector: con sus datos (de ejemplo: el nombre de la clase) y todo lo cargado
-    const vc = snake(M.colectorN), datosCol = M.campos[M.colectorN] || [];
+    const vc = palabrasDe(M.colectorN).join('_'), datosCol = M.campos[M.colectorN] || [];
     ls.push(`def ${fnCol}():`, `    ${vc} = ${M.colectorN}(${datosCol.map(c => c.tipo === 'str' ? JSON.stringify(M.colectorN) : c.tipo === 'bool' ? 'False' : '0').join(', ')})`);
     const cargados = new Set();
     for (const n of M.subsN.filter(n => info(n))) for (const c of recibe(n)) if (!cargados.has(c) && M.mainUsa[fnDe(n)] > 0) { ls.push(`    ${var_(c)} = ${fnDe(c)}()`); cargados.add(c); }
