@@ -2,7 +2,7 @@
 
 Mete en plantilla.html el lector de PDF (el mismo del laboratorio de Backend), el lector de ZIP (proyecto.js), y el
 motor: python-lee.js (lee Python), test-lee.js (entiende el test de pytest) y dao.js (arma la solución). Escribe
-material/desarrollo-de-aplicaciones-con-objetos/recuperatorio/laboratorio-dao.html, su archivo de versión al lado
+material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/laboratorio-dao.html, su archivo de versión al lado
 y actualiza el ?v= del enlace en index.html.
 
 Uso: python3 herramientas/laboratorio-dao/armar.py
@@ -15,7 +15,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent.parent
 JAVA = AQUI.parent / 'laboratorio'
-SALIDA = RAIZ / 'material/desarrollo-de-aplicaciones-con-objetos/recuperatorio/laboratorio-dao.html'
+SALIDA = RAIZ / 'material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/laboratorio-dao.html'
 
 
 def main():
@@ -35,7 +35,7 @@ def main():
     (SALIDA.parent / 'laboratorio-dao-version.txt').write_text(version + '\n', 'utf-8')
     indice = RAIZ / 'index.html'
     texto = indice.read_text('utf-8')
-    nuevo = re.sub(r'(recuperatorio/laboratorio-dao\.html)(\?v=\w+)?"', r'\1?v=' + version + '"', texto)
+    nuevo = re.sub(r'(desarrollo-de-aplicaciones-con-objetos/p1/parcial/laboratorio-dao\.html)(\?v=\w+)?"', r'\1?v=' + version + '"', texto)
     if nuevo != texto:
         indice.write_text(nuevo, 'utf-8')
     print(f'{SALIDA.relative_to(RAIZ)} {len(t) // 1024} KB versión {version} {datetime.date.today():%d/%m/%Y}')
