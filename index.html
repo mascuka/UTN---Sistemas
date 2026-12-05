@@ -858,16 +858,16 @@
   .mos-anio{display:flex;flex-direction:column;color:inherit;text-decoration:none;padding-top:8px}
   .mos-anio span{font:400 1.02rem var(--serif)} .mos-anio small{font-size:.7rem;color:var(--muted)}
   .mos-anio:hover span{color:var(--accent)}
+  /* Una cuadrícula: todos los cuadrados miden lo mismo (--mc) y van separados igual (--mg), así las materias de cada año
+     caen en las mismas columnas. Las electivas van después de un lugar vacío del tamaño de una materia, con una línea en el medio */
+  .mos{--mc:64px;--mg:6px}
   .mos-cs{display:flex;align-items:flex-start;min-width:0}
-  .mos-ob{display:flex;flex-wrap:wrap;gap:6px;flex:0 1 auto;min-width:0}
-  /* las electivas: después de un espacio y una línea fina, un poco más chicas */
-  .mos-el{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 0;min-width:150px;margin-left:22px;padding-left:22px;border-left:2px solid var(--line2)}
-  .mos-c{position:relative;width:64px;height:54px;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--bg);transition:transform .15s,box-shadow .15s}
-  .mos-el .mos-c{width:54px;height:46px;border-radius:9px;padding:5px 6px}
+  .mos-ob{display:flex;flex-wrap:wrap;gap:var(--mg);flex:0 1 auto;min-width:0}
+  .mos-el{position:relative;display:flex;flex-wrap:wrap;gap:var(--mg);flex:1 1 0;min-width:calc(2 * var(--mc) + 2 * var(--mg));padding-left:calc(var(--mc) + 2 * var(--mg))}
+  .mos-el::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--mg) + var(--mc) / 2 - 1px);width:2px;border-radius:1px;background:var(--line2)}
+  .mos-c{position:relative;width:var(--mc);height:54px;border-radius:10px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--bg);transition:transform .15s,box-shadow .15s}
   .mos-c b{font-size:.64rem;font-weight:600;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .mos-el .mos-c b{font-size:.58rem}
   .mos-c small{font:400 1rem/1 var(--serif);text-align:right}
-  .mos-el .mos-c small{font-size:.9rem}
   a.mos-c:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,25,15,.12)}
   .mos-c.ok{background:var(--ok)} .mos-c.reg{background:var(--reg)} .mos-c.cur{background:var(--cur)}
   .mos-c.disp{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 65%,transparent)}
@@ -877,7 +877,7 @@
   .mos-ley .mos-c{width:12px;height:12px;border-radius:4px;padding:0}
   .mos-sep{display:inline-block;width:2px;height:14px;border-radius:1px;background:var(--line2)}
   @media (max-width:720px){ .mos-f{grid-template-columns:1fr;gap:6px} .mos-anio{flex-direction:row;align-items:baseline;gap:8px;padding-top:0} .mos-cs{flex-direction:column;gap:8px}
-    .mos-el{margin-left:0;padding-left:0;border-left:0;margin-top:6px;padding-top:12px;border-top:2px solid var(--line2);width:100%} .mos-c{width:56px;height:48px} .mos-el .mos-c{width:48px;height:42px} .mos-ley{margin-left:0} }
+    .mos{--mc:56px} .mos-el{padding-left:0;margin-top:6px;padding-top:12px;border-top:2px solid var(--line2);width:100%} .mos-el::before{display:none} .mos-c{height:48px} .mos-ley{margin-left:0} }
   /* Tu camino: una línea con los años y dos estrellas (Analista y la grande de Ingeniero/a) */
   .camino{position:relative;display:grid;grid-template-columns:repeat(calc(var(--n) - 1),minmax(0,1fr)) minmax(0,1.5fr);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 14px 20px;margin-bottom:36px;box-shadow:0 1px 2px rgba(30,25,15,.04)}
   .cam-linea{position:absolute;left:calc(100% / (var(--n) + .5) / 2 + 14px);right:calc(100% / (var(--n) + .5) * 1.5 / 2 + 14px);top:72px;height:6px;border-radius:9px;background:var(--hover)}
@@ -5659,7 +5659,7 @@ function viewResumen(){
   const promedioK = pr
     ? `<div class="av-k"><small>Promedio</small><b>${fmtNota(pr.valor)}<em> / 10</em></b>${linea(pr.valor, 10)}<p>Con ${pr.n} nota${pr.n === 1 ? "" : "s"} cargada${pr.n === 1 ? "" : "s"}${pr.n < aprobadasConNota() ? ` de ${aprobadasConNota()} aprobadas` : ""}</p></div>`
     : `<div class="av-k"><small>Promedio</small><b>—</b>${linea(0, 10)}<p>Cargá la nota de cada materia aprobada en su año y acá aparece tu promedio</p></div>`;
-  // El mosaico: un renglón por año y un cuadrado por materia; al final, después de una línea fina, todas las electivas del nivel
+  // El mosaico: un renglón por año y un cuadrado por materia, todos en las mismas columnas; al final, después de un lugar vacío con una línea, todas las electivas del nivel
   const claseDe = x => {
     const e = estadoDe(idDe(x));
     return e === "aprobada" ? "ok" : e === "regular" ? "reg" : e === "cursando" ? "cur" : puedeCursar({ m: x }) ? "disp" : "bloq";
