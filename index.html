@@ -2762,7 +2762,15 @@ const MATERIAS = {
             { bloque: "Integrales indefinidas", titulo: "Integrales racionales mixtas", url: "https://www.youtube.com/watch?v=-RQNRRCbUMg" },
             { bloque: "Integrales indefinidas", titulo: "Integrales irracionales", url: "https://www.youtube.com/watch?v=pFmQz4TaCwM" },
             { bloque: "Integral definida", titulo: "Integral definida", url: "https://www.youtube.com/watch?v=WUv2XwNO09M" },
-            { bloque: "Integral definida", titulo: "Integral definida, parte 2", url: "https://www.youtube.com/watch?v=fmb5aQQtr4s" }
+            { bloque: "Integral definida", titulo: "Integral definida, parte 2", url: "https://www.youtube.com/watch?v=fmb5aQQtr4s" },
+            // Sin título: la página trae el de YouTube
+            { bloque: "Más clases", url: "https://youtu.be/gq3AOuYwLL0" },
+            { bloque: "Más clases", url: "https://youtu.be/6Inoqx6I8Kc" },
+            { bloque: "Más clases", url: "https://youtu.be/RHu_4h-vgdk" },
+            { bloque: "Más clases", url: "https://youtu.be/JB2G0F5eV9o" },
+            { bloque: "Más clases", url: "https://youtu.be/yDhWGWckmac" },
+            { bloque: "Más clases", url: "https://youtu.be/QM5RZA2J9Xg" },
+            { bloque: "Más clases", url: "https://youtu.be/fmMRMiYeGhA" }
           ]
         },
         temas: {
@@ -6744,8 +6752,9 @@ function mountPlayer(videos, titulo){
   const guardado = id => titulosYT[id] && titulosYT[id].t;
   let lista = videos.map(v => { const id = ytId(v.url); return { ...v, id, fijo: !!v.titulo, titulo: v.titulo || (id && guardado(id)) || "" }; });
   lista.forEach((v, j) => { if(!v.titulo) v.titulo = v.id ? "Cargando…" : `Video ${j + 1}`; });
-  // Si todos los videos tienen título fijo, se respeta el orden en que se cargaron
-  const ordenar = lista.some(v => !v.fijo);
+  // Solo una lista sin ningún título fijo se ordena por número de clase (con los títulos de YouTube). Si alguno tiene
+  // título, la lista ya viene armada en orden (y por bloques): los que no lo tienen se agregan donde están
+  const ordenar = lista.every(v => !v.fijo);
   if(ordenar) ordenarPorClase(lista);
   let actual = lista[0].id || 0;
 
