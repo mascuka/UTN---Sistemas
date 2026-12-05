@@ -1002,7 +1002,8 @@
   dialog#config ol{padding-left:20px;margin:12px 0;display:flex;flex-direction:column;gap:6px}
   dialog#config a{color:var(--accent);text-decoration:underline}
   dialog#config code{font-size:.85em;background:var(--hover);padding:1px 5px;border-radius:4px}
-  #tokenInput{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+  /* No es type="password" (el navegador ofrecería guardar la contraseña al escribir el año o la comisión): los puntos los pone el CSS */
+  #tokenInput{-webkit-text-security:disc;text-security:disc;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
   .config-msg{min-height:1.4em;font-size:.82rem;color:var(--muted);margin:8px 0}
   .config-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .config-btns .pill{cursor:pointer;font:inherit;font-size:.82rem;color:var(--text)}
@@ -1029,7 +1030,7 @@
   .mt-tit{font-weight:400;letter-spacing:-.015em;margin:8px 0 0;line-height:1.15}
   .mt-acc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .p-anio{margin-left:6px;font-size:.8rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-  .anio-in,.com-in{width:4.4em;font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px dashed var(--line2);border-radius:0;padding:0 1px;text-align:left;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+  .anio-in,.com-in{width:4.4em;font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px dashed var(--line2);border-radius:0;padding:0 1px;text-align:center;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
   .anio-in::-webkit-outer-spin-button,.anio-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .anio-in:placeholder-shown,.com-in:placeholder-shown{border-bottom-color:var(--line2)}
   .com-in{width:4.6em;text-transform:uppercase}
@@ -1038,6 +1039,7 @@
   .anio-in:hover,.anio-in:focus,.com-in:hover,.com-in:focus{border-bottom-color:var(--muted);outline:none;color:var(--text)}
   .mt-anio{display:inline-flex;align-items:baseline;gap:5px;text-transform:none;letter-spacing:0;font-size:.8rem}
   .mt-anio .anio-in{width:4em}
+  .cur-sep{margin:0 6px;color:var(--muted)}
   .mt-anio .com-in{width:4.4em}
   .tag.libre{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:600;cursor:help;margin-left:8px}
   .mt-pill.mt-libre{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:600;cursor:help}
@@ -2424,7 +2426,7 @@
     <li>En <b>Permissions → Repository permissions → Contents</b> elegí <b>Read and write</b>.</li>
     <li>Tocá <b>Generate token</b>, copiá la clave (empieza con <code>github_pat_</code>) y pegala acá.</li>
   </ol>
-  <input id="tokenInput" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+  <input id="tokenInput" type="text" placeholder="github_pat_..." autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-form-type="other">
   <p class="config-msg" id="configMsg"></p>
   <div class="config-btns">
     <button id="borrarToken" class="pill">Borrar clave de este navegador</button>
@@ -5054,9 +5056,9 @@ function migrarAnios(){
 /* Los dos campos de una materia cursada: el año y la comisión (se guardan al salir del campo) */
 function camposCursada(x){
   const id = idDe(x);
-  const anio = `<input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" placeholder="año" data-anio="${esc(id)}" value="${anioPropio(x) || ""}" aria-label="Año en que cursaste ${esc(x.nombre)}">`;
+  const anio = `<input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" autocomplete="off" placeholder="año" data-anio="${esc(id)}" value="${anioPropio(x) || ""}" aria-label="Año en que cursaste ${esc(x.nombre)}">`;
   if(x.ingreso) return anio;   // el ingreso no tiene comisión, solo el año
-  return `${anio} · <input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="comisión" data-com="${esc(id)}" value="${esc(comisionPropia(x) || "")}" aria-label="Comisión en que cursaste ${esc(x.nombre)}">`;
+  return `${anio}<span class="cur-sep">-</span><input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="comisión" data-com="${esc(id)}" value="${esc(comisionPropia(x) || "")}" aria-label="Comisión en que cursaste ${esc(x.nombre)}">`;
 }
 const comisionValida = v => { const t = String(v).trim().toUpperCase().replace(/\s+/g, ""); return /^[A-Z0-9-]{1,10}$/.test(t) ? t : null; };
 /* Cambia la comisión de una materia (su id); vacío la borra */
@@ -5274,6 +5276,7 @@ async function guardarToken(){
     return;
   }
   guardarLocal(CLAVE_TOKEN, t);
+  $("#tokenInput").value = "";
   $("#config").close();
   // Si antes marcaste cosas solo en este navegador, las sumo a lo que hay en GitHub
   const locales = [...aprobadas], estLoc = { ...estados }, notLoc = { ...notas }, croLoc = { ...cronogramas }, fecLoc = { ...fechas }, ntcLoc = { ...notasCursada };
@@ -11713,7 +11716,7 @@ document.addEventListener("change", e => { if(e.target.id === "calHasta") CR.for
 
 $("#guardarToken").addEventListener("click", guardarToken);
 $("#borrarToken").addEventListener("click", borrarToken);
-$("#cerrarConfig").addEventListener("click", () => $("#config").close());
+$("#cerrarConfig").addEventListener("click", () => { $("#tokenInput").value = ""; $("#config").close(); });
 $("#entrarGoogle").addEventListener("click", entrar);
 $("#cerrarCuenta").addEventListener("click", () => $("#cuenta").close());
 $("#cerrarUsuarios").addEventListener("click", () => $("#usuarios").close());
