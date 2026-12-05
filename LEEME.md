@@ -2,7 +2,7 @@
 
 ## Estructura
 - `index.html` → la página. Todo el contenido se edita al principio del `<script>`:
-  - `CARRERA` → el plan de estudios (página de inicio): materias por nivel, correlativas y electivas.
+  - `CARRERA` → el plan de estudios (página de inicio): materias por nivel, correlativas y electivas. Las correlativas (`regular`, `aprobada`) son las de Autogestión (Materias → Correlatividad para cursar); donde hay dos filas va la de «Año de ingreso = 2023 ó fecha > 01/01/2024», que es la que rige, y las de 1º año piden el ingreso regular (Matemática, Física e IVU).
   - `MATERIAS` → el contenido de cada materia (parciales, material, videos, actividades), usando como clave el número de la materia (ej: `26` = Redes de Datos).
 - `material/<materia>/<parcial>/<teorico|practico>/` → los PDF de cada materia (ej: `material/redes-de-datos/p2/teorico/apunte.pdf`).
 - `material/<materia>/actividades/` → trabajos prácticos y entregas.

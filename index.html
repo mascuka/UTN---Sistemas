@@ -2521,21 +2521,23 @@ const CARRERA = {
   metaHoras: { faltan: 32, para: "pedir equivalencias" },
 
   // mod: "A" anual, "1C" / "2C" cuatrimestral · cc: se puede cursar contra cuatrimestre
+  // regular / aprobada: correlativas para cursar, como en Autogestión (Materias → Correlatividad para cursar). Donde hay dos
+  // filas, va la de «Año de ingreso = 2023 ó fecha > 01/01/2024», que es la que rige. Las de 1º año piden el ingreso regular
   materias: [
     // Nivel 0: ingreso (no cuenta para el avance de la carrera)
     { n: 101, nivel: 0, nombre: "Matemática", ingreso: true, mod: "ING", horas: 0, regular: [], aprobada: [] },
     { n: 102, nivel: 0, nombre: "Física", ingreso: true, mod: "ING", horas: 0, regular: [], aprobada: [] },
     { n: 103, nivel: 0, nombre: "Introducción a la Vida Universitaria", ingreso: true, mod: "ING", horas: 0, regular: [], aprobada: [] },
 
-    { n: 1,  nivel: 1, abr: "AMI", nombre: "Análisis Matemático 1",               mod: "A",  horas: 5, regular: [], aprobada: [] },
-    { n: 2,  nivel: 1, abr: "AGA", nombre: "Álgebra y Geometría Analítica",       mod: "A",  horas: 5, regular: [], aprobada: [] },
-    { n: 3,  nivel: 1, abr: "Fisica I", nombre: "Física 1",                            mod: "A",  horas: 5, regular: [], aprobada: [] },
-    { n: 4,  nivel: 1, abr: "Ingles", nombre: "Inglés 1",                            mod: "A",  horas: 2, libre: true, regular: [], aprobada: [] },
-    { n: 5,  nivel: 1, abr: "LED", nombre: "Lógica y Estructuras Discretas",      mod: "1C", cc: true, horas: 3, regular: [], aprobada: [] },
-    { n: 6,  nivel: 1, abr: "AED", nombre: "Algoritmos y Estructuras de Datos",   mod: "A",  horas: 5, regular: [], aprobada: [] },
-    { n: 7,  nivel: 1, abr: "ACO", nombre: "Arquitectura de Computadoras",        mod: "2C", cc: true, horas: 4, regular: [], aprobada: [] },
-    { n: 8,  nivel: 1, abr: "SPN", nombre: "Sistemas y Procesos de Negocio",      mod: "1C", cc: true, horas: 3, regular: [], aprobada: [] },
-    { n: 11, nivel: 1, abr: "I&S", nombre: "Ingeniería y Sociedad",               mod: "2C", cc: true, horas: 2, libre: true, regular: [], aprobada: [] },
+    { n: 1,  nivel: 1, abr: "AMI", nombre: "Análisis Matemático 1",               mod: "A",  horas: 5, regular: [103, 101, 102], aprobada: [] },
+    { n: 2,  nivel: 1, abr: "AGA", nombre: "Álgebra y Geometría Analítica",       mod: "A",  horas: 5, regular: [103, 101, 102], aprobada: [] },
+    { n: 3,  nivel: 1, abr: "Fisica I", nombre: "Física 1",                            mod: "A",  horas: 5, regular: [103, 101, 102], aprobada: [] },
+    { n: 4,  nivel: 1, abr: "Ingles", nombre: "Inglés 1",                            mod: "A",  horas: 2, libre: true, regular: [103, 101, 102], aprobada: [] },
+    { n: 5,  nivel: 1, abr: "LED", nombre: "Lógica y Estructuras Discretas",      mod: "1C", cc: true, horas: 3, regular: [103, 101, 102], aprobada: [] },
+    { n: 6,  nivel: 1, abr: "AED", nombre: "Algoritmos y Estructuras de Datos",   mod: "A",  horas: 5, regular: [103, 101, 102], aprobada: [] },
+    { n: 7,  nivel: 1, abr: "ACO", nombre: "Arquitectura de Computadoras",        mod: "2C", cc: true, horas: 4, regular: [103, 101, 102], aprobada: [] },
+    { n: 8,  nivel: 1, abr: "SPN", nombre: "Sistemas y Procesos de Negocio",      mod: "1C", cc: true, horas: 3, regular: [103, 101, 102], aprobada: [] },
+    { n: 11, nivel: 1, abr: "I&S", nombre: "Ingeniería y Sociedad",               mod: "2C", cc: true, horas: 2, libre: true, regular: [103, 101, 102], aprobada: [] },
 
     { n: 9,  nivel: 2, abr: "AM2", nombre: "Análisis Matemático 2",               mod: "A",  horas: 5, regular: [1, 2], aprobada: [] },
     { n: 10, nivel: 2, abr: "FISII", nombre: "Física 2",                            mod: "A",  horas: 5, regular: [1, 3], aprobada: [] },
@@ -2581,7 +2583,7 @@ const CARRERA = {
     { n: 202, nivel: 4, abr: "GREEN", nombre: "Green Software",                             mod: "1C-2C", creditos: 3, regular: [20, 19], aprobada: [14, 13] },
     { n: 203, nivel: 4, abr: "GIP", nombre: "Gestión Industrial de la Producción",        mod: "1C",    creditos: 3, regular: [19],     aprobada: [8, 16] },
     { n: 204, nivel: 4, abr: "GMP", nombre: "Gestión de la Mejora de los Procesos",       mod: "1C",    creditos: 3, regular: [19],     aprobada: [8, 16] },
-    { n: 205, nivel: 4, abr: "DevOps", nombre: "Desarrollo y Operaciones DevOps",            mod: "1C",    creditos: 3, regular: [19, 20], aprobada: [14, 13] },
+    { n: 205, nivel: 4, abr: "DevOps", nombre: "Desarrollo y Operaciones DevOps",            mod: "1C",    creditos: 3, regular: [19, 20, 23], aprobada: [14, 13] },
     { n: 206, nivel: 4, abr: "DAO", nombre: "Desarrollo de Aplicaciones con Objetos",     mod: "2C",    creditos: 3, regular: [13],     aprobada: [6] },
     { n: 207, nivel: 4, abr: "CMD", nombre: "Comunicación Multimedial en el Desarrollo de Sistemas de Información", mod: "2C", creditos: 3, regular: [19], aprobada: [8, 16] },
 
@@ -2593,8 +2595,8 @@ const CARRERA = {
     { n: 214, nivel: 5, abr: "ET", nombre: "Emprendimientos Tecnológicos",               mod: "1C",    creditos: 3, regular: [30],     aprobada: [16, 19] },
     { n: 215, nivel: 5, abr: "DEC", nombre: "Decisiones en Escenarios Complejos",         mod: "1C",    creditos: 3, regular: [27],     aprobada: [19] },
     { n: 216, nivel: 5, abr: "TSO", nombre: "Testing de Software",                        mod: "2C",    creditos: 3, regular: [25],     aprobada: [19, 20] },
-    { n: 217, nivel: 5, abr: "SDS", nombre: "Seguridad en el Desarrollo de Software",     mod: "2C",    creditos: 3, regular: [26, 19], aprobada: [20, 8] },
-    { n: 218, nivel: 5, abr: "IAW", nombre: "Integración de Aplicaciones en Entorno Web", mod: "2C",    creditos: 3, regular: [26, 19], aprobada: [19, 20] },
+    { n: 217, nivel: 5, abr: "SDS", nombre: "Seguridad en el Desarrollo de Software",     mod: "2C",    creditos: 3, regular: [19, 20, 23], aprobada: [8, 15] },
+    { n: 218, nivel: 5, abr: "IAW", nombre: "Integración de Aplicaciones en Entorno Web", mod: "2C",    creditos: 3, regular: [26], aprobada: [19, 20] },
     { n: 219, nivel: 5, abr: "SWL", nombre: "Ingeniería de Software de Fuentes Abiertas/Libres", mod: "2C", creditos: 3, regular: [20, 19, 26], aprobada: [13, 14] }
   ],
 
@@ -5650,7 +5652,7 @@ function nums(list){
     const m = materia(n);
     const e = m ? estadoDe(idMat(m)) : "";
     const t = m ? `${m.nombre}${e === "aprobada" ? " (aprobada)" : e === "regular" ? " (regular)" : ""}` : "";
-    return `<span class="num ${e === "aprobada" ? "ok" : e === "regular" ? "reg" : ""}" title="${esc(t)}">${esc(m && m.abr || String(n))}</span>`;
+    return `<span class="num ${e === "aprobada" ? "ok" : e === "regular" ? "reg" : ""}" title="${esc(t)}">${esc(m ? m.abr || siglaDe(m.nombre) : String(n))}</span>`;
   }).join("");
 }
 function celdaCorr(list){
