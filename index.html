@@ -800,7 +800,6 @@
   .pstack .ok{background:var(--ok)}.pstack .reg{background:var(--reg)}.pstack .cur{background:var(--cur)}
   /* Un año solo: su título grande y, al final, para ir al anterior o al siguiente */
   .anio-sec.solo .presumen{padding-bottom:14px}
-  .anio-sec.solo .presumen h1{font-size:2.1rem;margin:0}
   .nivel-nav{display:flex;justify-content:space-between;gap:12px;margin:-14px 0 30px}
   .nivel-nav a{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:var(--accent);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
   .nivel-nav a:hover{border-color:var(--accent)}
@@ -969,7 +968,6 @@
     .kpi b{font-size:1.35rem;margin:4px 0 8px}
     .res-anios{grid-template-columns:1fr;gap:12px}
     .res-anio{padding:16px}
-    .anio-sec.solo .presumen h1{font-size:1.6rem}
     .nivel-nav{margin-top:-8px}
     .nivel-nav a{padding:9px 14px;font-size:.86rem}
   }
@@ -1930,6 +1928,8 @@
   #app.ancho{max-width:none}
 
   /* ---------- Plan de la carrera: pestañas ---------- */
+  .plan-h1{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-bottom:18px}
+  .plan-ver{font:500 .74rem/1 var(--sans);letter-spacing:.03em;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:5px 10px}
   .plan-tabs{display:flex;gap:2px;background:var(--hover);border-radius:12px;padding:4px;margin:0 0 22px;overflow-x:auto;scrollbar-width:none}
   .plan-tabs::-webkit-scrollbar{display:none}
   .plan-tab{flex:1 0 auto;text-align:center;font-size:.86rem;font-weight:500;color:var(--muted);padding:7px 14px;border-radius:9px;white-space:nowrap}
@@ -5632,7 +5632,7 @@ function tablaNivel(n, solo = false){
   return `
     <section class="anio-sec ${solo ? "solo" : ""}" aria-label="${esc(nombreNivel(n))}">
       <div class="presumen">
-        ${solo ? `<h1>${nombreNivel(n)}</h1>` : `<h2>${nombreNivel(n)}</h2>`}
+        <h2>${nombreNivel(n)}</h2>
         <span>${ms.length} materias${hs ? ` · ${hs} hs` : ""}${el.length ? ` · ${el.length} electivas` : ""}</span>
         <label class="anio-niv" title="El año y la comisión en que cursaste este año de la carrera (si alguna materia fue otro año o en otra comisión, se cambia en su página)">${n === 0 ? "Para el año" : "Cursado en"} <input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" placeholder="año" data-anio="nivel:${n}" value="${anios.niveles[n] || ""}" aria-label="Año en que cursaste ${esc(nombreNivel(n))}"> · Comisión <input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="—" data-com="nivel:${n}" value="${esc(anios.comNiveles[n] || "")}" aria-label="Comisión en que cursaste ${esc(nombreNivel(n))}"></label>
         <span class="pav">
@@ -5694,9 +5694,7 @@ function viewResumen(){
       </div>`;
   };
   return `
-    <h1>Plan de la carrera</h1>
-    <p class="lead lead-full">${esc(CARRERA.titulo)} · ${esc(CARRERA.plan)}. Tu avance: tocá una materia para abrirla, o un año para marcar cuáles aprobaste.</p>
-    ${pestanasPlan(null)}
+    ${cabPlan(null)}
     <div class="sync" id="sync"></div>
     <section class="av">
       <div class="av-pct"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" class="pista"/><circle cx="60" cy="60" r="${R}" class="hecho" stroke-dasharray="${(p.pct / 100 * C).toFixed(1)} ${C.toFixed(1)}"/></svg>
@@ -5789,7 +5787,7 @@ function kpiHoras(p){
 function viewNivel(n){
   const i = NIVELES_PLAN.indexOf(n), ant = NIVELES_PLAN[i - 1], sig = NIVELES_PLAN[i + 1];
   return `
-    ${pestanasPlan(n)}
+    ${cabPlan(n)}
     <div class="sync" id="sync"></div>
     ${tablaNivel(n, true)}
     <div class="nivel-nav">
@@ -10853,6 +10851,12 @@ function viewInicio(){
     </div>`;
 }
 /* ---------- Plan de la carrera: el avance y cada año, en pestañas ---------- */
+// Arriba de todo el plan (Tu avance y cada año) va siempre lo mismo: el título con el plan al lado y las pestañas.
+// Así, al cambiar de pestaña, la barra no se mueve
+function cabPlan(activo){
+  return `<h1 class="plan-h1">Plan de la carrera <span class="plan-ver">${esc(CARRERA.plan)}</span></h1>
+    ${pestanasPlan(activo)}`;
+}
 function pestanasPlan(activo){
   const t = (go, txt, on) => `<a class="plan-tab ${on ? "on" : ""}" data-go="${go}" href="#/${go}"${on ? ' aria-current="page"' : ""}>${txt}</a>`;
   return `<nav class="plan-tabs" aria-label="Plan de la carrera">${t("plan", "Tu avance", activo == null)}${NIVELES_PLAN.map(n => t(`nivel/${n}`, n === 0 ? "Ingreso" : `${n}º`, activo === n)).join("")}</nav>`;
