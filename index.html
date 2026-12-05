@@ -2586,6 +2586,8 @@ const CARRERA = {
     { n: 205, nivel: 4, abr: "DevOps", nombre: "Desarrollo y Operaciones DevOps",            mod: "1C",    creditos: 3, regular: [19, 20, 23], aprobada: [14, 13] },
     { n: 206, nivel: 4, abr: "DAO", nombre: "Desarrollo de Aplicaciones con Objetos",     mod: "2C",    creditos: 3, regular: [13],     aprobada: [6] },
     { n: 207, nivel: 4, abr: "CMD", nombre: "Comunicación Multimedial en el Desarrollo de Sistemas de Información", mod: "2C", creditos: 3, regular: [19], aprobada: [8, 16] },
+    // Las que no estaban en la lista de 2023 y aparecen en los horarios 2026 (créditos: la misma carga que las de 3)
+    { n: 220, nivel: 4, abr: "UIX", nombre: "Experiencia e Interfaces de Usuario",         mod: "1C-2C", creditos: 3, regular: [23],     aprobada: [] },
 
     { n: 209, nivel: 5, abr: "DTB", nombre: "Desarrollo de Tecnologías Blockchain",       mod: "1C",    creditos: 3, regular: [26, 19], aprobada: [14, 20] },
     { n: 210, nivel: 5, nombre: "Creatividad e Innovación en Ingeniería",     mod: "1C-2C", creditos: 3, regular: [30],     aprobada: [20] },
@@ -2597,13 +2599,15 @@ const CARRERA = {
     { n: 216, nivel: 5, abr: "TSO", nombre: "Testing de Software",                        mod: "2C",    creditos: 3, regular: [25],     aprobada: [19, 20] },
     { n: 217, nivel: 5, abr: "SDS", nombre: "Seguridad en el Desarrollo de Software",     mod: "2C",    creditos: 3, regular: [19, 20, 23], aprobada: [8, 15] },
     { n: 218, nivel: 5, abr: "IAW", nombre: "Integración de Aplicaciones en Entorno Web", mod: "2C",    creditos: 3, regular: [26], aprobada: [19, 20] },
-    { n: 219, nivel: 5, abr: "SWL", nombre: "Ingeniería de Software de Fuentes Abiertas/Libres", mod: "2C", creditos: 3, regular: [20, 19, 26], aprobada: [13, 14] }
+    { n: 219, nivel: 5, abr: "SWL", nombre: "Ingeniería de Software de Fuentes Abiertas/Libres", mod: "2C", creditos: 3, regular: [20, 19, 26], aprobada: [13, 14] },
+    { n: 221, nivel: 5, abr: "HB", nombre: "Habilidades Blandas",                         mod: "2C",    creditos: 3, regular: [30],     aprobada: [] },
+    { n: 222, nivel: 5, abr: "CDEV", nombre: "Creatividad y Desarrollo de Entornos Virtuales", mod: "1C-2C", creditos: 3, regular: [23], aprobada: [20] }
   ],
 
   notas: [
     "<b>Electivas:</b> para Ingeniería en Sistemas se necesitan como mínimo 20 créditos: 4 de tercer nivel, 6 de cuarto nivel y 10 de quinto nivel (como mínimo 7 electivas). Para el título de Analista alcanza con 4 créditos de electivas, de cualquier nivel.",
     "<b>Práctica Profesional Supervisada:</b> para iniciarla y acreditarla hay que cumplir los requisitos académicos exigidos para inscribirse a Proyecto Final.",
-    "Las electivas son las vigentes al ciclo lectivo 2023. Para una versión actualizada, consultá en el Centro de Estudiantes Tecnológicos."
+    "Las electivas son las vigentes al ciclo lectivo 2023, más las que aparecen en los horarios 2026 (Experiencia e Interfaces de Usuario, Habilidades Blandas y Creatividad y Desarrollo de Entornos Virtuales). Para una versión actualizada, consultá en el Centro de Estudiantes Tecnológicos."
   ]
 };
 
@@ -4699,7 +4703,7 @@ const COLORES_PDF = {
   31: "#ffff00", 32: "#adb9ca", 33: "#9cc2e5", 34: "#92d050", 35: "#f4b083", 36: "#ffe598",
   201: "#fef2cb", 202: "#c55a11", 203: "#c55a11", 204: "#8496b0", 205: "#c55a11", 206: "#00b050", 207: "#8496b0",
   209: "#7030a0", 212: "#ffc000", 213: "#c55a11", 214: "#ffc000", 215: "#92d050", 216: "#c55a11", 217: "#c5e0b3",
-  218: "#7030a0", 219: "#548135", "x:UIX": "#00ffff", "x:HB": "#f4b083", "x:CDEV": "#8496b0"
+  218: "#7030a0", 219: "#548135", 220: "#00ffff", 221: "#f4b083", 222: "#8496b0"
 };
 const hslHex = (h, s, l) => {
   const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
@@ -5032,7 +5036,7 @@ const anioPropio = x => anios.materias[idDe(x)] || null;
 const anioDe = x => estadoDe(idDe(x)) ? anioPropio(x) : null;
 const anioValido = v => { const n = Math.round(+String(v).trim()); return n >= 2000 && n <= 2100 ? n : null; };
 const comisionPropia = x => anios.comMaterias[idDe(x)] || null;
-const comisionDe = x => estadoDe(idDe(x)) ? comisionPropia(x) : null;
+const comisionDe = x => estadoDe(idDe(x)) && !x.ingreso ? comisionPropia(x) : null;   // en el ingreso no hay comisión
 /* Lo que quedó cargado por año de la carrera pasa a sus materias cursadas sin dato propio, y se borra (así queda la
    próxima vez que se guarde). Se llama al dibujar, porque los datos llegan de varios lados (este navegador, GitHub o
    la cuenta); si ya no hay nada por año, no hace nada */
@@ -5050,7 +5054,9 @@ function migrarAnios(){
 /* Los dos campos de una materia cursada: el año y la comisión (se guardan al salir del campo) */
 function camposCursada(x){
   const id = idDe(x);
-  return `<input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" placeholder="año" data-anio="${esc(id)}" value="${anioPropio(x) || ""}" aria-label="Año en que cursaste ${esc(x.nombre)}"> · <input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="comisión" data-com="${esc(id)}" value="${esc(comisionPropia(x) || "")}" aria-label="Comisión en que cursaste ${esc(x.nombre)}">`;
+  const anio = `<input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" placeholder="año" data-anio="${esc(id)}" value="${anioPropio(x) || ""}" aria-label="Año en que cursaste ${esc(x.nombre)}">`;
+  if(x.ingreso) return anio;   // el ingreso no tiene comisión, solo el año
+  return `${anio} · <input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="comisión" data-com="${esc(id)}" value="${esc(comisionPropia(x) || "")}" aria-label="Comisión en que cursaste ${esc(x.nombre)}">`;
 }
 const comisionValida = v => { const t = String(v).trim().toUpperCase().replace(/\s+/g, ""); return /^[A-Z0-9-]{1,10}$/.test(t) ? t : null; };
 /* Cambia la comisión de una materia (su id); vacío la borra */
@@ -10942,7 +10948,15 @@ let cronogramas = {}, fechas = {}, notasCursada = {};
 try { cronogramas = JSON.parse(leerLocal(CLAVE_CRONO)) || {}; } catch(e){}
 try { fechas = JSON.parse(leerLocal(CLAVE_FECHAS)) || {}; } catch(e){}
 try { notasCursada = JSON.parse(leerLocal(CLAVE_NOTAS_C)) || {}; } catch(e){}
-const EXTRAS_NOM = { UIX: "Experiencia e Interfaces de Usuario", HB: "Habilidades Blandas", CDEV: "Creatividad y Desarrollo de Entornos Virtuales" };
+/* Electivas que están en los horarios pero no en el plan ("x:ABR"): su nombre viene en horarios/2026.json → extras.
+   Las que antes eran así y ahora son del plan pasan a su número (migrarClavesExtras) */
+const CLAVE_VIEJA = { "x:UIX": "220", "x:HB": "221", "x:CDEV": "222" };
+function migrarClavesExtras(){
+  const ren = o => { if(!o) return; for(const [v, n] of Object.entries(CLAVE_VIEJA)) if(o[v] && !o[n]){ o[n] = o[v]; delete o[v]; } };
+  Object.values(cronogramas || {}).forEach(c => ren(c && c.materias));
+  Object.values(notasCursada || {}).forEach(ren);
+  Object.values(fechas || {}).forEach(l => (Array.isArray(l) ? l : []).forEach(x => { if(x && CLAVE_VIEJA[x.k]) x.k = CLAVE_VIEJA[x.k]; }));
+}
 const DIAS_CR = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 const DIAS_CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -10997,7 +11011,7 @@ const cronoGuardado = q => cronogramas[q] || null;
 /* Una materia por su clave: el número de la web o "x:ABR" (electivas que están en los horarios pero no en el plan) */
 function infoMat(k){
   k = String(k);
-  if(k.startsWith("x:")){ const nom = EXTRAS_NOM[k.slice(2)]; return nom ? { k, n: null, nombre: nom, abr: k.slice(2), creditos: 3 } : null; }
+  if(k.startsWith("x:")){ const nom = ((HOR && HOR.extras) || {})[k.slice(2)]; return nom ? { k, n: null, nombre: nom, abr: k.slice(2), creditos: 3 } : null; }
   const m = materia(+k);
   return m ? { k, n: m.n, nombre: m.nombre, abr: m.abr || "", creditos: m.creditos, m } : null;
 }
@@ -11468,7 +11482,7 @@ window.addEventListener("scroll", () => { if(CR.sel) ubicarPop(); }, { passive: 
 /* ---------- Navegación ---------- */
 const yAnio = {};   // dónde estaba cada año al entrar a una materia (al volver, queda ahí)
 function render(arriba = true){
-  migrarAnios();
+  migrarAnios(); migrarClavesExtras();
   desempatarColores();
   const venia = ruta;
   if(venia.startsWith("nivel/")) yAnio[venia] = window.scrollY;

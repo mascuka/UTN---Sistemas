@@ -16,9 +16,11 @@ NUM = {
     'IAR': 31, 'IA': 31, 'CD': 32, 'SG': 33, 'GG': 34, 'SSI': 35, 'PROY': 36,
     'BDA': 201, 'GREEN': 202, 'Green': 202, 'GIP': 203, 'GMP': 204, 'Devops': 205, 'DevOps': 205, 'DAO': 206, 'CMD': 207,
     'DTB': 209, 'GEE': 212, 'CON': 213, 'ET': 214, 'DEC': 215, 'TSO': 216, 'SDS': 217, 'IAW': 218, 'SWL': 219,
+    'UIX': 220, 'HB': 221, 'CDEV': 222,
 }
 # Electivas que están en los horarios pero no en el plan de la web (se guardan con su nombre)
-EXTRAS = {'UIX': 'Experiencia e Interfaces de Usuario', 'HB': 'Habilidades Blandas', 'CDEV': 'Creatividad y Desarrollo de Entornos Virtuales'}
+# (UIX, HB y CDEV estaban acá y ya son del plan: 220, 221 y 222)
+EXTRAS = {}
 HORA = re.compile(r'^\d{1,2}:\d\d$')
 TITULO = re.compile(r'(\d[A-Z]\d+[A-Z]?)\s*-\s*(?:\S+\s+año\s*-\s*)?(\d)\S*\s+(?:[Cc]ontra)?cuatrimestre\s*-\s*Turno\s*([A-Za-zñ]+)', re.S)
 min_ = lambda t: int(t.split(':')[0]) * 60 + int(t.split(':')[1])
