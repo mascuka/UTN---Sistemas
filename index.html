@@ -886,6 +886,8 @@
   .mos-el .mos-c.bloq{--borde-el:color-mix(in srgb,var(--muted) 55%,transparent)}
   .mos-el a.mos-c:hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
   .mos-el a.mos-c.disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
+  .mos-an{position:absolute;top:5px;right:6px;font-style:normal;font-size:.6rem;line-height:1;opacity:.75}
+  .mos-an-ley{font-size:.72rem;color:var(--muted);font-weight:400}
   .mos-ley .mos-c.el{background:none;border:1.5px dashed var(--muted)}
   .mos-ley{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.72rem;color:var(--muted);margin:2px 0 28px 98px}
   .mos-ley span{display:inline-flex;align-items:center;gap:7px}
@@ -5722,8 +5724,9 @@ function viewResumen(){
   const QUE = { ok: "aprobada", reg: "regular", cur: "cursando", disp: "podés cursarla", bloq: "todavía no: te faltan correlativas" };
   const cuadro = (x, el) => {
     const c = claseDe(x), v = notaDe(idDe(x)), ir = !el || MATERIAS[x.n] ? `m${x.n}` : `nivel/${x.nivel}`;
-    const t = `${x.nombre}${el ? " (electiva)" : ""} · ${QUE[c]}${v != null ? ` con ${fmtNota(v)}` : ""}`;
-    return `<a class="mos-c ${c}${el ? " el" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || siglaDe(x.nombre))}</b>${v != null ? `<small>${fmtNota(v)}</small>` : ""}</a>`;
+    // El Seminario Integrador (intermedio) es solo para el título de Analista: una ★ chica en la esquina lo distingue
+    const t = `${x.nombre}${el ? " (electiva)" : ""} · ${QUE[c]}${v != null ? ` con ${fmtNota(v)}` : ""}${x.intermedio ? " · Solo para el título de Analista: no cuenta para Ingeniero/a" : ""}`;
+    return `<a class="mos-c ${c}${el ? " el" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || siglaDe(x.nombre))}</b>${x.intermedio ? `<i class="mos-an" aria-hidden="true">★</i>` : ""}${v != null ? `<small>${fmtNota(v)}</small>` : ""}</a>`;
   };
   const renglon = n => {
     const ms = CARRERA.materias.filter(m => m.nivel === n && !m.recurso);
@@ -5743,14 +5746,14 @@ function viewResumen(){
       <div class="av-pct"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" class="pista"/><circle cx="60" cy="60" r="${R}" class="hecho" stroke-dasharray="${(p.pct / 100 * C).toFixed(1)} ${C.toFixed(1)}"/></svg>
         <div><b>${p.pct}%</b><span>de la carrera</span></div></div>
       <div class="av-ks">
-        ${dato("Materias", p.matHechas, p.matTotal, "", `Aprobadas, contando ${p.el.necesarias} electivas`)}
+        ${dato("Materias", p.matHechas, p.matTotal, "", `Para Ingeniero/a: ${p.ms.length} obligatorias y ${p.el.necesarias} electivas (el Seminario es solo para Analista)`)}
         ${horas}
         ${dato("Electivas", p.el.creditos, TOTAL_CREDITOS, " créd.", `${p.el.hechas} aprobadas · ${p.el.faltan ? `faltan ${p.el.faltan}` : `<span class="cumple">completo</span>`}`)}
         ${promedioK}
       </div>
     </section>
     <section class="mos">${NIVELES_PLAN.map(renglon).join("")}</section>
-    <div class="mos-ley"><span><i class="mos-c ok"></i>Aprobada</span><span><i class="mos-c reg"></i>Regular</span><span><i class="mos-c cur"></i>Cursando</span><span><i class="mos-c disp"></i>Podés cursarla</span><span><i class="mos-c bloq"></i>Te faltan correlativas</span><span><i class="mos-c el"></i><i class="mos-sep"></i>Electivas: después de la línea y con borde discontinuo</span></div>
+    <div class="mos-ley"><span><i class="mos-c ok"></i>Aprobada</span><span><i class="mos-c reg"></i>Regular</span><span><i class="mos-c cur"></i>Cursando</span><span><i class="mos-c disp"></i>Podés cursarla</span><span><i class="mos-c bloq"></i>Te faltan correlativas</span><span><i class="mos-c el"></i><i class="mos-sep"></i>Electivas: después de la línea y con borde discontinuo</span><span><b class="mos-an-ley">★</b>Solo para Analista: no cuenta para Ingeniero/a</span></div>
     <div class="notas"><ul>${CARRERA.notas.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
 }
 /* El camino de la carrera: Ingreso, 1º, 2º, 3º, ★ Analista, 4º, 5º y ★ Ingeniero/a.
