@@ -1,5 +1,7 @@
 # Arma horarios/2026.json con los horarios de cursado de los PDF de la carrera (uno por año).
 # Uso, desde la raíz:  python3 herramientas/horarios/extraer.py horarios_1er.pdf horarios_2do.pdf ...
+#   Con --sumar, lo de los PDF que se pasan se agrega a horarios/2026.json (reemplaza solo esas materias), para un PDF
+#   suelto como el del Seminario Integrador:  python3 herramientas/horarios/extraer.py --sumar seminario_integrador.pdf
 # Cada PDF trae una tabla por comisión, con el 1º y el 2º cuatrimestre lado a lado, módulos de 45 min
 # y una casilla por día con la abreviatura de la materia. Sale, por cuatrimestre:
 #   materia (número de la web, o "x:ABR" si la web no la tiene) → comisión → { t: turno, cc: contracuatrimestre, b: [[día, desde, hasta]] }
@@ -17,12 +19,13 @@ NUM = {
     'BDA': 201, 'GREEN': 202, 'Green': 202, 'GIP': 203, 'GMP': 204, 'Devops': 205, 'DevOps': 205, 'DAO': 206, 'CMD': 207,
     'DTB': 209, 'GEE': 212, 'CON': 213, 'ET': 214, 'DEC': 215, 'TSO': 216, 'SDS': 217, 'IAW': 218, 'SWL': 219,
     'UIX': 220, 'HB': 221, 'CDEV': 222,
+    'Seminario': 99, 'SEM': 99,
 }
 # Electivas que están en los horarios pero no en el plan de la web (se guardan con su nombre)
 # (UIX, HB y CDEV estaban acá y ya son del plan: 220, 221 y 222)
 EXTRAS = {}
 HORA = re.compile(r'^\d{1,2}:\d\d$')
-TITULO = re.compile(r'(\d[A-Z]\d+[A-Z]?)\s*-\s*(?:\S+\s+año\s*-\s*)?(\d)\S*\s+(?:[Cc]ontra)?cuatrimestre\s*-\s*Turno\s*([A-Za-zñ]+)', re.S)
+TITULO = re.compile(r'(\d[A-Z]\d+[A-Z]?)\s*-\s*(?:\S+\s+año\s*-\s*)?(\d)\S*\s+(?:[Cc]ontra)?cuatrimestre\s*-\s*(?:T[íi]tulo\s+\S+\s*-\s*)?[Tt][Uu][Rr][Nn][Oo]\s*([A-Za-zñÑ]+)', re.S)
 min_ = lambda t: int(t.split(':')[0]) * 60 + int(t.split(':')[1])
 avisos = []
 
@@ -82,6 +85,7 @@ def leer(pdfs):
                                 otra = [(f[x].strip(), f[x + 1].strip()) for x in ini if x != c0 and f[x] and f[x + 1] and HORA.match(f[x].strip()) and HORA.match(f[x + 1].strip())]
                                 if not otra: continue
                                 a, b = otra[0]
+                            a, b = (re.sub(r'^0(\d:)', r'\1', x) for x in (a, b))   # «09:40» → «9:40», como el resto
                             largo = min_(b) - min_(a)
                             if largo < 30: anterior = [None] * ndias; continue   # recreo
                             for d in range(ndias):
@@ -112,9 +116,15 @@ def leer(pdfs):
     return sal
 
 if __name__ == '__main__':
-    pdfs = sys.argv[1:]
+    sumar = sys.argv[1:2] == ['--sumar']
+    pdfs = sys.argv[2:] if sumar else sys.argv[1:]
     if not pdfs: sys.exit(__doc__ or 'Pasá los PDF de horarios.')
     cuatris = leer(pdfs)
+    if sumar:
+        # Las materias de estos PDF reemplazan a las que había; el resto queda como estaba
+        viejo = json.load(open('horarios/2026.json', encoding='utf-8'))['cuatrimestres']
+        for c, ms in cuatris.items(): viejo.setdefault(c, {}).update(ms)
+        cuatris = {c: dict(sorted(ms.items(), key=lambda x: x[0])) for c, ms in sorted(viejo.items())}
     salida = {'ciclo': 2026, 'extras': EXTRAS, 'cuatrimestres': cuatris}
     with open('horarios/2026.json', 'w', encoding='utf-8') as f:
         json.dump(salida, f, ensure_ascii=False, separators=(',', ':'))
