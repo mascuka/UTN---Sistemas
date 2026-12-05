@@ -410,7 +410,7 @@ Opcionales en cada video: `bloque: "..."` agrupa la lista con un título por blo
 
 El reproductor usa la API de YouTube (`youtube.com/iframe_api`): cuando termina un video arranca solo el siguiente de la lista, y la velocidad que se elige (por ejemplo 1.5) se mantiene en los videos siguientes y queda guardada en el navegador (`isi-yt-vel`). Tocar un video de la lista lo arranca. Si la API no carga, se ve el video común de YouTube, sin esas dos cosas.
 
-En la compu, el botón "Modo cine" (o la tecla `t`) agranda el video a todo el ancho, sin pantalla completa, y pasa la lista abajo en una fila horizontal (con flechas y la rueda del mouse). Es solo CSS, así que el video no se corta; la elección queda guardada (`isi-yt-cine`). En el celular la lista ya va abajo y el botón no aparece.
+En la compu, en la vista normal la página de videos usa todo el ancho de la pantalla (no los 1120 px de las otras páginas de la materia): el video es tan grande como entra a lo alto de la ventana con su título abajo (`--vid`, con unidades `cqw` y `svh`), y la lista va al costado con el ancho que sobra y la misma altura que el video. El botón "Modo cine" (o la tecla `t`) agranda el video a todo el ancho, sin pantalla completa, y pasa la lista abajo en una fila horizontal (con flechas y la rueda del mouse). Es solo CSS, así que el video no se corta; la elección queda guardada (`isi-yt-cine`). En el celular la lista ya va abajo y el botón no aparece.
 
 Si una sección no tiene videos (`videos: []`), no aparece la pestaña Videos ni el botón "▶ Videos".
 

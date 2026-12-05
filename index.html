@@ -709,6 +709,13 @@
   .pl-list{position:relative}
   @media (min-width:1001px){
     .cine-btn{display:inline-flex}
+    /* Vista normal: la página usa el ancho de la pantalla; el video, tan grande como entre a lo alto de la ventana con su
+       título abajo (--vid), y la lista al lado con el ancho que sobra y la misma altura que el video */
+    #app.angosto:has(.player-wrap){max-width:1640px}
+    #tabBody:has(> .player-wrap){container-type:inline-size}
+    .player-wrap{--vid:min(calc(100cqw - 380px), calc((100svh - 215px) * 16 / 9));grid-template-columns:var(--vid) minmax(360px,1fr)}
+    #app .player-wrap .player{max-width:none}
+    .player-wrap .pl-list{max-height:max(260px, calc(var(--vid) * 9 / 16 - 71px))}
     #app.angosto:has(.player-wrap.cine){max-width:none}
     .player-wrap.cine{grid-template-columns:minmax(0,1fr)}
     #app .player-wrap.cine .player{max-width:none;width:min(100%, calc((100vh - 110px - var(--barra-h, 0px)) * 16 / 9));margin:0 auto}
