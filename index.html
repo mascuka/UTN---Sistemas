@@ -2193,6 +2193,30 @@
   .cal-ley .ti,.cal-tipos .ti{width:11px;height:11px;flex:none}
   .cal-sub{font-size:.78rem;font-weight:500;color:var(--muted);margin:20px 0 2px}
   .cal-vacio{font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:6px}
+  .cal-nota{font-size:.78rem;color:var(--muted);line-height:1.45;margin:4px 0 8px}
+  /* Finales: el período, la lista de los que vas a rendir (con su día) y los turnos de la facultad */
+  .fi-per{display:flex;align-items:center;gap:4px;margin:2px 0 4px}
+  .fi-per b{font:500 1.05rem var(--serif);padding:0 4px}
+  .fi-per button{width:30px;height:30px;border-radius:8px;border:0;background:none;color:var(--text2);font-size:1.3rem;cursor:pointer;line-height:1}
+  .fi-per button:hover{background:var(--hover);color:var(--text)}
+  .fi-h{font:600 .72rem var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:14px 0 8px}
+  .fi-lista{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .fi-f{display:flex;align-items:center;gap:12px;padding:9px 8px 9px 12px;border:1px solid var(--line);border-left:4px solid var(--C);border-radius:12px;background:var(--card)}
+  .fi-nom{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .fi-nom b{font-weight:600;font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fi-nom small{font-size:.78rem;color:var(--muted)}
+  .fi-fecha{font:inherit;font-size:.84rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;color-scheme:light dark}
+  .fi-x{width:30px;height:30px;flex:none;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+  .fi-x:hover{background:var(--hover);color:var(--text)}
+  .fi-x svg{width:16px;height:16px}
+  .fi-turnos{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--text2)}
+  .fi-tt{width:100%;font:600 .72rem var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .fi-t{display:inline-flex;align-items:center;gap:6px}
+  .fi-t i,.cal-tur-ley{display:inline-block;width:12px;height:3px;border-radius:2px;background:var(--accent)}
+  .fi-t.ext{color:var(--muted)} .fi-t.ext i{background:var(--line2)}
+  .fi-nota{width:100%;font-size:.76rem;color:var(--muted);margin:2px 0 0}
+  .cal-d.turno::after{content:"";position:absolute;left:50%;bottom:3px;width:12px;height:2.5px;margin-left:-6px;border-radius:2px;background:var(--accent)}
+  @media (max-width:560px){ .fi-f{flex-wrap:wrap} .fi-nom{flex-basis:calc(100% - 90px)} .fi-fecha{margin-left:auto} }
   .fe-btn{display:block;width:100%;font:inherit;text-align:left;border:0;background:none;color:inherit;cursor:pointer;padding:0;border-radius:8px}
   .fe-btn:hover .fe-q b{color:var(--accent)}
   .fe-f{display:flex;align-items:center;gap:12px;padding:9px 2px;border-bottom:1px solid var(--line)}
@@ -2345,6 +2369,8 @@
   .ti-parcial text{fill:var(--card);stroke:none;font:800 8.6px Inter,ui-sans-serif,system-ui,sans-serif}
   .cal-d.sel .ti-parcial text,.cal-tipos button.on .ti-parcial text{fill:var(--text)}
   .ti-tp text{fill:var(--card);stroke:none;font:800 8.4px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em}
+  .ti-final text{fill:var(--card);stroke:none;font:800 8.6px Inter,ui-sans-serif,system-ui,sans-serif}
+  .cal-d.sel .ti-final text,.cal-tipos button.on .ti-final text{fill:var(--text)}
   .cal-d.sel .ti-tp text,.cal-tipos button.on .ti-tp text{fill:var(--text)}
   .ti-otros{display:inline-block;width:10px;height:10px;border-radius:3px;background:#e4e2dc;box-shadow:inset 0 0 0 1px #a8a397;flex:none}
   html[data-tema="oscuro"] .ti-otros{background:#3a3936;box-shadow:inset 0 0 0 1px #8a867d}
@@ -4797,9 +4823,9 @@ function desempatarColores(){
   }
 }
 
-/* Las materias que cursás: las del cronograma de este cuatrimestre o, si no hay, las marcadas "Cursando" */
-function cursandoLista(){
-  const cr = cronoGuardado(cuatriActual());
+/* Las materias que cursás: las del cronograma de ese cuatrimestre (el actual o el que estás mirando) o, si no hay, las marcadas "Cursando" */
+function cursandoLista(q = cuatriActual()){
+  const cr = cronoGuardado(q);
   if(cr && Object.keys(cr.materias).length) return Object.keys(cr.materias).map(k => infoMat(k)).filter(Boolean).sort((x, y) => x.nombre.localeCompare(y.nombre));
   return [...CARRERA.materias, ...CARRERA.electivas].filter(x => estadoDe(idDe(x)) === "cursando").map(x => infoMat(x.n)).sort((x, y) => x.nombre.localeCompare(y.nombre));
 }
@@ -4840,7 +4866,9 @@ function renderLado(m){
     return `<a class="l-mat mc ${abierta ? "abierta" : ""} ${abierta && (!b || parteUnica(MATERIAS[m.n])) ? "on" : ""}"${link} style="${colorMat(x.k).css}" title="${esc(x.nombre)}"><span class="abr mc">${esc(x.abr || siglaDe(x.nombre))}</span><span>${esc(x.nombre)}</span>${partes.length ? ICON_CHEV : ""}</a>
       ${partes.length ? `<div class="l-hijos">${partes.map(h => `<a class="l-hijo ${h.on ? "on" : ""}" data-go="${h.go}" href="#/${h.go}" title="${esc(h.t)}">${esc(h.t)}</a>`).join("")}</div>` : ""}`;
   };
-  const curs = cursandoLista();
+  // En el cronograma quedó elegida una parte: si son los finales, van «Finales a rendir»; si es un cuatrimestre, sus materias
+  const vista = vistaVigente(), fin = esFinales(vista);
+  const curs = fin ? finalesDe(vista).sort((x, y) => x.nombre.localeCompare(y.nombre)) : cursandoLista(vista || cuatriActual());
   const otra = m && !curs.some(x => x.n === m.n) ? infoMat(m.n) : null;
   const p = progreso(), C = 2 * Math.PI * 14;
   $("#lado").innerHTML = `
@@ -4850,8 +4878,8 @@ function renderLado(m){
       ${item("cronograma", ICON_CALEN, "Cronograma", a === "cronograma")}
       ${item("plan", ICON_PLAN, "Plan de la carrera", a === "plan" || a === "nivel")}
       ${otra ? `<div class="l-grupo">Estás viendo</div>${fila(otra)}` : ""}
-      <div class="l-grupo">Cursando</div>
-      ${curs.length ? curs.map(fila).join("") : `<a class="l-vacio" data-go="cronograma" href="#/cronograma">Armá tu <u>cronograma</u> y tus materias aparecen acá.</a>`}
+      <div class="l-grupo">${fin ? "Finales a rendir" : "Cursando"}</div>
+      ${curs.length ? curs.map(fila).join("") : fin ? `<a class="l-vacio" data-go="cronograma" href="#/cronograma">Elegí en el <u>cronograma</u> los finales que vas a rendir.</a>` : `<a class="l-vacio" data-go="cronograma" href="#/cronograma">Armá tu <u>cronograma</u> y tus materias aparecen acá.</a>`}
     </div>
     <a class="lado-pie" data-go="plan" href="#/plan" title="Tu avance en la carrera">
       <span class="l-av"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" stroke="var(--hover)"/><circle cx="18" cy="18" r="14" stroke="var(--accent)" stroke-linecap="round" stroke-dasharray="${(p.pct / 100 * C).toFixed(1)} ${C.toFixed(1)}"/></svg></span>
@@ -10972,6 +11000,7 @@ const ICONO_TIPO = {
   Parcial: { vb: "0 0 12 12", d: '<circle cx="6" cy="6" r="6" fill="currentColor" stroke="none"/><text x="6" y="8.75" text-anchor="middle">1</text>' },
   Recuperatorio: { vb: "0 0 24 24", d: '<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/>' },
   TP: { vb: "0 0 19 12", d: '<rect width="19" height="12" rx="3" fill="currentColor" stroke="none"/><text x="9.5" y="8.9" text-anchor="middle">TP</text>' },
+  Final: { vb: "0 0 12 12", d: '<rect width="12" height="12" rx="3" fill="currentColor" stroke="none"/><text x="6" y="8.9" text-anchor="middle">F</text>' },
   Otros: null
 };
 // Lo anotado con tipos que ya no están (TPI, Entrega, Otro) va como TP
@@ -11000,13 +11029,73 @@ const deClave = k => { const [a, m, d] = k.split("-").map(Number); return new Da
 const cuatriActual = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() < 7 ? 1 : 2}`; };
 // El cuatrimestre de un día, con la misma regla: de enero a julio, el 1º
 const cuatriDe = k => { const [a, m] = k.split("-").map(Number); return `${a}-${m <= 7 ? 1 : 2}`; };
+/* ---------- Finales ----------
+   Al lado del 1º y el 2º cuatrimestre está la parte de los finales, por período de mesas: de mayo a agosto ("AAAA-f1") y de
+   diciembre a marzo ("AAAA-f2", que termina en marzo del año siguiente). Las materias que vas a rendir se guardan como un
+   cronograma sin comisión (cronogramas["2026-f2"].materias: { "29": {} }) y el día de cada final, en fechas (tipo "Final").
+   Se eligen entre las regulares. Los turnos de la facultad (TURNOS_FINALES) se marcan en el calendario como referencia: son
+   aproximados, cada materia toma cerca de esa fecha. cronogramas.vista guarda la parte que estás mirando (un cuatrimestre o
+   un período de finales): al volver al cronograma se abre esa, y la barra del costado muestra sus materias */
+const TURNOS_FINALES = [
+  ["2026-04-06", "1º turno", true], ["2026-05-18", "2º turno", true], ["2026-07-20", "3º turno"], ["2026-08-03", "4º turno"],
+  ["2026-08-31", "5º turno", true], ["2026-11-30", "6º turno"], ["2026-12-14", "7º turno"], ["2027-02-01", "8º turno"],
+  ["2027-02-15", "9º turno"], ["2027-03-01", "10º turno"]
+];   // [día, nombre, extraordinario]
+const TURNO_DIA = Object.fromEntries(TURNOS_FINALES.map(([d, n, ext]) => [d, `${n}${ext ? " (extraordinario)" : ""}`]));
+const esFinales = q => /^\d{4}-f[12]$/.test(q || "");
+// El período de mesas de un día: mayo a agosto → f1; diciembre a marzo → f2 (de enero a marzo, el del año anterior)
+const periodoDe = k => { const [a, m] = k.split("-").map(Number); return m >= 5 && m <= 8 ? `${a}-f1` : m === 12 ? `${a}-f2` : m <= 3 ? `${a - 1}-f2` : null; };
+// El que toca ahora: de septiembre a marzo, el de diciembre a marzo; de abril a agosto, el de mayo a agosto
+const finalesActual = () => { const d = new Date(), m = d.getMonth() + 1, a = d.getFullYear(); return m >= 9 ? `${a}-f2` : m <= 3 ? `${a - 1}-f2` : `${a}-f1`; };
+const periodoVecino = (q, n) => { const [a, f] = q.split("-f").map(Number), i = a * 2 + f - 1 + n; return `${Math.floor(i / 2)}-f${i % 2 + 1}`; };
+const nombrePeriodo = q => { const [a, f] = q.split("-f").map(Number); return f === 1 ? `Mayo a agosto de ${a}` : `Diciembre de ${a} a marzo de ${a + 1}`; };
+/* La parte guardada (cronogramas.vista) si todavía es de ahora: un cuatrimestre de este año, o el período de finales actual
+   o el que sigue. Si no, ninguna (y vale el cuatrimestre actual) */
+function vistaVigente(){
+  const v = cronogramas.vista, fa = finalesActual();
+  if(!v) return null;
+  if(esFinales(v)) return v === fa || v === periodoVecino(fa, 1) ? v : null;
+  return v.startsWith(cuatriActual().split("-")[0] + "-") ? v : null;
+}
+function guardarVista(q){
+  if(cronogramas.vista === q) return;
+  cronogramas.vista = q;
+  guardarCopia();
+  if(puedeGuardar()) programarSubida();
+}
+const finalesDe = q => Object.keys((cronoGuardado(q) || { materias: {} }).materias).map(infoMat).filter(Boolean);
+// El día del final de una materia en un período, o null
+const diaFinal = (q, k) => Object.keys(fechas).sort().find(d => periodoDe(d) === q && fechas[d].some(x => x.tipo === "Final" && x.k === k)) || null;
+/* Marca, cambia o (con dia vacío) borra el día del final de una materia; la deja entre los finales a rendir de ese período */
+function ponerFinal(q, k, dia){
+  for(const d of Object.keys(fechas)) if(periodoDe(d) === q){
+    const l = fechas[d].filter(x => !(x.tipo === "Final" && x.k === k));
+    if(l.length) fechas[d] = l; else delete fechas[d];
+  }
+  if(dia) (fechas[dia] = fechas[dia] || []).push({ k, tipo: "Final", nombre: "Final" });
+  const cr = cronogramas[q] = cronogramas[q] || { materias: {} };
+  cr.materias[k] = cr.materias[k] || {}; cr.guardado = hoyClave();
+  guardarFechas();
+}
+function quitarFinal(q, k){
+  ponerFinal(q, k, null);
+  delete cronogramas[q].materias[k];
+  if(!Object.keys(cronogramas[q].materias).length) delete cronogramas[q];
+  guardarFechas();
+}
+// Las que se pueden rendir: las regulares
+const regularesParaFinal = () => [...CARRERA.materias, ...CARRERA.electivas].filter(x => !x.ingreso && estadoDe(idDe(x)) === "regular").map(x => infoMat(x.n)).filter(Boolean);
 /* Lo anotado de una materia que no está en el cronograma de ese cuatrimestre no va en el calendario (al guardar el cronograma
    se borra). Lo que no es de una materia ("Otros") y lo de un cuatrimestre sin cronograma se ve siempre */
-const fechaVigente = (x, dia) => { if(!x.k) return true; const cr = cronoGuardado(cuatriDe(dia)); return !cr || x.k in cr.materias; };
+const fechaVigente = (x, dia) => {
+  if(!x.k) return true;
+  if(x.tipo === "Final"){ const p = periodoDe(dia), cr = p && cronoGuardado(p); return !cr || x.k in cr.materias; }
+  const cr = cronoGuardado(cuatriDe(dia)); return !cr || x.k in cr.materias;
+};
 // Las fechas de ese cuatrimestre cuya materia no está entre las que quedan: { materia: cuántas } (con visibles, solo las que se ven hoy)
 function fechasFuera(q, quedan, visibles){
   const r = {};
-  for(const [d, l] of Object.entries(fechas)) if(cuatriDe(d) === q) l.forEach(x => { if(x.k && !quedan[x.k] && (!visibles || fechaVigente(x, d))) r[x.k] = (r[x.k] || 0) + 1; });
+  for(const [d, l] of Object.entries(fechas)) if(cuatriDe(d) === q) l.forEach(x => { if(x.k && x.tipo !== "Final" && !quedan[x.k] && (!visibles || fechaVigente(x, d))) r[x.k] = (r[x.k] || 0) + 1; });
   return r;
 }
 const cronoGuardado = q => cronogramas[q] || null;
@@ -11100,8 +11189,14 @@ const marcaReco = r => r ? `<span class="cr-reco ${r.si ? "si" : "no"}" aria-lab
 const nombreCom = (k, com) => { const x = HOR && HOR.cuatrimestres[CR.q.split("-")[1]][k]; return x && x[com] && x[com].cc ? `${com} · contracuatr.` : com; };
 const textoHoras = b => b.map(([d, a, z]) => `${DIAS_CORTO[d + 1]} ${a}–${z}`).join(" · ");
 
+/* Las pestañas: los dos cuatrimestres del año y los finales (el período actual) */
+function tabsCr(){
+  const fin = esFinales(CR.q), anio = fin ? cuatriActual().split("-")[0] : CR.q.split("-")[0], c = fin ? "" : CR.q.split("-")[1];
+  return `<span class="cr-cuatri"><button class="${c === "1" ? "on" : ""}" data-cr="cuatri" data-q="${anio}-1">1º cuatrimestre</button><button class="${c === "2" ? "on" : ""}" data-cr="cuatri" data-q="${anio}-2">2º cuatrimestre</button><button class="${fin ? "on" : ""}" data-cr="cuatri" data-q="${fin ? CR.q : finalesActual()}">Finales</button></span>`;
+}
 function viewCronograma(){
-  if(!CR.q) CR.q = cuatriActual();
+  if(!CR.q) CR.q = vistaVigente() || cuatriActual();
+  if(esFinales(CR.q)) return viewFinales();
   const guardado = cronoGuardado(CR.q);
   // Sin cronograma guardado se arranca editando; si después llega uno de GitHub (y no tocaste nada), se muestra ese
   if(CR.edit && CR.auto && guardado && !Object.keys(CR.borrador).length && !CR.eligiendo){ CR.edit = false; CR.auto = false; }
@@ -11114,7 +11209,7 @@ function viewCronograma(){
       <section class="cr-zona">
         <div class="cr-cab-zona">
           <h1>Cronograma</h1>
-          <span class="cr-cuatri"><button class="${c === "1" ? "on" : ""}" data-cr="cuatri" data-q="${anio}-1">1º cuatrimestre</button><button class="${c === "2" ? "on" : ""}" data-cr="cuatri" data-q="${anio}-2">2º cuatrimestre</button></span>
+          ${tabsCr()}
           <span class="cr-acc">${CR.edit
             ? `${guardado || Object.keys(CR.borrador).length ? `<button class="cr-btn plano" data-cr="cancelar">Cancelar</button>` : ""}<button class="cr-btn pri" data-cr="guardar" ${Object.keys(CR.borrador).length || guardado ? "" : "disabled"}>Guardar</button>`
             : `<button class="cr-btn" data-cr="editar">${ICON_PEN}Editar</button>`}</span>
@@ -11125,6 +11220,46 @@ function viewCronograma(){
       </section>
       <aside class="cr-cal" id="crCal">${calendarioCr()}</aside>
     </div>`;
+}
+/* Los finales de un período: la lista de los que vas a rendir, cada uno con su día (se elige acá o tocando el calendario),
+   el botón para sumar una materia regular y los turnos de la facultad como referencia */
+function viewFinales(){
+  const q = CR.q, lista = finalesDe(q), hoy = hoyClave(), ms = mesesCuatri(q);
+  const desde = masDias(claveDia(new Date(ms[0][0], ms[0][1], 1)), -7), hasta = claveDia(new Date(ms[3][0], ms[3][1] + 1, 0));
+  const turnos = TURNOS_FINALES.filter(([d]) => d >= desde && d <= hasta);
+  const fila = x => {
+    const d = diaFinal(q, x.k), f = d && deClave(d);
+    return `<div class="fi-f mc" style="${colorMat(x.k).css}">
+      <span class="abr mc">${esc(x.abr || siglaDe(x.nombre))}</span>
+      <span class="fi-nom"><b>${esc(x.nombre)}</b><small>${d ? `${DIAS_CR[(f.getDay() + 6) % 7] || "Domingo"} ${f.getDate()} de ${MESES[f.getMonth()]} · ${d < hoy ? "ya pasó" : faltaTexto(d)}` : "Sin día todavía: elegilo acá o tocá el día en el calendario"}</small></span>
+      <input class="fi-fecha" type="date" value="${d || ""}" min="${desde}" max="${hasta}" data-fk="${x.k}" aria-label="Día del final de ${esc(x.nombre)}">
+      <button class="fi-x" data-cr="fquitar" data-k="${x.k}" title="Sacar de los finales a rendir" aria-label="Sacar ${esc(x.nombre)}">${ICON_X}</button>
+    </div>`;
+  };
+  return `
+    <div class="cr cr-ver cr-fin">
+      <section class="cr-zona">
+        <div class="cr-cab-zona"><h1>Cronograma</h1>${tabsCr()}</div>
+        <div class="sync" id="sync"></div>
+        <div class="fi-per"><button data-cr="fper" data-d="-1" aria-label="Período anterior">‹</button><b>${nombrePeriodo(q)}</b><button data-cr="fper" data-d="1" aria-label="Período siguiente">›</button></div>
+        <h2 class="fi-h">Finales a rendir</h2>
+        ${lista.length ? `<div class="fi-lista">${lista.map(fila).join("")}</div>` : `<p class="cr-ayuda">Todavía no elegiste ninguno. Sumá las materias que vas a rendir: salen las que tenés regulares en el plan.</p>`}
+        <span class="cr-sumar"><button class="cr-chip sug" data-cr="picker">${ICON_MAS}Materia</button>${CR.picker ? pickerFinal(lista) : ""}</span>
+        ${turnos.length ? `<div class="fi-turnos"><span class="fi-tt">Turnos de la facultad</span>${turnos.map(([d, n, ext]) => { const f = deClave(d); return `<span class="fi-t${ext ? " ext" : ""}"><i></i>${n}${ext ? " (extraord.)" : ""} · ${f.getDate()} de ${MESES[f.getMonth()]}</span>`; }).join("")}
+          <p class="fi-nota">Son aproximados: cada materia toma cerca de esa fecha, a veces unos días antes o después.</p></div>` : ""}
+      </section>
+      <aside class="cr-cal" id="crCal">${calendarioCr()}</aside>
+    </div>`;
+}
+/* Para sumar un final: las materias regulares que todavía no están en la lista */
+function pickerFinal(lista){
+  const ya = new Set(lista.map(x => x.k));
+  const regs = regularesParaFinal().filter(x => !ya.has(x.k)).sort((a, b) => ((a.m && a.m.nivel) || 9) - ((b.m && b.m.nivel) || 9) || a.nombre.localeCompare(b.nombre));
+  return `<div class="cr-picker" role="dialog" aria-label="Sumar un final">
+    <div class="cr-pk-lista">
+      ${regs.length ? `<div class="cr-pk-g">Tus regulares</div>${regs.map(x => `<button class="cr-pk-f mc" data-cr="fsumar" data-k="${x.k}" style="${colorMat(x.k).css}"><i></i><span>${esc(x.nombre)}</span></button>`).join("")}`
+        : `<p class="cr-pk-vacio">${ya.size ? "Ya sumaste todas tus regulares." : "No tenés materias regulares: marcalas como Regular en el plan de la carrera."}</p>`}
+    </div></div>`;
 }
 function montarCronograma(){
   // Si se llegó tocando un día en Inicio, el globo para anotar ya está abierto
@@ -11272,7 +11407,9 @@ function mesQueViene(){
   dom.setDate(hoy.getDate() + 6 - (hoy.getDay() + 6) % 7);   // el domingo de esta semana
   return new Date(dom.getFullYear(), dom.getMonth(), 1);
 }
-const mesesCuatri = q => { const [a, c] = q.split("-").map(Number); return (c === 1 ? [2, 3, 4, 5, 6] : [7, 8, 9, 10, 11]).map(m => [a, m]); };
+const mesesCuatri = q => {
+  if(esFinales(q)){ const [a, f] = q.split("-f").map(Number); return f === 1 ? [4, 5, 6, 7].map(m => [a, m]) : [[a, 11], [a + 1, 0], [a + 1, 1], [a + 1, 2]]; }
+  const [a, c] = q.split("-").map(Number); return (c === 1 ? [2, 3, 4, 5, 6] : [7, 8, 9, 10, 11]).map(m => [a, m]); };
 /* Lo que hay un día: lo anotado ese día y las fechas tentativas que lo cubren (se guardan en su primer día, con "hasta";
    los sábados y domingos del medio no se pintan). Primero lo fijo; tent marca lo tentativo */
 function fechasDelDia(k){
@@ -11293,12 +11430,13 @@ function mesCr(a, m){
     <div class="cal-sem">${"LMMJVSD".split("").map(x => `<span>${x}</span>`).join("")}</div><div class="cal-dias">`;
   for(; f <= fin; f.setDate(f.getDate() + 1)){
     const d = f.getDate(), k = claveDia(f), mk = fechasDelDia(k).slice(0, 3), finde = f.getDay() === 0 || f.getDay() === 6, otro = f.getMonth() !== m;
+    const tur = esFinales(CR.q) && TURNO_DIA[k];   // en los finales, el día de cada turno (aproximado)
     // Un color por cosa anotada: con dos el día se parte en diagonal, con tres en franjas. Lo tentativo, más suave
     const col = mk.length === 1 ? colorMat(mk[0].x.k || "").css
       : mk.map(({ x }, i) => { const c = colorMat(x.k || ""); return `--c${i + 1}:${c.c};--f${i + 1}:${c.f};--t${i + 1}:${c.t};--cd${i + 1}:${c.cd};--fd${i + 1}:${c.fd};--td${i + 1}:${c.td}`; }).join(";");
     const iconos = mk.map(({ x, tent }, i) => iconoFecha(x, "ti" + (i + 1) + (tent ? " tn" : ""))).join("");
     const tents = mk.length === 1 ? (mk[0].tent ? "tent" : "") : mk.map((y, i) => y.tent ? "t" + (i + 1) : "").join(" ");
-    h += `<button class="cal-d mc ${otro ? "otro" : ""} ${finde ? "finde" : ""} ${k < hoy ? "pasado" : ""} ${k === hoy ? "hoy" : ""} ${mk.length ? "marca" : ""} ${["", "", "dos", "tres"][mk.length]} ${tents} ${k === CR.sel ? "sel" : ""}" data-cr="dia" data-dia="${k}" ${col ? `style="${col}"` : ""} title="${mk.map(({ x, tent, dia }) => x.nombre + (tent ? ` (tentativa, ${rangoTxt(x, dia)})` : "")).join(" · ") || "Anotar algo este día"}">${d}${iconos}</button>`;
+    h += `<button class="cal-d mc ${otro ? "otro" : ""} ${finde ? "finde" : ""} ${k < hoy ? "pasado" : ""} ${k === hoy ? "hoy" : ""} ${mk.length ? "marca" : ""} ${["", "", "dos", "tres"][mk.length]} ${tents} ${k === CR.sel ? "sel" : ""} ${tur ? "turno" : ""}" data-cr="dia" data-dia="${k}" ${col ? `style="${col}"` : ""} title="${[...mk.map(({ x, tent, dia }) => x.nombre + (x.tipo === "Final" && x.k && infoMat(x.k) ? ` de ${infoMat(x.k).abr || infoMat(x.k).nombre}` : "") + (tent ? ` (tentativa, ${rangoTxt(x, dia)})` : "")), ...(tur ? [`${tur}: fecha aproximada`] : [])].join(" · ") || (esFinales(CR.q) ? "Marcar un final este día" : "Anotar algo este día")}">${d}${iconos}</button>`;
   }
   return h + "</div></div>";
 }
@@ -11325,24 +11463,43 @@ function calendarioCr(){
   if(CR.mes == null) CR.mes = Math.max(0, Math.min(meses.length - 2, iHoy < 0 ? 0 : iHoy));
   const prox = proximasFechas();
   return `
-    <div class="cal-top"><b>Cursada</b><span><button data-cr="mes" data-d="-1" ${CR.mes <= 0 ? "disabled" : ""} aria-label="Mes anterior">‹</button><button data-cr="mes" data-d="1" ${CR.mes >= meses.length - 2 ? "disabled" : ""} aria-label="Mes siguiente">›</button></span></div>
+    <div class="cal-top"><b>${esFinales(CR.q) ? "Finales" : "Cursada"}</b><span><button data-cr="mes" data-d="-1" ${CR.mes <= 0 ? "disabled" : ""} aria-label="Mes anterior">‹</button><button data-cr="mes" data-d="1" ${CR.mes >= meses.length - 2 ? "disabled" : ""} aria-label="Mes siguiente">›</button></span></div>
     <div class="cal-rango">${meses.slice(0, 4).map(tabMes).join("")}</div>
-    <div class="cal-rango extra">${meses.slice(4).map((x, i) => tabMes(x, i + 4)).join("")}</div>
+    ${meses.length > 4 ? `<div class="cal-rango extra">${meses.slice(4).map((x, i) => tabMes(x, i + 4)).join("")}</div>` : ""}
     ${meses.slice(CR.mes, CR.mes + 2).map(([a, m]) => mesCr(a, m)).join("")}
-    <div class="cal-ley">${TIPOS_FECHA.map(t => `<span>${iconoLeyenda(t)}${t === "Recuperatorio" ? "Recup." : t}</span>`).join("")}</div>
+    <div class="cal-ley">${esFinales(CR.q) ? `<span>${iconoTipo("Final")}Final</span><span><i class="cal-tur-ley"></i>Turno (aprox.)</span>` : TIPOS_FECHA.map(t => `<span>${iconoLeyenda(t)}${t === "Recuperatorio" ? "Recup." : t}</span>`).join("")}</div>
     <div class="cal-sub">Próximas fechas</div>
-    ${prox.length ? prox.map(x => `<button class="fe-btn" data-cr="dia" data-dia="${x.dia}">${filaFecha(x, "", true)}</button>`).join("") : `<p class="cal-vacio">Tocá un día para anotar un parcial, un recuperatorio, un TP u otra cosa (un feriado, un cumpleaños).</p>`}
+    ${prox.length ? prox.map(x => `<button class="fe-btn" data-cr="dia" data-dia="${x.dia}">${filaFecha(x, "", true)}</button>`).join("") : `<p class="cal-vacio">${esFinales(CR.q) ? "Tocá un día para marcar el final de una materia." : "Tocá un día para anotar un parcial, un recuperatorio, un TP u otra cosa (un feriado, un cumpleaños)."}</p>`}
     ${CR.sel ? popFecha() : ""}`;
 }
 /* Globo para anotar algo en un día */
+const yaDelDia = lista => lista.length ? `<div class="cal-pop-ya">${lista.map(({ x, dia, i, tent }) => { const im = x.k && infoMat(x.k); return `<div class="mc ${tent ? "tent" : ""}" style="${colorMat(x.k || "").css}">${iconoFecha(x)}<span><b>${esc(x.nombre)}</b>${im ? ` · ${esc(im.abr || im.nombre)}` : ""}${tent ? `<small>Tentativa · ${rangoTxt(x, dia)}</small>` : ""}</span><button data-cr="borrar-fecha" data-dia="${dia}" data-i="${i}" aria-label="Borrar">${ICON_X}</button></div>`; }).join("")}</div>` : "";
+/* Globo de los finales: lo que ya hay ese día y de qué materia es el final (las que vas a rendir y las otras regulares) */
+function popFinal(){
+  const k = CR.sel, f = deClave(k), q = periodoDe(k) || CR.q, ya = finalesDe(q);
+  const mats = [...ya, ...regularesParaFinal().filter(x => !ya.some(y => y.k === x.k))];
+  if((CR.form.k == null || !mats.some(x => x.k === CR.form.k)) && mats.length) CR.form.k = mats[0].k;
+  const chip = x => `<button class="mc ${CR.form.k === x.k ? "on" : ""}" style="${colorMat(x.k).css}" data-cr="fmat" data-k="${x.k}" title="${esc(x.nombre)}"><i></i>${esc(x.abr || siglaDe(x.nombre))}</button>`;
+  const cerrar = `<button class="cr-btn plano" data-cr="cerrar-pop">Cerrar</button>`;
+  return `<div class="cal-pop" id="calPop" role="dialog" aria-label="Final el ${f.getDate()} de ${MESES[f.getMonth()]}">
+    <h3>${DIAS_CR[(f.getDay() + 6) % 7] || "Domingo"} ${f.getDate()} de ${MESES[f.getMonth()]}</h3>
+    ${TURNO_DIA[k] ? `<p class="cal-nota">${TURNO_DIA[k]}: fecha aproximada.</p>` : ""}
+    ${yaDelDia(fechasDelDia(k))}
+    ${mats.length ? `<label>¿De qué materia es el final?</label><div class="cal-mats">${mats.map(chip).join("")}</div>
+      <p class="cal-nota">Si esa materia ya tenía un día, pasa a este.</p>
+      <div class="cal-pop-acc">${cerrar}<button class="cr-btn pri" data-cr="anotar">Marcar el final</button></div>`
+      : `<p class="cal-vacio">Para marcar un final, primero marcá la materia como Regular en el plan de la carrera.</p><div class="cal-pop-acc">${cerrar}</div>`}
+  </div>`;
+}
 function popFecha(){
+  if(esFinales(CR.q)) return popFinal();
   const k = CR.sel, f = deClave(k), lista = fechasDelDia(k);
-  const curs = cursandoLista();
+  const curs = cursandoLista(CR.q);
   if(CR.form.k == null && curs.length) CR.form.k = curs[0].k;
   const num = CR.form.num || proximoParcial(CR.form.k);
   return `<div class="cal-pop" id="calPop" role="dialog" aria-label="Anotar el ${f.getDate()} de ${MESES[f.getMonth()]}">
     <h3>${DIAS_CR[(f.getDay() + 6) % 7] || "Domingo"} ${f.getDate()} de ${MESES[f.getMonth()]}</h3>
-    ${lista.length ? `<div class="cal-pop-ya">${lista.map(({ x, dia, i, tent }) => { const im = x.k && infoMat(x.k); return `<div class="mc ${tent ? "tent" : ""}" style="${colorMat(x.k || "").css}">${iconoFecha(x)}<span><b>${esc(x.nombre)}</b>${im ? ` · ${esc(im.abr || im.nombre)}` : ""}${tent ? `<small>Tentativa · ${rangoTxt(x, dia)}</small>` : ""}</span><button data-cr="borrar-fecha" data-dia="${dia}" data-i="${i}" aria-label="Borrar">${ICON_X}</button></div>`; }).join("")}</div>` : ""}
+    ${yaDelDia(lista)}
     <label>¿Qué hay?</label>
     <div class="cal-tipos">${TIPOS_FECHA.map(t => `<button class="${CR.form.tipo === t ? "on" : ""}" data-cr="tipo" data-t="${t}">${iconoTipo(t)}${t}</button>`).join("")}</div>
     ${CR.form.tipo === "Parcial" ? `<label>¿Cuál?</label><div class="cal-tipos cal-num">${[1, 2, 3, 4].map(n => `<button class="${num === n ? "on" : ""}" data-cr="pnum" data-n="${n}">${iconoTipo("Parcial", "", n)}${n}º</button>`).join("")}</div>` : ""}
@@ -11385,7 +11542,7 @@ function guardarCrono(){
   // Una materia que sale del cronograma sale también del calendario: se borra lo anotado de ella en ese cuatrimestre
   if(Object.keys(fechasFuera(q, CR.borrador)).length){
     for(const d of Object.keys(fechas)) if(cuatriDe(d) === q){
-      const l = fechas[d].filter(x => !x.k || CR.borrador[x.k]);
+      const l = fechas[d].filter(x => !x.k || x.tipo === "Final" || CR.borrador[x.k]);   // los finales no son de la cursada
       if(l.length) fechas[d] = l; else delete fechas[d];
     }
     CR.sel = null;
@@ -11407,11 +11564,19 @@ function clicCrono(el, e){
   const acc = el.dataset.cr, ofertas = HOR && HOR.cuatrimestres[CR.q.split("-")[1]] || {};
   if(["picker", "eligiendo", "elegir", "cambiar", "quitar"].includes(acc)) CR.auto = false;
   switch(acc){
-    case "cuatri": CR.q = el.dataset.q; CR.edit = false; CR.eligiendo = null; CR.picker = false; CR.mes = null; CR.sel = null; CR.dia = null; refrescar(); return;
+    case "cuatri": CR.q = el.dataset.q; guardarVista(CR.q); CR.edit = false; CR.eligiendo = null; CR.picker = false; CR.mes = null; CR.sel = null; CR.dia = null; refrescar(); return;
+    case "fper": CR.q = periodoVecino(CR.q, +el.dataset.d); guardarVista(CR.q); CR.picker = false; CR.mes = null; CR.sel = null; refrescar(); return;
+    case "fsumar": {
+      if(sinPermiso()) return;
+      const cr = cronogramas[CR.q] = cronogramas[CR.q] || { materias: {} };
+      cr.materias[el.dataset.k] = {}; cr.guardado = hoyClave();
+      CR.picker = false; guardarFechas(); refrescar(); return;
+    }
+    case "fquitar": if(sinPermiso()) return; quitarFinal(CR.q, el.dataset.k); refrescar(); return;
     case "editar": if(sinPermiso()) return; CR.edit = true; CR.borrador = JSON.parse(JSON.stringify((cronoGuardado(CR.q) || { materias: {} }).materias)); refrescar(); return;
     case "cancelar": CR.edit = false; CR.eligiendo = null; CR.picker = false; refrescar(); return;
     case "guardar": if(sinPermiso()) return; guardarCrono(); return;
-    case "picker": CR.picker = !CR.picker; CR.filtro = ""; pintarCuerpoCr(); return;
+    case "picker": CR.picker = !CR.picker; CR.filtro = ""; if(esFinales(CR.q)) refrescar(); else pintarCuerpoCr(); return;
     case "eligiendo": CR.eligiendo = el.dataset.k; CR.picker = false; pintarCuerpoCr(); return;
     case "soltar": CR.eligiendo = null; pintarCuerpoCr(); return;
     case "cambiar": CR.eligiendo = CR.eligiendo === el.dataset.k ? null : el.dataset.k; CR.picker = false; pintarCuerpoCr(); return;
@@ -11427,7 +11592,7 @@ function clicCrono(el, e){
     case "dia-tab": CR.dia = +el.dataset.d; pintarCuerpoCr(); return;
     case "mes": CR.mes += +el.dataset.d; pintarCalendario(); return;
     case "mes-ir": CR.mes = Math.min(+el.dataset.i, mesesCuatri(CR.q).length - 2); pintarCalendario(); return;
-    case "dia": if(sinPermiso()) return; CR.sel = CR.sel === el.dataset.dia ? null : el.dataset.dia; CR.form = { tipo: "Parcial", k: null, tent: false, hasta: null };
+    case "dia": if(sinPermiso()) return; CR.sel = CR.sel === el.dataset.dia ? null : el.dataset.dia; CR.form = { tipo: esFinales(CR.q) ? "Final" : "Parcial", k: null, tent: false, hasta: null };
       { const [a, m] = el.dataset.dia.split("-").map(Number), i = mesesCuatri(CR.q).findIndex(([aa, mm]) => aa === a && mm === m - 1); if(i >= 0 && (i < CR.mes || i > CR.mes + 1)) CR.mes = Math.min(i, mesesCuatri(CR.q).length - 2); }
       pintarCalendario(); if($("#calNombre")) $("#calNombre").focus(); return;
     case "cerrar-pop": CR.sel = null; pintarCalendario(); return;
@@ -11449,6 +11614,7 @@ function clicCrono(el, e){
     }
     case "anotar": {
       if(sinPermiso()) return;
+      if(esFinales(CR.q)){ if(CR.form.k) ponerFinal(periodoDe(CR.sel) || CR.q, CR.form.k, CR.sel); CR.sel = null; refrescar(); return; }
       const num = CR.form.tipo === "Parcial" ? CR.form.num || proximoParcial(CR.form.k) : null;
       const nombre = ($("#calNombre").value || "").trim() || (num ? `${num}º Parcial` : CR.form.tipo);
       const nueva = { k: CR.form.tipo === "Otros" ? "" : CR.form.k || "", tipo: CR.form.tipo, nombre };
@@ -11701,6 +11867,13 @@ document.addEventListener("change", e => {
   else a.value = anios.materias[k] || "";
 });
 document.addEventListener("change", e => { if(e.target.matches && e.target.matches(".nt-in")) ponerNotaCursada(e.target); });
+// Finales: el día de cada uno, elegido desde la lista (vacío lo borra)
+document.addEventListener("change", e => {
+  const i = e.target.closest && e.target.closest(".fi-fecha");
+  if(!i) return;
+  if(sinPermiso()){ refrescar(); return; }
+  ponerFinal(CR.q, i.dataset.fk, i.value || null); refrescar();
+});
 // La escala de notas (Inicio): la calculadora mientras se escribe, y las pestañas Materias / Electivas (con lo escrito)
 document.addEventListener("input", e => { if(e.target.id === "escPct") calcularEscala(); });
 document.addEventListener("click", e => {
