@@ -4775,15 +4775,23 @@ const botonTema = () => {
   const osc = document.documentElement.dataset.tema === "oscuro";
   return `<button class="tema-btn" data-cambiar-tema title="${osc ? "Pasar a modo claro" : "Pasar a modo oscuro"}" aria-label="Cambiar entre modo claro y oscuro">${osc ? ICON_SOL : ICON_LUNA}</button>`;
 };
-/* Si una materia no tiene sigla, las iniciales de las palabras largas («Arquitectura de Software» → AS) */
-const siglaLado = nom => String(nom).split(/\s+/).filter(w => w.length > 2).map(w => w[0]).join("").toUpperCase().slice(0, 4) || "·";
+/* Si una materia no tiene sigla (abr), la misma en todo el sitio (la barra del costado y el mosaico del plan): las iniciales
+   de las palabras largas («Introducción a la Vida Universitaria» → IVU) y, si quedan menos de 3 letras, las 3 primeras
+   de la primera palabra («Matemática» → MAT, «Física» → FIS). Sin tildes, como las siglas cargadas */
+const siglaDe = nom => {
+  const ws = String(nom).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\([^)]*\)/g, "").split(/\s+/)
+    .filter(w => w.length >= 3 && !/^(del|las|los|con|para)$/i.test(w));
+  if(!ws.length) return "·";
+  const ini = ws.map(w => w[0]).join("");
+  return (ini.length >= 3 ? ini : ws[0].slice(0, 3)).toUpperCase().slice(0, 4);
+};
 function renderLado(m){
   const [a, b] = ruta.split("/");
   const item = (go, icon, t, on) => `<a class="l-item ${on ? "on" : ""}" data-go="${go || "inicio"}" href="#/${go}"${on ? ' aria-current="page"' : ""}>${icon}<span>${t}</span></a>`;
   const fila = x => {
     const abierta = m && x.n === m.n, partes = abierta ? partesMateria(m) : [];
     const link = x.n && (MATERIAS[x.n] || !x.creditos) ? ` data-go="m${x.n}" href="#/m${x.n}"` : "";
-    return `<a class="l-mat mc ${abierta ? "abierta" : ""} ${abierta && (!b || parteUnica(MATERIAS[m.n])) ? "on" : ""}"${link} style="${colorMat(x.k).css}" title="${esc(x.nombre)}"><span class="abr mc">${esc(x.abr || siglaLado(x.nombre))}</span><span>${esc(x.nombre)}</span>${partes.length ? ICON_CHEV : ""}</a>
+    return `<a class="l-mat mc ${abierta ? "abierta" : ""} ${abierta && (!b || parteUnica(MATERIAS[m.n])) ? "on" : ""}"${link} style="${colorMat(x.k).css}" title="${esc(x.nombre)}"><span class="abr mc">${esc(x.abr || siglaDe(x.nombre))}</span><span>${esc(x.nombre)}</span>${partes.length ? ICON_CHEV : ""}</a>
       ${partes.length ? `<div class="l-hijos">${partes.map(h => `<a class="l-hijo ${h.on ? "on" : ""}" data-go="${h.go}" href="#/${h.go}" title="${esc(h.t)}">${esc(h.t)}</a>`).join("")}</div>` : ""}`;
   };
   const curs = cursandoLista();
@@ -5677,11 +5685,8 @@ function viewResumen(){
   const cuadro = (x, el) => {
     const c = claseDe(x), v = notaDe(idDe(x)), ir = !el || MATERIAS[x.n] ? `m${x.n}` : `nivel/${x.nivel}`;
     const t = `${x.nombre}${el ? " (electiva)" : ""} · ${QUE[c]}${v != null ? ` con ${fmtNota(v)}` : ""}`;
-    return `<a class="mos-c ${c}${el ? " el" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || sigla(x.nombre))}</b>${v != null ? `<small>${fmtNota(v)}</small>` : ""}</a>`;
+    return `<a class="mos-c ${c}${el ? " el" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || siglaDe(x.nombre))}</b>${v != null ? `<small>${fmtNota(v)}</small>` : ""}</a>`;
   };
-  // Sin abreviatura: «Introducción a la Vida Universitaria» → IVU; «Matemática» → MAT
-  const sigla = nom => { const ws = nom.replace(/\([^)]*\)/g, "").split(/\s+/).filter(w => w.length >= 3 && !/^(del|las|los|con|para)$/i.test(w));
-    const ini = ws.map(w => w[0]).join(""); return (ini.length >= 3 ? ini : ws[0].slice(0, 3)).toUpperCase(); };
   const renglon = n => {
     const ms = CARRERA.materias.filter(m => m.nivel === n && !m.recurso);
     const obl = ms.filter(m => !m.intermedio), hechas = obl.filter(m => ok(idMat(m))).length;
