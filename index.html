@@ -872,6 +872,15 @@
   .mos-c.ok{background:var(--ok)} .mos-c.reg{background:var(--reg)} .mos-c.cur{background:var(--cur)}
   .mos-c.disp{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 65%,transparent)}
   .mos-c.bloq{background:var(--hover);color:var(--muted)}
+  /* Las electivas, además, con el borde de líneas discontinuas (del color de su estado) y un filete del color del fondo
+     entre el borde y el relleno; el relleno arranca adentro del borde (padding-box) para que los huecos dejen ver el fondo */
+  .mos-el .mos-c{border:2px dashed var(--borde-el);background-clip:padding-box;box-shadow:inset 0 0 0 2px var(--bg)}
+  .mos-el .mos-c.ok{--borde-el:var(--ok)} .mos-el .mos-c.reg{--borde-el:var(--reg)} .mos-el .mos-c.cur{--borde-el:var(--cur)}
+  .mos-el .mos-c.disp{--borde-el:color-mix(in srgb,var(--muted) 75%,transparent);box-shadow:none}
+  .mos-el .mos-c.bloq{--borde-el:color-mix(in srgb,var(--muted) 55%,transparent)}
+  .mos-el a.mos-c:hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
+  .mos-el a.mos-c.disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
+  .mos-ley .mos-c.el{background:none;border:1.5px dashed var(--muted)}
   .mos-ley{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.72rem;color:var(--muted);margin:2px 0 28px 98px}
   .mos-ley span{display:inline-flex;align-items:center;gap:7px}
   .mos-ley .mos-c{width:12px;height:12px;border-radius:4px;padding:0}
@@ -5700,7 +5709,7 @@ function viewResumen(){
       </div>
     </section>
     <section class="mos">${NIVELES_PLAN.map(renglon).join("")}</section>
-    <div class="mos-ley"><span><i class="mos-c ok"></i>Aprobada</span><span><i class="mos-c reg"></i>Regular</span><span><i class="mos-c cur"></i>Cursando</span><span><i class="mos-c disp"></i>Podés cursarla</span><span><i class="mos-c bloq"></i>Te faltan correlativas</span><span><i class="mos-sep"></i>Después de la línea, las electivas</span></div>
+    <div class="mos-ley"><span><i class="mos-c ok"></i>Aprobada</span><span><i class="mos-c reg"></i>Regular</span><span><i class="mos-c cur"></i>Cursando</span><span><i class="mos-c disp"></i>Podés cursarla</span><span><i class="mos-c bloq"></i>Te faltan correlativas</span><span><i class="mos-c el"></i><i class="mos-sep"></i>Electivas: después de la línea y con borde discontinuo</span></div>
     <div class="notas"><ul>${CARRERA.notas.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
 }
 /* El camino de la carrera: Ingreso, 1º, 2º, 3º, ★ Analista, 4º, 5º y ★ Ingeniero/a.
