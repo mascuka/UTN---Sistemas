@@ -1036,7 +1036,6 @@
   .com-in::placeholder{color:var(--muted);opacity:.65;text-transform:none}
   .anio-in::placeholder{color:var(--muted);opacity:.65}
   .anio-in:hover,.anio-in:focus,.com-in:hover,.com-in:focus{border-bottom-color:var(--muted);outline:none;color:var(--text)}
-  .anio-niv{font-size:.84rem;color:var(--muted);white-space:nowrap}
   .mt-anio{display:inline-flex;align-items:baseline;gap:5px;text-transform:none;letter-spacing:0;font-size:.8rem}
   .mt-anio .anio-in{width:4em}
   .mt-anio .com-in{width:4.4em}
@@ -5018,33 +5017,53 @@ try { const g = JSON.parse(leerLocal(CLAVE_ESTADOS)) || {}; estados = g.estados 
 /* Lo que se cargaba en la pestaña "Mi TPI" (repo, Postman, links, notas y la defensa). Esa pestaña ahora solo muestra
    archivos («miTpi»), pero se sigue leyendo y guardando en aprobadas.json para no perder lo que ya estaba.
    Por parte: "201/tpi" → { proyecto, repo, postman, links: [{ nombre, url }], notas, resp: { punto: texto }, listo: { punto: true } } */
-/* El año y la comisión en que cursaste: por año de la carrera (niveles: { "1": 2023 }, comNiveles: { "1": "1K13" }) y,
-   si alguna fue otro año o en otra comisión, por materia (materias: { "m11": 2024 }, comMaterias: { "m11": "1K2" }).
-   Solo se muestran en las materias que tienen estado (cursando, regular o aprobada) */
+/* El año y la comisión en que cursaste, por materia (materias: { "m11": 2024 }, comMaterias: { "m11": "1K2" }): se puede
+   quedar libre en una y recursarla otro año, o cursar un año de la carrera repartido en varios. Solo se muestran en las
+   materias que tienen estado (cursando, regular o aprobada). Antes también se cargaban por año de la carrera (niveles,
+   comNiveles) y valían para sus materias: migrarAnios los pasa a cada materia cursada que no tenga el suyo */
 const CLAVE_ANIOS = "isi-anios";
 const aniosVacio = () => ({ niveles: {}, materias: {}, comNiveles: {}, comMaterias: {} });
 let anios = aniosVacio();
 try { anios = Object.assign(aniosVacio(), JSON.parse(leerLocal(CLAVE_ANIOS)) || {}); } catch(e){}
 const nivelDe = x => x.nivel;
 const anioPropio = x => anios.materias[idDe(x)] || null;
-const anioDe = x => estadoDe(idDe(x)) ? anioPropio(x) || anios.niveles[nivelDe(x)] || null : null;
+const anioDe = x => estadoDe(idDe(x)) ? anioPropio(x) : null;
 const anioValido = v => { const n = Math.round(+String(v).trim()); return n >= 2000 && n <= 2100 ? n : null; };
 const comisionPropia = x => anios.comMaterias[idDe(x)] || null;
-const comisionDe = x => estadoDe(idDe(x)) ? comisionPropia(x) || anios.comNiveles[nivelDe(x)] || null : null;
+const comisionDe = x => estadoDe(idDe(x)) ? comisionPropia(x) : null;
+/* Lo que quedó cargado por año de la carrera pasa a sus materias cursadas sin dato propio, y se borra (así queda la
+   próxima vez que se guarde). Se llama al dibujar, porque los datos llegan de varios lados (este navegador, GitHub o
+   la cuenta); si ya no hay nada por año, no hace nada */
+function migrarAnios(){
+  const nv = anios.niveles || {}, cn = anios.comNiveles || {};
+  if(!Object.keys(nv).length && !Object.keys(cn).length) return;
+  [...CARRERA.materias, ...CARRERA.electivas].forEach(x => {
+    const id = idDe(x), n = nivelDe(x);
+    if(!estadoDe(id)) return;
+    if(nv[n] && !anios.materias[id]) anios.materias[id] = nv[n];
+    if(cn[n] && !anios.comMaterias[id]) anios.comMaterias[id] = cn[n];
+  });
+  anios.niveles = {}; anios.comNiveles = {};
+}
+/* Los dos campos de una materia cursada: el año y la comisión (se guardan al salir del campo) */
+function camposCursada(x){
+  const id = idDe(x);
+  return `<input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" placeholder="año" data-anio="${esc(id)}" value="${anioPropio(x) || ""}" aria-label="Año en que cursaste ${esc(x.nombre)}"> · <input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="comisión" data-com="${esc(id)}" value="${esc(comisionPropia(x) || "")}" aria-label="Comisión en que cursaste ${esc(x.nombre)}">`;
+}
 const comisionValida = v => { const t = String(v).trim().toUpperCase().replace(/\s+/g, ""); return /^[A-Z0-9-]{1,10}$/.test(t) ? t : null; };
-/* Cambia la comisión de un año de la carrera ("nivel:1") o de una materia (su id); vacío la borra */
-function ponerComision(clave, txt){
+/* Cambia la comisión de una materia (su id); vacío la borra */
+function ponerComision(id, txt){
   if(!puedeGuardar()){ pedirCuenta(); return false; }
-  const v = comisionValida(txt), [donde, k] = clave.startsWith("nivel:") ? ["comNiveles", clave.slice(6)] : ["comMaterias", clave];
-  if(v) anios[donde][k] = v; else delete anios[donde][k];
+  const v = comisionValida(txt);
+  if(v) anios.comMaterias[id] = v; else delete anios.comMaterias[id];
   programarSubida();
   return true;
 }
-/* Cambia el año de un año de la carrera ("n1") o de una materia (su id); vacío lo borra */
-function ponerAnio(clave, txt){
+/* Cambia el año de una materia (su id); vacío lo borra */
+function ponerAnio(id, txt){
   if(!puedeGuardar()){ pedirCuenta(); return false; }
-  const v = anioValido(txt), [donde, k] = clave.startsWith("nivel:") ? ["niveles", clave.slice(6)] : ["materias", clave];
-  if(v) anios[donde][k] = v; else delete anios[donde][k];
+  const v = anioValido(txt);
+  if(v) anios.materias[id] = v; else delete anios.materias[id];
   programarSubida();
   return true;
 }
@@ -5656,7 +5675,7 @@ function filaPlan(x){
   const go = !el || MATERIAS[x.n] ? ` data-go="m${x.n}"` : "";
   return `
     <div class="pfila ${el ? "elec" : ""} ${estadoDe(id) ? "e-" + estadoDe(id) : ""}"${go}>
-      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${anioDe(x) || comisionDe(x) ? ` <span class="p-anio" title="El año y la comisión en que la cursaste">${[anioDe(x), comisionDe(x)].filter(Boolean).join(" · ")}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
+      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${estadoDe(id) && !x.recurso ? ` <span class="p-anio" title="El año y la comisión en que la cursaste">${camposCursada(x)}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
       <span class="c cur" data-l="Cursado">${MOD_CORTO[x.mod]}${x.cc ? ` <span class="tag" title="Se puede cursar contra cuatrimestre">CC</span>` : ""}</span>
       <span class="c hs" data-l="${el ? "Créditos" : "Horas"}">${el ? `${x.creditos} créd.` : x.horas ? `${x.horas} hs` : "—"}</span>
       <span class="c cor ${x.regular.length ? "" : "vacia"}" data-l="Regularizadas">${celdaCorr(x.regular)}</span>
@@ -5682,7 +5701,6 @@ function tablaNivel(n, solo = false){
       <div class="presumen">
         <h2>${nombreNivel(n)}</h2>
         <span>${ms.length} materias${hs ? ` · ${hs} hs` : ""}${el.length ? ` · ${el.length} electivas` : ""}</span>
-        <label class="anio-niv" title="El año y la comisión en que cursaste este año de la carrera (si alguna materia fue otro año o en otra comisión, se cambia en su página)">${n === 0 ? "Para el año" : "Cursado en"} <input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" placeholder="año" data-anio="nivel:${n}" value="${anios.niveles[n] || ""}" aria-label="Año en que cursaste ${esc(nombreNivel(n))}"> · Comisión <input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="—" data-com="nivel:${n}" value="${esc(anios.comNiveles[n] || "")}" aria-label="Comisión en que cursaste ${esc(nombreNivel(n))}"></label>
         <span class="pav">
           <span class="pley"><b class="l-ok">${hechas}/${ms.length} aprobadas</b>${reg ? `<b class="l-reg">${reg} regular${reg > 1 ? "es" : ""}</b>` : ""}${cur ? `<b class="l-cur">${cur} cursando</b>` : ""}${prom ? `<b class="l-prom">Promedio ${fmtNota(prom.valor)}</b>` : ""}</span>
           <span class="pstack"><i class="ok" style="width:${pc(hechas)}%"></i><i class="reg" style="width:${pc(reg)}%"></i><i class="cur" style="width:${pc(cur)}%"></i></span>
@@ -5889,7 +5907,7 @@ function viewMateria(m){
   const cab = `
     <div class="mt-cab">
       <div class="mt-cab-iz">
-        <div class="mt-eti">${m.abr ? abr(m) : ""}<span data-go="nivel/${m.nivel}">${esc(eti)}</span>${estadoDe(idMat(m)) ? `<label class="mt-anio" title="El año y la comisión en que la cursaste. Vacíos: los de su año de la carrera">Cursada en <input class="anio-in" type="number" inputmode="numeric" min="2000" max="2100" placeholder="${anios.niveles[m.nivel] || "año"}" data-anio="${esc(idMat(m))}" value="${anioPropio(m) || ""}" aria-label="Año en que cursaste ${esc(m.nombre)}"> · <input class="com-in" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="${esc(anios.comNiveles[m.nivel] || "comisión")}" data-com="${esc(idMat(m))}" value="${esc(comisionPropia(m) || "")}" aria-label="Comisión en que cursaste ${esc(m.nombre)}"></label>` : ""}</div>
+        <div class="mt-eti">${m.abr ? abr(m) : ""}<span data-go="nivel/${m.nivel}">${esc(eti)}</span>${estadoDe(idMat(m)) ? `<label class="mt-anio" title="El año y la comisión en que la cursaste">Cursada en ${camposCursada(m)}</label>` : ""}</div>
         <h1 class="mt-tit">${esc(m.nombre)}</h1>
       </div>
       <div class="mt-acc">
@@ -11448,6 +11466,7 @@ window.addEventListener("scroll", () => { if(CR.sel) ubicarPop(); }, { passive: 
 /* ---------- Navegación ---------- */
 const yAnio = {};   // dónde estaba cada año al entrar a una materia (al volver, queda ahí)
 function render(arriba = true){
+  migrarAnios();
   desempatarColores();
   const venia = ruta;
   if(venia.startsWith("nivel/")) yAnio[venia] = window.scrollY;
@@ -11654,14 +11673,14 @@ document.addEventListener("change", e => {
   if(!c) return;
   const k = c.dataset.com;
   if(ponerComision(k, c.value)) refrescar();
-  else c.value = (k.startsWith("nivel:") ? anios.comNiveles[k.slice(6)] : anios.comMaterias[k]) || "";
+  else c.value = anios.comMaterias[k] || "";
 });
 document.addEventListener("change", e => {
   const a = e.target.closest && e.target.closest(".anio-in");
   if(!a) return;
   const k = a.dataset.anio;
   if(ponerAnio(k, a.value)) refrescar();
-  else a.value = (k.startsWith("nivel:") ? anios.niveles[k.slice(6)] : anios.materias[k]) || "";
+  else a.value = anios.materias[k] || "";
 });
 document.addEventListener("change", e => { if(e.target.matches && e.target.matches(".nt-in")) ponerNotaCursada(e.target); });
 // La escala de notas (Inicio): la calculadora mientras se escribe, y las pestañas Materias / Electivas (con lo escrito)
