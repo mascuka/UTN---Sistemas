@@ -10,4 +10,10 @@ Todo está explicado en `LEEME.md`. Lo más importante para no romper nada:
   - Después se hace commit y push en los dos repos.
   - Para usar las herramientas con archivos ya cifrados: `node herramientas/cifrado/cifrar.js --abrir`.
 - No hay que cambiar ni crear las llaves: la privada está solo en Firebase (`llaves/archivos`); para cifrar alcanza con la pública (`cifrado/publica.json`). El service worker (`sw.js`) abre igual los archivos cifrados y los que no.
+- **El material se elige; no se acumula.** El dueño pasa todo lo que tiene, con mucho repetido o que no sirve. La idea es tener los menos archivos posibles, pero que con eso se entienda todo y se apruebe:
+  - Antes de subir, comparar lo que trata lo mismo (dos resúmenes, un libro y un apunte, filminas repetidas) y quedarse con el que lo explica más claro y más corto. Lo otro se descarta, aunque sea más completo.
+  - Si un tema está repartido en muchas hojas que dicen lo mismo, conviene armar un solo archivo que lo explique bien.
+  - Se prefiere lo que se lee rápido (50 hojas claras antes que un libro entero).
+  - Después vienen el quiz, el banco de preguntas y lo que ayude a practicar.
+  - Al terminar, contarle en una lista corta qué quedó, qué se descartó y por qué.
 - Las reglas de Firestore están en `firestore.rules`, con el mail del dueño como `MAIL_DEL_DUEÑO`. Si cambian, el dueño las pega en Firebase con su mail real. El mail no se escribe en el repo, que es público.
