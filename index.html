@@ -399,6 +399,15 @@
   .qz-c{font:inherit;font-size:.9rem;font-weight:600;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--muted);padding:8px 18px;cursor:pointer}
   .qz-c:last-child{border-right:0}
   .qz-c.on{background:var(--sel);color:var(--text);font-weight:600}
+  /* Elegir el tema al empezar el quiz (Todo mezclado o una sección, con su unidad) */
+  .qz-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(168px,calc(50% - 4px)),1fr));gap:8px}
+  .qz-tema{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;flex-direction:column;gap:1px;line-height:1.25}
+  .qz-tema:hover{border-color:var(--accent)}
+  .qz-tema i{font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.05em;color:var(--accent)}
+  .qz-tema b{font-size:.88rem;font-weight:600}
+  .qz-tema small{font-size:.74rem;color:var(--muted)}
+  .qz-tema.on{border-color:var(--accent);background:var(--sel);box-shadow:inset 0 0 0 1px var(--accent)}
+  .qz-tema-d{margin:-4px 0 0;font-size:.86rem;color:var(--muted)}
   .qz-btn{font:inherit;font-size:.9rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 16px;cursor:pointer}
   .qz-btn:hover:not(:disabled){border-color:var(--accent)}
   .qz-btn.primario{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -457,10 +466,6 @@
   .qz-in.mal{border-color:var(--error);background:var(--rojo-f);color:var(--text)}
   .qz-in::placeholder{color:var(--muted);opacity:.8;font-size:.95rem}
   .qz-otras{display:block;font-size:.84rem;color:var(--muted);margin-top:2px}
-  .qz-solo{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 4px;max-width:820px}
-  .qz-solo b{font-size:1.2rem}
-  .qz-volver{margin-left:auto;font-size:.86rem;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-  .qz-volver:hover{color:var(--text)}
   .qz-veredicto.bien{color:var(--ok)} .qz-veredicto.mal{color:var(--rojo)}
   .qz-resp{margin-top:12px;background:var(--ok-soft);border-radius:10px;padding:10px 14px;font-size:.93rem;line-height:1.6;overflow-x:auto}
   .qz-resp .resp{display:inline-block;border:1.5px solid var(--ok);border-radius:5px;padding:0 7px;font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--ok)}
@@ -2856,8 +2861,7 @@ const MATERIAS = {
         id: "final",
         titulo: "Final",
         descripcion: "El final tiene 3 partes: primero un examen multiple choice de 15 minutos; si lo aprobás, pasás al práctico (salvo que hayas promocionado), que son 3 ejercicios; y después el teórico, con 3 temas al azar.",
-        // El multiple choice: quiz/am1-final.json y el banco en PDF, armados con herramientas/quiz/am1_final.py (Práctica en su pestaña)
-        practicaAparte: true,
+        // El multiple choice: quiz/am1-final.json y el banco en PDF, armados con herramientas/quiz/am1_final.py (el quiz va en Parciales, arriba de los PDF)
         quiz: "quiz/am1-final.json",
         quizSecciones: [
           { t: "Números reales, intervalos y entornos", nombre: "Números reales", d: "Conjuntos numéricos, cotas, intervalos y entornos (7)" },
@@ -2871,7 +2875,6 @@ const MATERIAS = {
           { t: "Integrales impropias", nombre: "Impropias", d: "Tipos y qué pasa con el límite (7)" },
           { t: "Aplicaciones de la integral", nombre: "Aplicaciones", d: "Volumen, superficie, longitud de arco, centro de gravedad e integración aproximada (16)" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Las 130 preguntas al azar, como en el multiple choice",
         temas: {
           titulo: "Temas del teórico tomados en finales anteriores",
@@ -2890,14 +2893,9 @@ const MATERIAS = {
             { titulo: "16 de mayo", contenidos: ["Analizar una función", "Condición necesaria y suficiente de máximos y mínimos", "Condición necesaria y suficiente de puntos de inflexión", "Tipos de discontinuidad"] }
           ]
         },
-        teorico: {
-          material: [
-            { nombre: "Banco de preguntas del multiple choice", detalle: "Las 130 preguntas del cuestionario previo al final, como en el campus, con la respuesta revisada y por qué (57 págs.)", tipo: "PDF", url: "material/analisis-matematico-1/final/teorico/banco-de-preguntas-multiple-choice.pdf" }
-          ],
-          videos: []
-        },
         parciales: {
           material: [
+            { nombre: "Banco de preguntas del multiple choice", detalle: "Las 130 preguntas del cuestionario previo al final, como en el campus, con la respuesta revisada y por qué (57 págs.)", tipo: "PDF", url: "material/analisis-matematico-1/final/teorico/banco-de-preguntas-multiple-choice.pdf" },
             { nombre: "Final teórico · Tema A", detalle: "Preguntas sobre un gráfico: límites, inflexión, concavidad, crecimiento y área", tipo: "PDF", url: "material/analisis-matematico-1/final/parciales/final-teorico-tema-a.pdf" }
           ],
           videos: []
@@ -2921,18 +2919,16 @@ const MATERIAS = {
         id: "p1",
         titulo: "1º Parcial",
         descripcion: "Unidad 1 (sistemas numéricos, complementos, códigos e IEEE 754) y la primera parte de la Unidad 2 (álgebra de Boole, Karnaugh y circuitos combinacionales). Viene con preguntas de teoría y ejercicios: conversiones, operaciones, códigos BCD, IEEE 754, Karnaugh y un circuito.",
-        practicaAparte: true,
         quiz: "quiz/aco-1er-parcial.json",
         quizSecciones: [
-          { t: "Sistemas de numeración", d: "Sistemas posicionales, numeral y cantidad, el polinomio y las bases" },
-          { t: "Conversiones y operaciones", d: "Pasar entre bases y sumar o restar en binario, octal y hexadecimal" },
-          { t: "Enteros con signo y complementos", nombre: "Complementos", d: "Complemento a la base y a la base − 1, rango, operaciones y desbordamiento" },
-          { t: "Códigos", d: "BCD natural, XS-3, Aiken y Gray, ASCII y EBCDIC, paridad y Hamming" },
-          { t: "Coma flotante e IEEE 754", nombre: "IEEE 754", d: "Normalización, el formato de simple precisión y cómo representar un número" },
-          { t: "Álgebra de Boole y Karnaugh", nombre: "Boole y Karnaugh", d: "Postulados y teoremas, formas canónicas, mapas de Karnaugh y NAND / NOR" },
-          { t: "Circuitos combinacionales", nombre: "Combinacionales", d: "Codificadores, decodificadores, multiplexores, comparadores, sumadores y paridad" }
+          { t: "Sistemas de numeración", u: "U1", d: "Sistemas posicionales, numeral y cantidad, el polinomio y las bases" },
+          { t: "Conversiones y operaciones", u: "U1", d: "Pasar entre bases y sumar o restar en binario, octal y hexadecimal" },
+          { t: "Enteros con signo y complementos", u: "U1", nombre: "Complementos", d: "Complemento a la base y a la base − 1, rango, operaciones y desbordamiento" },
+          { t: "Códigos", u: "U1", d: "BCD natural, XS-3, Aiken y Gray, ASCII y EBCDIC, paridad y Hamming" },
+          { t: "Coma flotante e IEEE 754", u: "U1", nombre: "IEEE 754", d: "Normalización, el formato de simple precisión y cómo representar un número" },
+          { t: "Álgebra de Boole y Karnaugh", u: "U2", nombre: "Boole y Karnaugh", d: "Postulados y teoremas, formas canónicas, mapas de Karnaugh y NAND / NOR" },
+          { t: "Circuitos combinacionales", u: "U2", nombre: "Combinacionales", d: "Codificadores, decodificadores, multiplexores, comparadores, sumadores y paridad" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Teoría y ejercicios, como en el campus",
         temas: {
           titulo: "Temas que entran",
@@ -2959,8 +2955,7 @@ const MATERIAS = {
             { n: 4, nombre: "IEEE 754 · pasos y ejemplos", detalle: "Cómo representar un número paso a paso (9 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u1-ieee-754-pasos-y-ejemplos.pdf" },
             { n: 5, nombre: "Álgebra de Boole", detalle: "Postulados, teoremas, funciones, formas canónicas y compuertas (47 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-algebra-de-boole.pdf" },
             { n: 6, nombre: "Circuitos lógicos combinacionales", detalle: "Karnaugh, codificadores, decodificadores, multiplexores, comparadores, sumadores y paridad (102 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-circuitos-combinacionales.pdf" },
-            { n: 7, nombre: "Banco de preguntas del 1º parcial", detalle: "Las 95 preguntas de la Práctica (cuestionarios del campus y parciales 2020 y 2023) con la respuesta y por qué (34 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/banco-de-preguntas.pdf" },
-            { n: 8, nombre: "Cuestionario de autoevaluación de la cátedra", detalle: "Las preguntas de teoría para preparar el parcial, de las unidades 1 y 2 (2 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/cuestionario-de-autoevaluacion.pdf" },
+            { n: 7, nombre: "Cuestionario de autoevaluación de la cátedra", detalle: "Las preguntas de teoría para preparar el parcial, de las unidades 1 y 2 (2 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/cuestionario-de-autoevaluacion.pdf" },
             { nivel: "profundizar", nombre: "Álgebra de Boole I", detalle: "Operaciones y postulados (10 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-algebra-de-boole-1.pdf" },
             { nivel: "profundizar", nombre: "Álgebra de Boole II", detalle: "Teoremas, funciones y simplificación (19 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-algebra-de-boole-2.pdf" },
             { nivel: "profundizar", nombre: "Cuestionario de la Unidad 2, respondido", nota: "Mis respuestas", detalle: "Las preguntas de combinacionales del cuestionario de la cátedra, con símbolos, tablas y circuitos (5 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/cuestionario-de-autoevaluacion-u2-respondido.pdf" }
@@ -3019,28 +3014,27 @@ const MATERIAS = {
             { bloque: "Circuitos combinacionales", titulo: "Comparadores de 4 bits", url: "https://www.youtube.com/watch?v=XKpOH-o6P4k" }
         ] },
         parciales: { material: [
-            { n: 1, nombre: "1º parcial 1K11 (18/05/2023) resuelto", detalle: "Una calculadora de 12 bits: operaciones, complemento a dos, IEEE 754, Boole, Karnaugh, decodificador, multiplexor, banderas y sumadores (5 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/parciales/1k11-2023-05-18-resuelto.pdf" },
-            { n: 2, nombre: "1º parcial 1K4 (27/09/2023) resuelto", detalle: "Conversiones, operaciones, complemento a uno, IEEE 754, BCD y un decodificador a 7 segmentos para los primos (4 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/parciales/1k4-2023-09-27-resuelto.pdf" }
+            { nombre: "Banco de preguntas del 1º parcial", detalle: "Las 95 preguntas del quiz (cuestionarios del campus y parciales 2020 y 2023) con la respuesta y por qué (34 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/banco-de-preguntas.pdf" },
+            { nombre: "1º parcial 1K11 (18/05/2023) resuelto", detalle: "Una calculadora de 12 bits: operaciones, complemento a dos, IEEE 754, Boole, Karnaugh, decodificador, multiplexor, banderas y sumadores (5 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/parciales/1k11-2023-05-18-resuelto.pdf" },
+            { nombre: "1º parcial 1K4 (27/09/2023) resuelto", detalle: "Conversiones, operaciones, complemento a uno, IEEE 754, BCD y un decodificador a 7 segmentos para los primos (4 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/parciales/1k4-2023-09-27-resuelto.pdf" }
         ], videos: [] }
       },
       {
         id: "p2",
         titulo: "2º Parcial",
         descripcion: "Segunda parte de la Unidad 2 (circuitos secuenciales) y las unidades 3 a 6: memorias, arquitectura del computador, instrucciones y modos de direccionamiento, ensamblador y Debug, buses y entrada/salida. En el campus: preguntas de teoría y ejercicios (flip-flops, contadores, un programa en assembler).",
-        // Pestañas: Temas · Teórico · Práctico · Práctica (el parcial fue en el campus: sus preguntas están en la Práctica)
-        secciones: ["teorico", "practico"],
-        practicaAparte: true,
+        // Pestañas: Temas · Teórico · Práctico · Videos · Parciales (el parcial fue en el campus: sus preguntas están en el quiz)
+        secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/aco-2do-parcial.json",
         quizSecciones: [
-          { t: "Circuitos secuenciales", nombre: "Secuenciales", d: "Latches y flip-flops (RS, JK, D y T), registros y contadores" },
-          { t: "Memorias", d: "Clasificación, RAM y ROM, tiempos, jerarquía y caché" },
-          { t: "Almacenamiento secundario", nombre: "Discos y cintas", d: "Discos rígidos, discos ópticos, SSD y cintas" },
-          { t: "Arquitectura del computador", nombre: "Arquitectura", d: "Von Neumann y Harvard, buses, la CPU, sus registros y el ciclo de instrucción" },
-          { t: "Instrucciones y modos de direccionamiento", nombre: "Instrucciones", d: "Tipos de instrucciones, formato y modos: inmediato, directo, por registro, indirecto, indexado…" },
-          { t: "Ensamblador y Debug", d: "Programas cortos en assembler x86, los comandos de Debug y las interrupciones de software" },
-          { t: "Buses y entrada/salida", nombre: "Buses y E/S", d: "Buses, ancho de banda, métodos de E/S, interrupciones y periféricos" }
+          { t: "Circuitos secuenciales", u: "U2", nombre: "Secuenciales", d: "Latches y flip-flops (RS, JK, D y T), registros y contadores" },
+          { t: "Memorias", u: "U3", d: "Clasificación, RAM y ROM, tiempos, jerarquía y caché" },
+          { t: "Almacenamiento secundario", u: "U3", nombre: "Discos y cintas", d: "Discos rígidos, discos ópticos, SSD y cintas" },
+          { t: "Arquitectura del computador", u: "U4", nombre: "Arquitectura", d: "Von Neumann y Harvard, buses, la CPU, sus registros y el ciclo de instrucción" },
+          { t: "Instrucciones y modos de direccionamiento", u: "U4", nombre: "Instrucciones", d: "Tipos de instrucciones, formato y modos: inmediato, directo, por registro, indirecto, indexado…" },
+          { t: "Ensamblador y Debug", u: "U5", d: "Programas cortos en assembler x86, los comandos de Debug y las interrupciones de software" },
+          { t: "Buses y entrada/salida", u: "U6", nombre: "Buses y E/S", d: "Buses, ancho de banda, métodos de E/S, interrupciones y periféricos" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Teoría y ejercicios, como en el campus",
         temas: {
           titulo: "Temas que entran",
@@ -3078,9 +3072,8 @@ const MATERIAS = {
             { n: 4, nombre: "La microarquitectura", detalle: "Unidad de control, ciclo de instrucción y microprogramación (22 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u4-microarquitectura.pdf" },
             { n: 5, nombre: "El lenguaje ensamblador", detalle: "Ensamblado y enlazado, registros e instrucciones del x86 (46 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u5-lenguaje-ensamblador.pdf" },
             { n: 6, nombre: "Buses y entrada/salida", detalle: "Buses, ancho de banda, métodos de E/S, interrupciones, DMA y periféricos (108 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u6-buses-y-entrada-salida.pdf" },
-            { n: 7, nombre: "Banco de preguntas del 2º parcial", detalle: "Las 159 preguntas de la Práctica (cuestionarios del campus y parciales 2020 y 2023) con la respuesta y por qué (53 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/banco-de-preguntas.pdf" },
-            { n: 8, nombre: "Preguntas de repaso de la cátedra", detalle: "Las 61 preguntas de repaso del 2º parcial, unidad por unidad (2 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/preguntas-de-repaso.pdf" },
-            { n: 9, nombre: "Cuestionario de autoevaluación de la cátedra", detalle: "Las preguntas de teoría para el 2º parcial (4 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/cuestionario-de-autoevaluacion.pdf" },
+            { n: 7, nombre: "Preguntas de repaso de la cátedra", detalle: "Las 61 preguntas de repaso del 2º parcial, unidad por unidad (2 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/preguntas-de-repaso.pdf" },
+            { n: 8, nombre: "Cuestionario de autoevaluación de la cátedra", detalle: "Las preguntas de teoría para el 2º parcial (4 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/cuestionario-de-autoevaluacion.pdf" },
             { nivel: "extra", nombre: "Resumen · Memorias", nota: "Resumen de alumno", detalle: "Las preguntas de repaso de la Unidad 3, respondidas (13 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/resumenes/u3-memorias.pdf" },
             { nivel: "extra", nombre: "Resumen · Arquitecturas", nota: "Resumen de alumno", detalle: "Las preguntas de repaso de la Unidad 4, respondidas (8 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/resumenes/u4-arquitecturas.pdf" },
             { nivel: "extra", nombre: "Resumen · Assembler", nota: "Resumen de alumno", detalle: "Instrucciones, modos de direccionamiento y flip-flops (8 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/resumenes/u5-assembler.pdf" },
@@ -3108,34 +3101,35 @@ const MATERIAS = {
             { bloque: "Circuitos secuenciales", titulo: "Contador síncrono de 3 bits con flip-flops JK", url: "https://www.youtube.com/watch?v=SCPVexWIfiQ" },
             { bloque: "Assembler", titulo: "Assembler, parte 1", url: "https://www.youtube.com/watch?v=g0y3J8L0JXE" },
             { bloque: "Assembler", titulo: "Assembler, parte 2", url: "https://www.youtube.com/watch?v=cgoXhkIiMjU" }
-        ] }
+        ] },
+        parciales: { material: [
+            { nombre: "Banco de preguntas del 2º parcial", detalle: "Las 159 preguntas del quiz (cuestionarios del campus y parciales 2020 y 2023) con la respuesta y por qué (53 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/banco-de-preguntas.pdf" }
+        ], videos: [] }
       },
       {
         id: "final",
         titulo: "Final",
         descripcion: "Entra toda la materia. Se rinde en el campus, con una parte práctica (ejercicios como los de los parciales: conversiones, códigos, Karnaugh, circuitos) y una teórica, de preguntas sobre todas las unidades.",
-        // Pestañas: Temas · Material · Práctica (los dos quiz juntos)
-        secciones: ["teorico"],
+        // Pestañas: Temas · Material · Parciales (el quiz con las preguntas de los dos parciales y los dos bancos)
+        secciones: ["teorico", "parciales"],
         nombres: { teorico: "Material" },
-        practicaAparte: true,
         quiz: "quiz/aco-final.json",
         quizSecciones: [
-          { t: "Sistemas de numeración", nombre: "Numeración", d: "Sistemas posicionales, el polinomio y las bases" },
-          { t: "Conversiones y operaciones", nombre: "Conversiones", d: "Pasar entre bases y operar" },
-          { t: "Enteros con signo y complementos", nombre: "Complementos", d: "Complemento a la base y a la base − 1, rango y desbordamiento" },
-          { t: "Códigos", d: "BCD, XS-3, Aiken, Gray, ASCII, paridad y Hamming" },
-          { t: "Coma flotante e IEEE 754", nombre: "IEEE 754", d: "Normalización y simple precisión" },
-          { t: "Álgebra de Boole y Karnaugh", nombre: "Boole y Karnaugh", d: "Teoremas, formas canónicas, Karnaugh, NAND y NOR" },
-          { t: "Circuitos combinacionales", nombre: "Combinacionales", d: "Codificadores, multiplexores, comparadores, sumadores" },
-          { t: "Circuitos secuenciales", nombre: "Secuenciales", d: "Flip-flops, registros y contadores" },
-          { t: "Memorias", d: "RAM, ROM, tiempos, jerarquía y caché" },
-          { t: "Almacenamiento secundario", nombre: "Discos y cintas", d: "Discos rígidos, ópticos, SSD y cintas" },
-          { t: "Arquitectura del computador", nombre: "Arquitectura", d: "Von Neumann, Harvard, la CPU y el ciclo de instrucción" },
-          { t: "Instrucciones y modos de direccionamiento", nombre: "Instrucciones", d: "Tipos de instrucciones y modos de direccionamiento" },
-          { t: "Ensamblador y Debug", d: "Assembler x86, Debug e interrupciones de software" },
-          { t: "Buses y entrada/salida", nombre: "Buses y E/S", d: "Buses, métodos de E/S, interrupciones y periféricos" }
+          { t: "Sistemas de numeración", u: "U1", nombre: "Numeración", d: "Sistemas posicionales, el polinomio y las bases" },
+          { t: "Conversiones y operaciones", u: "U1", nombre: "Conversiones", d: "Pasar entre bases y operar" },
+          { t: "Enteros con signo y complementos", u: "U1", nombre: "Complementos", d: "Complemento a la base y a la base − 1, rango y desbordamiento" },
+          { t: "Códigos", u: "U1", d: "BCD, XS-3, Aiken, Gray, ASCII, paridad y Hamming" },
+          { t: "Coma flotante e IEEE 754", u: "U1", nombre: "IEEE 754", d: "Normalización y simple precisión" },
+          { t: "Álgebra de Boole y Karnaugh", u: "U2", nombre: "Boole y Karnaugh", d: "Teoremas, formas canónicas, Karnaugh, NAND y NOR" },
+          { t: "Circuitos combinacionales", u: "U2", nombre: "Combinacionales", d: "Codificadores, multiplexores, comparadores, sumadores" },
+          { t: "Circuitos secuenciales", u: "U2", nombre: "Secuenciales", d: "Flip-flops, registros y contadores" },
+          { t: "Memorias", u: "U3", d: "RAM, ROM, tiempos, jerarquía y caché" },
+          { t: "Almacenamiento secundario", u: "U3", nombre: "Discos y cintas", d: "Discos rígidos, ópticos, SSD y cintas" },
+          { t: "Arquitectura del computador", u: "U4", nombre: "Arquitectura", d: "Von Neumann, Harvard, la CPU y el ciclo de instrucción" },
+          { t: "Instrucciones y modos de direccionamiento", u: "U4", nombre: "Instrucciones", d: "Tipos de instrucciones y modos de direccionamiento" },
+          { t: "Ensamblador y Debug", u: "U5", d: "Assembler x86, Debug e interrupciones de software" },
+          { t: "Buses y entrada/salida", u: "U6", nombre: "Buses y E/S", d: "Buses, métodos de E/S, interrupciones y periféricos" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Las preguntas de los dos parciales juntas",
         temas: {
           titulo: "Temas que entran",
@@ -3154,9 +3148,11 @@ const MATERIAS = {
             { n: 1, nombre: "Resumen para el final", nota: "Resumen de alumno", detalle: "Toda la materia en pocas hojas: definiciones, circuitos, memorias, arquitectura y Debug (28 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/resumen-final.pdf" },
             { n: 2, nombre: "Resumen de toda la materia", nota: "Resumen de alumno", detalle: "Unidad por unidad, con índice (78 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/resumen-de-toda-la-materia.pdf" },
             { n: 3, nombre: "Resumen por unidades", nota: "Resumen de alumno", detalle: "De sistemas numéricos a entrada/salida (47 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/resumen-completo.pdf" },
-            { n: 4, nombre: "Apunte teórico extraoficial", nota: "Apunte de alumno (2020)", detalle: "Las clases de teoría pasadas a texto, de toda la materia (103 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/apunte-teorico-extraoficial.pdf" },
-            { n: 5, nombre: "Banco de preguntas del 1º parcial", detalle: "95 preguntas con la respuesta y por qué (34 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/banco-de-preguntas.pdf" },
-            { n: 6, nombre: "Banco de preguntas del 2º parcial", detalle: "159 preguntas con la respuesta y por qué (53 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/banco-de-preguntas.pdf" }
+            { n: 4, nombre: "Apunte teórico extraoficial", nota: "Apunte de alumno (2020)", detalle: "Las clases de teoría pasadas a texto, de toda la materia (103 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/apunte-teorico-extraoficial.pdf" }
+        ], videos: [] },
+        parciales: { material: [
+            { nombre: "Banco de preguntas del 1º parcial", detalle: "95 preguntas con la respuesta y por qué (34 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/banco-de-preguntas.pdf" },
+            { nombre: "Banco de preguntas del 2º parcial", detalle: "159 preguntas con la respuesta y por qué (53 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/banco-de-preguntas.pdf" }
         ], videos: [] }
       }
     ]
@@ -3176,10 +3172,9 @@ const MATERIAS = {
         id: "p1",
         titulo: "1º Parcial",
         descripcion: "Unidad 1: Teoría General de Sistemas. Teoría y un caso práctico: una organización vista como sistema (objetivo, ambiente, recursos, entradas, alcances y salidas).",
-        // Pestañas: Temas · Material · Práctica · Parciales
+        // Pestañas: Temas · Material · Parciales (con el quiz arriba)
         secciones: ["teorico", "parciales"],
         nombres: { teorico: "Material" },
-        practicaAparte: true,
         quiz: "quiz/spn-1er-parcial.json",
         quizSecciones: [
           { t: "Teoría General de Sistemas", nombre: "La TGS", d: "Bertalanffy, isomorfismo, aplicaciones, entropía, sistemas abiertos y cerrados" },
@@ -3187,7 +3182,6 @@ const MATERIAS = {
           { t: "Clasificación y propiedades", d: "Abiertos o cerrados, concretos o abstractos… Sinergia, eficiencia, adaptabilidad" },
           { t: "Caso SEMYBAL", nombre: "El caso del parcial", d: "El caso SEMYBAL del recuperatorio 2023: ¿ambiente, recurso, entrada, alcance o salida?" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Teoría y caso, como viene en el parcial",
         temas: {
           titulo: "Temas que entran",
@@ -3213,10 +3207,9 @@ const MATERIAS = {
         id: "p2",
         titulo: "2º Parcial",
         descripcion: "Unidades 2 y 3: la organización, los procesos y los sistemas de información. Teoría y un caso: mapa de procesos, diagrama de estructura básica, diagrama de secuencia de actividades y el sistema de información del proceso.",
-        // Pestañas: Temas · Material · Práctica · Parciales
+        // Pestañas: Temas · Material · Parciales (con el quiz arriba)
         secciones: ["teorico", "parciales"],
         nombres: { teorico: "Material" },
-        practicaAparte: true,
         quiz: "quiz/spn-2do-parcial.json",
         quizSecciones: [
           { t: "Organización y autoridad", d: "Administración, principios de la organización formal, autoridad de línea, staff y funcional, organigramas" },
@@ -3225,7 +3218,6 @@ const MATERIAS = {
           { t: "Sistemas de información", d: "Dato e información, características, alcances, tipos de SI (TPS, MIS, DSS, expertos)" },
           { t: "Caso Todo Casa", nombre: "El caso del parcial", d: "Las preguntas del campus sobre el caso del recuperatorio 2023, con su clave" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Teoría y caso, como viene en el parcial",
         temas: {
           titulo: "Temas que entran",
@@ -4350,7 +4342,6 @@ const MATERIAS = {
           { t: "Sinónimos", d: "Otra palabra en inglés que diga lo mismo" },
           { t: "Referencia contextual", nombre: "Referentes", d: "A qué se refiere IT, THEY, WHICH… en la oración" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Un poco de cada cosa, como viene en el parcial",
         temas: {
           titulo: "Temas que entran",
@@ -4409,7 +4400,6 @@ const MATERIAS = {
           { t: "Funciones comunicativas", d: "¿Definición, descripción o clasificación?" },
           { t: "Completar (cloze)", nombre: "Cloze", d: "Completar con la palabra que falta, como en la prueba" }
         ],
-        quizNombre: "Todo mezclado",
         quizDetalle: "Un poco de cada cosa, como viene en la prueba",
         temas: {
           titulo: "Temas que entran",
@@ -7292,15 +7282,15 @@ function parcialBox(m, p){
   const temas = (p.practicaTemas || []).filter(t => t.grupo === "parcial");
   const hs = [...herramientasParte(p), ...(p.herramientasParcial || []), ...temas.flatMap(t => t.herramientas || [])].filter((h, i, xs) => HERRAMIENTAS[h] && (p.herramientas || []).includes(h) && xs.indexOf(h) === i);
   if(!p.quiz && !hs.length && !p.practicaParcial) return "";
-  // Con quizSecciones, cada sección del quiz tiene su tarjeta para practicar solo eso
-  const porSec = p.quiz && p.quizSecciones || [];
+  // El quiz es una sola tarjeta: el tema (si tiene quizSecciones) y la cantidad se eligen adentro, al empezar
+  const porTema = p.quiz && (p.quizSecciones || []).length > 1;
+  const detQuiz = (p.quizDetalle || "Preguntas de parciales, con la corrección al instante") + (porTema ? ". Por tema o todo mezclado" : "");
   return `
     <div class="practica">
-      <span class="pr-t">${porSec.length && !hs.length && !p.practicaParcial ? "¿Qué querés practicar?" : "Herramientas para practicar"}</span>
+      <span class="pr-t">${hs.length || p.practicaParcial ? "Herramientas para practicar" : "Para practicar"}</span>
       ${hs.map(h => `<span class="pr-btn" data-go="m${m.n}/${p.id}/h/${h}">${ICON_TOOL}<span><b>${esc(HERRAMIENTAS[h].titulo)}</b><small>${esc(HERRAMIENTAS[h].corto)}</small></span></span>`).join("")}
       ${p.practicaParcial ? `<span class="pr-btn" data-go="m${m.n}/${p.id}/pp">${ICON_CODIGO}<span><b>${esc((p.practicaParcialTarjeta || {}).titulo || "El parcial por partes")}</b><small>${esc((p.practicaParcialTarjeta || {}).detalle || "Cada parte del parcial con ejemplos de todos los parciales y simulacros")}</small></span></span>` : ""}
-      ${porSec.map(x => `<span class="pr-btn" data-go="m${m.n}/${p.id}/quiz/${slugQz(x.t)}">${ICON_LAPIZ}<span><b>${esc(x.nombre || x.t)}</b><small>${esc(x.d || "")}</small></span></span>`).join("")}
-      ${p.quiz ? `<span class="pr-btn" data-go="m${m.n}/${p.id}/quiz">${porSec.length ? ICON_LAPIZ : ICON_QUIZ}<span><b>${esc(p.quizNombre || "Quiz")}</b><small>${esc(p.quizDetalle || "Preguntas de parciales, con la corrección al instante")}</small></span></span>` : ""}
+      ${p.quiz ? `<span class="pr-btn" data-go="m${m.n}/${p.id}/quiz">${ICON_QUIZ}<span><b>${esc(p.quizNombre || "Quiz")}</b><small>${esc(detQuiz)}</small></span></span>` : ""}
     </div>`;
 }
 /* Pestaña Práctica de una parte sin práctica propia: las herramientas para practicar */
@@ -9666,16 +9656,31 @@ function quizElegidas(){
   });
   return out;
 }
+/* Los temas para elegir al empezar: las secciones del JSON, con el nombre corto, la unidad (u) y la descripción de quizSecciones */
+function quizTemas(){
+  const cuenta = s => s.preguntas.filter(q => !(qz.soloReales && q.practica)).length;
+  return qz.d.secciones.map((s, i) => {
+    const t = (qz.p.quizSecciones || []).find(x => x.t === s.titulo) || {};
+    return { i, nom: t.nombre || s.titulo, u: t.u || "", d: t.d || s.descripcion || "", n: cuenta(s) };
+  });
+}
 function quizInicio(){
   const d = qz.d, n = quizElegidas().length, van = qz.cant ? Math.min(qz.cant, n) : n;
   const hayPractica = d.secciones.some(s => s.preguntas.some(q => q.practica));
-  const solo = qz.solo != null ? d.secciones[qz.solo] : null, tarj = solo && (qz.p.quizSecciones || []).find(x => x.t === solo.titulo);
+  const temas = d.secciones.length > 1 ? quizTemas() : [], total = temas.reduce((a, t) => a + t.n, 0);
+  const elegido = temas.find(t => t.i === qz.solo);
+  const cants = [5, 10, 15, 20, 25, 0].filter(c => c < n);
   $("#quiz").innerHTML = `
-    ${solo ? `<div class="qz-solo"><b>${esc(tarj && tarj.nombre || solo.titulo)}</b><span class="qz-tip">${n} ejercicio${n === 1 ? "" : "s"}</span><span class="qz-volver" data-go="${quizVuelta(qz.m, qz.p)}">‹ Practicar otra cosa</span></div>` : ""}
     <p class="lead">${esc(d.descripcion)}</p>
     <div class="qz-ini">
+      ${temas.length ? `<div class="qz-lbl">¿Qué querés practicar?</div>
+      <div class="qz-temas">
+        <button class="qz-tema${qz.solo == null ? " on" : ""}" data-qsec=""><b>Todo mezclado</b><small>${total} preguntas</small></button>
+        ${temas.map(t => `<button class="qz-tema${qz.solo === t.i ? " on" : ""}" data-qsec="${t.i}" title="${esc(t.d)}">${t.u ? `<i>${esc(t.u)}</i>` : ""}<b>${esc(t.nom)}</b><small>${t.n} pregunta${t.n === 1 ? "" : "s"}</small></button>`).join("")}
+      </div>
+      ${elegido && elegido.d ? `<p class="qz-tema-d">${esc(elegido.d)}</p>` : ""}` : ""}
       <div class="qz-lbl">¿Cuántas preguntas?</div>
-      <div class="qz-cant">${[5, 10, 15, 20, 25, 0].filter(c => c < n).map(c => `<button class="qz-c${qz.cant === c ? " on" : ""}" data-qcant="${c}">${c || `Todas (${n})`}</button>`).join("")}</div>
+      <div class="qz-cant">${cants.map(c => `<button class="qz-c${qz.cant === c || (!c && qz.cant >= n) ? " on" : ""}" data-qcant="${c}">${c || `Todas (${n})`}</button>`).join("")}</div>
       ${hayPractica ? `<label class="qz-chk"><input type="checkbox" data-qreal${qz.soloReales ? " checked" : ""}> Solo las que salieron en parciales</label>` : ""}
       <div><button class="qz-btn primario" data-qempezar${n ? "" : " disabled"}>${n ? `Empezar · ${van} pregunta${van === 1 ? "" : "s"}` : "No hay preguntas"}</button></div>
     </div>`;
@@ -9892,20 +9897,25 @@ function quizFin(){
         ${qz.erradas.length ? `<button class="qz-btn primario" data-qrepasar>Repasar las que erré (${qz.erradas.length})</button>` : ""}
         ${pas ? `<button class="qz-btn${qz.erradas.length ? "" : " primario"}" data-qpasadas>Hacer las que pasé (${pas})</button>` : ""}
         ${qz.cant && quizElegidas().length > qz.cant ? `<button class="qz-btn${qz.erradas.length || pas ? "" : " primario"}" data-qmas>Otras ${qz.cant}</button>` : ""}
-        ${qz.solo != null ? `<button class="qz-btn" data-go="${quizVuelta(qz.m, qz.p)}">Practicar otra cosa</button>` : `<button class="qz-btn" data-qotra>Elegir otros temas</button>
-        <button class="qz-btn" data-go="m${qz.m.n}/${qz.p.id}">Volver al parcial</button>`}
+        <button class="qz-btn" data-qotra>${qz.d.secciones.length > 1 ? "Elegir otro tema" : "Volver a empezar"}</button>
+        <button class="qz-btn" data-go="${quizVuelta(qz.m, qz.p)}">Volver al parcial</button>
       </div>
     </div>`;
 }
 function clicQuiz(e){
   const t = e.target;
-  const el = t.closest("[data-qcant],[data-qempezar],[data-qmas],[data-qop],[data-qresp],[data-qver],[data-qsig],[data-qauto],[data-qsalir],[data-qrepasar],[data-qotra],[data-qh],[data-qf],[data-qvaciar],[data-qlamp],[data-qpasar],[data-qpasadas],[data-qcorr],[data-qvale],[data-qsol]");
+  const el = t.closest("[data-qcant],[data-qsec],[data-qempezar],[data-qmas],[data-qop],[data-qresp],[data-qver],[data-qsig],[data-qauto],[data-qsalir],[data-qrepasar],[data-qotra],[data-qh],[data-qf],[data-qvaciar],[data-qlamp],[data-qpasar],[data-qpasadas],[data-qcorr],[data-qvale],[data-qsol]");
   if(!el) return false;
   const ds = el.dataset;
   if("qlamp" in ds){ const p = $("#qzGlosa"), abrir = p.hidden; p.hidden = !abrir; el.setAttribute("aria-expanded", abrir); }
   else if("qpasar" in ds && !qz.hecho){ qz.pasadas.push(qz.cola[qz.i]); quizSiguiente(); }
   else if("qpasadas" in ds) quizEmpezar([...qz.pasadas], 0);
   else if("qcant" in ds){ qz.cant = +ds.qcant; quizInicio(); }
+  else if("qsec" in ds){
+    qz.solo = ds.qsec === "" ? null : +ds.qsec;
+    qz.secs = new Set(qz.solo == null ? qz.d.secciones.map((_, i) => i) : [qz.solo]);
+    quizInicio();
+  }
   else if("qempezar" in ds || "qmas" in ds) quizEmpezar(quizElegidas());
   else if("qop" in ds && !qz.hecho){
     const { q } = qz.cola[qz.i], k = +ds.qop;
