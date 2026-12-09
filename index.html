@@ -428,6 +428,11 @@
   .quiz pre{background:#1f1e1d;color:#ece9e1;border-radius:10px;padding:12px 14px;font-size:.8rem;line-height:1.5;overflow-x:auto;margin:12px 0;white-space:pre}
   .quiz pre code{background:none;padding:0}
   .qz-img{max-width:100%;max-height:340px;display:block;margin:14px auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+  /* Tablas chicas dentro del enunciado (línea de tiempo de un flip-flop, mapa de Karnaugh): con scroll propio en el celular */
+  .qz-tabla{overflow-x:auto;margin:10px 0 4px}
+  .qz-tabla table{border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}
+  .qz-tabla th,.qz-tabla td{border:1px solid var(--line2);padding:3px 9px;text-align:center}
+  .qz-tabla th{background:var(--hover);font-weight:600}
   .qz-ayuda{font-size:.8rem;color:var(--muted);margin:14px 0 6px}
   .qz-ops{display:flex;flex-direction:column;gap:8px}
   .qz-op{display:flex;gap:12px;align-items:flex-start;text-align:left;font:inherit;font-size:.95rem;line-height:1.45;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
@@ -2897,6 +2902,241 @@ const MATERIAS = {
           ],
           videos: []
         }
+      }
+    ]
+  },
+  // Arquitectura de Computadoras (1º año, 2º cuatrimestre): 1º Parcial (Unidad 1 y combinacionales), 2º Parcial (secuenciales y
+  // unidades 3 a 6) y Final. Archivos en material/arquitectura-de-computadoras/{p1,p2,final}/, sin metadatos (se borraron un mail
+  // y el nombre de otro alumno). Los quiz y los bancos en PDF salen de herramientas/quiz/aco.py; los 1º parciales 2023 resueltos, de
+  // herramientas/quiz/aco_parciales_2023.py. Las revisiones y capturas del campus no se publican: sus preguntas están en la Práctica.
+  // Los videos los pasa el dueño más adelante.
+  7: {
+    comisiones: [
+      { comision: "1K13", profesor: "Félix Domingo Piozzi", rol: "Teórico", examen: "En el campus: preguntas y ejercicios", comentario: "No explica mal, pero te dormís. Es muy permisivo y da muchas oportunidades: aprobás si querés." },
+      { comision: "1K13", profesor: "Luis Oliva Sevilla" },
+      { comision: "1K13", profesor: "Norma Luz Mascietti" }
+    ],
+    parciales: [
+      {
+        id: "p1",
+        titulo: "1º Parcial",
+        descripcion: "Unidad 1 (sistemas numéricos, complementos, códigos e IEEE 754) y la primera parte de la Unidad 2 (álgebra de Boole, Karnaugh y circuitos combinacionales). Viene con preguntas de teoría y ejercicios: conversiones, operaciones, códigos BCD, IEEE 754, Karnaugh y un circuito.",
+        practicaAparte: true,
+        quiz: "quiz/aco-1er-parcial.json",
+        quizSecciones: [
+          { t: "Sistemas de numeración", d: "Sistemas posicionales, numeral y cantidad, el polinomio y las bases" },
+          { t: "Conversiones y operaciones", d: "Pasar entre bases y sumar o restar en binario, octal y hexadecimal" },
+          { t: "Enteros con signo y complementos", nombre: "Complementos", d: "Complemento a la base y a la base − 1, rango, operaciones y desbordamiento" },
+          { t: "Códigos", d: "BCD natural, XS-3, Aiken y Gray, ASCII y EBCDIC, paridad y Hamming" },
+          { t: "Coma flotante e IEEE 754", nombre: "IEEE 754", d: "Normalización, el formato de simple precisión y cómo representar un número" },
+          { t: "Álgebra de Boole y Karnaugh", nombre: "Boole y Karnaugh", d: "Postulados y teoremas, formas canónicas, mapas de Karnaugh y NAND / NOR" },
+          { t: "Circuitos combinacionales", nombre: "Combinacionales", d: "Codificadores, decodificadores, multiplexores, comparadores, sumadores y paridad" }
+        ],
+        quizNombre: "Todo mezclado",
+        quizDetalle: "Teoría y ejercicios, como en el campus",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 1 · Sistemas numéricos", contenidos: [
+              "Sistemas numéricos de distintas bases. El binario y su conveniencia tecnológica. Concepto de palabra. Octal y hexadecimal. El polinomio representativo de enteros y fracciones.",
+              "Conversiones: de otra base a decimal (polinomio), de decimal a otra base (divisiones sucesivas para la parte entera, multiplicaciones sucesivas para la fracción) y el pasaje directo entre las bases 2, 8 y 16.",
+              "Suma y resta en binario, octal y hexadecimal.",
+              "Enteros con signo: signo y magnitud, complemento a la base (a dos) y a la base − 1 (a uno). Rango, operaciones y desbordamiento.",
+              "Códigos: BCD natural, exceso de tres, Aiken y Gray; ASCII, ASCII ampliado y EBCDIC; detección y corrección de errores: paridad simple y código de Hamming.",
+              "Coma fija y coma flotante: normalización y el estándar IEEE 754 de simple y doble precisión."
+            ] },
+            { titulo: "Unidad 2 · Álgebra de Boole y circuitos combinacionales", contenidos: [
+              "Compuertas AND, OR, NOT, NAND, NOR y XOR. Postulados y teoremas del álgebra de Boole.",
+              "Formas canónicas: suma de productos (minitérminos) y producto de sumas (maxitérminos). Simplificación algebraica y por mapas de Karnaugh, con indiferentes. Implementación NAND-NAND y NOR-NOR.",
+              "Circuitos combinacionales: codificadores (con y sin prioridad), decodificadores (y BCD a 7 segmentos), multiplexores, demultiplexores, comparadores, sumadores y restadores, generadores y detectores de paridad."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Sistemas de numeración · filminas de la teoría", detalle: "Bases, conversiones, operaciones, complementos, códigos y coma flotante (116 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u1-sistemas-de-numeracion-presentacion.pdf" },
+            { n: 2, nombre: "Sistemas numéricos · apunte teórico", detalle: "Definiciones, sistemas posicionales, conversiones, complementos y operaciones (31 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u1-sistemas-numericos-apunte.pdf" },
+            { n: 3, nombre: "Estándar IEEE 754", detalle: "Simple y doble precisión, con ejemplos y los casos especiales (6 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u1-ieee-754.pdf" },
+            { n: 4, nombre: "IEEE 754 · pasos y ejemplos", detalle: "Cómo representar un número paso a paso (9 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u1-ieee-754-pasos-y-ejemplos.pdf" },
+            { n: 5, nombre: "Álgebra de Boole", detalle: "Postulados, teoremas, funciones, formas canónicas y compuertas (47 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-algebra-de-boole.pdf" },
+            { n: 6, nombre: "Circuitos lógicos combinacionales", detalle: "Karnaugh, codificadores, decodificadores, multiplexores, comparadores, sumadores y paridad (102 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-circuitos-combinacionales.pdf" },
+            { n: 7, nombre: "Banco de preguntas del 1º parcial", detalle: "Las 95 preguntas de la Práctica (cuestionarios del campus y parciales 2020 y 2023) con la respuesta y por qué (34 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/banco-de-preguntas.pdf" },
+            { n: 8, nombre: "Cuestionario de autoevaluación de la cátedra", detalle: "Las preguntas de teoría para preparar el parcial, de las unidades 1 y 2 (2 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/cuestionario-de-autoevaluacion.pdf" },
+            { nivel: "profundizar", nombre: "Álgebra de Boole I", detalle: "Operaciones y postulados (10 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-algebra-de-boole-1.pdf" },
+            { nivel: "profundizar", nombre: "Álgebra de Boole II", detalle: "Teoremas, funciones y simplificación (19 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/u2-algebra-de-boole-2.pdf" },
+            { nivel: "profundizar", nombre: "Cuestionario de la Unidad 2, respondido", nota: "Mis respuestas", detalle: "Las preguntas de combinacionales del cuestionario de la cátedra, con símbolos, tablas y circuitos (5 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/cuestionario-de-autoevaluacion-u2-respondido.pdf" }
+        ], videos: [] },
+        practico: { material: [
+            {
+              nivel: "esencial",
+              grupo: "Guías de ejercicios de la cátedra",
+              descripcion: "Los ejercicios de cada tema, con soluciones.",
+              archivos: [
+                { n: 1, nombre: "Sistemas numéricos", detalle: "Conversiones, operaciones y complementos, con las soluciones (21 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/u1-guia-sistemas-numericos.pdf" },
+                { n: 2, nombre: "Coma flotante", detalle: "Normalización e IEEE 754, con las soluciones (9 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/u1-guia-coma-flotante.pdf" },
+                { n: 3, nombre: "Álgebra de Boole", detalle: "Apunte y ejercicios: teoremas, simplificación y Karnaugh (19 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/u2-guia-algebra-de-boole.pdf" },
+                { n: 4, nombre: "Sistemas combinacionales", detalle: "Diseño de combinacionales: codificadores, decodificadores, multiplexores, sumadores (26 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/u2-guia-circuitos-combinacionales.pdf" }
+              ]
+            },
+            {
+              nivel: "profundizar",
+              grupo: "Clases del práctico",
+              descripcion: "Las filminas de las clases de la Unidad 1.",
+              archivos: [
+                { nombre: "Sistemas de numeración · filminas del práctico", detalle: "Unidad 1, parte 1: los temas y los ejercicios modelo (26 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/u1-filminas-sistemas-de-numeracion.pdf" },
+                { nombre: "Sistemas de numeración (clase 1)", detalle: "Bases, conversiones y operaciones (31 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/clases/u1-sistemas-de-numeracion.pdf" },
+                { nombre: "Complemento a la base y códigos", detalle: "Complementos y códigos BCD, Gray y alfanuméricos (26 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/clases/u1-complemento-y-codigos.pdf" },
+                { nombre: "Punto flotante (clase 3)", detalle: "Palabra, coma fija y coma flotante (16 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/clases/u1-punto-flotante.pdf" },
+                { nombre: "TP · Formato de coma fija", detalle: "Rango y precisión en coma fija (1 pág.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/tp1-coma-fija.pdf" }
+              ]
+            },
+            {
+              nivel: "profundizar",
+              grupo: "Mis apuntes, a mano",
+              descripcion: "Teoría y ejercicios resueltos, pasados en limpio.",
+              archivos: [
+                { nombre: "Unidad 1 · Teoría", detalle: "Sistemas de numeración, complementos, códigos e IEEE 754 (20 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/apuntes/u1-teoria.pdf" },
+                { nombre: "Unidad 1 · Ejercicios resueltos", detalle: "Conversiones, operaciones y complementos (16 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/apuntes/u1-ejercicios.pdf" },
+                { nombre: "Unidad 2 · Álgebra de Boole y combinacionales", detalle: "Teoremas, formas canónicas, Karnaugh y cada circuito con su tabla (25 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/apuntes/u2-algebra-de-boole.pdf" },
+                { nombre: "Unidad 2 · Ejercicios resueltos", detalle: "Simplificación algebraica y por Karnaugh (7 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/practico/apuntes/u2-ejercicios.pdf" }
+              ]
+            }
+        ], videos: [] },
+        parciales: { material: [
+            { n: 1, nombre: "1º parcial 1K11 (18/05/2023) resuelto", detalle: "Una calculadora de 12 bits: operaciones, complemento a dos, IEEE 754, Boole, Karnaugh, decodificador, multiplexor, banderas y sumadores (5 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/parciales/1k11-2023-05-18-resuelto.pdf" },
+            { n: 2, nombre: "1º parcial 1K4 (27/09/2023) resuelto", detalle: "Conversiones, operaciones, complemento a uno, IEEE 754, BCD y un decodificador a 7 segmentos para los primos (4 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/parciales/1k4-2023-09-27-resuelto.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "p2",
+        titulo: "2º Parcial",
+        descripcion: "Segunda parte de la Unidad 2 (circuitos secuenciales) y las unidades 3 a 6: memorias, arquitectura del computador, instrucciones y modos de direccionamiento, ensamblador y Debug, buses y entrada/salida. En el campus: preguntas de teoría y ejercicios (flip-flops, contadores, un programa en assembler).",
+        // Pestañas: Temas · Teórico · Práctico · Práctica (el parcial fue en el campus: sus preguntas están en la Práctica)
+        secciones: ["teorico", "practico"],
+        practicaAparte: true,
+        quiz: "quiz/aco-2do-parcial.json",
+        quizSecciones: [
+          { t: "Circuitos secuenciales", nombre: "Secuenciales", d: "Latches y flip-flops (RS, JK, D y T), registros y contadores" },
+          { t: "Memorias", d: "Clasificación, RAM y ROM, tiempos, jerarquía y caché" },
+          { t: "Almacenamiento secundario", nombre: "Discos y cintas", d: "Discos rígidos, discos ópticos, SSD y cintas" },
+          { t: "Arquitectura del computador", nombre: "Arquitectura", d: "Von Neumann y Harvard, buses, la CPU, sus registros y el ciclo de instrucción" },
+          { t: "Instrucciones y modos de direccionamiento", nombre: "Instrucciones", d: "Tipos de instrucciones, formato y modos: inmediato, directo, por registro, indirecto, indexado…" },
+          { t: "Ensamblador y Debug", d: "Programas cortos en assembler x86, los comandos de Debug y las interrupciones de software" },
+          { t: "Buses y entrada/salida", nombre: "Buses y E/S", d: "Buses, ancho de banda, métodos de E/S, interrupciones y periféricos" }
+        ],
+        quizNombre: "Todo mezclado",
+        quizDetalle: "Teoría y ejercicios, como en el campus",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 2 · Circuitos secuenciales", contenidos: [
+              "Síncronos y asíncronos. Biestables o flip-flops RS, JK, D y T (latch y flip-flop; entradas asíncronas preset y clear). Tablas de estado y diagramas de estado.",
+              "Registros y registros de desplazamiento (entrada y salida en serie o en paralelo). Contadores síncronos y asíncronos, de módulo completo e incompleto."
+            ] },
+            { titulo: "Unidad 3 · Memorias", contenidos: [
+              "Clasificación de las memorias. Unidad base. Direccionamiento y señales de control (CS, RD, WR, OE). Bus de direcciones y de datos. Tiempo de acceso y de ciclo.",
+              "RAM estática y dinámica. Memoria caché (niveles L1, L2 y L3, principios de localidad). Memorias DDR.",
+              "Memorias no volátiles: ROM, PROM, EPROM, EEPROM y flash (NAND y NOR).",
+              "Almacenamiento secundario: discos rígidos (platos, pistas, sectores, cilindros, tiempos), discos ópticos, SSD y cintas. Jerarquía de memorias."
+            ] },
+            { titulo: "Unidad 4 · Arquitectura del computador", contenidos: [
+              "Arquitectura Von Neumann: CPU, memoria y E/S, programa almacenado. Arquitectura Harvard y sus ventajas.",
+              "La CPU: registros (contador de programa, punteros, de propósito general), unidad de control y unidad aritmético-lógica. Ciclo de búsqueda y ejecución; microcódigo.",
+              "Instrucciones: código de operación y operandos. Modos de direccionamiento. Cola de ejecución de cinco etapas. CISC y RISC."
+            ] },
+            { titulo: "Unidad 5 · El lenguaje ensamblador", contenidos: [
+              "Modos de direccionamiento en el bajo nivel. Ensamblado, enlazado (linkeado) y carga en memoria. Estructura de un programa.",
+              "El ensamblador x86: registros, instrucciones, la pila y las interrupciones de software. Programas con Debug."
+            ] },
+            { titulo: "Unidad 6 · Buses y entrada/salida", contenidos: [
+              "Buses: clasificación (paralelos y seriales, síncronos y asíncronos), ancho de banda y jerarquía de buses.",
+              "Interfaces y controladores de E/S. Métodos: E/S programada (consulta), interrupciones (controlador i8259) y acceso directo a memoria. E/S mapeada en memoria y aislada.",
+              "Periféricos: monitores, teclado, ratón, impresoras de impacto, de chorro de tinta y láser."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Circuitos secuenciales", detalle: "Flip-flops, registros, registros de desplazamiento y contadores (71 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u2-circuitos-secuenciales.pdf" },
+            { n: 2, nombre: "Memorias", detalle: "Clasificación, RAM y ROM, caché, discos, ópticos, SSD y jerarquía (100 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u3-memorias.pdf" },
+            { n: 3, nombre: "Arquitectura del computador", detalle: "Von Neumann, la CPU, sus registros, instrucciones y modos de direccionamiento (49 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u4-arquitectura-del-computador.pdf" },
+            { n: 4, nombre: "La microarquitectura", detalle: "Unidad de control, ciclo de instrucción y microprogramación (22 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u4-microarquitectura.pdf" },
+            { n: 5, nombre: "El lenguaje ensamblador", detalle: "Ensamblado y enlazado, registros e instrucciones del x86 (46 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u5-lenguaje-ensamblador.pdf" },
+            { n: 6, nombre: "Buses y entrada/salida", detalle: "Buses, ancho de banda, métodos de E/S, interrupciones, DMA y periféricos (108 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/u6-buses-y-entrada-salida.pdf" },
+            { n: 7, nombre: "Banco de preguntas del 2º parcial", detalle: "Las 159 preguntas de la Práctica (cuestionarios del campus y parciales 2020 y 2023) con la respuesta y por qué (53 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/banco-de-preguntas.pdf" },
+            { n: 8, nombre: "Preguntas de repaso de la cátedra", detalle: "Las 61 preguntas de repaso del 2º parcial, unidad por unidad (2 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/preguntas-de-repaso.pdf" },
+            { n: 9, nombre: "Cuestionario de autoevaluación de la cátedra", detalle: "Las preguntas de teoría para el 2º parcial (4 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/cuestionario-de-autoevaluacion.pdf" },
+            { nivel: "extra", nombre: "Resumen · Memorias", nota: "Resumen de alumno", detalle: "Las preguntas de repaso de la Unidad 3, respondidas (13 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/resumenes/u3-memorias.pdf" },
+            { nivel: "extra", nombre: "Resumen · Arquitecturas", nota: "Resumen de alumno", detalle: "Las preguntas de repaso de la Unidad 4, respondidas (8 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/resumenes/u4-arquitecturas.pdf" },
+            { nivel: "extra", nombre: "Resumen · Assembler", nota: "Resumen de alumno", detalle: "Instrucciones, modos de direccionamiento y flip-flops (8 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/resumenes/u5-assembler.pdf" },
+            { nivel: "extra", nombre: "Resumen del 2º parcial", nota: "Resumen de alumno", detalle: "Cuentas (memorias, contadores, discos), secuenciales, memorias, arquitectura y Debug (63 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/resumenes/resumen-2do-parcial.pdf" }
+        ], videos: [] },
+        practico: { material: [
+            {
+              nivel: "esencial",
+              grupo: "Guía de ejercicios",
+              archivos: [
+                { nombre: "Lógica secuencial", detalle: "Flip-flops, registros y contadores, con los ejercicios del práctico (11 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/practico/u2-guia-logica-secuencial.pdf" }
+              ]
+            },
+            {
+              nivel: "esencial",
+              grupo: "Assembler y Debug",
+              descripcion: "Para armar y probar los programas en Debug (con DOSBox).",
+              archivos: [
+                { nombre: "Uso de Debug", detalle: "Los comandos: A, U, D, E, F, G, T, P, R… (5 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/practico/debug-uso.pdf" },
+                { nombre: "Debug y assembler", detalle: "Cómo escribir, ejecutar y seguir un programa en Debug (11 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/practico/debug-assembler.pdf" },
+                { nombre: "Interrupciones", detalle: "Las interrupciones del BIOS y del DOS (INT 10h, INT 21h…) y sus funciones (6 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/practico/interrupciones.pdf" }
+              ]
+            }
+        ], videos: [] }
+      },
+      {
+        id: "final",
+        titulo: "Final",
+        descripcion: "Entra toda la materia. Se rinde en el campus, con una parte práctica (ejercicios como los de los parciales: conversiones, códigos, Karnaugh, circuitos) y una teórica, de preguntas sobre todas las unidades.",
+        // Pestañas: Temas · Material · Práctica (los dos quiz juntos)
+        secciones: ["teorico"],
+        nombres: { teorico: "Material" },
+        practicaAparte: true,
+        quiz: "quiz/aco-final.json",
+        quizSecciones: [
+          { t: "Sistemas de numeración", nombre: "Numeración", d: "Sistemas posicionales, el polinomio y las bases" },
+          { t: "Conversiones y operaciones", nombre: "Conversiones", d: "Pasar entre bases y operar" },
+          { t: "Enteros con signo y complementos", nombre: "Complementos", d: "Complemento a la base y a la base − 1, rango y desbordamiento" },
+          { t: "Códigos", d: "BCD, XS-3, Aiken, Gray, ASCII, paridad y Hamming" },
+          { t: "Coma flotante e IEEE 754", nombre: "IEEE 754", d: "Normalización y simple precisión" },
+          { t: "Álgebra de Boole y Karnaugh", nombre: "Boole y Karnaugh", d: "Teoremas, formas canónicas, Karnaugh, NAND y NOR" },
+          { t: "Circuitos combinacionales", nombre: "Combinacionales", d: "Codificadores, multiplexores, comparadores, sumadores" },
+          { t: "Circuitos secuenciales", nombre: "Secuenciales", d: "Flip-flops, registros y contadores" },
+          { t: "Memorias", d: "RAM, ROM, tiempos, jerarquía y caché" },
+          { t: "Almacenamiento secundario", nombre: "Discos y cintas", d: "Discos rígidos, ópticos, SSD y cintas" },
+          { t: "Arquitectura del computador", nombre: "Arquitectura", d: "Von Neumann, Harvard, la CPU y el ciclo de instrucción" },
+          { t: "Instrucciones y modos de direccionamiento", nombre: "Instrucciones", d: "Tipos de instrucciones y modos de direccionamiento" },
+          { t: "Ensamblador y Debug", d: "Assembler x86, Debug e interrupciones de software" },
+          { t: "Buses y entrada/salida", nombre: "Buses y E/S", d: "Buses, métodos de E/S, interrupciones y periféricos" }
+        ],
+        quizNombre: "Todo mezclado",
+        quizDetalle: "Las preguntas de los dos parciales juntas",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Toda la materia", contenidos: [
+              "Unidad 1 · Sistemas numéricos: bases, conversiones, operaciones, complementos, códigos (BCD, Gray, ASCII, paridad, Hamming) e IEEE 754.",
+              "Unidad 2 · Circuitos digitales: álgebra de Boole, formas canónicas, Karnaugh, circuitos combinacionales y secuenciales (flip-flops, registros y contadores).",
+              "Unidad 3 · Memorias: clasificación, RAM y ROM, caché, memorias no volátiles, almacenamiento secundario y jerarquía.",
+              "Unidad 4 · Arquitectura del computador: Von Neumann y Harvard, la CPU, instrucciones, modos de direccionamiento, ciclo de instrucción, CISC y RISC.",
+              "Unidad 5 · El lenguaje ensamblador: el x86, ensamblado y enlazado, Debug.",
+              "Unidad 6 · Buses y entrada/salida: buses, interfaces, E/S programada, interrupciones, DMA y periféricos."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Resumen para el final", nota: "Resumen de alumno", detalle: "Toda la materia en pocas hojas: definiciones, circuitos, memorias, arquitectura y Debug (28 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/resumen-final.pdf" },
+            { n: 2, nombre: "Resumen de toda la materia", nota: "Resumen de alumno", detalle: "Unidad por unidad, con índice (78 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/resumen-de-toda-la-materia.pdf" },
+            { n: 3, nombre: "Resumen por unidades", nota: "Resumen de alumno", detalle: "De sistemas numéricos a entrada/salida (47 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/resumen-completo.pdf" },
+            { n: 4, nombre: "Apunte teórico extraoficial", nota: "Apunte de alumno (2020)", detalle: "Las clases de teoría pasadas a texto, de toda la materia (103 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/final/teorico/apunte-teorico-extraoficial.pdf" },
+            { n: 5, nombre: "Banco de preguntas del 1º parcial", detalle: "95 preguntas con la respuesta y por qué (34 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p1/teorico/banco-de-preguntas.pdf" },
+            { n: 6, nombre: "Banco de preguntas del 2º parcial", detalle: "159 preguntas con la respuesta y por qué (53 págs.)", tipo: "PDF", url: "material/arquitectura-de-computadoras/p2/teorico/banco-de-preguntas.pdf" }
+        ], videos: [] }
       }
     ]
   },
