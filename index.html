@@ -4756,6 +4756,8 @@ const MATERIAS = {
         titulo: "1º Parcial",
         descripcion: "El análisis en el proceso de desarrollo: PUD y flujo de análisis, UML 2.0, máquina de estados, realizaciones de casos de uso y patrones GRASP. Viene con 30 puntos de teoría (desde 2026, seis preguntas de opción múltiple con una o varias correctas: si marcás una incorrecta, la pregunta vale 0) y 70 de práctico sobre un caso: máquina de estados de una clase, vista de análisis solo con las clases que usa el escenario y el diagrama de secuencia, que es el tema central. Se aprueba con 55.",
         quiz: "quiz/dsi-1er-parcial.json",
+        herramientas: ["secuencia"],
+        herramientasEn: "practico",   // las herramientas (práctica de secuencia y quiz) van arriba del Práctico
         quizSecciones: [
           { t: "Proceso unificado y flujo de análisis", nombre: "Flujo de análisis", d: "Propósito del análisis, fases, trabajadores, actividades y dominio del problema" },
           { t: "Modelo de análisis", d: "Artefactos, clases de análisis y realizaciones de casos de uso" },
@@ -4807,14 +4809,6 @@ const MATERIAS = {
             }
         ], videos: [] },
         practico: { material: [
-            {
-              nivel: "esencial",
-              grupo: "Para practicar",
-              descripcion: "El diagrama de secuencia, que es lo central del práctico, de a partes y con corrección.",
-              archivos: [
-                { nombre: "Práctica de diagramas de secuencia", nota: "Sin internet", detalle: "A la izquierda el caso de uso con los pasos que trabajás resaltados; a la derecha armás el diagrama tocando las líneas de vida y escribiendo el mensaje, y lo corrige: qué falta, qué sobra, qué nombre conviene y qué va en un loop, con el porqué de cada mensaje. Los dos parciales reales cortados en partes (17 ejercicios) y «Lo básico»: las 14 partes que se repiten siempre, con su dibujo", tipo: "HTML", descargar: "practica-secuencia.html", url: "material/diseno-de-sistemas-de-informacion/p1/practico/practica-secuencia.html?v=1cb246d" }
-              ]
-            },
             {
               nivel: "esencial",
               grupo: "Cómo se resuelve",
@@ -5476,7 +5470,8 @@ function pestanasDe(p){
   const ks = seccionesDe(p);
   const kp = ks.find(k => esSeccionParcial(p, k));
   const conArch = k => cantArchivos(seccion(p, k).material) > 0;
-  const tab = k => ({ go: `/${k}/material`, t: nombreSec(p, k), on: d => (d[0] === k && d[1] !== "videos") || (k === kp && enHerr(d) && !p.practicaAparte) });
+  const kh = p.herramientasEn || kp;   // la sección que muestra las herramientas para practicar (por defecto, la de parciales)
+  const tab = k => ({ go: `/${k}/material`, t: nombreSec(p, k), on: d => (d[0] === k && d[1] !== "videos") || (k === kh && enHerr(d) && !p.practicaAparte) });
   const conVideos = ks.find(k => seccion(p, k).videos.length);
   return [
     ...temas,
@@ -7270,7 +7265,7 @@ function viewSeccion(m, p, k, tab){
       <div id="tabBody"></div>`;
   }
   // Arriba de la sección de parciales, las herramientas para practicar (salvo que la Práctica tenga su pestaña: practicaAparte)
-  const herr = !p.practicaAparte && k === seccionesDe(p).find(x => esSeccionParcial(p, x)) ? parcialBox(m, p) : "";
+  const herr = !p.practicaAparte && k === (p.herramientasEn || seccionesDe(p).find(x => esSeccionParcial(p, x))) ? parcialBox(m, p) : "";
   return `${cabParte(p)}
     ${herr}
     <div id="tabBody">${herr && !cantArchivos(s.material) ? "" : filesList(s.material)}</div>`;
@@ -7539,7 +7534,7 @@ const ICON_LAPIZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 /* El nombre de una sección del quiz en la dirección: #/m4/parcial/quiz/antonimos */
 const slugQz = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 /* Adónde se vuelve desde el quiz: la pestaña Práctica (o la sección del parcial que tiene las herramientas) */
-const quizVuelta = (m, p) => { const kp = seccionesDe(p).find(k => esSeccionParcial(p, k)); return `m${m.n}/${p.id}/${(p.secciones && !p.secciones.length) || !kp || p.practicaAparte ? "practica" : kp + "/material"}`; };
+const quizVuelta = (m, p) => { const kp = p.herramientasEn || seccionesDe(p).find(k => esSeccionParcial(p, k)); return `m${m.n}/${p.id}/${(p.secciones && !p.secciones.length) || !kp || p.practicaAparte ? "practica" : kp + "/material"}`; };
 const ICON_TOOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>';
 
 /* Herramientas para practicar, arriba de Parciales (o en la pestaña Práctica de una parte de una sola página),
@@ -11367,10 +11362,28 @@ HERRAMIENTAS.pasos = {
   }
 };
 
+/* Práctica de diagramas de secuencia (DSI · 1º Parcial). El código y los ejercicios están en practica/dsi-secuencia/secuencia.js
+   (lo arma herramientas/dsi-secuencia/armar.py, que imprime la versión para el ?v=); se carga la primera vez que se abre. */
+HERRAMIENTAS.secuencia = {
+  titulo: "Práctica de diagramas de secuencia",
+  corto: "El diagrama de a partes, con el caso de uso al lado y corrección",
+  desc: "Elegí un caso de un parcial y armá el diagrama tocando las líneas de vida: te corrige qué falta, qué sobra y qué nombre conviene, con el porqué. En «Lo básico», las partes que se repiten siempre.",
+  montar(el){
+    const ir = () => window.DsiSecuencia.montar(el);
+    if(window.DsiSecuencia) return ir();
+    el.innerHTML = `<p class="pt-intro">Cargando la práctica…</p>`;
+    const s = document.createElement("script");
+    s.src = "practica/dsi-secuencia/secuencia.js?v=89c3603";
+    s.onload = () => { if(el.isConnected) ir(); };
+    s.onerror = () => { el.innerHTML = `<div class="empty">No se pudo cargar la práctica. Revisá la conexión y recargá la página.</div>`; };
+    document.head.appendChild(s);
+  }
+};
+
 function viewHerramienta(m, p, id){
   const h = HERRAMIENTAS[id];
   // Las del parcial (herramientasParcial) vuelven a Parciales
-  const kp = (p.herramientasParcial || []).includes(id) && seccionesDe(p).find(k => esSeccionParcial(p, k));
+  const kp = ((p.herramientasParcial || []).includes(id) && seccionesDe(p).find(k => esSeccionParcial(p, k))) || p.herramientasEn;
   if(kp) return `
     <div class="crumbs"><span data-go="m${m.n}/${p.id}/${kp}/material">‹ ${esc(nombreSec(p, kp))}</span></div>
     <h1>${esc(h.titulo)}</h1>

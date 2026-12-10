@@ -1,0 +1,103 @@
+/* Práctica de diagramas de secuencia: todo adentro de .dsq. Usa los colores de la web (--bg, --card, --text, --accent…)
+   y agrega los suyos; el modo oscuro sigue a la web (html[data-tema="oscuro"]). */
+.dsq{--q-warn:#8a6a1c;--q-warn-soft:#f6edcf;--q-bad:#a3452d;--q-bad-soft:#f7e7e3;--q-mark:#fff3c4;--q-mark-l:#e6b800;
+  --q-ent:#ea580c;--q-ent-soft:#fff1e6;--q-bnd:#0e7490;--q-bnd-soft:#dff5f9;--q-ctl:#15803d;--q-ctl-soft:#e6f6ea;--q-cab:#4b4b4b;
+  --q-mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;position:relative;font-size:14px;line-height:1.5;color:var(--text)}
+html[data-tema="oscuro"] .dsq{--q-warn:#f2dfa6;--q-warn-soft:#463c1e;--q-bad:#f0a08c;--q-bad-soft:#46302b;--q-mark:#4a4020;--q-mark-l:#c9a227;
+  --q-ent:#fb923c;--q-ent-soft:#3d2a1c;--q-bnd:#67d3e6;--q-bnd-soft:#18343b;--q-ctl:#7fd39a;--q-ctl-soft:#1d3324;--q-cab:#5a5955}
+.dsq *{box-sizing:border-box}
+.dsq .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.dsq h2{font-size:17px;margin:0} .dsq h3{font-size:14px;margin:0 0 6px;color:var(--text)}
+.dsq .muted{color:var(--muted)} .dsq .chico{font-size:12.5px;margin:0 0 8px}
+.dsq code{font-family:var(--q-mono);font-size:12.5px;background:var(--hover);padding:0 4px;border-radius:4px}
+.dsq .btn{border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+.dsq .btn:hover:not(:disabled){background:var(--hover)} .dsq .btn:disabled{opacity:.45;cursor:default}
+.dsq .btn.prim{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600} .dsq .btn.prim:hover{filter:brightness(1.07);background:var(--accent)}
+html[data-tema="oscuro"] .dsq .btn.prim{color:#10292c}
+.dsq .btn.chico{font-size:12px;padding:4px 9px;margin-top:6px}
+.dsq .linkb{border:0;background:none;padding:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+.dsq .chip{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:650}
+.dsq .intro{color:var(--text2);margin:0 0 12px}
+/* migas y navegación */
+.dsq .migas{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+.dsq .miga{border:0;background:none;padding:2px 4px;color:var(--accent);font:inherit;cursor:pointer;border-radius:6px} .dsq .miga:hover{background:var(--hover)}
+.dsq .migas .sep{color:var(--line2)}
+.dsq .nav-ej{display:flex;align-items:center;gap:10px;margin-bottom:12px} .dsq .nav-ej h2{flex:1;text-align:center;min-width:0}
+.dsq .ok-t{color:var(--ok);font-size:13px;font-weight:600}
+/* inicio */
+.dsq .tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dsq .tarjeta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s}
+.dsq .tarjeta:hover{border-color:var(--accent)} .dsq .tarjeta p{margin:0;color:var(--text2);font-size:13.5px}
+.dsq .tarjeta h3{font-size:17px;margin:2px 0 0} .dsq .cu-nom{font-size:12.5px!important;color:var(--muted)!important}
+.dsq .etq{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.dsq .basico-t{background:var(--accent-soft);border-color:transparent}
+.dsq .t-pie{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:12.5px}
+.dsq .avance{height:6px;border-radius:4px;background:var(--hover);overflow:hidden} .dsq .avance span{display:block;height:100%;background:var(--ok)}
+/* caso: lista de partes */
+.dsq .partes{display:flex;flex-direction:column;gap:6px}
+.dsq .parte{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+.dsq .parte:hover{border-color:var(--accent);background:var(--hover)}
+.dsq .parte .pn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--hover);font-weight:700;font-size:12.5px;color:var(--text2)}
+.dsq .parte.hecha .pn{background:var(--ok-soft);color:var(--ok)}
+.dsq .parte .pt{flex:1;display:flex;flex-direction:column} .dsq .parte small{color:var(--muted);font-size:12px} .dsq .parte .pi{color:var(--muted);font-size:18px}
+/* columnas */
+.dsq .cols{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:14px;align-items:start} .dsq .cols>*{min-width:0}
+.dsq .caso-cols{grid-template-columns:minmax(300px,1fr) minmax(300px,1fr)}
+@media (max-width:1000px){ .dsq .cols,.dsq .caso-cols{grid-template-columns:1fr} }
+.dsq .consigna p{margin:0 0 6px} .dsq .repasa{font-size:13px}
+.dsq .pista{background:var(--q-warn-soft);color:var(--q-warn);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:13px}
+.dsq .contexto ul,.dsq .reglas ul,.dsq .basico ul{margin:0;padding-left:18px} .dsq .contexto li,.dsq .basico li,.dsq .reglas li{margin:3px 0;font-size:13px}
+/* el caso de uso, como en el parcial */
+.dsq .cu-tabla{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12.8px;background:var(--card);overflow-wrap:anywhere}
+.dsq .cu-tabla td{border:1px solid var(--line2);padding:3px 7px;vertical-align:top}
+.dsq .cu-tabla .cb{display:inline-block;margin-right:10px} .dsq .cu-tabla td.nro{width:24%}
+.dsq .cu-tabla tr.cab td{background:var(--q-cab);color:#fff;font-weight:700}
+.dsq .cu-tabla tr.paso td{padding-left:18px;text-indent:-11px}
+.dsq .cu-tabla tr.marca td{background:var(--q-mark);box-shadow:inset 4px 0 0 var(--q-mark-l)}
+.dsq .cu-tabla tr.alt td{font-size:12.3px}
+/* armado */
+.dsq .ayuda{margin:0 0 8px;font-size:13px;color:var(--text2)}
+.dsq .ayuda b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;margin:0 2px}
+.dsq .lienzo{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);max-height:64vh}
+.dsq .barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.dsq .barra label{font-size:12.5px;color:var(--text2);display:flex;gap:5px;align-items:center}
+.dsq .barra select,.dsq .barra input{font:inherit;font-size:13px;border:1px solid var(--line2);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--text)}
+.dsq .barra select{max-width:190px} .dsq .barra input{flex:1;min-width:200px;font-family:var(--q-mono)}
+.dsq .barra input:focus,.dsq .barra select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+@media (max-width:560px){ .dsq .barra input{min-width:0;flex-basis:100%} .dsq .barra select{max-width:150px} .dsq .card{padding:12px} .dsq .nav-ej h2{font-size:15px} }
+.dsq .sugs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.dsq .sug{border:1px dashed var(--line2);background:none;color:var(--text2);border-radius:6px;padding:2px 8px;font:12px var(--q-mono);cursor:pointer} .dsq .sug:hover{background:var(--hover);color:var(--text)}
+.dsq .herr,.dsq .acciones{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center} .dsq .herr .sep{flex:1}
+.dsq .acciones{border-top:1px solid var(--line);padding-top:10px}
+.dsq .res{margin-top:10px;border-radius:8px;padding:8px 12px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dsq .res.ok{background:var(--ok-soft);color:var(--ok)} .dsq .res.mal{background:var(--q-bad-soft);color:var(--q-bad)}
+.dsq .notas{list-style:none;margin:8px 0 0;padding:0} .dsq .nota{padding:5px 10px 5px 30px;border-radius:7px;margin:4px 0;font-size:13px;position:relative}
+.dsq .nota[data-fila]{cursor:pointer} .dsq .nota::before{position:absolute;left:10px;font-weight:700}
+.dsq .nota.nombre::before{content:'~';color:var(--q-warn)} .dsq .nota.mal::before,.dsq .nota.sobra::before,.dsq .nota.falta::before{content:'✗';color:var(--q-bad)}
+.dsq .nota.frag::before{content:'⟳';color:var(--q-warn)} .dsq .nota.aviso::before,.dsq .nota.opcional::before{content:'i';color:var(--muted)}
+.dsq .nota.nombre,.dsq .nota.frag{background:var(--q-warn-soft)} .dsq .nota.mal,.dsq .nota.sobra,.dsq .nota.falta{background:var(--q-bad-soft)} .dsq .nota.aviso,.dsq .nota.opcional{background:var(--hover)}
+.dsq .solucion .porque{padding-left:4px;list-style:none;font-size:13px;margin:10px 0 0} .dsq .solucion .porque li{margin:3px 0} .dsq .solucion li.opc{color:var(--muted)}
+/* lo básico */
+.dsq .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px} .dsq .grilla .card{margin:0}
+@media (max-width:520px){ .dsq .grilla{grid-template-columns:1fr} }
+.dsq .basico .cuando{font-size:13px;margin:0 0 8px;color:var(--text2)} .dsq .basico .variantes{font-size:12.5px;color:var(--text2);margin:8px 0 0}
+.dsq .mini{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:8px}
+.dsq .brilla{outline:3px solid var(--accent)}
+/* dibujo */
+.dsq .diag{display:block;font-family:var(--sans)}
+.dsq .diag text{fill:var(--text);font-size:11.5px} .dsq .diag .vida-t{font-weight:650;font-size:11px;text-anchor:middle}
+.dsq .diag .linea-vida{stroke:var(--line2);stroke-dasharray:4 3}
+.dsq .diag .vida[data-vida]{cursor:pointer} .dsq .diag .vida-hit{fill:transparent} .dsq .diag .vida[data-vida]:hover .vida-hit{fill:var(--hover)}
+.dsq .diag .vida.desde .vida-hit{fill:var(--accent-soft);stroke:var(--accent)} .dsq .diag .vida.hacia .vida-hit{fill:var(--ok-soft);stroke:var(--ok)}
+.dsq .diag .ic-actor circle,.dsq .diag .ic-actor line,.dsq .diag .ic-actor polyline{stroke:var(--text);fill:none;stroke-width:1.3}
+.dsq .diag .ic-boundary{fill:var(--q-bnd-soft);stroke:var(--q-bnd);stroke-width:1.4} .dsq .diag .ic-control{fill:var(--q-ctl-soft);stroke:var(--q-ctl);stroke-width:1.4}
+.dsq .diag .ic-entity{fill:var(--q-ent-soft);stroke:var(--q-ent);stroke-width:1.4} .dsq .diag .ic-trazo{stroke:var(--text2);stroke-width:1.4;fill:none} .dsq .diag .ic-ent{stroke:var(--q-ent)}
+.dsq .diag .msg line,.dsq .diag .msg polyline{stroke:var(--text);stroke-width:1.2} .dsq .diag .msg polygon{fill:var(--text)}
+.dsq .diag .msg.antes text{fill:var(--muted)} .dsq .diag .msg.antes line,.dsq .diag .msg.antes polyline{stroke:var(--line2)} .dsq .diag .msg.antes polygon{fill:var(--line2)}
+.dsq .diag .msg.opc text{fill:var(--muted)}
+.dsq .diag .fila{fill:transparent;cursor:pointer} .dsq .diag .fila:hover{fill:var(--hover)} .dsq .diag .fila.sel{fill:var(--accent-soft);stroke:var(--accent);stroke-dasharray:3 2}
+.dsq .diag .fila.ok{fill:var(--ok-soft)} .dsq .diag .fila.nombre,.dsq .diag .fila.frag{fill:var(--q-warn-soft)} .dsq .diag .fila.mal,.dsq .diag .fila.sobra{fill:var(--q-bad-soft)} .dsq .diag .fila.opcional{fill:var(--hover)}
+.dsq .diag .frag{fill:none;stroke:var(--muted);stroke-width:1} .dsq .diag .frag-tab{fill:var(--hover);stroke:var(--muted)} .dsq .diag .frag-t{font-weight:700;font-size:10.5px}
+.dsq .diag .frag-c{font-style:italic;font-size:10.5px;fill:var(--text2)} .dsq .diag .num{fill:var(--accent);font-weight:700;font-size:10px}
+.dsq .aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;transition:.25s;pointer-events:none;max-width:90vw;z-index:50}
+.dsq .aviso.ver{opacity:.95;transform:translate(-50%,0)}
