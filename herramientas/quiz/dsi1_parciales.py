@@ -49,48 +49,53 @@ def hoja_diagrama(titulo, svg, nota=''):
 
 
 # ───────────────────────── 1º parcial 30/05/2026 · CreditIn ─────────────────────────
+# Las transiciones se escriben como la cátedra: «N. Caso de uso que la dispara [condición] /método()».
+# Los números de CU de CreditIn salen de la máquina de Cuota que dio la cátedra en el 3º parcial de 2026 (mismo dominio).
 def maquina_prestamo():
-    E = {'Creado': (140, 95), 'AlDía': (420, 95), 'EnMora': (420, 265), 'Finalizado': (710, 180),
-         'Rechazado': (140, 265), 'ConAcciónJudicial': (420, 410)}
-    T = [('Creado', 'AlDía', '[evaluación positiva]\n/acreditar()', (280, 78), None),
-         ('Creado', 'Rechazado', '[evaluación negativa]\n/rechazar()', (75, 175), None),
-         ('AlDía', 'EnMora', '[venció una cuota impaga]\n/controlarVencimientos()', (318, 172), ('dx', -22)),
-         ('EnMora', 'AlDía', '[pagó la única cuota vencida]\n/registrarPagoCuota()', (522, 172), ('dx', 22)),
-         ('AlDía', 'AlDía', '[no es la última cuota impaga]\n/registrarPagoCuota()', (420, 22), None),
-         ('EnMora', 'EnMora', '[quedan otras cuotas vencidas]\n/registrarPagoCuota()', (262, 318), 'izq'),
-         ('AlDía', 'Finalizado', '[pagó la última cuota]\n/registrarPagoCuota()', (610, 105), None),
-         ('EnMora', 'Finalizado', '[pagó la última cuota]\n/registrarPagoCuota()', (620, 262), None),
-         ('EnMora', 'ConAcciónJudicial', '[pasaron 180 días del vencimiento\nde la primera cuota impaga]\n/controlarVencimientos()', (585, 340), None),
+    E = {'Creado': (150, 110), 'AlDía': (470, 110), 'EnMora': (470, 300), 'Finalizado': (800, 205),
+         'Rechazado': (150, 300), 'ConAcciónJudicial': (470, 450)}
+    T = [('Creado', 'AlDía', '2. Evaluar solicitud de préstamo\n[evaluación positiva] /acreditar()', (310, 74), None),
+         ('Creado', 'Rechazado', '2. Evaluar solicitud\nde préstamo [evaluación\nnegativa] /rechazar()', (74, 196), None),
+         ('AlDía', 'AlDía', '3. Registrar pago de cuota de un préstamo\n[no es la última cuota impaga] /actualizarSaldo()', (470, 28), None),
+         ('AlDía', 'EnMora', '4. Validar vencimiento de préstamo\n[venció una cuota impaga]\n/marcarEnMora()', (330, 196), ('dx', -22)),
+         ('EnMora', 'AlDía', '3. Registrar pago de cuota\n[era la única vencida]\n/regularizar()', (585, 196), ('dx', 22)),
+         ('EnMora', 'EnMora', '3. Registrar pago de cuota\n[quedan otras vencidas]\n/actualizarSaldo()', (296, 338), 'izq'),
+         ('AlDía', 'Finalizado', '3. Registrar pago de cuota de un préstamo\n[pagó la última cuota] /finalizar()', (710, 96), None),
+         ('EnMora', 'Finalizado', '3. Registrar pago de cuota de un préstamo\n[pagó la última cuota] /finalizar()', (715, 300), None),
+         ('EnMora', 'ConAcciónJudicial', '10. Iniciar acción judicial [pasaron 180 días\ndel vencimiento de la primera cuota impaga]\n/iniciarAccionJudicial()', (660, 384), None),
          ('Rechazado', 'F0', '', (0, 0), None), ('Finalizado', 'F1', '', (0, 0), None), ('ConAcciónJudicial', 'F2', '', (0, 0), None)]
-    return maquina(E, T, 880, 450, iniciales=[(30, 95, 'Creado', '/new()', (52, 84))], finales=[(140, 350), (840, 180), (640, 410)])
+    return maquina(E, T, 980, 490, iniciales=[(30, 110, 'Creado', '1. Solicitar préstamo\n/new()', (76, 64))], finales=[(150, 390), (925, 205), (690, 450)])
 
 
 def maquina_cuota():
-    E = {'PendienteDeAcreditación': (190, 85), 'Programada': (470, 85), 'Anulada': (190, 235), 'Vencida': (470, 235),
-         'Pagada': (760, 160), 'Incobrable': (470, 380)}
-    T = [('PendienteDeAcreditación', 'Programada', '[el préstamo se aprobó]\n/programar()', (350, 68), None),
-         ('PendienteDeAcreditación', 'Anulada', '[el préstamo se rechazó]\n/anular()', (110, 160), None),
-         ('Programada', 'Vencida', '[venció sin pagarse]\n/controlarVencimiento()', (380, 160), None),
-         ('Programada', 'Pagada', '/pagar()', (640, 108), None),
-         ('Vencida', 'Pagada', '/pagar()  (con recargo)', (640, 222), None),
-         ('Vencida', 'Incobrable', '[el préstamo pasó a\nacción judicial]\n/declararIncobrable()', (380, 300), None),
-         ('Programada', 'Incobrable', '[el préstamo pasó a\nacción judicial]\n/declararIncobrable()', (660, 330), [(600, 120), (600, 380)]),
-         ('Pagada', 'F0', '', (0, 0), None), ('Anulada', 'F1', '', (0, 0), None), ('Incobrable', 'F2', '', (0, 0), None)]
-    return maquina(E, T, 900, 420, iniciales=[(30, 85, 'PendienteDeAcreditación', '/new()', (50, 74))], finales=[(870, 160), (190, 330), (300, 380)])
+    """La que dio la cátedra para Cuota en el 3º parcial de 2026 (mismo dominio CreditIn)."""
+    E = {'PendienteDeAcreditacion': (185, 90), 'Programada': (440, 90), 'Anulada': (185, 330), 'Vencida': (800, 90),
+         'Pagada': (610, 330), 'Incobrable': (960, 330)}
+    T = [('PendienteDeAcreditacion', 'Programada', '2. Evaluar solicitud de préstamo\n[y la evaluación es exitosa] /programar()', (300, 44), None),
+         ('PendienteDeAcreditacion', 'Anulada', '2. Evaluar solicitud\nde préstamo [y la\nevaluación es negativa]\n/anular()', (100, 196), None),
+         ('Programada', 'Programada', '4. Validar vencimiento de préstamo\n[fecha actual > fecha de vencimiento = NO]', (440, 14), None),
+         ('Programada', 'Vencida', '4. Validar vencimiento de préstamo\n[fecha actual > fecha de\nvencimiento = SÍ] /vencer()', (620, 114), None),
+         ('Vencida', 'Vencida', '4. Validar vencimiento de préstamo\n[fecha actual > fecha de\nvencimiento = SÍ] /vencer()', (820, 10), None),
+         ('Programada', 'Pagada', '3. Registrar pago de\ncuota de un préstamo\n/pagar()', (604, 226), None),
+         ('Vencida', 'Pagada', '3. Registrar pago de\ncuota de un préstamo\n/pagar()', (770, 236), None),
+         ('Vencida', 'Incobrable', '10. Iniciar acción\njudicial\n/marcarIncobrable()', (945, 186), None),
+         ('Programada', 'Incobrable', '10. Iniciar acción judicial /marcarIncobrable()', (700, 412), [(440, 425), (960, 425)]),
+         ('Anulada', 'F0', '', (0, 0), None), ('Pagada', 'F1', '', (0, 0), None), ('Incobrable', 'F2', '', (0, 0), None)]
+    return maquina(E, T, 1080, 450, iniciales=[(30, 90, 'PendienteDeAcreditacion', '1. Solicitar préstamo\n/new()', (70, 50))], finales=[(185, 420), (720, 330), (1055, 330)])
 
 
 def clases_creditin():
     C = {
-        'PantallaPagoCuota': dict(x=8, y=8, w=200, est='boundary', met=['opcionPagarCuota()', 'habilitarVentana()', 'mostrarPrestamos()', 'solicitarSeleccionPrestamo()', 'tomarSeleccionPrestamo()', 'mostrarCuotas()', 'solicitarSeleccionCuota()', 'tomarSeleccionCuota()', 'mostrarMontoAPagar()', 'solicitarConfirmacion()', 'tomarConfirmacion()', 'informarPagoExitoso()']),
+        'PantallaPagoCuota': dict(x=8, y=8, w=185, est='boundary', met=['opcionPagarCuota()', 'habilitarVentana()', 'mostrarPrestamos()', 'solicitarSeleccionPrestamo()', 'tomarSeleccionPrestamo()', 'mostrarCuotas()', 'solicitarSeleccionCuota()', 'tomarSeleccionCuota()', 'mostrarMontoAPagar()', 'solicitarConfirmacion()', 'tomarConfirmacion()', 'informarPagoExitoso()']),
         'GestorPagoCuota': dict(x=250, y=8, w=210, est='control', at=['clienteLogueado', 'prestamosActivos', 'prestamoSeleccionado', 'cuotas', 'cuotaSeleccionada', 'montoAPagar', 'fechaHoraActual'],
                                 met=['opcionPagarCuota()', 'buscarClienteLogueado()', 'buscarPrestamosActivos()', 'tomarSeleccionPrestamo()', 'buscarCuotas()', 'ordenarPorVencimiento()', 'tomarSeleccionCuota()', 'validarCuotaProgramada()', 'buscarMontoAPagar()', 'tomarConfirmacion()', 'registrarPagoCuota()', 'buscarEstadoPagada()', 'actualizarSaldo()', 'validarCambioEstadoPrestamo()', 'buscarEstadoFinalizado()', 'getFechaHoraActual()', 'finCU()']),
         'Sesion': dict(x=520, y=8, w=150, at=['fechaHoraInicio', 'fechaHoraFin'], met=['getCliente()']),
         'Cliente': dict(x=760, y=8, w=190, at=['nombre', 'apellido', 'dni', 'mail', 'telefono'], met=['buscarPrestamosActivos()']),
-        'Prestamo': dict(x=520, y=190, w=210, at=['numero', 'fechaHoraSolicitud', 'fechaHoraAcreditacion', 'montoOtorgado', 'tasaInteres', 'saldoPendiente'],
-                         met=['esActivo()', 'getNumero()', 'getSaldoPendiente()', 'getCantidadCuotas()', 'buscarCuotas()', 'actualizarSaldo()', 'tieneCuotasPendientes()', 'finalizar()', 'buscarCambioEstadoActual()', 'crearCambioEstado()']),
-        'CambioEstado': dict(x=790, y=215, w=160, at=['fechaHoraInicio', 'fechaHoraFin'], met=['esEstadoActual()', 'esActivo()', 'setFechaHoraFin()', 'new()']),
-        'Estado': dict(x=790, y=420, w=160, at=['ambito', 'nombre'], met=['esActivo()', 'esProgramada()', 'esPagada()', 'esFinalizado()', 'esAmbitoCuota()', 'esAmbitoPrestamo()']),
-        'Cuota': dict(x=480, y=470, w=200, at=['numero', 'fechaVencimiento', 'montoBase', 'diasAtraso'], met=['getNumero()', 'getFechaVencimiento()', 'getMontoBase()', 'esProgramada()', 'esPagada()', 'pagar()', 'setEstado()']),
+        'Prestamo': dict(x=520, y=190, w=185, at=['numero', 'fechaHoraSolicitud', 'fechaHoraAcreditacion', 'montoOtorgado', 'tasaInteres', 'saldoPendiente'],
+                         met=['new()', 'esActivo()', 'getNumero()', 'getSaldoPendiente()', 'getCantidadCuotas()', 'buscarCuotas()', 'actualizarSaldo()', 'tieneCuotasPendientes()', 'finalizar()', 'buscarCambioEstadoActual()', 'crearCambioEstado()', 'acreditar()', 'rechazar()', 'marcarEnMora()', 'regularizar()', 'iniciarAccionJudicial()']),
+        'CambioEstado': dict(x=825, y=215, w=155, at=['fechaHoraInicio', 'fechaHoraFin'], met=['esEstadoActual()', 'esActivo()', 'setFechaHoraFin()', 'new()']),
+        'Estado': dict(x=825, y=520, w=155, at=['ambito', 'nombre'], met=['esActivo()', 'esProgramada()', 'esPagada()', 'esFinalizado()', 'esAmbitoCuota()', 'esAmbitoPrestamo()']),
+        'Cuota': dict(x=250, y=360, w=190, at=['numero', 'fechaVencimiento', 'montoBase', 'diasAtraso'], met=['new()', 'getNumero()', 'getFechaVencimiento()', 'getMontoBase()', 'esProgramada()', 'esPagada()', 'programar()', 'anular()', 'vencer()', 'pagar()', 'marcarIncobrable()', 'setEstado()']),
     }
     A = [('PantallaPagoCuota', 'GestorPagoCuota', 'gestor 1', 'nav'),
          ('GestorPagoCuota', 'Sesion', '', 'dep'), ('GestorPagoCuota', 'Prestamo', '', 'dep'), ('GestorPagoCuota', 'Cuota', '', 'dep'),
@@ -101,7 +106,7 @@ def clases_creditin():
          ('Prestamo', 'CambioEstado', 'cambioEstado 1..*', 'nav'),
          ('CambioEstado', 'Estado', 'estado 1', 'nav'),
          ('Cuota', 'Estado', 'estado 1', 'nav', (0, 10))]
-    return clases(C, A, 960, 640)
+    return clases(C, A, 990, 690)
 
 
 def secuencia_creditin():
@@ -252,8 +257,8 @@ def doc_2026():
       <li>El escenario es el flujo principal: cuota <b>programada</b> de un préstamo <b>al día</b> que además es la última, así que el préstamo termina <b>finalizado</b>. No hay recargos, así que TipoPrestamo, DefinicionMora, Pago y MedioPago no hacen falta en la vista: el pago lo registra el caso de uso incluido.</li>
     </ul>
     <div class="porque"><b>GRASP aplicados.</b> <b>Controlador:</b> GestorPagoCuota recibe los eventos de la pantalla y coordina. <b>Experto:</b> cada objeto responde sobre lo suyo (el préstamo sabe si está activo preguntándole a su CambioEstado actual; la cuota sabe su estado). <b>Creador:</b> el préstamo crea su nuevo CambioEstado porque los contiene. <b>Bajo acoplamiento:</b> el gestor no navega hasta el CambioEstado ni las cuotas de cada préstamo: se lo pide al préstamo.</div>
-    {hoja_diagrama('1 · Máquina de estados de la clase Préstamo', maquina_prestamo(), '<p>El proceso de medianoche dispara <i>controlarVencimientos()</i>; el pago de una cuota, <i>registrarPagoCuota()</i>. Las autotransiciones muestran los pagos que no cambian el estado (flujos alternativos A5 y A7).</p>')}
-    {hoja_diagrama('1 bis · Máquina de estados de la clase Cuota', maquina_cuota(), '<p>Por si la consigna pedía la de Cuota: la evaluación del préstamo programa o anula todas sus cuotas, el proceso diario las vence, el pago las deja pagadas y la acción judicial las vuelve incobrables.</p>')}
+    {hoja_diagrama('1 · Máquina de estados de la clase Préstamo', maquina_prestamo(), '<p>Cada transición dice qué caso de uso la dispara (con el número que usa la cátedra), la condición y el método: <i>«3. Registrar pago de cuota de un préstamo [pagó la última cuota] /finalizar()»</i>. <i>finalizar()</i> y <i>actualizarSaldo()</i> son los mismos mensajes que recibe el préstamo en la secuencia. Las autotransiciones son los pagos que no cambian el estado (flujos alternativos A5 y A7).</p>')}
+    {hoja_diagrama('1 bis · Máquina de estados de la clase Cuota', maquina_cuota(), '<p>Por si la consigna pedía la de Cuota. Es la que dio la cátedra para este mismo dominio en el 3º parcial de 2026: la evaluación del préstamo programa o anula las cuotas, la validación diaria las vence, el pago las deja pagadas y la acción judicial las vuelve incobrables.</p>')}
     {hoja_diagrama('2 · Vista de análisis (estructura) para el escenario', clases_creditin(), '<p>Solo las clases que usa el escenario. Los métodos de cada clase son los mensajes que recibe en la secuencia; las flechas punteadas son dependencias del gestor, que usa esos objetos sin guardarlos como asociación.</p>')}
     """
     for i, svg in enumerate(secuencia_creditin()):
@@ -263,40 +268,41 @@ def doc_2026():
 
 # ───────────────────────── 1º parcial 17/05/2025 · Cajas de seguridad ─────────────────────────
 def maquina_caja():
-    E = {'Disponible': (170, 265), 'AsignadaAContrato': (420, 95), 'AsignadaAlCliente': (690, 265), 'ConAccesoForzado': (430, 265),
-         'Inactiva': (920, 265), 'Vacía': (920, 95), 'Bloqueada': (690, 430), 'Embargada': (430, 430), 'NoDisponible': (150, 430), 'DeBaja': (150, 530)}
-    T = [('Disponible', 'AsignadaAContrato', '[se crea el contrato]\n/asignarAContrato()', (258, 150), None),
-         ('AsignadaAContrato', 'AsignadaAlCliente', '[se cumple el inicio de vigencia\ndel contrato firmado]\n/asignarAlCliente()', (650, 150), None),
-         ('AsignadaAlCliente', 'ConAccesoForzado', '/registrarAccesoForzado()', (560, 240), None),
-         ('ConAccesoForzado', 'Disponible', '[terminó el procedimiento legal]\n/finalizarAccesoForzado()', (300, 228), None),
-         ('AsignadaAlCliente', 'Inactiva', '[el contrato vence sin\nrenovarse o se cancela]\n/inactivar()', (805, 228), None),
-         ('Inactiva', 'Vacía', '[declaración de\nvaciamiento]\n/vaciar()', (1010, 170), None),
-         ('Vacía', 'Disponible', '[la caja quedó vacía] /disponibilizar()', (560, 24), [(920, 34), (170, 34)]),
-         ('AsignadaAlCliente', 'Bloqueada', '[pasó un mes del vencimiento\nde la cuota sin pagar]\n/bloquear()', (560, 340), ('dx', -22)),
-         ('Bloqueada', 'AsignadaAlCliente', '[el cliente regulariza\nla deuda]\n/desbloquear()', (800, 340), ('dx', 22)),
-         ('Bloqueada', 'Embargada', '[3 meses sin regularizar]\n/embargar()', (560, 412), None),
-         ('Embargada', 'Disponible', '[se saldó la deuda]\n/disponibilizar()', (392, 333), None),
-         ('Disponible', 'NoDisponible', '[se daña]\n/registrarDaño()', (62, 345), ('dx', -22)),
-         ('NoDisponible', 'Disponible', '[se reparó]\n/reparar()', (232, 345), ('dx', 22)),
-         ('NoDisponible', 'DeBaja', '[no se pudo\nreparar]\n/darDeBaja()', (62, 472), None),
+    # El enunciado solo numera el CU 30; los otros casos de uso van con su nombre.
+    E = {'Disponible': (170, 280), 'AsignadaAContrato': (430, 110), 'AsignadaAlCliente': (720, 280), 'ConAccesoForzado': (445, 280),
+         'Inactiva': (960, 280), 'Vacía': (960, 110), 'Bloqueada': (720, 460), 'Embargada': (445, 460), 'NoDisponible': (150, 460), 'DeBaja': (150, 570)}
+    T = [('Disponible', 'AsignadaAContrato', 'Registrar contrato\n/asignarAContrato()', (236, 176), None),
+         ('AsignadaAContrato', 'AsignadaAlCliente', 'Controlar inicio de vigencia\n[se cumple el inicio del\ncontrato firmado] /asignarAlCliente()', (690, 156), None),
+         ('AsignadaAlCliente', 'ConAccesoForzado', '30. Registrar solicitud de\nacceso forzado\n/registrarAccesoForzado()', (583, 238), None),
+         ('ConAccesoForzado', 'Disponible', 'Registrar fin del\nprocedimiento legal\n/finalizarAccesoForzado()', (300, 238), None),
+         ('AsignadaAlCliente', 'Inactiva', 'Controlar vencimiento\nde contratos o Registrar\ncancelación /inactivar()', (845, 238), None),
+         ('Inactiva', 'Vacía', 'Registrar\ndeclaración de\nvaciamiento\n/vaciar()', (1060, 180), None),
+         ('Vacía', 'Disponible', 'Habilitar caja para alquiler /disponibilizar()', (565, 28), [(960, 40), (170, 40)]),
+         ('AsignadaAlCliente', 'Bloqueada', 'Controlar pagos de contratos\n[pasó un mes del vencimiento\nsin pagar] /bloquear()', (590, 372), ('dx', -22)),
+         ('Bloqueada', 'AsignadaAlCliente', 'Registrar pago de deuda\n[el cliente regulariza]\n/desbloquear()', (840, 372), ('dx', 22)),
+         ('Bloqueada', 'Embargada', 'Controlar pagos de contratos\n[3 meses sin regularizar] /embargar()', (583, 500), None),
+         ('Embargada', 'Disponible', 'Registrar pago de deuda\n[se saldó la deuda]\n/disponibilizar()', (395, 352), None),
+         ('Disponible', 'NoDisponible', 'Registrar\ndaño de caja\n/registrarDaño()', (58, 362), ('dx', -22)),
+         ('NoDisponible', 'Disponible', 'Registrar\nreparación [se\nreparó] /reparar()', (240, 362), ('dx', 22)),
+         ('NoDisponible', 'DeBaja', 'Registrar reparación\n[no se pudo reparar]\n/darDeBaja()', (64, 510), None),
          ('DeBaja', 'F0', '', (0, 0), None)]
-    return maquina(E, T, 1060, 570, iniciales=[(40, 265, 'Disponible', '/new()', (72, 254))], finales=[(300, 530)])
+    return maquina(E, T, 1120, 610, iniciales=[(40, 280, 'Disponible', 'Registrar caja\n/new()', (66, 254))], finales=[(300, 570)])
 
 
 def clases_caja():
     C = {
-        'PantallaAccesoForzado': dict(x=6, y=6, w=205, est='boundary', met=['opcionRegistrarAccesoForzado()', 'habilitarVentana()', 'mostrarMotivos()', 'solicitarSeleccionMotivo()', 'tomarSeleccionMotivo()', 'solicitarDNI()', 'tomarDNI()', 'mostrarDatosCliente()', 'solicitarConfirmacionDatos()', 'tomarConfirmacionDatos()', 'mostrarContratos()', 'solicitarSeleccionContratos()', 'tomarSeleccionContratos()', 'solicitarConfirmacionSolicitud()', 'tomarConfirmacionSolicitud()']),
+        'PantallaAccesoForzado': dict(x=6, y=6, w=185, est='boundary', met=['opcionRegistrarAccesoForzado()', 'habilitarVentana()', 'mostrarMotivos()', 'solicitarSeleccionMotivo()', 'tomarSeleccionMotivo()', 'solicitarDNI()', 'tomarDNI()', 'mostrarDatosCliente()', 'solicitarConfirmacionDatos()', 'tomarConfirmacionDatos()', 'mostrarContratos()', 'solicitarSeleccionContratos()', 'tomarSeleccionContratos()', 'solicitarConfirmacionSolicitud()', 'tomarConfirmacionSolicitud()']),
         'GestorAccesoForzado': dict(x=240, y=6, w=215, est='control', at=['motivos', 'motivoSeleccionado', 'dni', 'cliente', 'contratosVigentes', 'contratosSeleccionados', 'estadoContrato', 'estadoCaja', 'fechaHoraActual', 'responsable'],
                                     met=['opcionRegistrarAccesoForzado()', 'buscarMotivos()', 'tomarSeleccionMotivo()', 'tomarDNI()', 'buscarCliente()', 'validarTitular()', 'tomarConfirmacionDatos()', 'buscarContratosVigentes()', 'tomarSeleccionContratos()', 'tomarConfirmacionSolicitud()', 'getFechaHoraActual()', 'buscarResponsable()', 'buscarEstadosConAccesoForzado()', 'registrarSolicitud()', 'actualizarEstadoContratos()', 'finCU()']),
-        'Sesion': dict(x=490, y=6, w=140, at=['fechaHoraInicio', 'fechaHoraFin'], met=['getUsuario()']),
+        'Sesion': dict(x=480, y=6, w=130, at=['fechaHoraInicio', 'fechaHoraFin'], met=['getUsuario()']),
         'Usuario': dict(x=680, y=6, w=120, at=['nombre', 'contraseña']),
-        'TipoAccesoForzado': dict(x=14, y=380, w=150, at=['nombre', 'descripcion'], met=['getNombre()']),
+        'TipoAccesoForzado': dict(x=14, y=470, w=150, at=['nombre', 'descripcion'], met=['getNombre()']),
         'Cliente': dict(x=840, y=6, w=150, at=['nombre', 'apellido', 'dni', 'mail', 'telefono'], met=['esTuDNI()', 'getNombre()', 'getApellido()', 'getDNI()']),
-        'SolicitudAccesoForzado': dict(x=225, y=410, w=175, at=['fechaHoraRegistro'], met=['new()']),
-        'Contrato': dict(x=520, y=250, w=210, at=['numero', 'fechaInicioVigencia', 'fechaFinVigencia', 'monto'], met=['esTitular()', 'esVigente()', 'getNumero()', 'getFechasVigencia()', 'getNumeroCaja()', 'registrarAccesoForzado()', 'buscarCambioEstadoActual()', 'crearCambioEstado()']),
-        'CambioEstado': dict(x=810, y=262, w=170, at=['fechaHoraInicio', 'fechaHoraFin'], met=['esEstadoActual()', 'esVigente()', 'setFechaHoraFin()', 'new()']),
-        'Estado': dict(x=810, y=462, w=170, at=['ambito', 'nombre'], met=['esVigente()', 'esAmbitoContrato()', 'esAmbitoCaja()', 'esConAccesoForzado()']),
-        'CajaDeSeguridad': dict(x=520, y=480, w=180, at=['numero', 'fila', 'columna'], met=['getNumero()', 'registrarAccesoForzado()', 'setEstado()']),
+        'SolicitudAccesoForzado': dict(x=14, y=370, w=175, at=['fechaHoraRegistro'], met=['new()']),
+        'Contrato': dict(x=520, y=250, w=185, at=['numero', 'fechaInicioVigencia', 'fechaFinVigencia', 'monto'], met=['esTitular()', 'esVigente()', 'getNumero()', 'getFechasVigencia()', 'getNumeroCaja()', 'registrarAccesoForzado()', 'buscarCambioEstadoActual()', 'crearCambioEstado()']),
+        'CambioEstado': dict(x=825, y=262, w=165, at=['fechaHoraInicio', 'fechaHoraFin'], met=['esEstadoActual()', 'esVigente()', 'setFechaHoraFin()', 'new()']),
+        'Estado': dict(x=825, y=462, w=165, at=['ambito', 'nombre'], met=['esVigente()', 'esAmbitoContrato()', 'esAmbitoCaja()', 'esConAccesoForzado()']),
+        'CajaDeSeguridad': dict(x=270, y=420, w=190, at=['numero', 'fila', 'columna'], met=['new()', 'getNumero()', 'asignarAContrato()', 'asignarAlCliente()', 'registrarAccesoForzado()', 'finalizarAccesoForzado()', 'inactivar()', 'vaciar()', 'disponibilizar()', 'bloquear()', 'desbloquear()', 'embargar()', 'registrarDaño()', 'reparar()', 'darDeBaja()', 'setEstado()']),
     }
     A = [('PantallaAccesoForzado', 'GestorAccesoForzado', 'gestor 1', 'nav'),
          ('GestorAccesoForzado', 'Sesion', '', 'dep'), ('GestorAccesoForzado', 'Cliente', '', 'dep'), ('GestorAccesoForzado', 'Contrato', '', 'dep'),
@@ -310,7 +316,7 @@ def clases_caja():
          ('CajaDeSeguridad', 'Estado', 'estado 1', 'nav', (0, 14)),
          ('SolicitudAccesoForzado', 'TipoAccesoForzado', 'motivo 1', 'nav'),
          ('SolicitudAccesoForzado', 'Contrato', 'contrato 1..*', 'nav')]
-    return clases(C, A, 1000, 600)
+    return clases(C, A, 1000, 700)
 
 
 def secuencia_caja():
@@ -418,7 +424,7 @@ def doc_2025():
       <li>El escenario es «por orden judicial»: los motivos son objetos de <b>TipoAccesoForzado</b> (fallecimiento, orden judicial, catástrofe natural) porque el procedimiento depende del tipo (RN 8).</li>
     </ul>
     <div class="porque"><b>GRASP aplicados.</b> <b>Controlador:</b> GestorAccesoForzado. <b>Experto:</b> el contrato sabe si está vigente (pregunta a su CambioEstado actual) y si un cliente es su titular. <b>Creador:</b> el gestor crea la SolicitudAccesoForzado porque tiene todos los datos para inicializarla, y el contrato crea su nuevo CambioEstado porque los contiene. <b>Bajo acoplamiento:</b> el gestor no le cambia el estado a la caja: se lo pide al contrato, que es quien la conoce.</div>
-    {hoja_diagrama('1 · Máquina de estados de la clase CajaDeSeguridad', maquina_caja())}
+    {hoja_diagrama('1 · Máquina de estados de la clase CajaDeSeguridad', maquina_caja(), '<p>Cada transición lleva el caso de uso que la dispara, la condición y el método, como la cátedra. El enunciado solo numera el CU 30; los demás van con su nombre. <i>registrarAccesoForzado()</i> es el mismo mensaje que recibe la caja en la secuencia.</p>')}
     {hoja_diagrama('2 · Vista de análisis (estructura) para el escenario', clases_caja(), '<p>Solo lo que usa el escenario y la máquina. Las flechas punteadas son dependencias del gestor.</p>')}
     """
     for i, svg in enumerate(secuencia_caja()):

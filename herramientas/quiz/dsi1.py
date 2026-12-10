@@ -113,9 +113,11 @@ MAQ = [
     una('¿Para qué se usa el diagrama de máquina de estados en el modelo de análisis?',
         ['*Para modelar el comportamiento de los objetos de una clase de entidad a lo largo de su vida: sus estados y qué eventos, condiciones y métodos los hacen cambiar.', 'Para modelar el orden de los mensajes entre objetos.', 'Para mostrar la arquitectura física.', 'Para describir el flujo de un caso de uso.'],
         'Se usa en las clases cuyo comportamiento depende del estado (lo dicen las reglas de negocio). Ayuda a descubrir métodos y a validar los casos de uso.', PRAC),
-    una('¿Cómo se escribe una transición en la máquina de estados de la cátedra?',
-        ['*evento [condición de guarda] / método()', '/método() [condición] evento', 'método(): condición', 'estado → estado'],
-        'Por ejemplo: [pagó la última cuota] /registrarPagoCuota(). El método que va después de la barra tiene que existir en la clase y aparecer en la secuencia.', PRAC),
+    una('¿Cómo escribe la cátedra una transición en la máquina de estados?',
+        ['*N. Caso de uso que la dispara [condición] /método()', '/método() [condición] evento', 'método(): condición', 'estado → estado'],
+        'Por ejemplo: «3. Registrar pago de cuota de un préstamo [es la última cuota] /pagar()». El evento es el caso de uso (con su número) en el que pasa el cambio; la condición, solo si hace falta; y el método tiene que estar en la clase y ser el mensaje que recibe el objeto en la secuencia.', PRAC),
+    vf('En la máquina de estados de la cátedra, un mismo caso de uso puede llevar a dos estados distintos, según la condición entre corchetes.', True,
+       'Por ejemplo, «2. Evaluar solicitud de préstamo [y la evaluación es exitosa] /programar()» lleva a Programada y «2. Evaluar solicitud de préstamo [y la evaluación es negativa] /anular()», a Anulada.', PRAC),
     vf('El estado inicial es un pseudoestado: el objeto nunca está en él, y su transición lleva el new() que crea el objeto.', True, 'Por eso desde el círculo negro sale «/new()».', PRAC),
     vf('Todas las clases de entidad necesitan una máquina de estados.', False, 'Solo las que tienen estados significativos según las reglas de negocio (Préstamo, Cuota, Contrato…). Un Cliente o un TipoPrestamo no.', PRAC),
     varias('Si una regla dice «se debe registrar fecha, hora y responsable de cada cambio de estado», ¿cómo se modela?',
@@ -244,8 +246,8 @@ def fig_consistencia():
 
 def fig_creador():
     c = clases({'GestorPedido': dict(x=4, y=4, w=120, est='control'), 'Pedido': dict(x=180, y=4, w=110, met=['agregarDetalle()']),
-                'DetallePedido': dict(x=350, y=4, w=120, at=['cantidad', 'precio'], met=['new()']), 'Producto': dict(x=350, y=110, w=110, met=['getPrecio()'])},
-               [('GestorPedido', 'Pedido', '', 'dep'), ('Pedido', 'DetallePedido', 'detalle 1..*', 'comp'), ('DetallePedido', 'Producto', 'producto 1', 'nav')], 480, 180)
+                'DetallePedido': dict(x=375, y=4, w=110, at=['cantidad', 'precio'], met=['new()']), 'Producto': dict(x=375, y=110, w=110, met=['getPrecio()'])},
+               [('GestorPedido', 'Pedido', '', 'dep'), ('Pedido', 'DetallePedido', 'detalle 1..*', 'comp'), ('DetallePedido', 'Producto', 'producto 1', 'nav')], 490, 180)
     s = secuencia([('g', ':GestorPedido', 'control'), ('p', 'actual:Pedido', 'entity'), ('d', 'nuevo:DetallePedido', 'entity'), ('pr', 'sel:Producto', 'entity')],
                   [('m', 'g', 'p', 'agregarDetalle(producto, cantidad)'), ('m', 'p', 'pr', 'getPrecio()'), ('m', 'p', 'd', 'new(cantidad, precio, producto)')], ancho_col=130)[0]
     return c, s
@@ -343,7 +345,7 @@ def preguntero():
     Q += [
         (T3, '¿Para qué se utiliza el diagrama de máquina de estados en el contexto del modelo de análisis? Elabore un ejemplo propio y modele las vistas que considere necesarias.', F23A,
          '<p>Para modelar el <b>comportamiento de los objetos de una clase de entidad</b> a lo largo de su vida, cuando ese comportamiento depende de su estado: qué estados tiene, qué eventos y condiciones lo hacen cambiar y qué método se ejecuta. Es la herramienta para modelar las <b>reglas de negocio</b> que hablan de estados. Además ayuda a descubrir métodos de la clase (cada transición), a ver qué casos de uso afectan a la clase y a validar que no falte ninguno.</p>'
-         '<p>Notación: estado inicial (pseudoestado) con <i>/new()</i>; transiciones <i>evento [guarda] /método()</i>; autotransiciones; estado final. Ejemplo: un Pedido se crea Pendiente; si se paga pasa a Pagado (final) y si se anula, a Anulado. Las vistas que se necesitan son la máquina, la clase (con los métodos de las transiciones y su Estado) y la secuencia donde se manda <i>pagar()</i>; están en la pregunta siguiente.</p>'),
+         '<p>Notación: estado inicial (pseudoestado) con <i>/new()</i>; transiciones <i>evento [guarda] /método()</i>, donde la cátedra pone como evento el caso de uso que dispara el cambio, con su número (<i>«3. Registrar pago de cuota de un préstamo [es la última cuota] /pagar()»</i>); autotransiciones; estado final. Ejemplo: un Pedido se crea Pendiente; si se paga pasa a Pagado (final) y si se anula, a Anulado. Las vistas que se necesitan son la máquina, la clase (con los métodos de las transiciones y su Estado) y la secuencia donde se manda <i>pagar()</i>; están en la pregunta siguiente.</p>'),
         (T3, '¿Cuál es la importancia de mantener la consistencia entre las vistas en la construcción del software? En el contexto del modelo de análisis elabore un ejemplo propio (simplificado) y mencione concretamente dónde se evidencia la consistencia entre la vista de máquina de estados, la de comunicación (o secuencia) y la de estructura de clases.', f'{F23D} (obligatoria) · {PREG}',
          '<p>Cada vista muestra un aspecto del mismo sistema. Si se contradicen (un mensaje que no es método de nadie, un estado que no se puede guardar, una navegación que no existe), el modelo es ambiguo, se construye mal y es difícil de mantener. La consistencia garantiza que todas describen lo mismo.</p>'
          + fig(mq, '62%') + fig(cl, '62%') + fig(sq, '50%') +
@@ -428,7 +430,10 @@ def guia():
     <h2>1 · Máquina de estados</h2>
     <ol><li>Listá los estados que nombran las reglas (Programada, Vencida, Pagada…). Nombres en sustantivo o participio, sin espacios.</li>
     <li>Estado inicial (círculo negro) con <i>/new()</i> hacia el primer estado.</li>
-    <li>Cada transición: <b>[condición] /método()</b>. El método tiene que existir en la clase y aparecer en alguna secuencia. Los procesos automáticos («todos los días a la medianoche…») también son métodos (<i>/controlarVencimientos()</i>).</li>
+    <li>Cada transición, como la escribe la cátedra: <b>N. Caso de uso que la dispara [condición] /método()</b>. Por ejemplo: <i>3. Registrar pago de cuota de un préstamo [es la última cuota] /pagar()</i> o <i>4. Validar vencimiento de préstamo [fecha actual &gt; fecha de vencimiento = SÍ] /vencer()</i>.
+      <ul><li>El <b>evento</b> es el caso de uso (con su número, si el enunciado lo da) en el que pasa el cambio. Los procesos automáticos («todos los días a la medianoche…») también son un caso de uso.</li>
+      <li>La <b>condición</b> va entre corchetes y solo si hace falta para distinguir: el mismo caso de uso puede llevar a dos estados distintos según la condición (evaluación exitosa o negativa).</li>
+      <li>El <b>método</b> tiene que estar en la clase y ser el mismo mensaje que recibe el objeto en la secuencia de ese caso de uso.</li></ul></li>
     <li>Autotransiciones cuando el evento no cambia el estado pero importa (pagar una cuota que no es la última).</li>
     <li>Estados finales: los que ya no cambian (Finalizado, Rechazado, DeBaja).</li>
     <li>Es la máquina de <b>una</b> clase: lo que le pasa a otra (el préstamo cuando se paga la cuota) no va.</li></ol>

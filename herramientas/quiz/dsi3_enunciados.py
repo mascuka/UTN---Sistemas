@@ -25,20 +25,7 @@ PASOS_BASE = ['<b>Cliente:</b> selecciona la opción de pago de una cuota.',
               '<b>Cliente:</b> selecciona una cuota.']
 
 
-def maquina_cuota_catedra():
-    E = {'PendienteDeAcreditacion': (185, 90), 'Programada': (440, 90), 'Anulada': (185, 330), 'Vencida': (800, 90),
-         'Pagada': (610, 330), 'Incobrable': (960, 330)}
-    T = [('PendienteDeAcreditacion', 'Programada', '2. Evaluar solicitud de préstamo\n[y la evaluación es exitosa] /programar()', (300, 44), None),
-         ('PendienteDeAcreditacion', 'Anulada', '2. Evaluar solicitud\nde préstamo [y la\nevaluación es negativa]\n/anular()', (100, 196), None),
-         ('Programada', 'Programada', '4. Validar vencimiento de préstamo\n[fecha actual > fecha de vencimiento = NO]', (440, 14), None),
-         ('Programada', 'Vencida', '4. Validar vencimiento de préstamo\n[fecha actual > fecha de\nvencimiento = SÍ] /vencer()', (620, 114), None),
-         ('Vencida', 'Vencida', '4. Validar vencimiento de préstamo\n[fecha actual > fecha de\nvencimiento = SÍ] /vencer()', (820, 10), None),
-         ('Programada', 'Pagada', '3. Registrar pago de\ncuota de un préstamo\n/pagar()', (604, 226), None),
-         ('Vencida', 'Pagada', '3. Registrar pago de\ncuota de un préstamo\n/pagar()', (770, 236), None),
-         ('Vencida', 'Incobrable', '10. Iniciar acción\njudicial\n/marcarIncobrable()', (945, 186), None),
-         ('Programada', 'Incobrable', '10. Iniciar acción judicial /marcarIncobrable()', (700, 412), [(440, 425), (960, 425)]),
-         ('Anulada', 'F0', '', (0, 0), None), ('Pagada', 'F1', '', (0, 0), None), ('Incobrable', 'F2', '', (0, 0), None)]
-    return maquina(E, T, 1080, 450, iniciales=[(30, 90, 'PendienteDeAcreditacion', '1. Solicitar préstamo\n/new()', (70, 50))], finales=[(185, 420), (720, 330), (1055, 330)])
+maquina_cuota_catedra = P.maquina_cuota
 
 
 def doc():

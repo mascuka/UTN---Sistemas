@@ -252,8 +252,17 @@ def clases(cajas, asociaciones, W, H):
                 lineas.append("<polygon points='" + ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts) + f"' fill='{TX if tipo == 'comp' else 'white'}' stroke='{TX}'/>")
         if rot:
             # rótulo cerca de la punta (lado "hacia")
-            fr = 0.5 if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 160 else 0.3
-            tx = p1[0] + (p0[0] - p1[0]) * fr + mov[0]; ty = p1[1] + (p0[1] - p1[1]) * fr - 4 + mov[1]
+            fr0 = 0.5 if math.hypot(p1[0] - p0[0], p1[1] - p0[1]) < 160 else 0.3
+            def lugar(fr, dy):
+                return p1[0] + (p0[0] - p1[0]) * fr + mov[0], p1[1] + (p0[1] - p1[1]) * fr - 4 + mov[1] + dy
+            def pisa(tx, ty):
+                ax, ay, aw = tx - 2.6 * len(rot) - 2, ty - 9, 5.2 * len(rot) + 4
+                return any(ax < c['x'] + c['w'] and ax + aw > c['x'] and ay < c['y'] + h(n) and ay + 12 > c['y'] for n, c in cajas.items())
+            # si el rótulo cae sobre una caja, se prueba más adentro de la línea o un poco arriba/abajo
+            cands = [(fr0, 0)] if len(a) > 4 else [(fr, dy) for dy in (0, -10, 12, -22, 24) for fr in (fr0, 0.4, 0.5, 0.6, 0.25, 0.7)]
+            tx, ty = next((lugar(*c_) for c_ in cands if not pisa(*lugar(*c_))), lugar(fr0, 0))
+            if pisa(tx, ty):
+                import sys; print(f'aviso: el rótulo «{rot}» ({d} → {hcia}) pisa una caja', file=sys.stderr)
             rotulos.append(f"<rect x='{tx - 2.6 * len(rot) - 2}' y='{ty - 9}' width='{5.2 * len(rot) + 4}' height='12' fill='white' opacity='.9'/>")
             rotulos.append(_t(tx, ty, rot, 8.6, 'middle', color='#1e3a8a'))
     s += lineas
