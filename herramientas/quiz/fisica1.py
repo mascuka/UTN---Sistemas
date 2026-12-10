@@ -28,7 +28,7 @@ G = 9.8
 
 T1, T2 = '1º parcial 1K13 2023 · Tema 1', '1º parcial 1K13 2023 · Tema 2'
 EJ = 'Parcial de ejemplo'
-T18, T22A, T22B = 'Teórico 2018', 'Teórico 2022 · Tema 1', 'Teórico 2022 · Tema 2'
+T17, T18, T22A, T22B = 'Teórico 2017', 'Teórico 2018', 'Teórico 2022 · Tema 1', 'Teórico 2022 · Tema 2'
 
 
 def num(en, resp, ex, f, **k): return _q('num', en, None, ex, f, num=resp, **k)
@@ -492,6 +492,8 @@ U.append(('Cinemática', 'Gráficos x–t y v–t, MRU y MRUV, encuentro, caída
         'En x es un MRU (vₓ = v₀ cos θ siempre); en y es un MRUV con a = −g. Arriba solo se anula v_y: el cuerpo sigue moviéndose en x y la aceleración sigue siendo g.', PRAC),
     una('Si se dispara desde el piso y se vuelve al mismo nivel, ¿con qué ángulo se logra el mayor alcance (sin aire)?', ['*45°', '30°', '60°', '90°'],
         'R = v₀² · sen(2θ) / g, máximo cuando sen(2θ) = 1 → θ = 45°. Para llegar más lejos con el mismo ángulo hay que aumentar v₀ (o disparar desde más alto). 30° y 60° dan el mismo alcance.', PRAC),
+    una('Arrojás una piedra hacia arriba. La fuerza gravitatoria actúa sobre la piedra…', ['*En todos los puntos de la trayectoria, también en el más alto', 'En todos los puntos menos en el más alto', 'En ningún punto de la trayectoria', 'Solo mientras baja'],
+        'El peso (m g) actúa siempre. En el punto más alto la velocidad es cero, pero la aceleración sigue siendo g hacia abajo: por eso la piedra empieza a bajar.', T17),
     una('Si se suelta una pelota de tenis y una bola de hierro desde la misma altura (sin rozamiento con el aire)…', ['*Llegan al mismo tiempo: las dos caen con la misma aceleración g', 'Llega primero la de hierro, porque pesa más', 'Llega primero la de tenis', 'Depende de la altura'],
         'En caída libre todos los cuerpos caen con a = g ≈ 9,8 m/s², sin importar la masa: y = y₀ − ½ g t².', PRAC),
     modelo('Escribí las ecuaciones cinemáticas generales. ¿Por qué se llaman así? ¿Sirven si la aceleración varía con el tiempo? ¿Y si es nula?',
@@ -539,6 +541,8 @@ U.append(('Leyes de Newton', 'Las tres leyes, diagrama de cuerpo libre, rozamien
     num('Dos cajas en reposo sobre hielo (sin rozamiento): <b>m₁ = 12 kg</b> y <b>m₂ = 30 kg</b>, pegadas. Se empuja la caja 1 con <b>50 N</b>, de modo que empuja a la 2. ¿Cuánto vale la aceleración y la fuerza entre las cajas?',
         f'a = {r("1,19")} m/s²; fuerza de contacto = {r("35,7")} N',
         f'Juntas: F = (m₁ + m₂) a → a = 50/42 = <b>{c(A_CAJAS, 2)} m/s²</b>.<br>Caja 2: la única fuerza horizontal es la que le hace la 1: F₁₂ = m₂ a = 30 · 1,19 = <b>{c(F_CONT, 1)} N</b>.<br>Caja 1: 50 − F₂₁ = 12 · 1,19 → F₂₁ = 35,7 N (acción y reacción).', T22A),
+    una('¿Quién ejerce la fuerza normal que dibujamos en el DCL de un cuerpo apoyado? ¿Es siempre igual al peso?', ['*La superficie de apoyo, perpendicular a ella; no siempre vale lo mismo que el peso', 'La Tierra; siempre es igual al peso', 'El propio cuerpo; siempre es igual al peso', 'La superficie; siempre es igual al peso'],
+        'La normal la hace la superficie que sostiene al cuerpo, perpendicular a ella. Vale lo que haga falta para que el cuerpo no la atraviese: en un plano inclinado N = m g cos θ; si lo empujás hacia abajo es mayor; si tirás de él hacia arriba, menor; en un ascensor que acelera hacia arriba, N = m (g + a).', T17),
     una('¿Cuál es la diferencia entre masa y peso?', ['*La masa mide la inercia (kg) y no cambia; el peso es la fuerza con que la Tierra atrae al cuerpo, P = m g (N)', 'Son lo mismo, en unidades distintas', 'El peso no cambia y la masa depende de g', 'La masa se mide en newton y el peso en kilogramos'],
         'En la Luna la masa es la misma, pero el peso es unas seis veces menor. 1 N = 1 kg · m/s².', PRAC),
 ]))
@@ -755,7 +759,7 @@ f = μ · N  →  μ = 30 / {c(N_BLQ, 1)} = {c(MU_BLQ, 3)}</pre>
 def doc_otros():
     filas = ''.join(f'<tr><td>{i}</td><td>{c(x, 2)}</td><td>{c(d, 3)}</td><td>{c(d * d, 6)}</td></tr>' for i, (x, d) in enumerate(zip(ARANDELA, DES_AR), 1))
     h = f'''<div class="cab"><small>Física 1 · 1º parcial · otros años</small><h1>Parcial de ejemplo y teóricos resueltos</h1>
-      <p>Un parcial práctico (mediciones, óptica y cinemática) y los teóricos 2018 y 2022, con las respuestas</p></div>
+      <p>Un parcial práctico (mediciones, óptica y cinemática) y los teóricos 2017, 2018 y 2022, con las respuestas</p></div>
     <p class="tip">Los teóricos de 2022 piden dibujar diagramas de cuerpo libre y explicar con palabras: acá están las respuestas que alcanzan para el parcial. Ojo: según lo que avisó la cátedra en 2023, en la U4 no hay preguntas de fuerza gravitatoria y en la U5 no entran las fuerzas conservativas y no conservativas.</p>
 
     <h2>Parcial de ejemplo · Problema 1 · Mediciones</h2>
@@ -837,6 +841,13 @@ v(t) = (v₀ cos θ ; v₀ sen θ − g t)         a = (0 ; −g)</pre>
     <div class="teo">No hace trabajo mecánico sobre la pesa, y la gravedad tampoco: no hay desplazamiento (W = F · d · cos θ con d = 0). Se cansa porque sus músculos consumen energía química, pero eso no es trabajo sobre la pesa.</div>
     <h3>6 · ¿Puede ser negativa la energía cinética? ¿Y la potencial gravitatoria?</h3>
     <div class="teo">La cinética no: K = ½ m v² ≥ 0. La potencial gravitatoria sí: U = m g h depende de dónde se ponga h = 0, y un cuerpo por debajo de esa referencia tiene U negativa. Lo que tiene sentido físico son las <b>diferencias</b> de energía potencial.</div>
+
+    <h2>Teórico 2017 · lo que no estaba en el de 2018</h2>
+    <div class="paso">El teórico 2017 del 1T1 es casi igual al de 2018 (el tiro oblicuo, las ecuaciones cinemáticas, el péndulo cónico, el bloque en el plano, el gimnasta y la energía). Estas dos preguntas son nuevas:</div>
+    <h3>4 · ¿Quién ejerce la fuerza normal que dibujamos en el DCL de un cuerpo apoyado? ¿Es siempre igual al peso? Ejemplo</h3>
+    <div class="teo">La ejerce la <b>superficie de apoyo</b>, perpendicular a ella. <b>No</b> es siempre igual al peso: vale lo que haga falta para que el cuerpo no atraviese la superficie. En un plano inclinado N = m g cos θ; si empujás el cuerpo contra el piso, N es mayor que el peso; si tirás de él hacia arriba con una cuerda inclinada, menor; en un ascensor que acelera hacia arriba, N = m (g + a). Además, peso y normal no son acción y reacción (actúan sobre el mismo cuerpo).</div>
+    <h3>6 · Arrojás una piedra hacia arriba; la fuerza gravitatoria actúa sobre la piedra: a) en todos los puntos; b) en todos menos en el más alto; c) en ninguno</h3>
+    <div class="teo"><b>a) En todos los puntos de la trayectoria.</b> En el punto más alto la velocidad es cero, pero el peso sigue actuando y la aceleración sigue siendo g hacia abajo: por eso empieza a bajar.</div>
 
     <h2>Teórico 2022 · Tema 1</h2>
     <h3>1 · Gráfico posición–tiempo de un movimiento rectilíneo</h3>
