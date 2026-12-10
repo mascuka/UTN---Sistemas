@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica de diagramas de secuencia · DSI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d8992'/%3E%3Cpath d='M18 14v36M46 14v36M18 26h24M42 22l4 4-4 4M46 40H22M22 36l-4 4 4 4' stroke='white' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fcfcfb; --card:#fff; --text:#1f1e1c; --text2:#46453f; --muted:#7c7b75;
+    --line:#e7e6e2; --line2:#d9d8d3; --accent:#2d8992; --accent-soft:#e4f3f5; --hover:#f1f0ec;
+    --ok:#3f7a55; --ok-soft:#e5efe7; --warn:#8a6a1c; --warn-soft:#f6edcf; --bad:#a3452d; --bad-soft:#f7e7e3;
+    --mark:#fff3c4; --ent:#ea580c; --ent-soft:#fff1e6; --bnd:#0e7490; --bnd-soft:#dff5f9; --ctl:#15803d; --ctl-soft:#e6f6ea;
+    --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+    --bg:#262624; --card:#30302e; --text:#ece9e1; --text2:#cfcbc1; --muted:#a39f95; --line:#3d3c39; --line2:#4a4945;
+    --accent:#5fb8c3; --accent-soft:#17393d; --hover:#343331; --ok:#8cc7a0; --ok-soft:#233328; --warn:#f2dfa6; --warn-soft:#463c1e;
+    --bad:#f0a08c; --bad-soft:#46302b; --mark:#4a4020; --ent:#fb923c; --ent-soft:#3d2a1c; --bnd:#67d3e6; --bnd-soft:#18343b; --ctl:#7fd39a; --ctl-soft:#1d3324; color-scheme:dark; } }
+  :root[data-theme="dark"]{
+    --bg:#262624; --card:#30302e; --text:#ece9e1; --text2:#cfcbc1; --muted:#a39f95; --line:#3d3c39; --line2:#4a4945;
+    --accent:#5fb8c3; --accent-soft:#17393d; --hover:#343331; --ok:#8cc7a0; --ok-soft:#233328; --warn:#f2dfa6; --warn-soft:#463c1e;
+    --bad:#f0a08c; --bad-soft:#46302b; --mark:#4a4020; --ent:#fb923c; --ent-soft:#3d2a1c; --bnd:#67d3e6; --bnd-soft:#18343b; --ctl:#7fd39a; --ctl-soft:#1d3324; color-scheme:dark; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans)}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+  header h1{font-size:16px;margin:0;font-weight:650}
+  header h1 small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+  .tabs{display:flex;gap:4px;background:var(--hover);padding:3px;border-radius:10px}
+  .tabs button{border:0;background:none;padding:6px 14px;border-radius:8px;font:inherit;color:var(--text2);cursor:pointer}
+  .tabs button.activo{background:var(--card);color:var(--text);box-shadow:0 1px 2px #0002;font-weight:600}
+  #progreso{color:var(--muted);font-size:12.5px;margin-left:auto}
+  #tema{border:1px solid var(--line2);background:var(--card);color:var(--text2);border-radius:8px;padding:5px 9px;cursor:pointer}
+  main{padding:14px 18px 60px;max-width:1500px;margin:0 auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .card h2{font-size:16px;margin:0 0 6px} .card h3{font-size:13.5px;margin:0 0 6px;color:var(--text2)}
+  .muted{color:var(--muted)} code{font-family:var(--mono);font-size:12.5px;background:var(--hover);padding:0 4px;border-radius:4px}
+  .btn{border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+  .btn:hover:not(:disabled){background:var(--hover)} .btn:disabled{opacity:.45;cursor:default}
+  .btn.prim{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600} .btn.prim:hover{filter:brightness(1.07);background:var(--accent)}
+  :root[data-theme="dark"] .btn.prim{color:#10292c}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.prim{color:#10292c} }
+  .btn.chico{font-size:12px;padding:4px 9px;margin-top:6px}
+  .chip{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:650}
+  /* lista de ejercicios */
+  .ejercicios{margin-bottom:12px}
+  .caso-fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+  .caso-nom{font-weight:650;font-size:12.5px;color:var(--text2);min-width:118px}
+  .ej-chip{border:1px solid var(--line2);background:var(--card);color:var(--text2);border-radius:20px;padding:3px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+  .ej-chip:hover{background:var(--hover)} .ej-chip.activo{border-color:var(--accent);background:var(--accent-soft);color:var(--text);font-weight:600}
+  .ej-chip.hecho{color:var(--ok)}
+  /* columnas */
+  .cols{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:14px;align-items:start}
+  .izq{position:sticky;top:64px;max-height:calc(100vh - 76px);overflow:auto;padding-right:2px}
+  .cols>*{min-width:0}
+  @media (max-width:900px){ .cols{grid-template-columns:1fr} .izq{position:static;max-height:none} }
+  @media (max-width:560px){ main{padding:10px 10px 50px} header{padding:8px 10px;gap:8px} .barra input{min-width:0;flex-basis:100%} .barra select{max-width:150px} .caso-nom{min-width:0;width:100%} .card{padding:12px} }
+  .consigna .tit{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .consigna h2{margin:0}
+  .repasa{font-size:13px;margin:4px 0} .repasa a{color:var(--accent)}
+  .pasos-ext{border-left:3px solid #e6b800;background:var(--mark);border-radius:6px;padding:6px 10px;margin-top:8px}
+  .paso-ext{display:flex;gap:8px;font-size:13px;margin:3px 0} .paso-ext .n,.cu td.n{font-weight:700;color:var(--muted);min-width:18px}
+  .pista{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:13px}
+  .contexto ul,.reglas ul,.basico ul{margin:0;padding-left:18px} .contexto li,.basico li,.reglas li{margin:3px 0;font-size:13px}
+  .cu summary{cursor:pointer;font-size:13.5px} .cu table{border-collapse:collapse;margin-top:8px;width:100%}
+  .cu td{border-top:1px solid var(--line);padding:5px 6px;vertical-align:top;font-size:13px} .cu tr.marca td{background:var(--mark)}
+  .cu .sub{font-weight:650;font-size:12.5px;margin:10px 0 2px;color:var(--text2)} .cu .alt{margin:0;padding-left:20px;font-size:12.5px;color:var(--text2)}
+  /* armado */
+  .ayuda{margin:0 0 8px;font-size:13px;color:var(--text2)} .ayuda b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;margin:0 2px}
+  .lienzo{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);max-height:62vh}
+  .barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .barra label{font-size:12.5px;color:var(--text2);display:flex;gap:5px;align-items:center}
+  .barra select,.barra input{font:inherit;font-size:13px;border:1px solid var(--line2);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--text)}
+  .barra select{max-width:190px} .barra input{flex:1;min-width:200px;font-family:var(--mono)}
+  .barra input:focus,.barra select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+  .sugs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;min-height:4px}
+  .sug{border:1px dashed var(--line2);background:none;color:var(--text2);border-radius:6px;padding:2px 8px;font:12px var(--mono);cursor:pointer} .sug:hover{background:var(--hover);color:var(--text)}
+  .herr,.acciones{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center} .herr .sep{flex:1}
+  .acciones{border-top:1px solid var(--line);padding-top:10px}
+  .res{margin-top:10px;border-radius:8px;padding:8px 12px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .res.ok{background:var(--ok-soft);color:var(--ok)} .res.mal{background:var(--bad-soft);color:var(--bad)}
+  .notas{list-style:none;margin:8px 0 0;padding:0} .nota{padding:5px 10px 5px 30px;border-radius:7px;margin:4px 0;font-size:13px;position:relative;cursor:default}
+  .nota[data-fila]{cursor:pointer} .nota::before{position:absolute;left:10px;font-weight:700}
+  .nota.ok::before{content:'✓';color:var(--ok)} .nota.nombre::before{content:'~';color:var(--warn)} .nota.mal::before,.nota.sobra::before,.nota.falta::before{content:'✗';color:var(--bad)}
+  .nota.frag::before{content:'⟳';color:var(--warn)} .nota.aviso::before,.nota.opcional::before{content:'i';color:var(--muted)}
+  .nota.nombre,.nota.frag{background:var(--warn-soft)} .nota.mal,.nota.sobra,.nota.falta{background:var(--bad-soft)} .nota.aviso,.nota.opcional{background:var(--hover)}
+  .solucion .porque{padding-left:4px;list-style:none;font-size:13px;margin:10px 0 0} .solucion .porque li{margin:3px 0} .solucion li.opc{color:var(--muted)}
+  /* lo básico */
+  .basico-intro p{margin:0 0 12px;color:var(--text2)}
+  .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px} .grilla .card{margin:0}
+  @media (max-width:520px){ .grilla{grid-template-columns:1fr} }
+  .basico .cuando{font-size:13px;margin:0 0 8px;color:var(--text2)} .basico .variantes{font-size:12.5px;color:var(--text2);margin:8px 0 0}
+  .mini{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:8px}
+  .brilla{outline:3px solid var(--accent);transition:outline .3s}
+  /* dibujo */
+  .diag{display:block;font-family:var(--sans)}
+  .diag text{fill:var(--text);font-size:11.5px} .diag .vida-t{font-weight:650;font-size:11px;text-anchor:middle}
+  .diag .linea-vida{stroke:var(--line2);stroke-dasharray:4 3}
+  .diag .vida{cursor:pointer} .diag .vida-hit{fill:transparent} .diag .vida:hover .vida-hit{fill:var(--hover)}
+  .diag .vida.desde .vida-hit{fill:var(--accent-soft);stroke:var(--accent)} .diag .vida.hacia .vida-hit{fill:var(--ok-soft);stroke:var(--ok)}
+  .mini .diag .vida{cursor:default} .mini .diag .vida:hover .vida-hit{fill:transparent}
+  .diag .ic-actor circle,.diag .ic-actor line,.diag .ic-actor polyline{stroke:var(--text);fill:none;stroke-width:1.3}
+  .diag .ic-boundary{fill:var(--bnd-soft);stroke:var(--bnd);stroke-width:1.4} .diag .ic-control{fill:var(--ctl-soft);stroke:var(--ctl);stroke-width:1.4}
+  .diag .ic-entity{fill:var(--ent-soft);stroke:var(--ent);stroke-width:1.4} .diag .ic-trazo{stroke:var(--text2);stroke-width:1.4;fill:none} .diag .ic-ent{stroke:var(--ent)}
+  .diag .msg line,.diag .msg polyline{stroke:var(--text);stroke-width:1.2} .diag .msg polygon{fill:var(--text)}
+  .diag .msg.antes text{fill:var(--muted)} .diag .msg.antes line,.diag .msg.antes polyline{stroke:var(--line2)} .diag .msg.antes polygon{fill:var(--line2)}
+  .diag .msg.opc text{fill:var(--muted)}
+  .diag .fila{fill:transparent;cursor:pointer} .diag .fila:hover{fill:var(--hover)} .diag .fila.sel{fill:var(--accent-soft);stroke:var(--accent);stroke-dasharray:3 2}
+  .diag .fila.ok{fill:var(--ok-soft)} .diag .fila.nombre,.diag .fila.frag{fill:var(--warn-soft)} .diag .fila.mal,.diag .fila.sobra{fill:var(--bad-soft)} .diag .fila.opcional{fill:var(--hover)}
+  .diag .fila.sel.ok,.diag .fila.sel.mal{stroke:var(--accent)}
+  .diag .frag{fill:none;stroke:var(--muted);stroke-width:1} .diag .frag-tab{fill:var(--hover);stroke:var(--muted)} .diag .frag-t{font-weight:700;font-size:10.5px}
+  .diag .frag-c{font-style:italic;font-size:10.5px;fill:var(--text2)} .diag .num{fill:var(--accent);font-weight:700;font-size:10px}
+  #aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;transition:.25s;pointer-events:none;max-width:90vw;z-index:9}
+  #aviso.ver{opacity:.95;transform:translate(-50%,0)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Práctica de diagramas de secuencia<small>DISEÑO DE SISTEMAS DE INFORMACIÓN · 1º PARCIAL</small></h1>
+  <div class="tabs"><button data-vista="basico">Lo básico</button><button data-vista="practicar">Practicar</button></div>
+  <span id="progreso"></span>
+  <button id="tema" title="Claro / oscuro">☾</button>
+</header>
+<main id="main"></main>
+<div id="aviso"></div>
+<footer>Funciona sin internet. Lo que armás queda guardado en este navegador.</footer>
+<script>window.DATOS = {"casos": {"creditin": {"titulo": "CreditIn · Registrar pago de cuota de un préstamo", "origen": "1º parcial 30/05/2026", "escenario": "Pago de cuota programada de un préstamo al día", "actor": "Cliente", "contexto": ["El <b>Préstamo<\/b> guarda su historial de estados (la situación actual y las anteriores): va con <b>CambioEstado<\/b>.", "La <b>Cuota<\/b> solo tiene su situación actual: va asociada directo a <b>Estado<\/b>.", "Un préstamo está <b>activo<\/b> si está al día o en mora (observación 1)."], "pasos": ["<b>Cliente:<\/b> selecciona la opción de pago de una cuota.", "<b>Sistema:<\/b> obtiene los préstamos activos del cliente logueado y muestra de cada uno su número, saldo pendiente y cantidad de cuotas. Ver observación 1.", "<b>Cliente:<\/b> selecciona un préstamo.", "<b>Sistema:<\/b> busca y muestra las cuotas del préstamo, con su número, fecha de vencimiento y monto base, ordenadas por fecha de vencimiento ascendente.", "<b>Sistema:<\/b> solicita que se seleccione la o las cuotas que se desean pagar.", "<b>Cliente:<\/b> selecciona una cuota.", "<b>Sistema:<\/b> obtiene el estado de la cuota seleccionada y la cuota está en estado <b>programada<\/b>.", "<b>Sistema:<\/b> muestra el monto a abonar, que corresponde al monto base de la cuota.", "<b>Sistema:<\/b> solicita confirmación al cliente.", "<b>Cliente:<\/b> confirma el pago de la cuota.", "<b>Sistema:<\/b> llama al caso de uso <i>Registrar pago de cuota<\/i> para realizar el pago de la cuota, enviando el monto a pagar. Informa la ejecución exitosa del caso de uso.", "<b>Sistema:<\/b> actualiza el estado de la cuota a <b>pagada<\/b> y actualiza el saldo pendiente del préstamo.", "<b>Sistema:<\/b> para validar si el préstamo cambia de estado busca si posee cuotas pendientes de pago y no posee más cuotas por pagar. Actualiza el estado del préstamo a <b>finalizado<\/b>. Fin del caso de uso."], "alt": ["El cliente no tiene préstamos activos.", "El estado de la cuota es vencida.", "El cliente no confirma el pago.", "El caso de uso Registrar pago de cuota falla.", "La cuota no es la última en mora. El préstamo no cambia de estado.", "La cuota es la única en mora. El préstamo pasa a estado al día.", "La cuota no es la última impaga. El préstamo no cambia de estado.", "La cuota no está en un estado válido para pagar."], "obs": ["Se considera que un préstamo está activo en tanto esté al día o en mora."]}, "cajas": {"titulo": "Cajas de seguridad · Registrar solicitud de acceso forzado", "origen": "1º parcial 17/05/2025", "escenario": "Por orden judicial", "actor": "RA (Responsable Administrativo)", "contexto": ["El <b>Contrato<\/b> guarda fecha, hora y responsable de cada cambio de estado (RN 14): va con <b>CambioEstado<\/b>, que conoce al Usuario responsable.", "La <b>CajaDeSeguridad<\/b> solo tiene su estado actual.", "Los motivos (fallecimiento, orden judicial, catástrofe natural) son objetos de <b>TipoAccesoForzado<\/b>."], "pasos": ["<b>RA:<\/b> selecciona la opción Registrar solicitud de acceso forzado a cajas de seguridad.", "<b>Sistema:<\/b> pide que se seleccione el motivo que requiere el acceso forzado a la caja de seguridad.", "<b>RA:<\/b> selecciona el motivo «Orden judicial».", "<b>Sistema:<\/b> pide que se ingrese el DNI de la persona referida en la orden judicial.", "<b>RA:<\/b> ingresa el DNI del cliente.", "<b>Sistema:<\/b> busca los datos del cliente, valida que es titular en algún contrato (encuentra al menos uno), muestra sus datos y pide que se confirme si corresponden con los de la orden judicial.", "<b>RA:<\/b> confirma los datos.", "<b>Sistema:<\/b> busca y muestra todos los contratos vigentes del cliente en los que es titular (número de contrato, fecha de vigencia y número de caja asociada) y encuentra al menos uno.", "<b>Sistema:<\/b> pide que se seleccione el o los contratos de las cajas especificadas en la orden judicial.", "<b>RA:<\/b> selecciona los contratos que corresponden.", "<b>Sistema:<\/b> pide confirmación de la creación de la solicitud de acceso forzado.", "<b>RA:<\/b> confirma la creación.", "<b>Sistema:<\/b> registra la solicitud de acceso forzado y actualiza el estado del o los contratos a «ConAccesoForzado», registrando fecha y hora de la actualización y el responsable (usuario logueado). Actualiza al estado «ConAccesoForzado» cada caja asociada a cada contrato. Fin del caso de uso."], "alt": ["No se encuentran datos de cliente asociados al DNI.", "No se confirman los datos del cliente.", "No se encuentran contratos vigentes asociados al DNI.", "No se confirma la registración de la solicitud.", "El motivo de acceso forzado es Fallecimiento.", "El motivo de acceso forzado es Catástrofe natural."], "obs": ["El RA puede cancelar en cualquier momento antes de confirmar.", "Leer la regla de negocio 8, Acceso forzado a una caja de seguridad."]}}, "ejercicios": [{"id": "c1", "caso": "creditin", "titulo": "Cómo empieza", "parte": "inicio", "pasos": [1], "vidas": [["act", "Cliente", "actor"], ["pan", ":PantallaPagoCuota", "boundary"], ["ges", ":GestorPagoCuota", "control"]], "consigna": "Modelá el paso 1: el cliente elige la opción. Son siempre los mismos tres mensajes.", "sol": [{"t": "m", "d": "act", "h": "pan", "n": "opcionPagarCuota()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"], "por": "El actor siempre le habla a la pantalla, nunca al gestor."}, {"t": "m", "d": "pan", "h": "pan", "n": "habilitarVentana()", "ok": ["(habilitar|abrir|mostrar)(ventana|pantalla)\\w*"], "por": "La pantalla se abre a sí misma."}, {"t": "m", "d": "pan", "h": "ges", "n": "opcionPagarCuota()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"], "por": "La pantalla le avisa al gestor (Controlador) con el mismo nombre."}], "pistas": ["El actor le habla a la pantalla, nunca al gestor.", "La pantalla se abre a sí misma (autollamada) y después le avisa al gestor.", "Los nombres: opcionPagarCuota(), habilitarVentana() y otra vez opcionPagarCuota()."]}, {"id": "c2", "caso": "creditin", "titulo": "El cliente logueado", "parte": "logueado", "pasos": [2], "vidas": [["ges", ":GestorPagoCuota", "control"], ["ses", "actual:Sesion", "entity"], ["cli", "logueado:Cliente", "entity"], ["pre", ":Prestamo", "entity"]], "consigna": "Paso 2, primera parte: «del cliente logueado». ¿A quién le pregunta el gestor quién está logueado?", "sol": [{"t": "m", "d": "ges", "h": "ges", "n": "buscarClienteLogueado()", "ok": ["buscar(cliente|usuario)\\w*"], "opc": true, "por": "Autollamada que ordena el trabajo: no es obligatoria."}, {"t": "m", "d": "ges", "h": "ses", "n": "getCliente()", "ok": ["(get|obtener|conocer|buscar)(cliente|usuario)\\w*"], "por": "La sesión actual conoce quién está logueado."}], "antes": "c1", "pistas": ["Hay un objeto que sabe quién inició sesión.", "Es <i>actual:Sesion<\/i>. El gestor le pide el cliente."]}, {"id": "c3", "caso": "creditin", "titulo": "Préstamos activos (estado con historial)", "parte": "estadoActual", "pasos": [2], "vidas": [["ges", ":GestorPagoCuota", "control"], ["cli", "logueado:Cliente", "entity"], ["pre", ":Prestamo", "entity"], ["ce", ":CambioEstado", "entity"], ["cea", "actual:CambioEstado", "entity"], ["est", ":Estado", "entity"]], "consigna": "Paso 2: «obtiene los préstamos activos». Un préstamo está activo si está al día o en mora, y su estado se guarda con CambioEstado.", "sol": [{"t": "m", "d": "ges", "h": "ges", "n": "buscarPrestamosActivos()", "ok": ["buscarprestamo\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "cli", "n": "buscarPrestamosActivos()", "ok": ["(buscar|get|obtener|conocer)prestamo\\w*"], "por": "Experto: el cliente conoce sus préstamos; el gestor no los recorre él."}, {"t": "loop", "c": "por cada préstamo del cliente"}, {"t": "m", "d": "cli", "h": "pre", "n": "esActivo()", "ok": ["(es|esta)(activo|vigente)\\w*"], "por": "Le pregunta a cada préstamo si está activo."}, {"t": "m", "d": "pre", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo|esvigente\\w*"], "por": "El préstamo busca su CambioEstado actual (el que no tiene fecha de fin)."}, {"t": "m", "d": "pre", "h": "cea", "n": "esActivo()", "ok": ["(es|esta)(activo|vigente)\\w*"], "por": "Al CambioEstado actual le pregunta si es activo…"}, {"t": "m", "d": "cea", "h": "est", "n": "esActivo()", "ok": ["(es|esta)(activo|vigente)\\w*"], "por": "…y este le pregunta a su Estado (Experto en cada paso)."}, {"t": "fin"}], "antes": "c2", "pistas": ["¿Quién conoce los préstamos del cliente? El cliente: el gestor se los pide a él.", "El cliente recorre sus préstamos (loop) y a cada uno le pregunta esActivo().", "El préstamo busca su CambioEstado actual (*esEstadoActual()), le pregunta esActivo() y ese CambioEstado se lo pregunta a su Estado."]}, {"id": "c4", "caso": "creditin", "titulo": "Mostrar los préstamos y pedir que elija", "parte": "mostrar", "pasos": [2], "vidas": [["act", "Cliente", "actor"], ["pan", ":PantallaPagoCuota", "boundary"], ["ges", ":GestorPagoCuota", "control"], ["cli", "logueado:Cliente", "entity"], ["pre", ":Prestamo", "entity"]], "consigna": "Paso 2, final: de cada préstamo activo se muestran número, saldo pendiente y cantidad de cuotas. Después hay que pedir que elija uno.", "sol": [{"t": "loop", "c": "por cada préstamo activo"}, {"t": "m", "d": "cli", "h": "pre", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"]}, {"t": "m", "d": "cli", "h": "pre", "n": "getSaldoPendiente()", "ok": ["getsaldo\\w*"]}, {"t": "m", "d": "cli", "h": "pre", "n": "getCantidadCuotas()", "ok": ["get(cantidad|cant)cuotas?\\w*|contarcuotas"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarPrestamos()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"], "por": "El gestor le pasa los datos a la pantalla."}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionPrestamo()", "ok": ["(solicitar|pedir)\\w*"], "por": "Y le pide que el actor elija (paso 3)."}], "antes": "c3", "pistas": ["Los datos se le piden a cada préstamo con get…() dentro de un loop.", "Al final el gestor llama a la pantalla dos veces: mostrar y solicitar la selección."]}, {"id": "c5", "caso": "creditin", "titulo": "Tomar la selección y buscar las cuotas", "parte": "tomar", "pasos": [3, 4, 5], "vidas": [["act", "Cliente", "actor"], ["pan", ":PantallaPagoCuota", "boundary"], ["ges", ":GestorPagoCuota", "control"], ["sel", "seleccionado:Prestamo", "entity"], ["cuo", ":Cuota", "entity"]], "consigna": "Pasos 3 a 5: el cliente elige un préstamo; el sistema busca sus cuotas, las ordena por vencimiento, las muestra y pide que elija.", "sol": [{"t": "m", "d": "act", "h": "pan", "n": "tomarSeleccionPrestamo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionPrestamo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarCuotas()", "ok": ["buscarcuotas?\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sel", "n": "buscarCuotas()", "ok": ["(buscar|get|obtener|conocer)cuotas?\\w*"], "por": "Experto: el préstamo seleccionado conoce sus cuotas."}, {"t": "loop", "c": "por cada cuota del préstamo"}, {"t": "m", "d": "sel", "h": "cuo", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"]}, {"t": "m", "d": "sel", "h": "cuo", "n": "getFechaVencimiento()", "ok": ["getfecha\\w*"]}, {"t": "m", "d": "sel", "h": "cuo", "n": "getMontoBase()", "ok": ["getmonto\\w*"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "ordenarPorVencimiento()", "ok": ["ordenar\\w*"], "por": "Ordenar es trabajo del gestor: autollamada."}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarCuotas()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionCuota()", "ok": ["(solicitar|pedir)\\w*"]}], "pistas": ["Lo que elige el actor: actor → pantalla tomarSeleccion…() y pantalla → gestor igual.", "Las cuotas se las pide el gestor a <i>seleccionado:Prestamo<\/i>, que las recorre con un loop.", "Ordenar es una autollamada del gestor."]}, {"id": "c6", "caso": "creditin", "titulo": "Validar el estado de la cuota (sin historial)", "parte": "estadoDirecto", "pasos": [6, 7, 8], "vidas": [["act", "Cliente", "actor"], ["pan", ":PantallaPagoCuota", "boundary"], ["ges", ":GestorPagoCuota", "control"], ["cuo", ":Cuota", "entity"], ["est", ":Estado", "entity"]], "consigna": "Pasos 6 a 8: el cliente elige una cuota; el sistema verifica que esté programada y muestra el monto a pagar. La cuota no guarda historial: tiene su Estado directo.", "sol": [{"t": "m", "d": "act", "h": "pan", "n": "tomarSeleccionCuota()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionCuota()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "validarCuotaProgramada()", "ok": ["(validar|verificar|controlar)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "cuo", "n": "esProgramada()", "ok": ["(es|esta)programad\\w*|validarprogramad\\w*"], "por": "Experto: la cuota sabe su estado."}, {"t": "m", "d": "cuo", "h": "est", "n": "esProgramada()", "ok": ["(es|esta)programad\\w*"], "por": "Como la cuota no tiene historial, le pregunta directo a su Estado."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarMontoAPagar()", "ok": ["(buscar|calcular|obtener)monto\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "cuo", "n": "getMontoBase()", "ok": ["getmonto\\w*"], "por": "El monto a pagar es el monto base de la cuota (paso 8)."}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarMontoAPagar()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}], "pistas": ["Sin historial no hay CambioEstado: la cuota le pregunta directo a su Estado.", "El monto a abonar es el monto base de la cuota."]}, {"id": "c7", "caso": "creditin", "titulo": "Confirmar y llamar al caso de uso incluido", "parte": "confirmar", "pasos": [9, 10, 11], "vidas": [["act", "Cliente", "actor"], ["pan", ":PantallaPagoCuota", "boundary"], ["ges", ":GestorPagoCuota", "control"]], "consigna": "Pasos 9 a 11: pedir confirmación, tomarla, llamar al caso de uso <i>Registrar pago de cuota<\/i> e informar que salió bien.", "sol": [{"t": "m", "d": "ges", "h": "pan", "n": "solicitarConfirmacion()", "ok": ["(solicitar|pedir)\\w*"], "por": "Paso 9."}, {"t": "m", "d": "act", "h": "pan", "n": "tomarConfirmacion()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarConfirmacion()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "registrarPagoCuota()", "ok": ["(registrar|llamar|ejecutar|incluir|pagar)\\w*"], "por": "El caso de uso incluido se muestra como una autollamada del gestor con una nota «include»."}, {"t": "m", "d": "ges", "h": "pan", "n": "informarPagoExitoso()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"], "por": "«Informa la ejecución exitosa»."}], "pistas": ["La confirmación es como cualquier dato del actor: solicitar → tomar → tomar.", "El CU incluido es una autollamada del gestor (con una nota «include»)."]}, {"id": "c8", "caso": "creditin", "titulo": "Pasar la cuota a Pagada (sin historial)", "parte": "cambiarDirecto", "pasos": [12], "vidas": [["ges", ":GestorPagoCuota", "control"], ["sel", "seleccionado:Prestamo", "entity"], ["cuo", ":Cuota", "entity"], ["est", ":Estado", "entity"]], "consigna": "Paso 12: la cuota pasa a <b>pagada<\/b> y se actualiza el saldo del préstamo.", "sol": [{"t": "m", "d": "ges", "h": "ges", "n": "buscarEstadoPagada()", "ok": ["buscarestado\\w*"], "opc": true}, {"t": "loop", "c": "por cada estado"}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoCuota()", "ok": ["(es|sos)(de)?ambito\\w*"], "por": "Primero, que sea un estado de cuota…"}, {"t": "m", "d": "ges", "h": "est", "n": "esPagada()", "ok": ["(es|sos)pagad\\w*"], "por": "…y después, que sea Pagada."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "cuo", "n": "pagar(pagada)", "ok": ["(pagar|setestado|cambiarestado|actualizarestado|registrarpago)\\w*"], "por": "El gestor le pide a la cuota que cambie (le pasa el estado que buscó)."}, {"t": "m", "d": "cuo", "h": "cuo", "n": "setEstado(pagada)", "ok": ["setestado\\w*"], "opc": true, "por": "La cuota se cambia el estado a sí misma."}, {"t": "m", "d": "ges", "h": "ges", "n": "actualizarSaldo()", "ok": ["actualizarsaldo\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sel", "n": "actualizarSaldo(monto)", "ok": ["(actualizar|descontar|set|restar)\\w*saldo\\w*"], "por": "Experto: el préstamo sabe su saldo."}], "pistas": ["Primero hay que encontrar el objeto Estado «Pagada»: loop sobre :Estado preguntando el ámbito y el nombre.", "Después el gestor le pide a la cuota que cambie, pasándole ese estado.", "El saldo lo sabe el préstamo: actualizarSaldo(monto)."]}, {"id": "c9", "caso": "creditin", "titulo": "Finalizar el préstamo (con historial)", "parte": "cambiarHistorial", "pasos": [13], "vidas": [["ges", ":GestorPagoCuota", "control"], ["sel", "seleccionado:Prestamo", "entity"], ["ce", ":CambioEstado", "entity"], ["cea", "actual:CambioEstado", "entity"], ["nce", "nuevo:CambioEstado", "entity"], ["cuo", ":Cuota", "entity"], ["est", ":Estado", "entity"]], "consigna": "Paso 13: si el préstamo ya no tiene cuotas por pagar, pasa a <b>finalizado<\/b>. El préstamo guarda historial: se cierra el CambioEstado actual y se crea uno nuevo. Después, fin del caso de uso.", "sol": [{"t": "m", "d": "ges", "h": "ges", "n": "validarCambioEstadoPrestamo()", "ok": ["(validar|verificar|controlar)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sel", "n": "tieneCuotasPendientes()", "ok": ["(tiene|tenes|hay|quedan|buscar|estan)\\w*(cuota|pendiente|pagad)\\w*"], "por": "Experto: el préstamo conoce sus cuotas."}, {"t": "loop", "c": "por cada cuota del préstamo"}, {"t": "m", "d": "sel", "h": "cuo", "n": "esPagada()", "ok": ["(es|esta)(pagad|pendiente)\\w*"]}, {"t": "m", "d": "cuo", "h": "est", "n": "esPagada()", "ok": ["(es|esta)(pagad|pendiente)\\w*"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarEstadoFinalizado()", "ok": ["buscarestado\\w*"], "opc": true}, {"t": "loop", "c": "por cada estado"}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoPrestamo()", "ok": ["(es|sos)(de)?ambito\\w*"]}, {"t": "m", "d": "ges", "h": "est", "n": "esFinalizado()", "ok": ["(es|sos)finalizad\\w*"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "getFechaHoraActual()", "ok": ["(get|obtener|tomar|buscar)fecha\\w*"], "por": "Para el historial hace falta la fecha y hora del cambio."}, {"t": "m", "d": "ges", "h": "sel", "n": "finalizar(fechaHoraActual, finalizado)", "ok": ["(finalizar|cambiarestado|actualizarestado|setestado)\\w*"], "por": "El gestor le pide al préstamo que cambie de estado; el resto lo hace el préstamo."}, {"t": "m", "d": "sel", "h": "sel", "n": "buscarCambioEstadoActual()", "ok": ["buscar\\w*"], "opc": true}, {"t": "m", "d": "sel", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo\\w*"], "por": "Busca el CambioEstado actual…"}, {"t": "m", "d": "sel", "h": "cea", "n": "setFechaHoraFin(fechaHoraActual)", "ok": ["set(fecha)?(hora)?fin\\w*|cerrar|finalizar"], "por": "…y lo cierra poniéndole la fecha de fin."}, {"t": "m", "d": "sel", "h": "sel", "n": "crearCambioEstado()", "ok": ["crear\\w*"], "opc": true}, {"t": "m", "d": "sel", "h": "nce", "n": "new(fechaHoraActual, finalizado)", "ok": ["(new|crear|nuevo|nueva)\\w*"], "por": "Creador: el préstamo crea su nuevo CambioEstado porque los contiene."}, {"t": "m", "d": "ges", "h": "ges", "n": "finCU()", "ok": ["fin(cu|casodeuso|caso)?"], "por": "Último paso: fin del caso de uso."}], "antes": "c8", "pistas": ["¿Quedan cuotas? Se lo preguntás al préstamo, que recorre sus cuotas.", "Buscá el Estado Finalizado (ámbito préstamo) y la fecha y hora actual.", "El préstamo busca su CambioEstado actual, le pone setFechaHoraFin() y crea uno nuevo con new()."]}, {"id": "c0", "caso": "creditin", "titulo": "El caso completo", "parte": "completo", "pasos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "vidas": [["act", "Cliente", "actor"], ["pan", ":PantallaPagoCuota", "boundary"], ["ges", ":GestorPagoCuota", "control"], ["ses", "actual:Sesion", "entity"], ["cli", "logueado:Cliente", "entity"], ["pre", ":Prestamo", "entity"], ["sel", "seleccionado:Prestamo", "entity"], ["ce", ":CambioEstado", "entity"], ["cea", "actual:CambioEstado", "entity"], ["nce", "nuevo:CambioEstado", "entity"], ["cuo", ":Cuota", "entity"], ["est", ":Estado", "entity"]], "consigna": "Todo el escenario «pago de cuota programada de un préstamo al día», del paso 1 al 13. Es lo que se toma en el parcial.", "sol": [{"t": "m", "d": "act", "h": "pan", "n": "opcionPagarCuota()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"], "por": "El actor siempre le habla a la pantalla, nunca al gestor."}, {"t": "m", "d": "pan", "h": "pan", "n": "habilitarVentana()", "ok": ["(habilitar|abrir|mostrar)(ventana|pantalla)\\w*"], "por": "La pantalla se abre a sí misma."}, {"t": "m", "d": "pan", "h": "ges", "n": "opcionPagarCuota()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"], "por": "La pantalla le avisa al gestor (Controlador) con el mismo nombre."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarClienteLogueado()", "ok": ["buscar(cliente|usuario)\\w*"], "opc": true, "por": "Autollamada que ordena el trabajo: no es obligatoria."}, {"t": "m", "d": "ges", "h": "ses", "n": "getCliente()", "ok": ["(get|obtener|conocer|buscar)(cliente|usuario)\\w*"], "por": "La sesión actual conoce quién está logueado."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarPrestamosActivos()", "ok": ["buscarprestamo\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "cli", "n": "buscarPrestamosActivos()", "ok": ["(buscar|get|obtener|conocer)prestamo\\w*"], "por": "Experto: el cliente conoce sus préstamos; el gestor no los recorre él."}, {"t": "loop", "c": "por cada préstamo del cliente"}, {"t": "m", "d": "cli", "h": "pre", "n": "esActivo()", "ok": ["(es|esta)(activo|vigente)\\w*"], "por": "Le pregunta a cada préstamo si está activo."}, {"t": "m", "d": "pre", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo|esvigente\\w*"], "por": "El préstamo busca su CambioEstado actual (el que no tiene fecha de fin)."}, {"t": "m", "d": "pre", "h": "cea", "n": "esActivo()", "ok": ["(es|esta)(activo|vigente)\\w*"], "por": "Al CambioEstado actual le pregunta si es activo…"}, {"t": "m", "d": "cea", "h": "est", "n": "esActivo()", "ok": ["(es|esta)(activo|vigente)\\w*"], "por": "…y este le pregunta a su Estado (Experto en cada paso)."}, {"t": "fin"}, {"t": "loop", "c": "por cada préstamo activo"}, {"t": "m", "d": "cli", "h": "pre", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"]}, {"t": "m", "d": "cli", "h": "pre", "n": "getSaldoPendiente()", "ok": ["getsaldo\\w*"]}, {"t": "m", "d": "cli", "h": "pre", "n": "getCantidadCuotas()", "ok": ["get(cantidad|cant)cuotas?\\w*|contarcuotas"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarPrestamos()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"], "por": "El gestor le pasa los datos a la pantalla."}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionPrestamo()", "ok": ["(solicitar|pedir)\\w*"], "por": "Y le pide que el actor elija (paso 3)."}, {"t": "m", "d": "act", "h": "pan", "n": "tomarSeleccionPrestamo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionPrestamo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarCuotas()", "ok": ["buscarcuotas?\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sel", "n": "buscarCuotas()", "ok": ["(buscar|get|obtener|conocer)cuotas?\\w*"], "por": "Experto: el préstamo seleccionado conoce sus cuotas."}, {"t": "loop", "c": "por cada cuota del préstamo"}, {"t": "m", "d": "sel", "h": "cuo", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"]}, {"t": "m", "d": "sel", "h": "cuo", "n": "getFechaVencimiento()", "ok": ["getfecha\\w*"]}, {"t": "m", "d": "sel", "h": "cuo", "n": "getMontoBase()", "ok": ["getmonto\\w*"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "ordenarPorVencimiento()", "ok": ["ordenar\\w*"], "por": "Ordenar es trabajo del gestor: autollamada."}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarCuotas()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionCuota()", "ok": ["(solicitar|pedir)\\w*"]}, {"t": "m", "d": "act", "h": "pan", "n": "tomarSeleccionCuota()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionCuota()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "validarCuotaProgramada()", "ok": ["(validar|verificar|controlar)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "cuo", "n": "esProgramada()", "ok": ["(es|esta)programad\\w*|validarprogramad\\w*"], "por": "Experto: la cuota sabe su estado."}, {"t": "m", "d": "cuo", "h": "est", "n": "esProgramada()", "ok": ["(es|esta)programad\\w*"], "por": "Como la cuota no tiene historial, le pregunta directo a su Estado."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarMontoAPagar()", "ok": ["(buscar|calcular|obtener)monto\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "cuo", "n": "getMontoBase()", "ok": ["getmonto\\w*"], "por": "El monto a pagar es el monto base de la cuota (paso 8)."}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarMontoAPagar()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarConfirmacion()", "ok": ["(solicitar|pedir)\\w*"], "por": "Paso 9."}, {"t": "m", "d": "act", "h": "pan", "n": "tomarConfirmacion()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarConfirmacion()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "registrarPagoCuota()", "ok": ["(registrar|llamar|ejecutar|incluir|pagar)\\w*"], "por": "El caso de uso incluido se muestra como una autollamada del gestor con una nota «include»."}, {"t": "m", "d": "ges", "h": "pan", "n": "informarPagoExitoso()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"], "por": "«Informa la ejecución exitosa»."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarEstadoPagada()", "ok": ["buscarestado\\w*"], "opc": true}, {"t": "loop", "c": "por cada estado"}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoCuota()", "ok": ["(es|sos)(de)?ambito\\w*"], "por": "Primero, que sea un estado de cuota…"}, {"t": "m", "d": "ges", "h": "est", "n": "esPagada()", "ok": ["(es|sos)pagad\\w*"], "por": "…y después, que sea Pagada."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "cuo", "n": "pagar(pagada)", "ok": ["(pagar|setestado|cambiarestado|actualizarestado|registrarpago)\\w*"], "por": "El gestor le pide a la cuota que cambie (le pasa el estado que buscó)."}, {"t": "m", "d": "cuo", "h": "cuo", "n": "setEstado(pagada)", "ok": ["setestado\\w*"], "opc": true, "por": "La cuota se cambia el estado a sí misma."}, {"t": "m", "d": "ges", "h": "ges", "n": "actualizarSaldo()", "ok": ["actualizarsaldo\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sel", "n": "actualizarSaldo(monto)", "ok": ["(actualizar|descontar|set|restar)\\w*saldo\\w*"], "por": "Experto: el préstamo sabe su saldo."}, {"t": "m", "d": "ges", "h": "ges", "n": "validarCambioEstadoPrestamo()", "ok": ["(validar|verificar|controlar)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sel", "n": "tieneCuotasPendientes()", "ok": ["(tiene|tenes|hay|quedan|buscar|estan)\\w*(cuota|pendiente|pagad)\\w*"], "por": "Experto: el préstamo conoce sus cuotas."}, {"t": "loop", "c": "por cada cuota del préstamo"}, {"t": "m", "d": "sel", "h": "cuo", "n": "esPagada()", "ok": ["(es|esta)(pagad|pendiente)\\w*"]}, {"t": "m", "d": "cuo", "h": "est", "n": "esPagada()", "ok": ["(es|esta)(pagad|pendiente)\\w*"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarEstadoFinalizado()", "ok": ["buscarestado\\w*"], "opc": true}, {"t": "loop", "c": "por cada estado"}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoPrestamo()", "ok": ["(es|sos)(de)?ambito\\w*"]}, {"t": "m", "d": "ges", "h": "est", "n": "esFinalizado()", "ok": ["(es|sos)finalizad\\w*"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "getFechaHoraActual()", "ok": ["(get|obtener|tomar|buscar)fecha\\w*"], "por": "Para el historial hace falta la fecha y hora del cambio."}, {"t": "m", "d": "ges", "h": "sel", "n": "finalizar(fechaHoraActual, finalizado)", "ok": ["(finalizar|cambiarestado|actualizarestado|setestado)\\w*"], "por": "El gestor le pide al préstamo que cambie de estado; el resto lo hace el préstamo."}, {"t": "m", "d": "sel", "h": "sel", "n": "buscarCambioEstadoActual()", "ok": ["buscar\\w*"], "opc": true}, {"t": "m", "d": "sel", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo\\w*"], "por": "Busca el CambioEstado actual…"}, {"t": "m", "d": "sel", "h": "cea", "n": "setFechaHoraFin(fechaHoraActual)", "ok": ["set(fecha)?(hora)?fin\\w*|cerrar|finalizar"], "por": "…y lo cierra poniéndole la fecha de fin."}, {"t": "m", "d": "sel", "h": "sel", "n": "crearCambioEstado()", "ok": ["crear\\w*"], "opc": true}, {"t": "m", "d": "sel", "h": "nce", "n": "new(fechaHoraActual, finalizado)", "ok": ["(new|crear|nuevo|nueva)\\w*"], "por": "Creador: el préstamo crea su nuevo CambioEstado porque los contiene."}, {"t": "m", "d": "ges", "h": "ges", "n": "finCU()", "ok": ["fin(cu|casodeuso|caso)?"], "por": "Último paso: fin del caso de uso."}], "pistas": ["Hacelo por partes, siguiendo los pasos del caso de uso: cada paso del sistema es uno o más mensajes.", "Si te trabás, cada parte está como ejercicio aparte."]}, {"id": "k1", "caso": "cajas", "titulo": "Empezar y elegir el motivo", "parte": "mostrar", "pasos": [1, 2, 3], "vidas": [["ra", "RA", "actor"], ["pan", ":PantallaAccesoForzado", "boundary"], ["ges", ":GestorAccesoForzado", "control"], ["tip", ":TipoAccesoForzado", "entity"]], "consigna": "Pasos 1 a 3: el inicio, mostrar los motivos (objetos de TipoAccesoForzado) y tomar el que elige el RA.", "sol": [{"t": "m", "d": "ra", "h": "pan", "n": "opcionRegistrarAccesoForzado()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"], "por": "El actor siempre le habla a la pantalla, nunca al gestor."}, {"t": "m", "d": "pan", "h": "pan", "n": "habilitarVentana()", "ok": ["(habilitar|abrir|mostrar)(ventana|pantalla)\\w*"]}, {"t": "m", "d": "pan", "h": "ges", "n": "opcionRegistrarAccesoForzado()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarMotivos()", "ok": ["buscar(motivo|tipo)\\w*"], "opc": true}, {"t": "loop", "c": "por cada tipo de acceso forzado"}, {"t": "m", "d": "ges", "h": "tip", "n": "getNombre()", "ok": ["get(nombre|descripcion)\\w*"], "por": "Si es un solo mensaje que se repite, alcanza con *getNombre()."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarMotivos()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionMotivo()", "ok": ["(solicitar|pedir)\\w*"]}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarSeleccionMotivo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionMotivo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}], "pistas": ["El inicio son los tres mensajes de siempre.", "Los motivos se buscan recorriendo :TipoAccesoForzado con getNombre() (loop o *getNombre()).", "Mostrar, solicitar la selección y tomar la selección (dos veces)."]}, {"id": "k2", "caso": "cajas", "titulo": "Pedir un dato que ingresa el actor", "parte": "tomar", "pasos": [4, 5], "vidas": [["ra", "RA", "actor"], ["pan", ":PantallaAccesoForzado", "boundary"], ["ges", ":GestorAccesoForzado", "control"]], "consigna": "Pasos 4 y 5: el sistema pide el DNI y el RA lo ingresa.", "sol": [{"t": "m", "d": "ges", "h": "pan", "n": "solicitarDNI()", "ok": ["(solicitar|pedir)\\w*|pedir\\w*"], "por": "Paso 4: el gestor le pide a la pantalla que pida el dato."}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarDNI()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarDNI()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}], "antes": "k1", "pistas": ["El gestor le pide a la pantalla que pida el dato.", "Lo que ingresa el actor: tomarDNI() del actor a la pantalla y de la pantalla al gestor."]}, {"id": "k3", "caso": "cajas", "titulo": "Buscar un objeto por un dato y validar", "parte": "buscarUno", "pasos": [6], "vidas": [["ges", ":GestorAccesoForzado", "control"], ["pan", ":PantallaAccesoForzado", "boundary"], ["cli", ":Cliente", "entity"], ["con", ":Contrato", "entity"]], "consigna": "Paso 6: buscar al cliente con ese DNI, validar que sea titular de algún contrato, mostrar sus datos y pedir confirmación.", "sol": [{"t": "m", "d": "ges", "h": "ges", "n": "buscarCliente()", "ok": ["buscarcliente\\w*"], "opc": true}, {"t": "loop", "c": "mientras no encuentre al cliente"}, {"t": "m", "d": "ges", "h": "cli", "n": "esTuDNI(dni)", "ok": ["(es|sos|tiene|tenes)(tu)?dni\\w*|esdni\\w*"], "por": "Se busca un objeto preguntándole a cada uno si tiene ese dato."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "validarTitular()", "ok": ["(validar|verificar)\\w*"], "opc": true}, {"t": "loop", "c": "hasta encontrar un contrato donde sea titular"}, {"t": "m", "d": "ges", "h": "con", "n": "esTitular(cliente)", "ok": ["(es|sos|tiene|tenes)\\w*titular\\w*"], "por": "Experto: el contrato conoce a sus titulares."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "cli", "n": "getNombre()", "ok": ["getnombre\\w*"]}, {"t": "m", "d": "ges", "h": "cli", "n": "getApellido()", "ok": ["getapellido\\w*"]}, {"t": "m", "d": "ges", "h": "cli", "n": "getDNI()", "ok": ["getdni\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarDatosCliente()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarConfirmacionDatos()", "ok": ["(solicitar|pedir)\\w*"]}], "antes": "k2", "pistas": ["Para encontrar un objeto por un dato se recorre preguntando: esTuDNI(dni).", "¿Quién sabe si alguien es titular? El contrato.", "Datos del cliente con get…(), después mostrar y solicitar confirmación."]}, {"id": "k4", "caso": "cajas", "titulo": "Contratos vigentes y llegar a la caja", "parte": "estadoActual", "pasos": [7, 8, 9], "vidas": [["ra", "RA", "actor"], ["pan", ":PantallaAccesoForzado", "boundary"], ["ges", ":GestorAccesoForzado", "control"], ["con", ":Contrato", "entity"], ["ce", ":CambioEstado", "entity"], ["cea", "actual:CambioEstado", "entity"], ["est", ":Estado", "entity"], ["caja", ":CajaDeSeguridad", "entity"]], "consigna": "Pasos 7 a 9: tomar la confirmación, buscar los contratos vigentes donde es titular (el contrato guarda historial) y mostrar número, vigencia y número de caja.", "sol": [{"t": "m", "d": "ra", "h": "pan", "n": "tomarConfirmacionDatos()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarConfirmacionDatos()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarContratosVigentes()", "ok": ["buscarcontrato\\w*"], "opc": true}, {"t": "loop", "c": "por cada contrato"}, {"t": "m", "d": "ges", "h": "con", "n": "esTitular(cliente)", "ok": ["(es|sos|tiene|tenes)\\w*titular\\w*"]}, {"t": "m", "d": "ges", "h": "con", "n": "esVigente()", "ok": ["(es|esta)vigente\\w*"], "por": "El contrato sabe si está vigente…"}, {"t": "m", "d": "con", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo\\w*"], "por": "…buscando su CambioEstado actual…"}, {"t": "m", "d": "con", "h": "cea", "n": "esVigente()", "ok": ["(es|esta)vigente\\w*"]}, {"t": "m", "d": "cea", "h": "est", "n": "esVigente()", "ok": ["(es|esta)vigente\\w*"], "por": "…que le pregunta a su Estado."}, {"t": "opt", "c": "es titular y está vigente"}, {"t": "m", "d": "ges", "h": "con", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"]}, {"t": "m", "d": "ges", "h": "con", "n": "getFechasVigencia()", "ok": ["get\\w*(fecha|vigencia)\\w*"]}, {"t": "m", "d": "ges", "h": "con", "n": "getNumeroCaja()", "ok": ["get\\w*caja\\w*|getcaja\\w*"], "por": "El gestor no va hasta la caja: se lo pide al contrato (Bajo acoplamiento)…"}, {"t": "m", "d": "con", "h": "caja", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"], "por": "…y el contrato se lo pide a su caja."}, {"t": "fin"}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarContratos()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionContratos()", "ok": ["(solicitar|pedir)\\w*"]}], "pistas": ["Por cada contrato: ¿es titular? ¿está vigente? (vigente con CambioEstado: *esEstadoActual, esVigente, esVigente).", "Los datos solo de los que cumplen: un opt adentro del loop.", "El número de caja se lo pedís al contrato, y el contrato a su caja."]}, {"id": "k5", "caso": "cajas", "titulo": "Fecha, responsable y estados a asignar", "parte": "buscarEstado", "pasos": [10, 11, 12, 13], "vidas": [["ra", "RA", "actor"], ["pan", ":PantallaAccesoForzado", "boundary"], ["ges", ":GestorAccesoForzado", "control"], ["ses", "actual:Sesion", "entity"], ["est", ":Estado", "entity"]], "consigna": "Pasos 10 a 13 (primera parte): tomar los contratos elegidos y la confirmación; después juntar lo que hace falta para registrar: fecha y hora, el responsable (usuario logueado) y el Estado ConAccesoForzado.", "sol": [{"t": "m", "d": "ra", "h": "pan", "n": "tomarSeleccionContratos()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionContratos()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarConfirmacionSolicitud()", "ok": ["(solicitar|pedir)\\w*"]}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarConfirmacionSolicitud()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarConfirmacionSolicitud()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "getFechaHoraActual()", "ok": ["(get|obtener|tomar|buscar)fecha\\w*"], "por": "Se registra fecha y hora del cambio."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarResponsable()", "ok": ["buscar(responsable|usuario)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "ses", "n": "getUsuario()", "ok": ["(get|obtener|conocer)(usuario|responsable)\\w*"], "por": "El responsable es el usuario logueado: lo sabe la sesión."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarEstadosConAccesoForzado()", "ok": ["buscarestado\\w*"], "opc": true}, {"t": "loop", "c": "por cada estado"}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoContrato()", "ok": ["(es|sos)(de)?ambito\\w*"]}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoCaja()", "ok": ["(es|sos)(de)?ambito\\w*"], "opc": true, "por": "Hay dos estados ConAccesoForzado: el del contrato y el de la caja."}, {"t": "m", "d": "ges", "h": "est", "n": "esConAccesoForzado()", "ok": ["(es|sos)\\w*acceso\\w*"]}, {"t": "fin"}], "pistas": ["Selección y confirmación: tomar, solicitar, tomar, tomar.", "Fecha y hora: autollamada del gestor. Responsable: la sesión.", "El estado: loop sobre :Estado con esAmbito…() y esConAccesoForzado()."]}, {"id": "k6", "caso": "cajas", "titulo": "Crear la solicitud y cambiar los estados", "parte": "crear", "pasos": [13], "vidas": [["ges", ":GestorAccesoForzado", "control"], ["con", ":Contrato", "entity"], ["ce", ":CambioEstado", "entity"], ["cea", "actual:CambioEstado", "entity"], ["nce", "nuevo:CambioEstado", "entity"], ["caja", ":CajaDeSeguridad", "entity"], ["sol", "nueva:SolicitudAF", "entity"]], "consigna": "Paso 13: registrar la solicitud de acceso forzado y pasar cada contrato elegido (con historial y responsable) y su caja (sin historial) a ConAccesoForzado. Después, fin.", "sol": [{"t": "m", "d": "ges", "h": "ges", "n": "registrarSolicitud()", "ok": ["(registrar|crear)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sol", "n": "new(fechaHora, motivo, cliente, contratos, responsable)", "ok": ["(new|crear|nuevo|nueva)\\w*"], "por": "Creador: el gestor tiene todos los datos para inicializar la solicitud."}, {"t": "m", "d": "ges", "h": "ges", "n": "actualizarEstadoContratos()", "ok": ["(actualizar|cambiar)\\w*"], "opc": true}, {"t": "loop", "c": "por cada contrato seleccionado"}, {"t": "m", "d": "ges", "h": "con", "n": "registrarAccesoForzado(fechaHora, estadoContrato, estadoCaja, responsable)", "ok": ["(registrar|cambiar|actualizar|set)\\w*(acceso|estado)\\w*|forzar\\w*"], "por": "El gestor le pide al contrato que cambie; el resto lo hace el contrato."}, {"t": "m", "d": "con", "h": "con", "n": "buscarCambioEstadoActual()", "ok": ["buscar\\w*"], "opc": true}, {"t": "m", "d": "con", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo\\w*"]}, {"t": "m", "d": "con", "h": "cea", "n": "setFechaHoraFin(fechaHora)", "ok": ["set(fecha)?(hora)?fin\\w*|cerrar|finalizar"], "por": "Cierra el CambioEstado actual…"}, {"t": "m", "d": "con", "h": "con", "n": "crearCambioEstado()", "ok": ["crear\\w*"], "opc": true}, {"t": "m", "d": "con", "h": "nce", "n": "new(fechaHora, estadoContrato, responsable)", "ok": ["(new|crear|nuevo|nueva)\\w*"], "por": "…y crea el nuevo, con el responsable (RN 14)."}, {"t": "m", "d": "con", "h": "caja", "n": "registrarAccesoForzado(estadoCaja)", "ok": ["(registrar|cambiar|actualizar|set)\\w*(acceso|estado)\\w*|forzar\\w*"], "por": "La caja la cambia el contrato, que la conoce (Bajo acoplamiento)."}, {"t": "m", "d": "caja", "h": "caja", "n": "setEstado(conAccesoForzado)", "ok": ["setestado\\w*"], "opc": true}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "finCU()", "ok": ["fin(cu|casodeuso|caso)?"]}], "antes": "k5", "pistas": ["La solicitud nueva la crea el gestor: new(…) con los datos que juntó.", "Por cada contrato: el gestor le pide que registre el acceso forzado; el contrato cierra su CambioEstado actual y crea uno nuevo.", "La caja la cambia el contrato, no el gestor."]}, {"id": "k0", "caso": "cajas", "titulo": "El caso completo", "parte": "completo", "pasos": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "vidas": [["ra", "RA", "actor"], ["pan", ":PantallaAccesoForzado", "boundary"], ["ges", ":GestorAccesoForzado", "control"], ["ses", "actual:Sesion", "entity"], ["tip", ":TipoAccesoForzado", "entity"], ["cli", ":Cliente", "entity"], ["con", ":Contrato", "entity"], ["ce", ":CambioEstado", "entity"], ["cea", "actual:CambioEstado", "entity"], ["nce", "nuevo:CambioEstado", "entity"], ["est", ":Estado", "entity"], ["caja", ":CajaDeSeguridad", "entity"], ["sol", "nueva:SolicitudAF", "entity"]], "consigna": "Todo el flujo «por orden judicial», del paso 1 al 13, como en el parcial de 2025 (27 puntos).", "sol": [{"t": "m", "d": "ra", "h": "pan", "n": "opcionRegistrarAccesoForzado()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"], "por": "El actor siempre le habla a la pantalla, nunca al gestor."}, {"t": "m", "d": "pan", "h": "pan", "n": "habilitarVentana()", "ok": ["(habilitar|abrir|mostrar)(ventana|pantalla)\\w*"]}, {"t": "m", "d": "pan", "h": "ges", "n": "opcionRegistrarAccesoForzado()", "ok": ["(opcion|seleccionar|elegir|iniciar|nuevo|nueva)\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarMotivos()", "ok": ["buscar(motivo|tipo)\\w*"], "opc": true}, {"t": "loop", "c": "por cada tipo de acceso forzado"}, {"t": "m", "d": "ges", "h": "tip", "n": "getNombre()", "ok": ["get(nombre|descripcion)\\w*"], "por": "Si es un solo mensaje que se repite, alcanza con *getNombre()."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarMotivos()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionMotivo()", "ok": ["(solicitar|pedir)\\w*"]}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarSeleccionMotivo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionMotivo()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarDNI()", "ok": ["(solicitar|pedir)\\w*|pedir\\w*"], "por": "Paso 4: el gestor le pide a la pantalla que pida el dato."}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarDNI()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarDNI()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarCliente()", "ok": ["buscarcliente\\w*"], "opc": true}, {"t": "loop", "c": "mientras no encuentre al cliente"}, {"t": "m", "d": "ges", "h": "cli", "n": "esTuDNI(dni)", "ok": ["(es|sos|tiene|tenes)(tu)?dni\\w*|esdni\\w*"], "por": "Se busca un objeto preguntándole a cada uno si tiene ese dato."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "validarTitular()", "ok": ["(validar|verificar)\\w*"], "opc": true}, {"t": "loop", "c": "hasta encontrar un contrato donde sea titular"}, {"t": "m", "d": "ges", "h": "con", "n": "esTitular(cliente)", "ok": ["(es|sos|tiene|tenes)\\w*titular\\w*"], "por": "Experto: el contrato conoce a sus titulares."}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "cli", "n": "getNombre()", "ok": ["getnombre\\w*"]}, {"t": "m", "d": "ges", "h": "cli", "n": "getApellido()", "ok": ["getapellido\\w*"]}, {"t": "m", "d": "ges", "h": "cli", "n": "getDNI()", "ok": ["getdni\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarDatosCliente()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarConfirmacionDatos()", "ok": ["(solicitar|pedir)\\w*"]}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarConfirmacionDatos()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarConfirmacionDatos()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarContratosVigentes()", "ok": ["buscarcontrato\\w*"], "opc": true}, {"t": "loop", "c": "por cada contrato"}, {"t": "m", "d": "ges", "h": "con", "n": "esTitular(cliente)", "ok": ["(es|sos|tiene|tenes)\\w*titular\\w*"]}, {"t": "m", "d": "ges", "h": "con", "n": "esVigente()", "ok": ["(es|esta)vigente\\w*"], "por": "El contrato sabe si está vigente…"}, {"t": "m", "d": "con", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo\\w*"], "por": "…buscando su CambioEstado actual…"}, {"t": "m", "d": "con", "h": "cea", "n": "esVigente()", "ok": ["(es|esta)vigente\\w*"]}, {"t": "m", "d": "cea", "h": "est", "n": "esVigente()", "ok": ["(es|esta)vigente\\w*"], "por": "…que le pregunta a su Estado."}, {"t": "opt", "c": "es titular y está vigente"}, {"t": "m", "d": "ges", "h": "con", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"]}, {"t": "m", "d": "ges", "h": "con", "n": "getFechasVigencia()", "ok": ["get\\w*(fecha|vigencia)\\w*"]}, {"t": "m", "d": "ges", "h": "con", "n": "getNumeroCaja()", "ok": ["get\\w*caja\\w*|getcaja\\w*"], "por": "El gestor no va hasta la caja: se lo pide al contrato (Bajo acoplamiento)…"}, {"t": "m", "d": "con", "h": "caja", "n": "getNumero()", "ok": ["getnumero|getnro\\w*"], "por": "…y el contrato se lo pide a su caja."}, {"t": "fin"}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "pan", "n": "mostrarContratos()", "ok": ["(mostrar|presentar|visualizar|informar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarSeleccionContratos()", "ok": ["(solicitar|pedir)\\w*"]}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarSeleccionContratos()", "ok": ["(tomar|ingresar|seleccionar)\\w*"], "por": "Lo que elige o ingresa el actor entra por la pantalla (tomarX) y la pantalla se lo pasa al gestor con el mismo nombre."}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarSeleccionContratos()", "ok": ["(tomar|ingresar|seleccionar)\\w*"]}, {"t": "m", "d": "ges", "h": "pan", "n": "solicitarConfirmacionSolicitud()", "ok": ["(solicitar|pedir)\\w*"]}, {"t": "m", "d": "ra", "h": "pan", "n": "tomarConfirmacionSolicitud()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "pan", "h": "ges", "n": "tomarConfirmacionSolicitud()", "ok": ["(tomar|ingresar|seleccionar)\\w*|confirmar\\w*"]}, {"t": "m", "d": "ges", "h": "ges", "n": "getFechaHoraActual()", "ok": ["(get|obtener|tomar|buscar)fecha\\w*"], "por": "Se registra fecha y hora del cambio."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarResponsable()", "ok": ["buscar(responsable|usuario)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "ses", "n": "getUsuario()", "ok": ["(get|obtener|conocer)(usuario|responsable)\\w*"], "por": "El responsable es el usuario logueado: lo sabe la sesión."}, {"t": "m", "d": "ges", "h": "ges", "n": "buscarEstadosConAccesoForzado()", "ok": ["buscarestado\\w*"], "opc": true}, {"t": "loop", "c": "por cada estado"}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoContrato()", "ok": ["(es|sos)(de)?ambito\\w*"]}, {"t": "m", "d": "ges", "h": "est", "n": "esAmbitoCaja()", "ok": ["(es|sos)(de)?ambito\\w*"], "opc": true, "por": "Hay dos estados ConAccesoForzado: el del contrato y el de la caja."}, {"t": "m", "d": "ges", "h": "est", "n": "esConAccesoForzado()", "ok": ["(es|sos)\\w*acceso\\w*"]}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "registrarSolicitud()", "ok": ["(registrar|crear)\\w*"], "opc": true}, {"t": "m", "d": "ges", "h": "sol", "n": "new(fechaHora, motivo, cliente, contratos, responsable)", "ok": ["(new|crear|nuevo|nueva)\\w*"], "por": "Creador: el gestor tiene todos los datos para inicializar la solicitud."}, {"t": "m", "d": "ges", "h": "ges", "n": "actualizarEstadoContratos()", "ok": ["(actualizar|cambiar)\\w*"], "opc": true}, {"t": "loop", "c": "por cada contrato seleccionado"}, {"t": "m", "d": "ges", "h": "con", "n": "registrarAccesoForzado(fechaHora, estadoContrato, estadoCaja, responsable)", "ok": ["(registrar|cambiar|actualizar|set)\\w*(acceso|estado)\\w*|forzar\\w*"], "por": "El gestor le pide al contrato que cambie; el resto lo hace el contrato."}, {"t": "m", "d": "con", "h": "con", "n": "buscarCambioEstadoActual()", "ok": ["buscar\\w*"], "opc": true}, {"t": "m", "d": "con", "h": "ce", "n": "*esEstadoActual()", "ok": ["(es)?(estado)?actual|esultimo\\w*"]}, {"t": "m", "d": "con", "h": "cea", "n": "setFechaHoraFin(fechaHora)", "ok": ["set(fecha)?(hora)?fin\\w*|cerrar|finalizar"], "por": "Cierra el CambioEstado actual…"}, {"t": "m", "d": "con", "h": "con", "n": "crearCambioEstado()", "ok": ["crear\\w*"], "opc": true}, {"t": "m", "d": "con", "h": "nce", "n": "new(fechaHora, estadoContrato, responsable)", "ok": ["(new|crear|nuevo|nueva)\\w*"], "por": "…y crea el nuevo, con el responsable (RN 14)."}, {"t": "m", "d": "con", "h": "caja", "n": "registrarAccesoForzado(estadoCaja)", "ok": ["(registrar|cambiar|actualizar|set)\\w*(acceso|estado)\\w*|forzar\\w*"], "por": "La caja la cambia el contrato, que la conoce (Bajo acoplamiento)."}, {"t": "m", "d": "caja", "h": "caja", "n": "setEstado(conAccesoForzado)", "ok": ["setestado\\w*"], "opc": true}, {"t": "fin"}, {"t": "m", "d": "ges", "h": "ges", "n": "finCU()", "ok": ["fin(cu|casodeuso|caso)?"]}], "pistas": ["Hacelo por partes, siguiendo los pasos del caso de uso.", "Si te trabás, cada parte está como ejercicio aparte."]}], "partes": [["inicio", "Cómo empieza"], ["logueado", "Usuario logueado"], ["mostrar", "Buscar y mostrar una lista"], ["tomar", "Tomar lo que elige o ingresa"], ["buscarUno", "Buscar uno por un dato"], ["estadoActual", "Estado actual con historial"], ["estadoDirecto", "Estado actual sin historial"], ["confirmar", "Confirmar e incluir otro CU"], ["buscarEstado", "Buscar un Estado"], ["cambiarDirecto", "Cambiar de estado sin historial"], ["cambiarHistorial", "Cambiar de estado con historial"], ["crear", "Crear un objeto"], ["completo", "Caso completo"]], "basico": [{"id": "vidas", "titulo": "Las líneas de vida", "cuando": "Siempre.", "vidas": [["a", "Actor", "actor"], ["p", ":PantallaX", "boundary"], ["g", ":GestorX", "control"], ["s", "actual:Sesion", "entity"], ["x", ":Entidad", "entity"]], "filas": [], "notas": ["De izquierda a derecha: el <b>actor<\/b>, la <b>pantalla<\/b> («boundary»), el <b>gestor<\/b> («control») y las <b>entidades<\/b>.", "Se nombran <i>instancia:Clase<\/i>. Sin nombre (<i>:Cuota<\/i>) cuando son varias o cualquiera; con nombre cuando importa cuál: <i>actual:Sesion<\/i>, <i>seleccionado:Prestamo<\/i>, <i>actual:CambioEstado<\/i>, <i>nuevo:CambioEstado<\/i>.", "El actor solo le habla a la pantalla. La pantalla solo al gestor. El gestor coordina a las entidades (Controlador).", "La cátedra no dibuja los mensajes de retorno."]}, {"id": "inicio", "titulo": "Cómo empieza", "cuando": "Paso 1 de todos los casos de uso: «el actor selecciona la opción…».", "vidas": [["a", "Actor", "actor"], ["p", ":PantallaX", "boundary"], ["g", ":GestorX", "control"]], "filas": [{"t": "m", "d": "a", "h": "p", "n": "opcionX()"}, {"t": "m", "d": "p", "h": "p", "n": "habilitarVentana()"}, {"t": "m", "d": "p", "h": "g", "n": "opcionX()"}], "notas": ["Siempre los mismos tres mensajes. El nombre: <i>opcion<\/i> + el caso de uso (<i>opcionPagarCuota()<\/i>)."], "variantes": ["<i>habilitarPantalla()<\/i> en lugar de <i>habilitarVentana()<\/i>."]}, {"id": "logueado", "titulo": "Usuario logueado", "cuando": "El caso de uso dice «del cliente logueado», «el responsable (usuario logueado)».", "vidas": [["g", ":GestorX", "control"], ["s", "actual:Sesion", "entity"]], "filas": [{"t": "m", "d": "g", "h": "g", "n": "buscarUsuarioLogueado()"}, {"t": "m", "d": "g", "h": "s", "n": "getUsuario()"}], "notas": ["La sesión actual sabe quién entró. Si en el dominio la sesión conoce al Cliente o al Empleado, se le pide ese (<i>getCliente()<\/i>)."], "variantes": ["Si el usuario conoce al empleado: <i>actual:Sesion → getUsuario()<\/i> y <i>:Usuario → getEmpleado()<\/i>."]}, {"id": "mostrar", "titulo": "Buscar y mostrar una lista", "cuando": "«Busca y muestra…», «muestra los X con su número y nombre».", "vidas": [["a", "Actor", "actor"], ["p", ":PantallaX", "boundary"], ["g", ":GestorX", "control"], ["x", ":X", "entity"]], "filas": [{"t": "m", "d": "g", "h": "g", "n": "buscarX()"}, {"t": "loop", "c": "por cada X"}, {"t": "m", "d": "g", "h": "x", "n": "getNumero()"}, {"t": "m", "d": "g", "h": "x", "n": "getNombre()"}, {"t": "fin"}, {"t": "m", "d": "g", "h": "p", "n": "mostrarX()"}, {"t": "m", "d": "g", "h": "p", "n": "solicitarSeleccionX()"}], "notas": ["El gestor recorre los objetos con un <b>loop<\/b> y les pide los datos con <i>get…()<\/i>.", "Si hay que filtrar (los activos, los vigentes), primero se pregunta <i>esX()<\/i> y los datos van en un <b>opt<\/b>.", "Si la colección la conoce otro objeto (los préstamos del cliente, las cuotas del préstamo), el gestor se la pide a ese objeto y el loop lo hace él (Experto)."], "variantes": ["Si es un solo mensaje que se repite, sin loop: <i>*getNombre()<\/i>."]}, {"id": "tomar", "titulo": "Tomar lo que elige o ingresa el actor", "cuando": "«El actor selecciona…», «ingresa…», «confirma…».", "vidas": [["a", "Actor", "actor"], ["p", ":PantallaX", "boundary"], ["g", ":GestorX", "control"]], "filas": [{"t": "m", "d": "g", "h": "p", "n": "solicitarX()"}, {"t": "m", "d": "a", "h": "p", "n": "tomarX()"}, {"t": "m", "d": "p", "h": "g", "n": "tomarX()"}], "notas": ["Antes, el gestor le pidió a la pantalla que lo pida (<i>solicitar…()<\/i>). Lo que entra va del actor a la pantalla y de la pantalla al gestor con el mismo nombre."], "variantes": ["<i>tomarSeleccionPrestamo()<\/i>, <i>tomarDNI()<\/i>, <i>tomarConfirmacion()<\/i>."]}, {"id": "buscarUno", "titulo": "Buscar uno por un dato", "cuando": "«Busca el cliente con ese DNI», «el producto con ese código».", "vidas": [["g", ":GestorX", "control"], ["x", ":Cliente", "entity"]], "filas": [{"t": "loop", "c": "mientras no lo encuentre"}, {"t": "m", "d": "g", "h": "x", "n": "esTuDNI(dni)"}, {"t": "fin"}, {"t": "m", "d": "g", "h": "x", "n": "getNombre()"}], "notas": ["Se le pregunta a cada objeto si es el buscado. Después se le piden los datos."], "variantes": ["<i>*sosDeDNI(dni)<\/i>, <i>esTuCodigo(codigo)<\/i>."]}, {"id": "estadoActual", "titulo": "Estado actual con historial (CambioEstado)", "cuando": "La clase guarda «el registro de las distintas situaciones» o «fecha, hora y responsable de cada cambio».", "vidas": [["o", ":Objeto", "entity"], ["c", ":CambioEstado", "entity"], ["ca", "actual:CambioEstado", "entity"], ["e", ":Estado", "entity"]], "filas": [{"t": "m", "d": "o", "h": "c", "n": "*esEstadoActual()"}, {"t": "m", "d": "o", "h": "ca", "n": "esActivo()"}, {"t": "m", "d": "ca", "h": "e", "n": "esActivo()"}], "notas": ["El objeto busca su CambioEstado actual (el que no tiene fecha de fin), le pregunta, y ese le pregunta a su Estado. Cada uno responde lo suyo (Experto).", "Antes de esto, alguien le preguntó al objeto: <i>esActivo()<\/i>, <i>esVigente()<\/i>."]}, {"id": "estadoDirecto", "titulo": "Estado actual sin historial", "cuando": "Solo importa la situación actual («en cada momento está en una situación»).", "vidas": [["g", ":GestorX", "control"], ["o", ":Cuota", "entity"], ["e", ":Estado", "entity"]], "filas": [{"t": "m", "d": "g", "h": "o", "n": "esProgramada()"}, {"t": "m", "d": "o", "h": "e", "n": "esProgramada()"}], "notas": ["El objeto tiene una asociación directa a su Estado y se lo pregunta."]}, {"id": "buscarEstado", "titulo": "Buscar un Estado para asignar", "cuando": "Antes de cambiar de estado: «pasa a pagada», «actualiza a finalizado».", "vidas": [["g", ":GestorX", "control"], ["e", ":Estado", "entity"]], "filas": [{"t": "loop", "c": "por cada estado"}, {"t": "m", "d": "g", "h": "e", "n": "esAmbitoCuota()"}, {"t": "m", "d": "g", "h": "e", "n": "esPagada()"}, {"t": "fin"}], "notas": ["Los estados son objetos: hay que encontrar el que corresponde, preguntando el ámbito (de qué clase es) y el nombre."]}, {"id": "cambiarDirecto", "titulo": "Cambiar de estado sin historial", "cuando": "La clase tiene solo su estado actual.", "vidas": [["g", ":GestorX", "control"], ["o", ":Cuota", "entity"]], "filas": [{"t": "m", "d": "g", "h": "o", "n": "pagar(pagada)"}, {"t": "m", "d": "o", "h": "o", "n": "setEstado(pagada)"}], "notas": ["El gestor le pasa el Estado que buscó; el objeto se lo pone."], "variantes": ["Directo: <i>setEstado(pagada)<\/i> desde el gestor."]}, {"id": "cambiarHistorial", "titulo": "Cambiar de estado con historial", "cuando": "La clase guarda CambioEstado.", "vidas": [["g", ":GestorX", "control"], ["o", "sel:Objeto", "entity"], ["c", ":CambioEstado", "entity"], ["ca", "actual:CambioEstado", "entity"], ["n", "nuevo:CambioEstado", "entity"]], "filas": [{"t": "m", "d": "g", "h": "g", "n": "getFechaHoraActual()"}, {"t": "m", "d": "g", "h": "o", "n": "finalizar(fecha, estado)"}, {"t": "m", "d": "o", "h": "c", "n": "*esEstadoActual()"}, {"t": "m", "d": "o", "h": "ca", "n": "setFechaHoraFin(fecha)"}, {"t": "m", "d": "o", "h": "n", "n": "new(fecha, estado)"}], "notas": ["1) buscar el Estado nuevo y la fecha y hora actual; 2) el gestor le pide al objeto que cambie; 3) el objeto cierra su CambioEstado actual con <i>setFechaHoraFin()<\/i>; 4) crea el nuevo con <i>new()<\/i> (Creador: él contiene sus CambioEstado).", "Si piden el responsable, se busca en la sesión y se pasa también al <i>new()<\/i>."]}, {"id": "crear", "titulo": "Crear un objeto", "cuando": "«Registra la solicitud», «crea el pedido», «genera el detalle».", "vidas": [["g", ":GestorX", "control"], ["o", "nueva:Solicitud", "entity"]], "filas": [{"t": "m", "d": "g", "h": "o", "n": "new(datos…)"}], "notas": ["Crea el que contiene o registra al objeto, o el que tiene los datos para inicializarlo (Creador). Si es parte de otro (un detalle de un pedido), lo crea el contenedor: <i>pedido.agregarDetalle()<\/i> → <i>new()<\/i>."]}, {"id": "confirmar", "titulo": "Confirmar e incluir otro caso de uso", "cuando": "«Solicita confirmación», «llama al caso de uso…».", "vidas": [["a", "Actor", "actor"], ["p", ":PantallaX", "boundary"], ["g", ":GestorX", "control"]], "filas": [{"t": "m", "d": "g", "h": "p", "n": "solicitarConfirmacion()"}, {"t": "m", "d": "a", "h": "p", "n": "tomarConfirmacion()"}, {"t": "m", "d": "p", "h": "g", "n": "tomarConfirmacion()"}, {"t": "m", "d": "g", "h": "g", "n": "registrarPago()"}], "notas": ["El caso de uso incluido es una autollamada del gestor con una nota «include»."]}, {"id": "fin", "titulo": "Cómo termina", "cuando": "Último paso: «Fin del caso de uso».", "vidas": [["g", ":GestorX", "control"]], "filas": [{"t": "m", "d": "g", "h": "g", "n": "finCU()"}], "notas": ["Siempre la autollamada <i>finCU()<\/i> al final."]}], "reglas": ["Los nombres: verbo + lo que se busca o se hace, en camelCase y con paréntesis: <i>buscarCuotas()<\/i>, <i>esVigente()<\/i>, <i>getMontoBase()<\/i>.", "<b>*mensaje()<\/b> = se repite sobre varios objetos (si es uno solo). Si son varios mensajes, un fragmento <b>loop<\/b> con la condición entre corchetes.", "<b>opt<\/b>: lo de adentro pasa solo si se cumple la condición. <b>alt<\/b>: dos caminos.", "Cada paso del sistema en el caso de uso es uno o más mensajes; cada paso del actor es un <i>tomar…()<\/i>.", "Solo se dibuja el escenario que piden (el flujo principal); los alternativos no.", "Las autollamadas del gestor (<i>buscarX()<\/i>, <i>validarX()<\/i>) ordenan el trabajo: no son obligatorias, pero ayudan a seguir el caso de uso.", "Lo que aparece en la secuencia tiene que estar en la vista de clases: cada mensaje es un método de la clase que lo recibe."]};</script>
+<script>/* Corrector de diagramas de secuencia (DSI). Lo usan la página (practica-secuencia.html) y validar.js.
+ *
+ * Un diagrama es una lista plana de filas:
+ *   { t: 'm', d, h, n }        mensaje de la línea de vida d a la h (d === h: autollamada); n = "nombre(params)"
+ *   { t: 'loop' | 'opt', c }   abre un fragmento con su condición
+ *   { t: 'fin' }               cierra el último fragmento abierto
+ * La solución usa el mismo formato y cada mensaje trae además:
+ *   ok: [expresiones regulares]  nombres aceptados (se comparan sin mayúsculas, acentos, parámetros ni «*»)
+ *   opc: true                    no es obligatorio (las autollamadas del gestor que solo ordenan el trabajo)
+ *   por: 'texto'                 por qué va ese mensaje
+ */
+(function (raiz, fabrica) {
+  if (typeof module === 'object' && module.exports) module.exports = fabrica();
+  else raiz.Corrector = fabrica();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const sinAcentos = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  /** «*esEstadoActual( )» → «esestadoactual» */
+  function base(n) {
+    return sinAcentos(String(n || '').trim().replace(/^\*+/, '').split('(')[0]).toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  const conAsterisco = n => /^\s*\*/.test(n || '');
+
+  function nombreOk(u, e) {
+    const b = base(u.n);
+    if (!b) return false;
+    if (b === base(e.n)) return true;
+    return (e.ok || []).some(r => new RegExp('^(?:' + r + ')$', 'i').test(b));
+  }
+
+  /** Aplana: a cada mensaje le agrega en qué fragmentos está (lista de tipos) y su índice en la lista original. */
+  function mensajes(filas) {
+    const pila = [], out = [];
+    filas.forEach((f, i) => {
+      if (f.t === 'loop' || f.t === 'opt') pila.push(f.t);
+      else if (f.t === 'fin') pila.pop();
+      else if (f.t === 'm') out.push(Object.assign({}, f, { en: pila.slice(), i }));
+    });
+    return out;
+  }
+
+  /** Avisos de estructura: fragmentos sin cerrar o «fin» de más. */
+  function estructura(filas) {
+    let abiertos = 0; const av = [];
+    filas.forEach((f, i) => {
+      if (f.t === 'loop' || f.t === 'opt') abiertos++;
+      else if (f.t === 'fin') { if (abiertos === 0) av.push({ i, tipo: 'sobra', txt: 'Hay un «fin» sin fragmento abierto: borralo.' }); else abiertos--; }
+    });
+    if (abiertos) av.push({ i: null, tipo: 'aviso', txt: `Quedó ${abiertos === 1 ? 'un fragmento abierto' : abiertos + ' fragmentos abiertos'}: cerralo con «Cerrar fragmento» donde termina.` });
+    return av;
+  }
+
+  /**
+   * Corrige. Devuelve:
+   *   filas: { [índice en filas del alumno]: 'ok' | 'nombre' | 'mal' | 'sobra' | 'opcional' | 'frag' }
+   *   notas: [{ i, tipo: 'ok'|'nombre'|'mal'|'falta'|'sobra'|'frag'|'aviso'|'opcional', txt }]
+   *   bien, total, resuelto
+   */
+  function corregir(alumno, solucion, vidas) {
+    const nom = id => { const v = (vidas || []).find(x => x[0] === id); return v ? v[1] : id; };
+    const flecha = m => m.d === m.h ? `${nom(m.d)} → sí mismo` : `${nom(m.d)} → ${nom(m.h)}`;
+    const U = mensajes(alumno), E = mensajes(solucion);
+    const iguales = (u, e) => u.d === e.d && u.h === e.h && nombreOk(u, e);
+    // Subsecuencia común más larga, para respetar el orden
+    const L = Array.from({ length: U.length + 1 }, () => new Array(E.length + 1).fill(0));
+    for (let i = U.length - 1; i >= 0; i--)
+      for (let j = E.length - 1; j >= 0; j--)
+        L[i][j] = iguales(U[i], E[j]) ? 1 + L[i + 1][j + 1] : Math.max(L[i + 1][j], L[i][j + 1]);
+    const parU = new Array(U.length).fill(-1), parE = new Array(E.length).fill(-1);
+    for (let i = 0, j = 0; i < U.length && j < E.length;) {
+      if (iguales(U[i], E[j]) && L[i][j] === 1 + L[i + 1][j + 1]) { parU[i] = j; parE[j] = i; i++; j++; }
+      else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+    }
+    // Segunda vuelta: mismos objetos con otro nombre, o mismo nombre con otros objetos (en el mismo tramo)
+    const tramo = (j) => { // límites en U para el esperado j: entre el emparejado anterior y el siguiente
+      let a = -1, b = U.length;
+      for (let k = j - 1; k >= 0; k--) if (parE[k] >= 0) { a = parE[k]; break; }
+      for (let k = j + 1; k < E.length; k++) if (parE[k] >= 0) { b = parE[k]; break; }
+      return [a, b];
+    };
+    const casi = new Array(E.length).fill(null);
+    for (let j = 0; j < E.length; j++) {
+      if (parE[j] >= 0) continue;
+      const [a, b] = tramo(j);
+      for (let i = a + 1; i < b; i++) {
+        if (parU[i] !== -1) continue;
+        if (U[i].d === E[j].d && U[i].h === E[j].h) { parU[i] = -2; casi[j] = { i, tipo: 'nombre' }; break; }
+      }
+      if (casi[j]) continue;
+      for (let i = a + 1; i < b; i++) {
+        if (parU[i] !== -1) continue;
+        if (nombreOk(U[i], E[j])) { parU[i] = -2; casi[j] = { i, tipo: 'mal' }; break; }
+      }
+    }
+    const filas = {}, notas = [];
+    let bien = 0, total = 0, bloquea = false;
+    E.forEach((e, j) => {
+      if (!e.opc) total++;
+      if (parE[j] >= 0) {
+        const u = U[parE[j]];
+        let ok = true;
+        if (e.en.includes('loop') && !u.en.includes('loop') && !conAsterisco(u.n)) {
+          filas[u.i] = 'frag'; ok = false; bloquea = true;
+          notas.push({ i: u.i, tipo: 'frag', txt: `«${u.n}» va dentro de un loop (o con * adelante, si es el único mensaje que se repite).` });
+        } else if (e.en.includes('opt') && !u.en.includes('opt') && !u.en.includes('loop')) {
+          filas[u.i] = 'ok';
+          notas.push({ i: u.i, tipo: 'aviso', txt: `«${u.n}» la cátedra lo pone dentro de un opt (solo pasa si se cumple la condición).` });
+        } else filas[u.i] = 'ok';
+        if (ok && !e.opc) bien++;
+      } else if (casi[j]) {
+        const u = U[casi[j].i];
+        bloquea = bloquea || !e.opc;
+        if (casi[j].tipo === 'nombre') {
+          filas[u.i] = 'nombre';
+          notas.push({ i: u.i, tipo: 'nombre', txt: `${flecha(e)}: bien los objetos. El nombre: algo como «${e.n}».` + (e.por ? ` ${e.por}` : '') });
+        } else {
+          filas[u.i] = 'mal';
+          notas.push({ i: u.i, tipo: 'mal', txt: `«${u.n}» va de ${nom(e.d)} a ${e.d === e.h ? 'sí mismo' : nom(e.h)}.` + (e.por ? ` ${e.por}` : '') });
+        }
+      } else if (!e.opc) {
+        bloquea = true;
+        notas.push({ i: null, j, tipo: 'falta', txt: `Falta ${flecha(e)}: «${e.n}».` + (e.por ? ` ${e.por}` : '') });
+      }
+    });
+    U.forEach((u, k) => {
+      if (parU[k] !== -1) return;
+      const control = (vidas || []).find(v => v[0] === u.d && v[2] === 'control');
+      if (u.d === u.h && control) {
+        filas[u.i] = 'opcional';
+        notas.push({ i: u.i, tipo: 'opcional', txt: `«${u.n}»: una autollamada del gestor de más. No está mal, pero en esta solución no va.` });
+      } else {
+        filas[u.i] = 'sobra'; bloquea = true;
+        notas.push({ i: u.i, tipo: 'sobra', txt: `«${u.n}» (${flecha(u)}) no va en esta parte, o está en otro orden.` });
+      }
+    });
+    for (const a of estructura(alumno)) { notas.push(a); if (a.tipo === 'sobra') bloquea = true; }
+    notas.sort((x, y) => (x.i === null ? 1e9 : x.i) - (y.i === null ? 1e9 : y.i));
+    return { filas, notas, bien, total, resuelto: !bloquea && bien === total };
+  }
+
+  return { corregir, base, nombreOk, mensajes, estructura };
+});
+</script>
+<script>/* Práctica de diagramas de secuencia (DSI). Los datos llegan en window.DATOS (los pone armar.py). */
+(function () {
+  'use strict';
+  const D = window.DATOS, C = window.Corrector;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CLAVE = 'dsi-secuencia:v1';
+  let G = { vista: 'practicar', cur: D.ejercicios[0].id, ej: {} };
+  try { const g = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (g) G = Object.assign(G, g); } catch (e) { /* sin almacenamiento */ }
+  if (!D.ejercicios.some(e => e.id === G.cur)) G.cur = D.ejercicios[0].id;
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(G)); } catch (e) { /* lleno o bloqueado */ } };
+  const estadoEj = id => (G.ej[id] = G.ej[id] || { items: [], ok: false, vio: false, pistas: 0 });
+  // Estado de la pantalla (no se guarda)
+  let S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false };
+  const ej = () => D.ejercicios.find(e => e.id === G.cur);
+  const caso = e => D.casos[e.caso];
+
+  // ───────────── Dibujo ─────────────
+  function icono(tipo, x, y) {
+    const r = 11;
+    if (tipo === 'actor') return `<g class="ic-actor"><circle cx="${x}" cy="${y - 9}" r="5"/><line x1="${x}" y1="${y - 4}" x2="${x}" y2="${y + 7}"/><line x1="${x - 7}" y1="${y}" x2="${x + 7}" y2="${y}"/><polyline points="${x - 6},${y + 15} ${x},${y + 7} ${x + 6},${y + 15}"/></g>`;
+    let s = `<circle class="ic-${tipo}" cx="${x}" cy="${y}" r="${r}"/>`;
+    if (tipo === 'boundary') s += `<path class="ic-trazo" d="M${x - r - 6},${y - 9}v18M${x - r - 6},${y}h6"/>`;
+    if (tipo === 'control') s += `<polyline class="ic-trazo" points="${x + 1},${y - r - 4} ${x + 5},${y - r} ${x + 1},${y - r + 4}" fill="none"/>`;
+    if (tipo === 'entity') s += `<path class="ic-trazo ic-ent" d="M${x - r},${y + r + 1}h${2 * r}"/>`;
+    return s;
+  }
+  function partirNombre(t) {
+    if (t.includes(':') && !t.startsWith(':')) { const [a, b] = t.split(/:(.*)/); return [a + ':', b]; }
+    if (t.length > 16) { const caps = [...t.matchAll(/[A-Z]/g)].map(m => m.index).filter(i => i > 1); if (caps.length) { const c = caps.reduce((p, i) => Math.abs(i - t.length / 2) < Math.abs(p - t.length / 2) ? i : p); return [t.slice(0, c), t.slice(c)]; } }
+    return [null, t];
+  }
+  /** filas: [{ t, d, h, n, c, k (clase), i (índice editable o null), num }]; opciones: { activa: {desde, hacia}, numerar } */
+  function diagrama(vidas, filas, op = {}) {
+    const anchos = vidas.map(v => Math.max(96, Math.max(...partirNombre(v[1]).filter(Boolean).map(t => t.length)) * 6.6 + 22));
+    const X = {}; let x = 18;
+    vidas.forEach((v, k) => { X[v[0]] = x + anchos[k] / 2; x += anchos[k]; });
+    // los mensajes que salen hacia la derecha y son largos agrandan el dibujo
+    let W = x + 10;
+    for (const f of filas) if (f.t === 'm' && X[f.d] !== undefined && X[f.h] !== undefined) {
+      const largo = (f.n || '').length * 5.9 + 40; const x0 = X[f.d];
+      if (f.d === f.h) W = Math.max(W, x0 + 30 + largo); else W = Math.max(W, Math.min(X[f.d], X[f.h]) + largo);
+    }
+    const out = [], pila = []; let y = 80;
+    const rects = [];
+    for (const f of filas) {
+      if (f.t === 'loop' || f.t === 'opt') { pila.push({ f, y0: y - 6, min: Infinity, max: -Infinity }); y += 24; if (f.i != null) rects.push({ i: f.i, y0: y - 30, y1: y - 6 }); continue; }
+      if (f.t === 'fin') {
+        const p = pila.pop(); if (!p) continue;
+        out.push({ frag: p, y1: y + 2 }); y += 12; if (f.i != null) rects.push({ i: f.i, y0: y - 14, y1: y - 2, fin: true }); continue;
+      }
+      if (f.t !== 'm' || X[f.d] === undefined || X[f.h] === undefined) continue;
+      const alto = f.d === f.h ? 34 : 26;
+      for (const p of pila) { p.min = Math.min(p.min, X[f.d], X[f.h]); p.max = Math.max(p.max, X[f.d], X[f.h] + (f.d === f.h ? 40 : 0)); }
+      out.push({ m: f, y });
+      if (f.i != null) rects.push({ i: f.i, y0: y - 15, y1: y + alto - 15 });
+      y += alto;
+    }
+    while (pila.length) { const p = pila.pop(); out.push({ frag: p, y1: y + 2, abierto: true }); y += 12; }
+    const H = Math.max(y + 18, 150);
+    const s = [`<svg xmlns="http://www.w3.org/2000/svg" class="diag" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`];
+    // filas seleccionables y marcadas
+    for (const r of rects) {
+      const k = (filas.find(f => f.i === r.i) || {}).k || '';
+      s.push(`<rect class="fila ${k}${S.sel === r.i ? ' sel' : ''}" data-fila="${r.i}" x="2" y="${r.y0}" width="${W - 4}" height="${r.y1 - r.y0}" rx="5"/>`);
+    }
+    vidas.forEach(v => {
+      const cx = X[v[0]]; const act = op.activa || {};
+      const marca = act.desde === v[0] ? ' desde' : act.hacia === v[0] ? ' hacia' : '';
+      const [l1, l2] = partirNombre(v[1]);
+      s.push(`<g class="vida${marca}" data-vida="${esc(v[0])}"><rect class="vida-hit" x="${cx - 50}" y="0" width="100" height="52" rx="8"/>${icono(v[2], cx, 15)}` +
+        (l1 ? `<text class="vida-t" x="${cx}" y="38">${esc(l1)}</text>` : '') + `<text class="vida-t" x="${cx}" y="49">${esc(l2)}</text></g>`);
+      s.push(`<line class="linea-vida" x1="${cx}" y1="54" x2="${cx}" y2="${H - 6}"/>`);
+    });
+    for (const o of out) {
+      if (o.frag) {
+        const p = o.frag; const izq = isFinite(p.min) ? p.min - 30 : 20, der = isFinite(p.max) ? p.max + 36 : W - 20;
+        const k = p.f.k ? ' ' + p.f.k : '';
+        s.push(`<rect class="frag${k}" x="${izq}" y="${p.y0}" width="${Math.max(der - izq, 120)}" height="${o.y1 - p.y0}" rx="2"/>`);
+        s.push(`<path class="frag-tab" d="M${izq},${p.y0 + 15}h30l6,-6v-9h-36z"/><text class="frag-t" x="${izq + 4}" y="${p.y0 + 11}">${p.f.t}</text>`);
+        s.push(`<text class="frag-c" x="${izq + 42}" y="${p.y0 + 11}">[${esc(p.f.c || '…')}]</text>`);
+        if (o.abierto) s.push(`<text class="frag-c" x="${izq + 4}" y="${o.y1 - 2}">(sin cerrar)</text>`);
+        continue;
+      }
+      const m = o.m, x1 = X[m.d], x2 = X[m.h], y0 = o.y, k = m.k ? ' ' + m.k : '';
+      const num = op.numerar && m.num ? `<text class="num" x="6" y="${y0 + 4}">${m.num}</text>` : '';
+      if (m.d === m.h) {
+        s.push(`<g class="msg${k}">${num}<polyline points="${x1},${y0} ${x1 + 24},${y0} ${x1 + 24},${y0 + 12} ${x1 + 7},${y0 + 12}" fill="none"/><polygon points="${x1},${y0 + 12} ${x1 + 8},${y0 + 8} ${x1 + 8},${y0 + 16}"/><text x="${x1 + 29}" y="${y0 + 4}">${esc(m.n)}</text></g>`);
+      } else {
+        const dir = x2 > x1 ? 1 : -1, bx = x2 - dir * 8;
+        const largo = Math.abs(x2 - x1) > (m.n || '').length * 5.9 + 10;
+        const tx = largo ? (x1 + x2) / 2 : x1 + dir * 6, an = largo ? 'middle' : dir > 0 ? 'start' : 'end';
+        s.push(`<g class="msg${k}">${num}<line x1="${x1}" y1="${y0}" x2="${bx}" y2="${y0}"/><polygon points="${x2},${y0} ${bx},${y0 - 4} ${bx},${y0 + 4}"/><text x="${tx}" y="${y0 - 4}" text-anchor="${an}">${esc(m.n)}</text></g>`);
+      }
+    }
+    s.push('</svg>');
+    return s.join('');
+  }
+
+  // ───────────── Lo básico ─────────────
+  function vistaBasico() {
+    const reglas = `<section class="card reglas"><h2>Las reglas de siempre</h2><ul>${D.reglas.map(r => `<li>${r}</li>`).join('')}</ul></section>`;
+    const cards = D.basico.map(b => `<section class="card basico" id="b-${b.id}"><h2>${esc(b.titulo)}</h2><p class="cuando"><b>Cuándo:</b> ${b.cuando}</p>
+      ${b.filas.length || b.id === 'vidas' ? `<div class="mini">${diagrama(b.vidas, b.filas.map(f => Object.assign({}, f, { i: null })))}</div>` : ''}
+      <ul>${(b.notas || []).map(n => `<li>${n}</li>`).join('')}</ul>
+      ${b.variantes && b.variantes.length ? `<p class="variantes"><b>También se ve:</b> ${b.variantes.join(' · ')}</p>` : ''}
+      ${D.ejercicios.some(e => e.parte === b.id) ? `<button class="btn chico" data-practicar="${b.id}">Practicar esto →</button>` : ''}</section>`).join('');
+    return `<div class="basico-intro"><p>Lo que se repite en todos los diagramas de secuencia de la cátedra. Tenelo a mano mientras practicás: cada ejercicio te dice qué parte repasar.</p></div><div class="grilla">${reglas}${cards}</div>`;
+  }
+
+  // ───────────── Practicar ─────────────
+  function listaEjercicios() {
+    const casos = [...new Set(D.ejercicios.map(e => e.caso))];
+    return casos.map(c => {
+      const es = D.ejercicios.filter(e => e.caso === c);
+      return `<div class="caso-fila"><span class="caso-nom">${esc(D.casos[c].titulo.split(' · ')[0])}</span>${es.map((e, k) => {
+        const st = G.ej[e.id] || {};
+        return `<button class="ej-chip${e.id === G.cur ? ' activo' : ''}${st.ok ? ' hecho' : ''}" data-ej="${e.id}" title="${esc(e.titulo)}">${st.ok ? '✓ ' : ''}${e.parte === 'completo' ? 'Completo' : k + 1 + ' · ' + esc(e.titulo)}</button>`;
+      }).join('')}</div>`;
+    }).join('');
+  }
+  function pasosTexto(p) {
+    if (p.length === 1) return `Paso ${p[0]}`;
+    const seguidos = p.every((x, i) => i === 0 || x === p[i - 1] + 1);
+    return seguidos ? `Pasos ${p[0]} a ${p[p.length - 1]}` : 'Pasos ' + p.join(', ');
+  }
+  function panelCaso(e) {
+    const c = caso(e), st = estadoEj(e.id);
+    const b = D.basico.find(x => x.id === e.parte);
+    const marcados = c.pasos.map((t, k) => e.pasos.includes(k + 1) ? `<div class="paso-ext"><span class="n">${k + 1}</span><span>${t}</span></div>` : '').join('');
+    const cu = c.pasos.map((t, k) => `<tr class="${e.pasos.includes(k + 1) ? 'marca' : ''}"><td class="n">${k + 1}</td><td>${t}</td></tr>`).join('');
+    return `<section class="card consigna"><div class="tit"><span class="chip">${pasosTexto(e.pasos)}</span><h2>${esc(e.titulo)}</h2></div><p>${e.consigna}</p>
+        ${b && e.parte !== 'completo' ? `<p class="repasa">Repasá: <a href="#" data-ir-basico="${b.id}">${esc(b.titulo)}</a></p>` : ''}
+        ${e.parte !== 'completo' ? `<div class="pasos-ext">${marcados}</div>` : ''}
+        <div class="pistas">${e.pistas.slice(0, st.pistas).map((p, k) => `<div class="pista"><b>Pista ${k + 1}.</b> ${p}</div>`).join('')}</div></section>
+      <section class="card contexto"><h3>Lo que tenés que saber del caso</h3><ul>${c.contexto.map(x => `<li>${x}</li>`).join('')}</ul></section>
+      <details class="card cu" ${window.innerWidth > 900 ? 'open' : ''}><summary><b>Caso de uso</b> · ${esc(c.titulo.split(' · ')[1])} <span class="muted">(${esc(c.origen)} · escenario: ${esc(c.escenario)})</span></summary>
+        <table><tbody>${cu}</tbody></table>
+        <p class="sub">Flujos alternativos</p><ol class="alt">${c.alt.map(a => `<li>${a}</li>`).join('')}</ol>
+        <p class="sub">Observaciones</p><ol class="alt">${c.obs.map(a => `<li>${a}</li>`).join('')}</ol></details>`;
+  }
+  function filasAlumno(st) { return st.items.map((f, i) => Object.assign({}, f, { i, k: S.res ? S.res.filas[i] || '' : '' })); }
+  function filasAntes(e) {
+    if (!e.antes) return [];
+    const a = D.ejercicios.find(x => x.id === e.antes);
+    const hay = new Set(e.vidas.map(v => v[0]));
+    return a.sol.filter(f => f.t === 'm' && !f.opc && hay.has(f.d) && hay.has(f.h)).map(f => Object.assign({}, f, { i: null, k: 'antes' }));
+  }
+  const TIPO = {}; // id de vida → tipo, del ejercicio actual
+  function sugerencias() {
+    const td = TIPO[S.desde], th = TIPO[S.hacia];
+    if (!td || !th) return [];
+    if (td === 'actor') return ['opcion…()', 'tomarSeleccion…()', 'tomar…()', 'tomarConfirmacion()'];
+    if (td === 'boundary' && S.desde === S.hacia) return ['habilitarVentana()'];
+    if (td === 'boundary') return ['opcion…()', 'tomarSeleccion…()', 'tomar…()', 'tomarConfirmacion()'];
+    if (td === 'control' && th === 'boundary') return ['mostrar…()', 'solicitarSeleccion…()', 'solicitar…()', 'solicitarConfirmacion()', 'informar…()'];
+    if (td === 'control' && S.desde === S.hacia) return ['buscar…()', 'validar…()', 'ordenar…()', 'getFechaHoraActual()', 'finCU()'];
+    if (S.desde === S.hacia) return ['buscarCambioEstadoActual()', 'crearCambioEstado()', 'setEstado(…)'];
+    return ['get…()', 'es…()', 'buscar…()', '*esEstadoActual()', 'setFechaHoraFin(…)', 'setEstado(…)', 'new(…)'];
+  }
+  function vistaPracticar() {
+    const e = ej(), st = estadoEj(e.id);
+    e.vidas.forEach(v => { TIPO[v[0]] = v[2]; });
+    const antes = filasAntes(e);
+    const filas = antes.length ? antes.concat([{ t: 'sep' }], filasAlumno(st)) : filasAlumno(st);
+    const opciones = e.vidas.map(v => `<option value="${esc(v[0])}">${esc(v[1])}</option>`).join('');
+    const selFila = S.sel != null ? st.items[S.sel] : null;
+    const res = S.res;
+    const notas = res ? res.notas.map(n => `<li class="nota ${n.tipo}" ${n.i != null ? `data-fila="${n.i}"` : ''}>${esc(n.txt).replace(/«(.*?)»/g, '<code>$1</code>')}</li>`).join('') : '';
+    const resumen = res ? (res.resuelto ? `<div class="res ok">¡Bien! ${res.bien} de ${res.total} mensajes. ${siguiente(e) ? `<button class="btn prim" data-ej="${siguiente(e).id}">Siguiente →</button>` : ''}</div>`
+      : `<div class="res mal">${res.bien} de ${res.total} mensajes bien. Mirá las marcas en el diagrama.</div>`) : '';
+    let sol = '';
+    if (S.sol) {
+      let n = 0; const fs = e.sol.map(f => f.t === 'm' ? Object.assign({}, f, { i: null, k: f.opc ? 'opc' : '', num: ++n }) : Object.assign({}, f, { i: null }));
+      n = 0;
+      const pq = e.sol.filter(f => f.t === 'm').map(f => { n++; return `<li${f.opc ? ' class="opc"' : ''}><b>${n}.</b> <code>${esc(f.n)}</code>${f.opc ? ' <span class="muted">(no obligatoria)</span>' : ''}${f.por ? ' — ' + f.por : ''}</li>`; }).join('');
+      sol = `<section class="card solucion"><h3>Solución</h3><p class="muted">Los mensajes en gris claro no son obligatorios. Se aceptan otros nombres parecidos (por ejemplo, <i>habilitarPantalla()</i>).</p><div class="lienzo">${diagrama(e.vidas, fs, { numerar: true })}</div><ol class="porque">${pq}</ol></section>`;
+    }
+    return `<div class="ejercicios">${listaEjercicios()}</div>
+      <div class="cols"><div class="izq">${panelCaso(e)}</div>
+      <div class="der"><section class="card armar">
+        <p class="ayuda"><b>1</b> Tocá la línea de vida que manda el mensaje, <b>2</b> la que lo recibe (la misma, para una autollamada) y <b>3</b> escribí el nombre.${antes.length ? ' Lo gris es la parte anterior, ya hecha.' : ''}</p>
+        <div class="lienzo" id="lienzo">${diagrama(e.vidas, filas.filter(f => f.t !== 'sep'), { activa: { desde: S.desde, hacia: S.hacia } })}</div>
+        <div class="barra">
+          <label>De <select id="de"><option value="">—</option>${opciones}</select></label>
+          <label>A <select id="a"><option value="">—</option>${opciones}</select></label>
+          <input id="nombre" placeholder="${S.edit != null && st.items[S.edit] && st.items[S.edit].t !== 'm' ? 'condición del fragmento' : 'nombreDelMensaje()'}" autocomplete="off" spellcheck="false">
+          <button class="btn prim" id="agregar">${S.edit != null ? 'Guardar' : 'Agregar'}</button>
+        </div>
+        <div class="sugs">${sugerencias().map(t => `<button class="sug" data-sug="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+        <div class="herr">
+          <button class="btn" data-frag="loop" title="Abre un fragmento loop después de la fila marcada">+ loop</button>
+          <button class="btn" data-frag="opt">+ opt</button>
+          <button class="btn" data-frag="fin">Cerrar fragmento</button>
+          <span class="sep"></span>
+          <button class="btn" data-acc="subir" ${selFila ? '' : 'disabled'}>↑</button>
+          <button class="btn" data-acc="bajar" ${selFila ? '' : 'disabled'}>↓</button>
+          <button class="btn" data-acc="editar" ${selFila ? '' : 'disabled'}>Editar</button>
+          <button class="btn" data-acc="borrar" ${selFila ? '' : 'disabled'}>Borrar</button>
+          <button class="btn" data-acc="quitar" ${S.sel != null ? '' : 'disabled'} title="Los mensajes nuevos van al final">Desmarcar</button>
+        </div>
+        <div class="acciones">
+          <button class="btn" id="pista" ${st.pistas >= e.pistas.length ? 'disabled' : ''}>Pista (${st.pistas}/${e.pistas.length})</button>
+          <button class="btn prim" id="corregir">Corregir</button>
+          <button class="btn" id="versol">${S.sol ? 'Ocultar solución' : 'Ver solución'}</button>
+          <button class="btn" id="reiniciar">Empezar de nuevo</button>
+        </div>
+        ${resumen}${notas ? `<ul class="notas">${notas}</ul>` : ''}
+      </section>${sol}</div></div>`;
+  }
+  const siguiente = e => { const k = D.ejercicios.indexOf(e); return D.ejercicios[k + 1] || null; };
+
+  // ───────────── Armado ─────────────
+  function render(foco) {
+    const hechos = D.ejercicios.filter(e => (G.ej[e.id] || {}).ok).length;
+    $('#progreso').textContent = `${hechos} de ${D.ejercicios.length} resueltos`;
+    $$('[data-vista]').forEach(b => b.classList.toggle('activo', b.dataset.vista === G.vista));
+    $('#main').innerHTML = G.vista === 'basico' ? vistaBasico() : vistaPracticar();
+    if (G.vista === 'practicar') {
+      $('#de').value = S.desde || ''; $('#a').value = S.hacia || '';
+      const st = estadoEj(G.cur);
+      if (S.edit != null && st.items[S.edit]) { const f = st.items[S.edit]; $('#nombre').value = f.t === 'm' ? f.n : f.c || ''; }
+      else if (foco !== false && S._nombre) $('#nombre').value = S._nombre;
+      if (foco) $('#nombre').focus();
+      const m = $('.cu tr.marca'); if (m && foco === 'caso') m.scrollIntoView({ block: 'center' });
+    }
+  }
+  function nombreLimpio(t) {
+    t = t.trim().replace(/…/g, '');
+    if (!t) return '';
+    if (!/\(.*\)\s*$/.test(t)) t = t.replace(/\(+$/, '') + '()';
+    return t;
+  }
+  function agregar() {
+    const st = estadoEj(G.cur), txt = $('#nombre').value;
+    if (S.edit != null) {
+      const f = st.items[S.edit];
+      if (f.t === 'm') { if (!S.desde || !S.hacia) return aviso('Elegí de qué línea de vida a cuál va.'); const n = nombreLimpio(txt); if (!n) return aviso('Escribí el nombre del mensaje.'); Object.assign(f, { d: S.desde, h: S.hacia, n }); }
+      else f.c = txt.trim();
+      S.edit = null; S.res = null; S._nombre = ''; guardar(); return render(true);
+    }
+    if (!S.desde || !S.hacia) return aviso('Primero tocá la línea de vida que manda y la que recibe (o elegilas en De y A).');
+    const n = nombreLimpio(txt); if (!n) return aviso('Escribí el nombre del mensaje, por ejemplo ' + (sugerencias()[0] || 'getNombre()') + '.');
+    const item = { t: 'm', d: S.desde, h: S.hacia, n };
+    const pos = S.sel != null ? S.sel + 1 : st.items.length;
+    st.items.splice(pos, 0, item);
+    S.sel = S.sel != null ? pos : null; S.res = null; S._nombre = '';
+    guardar(); render(true);
+  }
+  function aviso(t) {
+    const a = $('#aviso'); a.textContent = t; a.classList.add('ver');
+    clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ver'), 2600);
+  }
+  function irEjercicio(id) { G.cur = id; G.vista = 'practicar'; S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false }; guardar(); render('caso'); window.scrollTo(0, 0); }
+
+  document.addEventListener('click', ev => {
+    const t = ev.target.closest('button, [data-vida], [data-fila], a[data-ir-basico], [data-ej]');
+    if (!t) return;
+    if (t.dataset.vista) { G.vista = t.dataset.vista; guardar(); render(); return; }
+    if (t.dataset.ej) { irEjercicio(t.dataset.ej); return; }
+    if (t.dataset.practicar) { const e = D.ejercicios.find(x => x.parte === t.dataset.practicar); if (e) irEjercicio(e.id); return; }
+    if (t.dataset.irBasico) { ev.preventDefault(); G.vista = 'basico'; render(); const c = $('#b-' + t.dataset.irBasico); if (c) { c.scrollIntoView({ block: 'start' }); c.classList.add('brilla'); setTimeout(() => c.classList.remove('brilla'), 1600); } return; }
+    if (t.dataset.vida) {
+      S._nombre = $('#nombre') ? $('#nombre').value : '';
+      const v = t.dataset.vida;
+      if (!S.desde || (S.desde && S.hacia)) { S.desde = v; S.hacia = null; } else S.hacia = v;
+      render(!!S.hacia); return;
+    }
+    if (t.dataset.fila !== undefined) {
+      S._nombre = $('#nombre') ? $('#nombre').value : '';
+      const i = +t.dataset.fila; S.sel = S.sel === i ? null : i; S.edit = null; render(false); return;
+    }
+    if (t.dataset.sug) {
+      const inp = $('#nombre'), s = t.dataset.sug, k = s.indexOf('…');
+      inp.value = s.replace('…', ''); inp.focus(); if (k >= 0) inp.setSelectionRange(k, k); return;
+    }
+    const st = G.vista === 'practicar' ? estadoEj(G.cur) : null;
+    if (t.dataset.frag) {
+      const pos = S.sel != null ? S.sel + 1 : st.items.length;
+      if (t.dataset.frag === 'fin') st.items.splice(pos, 0, { t: 'fin' });
+      else { st.items.splice(pos, 0, { t: t.dataset.frag, c: '' }); S.edit = pos; }
+      S.sel = pos; S.res = null; guardar(); render(t.dataset.frag !== 'fin');
+      if (t.dataset.frag !== 'fin') aviso('Escribí la condición (por ejemplo «por cada cuota») y Guardar. Los mensajes que agregues después quedan adentro hasta «Cerrar fragmento».');
+      return;
+    }
+    if (t.dataset.acc) {
+      const i = S.sel; if (i == null) return;
+      if (t.dataset.acc === 'quitar') { S.sel = null; S.edit = null; }
+      if (t.dataset.acc === 'borrar') { st.items.splice(i, 1); S.sel = i > 0 ? i - 1 : (st.items.length ? 0 : null); if (!st.items.length) S.sel = null; S.edit = null; }
+      if (t.dataset.acc === 'subir' && i > 0) { [st.items[i - 1], st.items[i]] = [st.items[i], st.items[i - 1]]; S.sel = i - 1; }
+      if (t.dataset.acc === 'bajar' && i < st.items.length - 1) { [st.items[i + 1], st.items[i]] = [st.items[i], st.items[i + 1]]; S.sel = i + 1; }
+      if (t.dataset.acc === 'editar') { S.edit = i; const f = st.items[i]; if (f.t === 'm') { S.desde = f.d; S.hacia = f.h; } }
+      S.res = null; guardar(); render(t.dataset.acc === 'editar'); return;
+    }
+    if (t.id === 'agregar') return agregar();
+    if (t.id === 'pista') { st.pistas = Math.min(st.pistas + 1, ej().pistas.length); guardar(); render(false); return; }
+    if (t.id === 'corregir') {
+      const e = ej(); S.res = C.corregir(st.items, e.sol, e.vidas);
+      if (S.res.resuelto) st.ok = true; guardar(); render(false);
+      const r = $('.res'); if (r) r.scrollIntoView({ block: 'nearest' }); return;
+    }
+    if (t.id === 'versol') { S.sol = !S.sol; if (S.sol) st.vio = true; guardar(); render(false); if (S.sol) $('.solucion').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    if (t.id === 'reiniciar') { if (st.items.length && !confirm('¿Borrar lo que armaste en este ejercicio?')) return; st.items = []; st.ok = false; st.pistas = 0; S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false }; guardar(); render(); return; }
+    if (t.id === 'tema') { const r = document.documentElement; r.dataset.theme = (r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('dsi-secuencia:tema', r.dataset.theme); } catch (e) {} return; }
+  });
+  document.addEventListener('change', ev => {
+    if (ev.target.id === 'de') { S.desde = ev.target.value || null; S._nombre = $('#nombre').value; render(false); }
+    if (ev.target.id === 'a') { S.hacia = ev.target.value || null; S._nombre = $('#nombre').value; render(true); }
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.target.id === 'nombre' && ev.key === 'Enter') { ev.preventDefault(); agregar(); }
+    if (ev.key === 'Delete' && G.vista === 'practicar' && S.sel != null && !/input|select/i.test(ev.target.tagName)) { $('[data-acc="borrar"]').click(); }
+    if (ev.key === 'Escape') { S.desde = S.hacia = null; S.edit = null; render(false); }
+  });
+  try { const t = localStorage.getItem('dsi-secuencia:tema'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>
