@@ -5,6 +5,7 @@ Arma:
 - quiz/fisica1-1er-parcial.json   Mediciones y errores, óptica geométrica, cinemática, leyes de Newton, trabajo y energía.
 - material/fisica-1/p1/parciales/1k13-2023-resuelto.pdf         El 1º parcial 1K13 de 2023, temas 1 y 2, paso a paso.
 - material/fisica-1/p1/parciales/otros-anos-resueltos.pdf       Un parcial práctico de ejemplo y tres teóricos (2018 y 2022).
+- material/fisica-1/tp/tp1-mediciones-y-errores-resuelto.pdf     El TP 1 de laboratorio (partes 1 y 2) resuelto con las medidas del grupo.
 
 De dónde sale: los enunciados del 1º parcial 1K13 2023 (temas 1 y 2, pasados a texto desde fotos y sin datos de nadie),
 el parcial de ejemplo y los teóricos de otros años que vinieron con el material. Los dibujos se hacen acá y cada cuenta
@@ -619,6 +620,7 @@ pre.cuenta { white-space: pre-wrap; }
 .enun { break-inside: avoid; }
 .nota { font-size: 8.6pt; color: #475569; }
 .teo { border-left: 3pt solid #0e7490; padding: 2pt 0 2pt 10pt; margin: 6pt 0; }
+table.med { margin: 4pt auto; } table.med td:nth-child(3n+1), table.med th:nth-child(3n+1) { border-left: 2px solid #94a3b8; }
 """
 
 
@@ -888,11 +890,153 @@ Sumando:  a = (m₂ − m₁) g / (m₁ + m₂)
     return h
 
 
+# ───────────────────────── TP 1 de laboratorio resuelto (mediciones y errores) ─────────────────────────
+# Las 30 medidas del diámetro y de la altura de un cilindro que tomó el grupo con calibre (apreciación 0,1 mm)
+TP1_D = [50, 49.8, 49.9, 49.9, 50, 50, 50, 49.8, 49.8, 50, 50.1, 50, 50.1, 50, 49.9, 50, 50, 49.9, 50.1, 50, 50, 49.9, 49.8, 50, 50, 50, 50, 49.9, 50, 50]
+TP1_H = [45, 44.9, 44.9, 44.8, 45, 45, 45, 44.9, 44.9, 44.9, 44.9, 44.8, 45, 44.9, 45, 45, 44.9, 44.9, 44.9, 44.9, 44.8, 44.9, 44.8, 44.9, 44.9, 45, 45, 44.9, 45, 44.9]
+TP1_AP = 0.1
+
+
+def estad(xs):
+    n = len(xs); m = sum(xs) / n
+    sd2 = sum((x - m) ** 2 for x in xs)
+    sd = math.sqrt(sd2 / (n - 1)); e = sd / math.sqrt(n)
+    return n, m, sd2, sd, e
+
+
+def tp1_cuentas():
+    d1, h1 = TP1_D[0], TP1_H[0]
+    v1 = math.pi / 4 * d1 ** 2 * h1
+    dv1 = v1 * (2 * TP1_AP / d1 + TP1_AP / h1)
+    d2err = 2 * d1 * TP1_AP; area = math.pi / 4 * d1 ** 2; darea = math.pi / 4 * d2err
+    nD, mD, s2D, sD, eD = estad(TP1_D); nH, mH, s2H, sH, eH = estad(TP1_H)
+    v = math.pi / 4 * mD ** 2 * mH; dv = v * (2 * eD / mD + eH / mH)
+    return dict(d1=d1, h1=h1, v1=v1, dv1=dv1, d2err=d2err, area=area, darea=darea, mD=mD, s2D=s2D, sD=sD, eD=eD, mH=mH, s2H=s2H, sH=sH, eH=eH, v=v, dv=dv)
+
+
+def comprobar_tp1():
+    k = tp1_cuentas()
+    assert abs(sum(TP1_D) - 1498.9) < 1e-9 and abs(sum(TP1_H) - 1347.6) < 1e-9
+    assert abs(k['mD'] - 49.9633) < 1e-4 and abs(k['s2D'] - 0.20967) < 1e-5 and abs(k['sD'] - 0.0850) < 1e-4 and abs(k['eD'] - 0.0155) < 1e-4
+    assert abs(k['mH'] - 44.92) < 1e-9 and abs(k['s2H'] - 0.128) < 1e-9 and abs(k['sH'] - 0.0664) < 1e-4 and abs(k['eH'] - 0.0121) < 1e-4
+    assert abs(k['v1'] - 88357.3) < 0.1 and abs(k['dv1'] - 549.8) < 0.1 and abs(k['area'] * TP1_H[0] - k['v1']) < 1e-6
+    assert abs(k['area'] * TP1_AP + TP1_H[0] * k['darea'] - k['dv1']) < 1e-6
+    assert abs(k['v'] - 88070.9) < 0.1 and abs(k['dv'] - 78.5) < 0.1
+
+
+def fig_hist(xs, titulo, color):
+    vals = sorted(set(xs)); cnt = [xs.count(v) for v in vals]
+    s = Dib(300, 210); W0, H0, bw = 40, 170, 52
+    top = max(cnt)
+    s.linea((W0 - 6, H0), (W0 + len(vals) * (bw + 10) + 6, H0), color='#334155')
+    for i, (v, c_) in enumerate(zip(vals, cnt)):
+        x = W0 + i * (bw + 10); h = c_ / top * 130
+        s.rect(x, H0 - h, bw, h, fondo=color, rx=2)
+        s.texto(x + bw / 2, H0 - h - 6, str(c_), size=12)
+        s.texto(x + bw / 2, H0 + 16, c(v, 1), size=11, peso=400)
+    s.texto(150, 16, titulo, size=12)
+    s.texto(150, 204, 'mm', size=10, peso=400, color='#475569')
+    return s
+
+
+def doc_tp1():
+    k = tp1_cuentas()
+    def fila_frec(xs, m):
+        vals = sorted(set(xs)); out = ''
+        for v in vals:
+            f = xs.count(v); d = v - m
+            out += f'<tr><td>{c(v, 1)}</td><td>{f}</td><td>{c(d, 3)}</td><td>{c(d * d, 5)}</td><td>{c(f * d * d, 5)}</td></tr>'
+        return out
+    tabla_med = '<tr>' + '<th>#</th><th>D</th><th>h</th>' * 3 + '</tr>' + ''.join(
+        '<tr>' + ''.join(f'<td>{i + 1}</td><td>{c(TP1_D[i], 1)}</td><td>{c(TP1_H[i], 1)}</td>' for i in (r, r + 10, r + 20)) + '</tr>' for r in range(10))
+    h = f"""<div class="cab"><small>Física 1 · Trabajo práctico de laboratorio 1</small><h1>Mediciones y errores · resuelto</h1>
+      <p>Las dos partes del TP: medir un cilindro, propagar errores y hacer el tratamiento estadístico</p></div>
+    <p class="tip">Las medidas son las que tomó el grupo con calibre (apreciación 0,1 mm). Si te toca hacer el TP, cambiá los números por los tuyos y seguí los mismos pasos. Este TP se entrega: no lo toma el parcial, pero sin él no se regulariza.</p>
+    <h2>Parte 1 · Medir el cilindro y propagar errores</h2>
+    <div class="enun">Medir 30 veces el diámetro D y la altura h de un cilindro, anotando el error de cada medición. Después: ¿hace falta propagar errores para calcular el volumen? Calcular el volumen con una sola medición, el error de D², el área de la tapa y el volumen con su error.</div>
+    <h3>1 y 2) Las 30 mediciones, en mm (error de cada una: 0,1 mm)</h3>
+    <table class="med">{tabla_med}</table>
+    <h3>3) ¿Hace falta propagar errores para el volumen?</h3>
+    <div class="paso">Sí. El volumen no se mide: se calcula con D y h (es una <b>medición indirecta</b>), y como D y h tienen incerteza, esa incerteza pasa al volumen.</div>
+    <h3>4) Volumen con una sola medición</h3>
+    <div class="paso">Con la primera: D = (50,0 ± 0,1) mm y h = (45,0 ± 0,1) mm. El error de una medición sola es la apreciación del instrumento.</div>
+    <pre class="cuenta">V = π/4 · D² · h = π/4 · 50,0² · 45,0 = {c(k['v1'], 0)} mm³
+ΔV/V = 2·ΔD/D + Δh/h = 2·0,1/50 + 0,1/45 = 0,0062
+ΔV = {c(k['dv1'], 0)} mm³ ≈ 0,5·10³ mm³</pre>
+    <div class="paso"><span class="res">V = (88,4 ± 0,5)·10³ mm³</span></div>
+    <h3>5) Error de D² (potencia)</h3>
+    <pre class="cuenta">Δ(D²) = 2·D·ΔD = 2 · 50,0 · 0,1 = {c(k['d2err'], 0)} mm²
+D² = (2500 ± 10) mm²</pre>
+    <h3>6) Área de la tapa (constante × medida)</h3>
+    <pre class="cuenta">A = π/4 · D² = {c(k['area'], 1)} mm²
+ΔA = π/4 · Δ(D²) = {c(k['darea'], 2)} mm²
+A = (1963 ± 8) mm²</pre>
+    <h3>7) Volumen = área × altura (producto)</h3>
+    <pre class="cuenta">V = A · h = {c(k['v1'], 0)} mm³
+ΔV = A·Δh + h·ΔA = 1963,5·0,1 + 45,0·7,85 = {c(k['dv1'], 0)} mm³</pre>
+    <div class="paso">Da lo mismo que en el punto 4, como tiene que ser. <span class="res">V = (88,4 ± 0,5)·10³ mm³</span></div>
+    <p class="nota">En el informe original del grupo se usaron los promedios y un error de 0,01 mm. Acá se hizo como pide la consigna: con una sola medición y la apreciación del calibre.</p>
+
+    <h2>Parte 2 · Tratamiento estadístico</h2>
+    <div class="enun">Con las mismas mediciones: media muestral, desvío estándar, error estándar de la media, el resultado de D y h con su error, el volumen con propagación, el histograma y si las mediciones se pueden mejorar.</div>
+    <h3>1 y 2) Media muestral: x̄ = Σxᵢ / N</h3>
+    <pre class="cuenta">D̄ = 1498,9 / 30 = {c(k['mD'], 3)} mm        h̄ = 1347,6 / 30 = {c(k['mH'], 3)} mm</pre>
+    <h3>3) Desvíos dᵢ = xᵢ − x̄ y sus cuadrados (agrupados por valor)</h3>
+    <div class="dos"><div><table><tr><th>D [mm]</th><th>veces</th><th>dᵢ</th><th>dᵢ²</th><th>veces·dᵢ²</th></tr>{fila_frec(TP1_D, k['mD'])}
+      <tr><th colspan="4">Σdᵢ² =</th><td><b>{c(k['s2D'], 5)}</b></td></tr></table></div>
+    <div><table><tr><th>h [mm]</th><th>veces</th><th>dᵢ</th><th>dᵢ²</th><th>veces·dᵢ²</th></tr>{fila_frec(TP1_H, k['mH'])}
+      <tr><th colspan="4">Σdᵢ² =</th><td><b>{c(k['s2H'], 5)}</b></td></tr></table></div></div>
+    <div class="paso">La suma de los desvíos da 0 (sirve de control).</div>
+    <h3>4) Desvío estándar de la muestra: s = √(Σdᵢ² / (N − 1))</h3>
+    <pre class="cuenta">s_D = √({c(k['s2D'], 5)} / 29) = {c(k['sD'], 3)} mm        s_h = √({c(k['s2H'], 3)} / 29) = {c(k['sH'], 3)} mm</pre>
+    <h3>5 y 6) Error estándar de la media: E = s / √N</h3>
+    <pre class="cuenta">E_D = {c(k['sD'], 3)} / √30 = {c(k['eD'], 4)} mm ≈ 0,02 mm        E_h = {c(k['sH'], 3)} / √30 = {c(k['eH'], 4)} mm ≈ 0,01 mm</pre>
+    <h3>7) Resultado de cada medición</h3>
+    <div class="paso"><span class="res">D = (49,96 ± 0,02) mm</span> &nbsp; <span class="res">h = (44,92 ± 0,01) mm</span></div>
+    <h3>8, 9 y 10) Volumen con propagación de errores</h3>
+    <div class="paso">Sí hay que propagar: el volumen se calcula con D y h, que tienen error.</div>
+    <pre class="cuenta">V = π/4 · D̄² · h̄ = π/4 · {c(k['mD'], 3)}² · {c(k['mH'], 2)} = {c(k['v'], 0)} mm³
+ΔV = V · (2·E_D/D̄ + E_h/h̄) = {c(k['v'], 0)} · (2·{c(k['eD'], 4)}/{c(k['mD'], 3)} + {c(k['eH'], 4)}/{c(k['mH'], 2)}) = {c(k['dv'], 0)} mm³</pre>
+    <div class="paso"><span class="res">V = (88,07 ± 0,08)·10³ mm³ = (88,07 ± 0,08) cm³</span> · con 30 mediciones el error es unas 7 veces menor que con una sola.</div>
+    <h3>11) Histogramas</h3>
+    <div class="dos"><div>{img(fig_hist(TP1_D, 'Diámetro D', '#93c5fd'), '100%')}</div><div>{img(fig_hist(TP1_H, 'Altura h', '#fcd34d'), '100%')}</div></div>
+    <h3>12) ¿Las mediciones se pueden mejorar?</h3>
+    <div class="teo">Sí. Con un instrumento de mejor apreciación (un micrómetro, 0,01 mm) baja el error de cada lectura. Tomando más mediciones baja el error de la media, que va como 1/√N. También conviene medir en distintas posiciones y orientaciones del cilindro, mirar de frente para evitar el error de paralaje y controlar el cero del calibre, que es un error sistemático que no se va promediando.</div>
+    """
+    return h
+
+
+def pdf_con_anexo(doc, destino, anexo, pie, titulo):
+    """Como html_a_pdf, pero agrega al final las hojas de otro PDF (la consigna original para completar) y numera todo junto"""
+    import pymupdf, subprocess, tempfile
+    from aco import chromium
+    with tempfile.TemporaryDirectory() as tmp:
+        h = os.path.join(tmp, 'doc.html'); open(h, 'w', encoding='utf-8').write(doc)
+        crudo = os.path.join(tmp, 'doc.pdf')
+        subprocess.run([chromium(), '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--disable-background-networking',
+                        '--allow-file-access-from-files', '--no-first-run', f'--print-to-pdf={crudo}', 'file://' + h], check=True, capture_output=True)
+        d = pymupdf.open(crudo)
+        extra = pymupdf.open(anexo)
+        for p in extra:
+            nueva = d.new_page(width=595.28, height=841.89)
+            nueva.show_pdf_page(pymupdf.Rect(20, 16, 575.28, 808), extra, p.number)
+        for i, pag in enumerate(d):
+            r = pag.rect
+            pag.insert_text((40, r.height - 22), pie + (' · consigna original' if i >= len(d) - len(extra) else ''), fontsize=6.5, color=(.39, .45, .55))
+            t = f'{i + 1} / {len(d)}'
+            pag.insert_text((r.width - 40 - pymupdf.get_text_length(t, fontsize=6.5), r.height - 22), t, fontsize=6.5, color=(.39, .45, .55))
+        d.set_metadata({'title': titulo, 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': ''})
+        d.del_xml_metadata()
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        d.save(destino, garbage=4, deflate=True)
+        return len(d)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pdf', action='store_true', help='además, los parciales resueltos en PDF')
     a = ap.parse_args()
-    comprobar()
+    comprobar(); comprobar_tp1()
     for nombre, q in armar().items():
         with open(os.path.join(RAIZ, 'quiz', nombre + '.json'), 'w', encoding='utf-8') as f:
             json.dump(q, f, ensure_ascii=False, indent=1)
@@ -905,6 +1049,10 @@ def main():
             destino = os.path.join(MAT, 'p1', 'parciales', nombre)
             n = html_a_pdf(css + doc + '</body></html>', destino, pie, pie)
             print(os.path.relpath(destino, RAIZ), n, 'páginas')
+        destino = os.path.join(MAT, 'tp', 'tp1-mediciones-y-errores-resuelto.pdf')
+        n = pdf_con_anexo(css + doc_tp1() + '</body></html>', destino, os.path.join(AQUI, 'fuentes', 'fisica-tp1-consigna.pdf'),
+                          'Física 1 · TP 1 de laboratorio · mediciones y errores, resuelto', 'Física 1 · TP 1 · Mediciones y errores resuelto')
+        print(os.path.relpath(destino, RAIZ), n, 'páginas (con la consigna original al final)')
 
 
 if __name__ == '__main__':

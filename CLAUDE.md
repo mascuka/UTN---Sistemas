@@ -16,4 +16,6 @@ Todo está explicado en `LEEME.md`. Lo más importante para no romper nada:
   - Se prefiere lo que se lee rápido (50 hojas claras antes que un libro entero).
   - Después vienen el quiz, el banco de preguntas y lo que ayude a practicar.
   - Al terminar, contarle en una lista corta qué quedó, qué se descartó y por qué.
+- **Los trabajos prácticos van siempre, en una parte aparte.** Los TP, laboratorios, exposiciones y demás entregables sirven de base para quien curse después, aunque el dueño no los mencione (no se acuerda de todo lo que pasa). Van en su propia parte, «Trabajos prácticos», al lado de los parciales (1º Parcial, 2º Parcial, Trabajos prácticos y, si hay, Final), nunca adentro de un parcial. Si hay resolución, va la resuelta, sin nombres, legajos ni mails del grupo.
+- **Antes de descartar algo por «copia» o «repetido», mirar qué tiene adentro:** a veces la copia es la versión resuelta.
 - Las reglas de Firestore están en `firestore.rules`, con el mail del dueño como `MAIL_DEL_DUEÑO`. Si cambian, el dueño las pega en Firebase con su mail real. El mail no se escribe en el repo, que es público.
