@@ -1,0 +1,1524 @@
+{
+ "titulo": "DSI · 2º parcial",
+ "descripcion": "Teoría del 2º parcial (diseño de arquitecturas) en el formato de opción múltiple de 2026: una o varias correctas; si marcás una incorrecta, la pregunta vale 0.",
+ "secciones": [
+  {
+   "titulo": "Arquitectura y proceso de diseño",
+   "descripcion": "Qué es la arquitectura, el arquitecto, RNF y requerimientos significativos, Gorton, validación, documentación, ISO 25000",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "¿Qué afirmaciones describen bien la arquitectura de software?",
+     "op": [
+      [
+       "Captura la estructura del sistema en términos de componentes y de cómo interactúan.",
+       true
+      ],
+      [
+       "Es un conjunto de decisiones de diseño que afectan a todo el sistema y que cuesta mucho cambiar después.",
+       true
+      ],
+      [
+       "Es el diagrama de clases de diseño completo.",
+       false
+      ],
+      [
+       "Tiene que diseñarse para cumplir los requerimientos (sobre todo los no funcionales) y las restricciones de la aplicación.",
+       true
+      ],
+      [
+       "Se define recién en la fase de construcción.",
+       false
+      ]
+     ],
+     "ex": "La arquitectura es la estructura de alto nivel (componentes y relaciones) y las decisiones que la sostienen. El diagrama de clases es diseño detallado y la arquitectura se define temprano (inicio y elaboración).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Según el proceso unificado, ¿cuándo se diseña la arquitectura?",
+     "op": [
+      [
+       "En construcción, cuando ya se programaron los casos de uso.",
+       false
+      ],
+      [
+       "Solo en la fase de transición.",
+       false
+      ],
+      [
+       "Después de implementar el sistema, para documentarlo.",
+       false
+      ],
+      [
+       "Se esboza en inicio y se estabiliza en elaboración; en construcción se completa sobre esa base.",
+       true
+      ]
+     ],
+     "ex": "El PUD está centrado en la arquitectura: el diseño ayuda a delinearla en inicio y el gran objetivo de elaboración es una línea base de arquitectura estable.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué responsabilidades tiene el arquitecto?",
+     "op": [
+      [
+       "Revisar y negociar los requerimientos con los involucrados.",
+       true
+      ],
+      [
+       "Diseñar y documentar la arquitectura.",
+       true
+      ],
+      [
+       "Comunicar la arquitectura a los distintos involucrados.",
+       true
+      ],
+      [
+       "Escribir todo el código de los componentes críticos.",
+       false
+      ],
+      [
+       "Asegurarse de que la implementación respete la arquitectura.",
+       true
+      ]
+     ],
+     "ex": "El arquitecto revisa y negocia requerimientos, diseña, documenta y comunica la arquitectura, y vela por que se respete. No programa todo.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué significa que un requerimiento sea significativo para la arquitectura?",
+     "op": [
+      [
+       "Que influye en las decisiones estructurales: estilos, componentes, tecnologías o distribución.",
+       true
+      ],
+      [
+       "Que es un requerimiento funcional de alta prioridad.",
+       false
+      ],
+      [
+       "Que es el que más le importa al cliente.",
+       false
+      ],
+      [
+       "Que aparece en el glosario.",
+       false
+      ]
+     ],
+     "ex": "Un requerimiento significativo cambia la estructura. Pueden ser funcionales o no funcionales, pero suelen ser RNF y restricciones (por ejemplo, 10.000 transacciones simultáneas o una base espejada).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "Si la disponibilidad es un RNF crítico, ¿qué decisiones son coherentes?",
+     "op": [
+      [
+       "Incluir componentes redundantes para no tener un punto único de falla.",
+       true
+      ],
+      [
+       "Espejar o replicar la base de datos.",
+       true
+      ],
+      [
+       "Concentrar todo en un único servidor para simplificar.",
+       false
+      ],
+      [
+       "Poder actualizar o reemplazar partes sin cortar el servicio.",
+       true
+      ]
+     ],
+     "ex": "Disponibilidad pide redundancia y reemplazo en caliente. Un único servidor es justamente un punto único de falla.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "Si el desempeño (performance) es crítico, la arquitectura debería…",
+     "op": [
+      [
+       "poner los recursos críticos en las capas internas.",
+       false
+      ],
+      [
+       "agrupar las operaciones críticas en pocos componentes de granularidad gruesa y minimizar la comunicación entre ellos.",
+       true
+      ],
+      [
+       "usar muchos componentes chicos distribuidos en distintos servidores.",
+       false
+      ],
+      [
+       "evitar las estructuras de datos compartidas.",
+       false
+      ]
+     ],
+     "ex": "Cada comunicación entre componentes (sobre todo por red) cuesta tiempo. Las otras opciones son para mantenibilidad (componentes chicos, sin estructuras compartidas) y seguridad (capas).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Mantenibilidad y desempeño pueden entrar en conflicto: una pide componentes chicos y autocontenidos, la otra pocos componentes grandes.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Es el ejemplo típico de conflicto arquitectónico: hay que priorizar y buscar un compromiso (por ejemplo, componentes chicos pero desplegados juntos).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles son los pasos del proceso de diseño de la arquitectura de Ian Gorton?",
+     "op": [
+      [
+       "Determinar los requerimientos arquitectónicos (identificar y priorizar).",
+       true
+      ],
+      [
+       "Diseño arquitectónico (elegir el framework y distribuir los componentes).",
+       true
+      ],
+      [
+       "Validación (escenarios y prototipos).",
+       true
+      ],
+      [
+       "Implementación de los componentes.",
+       false
+      ],
+      [
+       "Pruebas de aceptación con el usuario.",
+       false
+      ]
+     ],
+     "ex": "Son tres pasos iterativos: requerimientos arquitectónicos, diseño arquitectónico y validación. Si la validación falla, se vuelve atrás.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En el paso de diseño arquitectónico de Gorton, ¿qué es «elegir el framework de la arquitectura»?",
+     "op": [
+      [
+       "Elegir la metodología de desarrollo.",
+       false
+      ],
+      [
+       "Elegir el gestor de base de datos.",
+       false
+      ],
+      [
+       "Elegir los estilos o patrones arquitectónicos que satisfacen los requerimientos priorizados.",
+       true
+      ],
+      [
+       "Elegir un framework de programación como Spring o Django.",
+       false
+      ]
+     ],
+     "ex": "Framework de arquitectura = la combinación de patrones o estilos (capas, cliente-servidor, microservicios, publish-subscribe…). Después se distribuyen los componentes sobre ese framework.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "Al distribuir los componentes, ¿qué hay que identificar?",
+     "op": [
+      [
+       "Los componentes principales de la aplicación.",
+       true
+      ],
+      [
+       "Las interfaces o servicios que soporta cada componente.",
+       true
+      ],
+      [
+       "Las responsabilidades y dependencias entre componentes.",
+       true
+      ],
+      [
+       "Las particiones candidatas a distribuirse en distintos servidores.",
+       true
+      ],
+      [
+       "Los atributos de cada clase de diseño.",
+       false
+      ]
+     ],
+     "ex": "Son los cinco puntos de Gorton para la distribución de componentes (los atributos son del diseño detallado de clases).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Con qué técnicas se valida una arquitectura?",
+     "op": [
+      [
+       "Escenarios: para un atributo de calidad, un estímulo y la respuesta esperada.",
+       true
+      ],
+      [
+       "Prototipos: prueba de concepto y prueba de tecnología.",
+       true
+      ],
+      [
+       "Pruebas unitarias del código final.",
+       false
+      ],
+      [
+       "Encuestas de satisfacción a los usuarios.",
+       false
+      ]
+     ],
+     "ex": "La arquitectura no se puede ejecutar: se evalúa con escenarios y se construyen prototipos para lo riesgoso o poco conocido.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Por qué es importante documentar la arquitectura?",
+     "op": [
+      [
+       "Para que otros puedan entender y evaluar el diseño.",
+       true
+      ],
+      [
+       "Para entenderla al retomarla después de un tiempo.",
+       true
+      ],
+      [
+       "Para que el equipo aprenda del razonamiento detrás de las decisiones.",
+       true
+      ],
+      [
+       "Para analizarla (performance probable, acoplamiento y cohesión).",
+       true
+      ],
+      [
+       "Porque reemplaza a la especificación de requerimientos.",
+       false
+      ]
+     ],
+     "ex": "Son los cuatro motivos de la teoría. No reemplaza a los requerimientos: los toma como entrada.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué características de calidad del producto define el modelo ISO/IEC 25010 (familia 25000)?",
+     "op": [
+      [
+       "Adecuación funcional, eficiencia de desempeño y compatibilidad.",
+       true
+      ],
+      [
+       "Usabilidad, fiabilidad y seguridad.",
+       true
+      ],
+      [
+       "Mantenibilidad y portabilidad.",
+       true
+      ],
+      [
+       "Rentabilidad y costo de desarrollo.",
+       false
+      ]
+     ],
+     "ex": "Son ocho: adecuación funcional, eficiencia de desempeño, compatibilidad, usabilidad, fiabilidad, seguridad, mantenibilidad y portabilidad. El costo no es una característica de calidad del producto.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Vistas arquitectónicas",
+   "descripcion": "4+1, vistas del PUD, qué diagrama va en cada vista, notación de componentes y despliegue",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Por qué se usan vistas para modelar la arquitectura?",
+     "op": [
+      [
+       "Para reemplazar al modelo de diseño.",
+       false
+      ],
+      [
+       "Porque una sola vista no se puede dibujar.",
+       false
+      ],
+      [
+       "Porque cada involucrado necesita ver el sistema desde su interés: cada vista muestra una perspectiva y oculta lo demás.",
+       true
+      ],
+      [
+       "Porque UML obliga a hacer cinco diagramas.",
+       false
+      ]
+     ],
+     "ex": "Una vista es la proyección de los modelos para un involucrado y sus intereses. Juntas describen la arquitectura completa.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "En el modelo 4+1 de Kruchten (con los nombres del PUD), ¿qué es correcto?",
+     "op": [
+      [
+       "La vista de casos de uso (el +1) une a las otras cuatro mediante los casos de uso arquitectónicamente significativos.",
+       true
+      ],
+      [
+       "La vista de despliegue muestra los nodos y cómo se distribuye el software en el hardware.",
+       true
+      ],
+      [
+       "La vista de procesos muestra la concurrencia y la sincronización (hilos y procesos).",
+       true
+      ],
+      [
+       "La vista de implementación muestra a los usuarios finales y sus casos de uso.",
+       false
+      ]
+     ],
+     "ex": "Las cuatro vistas son diseño (lógica), procesos, implementación y despliegue; la de casos de uso las une. La de implementación muestra componentes y archivos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué diagrama UML se usa en la vista de despliegue?",
+     "op": [
+      [
+       "Diagrama de máquina de estados.",
+       false
+      ],
+      [
+       "Diagrama de despliegue (nodos y componentes).",
+       true
+      ],
+      [
+       "Diagrama de secuencia.",
+       false
+      ],
+      [
+       "Diagrama de casos de uso.",
+       false
+      ]
+     ],
+     "ex": "Despliegue: nodos (dispositivos y servidores) y qué componentes corren en cada uno, con sus conexiones.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En el práctico, ¿qué diagrama se usa para la vista arquitectónica de la funcionalidad?",
+     "op": [
+      [
+       "Diagrama de casos de uso con todos los CU del sistema.",
+       false
+      ],
+      [
+       "Diagrama de componentes.",
+       false
+      ],
+      [
+       "Diagrama de actividades del proceso de negocio.",
+       false
+      ],
+      [
+       "Diagrama de casos de uso con los CU arquitectónicamente significativos, con su justificación.",
+       true
+      ]
+     ],
+     "ex": "No van todos: van los que resuelven aspectos arquitectónicos (un ABMC representativo, transacciones complejas, reportes, los que resuelven RNF) y cada uno con su justificación.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué se modela en la vista de diseño del práctico?",
+     "op": [
+      [
+       "Subsistemas y componentes.",
+       true
+      ],
+      [
+       "Interfaces que proveen y requieren.",
+       true
+      ],
+      [
+       "Dependencias entre componentes.",
+       true
+      ],
+      [
+       "Los nodos de hardware.",
+       false
+      ],
+      [
+       "Los mensajes entre objetos de un caso de uso.",
+       false
+      ]
+     ],
+     "ex": "La vista de diseño usa el diagrama de componentes. Los nodos van en despliegue y los mensajes en secuencia.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "El estilo arquitectónico elegido impacta en la vista de diseño: por ejemplo, con capas, los componentes se agrupan por capa y cada capa solo usa las interfaces de la de abajo.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "El estilo define cómo se organizan y comunican los componentes; se ve directamente en el diagrama de componentes.",
+     "fuente": "Otra comisión, 2023"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué representa el círculo (lollipop) pegado a un componente?",
+     "op": [
+      [
+       "Una base de datos.",
+       false
+      ],
+      [
+       "Una interfaz que el componente provee.",
+       true
+      ],
+      [
+       "Un nodo de hardware.",
+       false
+      ],
+      [
+       "Un estado inicial.",
+       false
+      ]
+     ],
+     "ex": "El círculo es una interfaz provista; los que la usan tienen una dependencia hacia ella (o el semicírculo de interfaz requerida).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es un nodo en un diagrama de despliegue?",
+     "op": [
+      [
+       "Un paquete de clases.",
+       false
+      ],
+      [
+       "Un caso de uso.",
+       false
+      ],
+      [
+       "Un recurso de cómputo (dispositivo o servidor) donde se ejecutan componentes.",
+       true
+      ],
+      [
+       "Un componente de software.",
+       false
+      ]
+     ],
+     "ex": "Los nodos se dibujan como cajas 3D con «device» o «server» (o «executionEnvironment») y adentro los componentes o artefactos desplegados.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Estilos y patrones arquitectónicos",
+   "descripcion": "Capas, partición, hexagonal, cliente-servidor, maestro-esclavo, P2P, MVC, SOA, EDA y sistemas distribuidos",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la diferencia entre estilo y patrón arquitectónico según la teoría?",
+     "op": [
+      [
+       "Los patrones son de diseño de clases y los estilos de base de datos.",
+       false
+      ],
+      [
+       "Son exactamente lo mismo y no se distinguen.",
+       false
+      ],
+      [
+       "El patrón es solo para sistemas distribuidos.",
+       false
+      ],
+      [
+       "El estilo es un conjunto de decisiones de diseño de alto nivel con nombre; el patrón es una solución a un problema recurrente en un contexto. La distinción no es tajante.",
+       true
+      ]
+     ],
+     "ex": "El estilo es más general (cómo se organiza el sistema); el patrón expresa una organización estructural para un problema concreto. En la práctica se usan casi como sinónimos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es una «big ball of mud» (arquitectura espagueti)?",
+     "op": [
+      [
+       "Un sistema sin estructura reconocible, con dependencias por todos lados, difícil de entender y de cambiar.",
+       true
+      ],
+      [
+       "Una variante de microservicios.",
+       false
+      ],
+      [
+       "Un estilo recomendado para prototipos.",
+       false
+      ],
+      [
+       "Un patrón de base de datos.",
+       false
+      ]
+     ],
+     "ex": "Es lo que pasa cuando no se diseña la arquitectura o se la deja degradar: todo depende de todo.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué es cierto del estilo en capas (Layered)?",
+     "op": [
+      [
+       "Cada capa tiene una responsabilidad y usa solo los servicios de la capa de abajo.",
+       true
+      ],
+      [
+       "Separa intereses (SoC): presentación, lógica de negocio, persistencia y datos.",
+       true
+      ],
+      [
+       "Se usa al construir funcionalidad sobre sistemas existentes o cuando hay seguridad multinivel.",
+       true
+      ],
+      [
+       "Cada capa puede llamar a cualquier otra sin restricciones.",
+       false
+      ],
+      [
+       "Es siempre el estilo con mejor performance.",
+       false
+      ]
+     ],
+     "ex": "Ventajas: fácil de desarrollar, probar y mantener. Desventajas: performance (pasar por todas las capas), escalabilidad y despliegue monolítico.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué se diferencia la partición por dominio de la partición técnica?",
+     "op": [
+      [
+       "Son dos nombres de lo mismo.",
+       false
+      ],
+      [
+       "La partición técnica agrupa por capa (presentación, servicios, persistencia); la de dominio agrupa por áreas del negocio (pedidos, envíos, pagos).",
+       true
+      ],
+      [
+       "La técnica separa por equipos de trabajo.",
+       false
+      ],
+      [
+       "La de dominio solo sirve para bases de datos.",
+       false
+      ]
+     ],
+     "ex": "La partición por dominio se alinea con el negocio y facilita migrar a microservicios.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué es cierto de la arquitectura hexagonal (puertos y adaptadores)?",
+     "op": [
+      [
+       "Aísla el núcleo de la lógica de negocio de las tecnologías externas.",
+       true
+      ],
+      [
+       "Las dependencias apuntan siempre hacia adentro, al núcleo.",
+       true
+      ],
+      [
+       "Los adaptadores conectan el núcleo con la interfaz de usuario, la base de datos u otros sistemas a través de puertos.",
+       true
+      ],
+      [
+       "El núcleo depende de la base de datos.",
+       false
+      ]
+     ],
+     "ex": "El núcleo define puertos (interfaces) y el mundo exterior se adapta: lado conductor (quien usa la aplicación) y lado conducido (lo que la aplicación usa).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué características tiene el estilo cliente-servidor?",
+     "op": [
+      [
+       "Los servidores proveen servicios y los clientes los usan.",
+       true
+      ],
+      [
+       "El cliente es el que inicia la comunicación.",
+       true
+      ],
+      [
+       "Los servidores se pueden replicar para atender a muchos clientes.",
+       true
+      ],
+      [
+       "El servidor conoce de antemano a todos los clientes y los llama.",
+       false
+      ],
+      [
+       "No necesita una conexión de red.",
+       false
+      ]
+     ],
+     "ex": "Siempre hay un cliente que pide y un servidor que responde; se comunica por red y el servidor no inicia la comunicación.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En cliente-servidor de tres capas (three-tier), ¿dónde queda la lógica de negocio?",
+     "op": [
+      [
+       "Repartida en cada cliente pesado.",
+       false
+      ],
+      [
+       "En un servidor de aplicaciones, separada de la presentación (cliente) y de los datos (servidor de base de datos).",
+       true
+      ],
+      [
+       "En el servidor de base de datos, como stored procedures.",
+       false
+      ],
+      [
+       "En el cliente, junto con la presentación.",
+       false
+      ]
+     ],
+     "ex": "Dos capas: cliente y base de datos. Tres: presentación, lógica en el servidor de aplicaciones y datos. N: más niveles, cada uno escalable por separado.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "Cuando se habla de software se dice «capas» y cuando se habla de hardware se dice «niveles».",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Es la distinción del resumen: las capas lógicas se distribuyen en niveles físicos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué patrón conviene para un sistema de control con un proceso que reparte el trabajo y otros que lo ejecutan y le devuelven resultados?",
+     "op": [
+      [
+       "Peer-to-peer.",
+       false
+      ],
+      [
+       "Maestro-esclavo.",
+       true
+      ],
+      [
+       "Modelo-Vista-Controlador.",
+       false
+      ],
+      [
+       "Publish and subscribe.",
+       false
+      ]
+     ],
+     "ex": "Maestro-esclavo: el maestro distribuye el trabajo y junta los resultados (sistemas de tiempo real, multiprocesador).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué caracteriza al estilo peer-to-peer (P2P)?",
+     "op": [
+      [
+       "Los nodos se comunican directamente y cada uno puede ser cliente y servidor a la vez.",
+       true
+      ],
+      [
+       "Separa la vista del modelo.",
+       false
+      ],
+      [
+       "Hay un único servidor central que atiende todo.",
+       false
+      ],
+      [
+       "Los componentes solo reaccionan a eventos de una cola.",
+       false
+      ]
+     ],
+     "ex": "P2P: alta escalabilidad y tolerancia a fallas, pero mucha complejidad, seguridad difícil y sin control central (salvo los híbridos con superpares).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué hace el patrón Modelo-Vista-Controlador (MVC)?",
+     "op": [
+      [
+       "Separa la presentación y la interacción de los datos: el modelo maneja los datos, la vista los muestra y el controlador atiende las acciones del usuario.",
+       true
+      ],
+      [
+       "Replica la base de datos.",
+       false
+      ],
+      [
+       "Coordina procesos de negocio con eventos.",
+       false
+      ],
+      [
+       "Distribuye el sistema en microservicios.",
+       false
+      ]
+     ],
+     "ex": "Se usa en aplicaciones web y con muchas formas de ver los mismos datos. Variantes: MVP y MVVM.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué es cierto de SOA (arquitectura orientada a servicios)?",
+     "op": [
+      [
+       "La funcionalidad se organiza en servicios que se exponen para que otras aplicaciones los usen.",
+       true
+      ],
+      [
+       "Los servicios interactúan por interfaces definidas formalmente, con estándares abiertos (web services).",
+       true
+      ],
+      [
+       "Un service bus (ESB) puede orquestar y componer servicios.",
+       true
+      ],
+      [
+       "Es ideal para procesar grandes volúmenes de datos con la mejor performance.",
+       false
+      ]
+     ],
+     "ex": "Ventajas: bajo acoplamiento, reutilización, interoperabilidad. Desventajas: performance y volumetría, gobierno de los servicios y más puntos de falla.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué es cierto de la arquitectura dirigida por eventos (EDA)?",
+     "op": [
+      [
+       "Es asíncrona y distribuida, pensada para aplicaciones muy escalables.",
+       true
+      ],
+      [
+       "Productores y consumidores están desacoplados: el productor no sabe quién consume.",
+       true
+      ],
+      [
+       "Usa colas o tópicos y un intermediario (middleware de mensajería o bus).",
+       true
+      ],
+      [
+       "Exige que cada componente conozca a todos los demás.",
+       false
+      ]
+     ],
+     "ex": "Desventajas: es difícil de probar (asíncrona y distribuida) y de manejar las transacciones.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles son variantes de EDA con comunicación asíncrona?",
+     "op": [
+      [
+       "Publish and subscribe.",
+       true
+      ],
+      [
+       "Broker.",
+       true
+      ],
+      [
+       "Messaging.",
+       true
+      ],
+      [
+       "Process coordinator.",
+       true
+      ],
+      [
+       "Cliente-servidor de dos capas.",
+       false
+      ]
+     ],
+     "ex": "Las cuatro variantes de la teoría. Cliente-servidor es sincrónico.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Componentes que publican mensajes en un tópico sin saber quién los va a recibir, y suscriptores que reciben los de su interés: ¿qué patrón es?",
+     "op": [
+      [
+       "Layered.",
+       false
+      ],
+      [
+       "Maestro-esclavo.",
+       false
+      ],
+      [
+       "Publish and subscribe.",
+       true
+      ],
+      [
+       "Process coordinator.",
+       false
+      ]
+     ],
+     "ex": "Mensajería muchos a muchos con desacoplamiento total. En App Reclamos la cátedra lo usa para las notificaciones push.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Aplicaciones cuyos componentes intercambian mensajes que requieren una transformación importante entre el formato de origen y el de destino: ¿qué patrón es?",
+     "op": [
+      [
+       "Repositorio.",
+       false
+      ],
+      [
+       "Broker (agente).",
+       true
+      ],
+      [
+       "Peer-to-peer.",
+       false
+      ],
+      [
+       "Layered.",
+       false
+      ]
+     ],
+     "ex": "El broker centraliza (hub and spoke): recibe, transforma y rutea los mensajes. Puede ser un punto único de falla o cuello de botella.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "Un componente central conoce los pasos de un proceso de negocio, los ejecuta en orden llamando a otros servicios y maneja los errores: ¿qué patrón es?",
+     "op": [
+      [
+       "Process coordinator.",
+       true
+      ],
+      [
+       "Cliente-servidor.",
+       false
+      ],
+      [
+       "Publish and subscribe.",
+       false
+      ],
+      [
+       "Messaging.",
+       false
+      ]
+     ],
+     "ex": "El coordinador encapsula el proceso; los servicios que llama no se conocen entre sí.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué patrón describe componentes independientes que interactúan a través de un modelo central de datos?",
+     "op": [
+      [
+       "Broker.",
+       false
+      ],
+      [
+       "Peer-to-peer.",
+       false
+      ],
+      [
+       "MVC.",
+       false
+      ],
+      [
+       "Repositorio.",
+       true
+      ]
+     ],
+     "ex": "Repositorio: todos comparten un almacén central. Viene en el cuadro «característica → patrón» del parcial.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué ventajas tienen los sistemas distribuidos?",
+     "op": [
+      [
+       "Compartir recursos de hardware y software.",
+       true
+      ],
+      [
+       "Apertura: estándares que permiten combinar proveedores.",
+       true
+      ],
+      [
+       "Concurrencia y tolerancia a fallas.",
+       true
+      ],
+      [
+       "Escalabilidad en tamaño, distribución y manejabilidad.",
+       true
+      ],
+      [
+       "Son más fáciles de probar que los centralizados.",
+       false
+      ]
+     ],
+     "ex": "La contra: son más complejos de entender y probar, más difíciles de administrar y asegurar, y menos predecibles.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles son falacias de los sistemas distribuidos?",
+     "op": [
+      [
+       "La red es confiable (siempre está disponible).",
+       true
+      ],
+      [
+       "La latencia es cero y el ancho de banda es infinito.",
+       true
+      ],
+      [
+       "La red es segura y la topología nunca cambia.",
+       true
+      ],
+      [
+       "Los mensajes pueden perderse.",
+       false
+      ]
+     ],
+     "ex": "Son ocho suposiciones falsas (también: un único administrador, costo de transporte cero, red homogénea). Que los mensajes se pierdan es real, no una falacia.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Monolito y microservicios",
+   "descripcion": "Características, ventajas, cuándo usarlos, subdominios, API Gateway, BFF, base por servicio, despliegue y REST",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "¿Qué características comunes tienen las arquitecturas de microservicios?",
+     "op": [
+      [
+       "Composición vía servicios desplegados en forma independiente.",
+       true
+      ],
+      [
+       "Organización en torno a capacidades de negocio (productos, no proyectos).",
+       true
+      ],
+      [
+       "Gestión de datos descentralizada: cada servicio con su base.",
+       true
+      ],
+      [
+       "Extremos inteligentes y tuberías tontas.",
+       true
+      ],
+      [
+       "Un bus central inteligente que concentra la lógica.",
+       false
+      ]
+     ],
+     "ex": "También: gobierno descentralizado, automatización de la infraestructura y diseño para la falla. El bus inteligente es más de SOA.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "Comparando monolito y microservicios, ¿qué es correcto?",
+     "op": [
+      [
+       "El monolito es más fácil de implementar al comienzo.",
+       true
+      ],
+      [
+       "Los microservicios se despliegan y escalan por separado.",
+       true
+      ],
+      [
+       "En un monolito, un cambio obliga a desplegar toda la aplicación.",
+       true
+      ],
+      [
+       "Los microservicios comparten una única base de datos.",
+       false
+      ],
+      [
+       "El monolito escala mejor por partes.",
+       false
+      ]
+     ],
+     "ex": "Cada microservicio tiene su base y se escala solo lo que hace falta. En el monolito se replica todo.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué desventajas tienen los microservicios?",
+     "op": [
+      [
+       "Performance: la comunicación por red agrega latencia.",
+       true
+      ],
+      [
+       "Más puntos de falla y trazabilidad difícil de un proceso completo.",
+       true
+      ],
+      [
+       "Transacciones distribuidas y complejidad del despliegue.",
+       true
+      ],
+      [
+       "Necesitan un equipo maduro y mucha automatización.",
+       true
+      ],
+      [
+       "No permiten usar distintas tecnologías.",
+       false
+      ]
+     ],
+     "ex": "Permiten tecnologías distintas por servicio (es una ventaja). El resto son los costos de un sistema distribuido.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuándo NO conviene usar microservicios?",
+     "op": [
+      [
+       "Con equipos chicos o poco maduros.",
+       true
+      ],
+      [
+       "En un producto nuevo con dominio poco conocido y cambios frecuentes.",
+       true
+      ],
+      [
+       "Si se cae en una base de datos compartida (anti-patrón).",
+       true
+      ],
+      [
+       "Cuando partes del sistema necesitan escalar distinto.",
+       false
+      ]
+     ],
+     "ex": "Escalar partes distinto es justamente un motivo a favor. Con un dominio nuevo conviene empezar por un monolito modular.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué agrupa el patrón de descomposición por subdominio?",
+     "op": [
+      [
+       "Un servicio por desarrollador.",
+       false
+      ],
+      [
+       "Un servicio por pantalla.",
+       false
+      ],
+      [
+       "Un servicio por tabla de la base de datos.",
+       false
+      ],
+      [
+       "Un servicio por subdominio del negocio, identificado con DDD (núcleo, soporte y genérico).",
+       true
+      ]
+     ],
+     "ex": "Se identifican los subdominios (contextos acotados) y cada uno se mapea a un servicio. La alternativa es por capacidad de negocio.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "Sobre los tipos de subdominio de DDD, ¿qué es correcto?",
+     "op": [
+      [
+       "El núcleo (core) es lo que le da valor al negocio y lo diferencia.",
+       true
+      ],
+      [
+       "Los de soporte son propios del negocio pero no lo distinguen.",
+       true
+      ],
+      [
+       "Los genéricos los tiene cualquier sistema (autenticación, notificaciones) y se pueden comprar o tercerizar.",
+       true
+      ],
+      [
+       "El genérico es el más importante y se desarrolla primero.",
+       false
+      ]
+     ],
+     "ex": "Al núcleo se le dedica el mejor esfuerzo; los genéricos conviene resolverlos con productos existentes.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué hace el patrón API Gateway?",
+     "op": [
+      [
+       "Es el único punto de entrada para los clientes.",
+       true
+      ],
+      [
+       "Rutea cada pedido al microservicio que corresponde y oculta su ubicación.",
+       true
+      ],
+      [
+       "Puede componer respuestas de varios servicios, autenticar y transformar protocolos.",
+       true
+      ],
+      [
+       "Guarda los datos de todos los servicios.",
+       false
+      ]
+     ],
+     "ex": "Desventajas: es un componente más para desarrollar y administrar, y puede ser un cuello de botella o un punto único de falla.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es Backends for Frontends (BFF)?",
+     "op": [
+      [
+       "Un microservicio por pantalla.",
+       false
+      ],
+      [
+       "Un servidor de archivos estáticos.",
+       false
+      ],
+      [
+       "Una variante del API Gateway: un gateway separado para cada tipo de cliente (web, mobile, externos).",
+       true
+      ],
+      [
+       "Un patrón de base de datos.",
+       false
+      ]
+     ],
+     "ex": "Cada frontend tiene un backend a su medida. En App Reclamos la cátedra usa WebAPIGateway, MobileAPIGateway y PublicAPIGateway.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué es cierto del patrón Base de datos por servicio?",
+     "op": [
+      [
+       "Los datos de cada servicio son privados y solo se acceden por su API.",
+       true
+      ],
+      [
+       "Permite elegir la base más conveniente para cada servicio (persistencia políglota).",
+       true
+      ],
+      [
+       "Complica las consultas y transacciones que cruzan varios servicios.",
+       true
+      ],
+      [
+       "Obliga a todos los servicios a usar el mismo motor de base de datos.",
+       false
+      ]
+     ],
+     "ex": "Da bajo acoplamiento a cambio de transacciones distribuidas y consistencia eventual.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Desplegar cada instancia de servicio en su propia máquina virtual o contenedor corresponde al patrón…",
+     "op": [
+      [
+       "API Gateway.",
+       false
+      ],
+      [
+       "Multiple Services per Host.",
+       false
+      ],
+      [
+       "Single Service per Host.",
+       true
+      ],
+      [
+       "Base de datos por servicio.",
+       false
+      ]
+     ],
+     "ex": "Single Service per Host aísla cada servicio (variantes: por máquina virtual o por contenedor). Multiple Services per Host comparte el host y usa mejor los recursos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Los patrones para microservicios se agrupan en tres capas. ¿Cuál es la correcta?",
+     "op": [
+      [
+       "Presentación, negocio y datos.",
+       false
+      ],
+      [
+       "Infraestructura (despliegue), infraestructura de aplicación (API Gateway, BFF) y aplicación (descomposición, base de datos por servicio).",
+       true
+      ],
+      [
+       "Modelo, vista y controlador.",
+       false
+      ],
+      [
+       "Creacionales, estructurales y de comportamiento.",
+       false
+      ]
+     ],
+     "ex": "Es la clasificación de Chris Richardson que usa la cátedra. Las creacionales/estructurales/comportamiento son de los patrones de diseño (3º parcial).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué principios sigue REST?",
+     "op": [
+      [
+       "Sin estado: cada pedido lleva todo lo necesario.",
+       true
+      ],
+      [
+       "Interfaz uniforme sobre recursos identificados por URI.",
+       true
+      ],
+      [
+       "Cliente-servidor y respuestas que se pueden cachear.",
+       true
+      ],
+      [
+       "Conexión permanente entre cliente y servidor.",
+       false
+      ]
+     ],
+     "ex": "REST usa HTTP (GET, POST, PUT, DELETE) y suele intercambiar JSON. Es interoperable y escalable; su costo es la performance.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "El práctico: vistas de un caso",
+   "descripcion": "Qué casos de uso elegir, cómo se cruzan las vistas y qué va en cada una",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Al armar la vista de funcionalidad, ¿qué casos de uso conviene elegir?",
+     "op": [
+      [
+       "Un ABMC representativo (el más complejo), que define cómo se hacen los demás.",
+       true
+      ],
+      [
+       "Las transacciones más complejas o centrales del negocio.",
+       true
+      ],
+      [
+       "Un reporte o estadística representativa.",
+       true
+      ],
+      [
+       "Los que resuelven RNF significativos, en especial los que tienen actores secundarios (sistemas externos).",
+       true
+      ],
+      [
+       "Todos los casos de uso del listado.",
+       false
+      ]
+     ],
+     "ex": "Se eligen los arquitectónicamente significativos y cada uno lleva una justificación que nombra el RNF que resuelve.",
+     "fuente": "2º parcial 16/09/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "Cada RNF marcado como significativo para la arquitectura (SPA = Sí) tiene que quedar resuelto por algún caso de uso de la vista, algún componente y algún nodo.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Es el control de consistencia entre las tres vistas. Los RNF con SPA = No (logo, colores) no cambian la arquitectura.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En la vista de diseño de un monolito, ¿qué estilos usa la cátedra en sus casos resueltos?",
+     "op": [
+      [
+       "Layered más N-Tier cliente-servidor (y Publish and Subscribe si hay notificaciones push).",
+       true
+      ],
+      [
+       "Peer-to-peer.",
+       false
+      ],
+      [
+       "Maestro-esclavo.",
+       false
+      ],
+      [
+       "Microservicios con API Gateway.",
+       false
+      ]
+     ],
+     "ex": "App Reclamos monolítico: Layered para organizar, N-Tier para la vista de ejecución y Publish and Subscribe para las notificaciones.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "En el diseño global con microservicios, ¿qué elementos aparecen?",
+     "op": [
+      [
+       "Subsistemas de interfaz de usuario (web, mobile).",
+       true
+      ],
+      [
+       "API Gateways (uno por tipo de cliente y uno público).",
+       true
+      ],
+      [
+       "Microservicios con su base de datos.",
+       true
+      ],
+      [
+       "Servicios de integración con cada sistema externo.",
+       true
+      ],
+      [
+       "Una única base de datos compartida.",
+       false
+      ]
+     ],
+     "ex": "Así está armado el diseño global de App Reclamos y del tipo parcial del Consultorio.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Si el enunciado dice «la base de datos de pacientes se espejará en la nube para asegurar alta disponibilidad», ¿en qué vista se resuelve sobre todo?",
+     "op": [
+      [
+       "En el diagrama de secuencia.",
+       false
+      ],
+      [
+       "No se modela.",
+       false
+      ],
+      [
+       "Solo en la de funcionalidad.",
+       false
+      ],
+      [
+       "En la de despliegue: dos nodos de base de datos, uno espejo del otro.",
+       true
+      ]
+     ],
+     "ex": "Los RNF de infraestructura (nube, espejado, servidores) se ven en el despliegue.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Un sistema externo que aparece como actor secundario en la vista de funcionalidad (por ejemplo, Mercado Pago) suele tener un componente de interfaz o un servicio de integración en la vista de diseño y su propio nodo en la de despliegue.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Es el hilo que une las tres vistas: actor secundario → componente de interfaz → nodo externo.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  }
+ ]
+}
