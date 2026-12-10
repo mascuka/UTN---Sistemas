@@ -7,8 +7,8 @@ Arma:
 
 De dónde sale: los enunciados del 2º parcial que guardó el dueño (prácticos 1Q1 y 1S4 de 2014, 1Q1 y 1D4 de 2015; teóricos
 de 2016 a 2018 y un recuperatorio de 2017). Varios cursos repetían problemas: acá van una sola vez, con los cursos en que
-salió. Cada cuenta se verifica al correr el script (g = 9,8 m/s²). Las preguntas de fluidos son de otras comisiones: en la
-1K13 de 2023 el 2º parcial no tomó fluidos.
+salió. Cada cuenta se verifica al correr el script (g = 9,8 m/s²). De fluidos, en la cursada 2023 se vieron hidrostática y el
+principio de Pascal (clases 34 y 35 de la lista); Bernoulli salió en teóricos de otros años.
 
 Desde la raíz:  python3 herramientas/quiz/fisica1_p2.py [--pdf]
 """
@@ -211,7 +211,7 @@ def doc():
     pp, di, dc, fh, ba, pm, ru, ab = k_poleas_plano(), k_disparo(), k_disco_cadena(), k_fuerza_horizontal(), k_bala(), k_polea_masa(), k_rueda(), k_A_B()
     h = f'''<div class="cab"><small>Física 1 · 2º parcial · otros años</small><h1>Parciales de 2014 a 2018 resueltos</h1>
       <p>Los problemas (sin repetir) y los teóricos del 2º parcial, paso a paso · g = 9,8 m/s²</p></div>
-    <p class="tip">Varios cursos repetían los mismos problemas (la bala y el resorte salió en tres; la rueda con torque, en dos): acá van una vez, con los cursos en que salieron. Los parciales prácticos traían tres problemas: uno de dinámica con rozamiento o trabajo y energía, uno de choque y uno de rotación. Las preguntas de fluidos son de otras comisiones: en la 1K13 de 2023 no entró fluidos.</p>
+    <p class="tip">Varios cursos repetían los mismos problemas (la bala y el resorte salió en tres; la rueda con torque, en dos): acá van una vez, con los cursos en que salieron. Los parciales prácticos traían tres problemas: uno de dinámica con rozamiento o trabajo y energía, uno de choque y uno de rotación. De fluidos, en la cursada se vieron hidrostática y el principio de Pascal; Bernoulli salió en teóricos de otros años.</p>
 
     <h2>Problema · Bloques unidos en un plano y una mesa (1D4 2015)</h2>
     {enun('Los bloques se mueven unidos por una cuerda inextensible de masa despreciable, con un coeficiente de rozamiento de 0,1. m₁ = 20 kg está en un plano de 30° y m₂ = 10 kg arriba, en la parte horizontal. La inercia de la polea es despreciable.',
@@ -354,7 +354,7 @@ c) ΔK_A = (fuerza neta sobre A) · d = m_A a d = 50 · {c(ab['a'], 3)} · 20 = 
 x(t) = A cos(ω t + φ) = 2 cos(3 t)   [m]
 T = 2π/ω = {c(2 * math.pi / 3, 2)} s      f = 1/T = {c(3 / (2 * math.pi), 2)} Hz</pre></div><div>{img(fig_oscilador(), '100%')}</div></div>'''
     h += '''
-    <h3>Fluidos (otras comisiones) · la fuerza de empuje, ¿de qué depende?</h3>
+    <h3>Fluidos · la fuerza de empuje, ¿de qué depende?</h3>
     <div class="teo">Del principio de Arquímedes: E = ρ_fluido · V_sumergido · g. Depende de la densidad del fluido y del volumen sumergido; no depende del material ni de la masa del objeto, ni de la profundidad (si está totalmente sumergido).</div>
     <h3>Fluidos · ¿qué expresa P + ½ ρ v² + ρ g h = constante y para qué fluidos vale?</h3>
     <div class="teo">Es la <b>ecuación de Bernoulli</b>: la conservación de la energía por unidad de volumen a lo largo de una línea de corriente (presión + energía cinética + energía potencial por unidad de volumen). Vale para un fluido <b>ideal</b>: incompresible, no viscoso, en flujo estacionario (laminar) e irrotacional.</div>
@@ -434,7 +434,22 @@ def preguntas():
         una('Si se cuadruplica la masa de un oscilador masa-resorte, el período…', ['*Se duplica', 'Se cuadruplica', 'Se reduce a la mitad', 'No cambia'],
             'T = 2π √(m/k): con 4m, T es √4 = 2 veces mayor. La amplitud no influye en el período.', PRAC),
     ]))
-    U.append(('Fluidos (otras comisiones)', 'Empuje, Arquímedes y Bernoulli: en la 1K13 2023 no entró', [
+    U.append(('Estática', 'Condiciones de equilibrio, torque y cuerpos apoyados', [
+        una('¿Cuáles son las condiciones para que un cuerpo rígido esté en equilibrio?', ['*Que la suma de las fuerzas y la suma de los torques (respecto de cualquier punto) sean cero', 'Que la suma de las fuerzas sea cero', 'Que la suma de los torques sea cero', 'Que no actúe ninguna fuerza'],
+            'ΣF = 0 (no se traslada con aceleración) y Στ = 0 (no empieza a girar). Con ΣF = 0 solo, un par de fuerzas podría hacerlo girar.', PRAC),
+        num('Una barra de <b>2 m</b> y peso despreciable está apoyada en sus extremos A y B. Se cuelga una carga de <b>300 N</b> a <b>0,5 m</b> de A. ¿Cuánto vale la reacción en cada apoyo?',
+            f'R_A = {r("225")} N; R_B = {r("75")} N',
+            'Torques respecto de A: R_B · 2 − 300 · 0,5 = 0 → R_B = <b>75 N</b>. Fuerzas: R_A + R_B = 300 → R_A = <b>225 N</b>. El apoyo más cercano a la carga soporta más.', PRAC),
+        una('Al plantear Στ = 0, ¿respecto de qué punto conviene tomar los torques?', ['*Respecto del punto donde hay más fuerzas desconocidas: su torque es cero y desaparecen de la ecuación', 'Siempre respecto del centro de masa', 'Siempre respecto de un extremo', 'Da distinto según el punto, por eso hay uno solo correcto'],
+            'En equilibrio la suma de torques es cero respecto de cualquier punto; elegir el punto de una incógnita la saca de la ecuación.', PRAC),
+    ]))
+    U.append(('Fluidos', 'Hidrostática, Pascal, empuje y Bernoulli', [
+        num('¿Qué presión hay a <b>10 m</b> de profundidad en agua (ρ = 1000 kg/m³), sumando la atmosférica (101 300 Pa)?',
+            f'P = {r("199 300")} Pa ≈ 2 atm',
+            'Teorema fundamental de la hidrostática: P = P₀ + ρ g h = 101 300 + 1000 · 9,8 · 10 = <b>199 300 Pa</b> (casi el doble de la atmosférica).', PRAC),
+        num('En una prensa hidráulica, el pistón chico tiene <b>10 cm²</b> y el grande <b>500 cm²</b>. ¿Qué fuerza hay que hacer en el chico para levantar <b>5000 N</b> en el grande?',
+            f'F = {r("100")} N',
+            'Principio de Pascal: la presión se transmite igual: F₁/A₁ = F₂/A₂ → F₁ = 5000 · 10/500 = <b>100 N</b>. Lo que se gana en fuerza se pierde en recorrido: el pistón chico baja 50 veces más.', PRAC),
         modelo('La fuerza de empuje que ejerce un fluido sobre un objeto completamente sumergido, ¿de qué depende?',
                'E = ρ_fluido · V_sumergido · g (Arquímedes): de la densidad del fluido y del volumen sumergido. No depende de la masa ni del material del objeto, ni de la profundidad.', '', T18),
         modelo('¿Qué expresa la ecuación P + ½ρv² + ρgh = constante y en qué fluidos vale?',
@@ -442,6 +457,8 @@ def preguntas():
         modelo('¿Por qué una bolita de metal de 10 g se hunde en el agua y un barco de 10 toneladas flota?',
                'La bolita es más densa que el agua: el empuje de su volumen es menor que su peso. El barco es hueco: su densidad media es menor que la del agua y se hunde solo hasta desalojar un peso de agua igual al suyo.', '', TREC),
     ]))
+    orden = ['Trabajo y energía', 'Sistemas de partículas y choques', 'Rotación del sólido rígido', 'Estática', 'Movimiento oscilatorio', 'Fluidos']
+    U.sort(key=lambda x: orden.index(x[0]))
     return U
 
 
