@@ -1049,6 +1049,16 @@
   .com-in::placeholder{color:var(--muted);opacity:.65;text-transform:none}
   .anio-in::placeholder{color:var(--muted);opacity:.65}
   .anio-in:hover,.anio-in:focus,.com-in:hover,.com-in:focus{border-bottom-color:var(--muted);outline:none;color:var(--text)}
+  /* En la lista del nivel van como parte del nombre: misma letra y color, sin raya cuando están completos
+     (se siguen editando con un clic; la raya aparece solo vacíos, al pasar el mouse o al escribir) */
+  .p-anio{margin-left:0;font-size:inherit;font-weight:inherit;color:inherit}
+  .p-anio .cur-sep{margin:0 .28em;color:inherit} .p-anio .cur-sep:first-child{margin-left:0}
+  .p-anio .anio-in,.p-anio .com-in{color:inherit;font-weight:inherit;text-align:left;padding:0;border-bottom-color:transparent;cursor:text}
+  .p-anio .anio-in{width:2.9em} .p-anio .com-in{width:3.6em}
+  @supports (field-sizing:content){ .p-anio .anio-in,.p-anio .com-in{field-sizing:content;width:auto;min-width:1ch} }
+  .p-anio .anio-in:placeholder-shown,.p-anio .com-in:placeholder-shown{border-bottom-color:var(--line2);font-weight:400}
+  .p-anio .anio-in:hover,.p-anio .com-in:hover{border-bottom-color:var(--line2)}
+  .p-anio .anio-in:focus,.p-anio .com-in:focus{border-bottom-color:var(--muted)}
   .mt-anio{display:inline-flex;align-items:baseline;gap:5px;text-transform:none;letter-spacing:0;font-size:.8rem}
   .mt-anio .anio-in{width:4em}
   .cur-sep{margin:0 6px;color:var(--muted)}
@@ -6332,7 +6342,7 @@ function filaPlan(x){
   const go = !el || MATERIAS[x.n] ? ` data-go="m${x.n}"` : "";
   return `
     <div class="pfila ${el ? "elec" : ""} ${estadoDe(id) ? "e-" + estadoDe(id) : ""}"${go}>
-      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${estadoDe(id) && !x.recurso ? ` <span class="p-anio" title="El año y la comisión en que la cursaste">${camposCursada(x)}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
+      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${estadoDe(id) && !x.recurso ? ` <span class="p-anio" title="El año y la comisión en que la cursaste (tocalos para cambiarlos)"><span class="cur-sep">-</span>${camposCursada(x)}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
       <span class="c cur" data-l="Cursado">${MOD_CORTO[x.mod]}${x.cc ? ` <span class="tag" title="Se puede cursar contra cuatrimestre">CC</span>` : ""}</span>
       <span class="c hs" data-l="${el ? "Créditos" : "Horas"}">${el ? `${x.creditos} créd.` : x.horas ? `${x.horas} hs` : "—"}</span>
       <span class="c cor ${x.regular.length ? "" : "vacia"}" data-l="Regularizadas">${celdaCorr(x.regular)}</span>
