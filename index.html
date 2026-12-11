@@ -1975,14 +1975,18 @@
 
   /* ---------- Inicio ---------- */
   .in{max-width:700px;margin:36px auto 0}
-  .in.in-cal{max-width:1180px}
+  .in.in-cal{max-width:1640px}
   .in-viene{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;margin-top:10px}
   .in-lista h3{font:500 .82rem var(--sans);color:var(--muted);margin:4px 0 2px}
-  .ic{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 16px 12px}
+  .ic{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 16px 12px}
+  /* Los dos meses: uno abajo del otro y, si entra (lo mide el ancho de «Lo que viene»), al lado */
+  .in-viene{container-type:inline-size}
+  .ic-meses{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+  @container (min-width: 1320px){ .ic-meses{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px} .ic-meses .ic-d{min-height:92px} }
   .ic-cab{display:flex;align-items:center;margin-bottom:10px}
   .ic-cab h3{font:400 1.55rem var(--serif);margin:0}
   .ic-cab h3 span{color:var(--muted);font-size:1.1rem}
-  .ic-nav{margin-left:auto;display:flex;align-items:center;gap:2px}
+  .ic-nav{position:absolute;top:14px;right:14px;z-index:1;display:flex;align-items:center;gap:2px}
   .ic-nav button{min-width:32px;height:32px;border-radius:8px;border:0;background:none;color:var(--text2);font-size:1.3rem;cursor:pointer;line-height:1}
   .ic-nav button:hover{background:var(--hover);color:var(--text)}
   .ic-nav .ic-hoy{font:500 .82rem var(--sans);padding:0 10px;border:1px solid var(--line);margin-right:6px}
@@ -2002,7 +2006,7 @@
   .ic-et{display:flex;align-items:center;gap:5px}
   .ic-e .ti{width:11px;height:11px;flex:none;color:var(--C)}
   .ic-e b{font-weight:600}
-  .ic-en{font-size:.7rem;opacity:.85;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+  .ic-en{font-size:.7rem;opacity:.85;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;hyphens:auto}
   .ic-e.tent{background:color-mix(in srgb,var(--F) 50%,var(--card));outline:1px dashed color-mix(in srgb,var(--C) 70%,transparent);outline-offset:-1px;box-shadow:none}
   .ic-mas{font-size:.72rem;color:var(--muted);padding-left:4px}
   /* Con una sola cosa entra más texto; con tres, solo la materia (el nombre queda en el título al pasar el mouse) */
@@ -2269,7 +2273,7 @@
   .fe-f.cerca .fe-d b{color:var(--accent)}
   .fe-d b.rango{font-size:.9rem;white-space:nowrap}
   .fe-q{flex:1;min-width:0}
-  .fe-q b{display:block;font-weight:500;font-size:.88rem}
+  .fe-q b{display:block;font-weight:500;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* un nombre largo no se monta sobre «puede ser hoy» */
   .fe-q small{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden}
   .fe-q small .ti{width:11px;height:11px;color:var(--C);flex:none}
   .fe-q small span{overflow:hidden;text-overflow:ellipsis}
@@ -11531,21 +11535,20 @@ const ICON_PULGAR_NO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const ICON_LUNA_CHICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 
 /* ---------- Inicio ----------
-   Solo lo que viene: las próximas fechas del calendario y el mes en grande. */
+   Solo lo que viene: las próximas fechas del calendario y este mes y el que sigue. */
 function clasesDelDia(fecha){
   const cr = cronoGuardado(cuatriActual()), d = (fecha.getDay() + 6) % 7;
   if(!cr) return [];
   return Object.entries(cr.materias).flatMap(([k, x]) => x.b.filter(b => b[0] === d).map(([, a, z]) => ({ k, c: x.c, a, z })))
     .sort((x, y) => aMin(x.a) - aMin(y.a));
 }
-/* El mes del calendario de Inicio: el de hoy o, si esta semana ya entra en el mes que viene, ese (así se ve lo que viene).
-   mesIni corre el mes con las flechas */
+/* Los meses del calendario de Inicio: el de hoy y el que sigue (así se ve lo que viene). mesIni los corre con las flechas */
 let mesIni = 0;
-const mesInicio = () => { const v = mesQueViene(); return new Date(v.getFullYear(), v.getMonth() + mesIni, 1); };
+const mesInicio = () => { const v = new Date(); return new Date(v.getFullYear(), v.getMonth() + mesIni, 1); };
 /* El calendario grande: las semanas enteras de lunes a domingo, con los días del mes de al lado (y lo que tienen anotado)
    y en cada día lo que hay: el ícono, la sigla y el nombre, con el color de la materia */
-function calendarioInicio(){
-  const m = mesInicio(), a = m.getFullYear(), mes = m.getMonth(), hoy = hoyClave();
+function mesCalInicio(m){
+  const a = m.getFullYear(), mes = m.getMonth(), hoy = hoyClave();
   const d = new Date(a, mes, 1 - (m.getDay() + 6) % 7), fin = new Date(a, mes + 1, 0);
   fin.setDate(fin.getDate() + 6 - (fin.getDay() + 6) % 7);
   let dias = "";
@@ -11556,11 +11559,18 @@ function calendarioInicio(){
     const chips = ev.slice(0, 3).map(({ x, tent }) => { const i = x.k && infoMat(x.k); return `<span class="ic-e mc ${tent ? "tent" : ""}" style="${colorMat(x.k || "").css}" title="${esc(x.nombre)}${i ? ` · ${esc(i.nombre)}` : ""}${tent ? " (tentativa)" : ""}"><span class="ic-et">${iconoFecha(x)}<b>${esc(i ? i.abr || i.nombre : x.nombre)}</b></span>${i ? `<span class="ic-en">${esc(x.nombre)}</span>` : ""}</span>`; }).join("");
     dias += `<button class="ic-d ${ev.length ? "n" + Math.min(ev.length, 3) : ""} ${otro ? "otro" : ""} ${finde ? "finde" : ""} ${k < hoy ? "pasado" : ""} ${k === hoy ? "hoy" : ""}" data-in-dia="${k}" title="${ev.length ? "Ver o anotar en el cronograma" : "Anotar algo este día"}"><span class="ic-n">${num}</span>${chips}${ev.length > 3 ? `<span class="ic-mas">+${ev.length - 3} más</span>` : ""}</button>`;
   }
-  return `<section class="ic">
-    <div class="ic-cab"><h3>${MESES[mes][0].toUpperCase() + MESES[mes].slice(1)} <span>${a}</span></h3>
-      <span class="ic-nav">${mesIni ? `<button class="ic-hoy" data-in-mes="0">Volver a hoy</button>` : ""}<button data-in-mes="-1" aria-label="Mes anterior">‹</button><button data-in-mes="1" aria-label="Mes siguiente">›</button></span></div>
+  return `<div class="ic-mes">
+    <div class="ic-cab"><h3>${MESES[mes][0].toUpperCase() + MESES[mes].slice(1)} <span>${a}</span></h3></div>
     <div class="ic-sem">${["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"].map(x => `<span>${x}</span>`).join("")}</div>
     <div class="ic-dias">${dias}</div>
+  </div>`;
+}
+/* El calendario de Inicio: el mes de hoy y el siguiente (al lado si hay lugar; si no, uno abajo del otro), con las flechas arriba */
+function calendarioInicio(){
+  const m = mesInicio(), sig = new Date(m.getFullYear(), m.getMonth() + 1, 1);
+  return `<section class="ic">
+    <span class="ic-nav">${mesIni ? `<button class="ic-hoy" data-in-mes="0">Volver a hoy</button>` : ""}<button data-in-mes="-1" aria-label="Mes anterior">‹</button><button data-in-mes="1" aria-label="Mes siguiente">›</button></span>
+    <div class="ic-meses">${mesCalInicio(m)}${mesCalInicio(sig)}</div>
     <div class="ic-ley">${TIPOS_FECHA.map(t => `<span>${iconoLeyenda(t)}${t}</span>`).join("")}<span><i class="ic-tent"></i>Tentativa</span><span class="ic-ayuda">Tocá un día para anotar algo</span></div>
   </section>`;
 }
@@ -11608,7 +11618,7 @@ function calcularEscala(){
   document.querySelectorAll("[data-esc]").forEach(tr => tr.classList.toggle("on", r.fila !== null && +tr.dataset.esc === r.fila));
 }
 
-/* Inicio: solo lo que viene, las próximas fechas y el calendario del mes en grande */
+/* Inicio: solo lo que viene, las próximas fechas y el calendario de este mes y el que sigue */
 function viewInicio(){
   const ahora = new Date(), h = ahora.getHours();
   const saludo = h < 6 ? "Buenas noches" : h < 13 ? "Buen día" : h < 20 ? "Buenas tardes" : "Buenas noches";
