@@ -2,7 +2,9 @@
 """DSI · 3º parcial: los enunciados que pasaron al grupo, transcriptos (sin las fotos, que tienen nombres, legajos y notas).
 
 - 3º parcial práctico del 07/11/2026 (CreditIn), dos temas: Adapter + Strategy y Observer + State.
-- 3º parcial teórico de 2025, tres temas (las preguntas; las respuestas de las fotos eran de otros alumnos).
+- 3º parcial teórico del 07/11/2026, tres temas, y el de 2025 (tres temas y el del turno mañana), con una respuesta guía
+  propia (las respuestas de las fotos eran de otros alumnos). Los textos están en dsi3_teorico.py.
+- Recuperatorio práctico del 16/12/2025 (Fórmula 1): Observer y Adapter, con la realización de análisis que dio la cátedra.
 
 Arma material/diseno-de-sistemas-de-informacion/p3/parciales/3p-enunciados-2025-2026.pdf.
 Desde la raíz:  python3 herramientas/quiz/dsi3_enunciados.py
@@ -14,6 +16,7 @@ from aco import html_a_pdf, RAIZ             # noqa: E402
 import aco_parciales_2023 as A               # noqa: E402
 import dsi1_parciales as P                   # noqa: E402
 from dsi_diagramas import maquina            # noqa: E402
+import dsi3_teorico as T                     # noqa: E402
 
 DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'p3', 'parciales', '3p-enunciados-2025-2026.pdf')
 
@@ -77,21 +80,15 @@ def doc():
                                  f'<tr><td style="text-align:left">B. La <b>vista dinámica</b>: diagrama de secuencia con el comportamiento resultante del rediseño</td><td>{a[2]}</td><td>{a[3]}</td></tr>'
                                  f'<tr><td style="text-align:left">C. La <b>especificación del comportamiento</b> de los métodos usados en la dinámica, en texto o pseudocódigo</td><td>{a[4]}</td><td>{a[5]}</td></tr>'
                                  f'<tr><th style="text-align:right">Total por patrón</th><th>{a[0] + a[2] + a[4]}</th><th>{a[1] + a[3] + a[5]}</th></tr></table>')
-    teo = [('Tema 1', ['El patrón <b>Iterator</b> permite recorrer una colección sin exponer su estructura interna. a) ¿Qué principio de diseño se respeta al delegar la responsabilidad del recorrido a un objeto específico? b) ¿Qué ventaja ofrece esto en términos de reutilización y encapsulamiento?',
-                       '¿Qué impacto tiene aplicar la opción de <b>Super Objeto Persistente</b> sobre la adherencia a los principios de diseño orientado a objetos?'],
-            'En una app para controlar dispositivos del hogar (luces, ventiladores, cerraduras), todos deben responder a comandos como <i>encender()</i>, <i>apagar()</i> y <i>estadoActual()</i>. ¿Qué tipo de relación establecerías entre los dispositivos y el sistema de control? Modele con un diagrama de clases (atributos y métodos, relaciones con navegabilidad y multiplicidad) el diseño propuesto y justifique su decisión.'),
-           ('Tema 2', ['Un sistema tiene estas interfaces definidas: <i>IPersistible</i>, <i>IReadable</i>, <i>IWritable</i> e <i>ITransactional</i>, que implementan las clases concretas según lo requieran. Evalúe cómo este diseño se relaciona con el <b>principio de segregación de interfaces</b> (ISP). ¿Qué ventajas ofrece frente al uso de una interfaz única?',
-                       '¿De qué manera un <b>esquema de persistencia</b> favorece la extensibilidad sin modificar clases existentes? ¿Qué principio/s de diseño se aplican?'],
-            'En una aplicación para gestionar distintos dispositivos (Smart Phone, Tablet, Netbook), puede requerirse agregar otros. Modele con un diagrama de clases (atributos y métodos, relaciones con navegabilidad y multiplicidad) el diseño propuesto y justifique su decisión.'),
-           ('Tema 3', ['Proponga un ejemplo creado por usted donde una jerarquía de herencia rompa el <b>principio de sustitución de Liskov</b>.',
-                       'El sistema debe incorporar nuevas clases: Factura y Remito, cada una con reglas de persistencia específicas. El equipo quiere evitar modificar el código existente del módulo de persistencia. Proponga una solución de diseño que permita extender el comportamiento sin modificar clases existentes, aplicando el <b>principio abierto/cerrado</b> (OCP).'],
-            'En una aplicación se deben enviar notificaciones por distintos canales: correo electrónico, SMS y notificaciones push. Todos deben implementar el método <i>enviar(mensaje)</i>. ¿Cómo diseñarías la relación entre los canales de notificación y el sistema que los gestiona? Modele con un diagrama de clases (atributos y métodos, relaciones con navegabilidad y multiplicidad) el diseño propuesto y justifique su decisión.')]
-    h = f"""<div class="cab"><small>Diseño de Sistemas de Información · 3º parcial</small><h1>Enunciados del 3º parcial: 2026 y 2025</h1>
-    <p>El práctico del 07/11/2026 (CreditIn, dos temas) y el teórico de 2025 (tres temas), transcriptos</p></div>
+    def preg(n, en, resp, pts=''):
+        cab = f'<span class="pts">{pts} puntos</span>' if pts else ''
+        return f'<div class="preg">{cab}<div class="en">{n}. {en}</div>{resp}</div>'
+    h = f"""<div class="cab"><small>Diseño de Sistemas de Información · 3º parcial</small><h1>3º parcial: enunciados de 2025 y 2026</h1>
+    <p>Los prácticos del 07/11/2026 (CreditIn, dos temas) y del recuperatorio del 16/12/2025 (Fórmula 1), y los teóricos de 2025 y 2026 con una respuesta guía, transcriptos</p></div>
     <div class="enun"><b class="t">Cómo es el 3º parcial</b>
-    <p><b>Teórico:</b> en 2025, dos preguntas de 20 puntos sobre principios de diseño (SOLID) y patrones, más una opcional de hasta 5 puntos (si se contesta mal, no suma). La interpretación de la consigna es parte de lo que se evalúa.</p>
-    <p><b>Práctico:</b> se da la realización de análisis de un caso de uso del dominio (el mismo CreditIn del 1º parcial, con agregados) y se pide <b>rediseñarla aplicando dos patrones de diseño</b>. Por cada patrón: el diagrama de clases de la estructura, el diagrama de secuencia y el pseudocódigo de los métodos.</p>
-    <p class="tip">Con el enunciado venían, armadas por la cátedra, la realización de análisis del caso de uso (vista dinámica con secuencia y vista estática con clases) y hojas para dibujar la estructura de cada patrón. La base es la misma que la del 1º parcial: está resuelta en «1º parcial 30/05/2026 · CreditIn, resuelto».</p></div>
+    <p><b>Teórico (parte 1, 40 puntos):</b> en 2026, tres preguntas conceptuales (la 1 de 10 puntos, sobre persistencia; la 2 y la 3 de 15, sobre patrones, principios y relaciones entre clases con un diagrama). En 2025 eran dos preguntas de 20 puntos más una opcional de hasta 5. La interpretación de la consigna es parte de lo que se evalúa.</p>
+    <p><b>Práctico (parte 2, 60 puntos):</b> se da la realización de análisis de un caso de uso (vista dinámica con secuencia y vista estática con clases) y se pide <b>rediseñarla aplicando dos patrones de diseño</b>. Por cada patrón: el diagrama de clases de la estructura, el diagrama de secuencia y el pseudocódigo de los métodos.</p>
+    <p class="tip">En 2026 la base del práctico es la misma que la del 1º parcial: está resuelta en «1º parcial 30/05/2026 · CreditIn, resuelto». Las respuestas guía del teórico son propias (las de las fotos eran de otros alumnos).</p></div>
     <h2>Práctico del 07/11/2026 · Tema 1: Adapter y Strategy</h2>
     <p>Se pide al estudiante que lea y analice la situación y, en base a ello, <b>rediseñe la realización de caso de uso de análisis presentada aplicando los patrones de diseño indicados</b> para resolver:</p>
     <ol><li>Utilizando el <b>patrón Adapter</b>, resolver la consulta de <b>central de deudores</b> de los clientes de CreditIn, asegurando que será posible interpretar la información sin importar su formato:
@@ -106,22 +103,36 @@ def doc():
     <li>Utilizando el <b>patrón State</b>, diseñar un mecanismo que permita modificar el <b>comportamiento variable de la clase Préstamo</b>, de acuerdo con la situación en la que se encuentra.</li></ol>
     {puntaje('Observer', 'State', (6, 9, 12, 16, 7, 10))}
     <h3>El caso de uso de este tema</h3>{cu_b}
-    <h2>El dominio (común a los dos temas)</h2>
+    <h2>El dominio de 2026 (común a los dos temas)</h2>
     <p>Es el mismo CreditIn del 1º parcial del 30/05/2026 (la descripción, los préstamos, la mora y el pago de cuotas, y casi todas las reglas de negocio están en ese PDF). Lo que cambia o se agrega:</p>
     <h3>Glosario</h3><ul class="glos">{''.join(f'<li><b>{a}:</b> {b}</li>' for a, b in glos)}</ul>
     <p><b>Objetivo del producto:</b> gestionar los préstamos de CreditIn: registro de clientes, administración de préstamos y sus cuotas, seguimiento de la situación del préstamo a lo largo del tiempo, registro de pagos y cálculo de recargos por mora. <b>Alcances:</b> clientes, tipos de préstamo, préstamos y cuotas, recargos por mora, pagos y medios de pago, evaluación crediticia. <b>No contempla:</b> integración con entidades financieras externas, gestión contable o impositiva ni administración de cartera de cobranza externa.</p>
     <h3>Reglas de negocio que cambian o se agregan</h3>{P.tabla_rn(rn_nuevas)}
-    <section class="horiz"><h2>Máquina de estados de la clase Cuota (la dio la cátedra)</h2>
-    <p>Fijate cómo escribe las transiciones: el número y el nombre del caso de uso que dispara el cambio, la condición entre corchetes y el método.</p><div class="svg">{maquina_cuota_catedra()}</div></section>
-    <h2>Teórico de 2025</h2>
+    <p>La máquina de estados de la clase Cuota que dio la cátedra está en la última hoja.</p>
+    <h2>Teórico del 07/11/2026 · Parte 1 (40 puntos)</h2>
+    <div class="enun"><p>Tres temas, según las fotos. La hoja 2 de cada tema (preguntas 2 y 3) trae impreso el encabezado «Segundo parcial 26/09/2026», que quedó de la plantilla: es parte de este teórico (10 + 15 + 15 = 40 puntos).</p></div>
+    """
+    for t, qs in T.TEO_2026:
+        h += f'<h3>{t}</h3>' + ''.join(preg(i, en, r, pts) for i, (pts, en, r) in enumerate(qs, 1))
+    h += T.recuperatorio_html(P.tabla_cu(*T.REC_CU))
+    h += """<h2>Teórico de 2025</h2>
     <div class="enun"><p>Valor de cada respuesta correcta: 20 puntos. <b>Pregunta opcional</b>, máximo 5 puntos: pueden elegir si la responden; si no contestan no suma, si contestan mal no suma y si contestan bien se asignan hasta 5 puntos según la respuesta. La interpretación de la consigna es parte de lo que se evalúa.</p></div>
     """
-    for t, qs, opc in teo:
-        h += f'<h3>{t}</h3><ol>' + ''.join(f'<li>{q}</li>' for q in qs) + f'<li><b>Opcional (5 pts).</b> {opc}</li></ol>'
-    css = A.CSS + P.CSS_EXTRA
+    for t, qs, opc, ropc in T.TEO_2025:
+        h += f'<h3>{t}</h3>' + ''.join(preg(i, en, r) for i, (en, r) in enumerate(qs, 1)) + preg(3, '<b>Opcional (5 pts).</b> ' + opc, ropc)
+    h += '<h3>Turno mañana</h3>' + ''.join(preg(i, en, r) for i, (en, r) in enumerate(T.TEO_2025_TM, 1)) + preg(3, '<b>Opcional (5 pts).</b> ' + T.TEO_2025_TM_OPC[0], T.TEO_2025_TM_OPC[1])
+    h += f"""<section class="horiz"><h2>Máquina de estados de la clase Cuota (la dio la cátedra en 2026)</h2>
+    <p>Fijate cómo escribe las transiciones: el número y el nombre del caso de uso que dispara el cambio, la condición entre corchetes y el método.</p><div class="svg">{maquina_cuota_catedra()}</div></section>"""
+    css = A.CSS + P.CSS_EXTRA + '''
+    .preg { border: 1px solid #cbd5e1; border-radius: 8pt; padding: 7pt 11pt; margin: 8pt 0; break-inside: auto; }
+    .preg .en { font-weight: 700; color: #1e3a5f; break-after: avoid; } .preg .pts { float: right; font-size: 8pt; color: #64748b; }
+    .resp { border-left: 3px solid #0f766e; background: #f0fdfa; padding: 5pt 9pt; margin-top: 5pt; font-size: 9.2pt; }
+    .clases td, .clases th { font-size: 8pt; text-align: left; vertical-align: top; padding: 2pt 5pt; } .clases td:first-child { font-weight: 700; width: 22%; }
+    .clases, .cu { break-inside: auto; } .clases tr, .cu tr { break-inside: avoid; } thead { display: table-header-group; }
+    '''
     return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{h}</body></html>'
 
 
 if __name__ == '__main__':
-    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · 3º parcial · Enunciados 2025 y 2026', 'DSI · Enunciados del 3º parcial (2025 y 2026)')
+    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · 3º parcial · Enunciados 2025 y 2026', 'DSI · 3º parcial: enunciados de 2025 y 2026')
     print(os.path.relpath(DEST, RAIZ), n, 'págs.')
