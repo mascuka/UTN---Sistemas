@@ -159,11 +159,10 @@ window.DSQ_DATOS = {"casos": {"creditin": {"titulo": "CreditIn · Registrar pago
     const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
     let G = { vista: 'inicio', caso: null, cur: null, ej: {} };
     try { const g = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (g) G = Object.assign(G, g); } catch (e) { /* sin almacenamiento */ }
-    if (!['inicio', 'basico', 'caso', 'ej'].includes(G.vista)) G.vista = 'inicio';
-    if (G.vista === 'ej' && !D.ejercicios.some(e => e.id === G.cur)) G.vista = 'inicio';
-    if (G.vista === 'caso' && !D.casos[G.caso]) G.vista = 'inicio';
-    // Lo básico es para consultar: al volver a abrir la herramienta se arranca en el inicio, con todos los casos a la vista
-    if (G.vista === 'basico') G.vista = 'inicio';
+    // Cada vez que se entra a la herramienta se arranca en el inicio, con todos los casos a la vista. Lo armado se guarda
+    // igual, y el botón «Seguir» de cada caso lleva a la parte donde se quedó (G.cur).
+    G.vista = 'inicio';
+    if (!D.ejercicios.some(e => e.id === G.cur)) G.cur = null;
     const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(G)); } catch (e) { /* lleno o bloqueado */ } };
     const estadoEj = id => (G.ej[id] = G.ej[id] || { items: [], ok: false, vio: false, pistas: 0 });
     let S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false, _nombre: '' };
@@ -272,12 +271,13 @@ window.DSQ_DATOS = {"casos": {"creditin": {"titulo": "CreditIn · Registrar pago
     function vistaInicio() {
       const casos = Object.keys(D.casos).map(c => {
         const k = D.casos[c], es = delCaso(c), h = hechos(c);
-        const sig = es.find(e => !(G.ej[e.id] || {}).ok) || es[0];
+        const ult = es.find(e => e.id === G.cur && !(G.ej[e.id] || {}).ok);   // la parte donde se quedó, si no la terminó
+        const sig = ult || es.find(e => !(G.ej[e.id] || {}).ok) || es[0];
         return `<article class="tarjeta caso" data-ir="caso:${c}">
           <div class="t-tit"><span class="etq">${esc(k.origen)}</span><h3>${esc(k.corto)}</h3><p class="cu-nom">CU: ${esc(k.cu.nombre)}</p></div>
           <p>${esc(k.resumen)}</p>
           <div class="avance"><span style="width:${Math.round(100 * h / es.length)}%"></span></div>
-          <div class="t-pie"><span class="muted">${h} de ${es.length} partes resueltas</span><button class="btn prim" data-ir="ej:${sig.id}">${h ? 'Seguir' : 'Empezar'} →</button></div>
+          <div class="t-pie"><span class="muted">${h} de ${es.length} partes resueltas</span><button class="btn prim" data-ir="ej:${sig.id}">${h || ult ? 'Seguir' : 'Empezar'} →</button></div>
         </article>`;
       }).join('');
       return `<div class="tarjetas">
