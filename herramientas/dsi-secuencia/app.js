@@ -99,7 +99,7 @@
     function tablaCU(c, marcados = []) {
       const u = c.cu, box = (op, v) => op.map(o => `<span class="cb">${o === v ? '☒' : '☐'} ${o}</span>`).join('');
       const pasos = c.pasos.map((t, k) => `<tr class="paso${marcados.includes(k + 1) ? ' marca' : ''}"><td colspan="4">${k + 1}. ${t}</td></tr>`).join('');
-      return `<table class="cu-tabla">
+      return `<div class="hoja"><div class="hoja-cab"><b>Cátedra Diseño de Sistemas de Información</b><span>${esc(c.origen || '')}</span></div><table class="cu-tabla">
         <tr><td colspan="3"><b>Nombre del Caso de uso:</b> ${esc(u.nombre)}</td><td class="nro"><b>Número:</b> ${esc(u.numero)}</td></tr>
         <tr><td colspan="4"><b>Prioridad:</b> ${box(['Esencial', 'Útil', 'Deseable'], u.prioridad)}</td></tr>
         <tr><td colspan="4"><b>Categoría:</b> ${box(['Esencial', 'Soporte'], u.categoria)}</td></tr>
@@ -113,7 +113,7 @@
         ${c.alt.map((a, k) => `<tr class="alt"><td colspan="4"><b>A${k + 1}.</b> – ${a}</td></tr>`).join('')}
         <tr class="cab"><td colspan="4">Observaciones</td></tr>
         ${c.obs.map((a, k) => `<tr class="alt"><td colspan="4">${k + 1}. ${a}</td></tr>`).join('')}
-      </table>`;
+      </table></div>`;
     }
 
     // ───────────── Vistas ─────────────
