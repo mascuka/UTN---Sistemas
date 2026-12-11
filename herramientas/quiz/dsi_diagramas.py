@@ -501,6 +501,11 @@ def componentes(elementos, W, H, conexiones=(), interfaces=()):
     for c in conexiones:
         d, hh, tipo = c[:3]; et = c[3] if len(c) > 3 else ''
         p0 = borde(d, centro(hh)); p1 = borde(hh, centro(d))
+        if not d.startswith('i:') and not hh.startswith('i:'):
+            # cajas una al lado de la otra: de borde a borde por el medio, así la línea no pasa por encima de las cajas apiladas
+            (ax, ay, aw, ah), (bx, by, bw, bh) = cajas[d], cajas[hh]
+            if ax + aw <= bx: p0, p1 = (ax + aw, ay + ah / 2), (bx, by + bh / 2)
+            elif bx + bw <= ax: p0, p1 = (ax, ay + ah / 2), (bx + bw, by + bh / 2)
         if tipo == 'dep':
             lin.append(_flecha(*p0, *p1, color='#475569', ancho=1, punta='abierta', guiones=True))
         elif tipo == 'nav':
