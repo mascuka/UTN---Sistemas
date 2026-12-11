@@ -60,16 +60,21 @@
         const alto = f.d === f.h ? 34 : 26;
         if (pila.length) pila[pila.length - 1].n++;
         for (const p of pila) { p.min = Math.min(p.min, X[f.d], X[f.h]); p.max = Math.max(p.max, X[f.d], X[f.h] + (f.d === f.h ? 40 : 0)); }
-        out.push({ m: f, y }); if (f.i != null) rects.push({ i: f.i, y0: y - 15, y1: y + alto - 15 });
+        if (f.i != null) {
+          const a = Math.min(X[f.d], X[f.h]), b = Math.max(X[f.d], X[f.h]) + (f.d === f.h ? 28 : 0), lx = Math.max((f.n || '¿nombre?').length * 5.9, 40), c = f.d === f.h ? a + 29 + lx / 2 : (a + b) / 2;
+          rects.push({ i: f.i, y0: y - 15, y1: y + alto - 15, x0: Math.max(2, Math.min(a, c - lx / 2) - 12), x1: Math.max(b, c + lx / 2) + 12 });
+        }
+        out.push({ m: f, y });
         y += alto;
       }
       while (pila.length) { const p = pila.pop(); out.push({ frag: p, y1: y + 2, abierto: true }); y += 12; }
       const H = Math.max(y + 18, op.min || 150);
-      if (op.activa) GEO = { vidas: vidas.map(v => [v[0], X[v[0]]]), filas: rects.slice().sort((a, b) => a.y0 - b.y0), fin: y };
+      if (op.activa && !op.vista) GEO = { vidas: vidas.map(v => [v[0], X[v[0]]]), filas: rects.slice().sort((a, b) => a.y0 - b.y0), fin: y };
       const s = [`<svg xmlns="http://www.w3.org/2000/svg" class="diag" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`];
       for (const r of rects) {
         const k = (filas.find(f => f.i === r.i) || {}).k || '';
-        s.push(`<rect class="fila ${k}${S.sel === r.i ? ' sel' : ''}" data-fila="${r.i}" x="2" y="${r.y0}" width="${W - 4}" height="${r.y1 - r.y0}" rx="5"/>`);
+        const x0 = r.x0 != null ? r.x0 : 2, x1 = r.x1 != null ? Math.min(r.x1, W - 2) : W - 2;
+        s.push(`<rect class="fila ${k}${S.sel === r.i && !op.vista ? ' sel' : ''}" data-fila="${r.i}" x="${x0}" y="${r.y0}" width="${x1 - x0}" height="${r.y1 - r.y0}" rx="5"/>`);
       }
       vidas.forEach(v => {
         const cx = X[v[0]], act = op.activa || {};
@@ -92,7 +97,7 @@
           continue;
         }
         const m = o.m, x1 = X[m.d], x2 = X[m.h], y0 = o.y, edit = op.activa && m.i != null;
-        const k = (m.k ? ' ' + m.k : '') + (edit && S.sel === m.i ? ' sel' : ''), df = edit ? ` data-fila="${m.i}"` : '', de = edit ? ` data-etq="${m.i}"` : '';
+        const k = (m.k ? ' ' + m.k : '') + (edit && !op.vista && S.sel === m.i ? ' sel' : ''), df = edit ? ` data-fila="${m.i}"` : '', de = edit ? ` data-etq="${m.i}"` : '';
         const nom = m.n ? esc(m.n) : '¿nombre?', cv = m.n ? '' : ' class="vacio"';
         const num = op.numerar && m.num ? `<text class="num" x="6" y="${y0 + 4}">${m.num}</text>` : '';
         if (m.d === m.h) {
@@ -244,13 +249,12 @@
           <div class="herr">
             <span class="sep"></span>
             <button class="btn" data-acc="subir" ${selFila ? '' : 'disabled'} title="Subir">↑</button><button class="btn" data-acc="bajar" ${selFila ? '' : 'disabled'} title="Bajar">↓</button>
-            <button class="btn" data-acc="editar" ${selFila ? '' : 'disabled'}>Editar</button><button class="btn" data-acc="borrar" ${selFila ? '' : 'disabled'}>Borrar</button>
+            <button class="btn" data-acc="editar" ${selFila ? '' : 'disabled'}>Editar</button><button class="btn" data-acc="borrar" ${selFila ? '' : 'disabled'} title="Borra lo que está marcado (también con Supr)">Borrar lo marcado</button><button class="btn" data-acc="reiniciar" ${st.items.length ? '' : 'disabled'}>Borrar todo</button>
           </div>
           <div class="acciones">
             <button class="btn" data-acc="pista" ${st.pistas >= e.pistas.length ? 'disabled' : ''}>Pista (${st.pistas}/${e.pistas.length})</button>
             <button class="btn prim" data-acc="corregir">Corregir</button>
             <button class="btn" data-acc="versol">${S.sol ? 'Ocultar solución' : 'Ver solución'}</button>
-            <button class="btn" data-acc="reiniciar">Empezar de nuevo</button>
           </div>
           ${resumen}${notas ? `<ul class="notas">${notas}</ul>` : ''}
         </section>${sol}</div></div>`;
@@ -327,45 +331,54 @@
     const vidaCerca = x => GEO.vidas.reduce((a, v) => Math.abs(v[1] - x) < Math.abs(a[1] - x) ? v : a)[0];
     const posEn = y => { for (const f of GEO.filas) if ((f.y0 + f.y1) / 2 > y) return f.i; return estadoEj(G.cur).items.length; };
     const yDePos = i => { const f = GEO.filas.find(r => r.i === i); return f ? f.y0 - 1 : (GEO.filas.length ? GEO.filas[GEO.filas.length - 1].y1 + 2 : 66); };
+    // Cómo queda el diagrama si se suelta acá: copia de los ítems con el cambio aplicado y cuáles son los movidos
+    function planDeArrastre(p, it) {
+      const vi = id => GEO.vidas.findIndex(w => w[0] === id), items = it.map(f => Object.assign({}, f));
+      let pos = posEn(p.y);
+      if (DR.tipo === 'pieza') {
+        if (DR.pieza === 'loop' || DR.pieza === 'opt') { items.splice(pos, 0, { t: DR.pieza, c: '' }, { t: 'fin' }); return { items, fant: [pos, pos + 1], clave: 'p' + pos }; }
+        const d = vidaCerca(p.x), k = vi(d), h = DR.pieza === 'auto' ? d : (GEO.vidas[k + 1] || GEO.vidas[k - 1])[0];
+        items.splice(pos, 0, { t: 'm', d, h, n: '' }); return { items, fant: [pos], clave: `p${pos}|${d}|${h}`, vidas: [d, h] };
+      }
+      const i = DR.i;
+      if (DR.tipo === 'asa') { const f = items[i], v = vidaCerca(p.x); if (DR.lado === 'dh') f.d = f.h = v; else f[DR.lado] = v; return { items, fant: [i], clave: `a${f.d}|${f.h}`, vidas: [f.d, f.h] }; }
+      if (DR.tipo === 'fila') {
+        const f = items[i], corre = vi(vidaCerca(p.x)) - vi(vidaCerca(DR.sx)), nd = GEO.vidas[vi(f.d) + corre], nh = GEO.vidas[vi(f.h) + corre];
+        if (corre && nd && nh) { f.d = nd[0]; f.h = nh[0]; }
+        items.splice(i, 1); if (pos > i) pos--; items.splice(pos, 0, f);
+        return { items, fant: [pos], clave: `f${pos}|${f.d}|${f.h}`, vidas: [f.d, f.h] };
+      }
+      if (DR.tipo === 'bloque') {
+        const j = finDe(items, i);
+        if (pos > i && pos <= j) return { items, fant: [i], clave: 'b' + i };
+        const b = items.splice(i, j - i + 1); if (pos > j) pos -= b.length; items.splice(pos, 0, ...b);
+        return { items, fant: [pos], clave: 'b' + pos };
+      }
+      const ini = inicioDe(items, i); items.splice(i, 1); if (pos > i) pos--; pos = Math.max(pos, ini + 1); items.splice(pos, 0, { t: 'fin' });
+      return { items, fant: [ini, pos], clave: 'n' + pos };
+    }
+    // Mientras se arrastra, el diagrama se dibuja como va a quedar (lo movido, resaltado); sin cambiar GEO
     function mostrarArrastre(cx, cy) {
-      const g = $('.armar .lienzo svg'); if (!g || !GEO) return;
-      let capa = g.querySelector('.capa-arr'); if (!capa) { capa = document.createElementNS('http://www.w3.org/2000/svg', 'g'); capa.setAttribute('class', 'capa-arr'); g.appendChild(capa); }
-      const p = enSVG(cx, cy), W = +g.getAttribute('width');
-      if (!p || !sobreLienzo(cx, cy)) { capa.innerHTML = ''; return; }
-      const X = Object.fromEntries(GEO.vidas), it = estadoEj(G.cur).items;
-      if (DR.tipo === 'asa') {
-        const f = it[DR.i], v = vidaCerca(p.x), fy = +DR.y;
-        const a = DR.lado === 'd' ? X[v] : X[f.d], b = DR.lado === 'h' ? X[v] : DR.lado === 'dh' ? X[v] : X[f.h];
-        capa.innerHTML = DR.lado === 'dh' ? `<g class="fantasma"><polyline points="${a},${fy - 6} ${a + 24},${fy - 6} ${a + 24},${fy + 6} ${a + 7},${fy + 6}" fill="none"/></g>`
-          : `<g class="fantasma"><line x1="${a}" y1="${fy}" x2="${b}" y2="${fy}"/><circle cx="${X[v]}" cy="${fy}" r="6"/></g>`;
-        return;
-      }
-      const y = yDePos(posEn(p.y));
-      let fan = '';
-      if (DR.tipo === 'pieza' && (DR.pieza === 'm' || DR.pieza === 'auto')) {
-        const v = vidaCerca(p.x), k = GEO.vidas.findIndex(w => w[0] === v), x1 = X[v], o = GEO.vidas[k + 1] || GEO.vidas[k - 1];
-        fan = DR.pieza === 'auto' ? `<polyline points="${x1},${y + 8} ${x1 + 24},${y + 8} ${x1 + 24},${y + 20} ${x1 + 7},${y + 20}" fill="none"/>` : `<line x1="${x1}" y1="${y + 12}" x2="${o[1]}" y2="${y + 12}"/>`;
-      }
-      capa.innerHTML = `<line class="drop-linea" x1="4" y1="${y}" x2="${W - 4}" y2="${y}"/><g class="fantasma">${fan}</g>`;
+      const L = $('.armar .lienzo'), g = L && L.querySelector('svg'); if (!g || !GEO) return;
+      const e = ej(), it = estadoEj(G.cur).items, p = enSVG(cx, cy);
+      const plan = p && sobreLienzo(cx, cy) ? planDeArrastre(p, it) : null, clave = plan ? plan.clave : '-';
+      if (clave === DR.clave) return;
+      DR.clave = clave;
+      const base = plan ? plan.items : it;
+      const filas = filasAntes(e).concat(base.map((f, i) => Object.assign({}, f, { i, k: plan && plan.fant.includes(i) ? 'fantasma' : '' })));
+      g.outerHTML = diagrama(e.vidas, filas, { activa: { desde: null, hacia: null }, min: 260, vista: true });
+      if (plan && plan.vidas) plan.vidas.forEach(v => { const x = L.querySelector(`svg .vida[data-vida="${v}"]`); if (x) x.classList.add('cerca'); });
     }
     function soltar(cx, cy) {
-      const st = estadoEj(G.cur), it = st.items, p = enSVG(cx, cy);
+      const st = estadoEj(G.cur), p = enSVG(cx, cy);
       if (!p || !GEO || !sobreLienzo(cx, cy)) return render(false);
-      let pos = posEn(p.y);
-      if (DR.tipo === 'pieza') return agregarPieza(DR.pieza, pos, DR.pieza === 'loop' || DR.pieza === 'opt' ? null : vidaCerca(p.x));
-      const i = DR.i, vi = id => GEO.vidas.findIndex(v => v[0] === id);
-      if (DR.tipo === 'asa') { const f = it[i], v = vidaCerca(p.x); if (DR.lado === 'dh') f.d = f.h = v; else f[DR.lado] = v; S.sel = i; }
-      else if (DR.tipo === 'fila') {
-        const f = it[i], corre = vi(vidaCerca(p.x)) - vi(vidaCerca(DR.sx)), nd = GEO.vidas[vi(f.d) + corre], nh = GEO.vidas[vi(f.h) + corre];
-        if (corre && nd && nh) { f.d = nd[0]; f.h = nh[0]; }
-        it.splice(i, 1); if (pos > i) pos--; it.splice(pos, 0, f); S.sel = pos;
-      } else if (DR.tipo === 'bloque') {
-        const j = finDe(it, i);
-        if (pos <= i || pos > j) { const b = it.splice(i, j - i + 1); if (pos > j) pos -= b.length; it.splice(pos, 0, ...b); S.sel = pos; }
-      } else if (DR.tipo === 'fin') {
-        const ini = inicioDe(it, i); it.splice(i, 1); if (pos > i) pos--; pos = Math.max(pos, ini + 1); it.splice(pos, 0, { t: 'fin' }); S.sel = null;
+      const plan = planDeArrastre(p, st.items), pos = plan.fant[0];
+      st.items.splice(0, st.items.length, ...plan.items);
+      if (DR.tipo === 'pieza') {
+        const f = st.items[pos]; if (f.t === 'm') { S.desde = f.d; S.hacia = f.h; }
+        S.edit = S.sel = S.nuevo = pos; S.res = null; S._nombre = ''; guardar(); return render(true);
       }
-      S.edit = null; S.res = null; guardar(); render(false);
+      S.sel = DR.tipo === 'fin' ? null : pos; S.edit = null; S.res = null; guardar(); render(false);
     }
     root.addEventListener('pointerdown', ev => {
       if (G.vista !== 'ej' || ev.button > 0 || ev.target.closest('.en-diag')) return;
@@ -448,7 +461,7 @@
       if (acc === 'pista') { st.pistas = Math.min(st.pistas + 1, e.pistas.length); guardar(); render(false); return; }
       if (acc === 'corregir') { S.res = C.corregir(st.items, e.sol, e.vidas); if (S.res.resuelto) st.ok = true; guardar(); render(false); const r = $('.res'); if (r) r.scrollIntoView({ block: 'nearest' }); return; }
       if (acc === 'versol') { S.sol = !S.sol; if (S.sol) st.vio = true; guardar(); render(false); if (S.sol) $('.solucion').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
-      if (acc === 'reiniciar') { if (st.items.length && !confirm('¿Borrar lo que armaste en este ejercicio?')) return; st.items = []; st.ok = false; st.pistas = 0; S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false, _nombre: '' }; guardar(); render(); return; }
+      if (acc === 'reiniciar') { if (st.items.length && !confirm('¿Borrar todo lo que armaste en esta parte?')) return; st.items = []; st.ok = false; st.pistas = 0; S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false, _nombre: '' }; guardar(); render(); return; }
       if (['borrar', 'subir', 'bajar', 'editar'].includes(acc)) { S.res = null; guardar(); render(acc === 'editar'); }
     });
     root.addEventListener('change', ev => {
