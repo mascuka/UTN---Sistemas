@@ -7,7 +7,8 @@ Arma:
 - material/diseno-de-sistemas-de-informacion/p1/teorico/preguntas-del-teorico-resueltas.pdf
       todas las preguntas de desarrollo de los parciales (2023 a 2025, recuperatorio y pregunteros), sin repetir, con respuesta.
 - material/.../p1/practico/guia-del-practico.pdf   cómo se arma la máquina de estados, la vista de análisis y la secuencia.
-- material/.../p1/parciales/1p-2026-creditin-resuelto.pdf y 1p-2025-cajas-de-seguridad-resuelto.pdf (dsi1_parciales.py).
+- material/.../p1/parciales/1p-2026-creditin-resuelto.pdf y 1p-2025-cajas-de-seguridad-resuelto.pdf (dsi1_parciales.py),
+  1p-2024-draft-nba, 1p-2023-kits-de-comida y 1p-2020-subtes-de-berlin (dsi1_mas_parciales.py).
 
 Las fotos de los parciales no se publican (tienen nombres, legajos y notas de otros alumnos): van transcriptos.
 
@@ -22,6 +23,7 @@ sys.path.insert(0, AQUI)
 from aco import una, varias, vf, PRAC, html_a_pdf, RAIZ   # noqa: E402
 import aco_parciales_2023 as A                              # noqa: E402
 import dsi1_parciales as P                                  # noqa: E402
+import dsi1_mas_parciales as M                              # noqa: E402
 from dsi_diagramas import clases, maquina, secuencia        # noqa: E402
 
 MAT = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'p1')
@@ -202,6 +204,30 @@ def preguntas_reales():
          'C, D y E son propósitos del diseño.')]):
         out.append(varias(en, ['*' + o if 'ABCDE'[i] in ok else o for i, o in enumerate(ops)], pq, P26))
     return out
+
+
+# De los teóricos de 2017, 2021 y 2022 y los pregunteros de alumnos (RAR «parciales viejos»)
+PUD += [
+    varias('El PUD da tres opciones respecto del modelo de análisis. ¿Cuáles son?',
+           ['*Usarlo y mantenerlo consistente durante toda la vida del sistema.', '*Usarlo como herramienta transitoria y dejar de mantenerlo al empezar el diseño.',
+            '*No usar modelo de análisis y analizar dentro de la captura de requisitos o del diseño.', 'Reemplazarlo por el modelo de despliegue.'],
+           'Se elige por costo-beneficio: mantenerlo conviene en sistemas complejos y de larga vida; transitorio, en complejidad media; sin modelo, solo en sistemas simples.', '1º parcial 2017'),
+    vf('En el flujo de análisis, «dirigido por casos de uso» significa que por cada caso de uso hay una realización de caso de uso–análisis que mantiene la trazabilidad con él.', True,
+       'Los casos de uso son la entrada y la unidad de trabajo del análisis; además deciden qué se analiza en cada iteración.', '1º parcial 2022'),
+]
+UML += [
+    varias('¿Qué partes tiene el modelo conceptual de UML 2.0?',
+           ['*Bloques de construcción: elementos, relaciones y diagramas.', '*Reglas para combinar los bloques (nombres, alcance, visibilidad, integridad, ejecución).',
+            '*Mecanismos comunes: especificaciones, adornos, divisiones comunes y mecanismos de extensibilidad.', 'Fases, iteraciones y workflows.'],
+           'Fases, iteraciones y workflows son del PUD, no de UML.', '1º parcial 2017'),
+    una('¿Qué es un estereotipo en UML?',
+        ['*Un mecanismo de extensibilidad que crea un tipo nuevo de elemento a partir de uno existente, como «boundary», «control» y «entity».', 'Un diagrama de comportamiento.',
+         'Una relación entre clases.', 'Un tipo de caso de uso abstracto.'],
+        'Los estereotipos se escriben entre «» o con un ícono; con los valores etiquetados y las restricciones son los mecanismos de extensibilidad de UML.', 'Pregunteros de alumnos'),
+    varias('¿Cuáles de estos diagramas NO se usan para construir artefactos del modelo de análisis?',
+           ['*Componentes.', '*Despliegue.', 'Secuencia.', 'Máquina de estados.', '*Estructura compuesta.'],
+           'Componentes, despliegue y estructura compuesta describen la solución física (diseño e implementación). Secuencia y máquina de estados sí se usan en análisis.', 'Pregunteros de alumnos'),
+]
 
 
 def armar_quiz():
@@ -388,6 +414,48 @@ def preguntero():
         (T4, 'Explique el patrón Alta cohesión con un ejemplo propio en el que se aplique y uno en el que no.', PREG,
          '<p><b>Alta cohesión:</b> asignar las responsabilidades para que cada clase tenga responsabilidades muy relacionadas y enfocadas, sin hacer demasiado trabajo. <b>Se aplica:</b> el Préstamo sabe su saldo y sus cuotas; el gestor solo coordina el caso de uso; la pantalla solo muestra y toma datos. <b>No se aplica:</b> un GestorPréstamos que valida clientes, calcula recargos, manda mails, genera reportes y actualiza estados: es difícil de entender, de mantener y de reutilizar, y cualquier cambio lo afecta.</p>'),
     ]
+    # Preguntas que aparecieron en los teóricos de 2017, 2021, 2022 y 2023 y en los pregunteros de alumnos (RAR «parciales viejos»).
+    P17, R21, P22, P23E, PREGA = ('1º parcial 06/06/2017', 'Recuperatorio 02/12/2021', '1º parcial 2022 (turno tarde)', '1º parcial 23/05/2023 (3K4)', 'Pregunteros de alumnos')
+    Q += [
+        (T1, 'Dadas las características del PUD —dirigido por casos de uso, centrado en la arquitectura, iterativo e incremental—, explique cómo se aplica cada una en el flujo de trabajo de análisis.', f'{P22} · {PREGA}',
+         '<ul><li><b>Dirigido por casos de uso:</b> el análisis se organiza por casos de uso: por cada CU del modelo de casos de uso hay una <b>realización de caso de uso–análisis</b>, que mantiene la trazabilidad con él. Los CU también deciden qué se analiza en cada iteración.</li>'
+         '<li><b>Centrado en la arquitectura:</b> el <b>arquitecto</b> hace el análisis de la arquitectura (paquetes de análisis, clases de entidad relevantes y requerimientos especiales comunes) y primero se analizan los <b>CU arquitectónicamente significativos</b>; el resultado queda en la vista de la arquitectura del modelo de análisis.</li>'
+         '<li><b>Iterativo e incremental:</b> en cada iteración se analizan más casos de uso y el modelo de análisis crece y se refina. El esfuerzo cambia por fase: poco en inicio, el máximo en elaboración, menos en construcción y casi nada en transición.</li></ul>'),
+        (T1, 'El PUD da tres opciones para incluir el flujo de trabajo de análisis en un proyecto. ¿Cuáles son, en qué casos recomienda hacer un modelo de análisis y cómo afecta cada opción al ciclo de vida?', f'{P17} · {PREGA}',
+         '<ol><li><b>Usar el modelo de análisis y mantenerlo</b> consistente durante toda la vida del sistema. Cuesta más, pero sirve para evolucionar y para entender el sistema siempre. Para proyectos complejos y de larga vida.</li>'
+         '<li><b>Usarlo como herramienta transitoria:</b> se lo usa para entender y se deja de mantener cuando empieza el diseño (o en algún momento de construcción). Para proyectos de complejidad media.</li>'
+         '<li><b>No usar modelo de análisis:</b> se analizan los requerimientos dentro de la captura de requisitos o del diseño. Solo para sistemas simples: si no, el diseño mezcla el problema con la solución.</li></ol>'
+         '<p><b>Se recomienda hacerlo</b> cuando el sistema es complejo, cuando lo diseñan o implementan varios equipos o se terceriza, cuando se lo va a diseñar para varias plataformas o reutilizar, y cuando va a vivir mucho tiempo. Es una decisión de costo-beneficio según la complejidad del proyecto.</p>'),
+        (T2, 'Especifique cómo está compuesto el modelo conceptual de UML 2.0 y describa en términos generales los elementos que lo componen.', P17,
+         '<p>Tiene tres partes:</p><ol><li><b>Bloques de construcción:</b> <i>elementos</i> (estructurales: clase, interfaz, colaboración, caso de uso, componente, nodo; de comportamiento: interacción, máquina de estados, actividad; de agrupación: paquete; de anotación: nota), <i>relaciones</i> (dependencia, asociación —con agregación y composición—, generalización y realización) y <i>diagramas</i>, que agrupan elementos y relaciones para mostrar una vista.</li>'
+         '<li><b>Reglas</b> para combinar los bloques en modelos bien formados: de nombres, alcance, visibilidad, integridad y ejecución.</li>'
+         '<li><b>Mecanismos comunes:</b> especificaciones (lo que hay detrás de cada símbolo), adornos (visibilidad, multiplicidad…), divisiones comunes (clase/objeto, interfaz/implementación) y mecanismos de extensibilidad: <b>estereotipos</b>, valores etiquetados y restricciones.</li></ol>'),
+        (T2, 'Defina qué es un estereotipo y dé tres ejemplos de cómo se usa en el flujo de trabajo de análisis.', PREGA,
+         '<p>Es un <b>mecanismo de extensibilidad</b> de UML: crea un tipo nuevo de elemento a partir de uno existente, con su propia semántica. Se escribe entre comillas angulares («») o con un ícono propio.</p>'
+         '<ul><li><b>«boundary», «control» y «entity»</b>: las tres clases de análisis, con los íconos de Jacobson.</li><li><b>«include» y «extend»</b> entre casos de uso, que se reflejan en las realizaciones.</li>'
+         '<li><b>«trace»</b> entre la realización de caso de uso–análisis y su caso de uso; <b>«analysis package»</b> para los paquetes de análisis.</li></ul>'),
+        (T2, 'Realice un cuadro comparativo (o mapa cognitivo) de tres diagramas de UML 2.0 de estructura.', f'{R21} · {PREGA}',
+         '<table><tr><th></th><th>Clases</th><th>Objetos</th><th>Paquetes</th></tr>'
+         '<tr><td>Qué modela</td><td>Clases con atributos, métodos y relaciones</td><td>Instancias concretas y sus vínculos en un momento</td><td>Cómo se agrupan los elementos y las dependencias entre grupos</td></tr>'
+         '<tr><td>Nivel</td><td>Tipos (abstracción)</td><td>Instancias (ejemplo)</td><td>Organización del modelo</td></tr>'
+         '<tr><td>Elementos</td><td>Clases, interfaces, asociaciones, generalizaciones, dependencias</td><td>Objetos con valores y enlaces</td><td>Paquetes, dependencias, importación</td></tr>'
+         '<tr><td>Dónde se usa</td><td>Dominio (requerimientos), vista estática de las realizaciones (análisis) y diseño</td><td>Para validar o explicar un diagrama de clases con un caso</td><td>Paquetes de análisis y subsistemas de diseño</td></tr>'
+         '<tr><td>Qué se ve</td><td>Estructura estática del sistema</td><td>Una «foto» del sistema funcionando</td><td>La arquitectura en grandes bloques</td></tr></table>'
+         '<p>Otros de estructura: componentes, despliegue, estructura compuesta y perfiles.</p>'),
+        (T2, '¿Cuáles de los diagramas de UML 2.0 no se utilizan para construir artefactos del modelo de análisis? Justifique.', PREGA,
+         '<p>No se usan los que describen la <b>solución física</b>: <b>componentes</b> (piezas de software), <b>despliegue</b> (nodos de hardware) y <b>estructura compuesta</b> (partes internas y puertos): son del diseño y la implementación. Tampoco los <b>perfiles</b>, que extienden el lenguaje, y en general no los de <b>tiempos</b> ni de <b>visión general de la interacción</b>. Los <b>casos de uso</b> no construyen el modelo de análisis: son su entrada.</p>'
+         '<p>Sí se usan: clases (vista estática de cada realización), secuencia y comunicación (vista dinámica), máquina de estados, paquetes y, a veces, objetos y actividad.</p>'),
+        (T2, 'Elabore un cuadro comparativo de las relaciones entre clases: dependencia, asociación, agregación, composición y generalización.', PREGA,
+         '<table><tr><th>Relación</th><th>Qué significa</th><th>Notación</th><th>Ejemplo</th></tr>'
+         '<tr><td>Dependencia</td><td>Una clase usa a otra en forma momentánea (parámetro, variable local); si cambia, puede afectarla</td><td>Flecha punteada</td><td>El gestor usa Estado para buscar «Pagada»</td></tr>'
+         '<tr><td>Asociación</td><td>Vínculo estructural duradero entre objetos, con rol, multiplicidad y navegabilidad</td><td>Línea (con flecha si es navegable)</td><td>Préstamo → Cliente</td></tr>'
+         '<tr><td>Agregación</td><td>Todo–parte débil: la parte puede existir sin el todo y ser compartida</td><td>Rombo vacío del lado del todo</td><td>Equipo ◇— Jugador</td></tr>'
+         '<tr><td>Composición</td><td>Todo–parte fuerte: la parte nace y muere con el todo y no se comparte; el todo la crea</td><td>Rombo lleno del lado del todo</td><td>Pedido ◆— DetallePedido</td></tr>'
+         '<tr><td>Generalización</td><td>«Es un»: la subclase hereda atributos y comportamiento</td><td>Flecha con triángulo vacío hacia la superclase</td><td>Coleccionista → Usuario</td></tr></table>'),
+        (T4, 'Explique cómo se aplica el principio de alta cohesión al aplicar el patrón Creador. Desarrolle un ejemplo propio con los diagramas de UML que considere adecuados.', P23E,
+         '<p>Creador asigna la creación de B a la clase que lo <b>contiene o agrega</b>, lo registra, lo usa estrechamente o tiene sus datos de inicialización. Esa clase ya tiene una relación fuerte con B, así que crearlo es una responsabilidad <b>relacionada con las que ya tiene</b>: se mantiene la <b>alta cohesión</b>. Si lo creara otra clase sin esa relación (por ejemplo, el gestor), esa clase sumaría una responsabilidad ajena y además quedaría acoplada a B.</p>'
+         '<p><b>Ejemplo:</b> en una venta online, el <b>Pedido</b> crea sus <b>DetallePedido</b> (los compone y tiene la cantidad y el producto): el pedido solo hace cosas de pedidos y el gestor solo coordina el caso de uso.</p>' + fig(cc, '62%') + fig(cs, '62%')),
+    ]
     temas = [T1, T2, T3, T4]
     css = A.CSS + P.CSS_EXTRA + """
     .pr { border: 1px solid #cbd5e1; border-radius: 8pt; padding: 8pt 12pt; margin: 9pt 0; break-inside: auto; }
@@ -398,7 +466,7 @@ def preguntero():
     """
     indice = ''.join(f'<div>{i} · {t} <span style="color:#64748b">({sum(1 for q in Q if q[0] == t)})</span></div>' for i, t in enumerate(temas, 1))
     h = f"""<div class="cab"><small>Diseño de Sistemas de Información · 1º parcial</small><h1>Preguntas del teórico, resueltas</h1>
-    <p>Todas las preguntas de desarrollo de los parciales y de los pregunteros, sin repetir y con una respuesta corta y completa</p></div>
+    <p>Todas las preguntas de desarrollo de los parciales (2017 a 2025) y de los pregunteros, sin repetir y con una respuesta corta y completa</p></div>
     <div class="enun"><b class="t">Cómo usarlo</b>
     <p>Hasta 2025 el teórico eran 2 o 3 preguntas de desarrollo (30 puntos, con ejemplo propio y diagramas). En 2026 pasó a ser <b>opción múltiple</b>: seis preguntas con una o varias correctas, y si marcás una incorrecta la pregunta vale 0. Para las dos formas sirve lo mismo: entender esto. Las de opción múltiple de 2026 están resueltas en el PDF del parcial y en el quiz.</p>
     <p>Debajo de cada pregunta dice en qué parcial se tomó. «Ejemplo propio» quiere decir que no copies el de la teoría: usá un dominio tuyo, aunque sea chico.</p></div>
@@ -481,7 +549,10 @@ def main():
     print('guía', html_a_pdf(guia(), os.path.join(MAT, 'practico', 'guia-del-practico.pdf'), pie + ' · Guía del práctico', 'DSI · Guía del práctico'), 'págs.')
     css = A.CSS + P.CSS_EXTRA
     for nombre, f, tit in (('1p-2026-creditin-resuelto', P.doc_2026, 'DSI · 1º parcial 30/05/2026 (CreditIn), resuelto'),
-                           ('1p-2025-cajas-de-seguridad-resuelto', P.doc_2025, 'DSI · 1º parcial 17/05/2025 (Cajas de seguridad), resuelto')):
+                           ('1p-2025-cajas-de-seguridad-resuelto', P.doc_2025, 'DSI · 1º parcial 17/05/2025 (Cajas de seguridad), resuelto'),
+                           ('1p-2024-draft-nba-resuelto', M.doc_2024, 'DSI · 1º parcial 18/05/2024 (Draft de la NBA), resuelto'),
+                           ('1p-2023-kits-de-comida-resuelto', M.doc_2023, 'DSI · 1º parcial 2023 (PlateUp, kits de comida), resuelto'),
+                           ('1p-2020-subtes-de-berlin-resuelto', M.doc_2020, 'DSI · 1º parcial 2020 (BVG, subtes de Berlín), resuelto')):
         doc = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{f()}</body></html>'
         print(nombre, html_a_pdf(doc, os.path.join(MAT, 'parciales', nombre + '.pdf'), pie + ' · ' + tit.split('· ', 1)[1], tit), 'págs.')
 
