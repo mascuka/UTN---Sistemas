@@ -14,6 +14,8 @@
     if (!['inicio', 'basico', 'caso', 'ej'].includes(G.vista)) G.vista = 'inicio';
     if (G.vista === 'ej' && !D.ejercicios.some(e => e.id === G.cur)) G.vista = 'inicio';
     if (G.vista === 'caso' && !D.casos[G.caso]) G.vista = 'inicio';
+    // Lo básico es para consultar: al volver a abrir la herramienta se arranca en el inicio, con todos los casos a la vista
+    if (G.vista === 'basico') G.vista = 'inicio';
     const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(G)); } catch (e) { /* lleno o bloqueado */ } };
     const estadoEj = id => (G.ej[id] = G.ej[id] || { items: [], ok: false, vio: false, pistas: 0 });
     let S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false, _nombre: '' };
@@ -115,7 +117,8 @@
     }
 
     // ───────────── Vistas ─────────────
-    const migas = partes => `<nav class="migas">${partes.map(([t, go], k) => go ? `<button class="miga" data-ir="${go}">${k === 0 ? '‹ ' : ''}${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('<span class="sep">›</span>')}</nav>`;
+    // la primera miga vuelve al inicio: va como botón visible, para que siempre se vea cómo llegar a los casos
+    const migas = partes => `<nav class="migas">${partes.map(([t, go], k) => k === 0 ? `<button class="miga volver" data-ir="${go}">‹ Todos los casos</button>` : go ? `<button class="miga" data-ir="${go}">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('<span class="sep">›</span>')}</nav>`;
     const hechos = c => delCaso(c).filter(e => (G.ej[e.id] || {}).ok).length;
 
     function vistaInicio() {
