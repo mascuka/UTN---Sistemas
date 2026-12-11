@@ -14,7 +14,7 @@
     --line:#e7e6e2; --line2:#d9d8d3; --accent:#2d8992; --brand:#3a9fab; --accent-soft:#e4f3f5; --hover:#f1f0ec; --sel:#ebeae5;
     --ok:#3f7a55; --ok-soft:#e5efe7; --done:#f1f6f2; --done-line:#d3e4d8;
     --beige:#efeee9; --beige-t:#56544e;
-    --error:#b4493a; --mark:#f6edcf; --mark-l:#d8b75e; --mark-t:#5a4718; --nv2:#8496b3; --nv3:#cfccc4;
+    --error:#b4493a; --mark:#f6edcf; --mark-l:#d8b75e; --mark-t:#5a4718; --nv2:#8496b3; --nv3:#cfccc4; --estrella:#e0a21f;
     --rojo:#a3452d; --rojo-f:#f7e7e3; --rojo-l:#e2b0a5;
     --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
     --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -25,7 +25,7 @@
       --bg:#262624; --side:#1f1e1d; --card:#30302e; --text:#ece9e1; --text2:#cfcbc1; --muted:#a39f95;
       --line:#3d3c39; --line2:#4a4945; --accent:#5fb8c3; --brand:#5fb8c3; --accent-soft:#17393d; --hover:#343331; --sel:#3a3936;
       --ok:#8cc7a0; --ok-soft:#233328; --done:#262f29; --done-line:#34463a;
-      --error:#b4493a; --mark:#463c1e; --mark-l:#a88a3c; --mark-t:#f2dfa6; --nv2:#8fa3c4; --nv3:#55534e;
+      --error:#b4493a; --mark:#463c1e; --mark-l:#a88a3c; --mark-t:#f2dfa6; --nv2:#8fa3c4; --nv3:#55534e; --estrella:#f2c46b;
       --beige:#3a3936; --beige-t:#dcd8cf;
       --rojo:#f0a08c; --rojo-f:#46302b; --rojo-l:#8a4a3c;
     }
@@ -890,14 +890,16 @@
   .mos-c.bloq{background:var(--hover);color:var(--muted)}
   /* Las electivas, además, con el borde de líneas discontinuas (del color de su estado) y un filete del color del fondo
      entre el borde y el relleno; el relleno arranca adentro del borde (padding-box) para que los huecos dejen ver el fondo */
-  .mos-el .mos-c{border:2px dashed var(--borde-el);background-clip:padding-box;box-shadow:inset 0 0 0 2px var(--bg)}
-  .mos-el .mos-c.ok{--borde-el:var(--ok)} .mos-el .mos-c.reg{--borde-el:var(--reg)} .mos-el .mos-c.cur{--borde-el:var(--cur)}
-  .mos-el .mos-c.disp{--borde-el:color-mix(in srgb,var(--muted) 75%,transparent);box-shadow:none}
-  .mos-el .mos-c.bloq{--borde-el:color-mix(in srgb,var(--muted) 55%,transparent)}
-  .mos-el a.mos-c:hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
-  .mos-el a.mos-c.disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
-  .mos-an{position:absolute;top:5px;right:6px;font-style:normal;font-size:.6rem;line-height:1;opacity:.75}
-  .mos-an-ley{font-size:.72rem;color:var(--muted);font-weight:400}
+  /* El Seminario (.an, solo para Analista) también lleva el borde discontinuo: tampoco es obligatorio para Ingeniero/a */
+  :is(.mos-el .mos-c,.mos-c.an){border:2px dashed var(--borde-el);background-clip:padding-box;box-shadow:inset 0 0 0 2px var(--bg)}
+  :is(.mos-el .mos-c,.mos-c.an).ok{--borde-el:var(--ok)} :is(.mos-el .mos-c,.mos-c.an).reg{--borde-el:var(--reg)} :is(.mos-el .mos-c,.mos-c.an).cur{--borde-el:var(--cur)}
+  :is(.mos-el .mos-c,.mos-c.an).disp{--borde-el:color-mix(in srgb,var(--muted) 75%,transparent);box-shadow:none}
+  :is(.mos-el .mos-c,.mos-c.an).bloq{--borde-el:color-mix(in srgb,var(--muted) 55%,transparent)}
+  :is(.mos-el a.mos-c,a.mos-c.an):hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
+  :is(.mos-el a.mos-c,a.mos-c.an).disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
+  /* La ★ del Seminario: dorada y un poco más grande, para que se vea sobre cualquier color */
+  .mos-an{position:absolute;top:3px;right:5px;font-style:normal;font-size:.9rem;line-height:1;color:var(--estrella);text-shadow:0 0 2px var(--bg),0 0 1px var(--bg)}
+  .mos-an-ley{font-size:.9rem;line-height:1;color:var(--estrella);font-weight:400}
   .mos-ley .mos-c.el{background:none;border:1.5px dashed var(--muted)}
   .mos-ley{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.72rem;color:var(--muted);margin:2px 0 28px 98px}
   .mos-ley span{display:inline-flex;align-items:center;gap:7px}
@@ -6397,9 +6399,9 @@ function viewResumen(){
   const QUE = { ok: "aprobada", reg: "regular", cur: "cursando", disp: "podés cursarla", bloq: "todavía no: te faltan correlativas" };
   const cuadro = (x, el) => {
     const c = claseDe(x), v = notaDe(idDe(x)), ir = !el || MATERIAS[x.n] ? `m${x.n}` : `nivel/${x.nivel}`;
-    // El Seminario Integrador (intermedio) es solo para el título de Analista: una ★ chica en la esquina lo distingue
+    // El Seminario Integrador (intermedio) es solo para el título de Analista: la ★ dorada en la esquina y el borde discontinuo (como las electivas) lo distinguen
     const t = `${x.nombre}${el ? " (electiva)" : ""} · ${QUE[c]}${v != null ? ` con ${fmtNota(v)}` : ""}${x.intermedio ? " · Solo para el título de Analista: no cuenta para Ingeniero/a" : ""}`;
-    return `<a class="mos-c ${c}${el ? " el" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || siglaDe(x.nombre))}</b>${x.intermedio ? `<i class="mos-an" aria-hidden="true">★</i>` : ""}${v != null ? `<small>${fmtNota(v)}</small>` : ""}</a>`;
+    return `<a class="mos-c ${c}${el ? " el" : ""}${x.intermedio ? " an" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || siglaDe(x.nombre))}</b>${x.intermedio ? `<i class="mos-an" aria-hidden="true">★</i>` : ""}${v != null ? `<small>${fmtNota(v)}</small>` : ""}</a>`;
   };
   const renglon = n => {
     const ms = CARRERA.materias.filter(m => m.nivel === n && !m.recurso);
