@@ -2147,6 +2147,11 @@
   .cr-elegir{display:none;align-items:center;gap:4px;margin-top:auto;align-self:flex-start;font-size:.7rem;font-weight:600;background:var(--C);color:#fff;border-radius:6px;padding:2px 7px}
   .cr-elegir svg{width:12px;height:12px}
   .cr-b.opcion.encima .cr-elegir{display:inline-flex}
+  /* Bloques cortos (menos de una hora): comisión y horario en un solo renglón, para que no se corten */
+  .cr-b.corto{flex-direction:row;align-items:center;gap:6px;padding:2px 8px;white-space:nowrap}
+  .cr-b.corto b{flex:none} .cr-b.corto small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .cr-b.corto .cr-nom{display:none}
+  .cr-b.corto .cr-elegir{margin:0 0 0 auto;align-self:center;flex:none;padding:2px 4px;font-size:0;gap:0}   /* solo el tilde: el horario entra entero */
   .cr-b.choca{background:var(--rojo-f);box-shadow:none;border:1.5px dashed var(--rojo-l);color:var(--rojo);cursor:not-allowed}
   .cr-b.grande{padding:8px 10px;gap:2px;font-size:.8rem;align-items:center;justify-content:center;text-align:center}
   .cr-b.grande b{font-size:1.2rem;font-weight:600;letter-spacing:.03em;line-height:1.2}
@@ -11826,7 +11831,8 @@ function grillaCr(bloques, { t0, t1, px, dias, compacta }){
     for(const b of carriles(bloques.filter(b => b.d === d))){
       const y = (aMin(b.a) - t0) * px, alto = (aMin(b.z) - aMin(b.a)) * px, w = 100 / b.de;
       const accion = b.tipo === "opcion" ? ` data-cr="elegir" data-k="${b.k}" data-com="${esc(b.com)}" role="button" tabindex="0"` : b.tipo === "elegida" && !compacta ? ` data-cr="cambiar" data-k="${b.k}" role="button" tabindex="0"` : "";
-      h += `<div class="cr-b mc ${b.tipo} ${b.de > 1 ? "angosto" : ""}"${accion} style="top:${y + 1}px;height:${Math.max(alto - 3, 16)}px;left:calc(${w * b.carril}% + 3px);width:calc(${w}% - 6px);${colorMat(b.k).css}" title="${esc(b.titulo || "")}">
+      const corto = alto - 3 < 46 && !/grande/.test(b.tipo);   // menos de una hora: no entran dos renglones, va todo en uno
+      h += `<div class="cr-b mc ${b.tipo} ${b.de > 1 ? "angosto" : ""}${corto ? " corto" : ""}"${accion} style="top:${y + 1}px;height:${Math.max(alto - 3, 16)}px;left:calc(${w * b.carril}% + 3px);width:calc(${w}% - 6px);${colorMat(b.k).css}" title="${esc(b.titulo || "")}">
         <b>${esc(b.tit)}${b.marca || ""}</b>${b.nom ? `<span class="cr-nom">${esc(b.nom)}</span>` : ""}${b.sub ? `<small>${esc(b.sub)}</small>` : ""}${b.sub2 ? `<small>${esc(b.sub2)}</small>` : ""}${b.extra || ""}</div>`;
     }
     cols.push(`<div class="cr-col">${h}</div>`);
