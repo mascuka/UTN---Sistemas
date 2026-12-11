@@ -1059,6 +1059,9 @@
   .p-anio .anio-in:placeholder-shown,.p-anio .com-in:placeholder-shown{border-bottom-color:var(--line2);font-weight:400}
   .p-anio .anio-in:hover,.p-anio .com-in:hover{border-bottom-color:var(--line2)}
   .p-anio .anio-in:focus,.p-anio .com-in:focus{border-bottom-color:var(--muted)}
+  /* Las que todavía no tienen estado ni datos: los campos aparecen al pasar el mouse por la fila (en el celular, siempre) */
+  .p-anio.oculto{display:none} .pfila:hover .p-anio.oculto,.p-anio.oculto:focus-within{display:inline}
+  @media (hover:none){ .p-anio.oculto{display:inline} }
   .mt-anio{display:inline-flex;align-items:baseline;gap:5px;text-transform:none;letter-spacing:0;font-size:.8rem}
   .mt-anio .anio-in{width:4em}
   .cur-sep{margin:0 6px;color:var(--muted)}
@@ -5684,7 +5687,8 @@ try { const g = JSON.parse(leerLocal(CLAVE_ESTADOS)) || {}; estados = g.estados 
    Por parte: "201/tpi" → { proyecto, repo, postman, links: [{ nombre, url }], notas, resp: { punto: texto }, listo: { punto: true } } */
 /* El año y la comisión en que cursaste, por materia (materias: { "m11": 2024 }, comMaterias: { "m11": "1K2" }): se puede
    quedar libre en una y recursarla otro año, o cursar un año de la carrera repartido en varios. Solo se muestran en las
-   materias que tienen estado (cursando, regular o aprobada). Antes también se cargaban por año de la carrera (niveles,
+   materias que tienen estado (cursando, regular o aprobada); en la lista de cada año también se pueden cargar en las
+   demás (al pasar el mouse), por ejemplo la comisión en la que te vas a anotar, pero solo cuentan cuando la materia tiene estado. Antes también se cargaban por año de la carrera (niveles,
    comNiveles) y valían para sus materias: migrarAnios los pasa a cada materia cursada que no tenga el suyo */
 const CLAVE_ANIOS = "isi-anios";
 const aniosVacio = () => ({ niveles: {}, materias: {}, comNiveles: {}, comMaterias: {} });
@@ -6343,7 +6347,7 @@ function filaPlan(x){
   const go = !el || MATERIAS[x.n] ? ` data-go="m${x.n}"` : "";
   return `
     <div class="pfila ${el ? "elec" : ""} ${estadoDe(id) ? "e-" + estadoDe(id) : ""}"${go}>
-      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${estadoDe(id) && !x.recurso ? ` <span class="p-anio" title="El año y la comisión en que la cursaste (tocalos para cambiarlos)"><span class="cur-sep">-</span>${camposCursada(x)}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
+      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${!x.recurso ? ` <span class="p-anio${!estadoDe(id) && !anioPropio(x) && !comisionPropia(x) ? " oculto" : ""}" title="El año y la comisión en que la cursaste o vas a cursarla (tocalos para cambiarlos)"><span class="cur-sep">-</span>${camposCursada(x)}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
       <span class="c cur" data-l="Cursado">${MOD_CORTO[x.mod]}${x.cc ? ` <span class="tag" title="Se puede cursar contra cuatrimestre">CC</span>` : ""}</span>
       <span class="c hs" data-l="${el ? "Créditos" : "Horas"}">${el ? `${x.creditos} créd.` : x.horas ? `${x.horas} hs` : "—"}</span>
       <span class="c cor ${x.regular.length ? "" : "vacia"}" data-l="Regularizadas">${celdaCorr(x.regular)}</span>
