@@ -48,6 +48,9 @@
         const largo = (f.n || '').length * 5.9 + 40;
         W = Math.max(W, f.d === f.h ? X[f.d] + 30 + largo : Math.min(X[f.d], X[f.h]) + largo);
       }
+      let ux = 30;   // dónde va la nota: debajo del último mensaje
+      for (const f of filas) { if (f.t === 'm' && X[f.d] !== undefined) ux = X[f.d] + 6; if (f.t === 'nota') W = Math.max(W, ux + (f.c || '').length * 5.6 + 30); }
+      ux = 30;
       const out = [], pila = [], rects = []; let y = 80;
       for (const f of filas) {
         if (f.t === 'loop' || f.t === 'opt') { if (pila.length) pila[pila.length - 1].n++; pila.push({ f, y0: y - 6, min: Infinity, max: -Infinity, n: 0 }); y += 24; if (f.i != null) rects.push({ i: f.i, y0: y - 30, y1: y - 6 }); continue; }
@@ -56,7 +59,9 @@
           if (!p.n && op.activa) { out.push({ hueco: true, y: y + 8 }); y += 24; }   // vacío: lugar para soltar mensajes adentro
           out.push({ frag: p, y1: y + 2, fin: f.i }); y += 12; if (f.i != null) rects.push({ i: f.i, y0: y - 14, y1: y - 2 }); continue;
         }
+        if (f.t === 'nota') { out.push({ nota: f, y, x: ux }); y += 30; continue; }
         if (f.t !== 'm' || X[f.d] === undefined || X[f.h] === undefined) continue;
+        ux = X[f.d] + 6;
         const alto = f.d === f.h ? 34 : 26;
         if (pila.length) pila[pila.length - 1].n++;
         for (const p of pila) { p.min = Math.min(p.min, X[f.d], X[f.h]); p.max = Math.max(p.max, X[f.d], X[f.h] + (f.d === f.h ? 40 : 0)); }
@@ -85,6 +90,11 @@
         s.push(`<line class="linea-vida" x1="${cx}" y1="54" x2="${cx}" y2="${H - 6}"/>`);
       });
       for (const o of out) {
+        if (o.nota) {
+          const w = (o.nota.c || '').length * 5.6 + 18, x0 = o.x, y0 = o.y - 10;
+          s.push(`<g class="nota-uml"><polygon points="${x0},${y0} ${x0 + w - 8},${y0} ${x0 + w},${y0 + 8} ${x0 + w},${y0 + 20} ${x0},${y0 + 20}"/><polyline points="${x0 + w - 8},${y0} ${x0 + w - 8},${y0 + 8} ${x0 + w},${y0 + 8}"/><text x="${x0 + 7}" y="${y0 + 14}">${esc(o.nota.c || '')}</text></g>`);
+          continue;
+        }
         if (o.hueco) { s.push(`<text class="hueco" x="34" y="${o.y}">arrastrá mensajes acá adentro</text>`); continue; }
         if (o.frag) {
           const p = o.frag, izq = isFinite(p.min) ? p.min - 30 : 20, der = isFinite(p.max) ? p.max + 36 : W - 20;
@@ -164,6 +174,7 @@
       const cards = D.basico.map(b => `<section class="card basico" id="dsq-b-${b.id}"><h3>${esc(b.titulo)}</h3><p class="cuando"><b>Cuándo:</b> ${b.cuando}</p>
         ${b.filas.length || b.id === 'vidas' ? `<div class="mini">${diagrama(b.vidas, b.filas.map(f => Object.assign({}, f, { i: null })), { min: 90 })}</div>` : ''}
         <ul>${(b.notas || []).map(n => `<li>${n}</li>`).join('')}</ul>
+        ${b.fijo ? `<div class="fijo"><p><b>Siempre igual:</b> ${b.fijo[0]}</p><p><b>Cambia según el caso:</b> ${b.fijo[1]}</p></div>` : ''}
         ${b.variantes && b.variantes.length ? `<p class="variantes"><b>También se ve:</b> ${b.variantes.join(' · ')}</p>` : ''}
         ${D.ejercicios.some(e => e.parte === b.id) ? `<button class="btn chico" data-practicar="${b.id}">Practicar esto →</button>` : ''}</section>`).join('');
       return migas([['Práctica', 'inicio'], ['Lo básico']]) + `<div class="grilla">${reglas}${cards}</div>`;
