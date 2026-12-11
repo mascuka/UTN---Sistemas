@@ -10,11 +10,12 @@ Arma:
 - material/diseno-de-sistemas-de-informacion/p2/teorico/preguntas-del-teorico-resueltas.pdf
       todas las preguntas de desarrollo de los parciales y del preguntero de la cátedra, sin repetir, con respuesta.
 - material/.../p2/practico/guia-del-practico.pdf   cómo se arman las vistas, paso a paso, con monolito y con microservicios.
-- material/.../p2/parciales/2p-2023-app-figuritas-resuelto.pdf y 2p-2025-tipo-parcial-consultorio-resuelto.pdf (dsi2_parciales.py).
+- material/.../p2/parciales/2p-2023-app-figuritas-resuelto.pdf, 2p-2024-control-de-acceso-resuelto.pdf y
+  2p-2025-tipo-parcial-consultorio-resuelto.pdf (dsi2_parciales.py).
 
 Desde la raíz:
   python3 herramientas/quiz/dsi2.py          (el quiz)
-  python3 herramientas/quiz/dsi2.py --pdf    (además, los cuatro PDF; necesita Chromium y pymupdf)
+  python3 herramientas/quiz/dsi2.py --pdf    (además, los PDF; necesita Chromium y pymupdf)
 """
 import argparse, json, os, sys
 
@@ -64,6 +65,14 @@ ARQ = [
     varias('¿Con qué técnicas se valida una arquitectura?',
            ['*Escenarios: para un atributo de calidad, un estímulo y la respuesta esperada.', '*Prototipos: prueba de concepto y prueba de tecnología.', 'Pruebas unitarias del código final.', 'Encuestas de satisfacción a los usuarios.'],
            'La arquitectura no se puede ejecutar: se evalúa con escenarios y se construyen prototipos para lo riesgoso o poco conocido.', PRAC),
+    vf('«La introducción de datos redundantes mejora la disponibilidad, pero hace la seguridad más difícil» es un ejemplo de conflicto arquitectónico.', True,
+       'Cada copia es un lugar más para proteger. Compromiso: cifrar, aplicar las mismas políticas en todas las réplicas y replicar solo lo necesario.', '2º parcial 18/09/2023'),
+    varias('¿Qué deja como salida la etapa «Determinar los requerimientos arquitectónicos» de Gorton?',
+           ['*Una lista de requerimientos arquitectónicos priorizada (alta, media, baja).', '*Los conflictos entre requerimientos y los compromisos acordados.', 'El diagrama de despliegue.', 'El código de los prototipos.'],
+           'El diagrama de despliegue es una de las vistas del diseño arquitectónico (paso 2) y los prototipos son de la validación (paso 3).', '2º parcial 2024'),
+    varias('¿Por qué es un desafío validar la arquitectura?',
+           ['*Todavía no existe como código: no se puede ejecutar ni probar.', '*Los atributos de calidad son difíciles de medir y a veces están escritos en forma vaga.', '*Los productos o tecnologías elegidos pueden no cumplir lo que prometen.', 'Porque la validación la hace el cliente.'],
+           'Por eso se valida con escenarios (estímulo y respuesta esperada) y prototipos (prueba de concepto y de tecnología).', '2º parcial 2025'),
     varias('¿Por qué es importante documentar la arquitectura?',
            ['*Para que otros puedan entender y evaluar el diseño.', '*Para entenderla al retomarla después de un tiempo.', '*Para que el equipo aprenda del razonamiento detrás de las decisiones.', '*Para analizarla (performance probable, acoplamiento y cohesión).', 'Porque reemplaza a la especificación de requerimientos.'],
            'Son los cuatro motivos de la teoría. No reemplaza a los requerimientos: los toma como entrada.', PRAC),
@@ -132,6 +141,12 @@ ESTILOS = [
     una('¿Qué hace el patrón Modelo-Vista-Controlador (MVC)?',
         ['*Separa la presentación y la interacción de los datos: el modelo maneja los datos, la vista los muestra y el controlador atiende las acciones del usuario.', 'Distribuye el sistema en microservicios.', 'Coordina procesos de negocio con eventos.', 'Replica la base de datos.'],
         'Se usa en aplicaciones web y con muchas formas de ver los mismos datos. Variantes: MVP y MVVM.', PRAC),
+    varias('¿Qué diferencias hay entre la arquitectura en capas y la hexagonal?',
+           ['*En capas las dependencias van de arriba hacia abajo; en hexagonal apuntan hacia el núcleo.', '*En hexagonal la base de datos es un adaptador más; en capas es la base de la pila.', '*En hexagonal el núcleo se prueba aislado, con adaptadores falsos.', 'La hexagonal no separa la lógica de negocio de la presentación.'],
+           'Las dos separan responsabilidades y buscan bajo acoplamiento; se pueden combinar (capas adentro del hexágono).', '2º parcial 2025'),
+    una('Un componente requiere obtenerCotizacion() y el que se quiere usar ofrece getExchangeRate(), con los mismos parámetros. ¿Qué incompatibilidad hay?',
+        ['*De operación: los nombres de las operaciones son distintos.', 'De parámetros.', 'Operación incompleta.', 'Ninguna: se conectan directo.'],
+        'Se resuelve con un adaptador. De parámetros: mismo nombre y distintos tipos o cantidad. Incompleta: la interfaz provista es un subconjunto de la requerida.', 'Parciales del programa anterior'),
     varias('¿Qué es cierto de SOA (arquitectura orientada a servicios)?',
            ['*La funcionalidad se organiza en servicios que se exponen para que otras aplicaciones los usen.', '*Los servicios interactúan por interfaces definidas formalmente, con estándares abiertos (web services).', '*Un service bus (ESB) puede orquestar y componer servicios.', 'Es ideal para procesar grandes volúmenes de datos con la mejor performance.'],
            'Ventajas: bajo acoplamiento, reutilización, interoperabilidad. Desventajas: performance y volumetría, gobierno de los servicios y más puntos de falla.', PRAC),
@@ -183,6 +198,9 @@ MICRO = [
     varias('¿Qué hace el patrón API Gateway?',
            ['*Es el único punto de entrada para los clientes.', '*Rutea cada pedido al microservicio que corresponde y oculta su ubicación.', '*Puede componer respuestas de varios servicios, autenticar y transformar protocolos.', 'Guarda los datos de todos los servicios.'],
            'Desventajas: es un componente más para desarrollar y administrar, y puede ser un cuello de botella o un punto único de falla.', PRAC),
+    varias('¿Qué desventajas tiene el API Gateway?',
+           ['*Es otro componente para desarrollar, desplegar y operar.', '*Si no se replica puede ser un punto único de falla o un cuello de botella.', '*Agrega un salto de red (latencia).', 'Obliga a los clientes a conocer la ubicación de cada servicio.'],
+           'Lo último es justamente el problema que resuelve: el gateway oculta la ubicación de los servicios.', '2º parcial 2025'),
     una('¿Qué es Backends for Frontends (BFF)?',
         ['*Una variante del API Gateway: un gateway separado para cada tipo de cliente (web, mobile, externos).', 'Un patrón de base de datos.', 'Un microservicio por pantalla.', 'Un servidor de archivos estáticos.'],
         'Cada frontend tiene un backend a su medida. En App Reclamos la cátedra usa WebAPIGateway, MobileAPIGateway y PublicAPIGateway.', PRAC),
@@ -215,6 +233,9 @@ PRACT = [
     una('Si el enunciado dice «la base de datos de pacientes se espejará en la nube para asegurar alta disponibilidad», ¿en qué vista se resuelve sobre todo?',
         ['*En la de despliegue: dos nodos de base de datos, uno espejo del otro.', 'Solo en la de funcionalidad.', 'En el diagrama de secuencia.', 'No se modela.'],
         'Los RNF de infraestructura (nube, espejado, servidores) se ven en el despliegue.', PRAC),
+    una('En el enunciado de control de acceso (2024), tres RNF piden componentes para hablar con los lectores RFID, los de huella y los controladores de puertas. ¿Qué patrón indican?',
+        ['*Broker: un intermediario con un proxy por tipo de dispositivo.', 'Peer-to-peer.', 'Maestro-esclavo.', 'Repositorio.'],
+        'El broker traduce el protocolo de cada dispositivo y la lógica no conoce el hardware: se suma otro lector sin tocarla.', '2º parcial 14/09/2024'),
     vf('Un sistema externo que aparece como actor secundario en la vista de funcionalidad (por ejemplo, Mercado Pago) suele tener un componente de interfaz o un servicio de integración en la vista de diseño y su propio nodo en la de despliegue.', True,
        'Es el hilo que une las tres vistas: actor secundario → componente de interfaz → nodo externo.', PRAC),
 ]
@@ -224,15 +245,85 @@ def armar_quiz():
     S = lambda t, d, ps: dict(titulo=t, descripcion=d, preguntas=ps)
     secs = [S('Arquitectura y proceso de diseño', 'Qué es la arquitectura, el arquitecto, RNF y requerimientos significativos, Gorton, validación, documentación, ISO 25000', ARQ),
             S('Vistas arquitectónicas', '4+1, vistas del PUD, qué diagrama va en cada vista, notación de componentes y despliegue', VISTAS),
-            S('Estilos y patrones arquitectónicos', 'Capas, partición, hexagonal, cliente-servidor, maestro-esclavo, P2P, MVC, SOA, EDA y sistemas distribuidos', ESTILOS),
+            S('Estilos y patrones arquitectónicos', 'Capas, partición, hexagonal, cliente-servidor, maestro-esclavo, P2P, MVC, SOA, EDA, sistemas distribuidos e incompatibilidades entre componentes', ESTILOS),
             S('Monolito y microservicios', 'Características, ventajas, cuándo usarlos, subdominios, API Gateway, BFF, base por servicio, despliegue y REST', MICRO),
             S('El práctico: vistas de un caso', 'Qué casos de uso elegir, cómo se cruzan las vistas y qué va en cada una', PRACT)]
     return dict(titulo='DSI · 2º parcial', descripcion='Teoría del 2º parcial (diseño de arquitecturas) en el formato de opción múltiple de 2026: una o varias correctas; si marcás una incorrecta, la pregunta vale 0.', secciones=secs)
 
 
 # ───────────────────────── Preguntero del teórico ─────────────────────────
+R_CONTEXTO = ('<p>Muestra el lugar del <b>diseño de la arquitectura de software</b> en el desarrollo: es el puente entre los requerimientos y la construcción, y se hace en ida y vuelta con las demás actividades (no es una cascada).</p><ul>'
+              '<li><b>Desde el análisis</b> (de dominio, de requerimientos y de riesgos) llegan los requerimientos funcionales y de calidad. Si al diseñar algo no es factible o hay conflictos, la arquitectura devuelve <b>pedidos de modificación de requerimientos</b>.</li>'
+              '<li><b>Con el diseño de la arquitectura de hardware</b> se negocia: el hardware disponible (servidores, red, dispositivos) condiciona al software, y el software puede pedir <b>modificaciones</b> (más servidores, redundancia, otra red).</li>'
+              '<li><b>Hacia el diseño detallado, la codificación, la integración y el testing</b> baja la arquitectura de software, que funciona como <b>restricción</b>: los desarrolladores la tienen que respetar. Lo que se descubre al construir vuelve y puede obligar a ajustarla.</li></ul>'
+              '<p>Resume dos ideas de la unidad: la arquitectura es el enlace entre la ingeniería de requerimientos y el diseño, y el proceso es iterativo.</p>')
+
+R_DISENO_ARQ = ('<p><b>Diseño:</b> transformar los requerimientos (el <i>qué</i>, que dejó el análisis) en una solución concreta (el <i>cómo</i>), teniendo en cuenta los RNF y las restricciones del entorno de implementación. Produce el modelo de diseño: subsistemas, interfaces, clases de diseño, datos e interfaz de usuario.</p>'
+                '<p><b>Diseño arquitectónico:</b> la primera etapa del diseño y la de más alto nivel. Decide la estructura global: estilos y patrones, subsistemas y componentes con sus interfaces, y cómo se reparten en el hardware, a partir de los requerimientos significativos. Es la asignación de los requerimientos esenciales a una tecnología y el enlace entre la ingeniería de requerimientos y el diseño.</p>'
+                '<p><b>Relación:</b> el diseño arquitectónico enmarca y restringe al diseño detallado, que se hace adentro de cada componente respetando sus interfaces (clases, algoritmos, datos, pantallas). Es iterativo: si el detallado encuentra un problema (performance, una interfaz que no alcanza), se vuelve a la arquitectura.</p>')
+
+R_WORKFLOW = ('<p><b>Propósito del workflow de diseño</b> (PUD): adquirir una comprensión profunda de los RNF y las restricciones (lenguajes, reutilización de componentes, sistema operativo, distribución, concurrencia, base de datos, interfaz, transacciones); '
+              'crear una entrada adecuada para la implementación (subsistemas, interfaces y clases); descomponer el trabajo en partes manejables por distintos equipos; capturar temprano las interfaces entre subsistemas; '
+              'razonar sobre el diseño con una notación común; y crear una abstracción sin costuras de la implementación (que la implementación sea un refinamiento directo del diseño).</p>'
+              '<p><b>Rol en el ciclo iterativo e incremental:</b> es el foco al final de la elaboración y al comienzo de la construcción. En elaboración se diseña la arquitectura (la línea base) con los casos de uso significativos; en construcción se diseña el resto, iteración por iteración: cada iteración diseña los casos de uso que le tocan y suma un incremento.</p>'
+              '<table><tr><th>Análisis</th><th>Diseño</th></tr>'
+              '<tr><td>Modelo conceptual: abstracción que evita la implementación</td><td>Modelo físico: plano de la implementación</td></tr>'
+              '<tr><td>Genérico (independiente del diseño)</td><td>Específico para una implementación</td></tr>'
+              '<tr><td>Tres estereotipos de clases: entidad, control e interfaz</td><td>Tantos estereotipos como permita el lenguaje</td></tr>'
+              '<tr><td>Menos formal y más barato (1 a 5 respecto del diseño)</td><td>Más formal y más caro</td></tr>'
+              '<tr><td>Pocas capas; poco foco en la secuencia</td><td>Muchas capas; mucho foco en la secuencia</td></tr>'
+              '<tr><td>Esboza el diseño; puede no mantenerse todo el ciclo de vida</td><td>Manifiesta el diseño; se mantiene todo el ciclo de vida</td></tr>'
+              '<tr><td>Define una estructura que es la entrada esencial del diseño</td><td>Da forma al sistema preservando esa estructura</td></tr></table>')
+
+R_MODELOS = ('<p>El workflow de diseño deja dos modelos y la descripción de la arquitectura:</p>'
+             '<table><tr><th>Modelo</th><th>Cómo está conformado</th><th>Diagramas UML</th></tr>'
+             '<tr><td>Modelo de diseño</td><td>Un sistema de diseño (el subsistema de más arriba) que contiene <b>subsistemas de diseño</b> con sus <b>interfaces</b>; adentro, <b>clases de diseño</b> (con atributos, operaciones y relaciones en la sintaxis del lenguaje) '
+             'y las <b>realizaciones de casos de uso-diseño</b>, que muestran cómo colaboran las clases para cada caso de uso.</td>'
+             '<td>Paquetes y componentes (subsistemas e interfaces); clases; secuencia y comunicación (realizaciones); máquina de estados (clases con estados); actividad.</td></tr>'
+             '<tr><td>Modelo de despliegue</td><td><b>Nodos</b> (procesadores o dispositivos), sus <b>conexiones</b> (protocolos) y qué componentes corren en cada uno.</td><td>Despliegue.</td></tr>'
+             '<tr><td>Descripción de la arquitectura</td><td>Las <b>vistas</b> de los dos modelos con solo los elementos arquitectónicamente significativos.</td><td>Los mismos, filtrados.</td></tr></table>')
+
+R_LAYERED = ('<p><b>Layered: ventajas</b> — cambios acotados a una capa, capas reemplazables y reutilizables, fácil de entender y de repartir entre equipos, seguridad por niveles. '
+             '<b>Desventajas</b> — performance (cada pedido atraviesa todas las capas), cuesta separar limpio las responsabilidades, tentación de saltear capas y un cambio en la base puede subir hasta la presentación. '
+             'La hexagonal, con sus ventajas y desventajas, está en la pregunta anterior.</p>')
+
+R_INTEGRACION = ('<ul><li><b>Una fuente de verdad por dato:</b> cada dato tiene un sistema dueño y los demás lo consultan por su API en vez de copiarlo (datos maestros, identificadores únicos compartidos).</li>'
+                 '<li><b>Exponer la funcionalidad como servicios</b> con interfaces y contratos bien definidos y estándares abiertos (REST/JSON, SOA), documentados y versionados.</li>'
+                 '<li><b>Un intermediario de integración</b> (broker o bus de servicios) que transforme formatos y rutee entre sistemas heterogéneos, en vez de conexiones punto a punto entre todos.</li>'
+                 '<li><b>Eventos y mensajería</b> (publish and subscribe, colas) para que un cambio en un sistema llegue a los demás sin acoplarlos ni hacerlos esperar.</li>'
+                 '<li><b>Adaptadores</b> (estilo hexagonal) para cada sistema externo y un <b>API Gateway</b> como entrada única, así un cambio en otro sistema no toca el núcleo.</li>'
+                 '<li><b>Seguridad centralizada</b> (inicio de sesión único, OAuth) y monitoreo de las integraciones.</li></ul>'
+                 '<p><b>Ejemplo:</b> en un hospital, turnos, historia clínica y facturación usan el mismo padrón de pacientes: el servicio de pacientes es el dueño y publica un evento cuando un paciente cambia; los demás se actualizan solos.</p>')
+
+R_MICRO_RNF = ('<ul><li><b>Escalabilidad:</b> cada servicio escala solo, según su carga.</li><li><b>Disponibilidad y resiliencia:</b> las fallas quedan aisladas en un servicio; el resto sigue funcionando.</li>'
+               '<li><b>Mantenibilidad y modificabilidad:</b> servicios chicos, con una sola responsabilidad, que se cambian y despliegan por separado.</li><li><b>Testeabilidad:</b> cada servicio se prueba solo.</li>'
+               '<li><b>Despliegue continuo y agilidad:</b> equipos independientes y releases frecuentes.</li><li><b>Heterogeneidad tecnológica:</b> cada servicio elige su lenguaje y su base.</li></ul>'
+               '<p><b>Complica:</b> el desempeño (llamadas por red), la consistencia de los datos (consistencia eventual), la seguridad (más puntos expuestos) y la operación (monitorear y desplegar muchos servicios).</p>')
+
+R_INCOMPAT = ('<p>Al armar un sistema con componentes existentes, la interfaz que un componente <b>requiere</b> casi nunca coincide exacto con la que otro <b>provee</b>. Hay tres casos:</p>'
+              '<table><tr><th>Tipo</th><th>Qué pasa</th><th>Ejemplo</th></tr>'
+              '<tr><td>De parámetros</td><td>Las operaciones tienen el mismo nombre, pero distinto tipo o cantidad de parámetros.</td><td>Se requiere <i>enviarMail(destino, asunto, cuerpo)</i> y el componente ofrece <i>enviarMail(mensaje)</i>, con un objeto Mensaje.</td></tr>'
+              '<tr><td>De operación</td><td>Los nombres de las operaciones de la interfaz requerida y de la provista son distintos.</td><td>Se requiere <i>obtenerCotizacion(moneda)</i> y el componente ofrece <i>getExchangeRate(currency)</i>.</td></tr>'
+              '<tr><td>Operación incompleta</td><td>La interfaz provista es un subconjunto de la requerida (o al revés).</td><td>Se requieren <i>pagar()</i>, <i>reembolsar()</i> y <i>consultarEstado()</i>, y el componente de pagos solo ofrece <i>pagar()</i> y <i>consultarEstado()</i>.</td></tr></table>'
+              '<p>Se resuelven con un <b>adaptador</b>: código extra («glue code») que traduce una interfaz en la otra (arma el objeto Mensaje, renombra la llamada o implementa lo que falta).</p>')
+
+R_COMPOSICION = ('<p>Componer es integrar componentes entre sí y con código nuevo para armar un componente o un sistema. Las tres formas (son las tres figuras del parcial):</p>'
+                 '<ul><li><b>Secuencial</b> (A, código extra, B): el componente nuevo llama a A y después a B, usando sus interfaces provistas en secuencia; el código extra toma la salida de A, la adapta y se la pasa a B. '
+                 '<i>Cuándo:</i> para encadenar servicios que no se conocen entre sí; por ejemplo, validar un pedido con un componente y calcular el envío con otro para «confirmar compra».</li>'
+                 '<li><b>Jerárquica</b> (A sobre B): un componente llama directamente a los servicios del otro: la interfaz requerida de A se conecta con la provista de B. Si coinciden, no hace falta código extra; si no, un adaptador. '
+                 '<i>Cuándo:</i> cuando un componente necesita lo que otro ofrece; por ejemplo, facturación que usa un componente de cálculo de impuestos.</li>'
+                 '<li><b>Aditiva</b> (A y B adentro de un componente nuevo, con código extra): se juntan las interfaces de dos o más componentes para crear uno nuevo, cuya interfaz combina las de A y B; A y B no dependen entre sí. '
+                 '<i>Cuándo:</i> para ofrecer en un solo componente funciones que vienen de varios; por ejemplo, «gestión de clientes» que suma un componente de datos personales y otro de cuentas corrientes.</li></ul>'
+                 '<p>Al componer pueden aparecer incompatibilidades de interfaz (pregunta anterior) y hay que elegir entre funcionalidad, rendimiento y facilidad de cambio.</p>')
+
+
 F23, F23B, PA, PB, PC, PREG = ('2º parcial 16/09/2023', 'Otra comisión, 2023', 'Otro parcial (A)', 'Otro parcial (B)', 'Otro parcial (C)', 'Preguntero de la cátedra')
 PRACTICAR = 'No salió en los parciales que tenemos: es el centro del práctico desde 2025'
+K1_23, K6, K3 = '2º parcial 18/09/2023 (3K1)', '3K6, 2023', '3K3'
+K5A, K5B = '3K5 (tema A)', '3K5 (tema B)'
+K7A, K7B = '2º parcial 09/09/2024 (3K7, tema A)', '2º parcial 2024 (3K7, tema B)'
+P25A, P25B, P25C = '2º parcial 2025 (tema A)', '2º parcial 2025 (tema B)', '2º parcial 2025 (otra comisión)'
+VIEJO = 'Parciales del programa anterior (20 puntos cada pregunta)'
 
 
 def fig_capas():
@@ -248,11 +339,28 @@ def fig_capas():
     return componentes(E, 460, 300, C, I)
 
 
+def fig_contexto():
+    """El gráfico del 2º parcial 2025 (otra comisión): dónde está el diseño de la arquitectura de software."""
+    caja = lambda x, y, w, h, t: (f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='7' fill='#e2e8f0' stroke='#475569'/>"
+                                  + ''.join(f"<text x='{x + w / 2}' y='{y + h / 2 - 6 * (len(t) - 1) + 12 * i + 4}' font-size='10' text-anchor='middle' font-weight='700' fill='#0f172a'>{l}</text>" for i, l in enumerate(t)))
+    fl = lambda x1, y1, x2, y2: f"<line x1='{x1}' y1='{y1}' x2='{x2}' y2='{y2}' stroke='#334155' stroke-width='1.3' marker-end='url(#pf)'/>"
+    et = lambda x, y, t, a='middle': f"<text x='{x}' y='{y}' font-size='9' text-anchor='{a}' fill='#1e3a8a'>{t}</text>"
+    return ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 645 250' font-family='DejaVu Sans, Arial, sans-serif'>"
+            "<defs><marker id='pf' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#334155'/></marker></defs>"
+            + caja(5, 20, 165, 62, ['Análisis de dominio,', 'de requerimientos', 'y de riesgos']) + caja(240, 25, 165, 52, ['Diseño de la', 'arquitectura de software'])
+            + caja(475, 25, 165, 52, ['Diseño de la', 'arquitectura de hardware']) + caja(240, 180, 165, 62, ['Diseño detallado,', 'codificación,', 'integración y testing'])
+            + fl(170, 38, 238, 38) + et(204, 32, 'Req., calidad') + fl(240, 66, 172, 66) + et(204, 80, 'Modif. req.')
+            + fl(475, 38, 407, 38) + et(441, 32, 'Arq. hard') + fl(405, 66, 473, 66) + et(441, 80, 'Modif.')
+            + fl(300, 77, 300, 178) + et(294, 132, 'Arq. software', 'end') + fl(345, 180, 345, 79) + et(351, 132, 'Restricción', 'start')
+            + '</svg>')
+
+
 def preguntero():
     fig = lambda svg, w='100%': f"<div class='svg' style='width:{w};margin:5pt auto'>{svg}</div>"
     T1, T2, T3, T4 = 'Arquitectura y proceso de diseño', 'Vistas arquitectónicas', 'Estilos y patrones arquitectónicos', 'Monolito y microservicios'
+    T5 = 'Diseño con componentes'
     Q = [
-        (T1, 'Defina qué es la arquitectura de software. ¿Para qué se necesita, por qué es importante diseñarla y qué hay que tener en cuenta al hacerlo?', f'{PC} · {PREG}',
+        (T1, 'Defina qué es la arquitectura de software. ¿Para qué se necesita, por qué es importante diseñarla y qué hay que tener en cuenta al hacerlo?', f'{PC} · {K1_23} · {PREG}',
          '<p>La arquitectura de software <b>captura la estructura del sistema en términos de componentes y de cómo interactúan</b>, define reglas de diseño que afectan a todo el sistema y considera cómo puede cambiar. '
          'Es un <b>conjunto de decisiones</b> que se toman para cumplir los requerimientos funcionales y no funcionales, y se muestra con <b>vistas</b> según el interés de cada involucrado.</p>'
          '<p><b>Para qué:</b> es la base sobre la que se monta el producto, así que tiene que ser robusta. Permite comunicar el sistema a los involucrados, analizar antes de construir si va a cumplir las cualidades pedidas, planificar y repartir el trabajo por componentes y reutilizar a gran escala.</p>'
@@ -270,24 +378,32 @@ def preguntero():
          '<li><b>RF significativo:</b> «los pacientes reservan turnos desde la web y desde una app mobile». Obliga a tener dos clientes y una lógica común en un servidor (cliente-servidor de N capas o una API compartida).</li>'
          '<li><b>RNF significativo:</b> «el sistema tiene que seguir funcionando aunque se caiga un servidor». Pide componentes redundantes y la base espejada.</li>'
          '<li><b>No significativo:</b> «los botones son celestes»: se resuelve en la presentación sin tocar la estructura.</li></ul>'),
-        (T1, '¿Cuáles son las actividades del proceso de diseño de la arquitectura de software que propone Ian Gorton? Explique (o grafique) en qué consiste cada una.', f'{F23} (obligatoria) · {F23B} · {PB} · {PC} · {PREG}',
+        (T1, '¿Cuáles son las actividades del proceso de diseño de la arquitectura de software que propone Ian Gorton? Explique (o grafique) en qué consiste cada una.', f'{F23} (obligatoria) · {F23B} · {K1_23} · {K3} · {K6} · {PB} · {PC} · {PREG} · {VIEJO}',
          P.R_GORTON + '<p><b>Gráfico:</b> Determinar requerimientos arquitectónicos → Diseño arquitectónico → Validación, con flechas de vuelta de la validación a los dos pasos anteriores.</p>'),
-        (T1, 'Describa el proceso de diseño arquitectónico y explique sus salidas.', f'{PA} · {PREG}',
-         '<p>Es el paso 2 de Gorton: <b>elegir el framework de arquitectura</b> (los patrones que satisfacen los requerimientos) y <b>distribuir los componentes</b> (componentes principales, interfaces que soportan, responsabilidades, dependencias y particiones a distribuir en servidores).</p>'
-         '<p><b>Salidas:</b> un <b>modelo arquitectónico</b> que describe cómo se organiza el sistema como un conjunto de componentes comunicados, documentado con <b>vistas</b>. Concretamente deja decididos: la distribución geográfica de los requerimientos de cómputo; el hardware de clientes y servidores; la configuración y cantidad de niveles de hardware; los mecanismos y lenguajes de comunicación de la red; el sistema operativo; el paradigma de desarrollo; los lenguajes de front end y de back end; el sistema de gestión de base de datos; dónde corren los procesos; dónde están los datos físicos y cómo se sincronizan si están distribuidos.</p>'),
-        (T1, '¿Por qué es importante documentar la arquitectura? ¿Cómo se documenta la arquitectura elegida?', f'{F23B} · {PB} · {PC} · {PREG}',
-         '<p>El documento de arquitectura reúne las <b>decisiones</b> tomadas, siempre con el contexto en que se tomaron, y las muestra con vistas. Es importante porque:</p>'
+        (T1, 'Describa (o grafique) el proceso de diseño arquitectónico, detallando las salidas de cada etapa, y aplíquelo a un ejemplo concreto. Variante: explique solo la actividad «Determinar los requerimientos arquitectónicos», sus salidas y un ejemplo.',
+         f'{PA} · {K5A} · {K5B} · {K6} · {K7B} · {PREG}',
+         P.R_GORTON_SALIDAS +
+         '<p><b>Lo que deja decidido el diseño arquitectónico (paso 2)</b>, en concreto: la distribución geográfica de los requerimientos de cómputo; el hardware de clientes y servidores; la configuración y cantidad de niveles de hardware; los mecanismos y lenguajes de comunicación de la red; el sistema operativo; el paradigma de desarrollo; los lenguajes de front end y de back end; el sistema de gestión de base de datos; dónde corren los procesos; dónde están los datos físicos y cómo se sincronizan si están distribuidos.</p>'),
+        (T1, '¿Por qué es importante diseñar y documentar la arquitectura? ¿Cómo se documenta? Detalle al menos cinco aspectos que hay que documentar.', f'{F23B} · {P25B} · {PB} · {PC} · {PREG} · {VIEJO}',
+         '<p><b>Diseñarla</b> importa porque son las decisiones más tempranas y más caras de cambiar, y de ellas dependen las cualidades del sistema (ver la primera pregunta). El documento de arquitectura reúne las <b>decisiones</b> tomadas, siempre con el contexto en que se tomaron, y las muestra con vistas. Es importante porque:</p>'
          '<ol><li>otros pueden entender y evaluar el diseño (sobre todo el resto del equipo);</li><li>se puede entender cuando se lo retoma después de un tiempo;</li>'
          '<li>el equipo y la organización aprenden del razonamiento detrás del diseño;</li><li>permite analizarlo: performance probable, métricas como acoplamiento y cohesión.</li></ol>'
          '<p>También sirve para comunicar entre involucrados, comparar arquitecturas, planificar el desarrollo, expresar lo que no debe cambiar y verificar que la implementación la respete.</p>'
          '<p><b>Plantilla:</b> 1. nombre del producto; 2. contexto del proyecto; 3. requisitos de arquitectura (objetivos clave, casos de uso de la arquitectura, requisitos de los interesados, restricciones, RNF, riesgos); '
          '4. solución (patrones relevantes, resumen de la arquitectura, vistas estructurales y de comportamiento, problemas de implementación); 5. análisis de la arquitectura (escenarios y riesgos: la validación).</p>'),
-        (T1, 'En el contexto del ciclo de vida del PUD, ¿cuándo se diseña la arquitectura?', f'{F23B} · {PREG}',
+        (T1, 'En el contexto del ciclo de vida del PUD, ¿cuándo se diseña la arquitectura?', f'{F23B} · {K1_23} · {PREG} · {VIEJO}',
          '<p>El PUD está <b>centrado en la arquitectura</b>. En <b>inicio</b> se esboza una arquitectura candidata (con los casos de uso más críticos) para ver que el proyecto es factible. '
          'En <b>elaboración</b> se diseña, implementa y valida la <b>línea base de la arquitectura</b> con los casos de uso arquitectónicamente significativos: es el objetivo principal de la fase. '
          'En <b>construcción</b> se completa el sistema sobre esa arquitectura, que ya casi no cambia, y en <b>transición</b> solo se ajusta. El workflow de diseño tiene su pico al final de elaboración y al comienzo de construcción.</p>'
          '<p>La hace el <b>arquitecto</b> en la actividad «diseño de la arquitectura» (nodos y configuraciones de red, subsistemas e interfaces, clases significativas y mecanismos genéricos), y queda en la descripción de la arquitectura (vistas de los modelos).</p>'),
-        (T2, 'Explique por qué se utilizan vistas para modelar la arquitectura, qué vistas se utilizan y qué diagramas de UML se emplean en cada una.', f'{PA} · {PB} · {PC} · {PREG}',
+        (T1, 'Explique qué aspectos del sistema de información (del software) se diseñan. Dé una definición aplicable al proceso de diseño y ejemplifique.', f'{K7A} · {VIEJO}', P.R_ASPECTOS),
+        (T1, 'Explique qué es un conflicto arquitectónico y qué significan estos dos, con un ejemplo y una solución: «utilizar componentes de granularidad gruesa (alta) mejora la performance pero reduce la mantenibilidad»; «la introducción de datos redundantes mejora la disponibilidad pero hace la seguridad más difícil».', f'{K1_23} · {K6} · {VIEJO}', P.R_CONFLICTOS),
+        (T1, 'Describa la actividad de validación dentro del proceso de diseño arquitectónico. Explique por qué es un desafío validar la arquitectura en esta etapa y detalle las dos técnicas principales, con un ejemplo de escenarios.', P25A, P.R_VALIDACION),
+        (T1, 'Explique detalladamente lo que representa el siguiente gráfico (análisis, diseño de la arquitectura de software y de hardware, diseño detallado).', P25C,
+         fig(fig_contexto(), '74%') + R_CONTEXTO),
+        (T1, 'Explique qué es el diseño y qué es el diseño arquitectónico, y la relación entre estas actividades.', VIEJO, R_DISENO_ARQ),
+        (T1, '¿Cuál es el propósito del workflow de diseño? Explique qué rol tiene el diseño en el ciclo de vida iterativo e incremental del PUD y las diferencias con el workflow de análisis.', VIEJO, R_WORKFLOW),
+        (T2, 'Explique por qué se utilizan vistas para modelar la arquitectura, qué vistas se utilizan y qué diagramas de UML se emplean en cada una.', f'{PA} · {PB} · {PC} · {K6} · {PREG}',
          '<p>Una arquitectura es demasiado compleja para mostrarla en un solo diagrama y a cada involucrado le interesa una parte. Una <b>vista</b> es la proyección de los modelos para un involucrado y sus intereses: muestra lo que necesita y oculta lo demás. Juntas, relacionadas por los casos de uso, describen la arquitectura completa.</p>'
          '<table><tr><th>Vista</th><th>Qué muestra</th><th>Diagramas UML</th></tr>'
          '<tr><td>Casos de uso (funcionalidad)</td><td>El comportamiento visto por usuarios, analistas y testers; une a las otras con los CU arquitectónicamente significativos.</td><td>Casos de uso (y actividad o secuencia para describirlos)</td></tr>'
@@ -296,7 +412,7 @@ def preguntero():
          '<tr><td>Implementación</td><td>Componentes y archivos con los que se arma el sistema físico; organización en módulos.</td><td>Componentes (y artefactos)</td></tr>'
          '<tr><td>Despliegue</td><td>Los nodos de la topología de hardware y qué corre en cada uno.</td><td>Despliegue</td></tr></table>'
          '<p>En el práctico se piden tres: <b>funcionalidad</b> (casos de uso), <b>diseño</b> (componentes) y <b>despliegue</b>.</p>'),
-        (T2, '¿Qué es el modelo de vistas arquitectónicas «4+1»? Explique cada vista.', PREG,
+        (T2, '¿Qué es el modelo de vistas arquitectónicas «4+1»? Explique cada vista y qué diagramas UML se usan.', f'{PREG} · {VIEJO}',
          '<p>Es la propuesta de Kruchten: cuatro vistas para distintos involucrados más una que las une.</p><ul>'
          '<li><b>Lógica:</b> la funcionalidad que el sistema da a los usuarios finales (clases, objetos, relaciones).</li>'
          '<li><b>De procesos:</b> concurrencia, distribución, desempeño y escalabilidad (para integradores).</li>'
@@ -304,21 +420,23 @@ def preguntero():
          '<li><b>Física o de despliegue:</b> la topología de hardware y dónde se ejecuta cada componente (para ingenieros de sistemas).</li>'
          '<li><b>+1, escenarios (casos de uso):</b> los casos de uso significativos que recorren y validan las otras cuatro.</li></ul>'
          '<p>El PUD las llama vista de casos de uso, de diseño, de procesos, de implementación y de despliegue (tabla de la pregunta anterior).</p>'),
-        (T2, 'Explique cómo impacta en la vista arquitectónica de diseño la decisión de aplicar estilos arquitectónicos. Desarrolle un caso propio con un diagrama de componentes con al menos un estilo de su elección.', F23B,
+        (T2, 'Explique cómo impacta en la vista arquitectónica de diseño la decisión de aplicar estilos arquitectónicos. Desarrolle un caso propio con un diagrama de componentes con al menos un estilo de su elección.', f'{F23B} · {K3} · {K5A}',
          '<p>El estilo decide <b>cómo se agrupan los componentes y por dónde se pueden comunicar</b>, así que se ve directamente en el diagrama de componentes: con <b>capas</b>, los componentes se agrupan por capa y cada capa usa solo las interfaces de la de abajo; '
          'con <b>cliente-servidor</b>, aparecen subsistemas cliente que dependen de interfaces de un servidor; con <b>publish and subscribe</b>, un componente publicador, un tópico y suscriptores; con <b>microservicios</b>, gateways y servicios independientes con su base. '
          'Además condiciona el despliegue (qué capa va en qué nivel).</p>'
          '<p><b>Caso propio: préstamos de una biblioteca, en capas.</b> La pantalla de préstamos solo conoce la interfaz <i>IPrestamo</i>; la lógica solo conoce <i>IMaterializar</i> de la persistencia; la base queda escondida detrás. Cambiar la base o la pantalla no afecta a las otras capas.</p>' + fig(fig_capas(), '62%')),
-        (T3, 'Dado el estilo arquitectónico cliente-servidor (C/S): a) describa sus características; b) mencione sus variantes, destacando las diferencias entre cada una.', F23, P.R_CS),
-        (T3, 'Dado el estilo arquitectura orientada a eventos (EDA): a) describa sus características; b) mencione sus variantes, destacando las diferencias.', PA,
+        (T2, 'Describa cómo están conformados los modelos resultantes del workflow de diseño y asócielos con los diagramas de UML que se pueden usar para construirlos.', VIEJO, R_MODELOS),
+        (T3, 'Dado el estilo arquitectónico cliente-servidor (C/S): a) describa sus características; b) mencione sus variantes, destacando las diferencias entre cada una. Variante: indique ventajas y desventajas y dé un ejemplo.', f'{F23} · {K7A} · {K6}', P.R_CS + P.R_CS_MAS),
+        (T3, 'Dado el estilo arquitectura orientada a eventos (EDA): a) describa sus características (al menos tres ventajas y tres desventajas); b) mencione sus variantes, destacando las diferencias, y ejemplifique.', f'{PA} · {K1_23} · {K6} · {P25A}',
          '<p><b>a)</b> Es una arquitectura <b>asíncrona y distribuida</b>, pensada para aplicaciones muy escalables. Un evento es un cambio de estado significativo. Los componentes están distribuidos y <b>solo reaccionan a eventos</b>; el productor y los consumidores están totalmente desacoplados (el productor ni sabe si hay consumidores). '
          'Usa mensajería asíncrona (colas y tópicos) con un intermediario (middleware orientado a mensajes o bus de servicios). Completar una operación de negocio suele involucrar a varios componentes que hacen una parte. Se usa mucho con SOA y microservicios. '
-         '<b>Ventajas:</b> escalabilidad, desacoplamiento, agilidad. <b>Desventajas:</b> difícil de probar y de seguir, transacciones complejas.</p>'
+         '<b>Ventajas:</b> escalabilidad (se suman consumidores sin tocar al productor), desacoplamiento, agilidad para agregar funciones, reacción en tiempo real y tolerancia a fallas (si un consumidor se cae, los eventos esperan en la cola). '
+         '<b>Desventajas:</b> difícil de probar y de seguir el flujo, consistencia eventual y transacciones complejas, depende de una mensajería robusta (el intermediario puede ser cuello de botella) y hay que manejar eventos duplicados o fuera de orden.</p>'
          '<table><tr><th>Variante</th><th>Cómo funciona y diferencia</th></tr>'
-         '<tr><td>Publish and subscribe</td><td>Los publicadores mandan eventos a un canal o tópico sin saber quién los recibe; los suscriptores se anotan a los que les interesan. Muchos a muchos, máximo desacoplamiento; necesita una mensajería robusta.</td></tr>'
-         '<tr><td>Broker</td><td>Un intermediario central (hub and spoke) recibe los mensajes, los transforma entre formatos y los rutea a los destinatarios. Facilita integrar sistemas heterogéneos, pero es un punto único de falla o cuello de botella si no se escala.</td></tr>'
-         '<tr><td>Messaging</td><td>Los mensajes van por colas punto a punto: el emisor deja el mensaje y el receptor lo toma cuando puede. Desacopla en el tiempo y garantiza la entrega.</td></tr>'
-         '<tr><td>Process coordinator</td><td>Un coordinador conoce los pasos de un proceso de negocio y llama a cada servicio en orden, manejando errores. Útil para procesos de varios pasos; agrega dependencia del coordinador.</td></tr></table>'),
+         '<tr><td>Publish and subscribe</td><td>Los publicadores mandan eventos a un canal o tópico sin saber quién los recibe; los suscriptores se anotan a los que les interesan. Muchos a muchos, máximo desacoplamiento; necesita una mensajería robusta. <i>Ej.: se resuelve un reclamo y les llega el aviso a todos los vecinos suscriptos.</i></td></tr>'
+         '<tr><td>Broker</td><td>Un intermediario central (hub and spoke) recibe los mensajes, los transforma entre formatos y los rutea a los destinatarios. Facilita integrar sistemas heterogéneos, pero es un punto único de falla o cuello de botella si no se escala. <i>Ej.: un hospital integra laboratorio, turnos y facturación, que usan formatos distintos.</i></td></tr>'
+         '<tr><td>Messaging</td><td>Los mensajes van por colas punto a punto: el emisor deja el mensaje y el receptor lo toma cuando puede. Desacopla en el tiempo y garantiza la entrega. <i>Ej.: los pedidos de una tienda se encolan y el depósito los procesa aunque haya estado caído un rato.</i></td></tr>'
+         '<tr><td>Process coordinator</td><td>Un coordinador conoce los pasos de un proceso de negocio y llama a cada servicio en orden, manejando errores. Útil para procesos de varios pasos; agrega dependencia del coordinador. <i>Ej.: una compra: reservar stock → cobrar → despachar, deshaciendo si un paso falla.</i></td></tr></table>'),
         (T3, 'Describa las características del estilo arquitecturas orientadas a servicios (SOA). Indique ventajas y desventajas.', PC,
          '<p>Divide la funcionalidad en <b>servicios independientes</b> que se exponen para que otras aplicaciones los usen. Los servicios se comunican por <b>interfaces definidas formalmente</b> (contratos, WSDL en web services), con <b>estándares abiertos</b> que no dependen del lenguaje ni del sistema operativo. '
          'Se desarrollan y administran por separado, están débilmente acoplados y se pueden <b>componer</b> para armar servicios nuevos; un <b>service bus (ESB)</b> permite orquestarlos, transformar mensajes y balancear la carga.</p>'
@@ -349,14 +467,23 @@ def preguntero():
          '<li><b>Broker:</b> los sistemas no se conocen entre sí; agregar o reemplazar uno no afecta a los demás. Cuando se integran muchos sistemas que cambian.</li>'
          '<li><b>Messaging (o publish and subscribe):</b> emisores y receptores desacoplados; se agregan consumidores sin tocar al productor. Cuando se suman funciones nuevas que reaccionan a los mismos eventos.</li></ul>'
          '<p>También: MVC (cambiar vistas sin tocar el modelo) y hexagonal (cambiar adaptadores sin tocar el núcleo).</p>'),
-        (T3, '¿Qué es una arquitectura distribuida? Explique sus características (ventajas y desventajas) y sus diferencias con las arquitecturas monolíticas.', f'{PA} · {PB}',
+        (T3, '¿Qué es una arquitectura distribuida? Explique sus características (ventajas y desventajas) y sus diferencias con las arquitecturas monolíticas.', f'{PA} · {PB} · {K6}',
          '<p>Un conjunto de programas que usan recursos de cómputo repartidos en <b>varios nodos conectados por una red</b> para un objetivo común; el usuario lo ve como un solo sistema. Casi todos los sistemas grandes de hoy lo son.</p>'
          '<p><b>Ventajas:</b> compartir recursos de hardware y software; apertura (estándares y protocolos que permiten combinar proveedores); concurrencia; tolerancia a fallas por redundancia; escalabilidad en tamaño (vertical u horizontal), distribución y manejabilidad. '
          '<b>Desventajas:</b> más complejos de entender y probar; más difíciles de administrar (las fallas se propagan); más difíciles de asegurar; impredecibles (dependen de la carga y la red). Y las <b>falacias</b>: suponer que la red es confiable y segura, la latencia cero, el ancho de banda infinito, la topología fija, un único administrador, transporte gratis y red homogénea.</p>'
          '<table><tr><th></th><th>Distribuida</th><th>Monolítica</th></tr><tr><td>Estructura</td><td>Componentes independientes en distintos nodos, comunicados por red</td><td>Una sola aplicación o proceso</td></tr>'
          '<tr><td>Escalabilidad</td><td>Horizontal: más nodos o instancias</td><td>Sobre todo vertical: un nodo más potente</td></tr><tr><td>Acoplamiento</td><td>Componentes desacoplados que evolucionan solos</td><td>Componentes acoplados en un bloque</td></tr>'
          '<tr><td>Fallas</td><td>Redundancia y recuperación</td><td>Una falla puede afectar a todo</td></tr><tr><td>Despliegue</td><td>Independiente por componente</td><td>Todo junto</td></tr></table>'),
-        (T4, 'Explique las características de las arquitecturas monolíticas y distíngalas de las arquitecturas de microservicios.', f'{F23} · {F23B}', P.R_MONO),
+        (T3, 'Dados los requerimientos no funcionales de seguridad y mantenibilidad (o de seguridad y disponibilidad), explique qué modelo/s arquitectónico/s recomendaría. Defina cada RNF, describa un ejemplo de aplicación y la solución que propondría. (Variante 2025: mencione además otros tres RNF que afecten la elección del modelo.)', f'{K7A} · {P25A}', P.R_SEGURIDAD),
+        (T3, 'Explique el patrón arquitectónico Peer to Peer (P2P): características, ventajas y desventajas. Utilice un ejemplo.', f'{K7B} · {K6}', P.R_P2P),
+        (T3, 'Explique qué es la arquitectura hexagonal (puertos y adaptadores). Indique sus beneficios y en qué casos es una solución apropiada.', K7B, P.R_HEX),
+        (T3, 'Realice un cuadro comparativo con las similitudes y diferencias entre la arquitectura en capas (layered) y la hexagonal, con al menos cinco aspectos. Variante: características, ventajas y desventajas de cada una y en qué casos se recomienda.', f'{K5A} · {P25B} · {P25C}',
+         P.R_LAY_HEX + R_LAYERED),
+        (T3, 'Mencione al menos tres estilos arquitectónicos que hacen especial énfasis en el bajo acoplamiento, descríbalos brevemente e indique situaciones en las que se recomienda cada uno.', K5B, P.R_BAJO_ACOP),
+        (T3, 'La falta de integración entre los sistemas de una organización provoca datos duplicados y desactualizados, inconsistencias y procesos redundantes. En su rol de arquitecto, ¿qué decisiones tomaría al diseñar la arquitectura para facilitar la integración entre sistemas?', P25C, R_INTEGRACION),
+        (T4, 'Explique las características de las arquitecturas monolíticas y distíngalas de las arquitecturas de microservicios (o haga un cuadro comparativo con al menos cinco aspectos).', f'{F23} · {F23B} · {K1_23} · {K6} · {K5B}', P.R_MONO),
+        (T4, 'Explique el patrón arquitectónico API Gateway. Describa el problema que resuelve en una arquitectura de microservicios, la solución que propone, sus beneficios y desventajas, y mencione una variante.', P25B, P.R_API_GW),
+        (T4, 'Microservicios: ¿qué requerimientos no funcionales cubre (favorece) esta arquitectura?', K3, R_MICRO_RNF),
         (T4, '¿Qué son los microservicios y qué los caracteriza? ¿Cuándo conviene usarlos y cuándo no?', PRACTICAR,
          '<p>Una aplicación hecha con <b>servicios chicos y autónomos</b>, cada uno enfocado en una capacidad de negocio, que se comunican por la red (APIs REST o mensajes) y se despliegan solos. «Micro» habla de que cada uno hace una sola cosa, no de una cantidad de líneas.</p>'
          '<p><b>Características:</b> composición vía servicios desplegados en forma independiente; organización alrededor de capacidades de negocio (productos, no proyectos); extremos inteligentes y tuberías tontas; gobierno descentralizado; gestión de datos descentralizada (una base por servicio, persistencia políglota); automatización de la infraestructura (pruebas y despliegue continuo); diseño para la falla.</p>'
@@ -376,8 +503,10 @@ def preguntero():
          '<li><b>Soporte:</b> necesario y propio del negocio, pero no lo distingue.</li>'
          '<li><b>Genérico:</b> lo tiene cualquier sistema (autenticación, notificaciones, pagos); conviene comprarlo o tercerizarlo.</li></ul>'
          '<p>Cada subdominio se mapea a un servicio. Después se validan: una sola responsabilidad por servicio; si dos servicios se hablan demasiado, quizás son uno; tamaño manejable para un equipo; ninguna funcionalidad obliga a desplegar varios servicios juntos; débil acoplamiento; empezar con servicios más generales.</p>'),
+        (T5, 'Explique los tipos de incompatibilidad entre componentes (de operación, de parámetros y operación incompleta) y presente un ejemplo propio de cada uno.', VIEJO, R_INCOMPAT),
+        (T5, 'Explique cómo funcionan los tipos de composición de componentes (secuencial, jerárquica y aditiva) y dé ejemplos de cuándo se usa cada uno.', VIEJO, R_COMPOSICION),
     ]
-    temas = [T1, T2, T3, T4]
+    temas = [T1, T2, T3, T4, T5]
     css = A.CSS + P1.CSS_EXTRA + P.CSS_EXTRA + """
     .pr { border: 1px solid #cbd5e1; border-radius: 8pt; padding: 8pt 12pt; margin: 9pt 0; break-inside: auto; }
     .pr .en { font-weight: 700; color: #1e3a5f; break-after: avoid; }
@@ -389,8 +518,8 @@ def preguntero():
     h = f"""<div class="cab"><small>Diseño de Sistemas de Información · 2º parcial</small><h1>Preguntas del teórico, resueltas</h1>
     <p>Las preguntas de desarrollo de los parciales y del preguntero de la cátedra sobre diseño de arquitecturas, sin repetir y con una respuesta corta y completa</p></div>
     <div class="enun"><b class="t">Cómo usarlo</b>
-    <p>Hasta 2023 el teórico eran cuatro preguntas de desarrollo y había que contestar tres, incluida la obligatoria (casi siempre, el proceso de Gorton). En 2026 el teórico del 1º parcial pasó a ser de opción múltiple: si pasa lo mismo en el 2º, el quiz de la materia tiene ese formato. Para las dos formas sirve entender esto.</p>
-    <p>Debajo de cada pregunta dice en qué parcial salió. Las tres últimas no salieron en los parciales que tenemos, pero son la teoría del práctico de microservicios.</p></div>
+    <p>Hasta 2023 el teórico eran cuatro preguntas de desarrollo y había que contestar tres, incluida la obligatoria (casi siempre, el proceso de Gorton); en 2024 y 2025 fueron tres preguntas por tema (15, 15 y 10 puntos). En 2026 el teórico del 1º parcial pasó a ser de opción múltiple: si pasa lo mismo en el 2º, el quiz de la materia tiene ese formato. Para las dos formas sirve entender esto.</p>
+    <p>Debajo de cada pregunta dice en qué parcial salió (3K1, 3K3… son las comisiones). Las que dicen «no salió» son la teoría del práctico de microservicios. Las del programa anterior valían 20 puntos; los temas siguen en el programa, así que también sirven.</p></div>
     <div class="indice"><b class="t">Temas</b>{indice}</div>"""
     n = 0
     for t in temas:
@@ -501,6 +630,7 @@ def main():
     print('guía', html_a_pdf(guia(), os.path.join(MAT, 'practico', 'guia-del-practico.pdf'), pie + ' · Guía del práctico', 'DSI · 2º parcial · Guía del práctico'), 'págs.')
     css = A.CSS + P1.CSS_EXTRA + P.CSS_EXTRA
     for nombre, f, tit in (('2p-2023-app-figuritas-resuelto', P.doc_2023, 'DSI · 2º parcial 16/09/2023 (App de figuritas), resuelto'),
+                           ('2p-2024-control-de-acceso-resuelto', P.doc_2024, 'DSI · 2º parcial 2024 (Sistema de control de acceso), resuelto'),
                            ('2p-2025-tipo-parcial-consultorio-resuelto', P.doc_2025, 'DSI · Tipo parcial 2025 (Consultorio de Salud Mental), resuelto')):
         doc = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{f()}</body></html>'
         print(nombre, html_a_pdf(doc, os.path.join(MAT, 'parciales', nombre + '.pdf'), pie + ' · ' + tit.split('· ', 1)[1], tit), 'págs.')

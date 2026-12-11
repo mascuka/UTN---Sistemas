@@ -288,6 +288,71 @@
      "practica": true
     },
     {
+     "tipo": "una",
+     "en": "«La introducción de datos redundantes mejora la disponibilidad, pero hace la seguridad más difícil» es un ejemplo de conflicto arquitectónico.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Cada copia es un lugar más para proteger. Compromiso: cifrar, aplicar las mismas políticas en todas las réplicas y replicar solo lo necesario.",
+     "fuente": "2º parcial 18/09/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué deja como salida la etapa «Determinar los requerimientos arquitectónicos» de Gorton?",
+     "op": [
+      [
+       "Una lista de requerimientos arquitectónicos priorizada (alta, media, baja).",
+       true
+      ],
+      [
+       "Los conflictos entre requerimientos y los compromisos acordados.",
+       true
+      ],
+      [
+       "El diagrama de despliegue.",
+       false
+      ],
+      [
+       "El código de los prototipos.",
+       false
+      ]
+     ],
+     "ex": "El diagrama de despliegue es una de las vistas del diseño arquitectónico (paso 2) y los prototipos son de la validación (paso 3).",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Por qué es un desafío validar la arquitectura?",
+     "op": [
+      [
+       "Todavía no existe como código: no se puede ejecutar ni probar.",
+       true
+      ],
+      [
+       "Los atributos de calidad son difíciles de medir y a veces están escritos en forma vaga.",
+       true
+      ],
+      [
+       "Los productos o tecnologías elegidos pueden no cumplir lo que prometen.",
+       true
+      ],
+      [
+       "Porque la validación la hace el cliente.",
+       false
+      ]
+     ],
+     "ex": "Por eso se valida con escenarios (estímulo y respuesta esperada) y prototipos (prueba de concepto y de tecnología).",
+     "fuente": "2º parcial 2025"
+    },
+    {
      "tipo": "varias",
      "en": "¿Por qué es importante documentar la arquitectura?",
      "op": [
@@ -545,7 +610,7 @@
   },
   {
    "titulo": "Estilos y patrones arquitectónicos",
-   "descripcion": "Capas, partición, hexagonal, cliente-servidor, maestro-esclavo, P2P, MVC, SOA, EDA y sistemas distribuidos",
+   "descripcion": "Capas, partición, hexagonal, cliente-servidor, maestro-esclavo, P2P, MVC, SOA, EDA, sistemas distribuidos e incompatibilidades entre componentes",
    "preguntas": [
     {
      "tipo": "una",
@@ -820,6 +885,54 @@
      "ex": "Se usa en aplicaciones web y con muchas formas de ver los mismos datos. Variantes: MVP y MVVM.",
      "fuente": "Práctica",
      "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué diferencias hay entre la arquitectura en capas y la hexagonal?",
+     "op": [
+      [
+       "En capas las dependencias van de arriba hacia abajo; en hexagonal apuntan hacia el núcleo.",
+       true
+      ],
+      [
+       "En hexagonal la base de datos es un adaptador más; en capas es la base de la pila.",
+       true
+      ],
+      [
+       "En hexagonal el núcleo se prueba aislado, con adaptadores falsos.",
+       true
+      ],
+      [
+       "La hexagonal no separa la lógica de negocio de la presentación.",
+       false
+      ]
+     ],
+     "ex": "Las dos separan responsabilidades y buscan bajo acoplamiento; se pueden combinar (capas adentro del hexágono).",
+     "fuente": "2º parcial 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Un componente requiere obtenerCotizacion() y el que se quiere usar ofrece getExchangeRate(), con los mismos parámetros. ¿Qué incompatibilidad hay?",
+     "op": [
+      [
+       "Operación incompleta.",
+       false
+      ],
+      [
+       "De parámetros.",
+       false
+      ],
+      [
+       "Ninguna: se conectan directo.",
+       false
+      ],
+      [
+       "De operación: los nombres de las operaciones son distintos.",
+       true
+      ]
+     ],
+     "ex": "Se resuelve con un adaptador. De parámetros: mismo nombre y distintos tipos o cantidad. Incompleta: la interfaz provista es un subconjunto de la requerida.",
+     "fuente": "Parciales del programa anterior"
     },
     {
      "tipo": "varias",
@@ -1245,6 +1358,30 @@
      "practica": true
     },
     {
+     "tipo": "varias",
+     "en": "¿Qué desventajas tiene el API Gateway?",
+     "op": [
+      [
+       "Es otro componente para desarrollar, desplegar y operar.",
+       true
+      ],
+      [
+       "Si no se replica puede ser un punto único de falla o un cuello de botella.",
+       true
+      ],
+      [
+       "Agrega un salto de red (latencia).",
+       true
+      ],
+      [
+       "Obliga a los clientes a conocer la ubicación de cada servicio.",
+       false
+      ]
+     ],
+     "ex": "Lo último es justamente el problema que resuelve: el gateway oculta la ubicación de los servicios.",
+     "fuente": "2º parcial 2025"
+    },
+    {
      "tipo": "una",
      "en": "¿Qué es Backends for Frontends (BFF)?",
      "op": [
@@ -1499,6 +1636,30 @@
      "ex": "Los RNF de infraestructura (nube, espejado, servidores) se ven en el despliegue.",
      "fuente": "Práctica",
      "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En el enunciado de control de acceso (2024), tres RNF piden componentes para hablar con los lectores RFID, los de huella y los controladores de puertas. ¿Qué patrón indican?",
+     "op": [
+      [
+       "Peer-to-peer.",
+       false
+      ],
+      [
+       "Repositorio.",
+       false
+      ],
+      [
+       "Broker: un intermediario con un proxy por tipo de dispositivo.",
+       true
+      ],
+      [
+       "Maestro-esclavo.",
+       false
+      ]
+     ],
+     "ex": "El broker traduce el protocolo de cada dispositivo y la lógica no conoce el hardware: se suma otro lector sin tocarla.",
+     "fuente": "2º parcial 14/09/2024"
     },
     {
      "tipo": "una",

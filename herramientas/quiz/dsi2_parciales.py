@@ -1,5 +1,5 @@
-"""DSI · 2º parcial: el parcial de 2023 (App de figuritas) y el «tipo parcial» de 2025 (Consultorio de Salud Mental),
-transcriptos y resueltos.
+"""DSI · 2º parcial: los parciales de 2023 (App de figuritas) y 2024 (Sistema de control de acceso) y el «tipo parcial» de 2025
+(Consultorio de Salud Mental), transcriptos y resueltos. También las respuestas del teórico que usa el preguntero.
 
 Las copias de los parciales no se publican (tienen nombres, legajos y notas de otros alumnos, y una es una descarga de
 Studocu con datos de quien la bajó): acá van los enunciados transcriptos y una resolución propia con las vistas
@@ -13,6 +13,7 @@ CSS_EXTRA = """
 .rnf td:first-child { width: 4%; text-align: center; font-weight: 700; }
 .rnf td:nth-child(2) { width: 15%; font-weight: 700; background: #f1f5f9; }
 .rnf td:nth-child(4) { width: 5%; text-align: center; }
+.rnf.sin-spa td:nth-child(4) { width: auto; text-align: left; }
 .lcu td, .lcu th { text-align: left; vertical-align: top; font-size: 8.3pt; padding: 2.5pt 5pt; }
 .lcu td:first-child { width: 27%; font-weight: 700; }
 .lcu td:last-child { width: 20%; }
@@ -550,4 +551,335 @@ def doc_2025():
     <li>Los clientes son navegadores (RNF 1 y 6). El lector QR se conecta por USB a la PC del consultorio.</li>
     <li>Alternativa válida: <b>Single Service per Host</b> (cada servicio en su máquina virtual o contenedor), si se quiere aislar y escalar cada uno por separado.</li></ul>"""
     h += hoja('2c · Vista arquitectónica del despliegue', despliegue_consultorio(), nota, alto=120)
+    return h
+
+
+# ═════════════════════════ 2º parcial 2024 · Sistema de control de acceso (laboratorio farmacéutico) ═════════════════════════
+# Respuestas del teórico de 2024 y de 2025 (también las usa el preguntero).
+R_CS_MAS = ('<p><b>Ventajas:</b> datos y reglas centralizados en el servidor (los clientes nunca tienen información desactualizada, más fácil asegurar y administrar); '
+            'los servidores se replican o se agrandan para atender a más clientes; clientes livianos que no instalan todo el sistema; cliente y servidor evolucionan por separado. '
+            '<b>Desventajas:</b> el servidor es un punto crítico (si se cae o se satura, afecta a todos); depende de la red y de una conexión activa; mucha carga en el servidor; '
+            'la comunicación por red agrega latencia.</p>'
+            '<p><b>Ejemplo: home banking.</b> El navegador (cliente) pide los movimientos de la cuenta; el servidor de aplicaciones valida la sesión, consulta la base de datos y devuelve la lista; '
+            'el cliente la muestra. Miles de clientes usan los mismos servicios y los datos están en un solo lugar.</p>')
+
+R_ASPECTOS = ('<p><b>Diseñar</b> es decidir <b>cómo</b> se va a construir lo que el análisis dijo <b>qué</b> hay que hacer: se aplican técnicas y principios para definir el sistema con el detalle suficiente para poder construirlo, '
+              'ahora sí teniendo en cuenta los RNF y las restricciones del entorno de implementación (lenguaje, base de datos, hardware, red). Se diseñan estos aspectos (ejemplo: turnos de una clínica):</p>'
+              '<table><tr><th>Aspecto</th><th>Qué se decide</th><th>Ejemplo</th></tr>'
+              '<tr><td>Arquitectura</td><td>Componentes, estilos, interfaces y distribución en el hardware</td><td>Cliente web, servidor de aplicaciones en capas y servidor de base de datos</td></tr>'
+              '<tr><td>Datos</td><td>Modelo lógico y físico de la base, persistencia</td><td>Tablas Turno, Paciente y Profesional; índice por fecha</td></tr>'
+              '<tr><td>Procesos (software)</td><td>Clases de diseño, algoritmos y cómo colaboran los objetos</td><td>El algoritmo que arma la agenda del mes</td></tr>'
+              '<tr><td>Interfaz de usuario</td><td>Pantallas, navegación y diálogos</td><td>Pedir turno en tres pasos, responsive</td></tr>'
+              '<tr><td>Entradas y salidas</td><td>Formularios, validaciones de datos, reportes y comprobantes</td><td>Comprobante del turno por correo; informe de asistencias</td></tr>'
+              '<tr><td>Interfaces con otros sistemas</td><td>APIs, formatos y protocolos de intercambio</td><td>Servidor de correo, padrón de la obra social</td></tr>'
+              '<tr><td>Seguridad y controles</td><td>Autenticación, permisos, auditoría y respaldos</td><td>Solo la secretaria registra asistencias</td></tr>'
+              '<tr><td>Procedimientos manuales</td><td>Lo que las personas hacen fuera del sistema y cómo se conecta con él</td><td>La secretaria escanea el QR del paciente al llegar</td></tr></table>')
+
+R_SEGURIDAD = ('<p><b>Seguridad:</b> proteger la información y los servicios contra accesos no autorizados y ataques (confidencialidad, integridad, autenticación, autorización y auditoría). '
+               '<b>Mantenibilidad:</b> facilidad para corregir, adaptar y extender el sistema. <b>Disponibilidad:</b> proporción del tiempo en que el sistema está operativo y accesible (por ejemplo 7×24), aun ante fallas. '
+               'Otros RNF que afectan la elección del modelo: desempeño, escalabilidad, protección (safety) e interoperabilidad.</p>'
+               '<p><b>Seguridad + mantenibilidad → arquitectura en capas (layered)</b> con componentes de granularidad fina. Lo más crítico (lógica y datos) queda en las capas internas y solo se llega atravesando las de arriba, que validan; '
+               'cada capa usa solo la interfaz de la de abajo, así que un cambio queda acotado a una capa. Se puede sumar una capa de seguridad con la autenticación y la autorización centralizadas. '
+               '<b>Ejemplo: home banking.</b> Presentación web y mobile → servicios que autentican (doble factor) y autorizan cada operación → negocio (cuentas, transferencias) → persistencia → base de datos en la red interna, detrás de un firewall; todo por HTTPS. '
+               'Cambiar las reglas de las transferencias toca solo la capa de negocio.</p>'
+               '<p><b>Seguridad + disponibilidad → capas más cliente-servidor N-tier con redundancia:</b> servidores de aplicaciones replicados detrás de un balanceador, base de datos espejada y ningún punto único de falla; '
+               'la seguridad la dan las capas, el firewall, el cifrado y la autenticación centralizada. Ojo con el conflicto: cada réplica es un lugar más para proteger, así que todas llevan las mismas políticas. '
+               '<b>Ejemplo:</b> el control de acceso del parcial de 2024: dos servidores de base espejados (7×24) y los datos de las huellas cifrados con Twofish.</p>')
+
+R_P2P = ('<p>Estilo <b>descentralizado</b>: no hay un servidor central, cada nodo (<i>peer</i>) puede ser <b>cliente y servidor</b> a la vez y los cálculos se hacen en cualquier nodo de la red, '
+         'aprovechando el poder de cómputo y almacenamiento de muchos. Hay P2P <b>puros</b> (todos los nodos iguales) e <b>híbridos</b> o semicentralizados (un servidor o superpares ayudan a encontrar a los demás). '
+         'Conviene cuando el cómputo es intensivo y se reparte en cálculos independientes, o cuando muchos usuarios comparten recursos.</p>'
+         '<table><tr><th>Ventajas</th><th>Desventajas</th></tr>'
+         '<tr><td>Escalabilidad: cada nodo que se suma aporta recursos</td><td>Seguridad y confianza difíciles: no hay control central</td></tr>'
+         '<tr><td>Tolerancia a fallas: si un nodo se cae, otro tiene el recurso</td><td>Complejidad: descubrir nodos y mantener la consistencia</td></tr>'
+         '<tr><td>Sin servidor central costoso; carga repartida</td><td>Rendimiento impredecible y mucho tráfico de red</td></tr>'
+         '<tr><td>Privacidad: no es fácil saber quién inicia un pedido</td><td>Difícil de administrar y de garantizar que un recurso esté</td></tr></table>'
+         '<p><b>Ejemplo: BitTorrent.</b> Cada usuario baja partes de un archivo desde otros y, a la vez, sube las partes que ya tiene: cuantos más usuarios, más rápido baja, y si uno se desconecta los demás siguen. '
+         'Otros: blockchain y criptomonedas, mensajería sin servidor central.</p>')
+
+R_HEX = ('<p>La arquitectura hexagonal (<b>puertos y adaptadores</b>) pone en el centro el <b>núcleo</b>: el dominio y los casos de uso, sin depender de ninguna tecnología. '
+         'El núcleo habla con el exterior solo por <b>puertos</b>, interfaces que define él mismo: de entrada (lo que ofrece) y de salida (lo que necesita: guardar datos, mandar un mensaje). '
+         'Los <b>adaptadores</b> conectan cada puerto con una tecnología: del lado que conduce (interfaz web, API REST, pruebas, otros sistemas que lo llaman) y del lado conducido (base de datos, correo, servicios externos). '
+         'Las dependencias apuntan hacia adentro (inversión de dependencias): los adaptadores dependen del núcleo, nunca al revés.</p>'
+         '<p><b>Beneficios:</b> la lógica queda aislada y se prueba sin base ni interfaz (con adaptadores falsos); una tecnología se cambia cambiando solo su adaptador; bajo acoplamiento y alta cohesión; '
+         'la misma lógica atiende varios canales (web, mobile, API); fácil de mantener. <b>Desventajas:</b> más interfaces, clases y mapeos entre modelos; es demasiado para un ABM simple; cuesta más aprenderla.</p>'
+         '<p><b>Cuándo conviene:</b> lógica de negocio rica que va a durar más que las tecnologías; varios sistemas externos que pueden cambiar; varias interfaces de entrada; pruebas automatizadas exhaustivas; '
+         'como estructura interna de cada microservicio. <b>Pasos:</b> encapsular la lógica en el núcleo, identificar los actores externos, definir un puerto por necesidad, implementar un adaptador por tecnología y conectarlos con inyección de dependencias.</p>')
+
+R_LAY_HEX = ('<table><tr><th>Aspecto</th><th>Layered (en capas)</th><th>Hexagonal (puertos y adaptadores)</th></tr>'
+             '<tr><td>Organización</td><td>Capas horizontales apiladas: presentación, negocio, persistencia, datos</td><td>Un núcleo en el centro y adaptadores alrededor, conectados por puertos</td></tr>'
+             '<tr><td>Dependencias</td><td>De arriba hacia abajo: el negocio depende de la persistencia</td><td>Hacia adentro: todo depende del núcleo (inversión de dependencias)</td></tr>'
+             '<tr><td>Base de datos</td><td>La base de la pila; el diseño suele partir de ella</td><td>Un adaptador más, un detalle intercambiable</td></tr>'
+             '<tr><td>Entradas y salidas</td><td>Asimétricas: se entra por la presentación y se sale por los datos</td><td>Simétricas: varios puertos de entrada (web, API, pruebas, eventos) y de salida</td></tr>'
+             '<tr><td>Pruebas</td><td>Probar el negocio arrastra a la persistencia (o hay que simular la capa)</td><td>El núcleo se prueba aislado, con adaptadores falsos</td></tr>'
+             '<tr><td>Cambio de tecnología</td><td>Acotado a una capa, aunque puede subir a la de arriba</td><td>Se cambia el adaptador sin tocar el núcleo</td></tr>'
+             '<tr><td>Complejidad</td><td>Simple y muy conocido</td><td>Más interfaces y abstracciones</td></tr>'
+             '<tr><td>Cuándo</td><td>Sistemas de gestión típicos, seguridad multinivel, construir sobre sistemas existentes</td><td>Dominio rico, muchas integraciones o canales, microservicios, pruebas exhaustivas</td></tr></table>'
+             '<p><b>Similitudes:</b> los dos separan responsabilidades, buscan bajo acoplamiento y mantenibilidad, aíslan la lógica de negocio de la presentación y de los datos, se comunican por interfaces '
+             'y son estilos de la vista de módulos (cómo se organiza el código). Se pueden combinar: capas adentro del hexágono.</p>')
+
+R_GORTON_SALIDAS = ('<table><tr><th>Etapa</th><th>Qué se hace</th><th>Salidas</th></tr>'
+                    '<tr><td>1. Determinar los requerimientos arquitectónicos</td><td>Identificar los requerimientos significativos (RNF, restricciones y funcionales que impactan), priorizarlos y detectar conflictos.</td>'
+                    '<td>Lista de requerimientos arquitectónicos <b>priorizada</b> (alta, media, baja), con los <b>conflictos</b> y los <b>compromisos</b> acordados con los involucrados.</td></tr>'
+                    '<tr><td>2. Diseño arquitectónico</td><td>Elegir el framework de arquitectura (estilos y patrones) y distribuir los componentes.</td>'
+                    '<td>El <b>modelo arquitectónico</b>: estilos elegidos y por qué; componentes con responsabilidades, interfaces y dependencias; particiones y su reparto en el hardware; tecnologías. Documentado con <b>vistas</b>.</td></tr>'
+                    '<tr><td>3. Validación</td><td>Evaluar la arquitectura contra los requerimientos con escenarios y prototipos.</td>'
+                    '<td>Arquitectura <b>validada</b> (o la vuelta a los pasos anteriores), los <b>riesgos</b> y debilidades encontrados y el <b>documento de arquitectura</b> actualizado.</td></tr></table>'
+                    '<p><b>Ejemplo: el control de acceso del laboratorio (2º parcial de 2024).</b></p><ol>'
+                    '<li><b>Requerimientos:</b> lectores RFID y de huella, puerta que se abre en menos de 3 segundos, disponibilidad 7×24, comunicación cifrada, avisos por mail, aplicación web. '
+                    'Prioridad alta: disponibilidad y tiempo de lectura (si fallan, nadie entra). Conflicto: cifrar las huellas (seguridad) agrega tiempo a cada lectura (desempeño) → compromiso: un algoritmo simétrico rápido (Twofish).</li>'
+                    '<li><b>Diseño:</b> capas más cliente-servidor N-tier y un broker para hablar con los dispositivos; componentes de instalaciones, personal, derechos, control de acceso, reportes, seguridad, notificaciones y persistencia; '
+                    'un servidor de aplicaciones, dos servidores de base espejados y el servidor de mail.</li>'
+                    '<li><b>Validación:</b> escenario de desempeño «a las 8:00 entran 200 personas → cada puerta se abre en menos de 3 s»; escenario de disponibilidad «se cae el servidor de base principal → el espejo atiende sin cortar los accesos»; '
+                    'prototipo: probar la librería Twofish con un lector real y medir el tiempo.</li></ol>'
+                    '<p><b>«Determinar los requerimientos arquitectónicos», en detalle:</b> se parte de los requerimientos (sobre todo de los RNF y las restricciones, que el análisis no tuvo en cuenta) y se buscan los que obligan a decidir la estructura. '
+                    'Se priorizan con los involucrados: <b>alta</b> (la arquitectura tiene que soportarlo), <b>media</b> (en algún release) y <b>baja</b> (deseable). Se registran los conflictos y cómo se resolvieron. '
+                    'Esa lista priorizada es la entrada del diseño arquitectónico.</p>')
+
+R_CONFLICTOS = ('<p>Un <b>conflicto arquitectónico</b> aparece cuando una decisión que mejora un atributo de calidad empeora otro: no se pueden maximizar todos a la vez, así que hay que priorizar con los involucrados y buscar un compromiso (trade-off).</p>'
+                '<ul><li><b>Granularidad gruesa (alta) mejora la performance pero reduce la mantenibilidad.</b> Pocos componentes grandes se llaman menos entre sí (menos comunicación, menos latencia), '
+                'pero cada uno concentra muchas responsabilidades: un cambio toca más código y cuesta probarlo. <i>Ejemplo:</i> una liquidación de sueldos que junta cálculo, descuentos y persistencia en un solo componente para procesar miles de legajos rápido, '
+                'y que cuesta cambiar cada vez que cambia una ley. <i>Solución:</i> componentes chicos, separados por interfaces, pero desplegados juntos en el mismo proceso o nodo; juntar en uno solo las operaciones críticas; caché.</li>'
+                '<li><b>Los datos redundantes mejoran la disponibilidad pero hacen más difícil la seguridad.</b> Replicar los datos en varios servidores permite que, si uno cae, otro responda; pero hay más copias para proteger, '
+                'más puntos de ataque y una sincronización por la red que hay que cifrar. <i>Ejemplo:</i> la base de pacientes espejada en dos servidores en la nube. '
+                '<i>Solución:</i> datos críticos en las capas internas, cifrado en reposo y en tránsito, las mismas políticas de acceso y auditoría en todas las réplicas, replicar solo lo necesario y autenticación centralizada.</li></ul>')
+
+R_VALIDACION = ('<p>Es el tercer paso del proceso de Gorton: comprobar que la arquitectura <b>satisface los requerimientos</b>, sobre todo los atributos de calidad, y encontrar fallas, riesgos y debilidades <b>antes de construir</b>, cuando corregir es barato.</p>'
+                '<p><b>Por qué es un desafío:</b> la arquitectura todavía no existe como código, así que no se puede ejecutar ni probar; los atributos de calidad son difíciles de medir y a veces están escritos en forma vaga; '
+                'los productos y tecnologías que se piensan usar pueden no cumplir lo que prometen; y los atributos interactúan (mejorar uno empeora otro).</p>'
+                '<p><b>Técnicas:</b> 1) <b>Escenarios:</b> para cada atributo de calidad, un <b>estímulo</b> y la <b>respuesta</b> esperada; se recorre la arquitectura para ver si la soporta y qué componentes intervienen (es la base de métodos como ATAM). '
+                '2) <b>Prototipos:</b> <b>prueba de concepto</b> (un esqueleto ejecutable para ver si la arquitectura es factible) y <b>prueba de tecnología</b> (verificar que un producto cumple, por ejemplo midiendo tiempos).</p>'
+                '<table><tr><th>Atributo</th><th>Estímulo</th><th>Respuesta esperada</th></tr>'
+                '<tr><td>Desempeño</td><td>500 pacientes piden turno a la vez a las 8:00</td><td>Cada pedido se responde en menos de 2 s</td></tr>'
+                '<tr><td>Disponibilidad</td><td>Se cae el servidor de base de datos principal</td><td>El espejo toma la carga en menos de 1 minuto, sin perder datos</td></tr>'
+                '<tr><td>Modificabilidad</td><td>Hay que agregar un medio de pago</td><td>Se cambia solo el componente de interfaz de pagos, en menos de una semana</td></tr>'
+                '<tr><td>Seguridad</td><td>Un usuario sin permisos intenta ver un informe</td><td>Se rechaza y queda registrado</td></tr></table>')
+
+R_API_GW = ('<p><b>Problema:</b> si los clientes hablan directo con los microservicios, tienen que conocer muchas ubicaciones (que cambian al escalar), hacer muchos pedidos chicos para armar una pantalla (latencia, sobre todo en mobile) '
+            'y lidiar con protocolos distintos; además, cada servicio repetiría la autenticación y otras funciones transversales, y clientes distintos necesitan datos distintos.</p>'
+            '<p><b>Solución:</b> un <b>único punto de entrada</b>. El gateway rutea cada pedido al servicio que corresponde y oculta su ubicación, compone respuestas de varios servicios, traduce protocolos '
+            'y centraliza la autenticación, el límite de pedidos, el caché, el TLS y el monitoreo.</p>'
+            '<p><b>Beneficios:</b> encapsula la estructura interna (los servicios cambian sin tocar a los clientes), menos idas y vueltas, clientes más simples, un lugar para la seguridad. '
+            '<b>Desventajas:</b> otro componente para desarrollar, desplegar y operar; si no se replica es un punto único de falla o un cuello de botella; agrega un salto de red; hay que actualizarlo cuando cambian los servicios.</p>'
+            '<p><b>Variante: Backends for Frontends (BFF):</b> un gateway por tipo de cliente (web, mobile, sistemas externos), cada uno a su medida. Es lo que usa la cátedra en App Reclamos (WebAPIGateway, MobileAPIGateway y PublicAPIGateway).</p>')
+
+R_BAJO_ACOP = ('<ul><li><b>Publish and subscribe:</b> los publicadores mandan eventos a un tópico sin saber quién los recibe; los suscriptores se anotan. Cuando varios componentes reaccionan a los mismos hechos (avisos a muchos usuarios).</li>'
+               '<li><b>Messaging (colas):</b> el emisor deja el mensaje en una cola y sigue; el receptor lo procesa cuando puede. Cuando emisor y receptor no están disponibles a la vez, hay picos de carga o hay que garantizar la entrega.</li>'
+               '<li><b>Broker:</b> un intermediario recibe, transforma y rutea los mensajes; los sistemas no se conocen entre sí. Cuando hay que integrar sistemas o dispositivos heterogéneos (los lectores del parcial de 2024).</li>'
+               '<li><b>Hexagonal:</b> el núcleo solo conoce puertos y los adaptadores se cambian sin tocarlo. Cuando hay muchas integraciones o canales que pueden cambiar.</li>'
+               '<li><b>SOA y microservicios:</b> servicios independientes que se comunican por contratos. Cuando varias aplicaciones reutilizan la misma funcionalidad o partes del sistema evolucionan y escalan por separado.</li></ul>'
+               '<p>Con tres alcanza; los tres primeros son variantes de EDA.</p>')
+
+CA_TEO_A = [
+    ('1', '15', 'Explique el patrón arquitectónico Cliente-Servidor. Indique ventajas y desventajas. Utilice un ejemplo para apoyar su explicación.', R_CS + R_CS_MAS),
+    ('2', '15', 'Dados los requerimientos no funcionales de seguridad y mantenibilidad, explique qué modelo/s arquitectónico/s recomendaría. Describa un ejemplo de aplicación y la solución que propondría.', R_SEGURIDAD),
+    ('3', '10', 'Explique qué aspectos del sistema de información se diseñan. Ejemplifique.', R_ASPECTOS),
+]
+CA_TEO_B = [
+    ('1', '15', 'Explique el patrón arquitectónico Peer to Peer. Indique ventajas y desventajas. Utilice un ejemplo para apoyar su explicación.', R_P2P),
+    ('2', '15', 'Explique qué es la arquitectura hexagonal. Indique los beneficios y en qué casos es una solución apropiada.', R_HEX),
+    ('3', '10', 'Explique la actividad «Determinar los requerimientos arquitectónicos» del proceso de diseño arquitectónico propuesto por Gorton. Explique las salidas y ejemplifique.', R_GORTON_SALIDAS),
+]
+
+CA_CU = [
+    ('1. Registrar edificio', 'Registrar un edificio que contendrá un conjunto de espacios, para el que se debe controlar su acceso.', 'AP: Administrador del sistema'),
+    ('2. Modificar edificio', 'Modificar los datos permitidos de un edificio.', 'AP: Administrador del sistema'),
+    ('3. Consultar edificio', 'Visualizar los datos de un edificio.', 'AP: Administrador del sistema'),
+    ('4. Eliminar edificio', 'Dar de baja un edificio y los espacios que contiene.', 'AP: Administrador del sistema'),
+    ('5. Registrar espacio de edificio', 'Registrar un espacio perteneciente a un edificio.', 'AP: Administrador del sistema'),
+    ('6. Modificar espacio de edificio', 'Modificar los datos permitidos de un espacio de un edificio.', 'AP: Administrador del sistema'),
+    ('7. Eliminar espacio de edificio', 'Registrar la baja de un espacio perteneciente a un edificio.', 'AP: Administrador del sistema'),
+    ('8. Consultar espacio de edificio', 'Visualizar los datos de un espacio perteneciente a un edificio.', 'AP: Administrador del sistema'),
+    ('9. Registrar tipo de espacio', 'Registrar un tipo de espacio a asignar a espacios.', 'AP: Administrador del sistema'),
+    ('10. Modificar tipo de espacio', 'Modificar los datos permitidos de un tipo de espacio.', 'AP: Administrador del sistema'),
+    ('11. Consultar tipo de espacio', 'Visualizar los datos de un tipo de espacio.', 'AP: Administrador del sistema'),
+    ('12. Eliminar tipo de espacio', 'Registrar la baja de un tipo de espacio.', 'AP: Administrador del sistema'),
+    ('13. Registrar empleado', 'Registrar los datos personales, de contacto y la huella digital de un empleado que tendrá acceso a espacio/s en uno o más edificios del predio.', 'AP: Responsable de personal'),
+    ('14. Modificar empleado', 'Modificar los datos permitidos de un empleado.', 'AP: Responsable de personal'),
+    ('15. Desafectar empleado', 'Registrar la baja de un empleado.', 'AP: Responsable de personal'),
+    ('16. Consultar empleado', 'Visualizar los datos correspondientes a un empleado.', 'AP: Responsable de personal'),
+    ('17. Registrar rol', 'Registrar un rol posible de asignar a un empleado.', 'AP: Responsable de personal'),
+    ('18. Modificar rol', 'Modificar los datos permitidos de un rol de empleado.', 'AP: Responsable de personal'),
+    ('19. Consultar rol', 'Visualizar los datos de un rol.', 'AP: Responsable de personal'),
+    ('20. Eliminar rol', 'Registrar la baja de un rol de empleado.', 'AP: Responsable de personal'),
+    ('21. Registrar asignación de tarjeta a empleado', 'Registrar la entrega de una tarjeta magnética a un empleado para permitir su acceso a edificios y espacios.', 'AP: Responsable de personal'),
+    ('22. Registrar derecho de acceso', 'Registrar un derecho de acceso, especificando el rol y los espacios a los que puede acceder ese rol.', 'AP: Responsable de accesos'),
+    ('23. Modificar derecho de acceso', 'Modificar un derecho de acceso, cambiando los espacios a los que puede acceder el rol.', 'AP: Responsable de accesos'),
+    ('24. Consultar derecho de acceso', 'Visualizar los datos de un derecho de acceso definido.', 'AP: Responsable de accesos'),
+    ('25. Eliminar derecho de acceso', 'Registrar la baja de un derecho de acceso que estipula los espacios a los que puede acceder un determinado rol.', 'AP: Responsable de accesos'),
+    ('26. Registrar asignación de derecho de acceso temporal', 'Registrar la asignación de un derecho de acceso temporal a un empleado para ingresar a uno o más edificios/espacios.', 'AP: Responsable de accesos'),
+    ('27. Revocar la asignación de derecho de acceso temporal', 'Registrar la eliminación de uno o más derechos de acceso temporal a un empleado.', 'AP: Responsable de accesos'),
+    ('28. Registrar intento de acceso', 'Registrar el intento de acceso de un empleado a un edificio o espacio, y el resultado que permita o restrinja el acceso.', 'AP: Empleado<br>AS: Controlador de puertas'),
+    ('29. Notificar vencimiento de derecho de acceso temporal', 'Verificar automáticamente el vencimiento de los derechos de acceso temporal para los empleados y notificar por email aquellos próximos a vencer en la próxima semana.', 'AS: Gestor de email'),
+    ('30. Registrar ubicación de lector de acceso', 'Registrar la ubicación de un lector de acceso en un edificio o espacio y el tipo de dispositivo colocado.', 'AP: Administrador del sistema'),
+    ('31. Emitir reporte de acceso', 'Generar historial de actividad de un determinado punto de acceso, mostrando quiénes y a qué hora accedieron.', 'AP: Responsable de accesos'),
+    ('32. Emitir reporte de intentos de acceso no válidos', 'Generar un reporte de intentos de acceso no válidos donde los empleados intentan utilizar sus credenciales en un punto de acceso no autorizado.', 'AP: Responsable de accesos'),
+    ('33. Iniciar sesión', 'Registrar el inicio de una sesión por parte de un usuario registrado en el sistema, validando su password y permisos.', 'AP: Usuario'),
+    ('34. Cerrar sesión', 'Cerrar la sesión actual del usuario en el sistema.', 'AP: Usuario'),
+]
+
+CA_RNF = [
+    ('1', 'Tecnología web', 'El sistema será desarrollado completamente con tecnología web.', 'El lenguaje de programación a utilizar deberá soportar desarrollo web.'),
+    ('2', 'Tecnología RFID', 'Seguridad de acceso al edificio y espacios comunes mediante tarjeta RFID y lectores de acceso para tarjetas contactless (sin contacto). La tecnología RFID (radiofrecuencia) permite que la comunicación entre la tarjeta y el lector se realice por proximidad, sin contacto físico entre ambos dispositivos.',
+     'Desarrollar un componente que tome los datos del lector de acceso (con tecnología RFID), los interprete y permita validar el acceso de las personas a los edificios y espacios comunes. Aplicación del patrón Broker.'),
+    ('3', 'Seguridad de acceso mediante tecnología biométrica', 'Seguridad de acceso a espacios específicos mediante cerradura con huella dactilar. El lector de acceso escanea la huella dactilar para su validación con la base de datos del sistema.',
+     'Desarrollar un componente que tome los datos del lector de huella dactilar, los interprete y permita validar el acceso de las personas a los espacios específicos. Aplicación del patrón Broker.'),
+    ('4', 'Conexión con el hardware de puertas y acceso', 'Conexión con los controladores de control de acceso para abrir las puertas, luego de la validación de la persona.',
+     'Debe desarrollarse un componente que interactúe con cada uno de los controladores de las puertas. Aplicación del patrón Broker.'),
+    ('5', 'Comunicación encriptada', 'Los datos que establecen la comunicación entre el dispositivo biométrico y el servidor deben ser considerados confidenciales, por lo que deben encriptarse.',
+     'Se requiere que el sistema integre la librería que utiliza el algoritmo Twofish para asegurar la confidencialidad de los datos.'),
+    ('6', 'Disponibilidad', 'Aseguramiento de alta disponibilidad (7×24×365) mediante la utilización de bases de datos espejadas (Database Mirroring).',
+     'Deben utilizarse 2 servidores diferentes para alojar cada una de las bases de datos. Esto permite asegurar que, ante la eventual caída de uno de ellos, el otro pueda brindar el servicio.'),
+    ('7', 'Notificación de vencimiento de accesos temporales', 'Envío de email sobre el vencimiento de las habilitaciones de acceso temporales.',
+     'Debe existir un componente que genere y resuelva el envío de mails. Para hacer el envío de mail es necesario un servidor de mail como Exchange o Mercury.'),
+    ('8', 'Seguridad de usuarios', 'El sistema debe permitir la administración de usuarios y permisos.',
+     'Requerimiento de seguridad lógica, significativo para la arquitectura: implica desarrollar un módulo que permita autenticar usuarios y controlar las sesiones para los módulos de administración.'),
+    ('9', 'Tiempo máximo de actualización de lectura', 'La información de cada intento de acceso deberá enviarse al servidor en un tiempo no mayor a 3 segundos.',
+     'Implica el desarrollo de algoritmos eficientes de comunicación entre el lector de acceso y el servidor web, que permitan cumplir con la performance requerida.'),
+]
+
+CA_JUST = [
+    ('22. Registrar derecho de acceso (y 23 a 25)',
+     'ABMC representativo y el más rico del dominio: relaciona un rol con espacios de uno o más edificios (la política de «control de acceso basado en reglas»). Resuelve el acceso a la base de datos, las pantallas web y los algoritmos de alta, baja, modificación y consulta, '
+     'y define cómo se hacen los demás ABMC (edificios, espacios, tipos de espacio, empleados, roles). RNF 1 (tecnología web) y RNF 6 (base espejada).'),
+    ('13. Registrar empleado',
+     'Además de los datos personales registra la <b>huella dactilar</b>, que después usan los lectores biométricos: resuelve cómo se capturan y guardan los datos biométricos (RNF 3) y su confidencialidad (RNF 5).'),
+    ('21. Registrar asignación de tarjeta a empleado', 'Asocia la credencial RFID al empleado: es el dato que después leen los lectores de proximidad (RNF 2).'),
+    ('26. Registrar asignación de derecho de acceso temporal',
+     'Maneja la regla de los permisos temporales, independientes del rol (por ejemplo, un proyecto de investigación en otro edificio), con fecha de vencimiento. Es la base del CU 29 (RNF 7).'),
+    ('28. Registrar intento de acceso',
+     'Es la transacción central y la más exigente: el lector (RFID o de huella) manda la credencial, el sistema la valida contra los derechos del rol y los temporales, registra el intento y, si corresponde, manda la señal de liberación al controlador de la puerta (actor secundario). '
+     'Resuelve los RNF 2, 3 y 4 (broker con los dispositivos), el 5 (huella cifrada con Twofish), el 9 (menos de 3 segundos) y depende del 6 (si la base no está, nadie entra).'),
+    ('29. Notificar vencimiento de derecho de acceso temporal',
+     'Proceso automático, sin actor principal, que corre todos los días y avisa por mail con una semana de anticipación. Resuelve la comunicación con el servidor de mail (RNF 7, actor secundario).'),
+    ('30. Registrar ubicación de lector de acceso',
+     'Configura qué dispositivo (RFID o biométrico) hay en cada puerta de cada edificio o espacio: es lo que necesita el broker para saber con qué lector y con qué controlador habla (RNF 2, 3 y 4).'),
+    ('32. Emitir reporte de intentos de acceso no válidos',
+     'Reporte representativo: recorre el historial de intentos (mucho volumen, se registra cada lectura) y cruza empleado, punto de acceso y derechos. Define cómo se hace el reporte de acceso (CU 31). RNF 1.'),
+    ('33. Iniciar sesión y 34. Cerrar sesión', 'Manejo de usuarios, permisos y sesiones para los módulos de administración (RNF 8). Los tres roles heredan de Usuario.'),
+]
+CA_COB = [('1 Web', 'Todos los de administración'), ('2 RFID', '21, 28, 30'), ('3 Huella', '13, 28, 30'), ('4 Controladores', '28, 30'), ('5 Cifrado', '13, 28'),
+          ('6 BD espejada', '22, 28'), ('7 Mail', '29'), ('8 Usuarios', '33, 34'), ('9 Menos de 3 s', '28')]
+
+
+def cu_acceso():
+    A = {'usu': (60, 290, 'Usuario'), 'rp': (255, 170, 'Responsable\nde personal'), 'ra': (255, 290, 'Responsable\nde accesos'),
+         'adm': (255, 410, 'Administrador\ndel sistema'), 'emp': (960, 60, 'Empleado'), 'ctrl': (960, 240, 'Controlador\nde puertas', True),
+         'mail': (960, 420, 'Gestor de\nemail', True)}
+    C = {'c33': (65, 115, '33. Iniciar sesión', 120), 'c34': (175, 50, '34. Cerrar sesión', 120),
+         'c13': (500, 60, '13. Registrar empleado', 190), 'c21': (500, 150, '21. Registrar asignación\nde tarjeta a empleado', 200),
+         'c22': (500, 240, '22. Registrar derecho\nde acceso', 180), 'c26': (500, 318, '26. Registrar asignación de\nderecho de acceso temporal', 214),
+         'c32': (500, 398, '32. Emitir reporte de intentos\nde acceso no válidos', 220), 'c30': (500, 488, '30. Registrar ubicación\nde lector de acceso', 196),
+         'c28': (770, 150, '28. Registrar intento\nde acceso', 180), 'c29': (770, 420, '29. Notificar vencimiento de\nderecho de acceso temporal', 214)}
+    R = [('rp', 'c13', 'a'), ('rp', 'c21', 'a'), ('ra', 'c22', 'a'), ('ra', 'c26', 'a'), ('ra', 'c32', 'a'), ('adm', 'c30', 'a'),
+         ('rp', 'usu', 'g'), ('ra', 'usu', 'g'), ('adm', 'usu', 'g'), ('usu', 'c33', 'a'), ('usu', 'c34', 'a'),
+         ('emp', 'c28', 'a'), ('c28', 'ctrl', 'a'), ('c29', 'mail', 'a')]
+    return casos_de_uso(A, C, R, 1040, 530)
+
+
+def diseno_acceso():
+    E = [dict(id='pres', tipo='capa', x=6, y=6, w=1088, h=120, titulo='Capa de Presentación'),
+         dict(id='PresWeb', tipo='sub', x=120, y=30, w=860, titulo='PresentacionWeb', cols=4,
+              items=['PresWebEdificios', 'PresWebEspacios', 'PresWebEmpleados', 'PresWebRoles', 'PresWebDerechos', 'PresWebLectores', 'PresWebReportes', 'PresWebLogin']),
+         dict(id='neg', tipo='capa', x=6, y=170, w=1088, h=330, titulo='Capa de Lógica de Negocio'),
+         dict(id='Inst', tipo='sub', x=16, y=220, w=170, titulo='GestionDeInstalaciones', items=['Edificio', 'Espacio', 'TipoEspacio', 'LectorDeAcceso']),
+         dict(id='Pers', tipo='sub', x=196, y=220, w=160, titulo='GestionDePersonal', items=['Empleado', 'Rol', 'Tarjeta', 'Huella']),
+         dict(id='Der', tipo='sub', x=366, y=220, w=170, titulo='GestionDeDerechos', items=['DerechoDeAcceso', 'AsignacionTemporal']),
+         dict(id='Ctrl', tipo='sub', x=546, y=220, w=170, titulo='ControlDeAcceso', items=['IntentoDeAcceso', 'ValidadorDeAcceso']),
+         dict(id='Rep', tipo='sub', x=726, y=220, w=170, titulo='Reportes', items=['GeneradorReportes']),
+         dict(id='Seg', tipo='sub', x=906, y=220, w=178, titulo='Seguridad', items=['Usuario', 'Sesion', 'Permiso']),
+         dict(id='Notif', tipo='sub', x=196, y=400, w=340, titulo='Notificaciones', cols=2, items=['GeneradorNotificaciones', 'InterfazServidorMail']),
+         dict(id='Broker', tipo='sub', x=546, y=400, w=538, titulo='BrokerDeDispositivos', cols=3,
+              items=[('Broker', 'int'), 'ProxyLectorRFID', 'ProxyLectorHuella', 'ProxyControladorPuerta', ('LibreriaTwofish', 'int')]),
+         dict(id='perc', tipo='capa', x=6, y=530, w=1088, h=78, titulo='Capa de Persistencia'),
+         dict(id='Persistencia', tipo='sub', x=430, y=548, w=240, titulo='Persistencia', items=['Persistencia']),
+         dict(id='datc', tipo='capa', x=6, y=632, w=1088, h=66, titulo='Capa de Datos'),
+         dict(id='BD', tipo='bd', x=490, y=646, w=120, h=44, titulo='BD Control\nde Acceso')]
+    I = [('Inst', 'arriba', .5, 'IInstalacion'), ('Pers', 'arriba', .5, 'IEmpleado'), ('Der', 'arriba', .5, 'IDerecho'), ('Ctrl', 'abajo', .78, 'IControlAcceso'),
+         ('Rep', 'arriba', .5, 'IReporte'), ('Seg', 'arriba', .5, 'IUsuario'), ('Notif', 'arriba', .5, 'INotificacion'), ('Broker', 'arriba', .09, 'IDispositivos'),
+         ('Persistencia', 'arriba', .25, 'IMaterializar'), ('Persistencia', 'arriba', .7, 'IDesmaterializar')]
+    C = [('PresWeb', 'i:IInstalacion', 'dep'), ('PresWeb', 'i:IEmpleado', 'dep'), ('PresWeb', 'i:IDerecho', 'dep'), ('PresWeb', 'i:IReporte', 'dep'), ('PresWeb', 'i:IUsuario', 'dep'),
+         ('Der', 'i:INotificacion', 'dep'), ('Ctrl', 'i:IDispositivos', 'dep'), ('Broker', 'i:IControlAcceso', 'dep'),
+         ('neg', 'i:IMaterializar', 'dep'), ('neg', 'i:IDesmaterializar', 'dep'), ('Persistencia', 'BD', 'dep')]
+    return componentes(E, 1100, 704, C, I)
+
+
+def despliegue_acceso():
+    E = [dict(id='pc', tipo='nodo', x=10, y=10, w=200, titulo='PC de administración', items=[('«executable» Navegador', 'exe')]),
+         dict(id='rfid', tipo='nodo', x=232, y=10, w=190, h=62, est='«device»', titulo='Lector RFID (en cada puerta)'),
+         dict(id='huella', tipo='nodo', x=440, y=10, w=205, h=62, est='«device»', titulo='Lector de huella (espacios)'),
+         dict(id='ctrl', tipo='nodo', x=663, y=10, w=175, h=62, est='«device»', titulo='Controlador de acceso'),
+         dict(id='cerr', tipo='nodo', x=915, y=10, w=170, h=62, est='«device»', titulo='Cerradura magnética'),
+         dict(id='app', tipo='nodo', x=10, y=140, w=770, est='«server»', titulo='Servidor web y de aplicaciones (laboratorio, Pacheco)', cols=4,
+              items=[('«executable» ServidorWeb', 'exe'), ('PresentacionWeb', 'pres'), ('GestionDeInstalaciones', 'ent'), ('GestionDePersonal', 'ent'),
+                     ('GestionDeDerechos', 'ent'), ('ControlDeAcceso', 'ent'), ('Reportes', 'ent'), ('Seguridad', 'ent'),
+                     ('Notificaciones', 'int'), ('BrokerDeDispositivos', 'int'), ('LibreriaTwofish', 'int'), ('Persistencia', 'per')]),
+         dict(id='mail', tipo='nodo', x=825, y=140, w=260, est='«server»', titulo='Servidor de mail (Exchange o Mercury)', items=[('ServidorMail', 'ext')]),
+         dict(id='bd1', tipo='nodo', x=60, y=385, w=280, h=100, est='«server»', titulo='Servidor de BD principal'),
+         dict(id='b1', tipo='bd', x=140, y=433, w=120, h=44, titulo='BD Control\nde Acceso'),
+         dict(id='bd2', tipo='nodo', x=460, y=385, w=280, h=100, est='«server»', titulo='Servidor de BD espejo'),
+         dict(id='b2', tipo='bd', x=540, y=433, w=120, h=44, titulo='BD Control\nde Acceso')]
+    C = [('pc', 'app', 'linea', 'HTTPS'), ('rfid', 'app', 'linea', 'TCP/IP'), ('huella', 'app', 'linea', 'TCP/IP cifrado (Twofish)'),
+         ('app', 'ctrl', 'linea', 'TCP/IP'), ('ctrl', 'cerr', 'linea', 'corte de energía'), ('app', 'mail', 'linea', 'SMTP'),
+         ('app', 'bd1', 'linea', 'TCP/IP'), ('app', 'bd2', 'linea', 'TCP/IP'), ('bd1', 'bd2', 'linea', 'Database Mirroring')]
+    return componentes(E, 1095, 495, C)
+
+
+def doc_2024():
+    h = cab('Teórico con las respuestas y práctico (vistas arquitectónicas) con una resolución propia', '2º parcial 2024 · Sistema de control de acceso, resuelto',
+            '<b class="t">Cómo fue</b><p>En 2024 el 2º parcial se tomó en dos partes. <b>Parte 1, teórico (40 puntos):</b> tres preguntas de desarrollo por tema (15, 15 y 10 puntos); acá van las del tema A de una comisión de la tarde (09/09/2024) '
+            'y las del tema B según el preguntero que armaron los alumnos. <b>Parte 2, práctico (60 puntos, 14/09/2024, todos los turnos):</b> las tres vistas arquitectónicas de un sistema de control de acceso '
+            '(funcionalidad 15, diseño 30 y despliegue 15). «La interpretación de la consigna es parte de lo que se evalúa.»</p>'
+            '<p>El enunciado está pasado de las fotos del grupo; en la tabla de casos de uso se corrigieron los objetivos de los CU 11 y 12, que estaban cruzados.</p>')
+    h += '<h2>Teórico · Parte 1</h2><h3>Tema A</h3>' + ''.join(f'<div class="preg"><span class="pts">{p} puntos</span><div class="en">{n}. {en}</div>{r}</div>' for n, p, en, r in CA_TEO_A)
+    h += '<h3>Tema B</h3>' + ''.join(f'<div class="preg"><span class="pts">{p} puntos</span><div class="en">{n}. {en}</div>{r}</div>' for n, p, en, r in CA_TEO_B)
+    h += """<h2>Práctico · Parte 2 · Enunciado</h2>
+    <p><b>Se pide al estudiante que lea y analice atentamente la situación planteada y en base a ello desarrolle las siguientes vistas arquitectónicas:</b></p>
+    <ol><li><b>Vista Arquitectónica de la Funcionalidad.</b> Utilizando un diagrama de casos de uso. Justificar la elección de los casos de uso que incluya en la vista. Para construir esta vista elija los casos de uso que considere de los definidos en la lista de casos de uso que tiene disponible. <i>(15 puntos)</i></li>
+    <li><b>Vista Arquitectónica del Diseño.</b> Utilizando un diagrama de componentes para modelar los subsistemas, componentes e interfaces relevantes. <i>(30 puntos)</i></li>
+    <li><b>Vista Arquitectónica del Despliegue – Nodos y Subsistemas.</b> Utilizando un diagrama de despliegue para modelar la distribución del software (subsistemas y componentes) en los niveles de hardware. <i>(15 puntos)</i></li></ol>
+    <h3>Dominio: Sistema de control de acceso</h3>
+    <p>Un laboratorio farmacéutico de la Argentina requiere desarrollar un sistema de control de acceso a sus instalaciones en la localidad de Pacheco, provincia de Buenos Aires. Este tipo de sistemas determina quién está autorizado a ingresar a una propiedad o a un área restringida dentro de ella, y brinda diversas técnicas para administrar y controlar ese acceso. '
+    'Este sistema permitirá al laboratorio sustituir las cerraduras y llaves tradicionales de las distintas zonas restringidas por seguridad y credenciales electrónicas, que son más difíciles de robar o copiar y requieren validación antes de que una persona pueda obtener acceso.</p>
+    <p><b>Principales funciones del sistema</b></p><ul>
+    <li><b>Autorización:</b> el rol responsable de la gestión de accesos especificará los derechos de acceso de cada persona a edificios o espacios. Por ejemplo, los empleados estarán autorizados a ingresar a un edificio, pero solo contarán con autorización para ingresar a las zonas restringidas relevantes para su grado o función laboral; algunos empleados podrán acceder a un edificio en particular, pero a ninguno de sus espacios (puede haber registros de acceso a edificios para una persona aunque no tenga ningún acceso a un espacio de ese edificio).</li>
+    <li><b>Autenticación:</b> el sistema validará una solicitud de ingreso mediante las credenciales de acceso que presenta la persona; por ejemplo, valida las credenciales con una base de personas autorizadas.</li>
+    <li><b>Acceso:</b> cuando el sistema autentica una solicitud, concede acceso abriendo una puerta cerrada.</li>
+    <li><b>Gestión:</b> los administradores de acceso administran la base de datos de control de acceso agregando o eliminando personas autorizadas, para que los dispositivos de control de acceso solo validen las solicitudes basadas en información actual.</li>
+    <li><b>Informes y reportes:</b> cada vez que una persona solicita acceso, el sistema genera datos que proporcionan información de gestión importante. Los datos del control de acceso a puertas ayudan a supervisar el desempeño de los sistemas a través de informes como: historial de actividad de la puerta (quién abrió una puerta específica y a qué hora) e intentos de acceso no válidos (usuarios que intentan utilizar sus credenciales en un punto de acceso no autorizado).</li></ul>
+    <p><b>Configuración de los edificios, espacios y dispositivos de acceso.</b> El laboratorio cuenta con un predio de varias hectáreas donde se ubican distintos edificios, que cuentan con espacios tales como coworking o espacio común de trabajo, laboratorios, oficinas, comedor y salas de servidores, entre otros. El sistema permitirá configurar los edificios y espacios para asignar luego los derechos de acceso.</p>
+    <p><b>Componentes de un sistema de control de acceso:</b> credenciales de control de acceso a puertas; lectores de acceso; controladores de control de acceso; cerraduras electrónicas para control de acceso a puertas; software de control de acceso y almacenamiento de datos.</p>
+    <ul><li><b>Credenciales:</b> son lo que las personas presentarán a un lector de acceso cuando quieran ingresar al edificio o espacio. Serán de dos tipos: <i>tarjetas de acceso de proximidad</i>, con tecnología RFID (radiofrecuencia), que conceden acceso sin contacto cuando la tarjeta está cerca del lector; y una <i>solución biométrica</i> de huella dactilar.</li>
+    <li><b>Lectores de acceso:</b> en las puertas de los edificios y espacios se ubicará un lector que habilitará o denegará el acceso. Se corresponden con las credenciales: lectores de tarjetas RFID (las personas presentan sus credenciales dentro del alcance del lector) y lectores biométricos (la huella se escanea para validarla con la base de datos que contiene la información biométrica).</li>
+    <li><b>Controladores de control de acceso:</b> cuando el lector recibe los datos de la credencial, los envía al software de control de acceso para su validación. Si el resultado es positivo, el software envía una señal de «liberación» al controlador para que abra la puerta. El sistema registrará todas las solicitudes de acceso con los datos de la puerta, la identidad de la persona y el tipo de credencial utilizada.</li>
+    <li><b>Cerraduras electrónicas:</b> las puertas permanecen cerradas hasta que se validan las credenciales y una señal de liberación las abre. El laboratorio contará con cerraduras magnéticas: un electroimán fijado al marco que se adhiere a una placa metálica de la puerta mientras fluye corriente; cuando se validan las credenciales, el controlador envía una señal que corta la energía y la persona puede abrir.</li></ul>
+    <p><b>Política de acceso para el personal del laboratorio.</b> El sistema controlará los accesos según la política <i>control de acceso basado en reglas</i>: se conceden derechos de acceso según el rol de la persona y los espacios específicos a los que está autorizado. Por ejemplo, el rol <i>laboratorista</i> puede acceder al laboratorio 5 (piso 2 del edificio X), al laboratorio 3 (piso 1 del edificio X) y al comedor (planta baja del edificio Y), y a ningún otro espacio ni edificio: Florencia, que tiene ese rol, puede entrar a esos espacios. '
+    'Carlos, con rol <i>administrativo</i>, puede acceder al coworking (piso 2 del edificio Y) y al comedor (planta baja del edificio Y), y a ningún otro espacio ni edificio. '
+    'Los derechos según roles y espacios pueden variar en el tiempo, y se permiten <b>asignaciones temporales</b> para una persona, independientes del rol: por ejemplo, Florencia puede tener acceso al laboratorio 7 del edificio Z durante un proyecto de investigación. '
+    'El sistema notificará diariamente por email, con una semana de anticipación, el vencimiento de las habilitaciones de acceso temporal a los responsables del control de acceso del laboratorio.</p>
+    <p><b>Objetivo del producto:</b> procesar y brindar información para gestionar el control de los accesos de personas a las instalaciones (edificios y espacios) de un laboratorio farmacéutico. '
+    '<b>Alcances:</b> administración de edificios y espacios; administración de empleados que requieren acceso; administración de derechos de acceso; gestión de accesos a edificios y espacios; generación y emisión de reportes vinculados con autorizaciones y accesos del personal.</p>
+    <p><b>Casos de uso</b> (los incluidos alcanzan para construir la vista de funcionalidad; AP: actor principal; AS: actor secundario):</p>"""
+    h += tabla(['Caso de uso', 'Objetivo', 'Actores'], CA_CU, 'lcu')
+    h += '<p><b>Requerimientos no funcionales significativos para la arquitectura</b></p>' + tabla(['Nº', 'Nombre', 'Descripción', 'Justificación'], CA_RNF, 'rnf sin-spa')
+    h += """<h2>Resolución</h2>
+    <div class="porque">Una resolución posible, con el formato de los casos resueltos de la cátedra. El enunciado ya da la pista del estilo: tres RNF dicen «aplicación del patrón Broker» para hablar con los lectores y los controladores de las puertas. El resto es un monolito en capas, como el de 2023.</div>
+    <h3>1 · Vista de funcionalidad: por qué cada caso de uso</h3>
+    <p>Se eligen los casos de uso <b>arquitectónicamente significativos</b>: un ABMC representativo, la transacción central (el intento de acceso), los que resuelven RNF (dispositivos, mail, cifrado, sesión) y un reporte representativo. El diagrama está en la hoja siguiente.</p>"""
+    h += tabla(['Caso de uso', 'Justificación'], CA_JUST, 'just')
+    cob = ('<table class="cob" style="width:100%;margin-top:3pt"><tr><th>RNF</th>' + ''.join(f'<th>{r}</th>' for r, _ in CA_COB) + '</tr>'
+           '<tr><td>Lo resuelven los CU</td>' + ''.join(f'<td>{c}</td>' for _, c in CA_COB) + '</tr></table>')
+    h += hoja('1 · Vista arquitectónica de la funcionalidad', cu_acceso(),
+              '<p>Los tres roles heredan de Usuario los casos de uso de sesión. Los actores secundarios (en violeta) son el hardware y el servidor de mail de los RNF. El CU 29 no tiene actor principal: lo dispara el sistema todos los días. '
+              '<b>Control:</b> cada RNF significativo queda cubierto por al menos un caso de uso de la vista (el 6 se resuelve sobre todo en el despliegue).</p>' + cob, alto=118)
+    nota = """<ul><li><b>Layered (en capas):</b> presentación web, lógica de negocio, persistencia y datos; cada capa usa solo las interfaces de la de abajo.</li>
+    <li><b>Broker:</b> el subsistema <i>BrokerDeDispositivos</i> es el intermediario con el hardware. Tiene un <b>proxy por tipo de dispositivo</b> (lector RFID, lector de huella, controlador de puerta) que traduce su protocolo: el broker recibe la lectura, la pasa a <i>ControlDeAcceso</i> (IControlAcceso) y, si se valida, manda la señal de liberación al controlador (IDispositivos). Así se suma otro tipo de lector sin tocar la lógica (RNF 2, 3 y 4). La librería <b>Twofish</b> descifra los datos de la huella (RNF 5).</li>
+    <li><b>N-Tier cliente-servidor:</b> la vista de ejecución: navegador → servidor web y de aplicaciones → servidor de base de datos.</li>
+    <li>Subsistemas de negocio <b>por dominio</b>; <i>Notificaciones</i> tiene el componente de interfaz con el servidor de mail (RNF 7) y <i>Seguridad</i> maneja usuarios, permisos y sesiones (RNF 8).</li></ul>"""
+    h += hoja('2 · Vista arquitectónica del diseño: estilos, subsistemas, componentes e interfaces', diseno_acceso(), nota, alto=116)
+    nota = """<ul><li>Todo el software corre en el <b>servidor web y de aplicaciones</b> del laboratorio; la administración se hace desde un navegador (RNF 1).</li>
+    <li>Los <b>lectores</b> mandan las lecturas por la red interna al broker (la de huella, cifrada con Twofish: RNF 5) y el servidor manda la señal al <b>controlador de acceso</b>, que corta la energía de la <b>cerradura magnética</b>. Todo en menos de 3 segundos (RNF 9).</li>
+    <li><b>Dos servidores de base de datos</b> con la base espejada (Database Mirroring): si uno se cae, el otro sigue dando servicio 7×24 (RNF 6).</li>
+    <li>El <b>servidor de mail</b> (Exchange o Mercury) envía los avisos de vencimiento por SMTP (RNF 7).</li></ul>"""
+    h += hoja('3 · Vista arquitectónica del despliegue: nodos y componentes', despliegue_acceso(), nota, alto=124)
     return h

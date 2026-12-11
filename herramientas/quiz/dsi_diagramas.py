@@ -361,7 +361,9 @@ def casos_de_uso(actores, casos, relaciones, W, H):
                  f"<line x1='{x - 11}' y1='{y - 8}' x2='{x + 11}' y2='{y - 8}' stroke='{c}' stroke-width='1.3'/>"
                  f"<polyline points='{x - 9},{y + 18} {x},{y + 4} {x + 9},{y + 18}' fill='none' stroke='{c}' stroke-width='1.3'/>")
         n = txt.count('\n') + 1
-        s.append(_lineas(x, y + 27 + (n - 1) * 5.5, txt, 9, 'middle', 'bold', '#334155'))
+        # con un borde blanco, para que se lea aunque una línea pase por abajo
+        s.append("<g style='paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round'>"
+                 + _lineas(x, y + 27 + (n - 1) * 5.5, txt, 9, 'middle', 'bold', '#334155') + '</g>')
     s.append('</svg>')
     return ''.join(s)
 
@@ -470,7 +472,8 @@ def componentes(elementos, W, H, conexiones=(), interfaces=()):
                 s.append(_lineas(ix + (iw - 13) / 2, iy + IH / 2, nom, max(6.2, tam), 'middle', 'bold'))
                 cajas[e['id'] + '/' + nom] = (ix, iy, iw, IH)
     s += encima
-    # interfaces provistas
+    # interfaces provistas (el nombre se escribe al final, del lado del que no llegan flechas)
+    rotulos = []
     for (k, lado, fr, nom) in interfaces:
         x, y, w, h = cajas[k]
         if lado in ('arriba', 'abajo'):
@@ -480,7 +483,7 @@ def componentes(elementos, W, H, conexiones=(), interfaces=()):
             py = y + h * fr; px = x if lado == 'izq' else x + w; cx, cy = px + (-16 if lado == 'izq' else 16), py
             tx, ty, an = cx + (-8 if lado == 'izq' else 8), cy - 7, 'end' if lado == 'izq' else 'start'
         s.append(f"<line x1='{px:.1f}' y1='{py:.1f}' x2='{cx:.1f}' y2='{cy:.1f}' stroke='#334155'/><circle cx='{cx:.1f}' cy='{cy:.1f}' r='5' fill='white' stroke='#334155' stroke-width='1.1'/>")
-        s.append(_t(tx, ty, nom, 7.6, an, 'normal', '#1e3a8a'))
+        rotulos.append((nom, lado, cx, tx, ty, an))
         cajas['i:' + nom] = (cx - 5, cy - 5, 10, 10)
 
     def centro(k):
@@ -508,5 +511,11 @@ def componentes(elementos, W, H, conexiones=(), interfaces=()):
             mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2; ancho = ANCHO_LETRA * 7.6 * len(et) + 6
             lin.append(f"<rect x='{mx - ancho / 2:.1f}' y='{my - 9:.1f}' width='{ancho:.1f}' height='12' fill='white' opacity='.92'/>" + _t(mx, my, et, 7.6, 'middle', 'normal', '#1e3a8a'))
     s += lin   # arriba de todo: van de borde a borde, así que no tapan el texto de las cajas que unen
+    for nom, lado, cx, tx, ty, an in rotulos:
+        if lado in ('arriba', 'abajo'):
+            xs = [centro(c[0])[0] for c in conexiones if c[1] == 'i:' + nom and c[0] in cajas]
+            if xs and sum(xs) / len(xs) > cx + 2:   # las flechas llegan desde la derecha: el nombre va a la izquierda
+                tx, an = cx - 8, 'end'
+        s.append("<g style='paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round'>" + _t(tx, ty, nom, 7.6, an, 'normal', '#1e3a8a') + '</g>')
     s.append('</svg>')
     return ''.join(s)
