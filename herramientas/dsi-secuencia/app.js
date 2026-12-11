@@ -18,6 +18,8 @@
     const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(G)); } catch (e) { /* lleno o bloqueado */ } };
     const estadoEj = id => (G.ej[id] = G.ej[id] || { items: [], ok: false, vio: false, pistas: 0 });
     let S = { desde: null, hacia: null, sel: null, edit: null, res: null, sol: false, _nombre: '' };
+    let GEO = null;        // geometría del último lienzo editable: posición de cada línea de vida y de cada fila
+    let DR = null, sinClick = false, ultClick = { i: null, t: 0 };   // el arrastre en curso; sinClick evita que el click del final del arrastre cuente
     const ej = () => D.ejercicios.find(e => e.id === G.cur);
     const delCaso = c => D.ejercicios.filter(e => e.caso === c);
     root.classList.add('dsq');
@@ -48,16 +50,22 @@
       }
       const out = [], pila = [], rects = []; let y = 80;
       for (const f of filas) {
-        if (f.t === 'loop' || f.t === 'opt') { pila.push({ f, y0: y - 6, min: Infinity, max: -Infinity }); y += 24; if (f.i != null) rects.push({ i: f.i, y0: y - 30, y1: y - 6 }); continue; }
-        if (f.t === 'fin') { const p = pila.pop(); if (!p) continue; out.push({ frag: p, y1: y + 2 }); y += 12; if (f.i != null) rects.push({ i: f.i, y0: y - 14, y1: y - 2 }); continue; }
+        if (f.t === 'loop' || f.t === 'opt') { if (pila.length) pila[pila.length - 1].n++; pila.push({ f, y0: y - 6, min: Infinity, max: -Infinity, n: 0 }); y += 24; if (f.i != null) rects.push({ i: f.i, y0: y - 30, y1: y - 6 }); continue; }
+        if (f.t === 'fin') {
+          const p = pila.pop(); if (!p) continue;
+          if (!p.n && op.activa) { out.push({ hueco: true, y: y + 8 }); y += 24; }   // vacío: lugar para soltar mensajes adentro
+          out.push({ frag: p, y1: y + 2, fin: f.i }); y += 12; if (f.i != null) rects.push({ i: f.i, y0: y - 14, y1: y - 2 }); continue;
+        }
         if (f.t !== 'm' || X[f.d] === undefined || X[f.h] === undefined) continue;
         const alto = f.d === f.h ? 34 : 26;
+        if (pila.length) pila[pila.length - 1].n++;
         for (const p of pila) { p.min = Math.min(p.min, X[f.d], X[f.h]); p.max = Math.max(p.max, X[f.d], X[f.h] + (f.d === f.h ? 40 : 0)); }
         out.push({ m: f, y }); if (f.i != null) rects.push({ i: f.i, y0: y - 15, y1: y + alto - 15 });
         y += alto;
       }
       while (pila.length) { const p = pila.pop(); out.push({ frag: p, y1: y + 2, abierto: true }); y += 12; }
       const H = Math.max(y + 18, op.min || 150);
+      if (op.activa) GEO = { vidas: vidas.map(v => [v[0], X[v[0]]]), filas: rects.slice().sort((a, b) => a.y0 - b.y0), fin: y };
       const s = [`<svg xmlns="http://www.w3.org/2000/svg" class="diag" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`];
       for (const r of rects) {
         const k = (filas.find(f => f.i === r.i) || {}).k || '';
@@ -72,22 +80,29 @@
         s.push(`<line class="linea-vida" x1="${cx}" y1="54" x2="${cx}" y2="${H - 6}"/>`);
       });
       for (const o of out) {
+        if (o.hueco) { s.push(`<text class="hueco" x="34" y="${o.y}">arrastrá mensajes acá adentro</text>`); continue; }
         if (o.frag) {
           const p = o.frag, izq = isFinite(p.min) ? p.min - 30 : 20, der = isFinite(p.max) ? p.max + 36 : W - 20;
           s.push(`<rect class="frag" x="${izq}" y="${p.y0}" width="${Math.max(der - izq, 120)}" height="${o.y1 - p.y0}" rx="2"/>`);
-          s.push(`<path class="frag-tab" d="M${izq},${p.y0 + 15}h30l6,-6v-9h-36z"/><text class="frag-t" x="${izq + 4}" y="${p.y0 + 11}">${p.f.t}</text>`);
-          s.push(`<text class="frag-c" x="${izq + 42}" y="${p.y0 + 11}">[${esc(p.f.c || '…')}]</text>`);
+          const fi = p.f.i != null && op.activa ? ` data-fragi="${p.f.i}" data-fila="${p.f.i}"` : '';
+          s.push(`<g class="frag-cab"${fi}><path class="frag-tab" d="M${izq},${p.y0 + 15}h30l6,-6v-9h-36z"/><text class="frag-t" x="${izq + 4}" y="${p.y0 + 11}">${p.f.t}</text>`
+            + `<text class="frag-c"${p.f.i != null ? ` data-etq="${p.f.i}"` : ''} x="${izq + 42}" y="${p.y0 + 11}">[${esc(p.f.c || '…')}]</text></g>`);
+          if (o.fin != null && op.activa) s.push(`<line class="frag-fin" data-fini="${o.fin}" x1="${izq}" y1="${o.y1}" x2="${izq + Math.max(der - izq, 120)}" y2="${o.y1}"/>`);
           if (o.abierto) s.push(`<text class="frag-c" x="${izq + 4}" y="${o.y1 - 2}">(sin cerrar)</text>`);
           continue;
         }
-        const m = o.m, x1 = X[m.d], x2 = X[m.h], y0 = o.y, k = m.k ? ' ' + m.k : '';
+        const m = o.m, x1 = X[m.d], x2 = X[m.h], y0 = o.y, edit = op.activa && m.i != null;
+        const k = (m.k ? ' ' + m.k : '') + (edit && S.sel === m.i ? ' sel' : ''), df = edit ? ` data-fila="${m.i}"` : '', de = edit ? ` data-etq="${m.i}"` : '';
+        const nom = m.n ? esc(m.n) : '¿nombre?', cv = m.n ? '' : ' class="vacio"';
         const num = op.numerar && m.num ? `<text class="num" x="6" y="${y0 + 4}">${m.num}</text>` : '';
         if (m.d === m.h) {
-          s.push(`<g class="msg${k}">${num}<polyline points="${x1},${y0} ${x1 + 24},${y0} ${x1 + 24},${y0 + 12} ${x1 + 7},${y0 + 12}" fill="none"/><polygon points="${x1},${y0 + 12} ${x1 + 8},${y0 + 8} ${x1 + 8},${y0 + 16}"/><text x="${x1 + 29}" y="${y0 + 4}">${esc(m.n)}</text></g>`);
+          s.push(`<g class="msg${k}"${df}>${num}<polyline points="${x1},${y0} ${x1 + 24},${y0} ${x1 + 24},${y0 + 12} ${x1 + 7},${y0 + 12}" fill="none"/><polygon points="${x1},${y0 + 12} ${x1 + 8},${y0 + 8} ${x1 + 8},${y0 + 16}"/><text${cv}${de} x="${x1 + 29}" y="${y0 + 4}">${nom}</text>`
+            + (edit ? `<circle class="asa" data-asa="dh" data-fila="${m.i}" cx="${x1 + 24}" cy="${y0 + 6}" r="5"/>` : '') + '</g>');
         } else {
           const dir = x2 > x1 ? 1 : -1, bx = x2 - dir * 8, largo = Math.abs(x2 - x1) > (m.n || '').length * 5.9 + 10;
           const tx = largo ? (x1 + x2) / 2 : x1 + dir * 6, an = largo ? 'middle' : dir > 0 ? 'start' : 'end';
-          s.push(`<g class="msg${k}">${num}<line x1="${x1}" y1="${y0}" x2="${bx}" y2="${y0}"/><polygon points="${x2},${y0} ${bx},${y0 - 4} ${bx},${y0 + 4}"/><text x="${tx}" y="${y0 - 4}" text-anchor="${an}">${esc(m.n)}</text></g>`);
+          s.push(`<g class="msg${k}"${df}>${num}<line x1="${x1}" y1="${y0}" x2="${bx}" y2="${y0}"/><polygon points="${x2},${y0} ${bx},${y0 - 4} ${bx},${y0 + 4}"/><text${cv}${de} x="${tx}" y="${y0 - 4}" text-anchor="${an}">${nom}</text>`
+            + (edit ? `<circle class="asa" data-asa="d" data-fila="${m.i}" cx="${x1}" cy="${y0}" r="5"/><circle class="asa" data-asa="h" data-fila="${m.i}" cx="${x2}" cy="${y0}" r="5"/>` : '') + '</g>');
         }
       }
       s.push('</svg>');
@@ -182,6 +197,11 @@
       const a = D.ejercicios.find(x => x.id === e.antes), hay = new Set(e.vidas.map(v => v[0]));
       return a.sol.filter(f => f.t === 'm' && !f.opc && hay.has(f.d) && hay.has(f.h)).map(f => Object.assign({}, f, { i: null, k: 'antes' }));
     }
+    const PIEZAS = [['m', 'Mensaje', '<line x1="4" y1="12" x2="36" y2="12"/><polygon class="ll" points="43,12 35,8 35,16"/>'],
+      ['auto', 'Autollamada', '<polyline points="8,6 32,6 32,17 15,17"/><polygon class="ll" points="8,17 15,13 15,21"/>'],
+      ['loop', 'loop', '<rect x="2" y="3" width="42" height="19"/><path d="M2,11h17l3,-3v-5h-20z"/><text x="4" y="9.5">loop</text>'],
+      ['opt', 'opt', '<rect x="2" y="3" width="42" height="19"/><path d="M2,11h14l3,-3v-5h-17z"/><text x="4" y="9.5">opt</text>']];
+    const paleta = () => `<div class="paleta"><span class="pal-t">Arrastrá al diagrama<br><span class="muted">o tocá para agregar</span></span>${PIEZAS.map(([id, n, d]) => `<button class="pieza" data-pieza="${id}" title="Arrastralo al lugar del diagrama donde va, o tocalo para agregarlo después de lo seleccionado"><svg viewBox="0 0 46 24">${d}</svg><span>${n}</span></button>`).join('')}</div>`;
     function vistaEjercicio() {
       const e = ej(), st = estadoEj(e.id), k = D.casos[e.caso], es = delCaso(e.caso), n = es.indexOf(e);
       e.vidas.forEach(v => { TIPO[v[0]] = v[2]; });
@@ -211,17 +231,17 @@
           <section class="card contexto"><h3>Lo que tenés que saber del caso</h3><ul>${k.contexto.map(x => `<li>${x}</li>`).join('')}</ul></section>
         </div>
         <div class="der"><section class="card armar">
-          <p class="ayuda"><b>1</b> Tocá la línea de vida que manda, <b>2</b> la que recibe (la misma, para una autollamada) y <b>3</b> escribí el mensaje.${antes.length ? ' Lo gris es la parte anterior.' : ''}</p>
-          <div class="lienzo">${diagrama(e.vidas, filas, { activa: { desde: S.desde, hacia: S.hacia } })}</div>
+          ${paleta()}
+          <p class="ayuda">Soltá la pieza donde va: se acomoda sola a la línea de vida más cercana y entre los mensajes. Escribí el nombre arriba y Enter. Para corregirla, arrastrala o arrastrá sus puntas a otra línea de vida; doble clic para renombrar. También podés tocar la línea de vida que manda y la que recibe.${antes.length ? ' Lo gris es la parte anterior.' : ''}</p>
+          <div class="lienzo">${diagrama(e.vidas, filas, { activa: { desde: S.desde, hacia: S.hacia }, min: 260 })}${S.edit != null && st.items[S.edit] ? `<input class="en-diag" data-campo="nombre" placeholder="${st.items[S.edit].t === 'm' ? 'nombreDelMensaje()' : 'condición: por cada cuota…'}" autocomplete="off" spellcheck="false">` : ''}</div>
           <div class="barra">
             <label>De <select data-campo="de"><option value="">—</option>${opciones}</select></label>
             <label>A <select data-campo="a"><option value="">—</option>${opciones}</select></label>
-            <input data-campo="nombre" placeholder="${S.edit != null && st.items[S.edit] && st.items[S.edit].t !== 'm' ? 'condición del fragmento' : 'nombreDelMensaje()'}" autocomplete="off" spellcheck="false">
+            ${S.edit != null && st.items[S.edit] ? '<span class="en-diag-t">Escribí el nombre en el diagrama, arriba de la flecha.</span>' : '<input data-campo="nombre" placeholder="nombreDelMensaje()" autocomplete="off" spellcheck="false">'}
             <button class="btn prim" data-acc="agregar">${S.edit != null ? 'Guardar' : 'Agregar'}</button>
           </div>
           <div class="sugs">${sugerencias().map(t => `<button class="sug" data-sug="${esc(t)}">${esc(t)}</button>`).join('')}</div>
           <div class="herr">
-            <button class="btn" data-frag="loop">+ loop</button><button class="btn" data-frag="opt">+ opt</button><button class="btn" data-frag="fin">Cerrar fragmento</button>
             <span class="sep"></span>
             <button class="btn" data-acc="subir" ${selFila ? '' : 'disabled'} title="Subir">↑</button><button class="btn" data-acc="bajar" ${selFila ? '' : 'disabled'} title="Bajar">↓</button>
             <button class="btn" data-acc="editar" ${selFila ? '' : 'disabled'}>Editar</button><button class="btn" data-acc="borrar" ${selFila ? '' : 'disabled'}>Borrar</button>
@@ -242,10 +262,18 @@
       if (G.vista === 'ej') {
         $('[data-campo="de"]').value = S.desde || ''; $('[data-campo="a"]').value = S.hacia || '';
         const st = estadoEj(G.cur), inp = $('[data-campo="nombre"]');
-        if (S.edit != null && st.items[S.edit]) { const f = st.items[S.edit]; inp.value = f.t === 'm' ? f.n : f.c || ''; }
-        else if (S._nombre) inp.value = S._nombre;
-        if (foco) inp.focus({ preventScroll: true });
+        if (S._nombre) inp.value = S._nombre;
+        else if (S.edit != null && st.items[S.edit]) { const f = st.items[S.edit]; inp.value = f.t === 'm' ? f.n : f.c || ''; }
+        if (S.edit != null) colocarEditor();
+        if (foco || S.edit != null) inp.focus({ preventScroll: true });
       }
+    }
+    function colocarEditor() {
+      const L = $('.armar .lienzo'), t = L && L.querySelector(`[data-etq="${S.edit}"]`), inp = $('.en-diag');
+      if (!t || !inp) return;
+      const r = t.getBoundingClientRect(), R = L.getBoundingClientRect();
+      inp.style.left = Math.max(4, Math.min(r.left - R.left + L.scrollLeft - 6, L.scrollWidth - 250)) + 'px';
+      inp.style.top = Math.max(2, r.top - R.top + L.scrollTop - 9) + 'px';
     }
     const ir = destino => {
       const [v, id] = destino.split(':');
@@ -270,7 +298,7 @@
         const f = st.items[S.edit];
         if (f.t === 'm') { if (!S.desde || !S.hacia) return aviso('Elegí de qué línea de vida a cuál va.'); const n = nombreLimpio(txt); if (!n) return aviso('Escribí el nombre del mensaje.'); Object.assign(f, { d: S.desde, h: S.hacia, n }); }
         else f.c = txt.trim();
-        S.edit = null; S.res = null; S._nombre = ''; guardar(); return render(true);
+        S.edit = null; S.nuevo = null; S.res = null; S._nombre = ''; guardar(); return render(false);
       }
       if (!S.desde || !S.hacia) return aviso('Primero tocá la línea de vida que manda y la que recibe (o elegilas en De y A).');
       const n = nombreLimpio(txt); if (!n) return aviso('Escribí el nombre del mensaje, por ejemplo ' + (sugerencias()[0] || 'getNombre()') + '.');
@@ -279,12 +307,111 @@
       S.sel = S.sel != null ? pos : null; S.res = null; S._nombre = '';
       guardar(); render(true);
     }
+    function agregarPieza(tipo, pos, vida) {
+      const st = estadoEj(G.cur), vs = ej().vidas, idx = id => vs.findIndex(v => v[0] === id);
+      if (pos == null) pos = S.sel != null ? S.sel + 1 : st.items.length;
+      if (tipo === 'loop' || tipo === 'opt') {
+        st.items.splice(pos, 0, { t: tipo, c: '' }, { t: 'fin' });   // el fragmento ya viene cerrado: después se le sueltan los mensajes adentro
+      } else {
+        const d = vida || S.desde || vs[0][0];
+        const h = tipo === 'auto' ? d : !vida && S.hacia && S.hacia !== d ? S.hacia : (vs[idx(d) + 1] || vs[idx(d) - 1])[0];
+        st.items.splice(pos, 0, { t: 'm', d, h, n: '' }); S.desde = d; S.hacia = h;
+      }
+      S.edit = S.sel = S.nuevo = pos; S.res = null; S._nombre = '';
+      guardar(); render(true);
+    }
+    const finDe = (it, i) => { let n = 0; for (let k = i; k < it.length; k++) { if (it[k].t === 'loop' || it[k].t === 'opt') n++; else if (it[k].t === 'fin' && --n === 0) return k; } return i; };
+    const inicioDe = (it, j) => { let n = 0; for (let k = j; k >= 0; k--) { if (it[k].t === 'fin') n++; else if ((it[k].t === 'loop' || it[k].t === 'opt') && --n === 0) return k; } return -1; };
+    const enSVG = (cx, cy) => { const g = $('.armar .lienzo svg'), m = g && g.getScreenCTM(); return m ? new DOMPoint(cx, cy).matrixTransform(m.inverse()) : null; };
+    const sobreLienzo = (cx, cy) => { const l = $('.armar .lienzo'); if (!l) return false; const r = l.getBoundingClientRect(); return cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom; };
+    const vidaCerca = x => GEO.vidas.reduce((a, v) => Math.abs(v[1] - x) < Math.abs(a[1] - x) ? v : a)[0];
+    const posEn = y => { for (const f of GEO.filas) if ((f.y0 + f.y1) / 2 > y) return f.i; return estadoEj(G.cur).items.length; };
+    const yDePos = i => { const f = GEO.filas.find(r => r.i === i); return f ? f.y0 - 1 : (GEO.filas.length ? GEO.filas[GEO.filas.length - 1].y1 + 2 : 66); };
+    function mostrarArrastre(cx, cy) {
+      const g = $('.armar .lienzo svg'); if (!g || !GEO) return;
+      let capa = g.querySelector('.capa-arr'); if (!capa) { capa = document.createElementNS('http://www.w3.org/2000/svg', 'g'); capa.setAttribute('class', 'capa-arr'); g.appendChild(capa); }
+      const p = enSVG(cx, cy), W = +g.getAttribute('width');
+      if (!p || !sobreLienzo(cx, cy)) { capa.innerHTML = ''; return; }
+      const X = Object.fromEntries(GEO.vidas), it = estadoEj(G.cur).items;
+      if (DR.tipo === 'asa') {
+        const f = it[DR.i], v = vidaCerca(p.x), fy = +DR.y;
+        const a = DR.lado === 'd' ? X[v] : X[f.d], b = DR.lado === 'h' ? X[v] : DR.lado === 'dh' ? X[v] : X[f.h];
+        capa.innerHTML = DR.lado === 'dh' ? `<g class="fantasma"><polyline points="${a},${fy - 6} ${a + 24},${fy - 6} ${a + 24},${fy + 6} ${a + 7},${fy + 6}" fill="none"/></g>`
+          : `<g class="fantasma"><line x1="${a}" y1="${fy}" x2="${b}" y2="${fy}"/><circle cx="${X[v]}" cy="${fy}" r="6"/></g>`;
+        return;
+      }
+      const y = yDePos(posEn(p.y));
+      let fan = '';
+      if (DR.tipo === 'pieza' && (DR.pieza === 'm' || DR.pieza === 'auto')) {
+        const v = vidaCerca(p.x), k = GEO.vidas.findIndex(w => w[0] === v), x1 = X[v], o = GEO.vidas[k + 1] || GEO.vidas[k - 1];
+        fan = DR.pieza === 'auto' ? `<polyline points="${x1},${y + 8} ${x1 + 24},${y + 8} ${x1 + 24},${y + 20} ${x1 + 7},${y + 20}" fill="none"/>` : `<line x1="${x1}" y1="${y + 12}" x2="${o[1]}" y2="${y + 12}"/>`;
+      }
+      capa.innerHTML = `<line class="drop-linea" x1="4" y1="${y}" x2="${W - 4}" y2="${y}"/><g class="fantasma">${fan}</g>`;
+    }
+    function soltar(cx, cy) {
+      const st = estadoEj(G.cur), it = st.items, p = enSVG(cx, cy);
+      if (!p || !GEO || !sobreLienzo(cx, cy)) return render(false);
+      let pos = posEn(p.y);
+      if (DR.tipo === 'pieza') return agregarPieza(DR.pieza, pos, DR.pieza === 'loop' || DR.pieza === 'opt' ? null : vidaCerca(p.x));
+      const i = DR.i, vi = id => GEO.vidas.findIndex(v => v[0] === id);
+      if (DR.tipo === 'asa') { const f = it[i], v = vidaCerca(p.x); if (DR.lado === 'dh') f.d = f.h = v; else f[DR.lado] = v; S.sel = i; }
+      else if (DR.tipo === 'fila') {
+        const f = it[i], corre = vi(vidaCerca(p.x)) - vi(vidaCerca(DR.sx)), nd = GEO.vidas[vi(f.d) + corre], nh = GEO.vidas[vi(f.h) + corre];
+        if (corre && nd && nh) { f.d = nd[0]; f.h = nh[0]; }
+        it.splice(i, 1); if (pos > i) pos--; it.splice(pos, 0, f); S.sel = pos;
+      } else if (DR.tipo === 'bloque') {
+        const j = finDe(it, i);
+        if (pos <= i || pos > j) { const b = it.splice(i, j - i + 1); if (pos > j) pos -= b.length; it.splice(pos, 0, ...b); S.sel = pos; }
+      } else if (DR.tipo === 'fin') {
+        const ini = inicioDe(it, i); it.splice(i, 1); if (pos > i) pos--; pos = Math.max(pos, ini + 1); it.splice(pos, 0, { t: 'fin' }); S.sel = null;
+      }
+      S.edit = null; S.res = null; guardar(); render(false);
+    }
+    root.addEventListener('pointerdown', ev => {
+      if (G.vista !== 'ej' || ev.button > 0 || ev.target.closest('.en-diag')) return;
+      const pz = ev.target.closest('[data-pieza]'), L = ev.target.closest('.armar .lienzo');
+      let d = null;
+      if (pz) d = { tipo: 'pieza', pieza: pz.dataset.pieza };
+      else if (L) {
+        const it = estadoEj(G.cur).items, asa = ev.target.closest('[data-asa]'), fin = ev.target.closest('[data-fini]'), cab = ev.target.closest('[data-fragi]'), fil = ev.target.closest('[data-fila]');
+        if (asa) d = { tipo: 'asa', i: +asa.dataset.fila, lado: asa.dataset.asa, y: asa.getAttribute('cy') };
+        else if (fin) d = { tipo: 'fin', i: +fin.dataset.fini };
+        else if (cab) d = { tipo: 'bloque', i: +cab.dataset.fragi };
+        else if (fil && it[+fil.dataset.fila]) { const i = +fil.dataset.fila, t = it[i].t; d = { tipo: t === 'm' ? 'fila' : t === 'fin' ? 'fin' : 'bloque', i }; }
+      }
+      if (!d) return;
+      if (d.tipo !== 'pieza') { const q = enSVG(ev.clientX, ev.clientY); if (!q) return; d.sx = q.x; }
+      DR = Object.assign(d, { x0: ev.clientX, y0: ev.clientY, movio: false, id: ev.pointerId });
+    });
+    root.addEventListener('pointermove', ev => {
+      if (!DR || ev.pointerId !== DR.id) return;
+      if (!DR.movio) {
+        if (Math.hypot(ev.clientX - DR.x0, ev.clientY - DR.y0) < 6) return;
+        DR.movio = true; try { root.setPointerCapture(DR.id); } catch (e) { /* sin captura */ }
+        if (DR.tipo === 'pieza') { const g = document.createElement('div'); g.className = 'dsq dsq-fantasma'; g.innerHTML = $(`[data-pieza="${DR.pieza}"]`).outerHTML; document.body.appendChild(g); DR.fant = g; }
+        root.classList.add('arrastrando');
+      }
+      ev.preventDefault();
+      if (DR.fant) { DR.fant.style.left = ev.clientX + 'px'; DR.fant.style.top = ev.clientY + 'px'; }
+      mostrarArrastre(ev.clientX, ev.clientY);
+    });
+    const terminar = (ev, ok) => {
+      if (!DR || ev.pointerId !== DR.id) return;
+      const d = DR; DR = null;
+      if (d.fant) d.fant.remove(); root.classList.remove('arrastrando');
+      if (!d.movio) return;
+      sinClick = true; setTimeout(() => { sinClick = false; }, 0);
+      DR = d; if (ok) soltar(ev.clientX, ev.clientY); else render(false); DR = null;
+    };
+    root.addEventListener('pointerup', ev => terminar(ev, true));
+    root.addEventListener('pointercancel', ev => terminar(ev, false));
     const nombreActual = () => { const i = $('[data-campo="nombre"]'); return i ? i.value : ''; };
 
     root.addEventListener('click', ev => {
       const t = ev.target.closest('button, [data-vida], [data-fila], [data-ir]');
-      if (!t || !root.contains(t)) return;
+      if (!t || !root.contains(t) || sinClick) return;
       if (t.disabled) return;
+      if (t.dataset.pieza) { agregarPieza(t.dataset.pieza, null, null); return; }
       if (t.dataset.ir) { ev.stopPropagation(); ir(t.dataset.ir); return; }
       if (t.dataset.practicar) { const e = D.ejercicios.find(x => x.parte === t.dataset.practicar); if (e) ir('ej:' + e.id); return; }
       if (t.dataset.verBasico) { G.vista = 'basico'; guardar(); render(); const c = $('#dsq-b-' + t.dataset.verBasico); if (c) { c.scrollIntoView({ block: 'start' }); c.classList.add('brilla'); setTimeout(() => c.classList.remove('brilla'), 1600); } return; }
@@ -294,25 +421,30 @@
         if (!S.desde || S.hacia) { S.desde = v; S.hacia = null; } else S.hacia = v;
         render(!!S.hacia); return;
       }
-      if (t.dataset.fila !== undefined) { S._nombre = nombreActual(); const i = +t.dataset.fila; S.sel = S.sel === i ? null : i; S.edit = null; render(false); return; }
+      if (t.dataset.fila !== undefined) {
+        const i = +t.dataset.fila, ahora = Date.now(), dos = ultClick.i === i && ahora - ultClick.t < 450;
+        ultClick = { i, t: ahora };
+        const it = G.vista === 'ej' && t.closest('.armar') ? estadoEj(G.cur).items[i] : null;
+        if (dos && it && it.t !== 'fin') {   // doble clic (el dibujo se rehace entre los dos clics): renombrar
+          S.edit = S.sel = i; S._nombre = ''; if (it.t === 'm') { S.desde = it.d; S.hacia = it.h; } render(true); return;
+        }
+        S._nombre = nombreActual(); S.sel = S.sel === i && !dos ? null : i; S.edit = null; render(false); return;
+      }
       if (t.dataset.sug) { const inp = $('[data-campo="nombre"]'), s = t.dataset.sug, k = s.indexOf('…'); inp.value = s.replace('…', ''); inp.focus(); if (k >= 0) inp.setSelectionRange(k, k); return; }
       if (G.vista !== 'ej') return;
       const st = estadoEj(G.cur), e = ej();
-      if (t.dataset.frag) {
-        const pos = S.sel != null ? S.sel + 1 : st.items.length;
-        if (t.dataset.frag === 'fin') st.items.splice(pos, 0, { t: 'fin' });
-        else { st.items.splice(pos, 0, { t: t.dataset.frag, c: '' }); S.edit = pos; }
-        S.sel = pos; S.res = null; guardar(); render(t.dataset.frag !== 'fin');
-        if (t.dataset.frag !== 'fin') aviso('Escribí la condición (por ejemplo «por cada cuota») y Guardar. Lo que agregues después queda adentro hasta «Cerrar fragmento».');
-        return;
-      }
       const acc = t.dataset.acc; if (!acc) return;
       const i = S.sel;
       if (acc === 'agregar') return agregar();
-      if (acc === 'borrar' && i != null) { st.items.splice(i, 1); S.sel = st.items.length ? Math.max(0, i - 1) : null; S.edit = null; }
+      if (acc === 'borrar' && i != null) {
+        const t0 = st.items[i].t;
+        if (t0 === 'loop' || t0 === 'opt') { const j = finDe(st.items, i); if (j > i) st.items.splice(j, 1); }   // se va el cierre; lo de adentro queda
+        if (t0 === 'fin') { const k = inicioDe(st.items, i); if (k >= 0) { st.items.splice(i, 1); st.items.splice(k, 1); S.sel = null; S.edit = null; S.res = null; guardar(); render(false); return; } }
+        st.items.splice(i, 1); S.sel = st.items.length ? Math.max(0, i - 1) : null; S.edit = null;
+      }
       if (acc === 'subir' && i > 0) { [st.items[i - 1], st.items[i]] = [st.items[i], st.items[i - 1]]; S.sel = i - 1; }
       if (acc === 'bajar' && i != null && i < st.items.length - 1) { [st.items[i + 1], st.items[i]] = [st.items[i], st.items[i + 1]]; S.sel = i + 1; }
-      if (acc === 'editar' && i != null) { S.edit = i; const f = st.items[i]; if (f.t === 'm') { S.desde = f.d; S.hacia = f.h; } }
+      if (acc === 'editar' && i != null) { if (st.items[i].t === 'fin') return aviso('El cierre del fragmento no tiene nombre: arrastralo para agrandar o achicar el fragmento.'); S.edit = i; S._nombre = ''; const f = st.items[i]; if (f.t === 'm') { S.desde = f.d; S.hacia = f.h; } }
       if (acc === 'pista') { st.pistas = Math.min(st.pistas + 1, e.pistas.length); guardar(); render(false); return; }
       if (acc === 'corregir') { S.res = C.corregir(st.items, e.sol, e.vidas); if (S.res.resuelto) st.ok = true; guardar(); render(false); const r = $('.res'); if (r) r.scrollIntoView({ block: 'nearest' }); return; }
       if (acc === 'versol') { S.sol = !S.sol; if (S.sol) st.vio = true; guardar(); render(false); if (S.sol) $('.solucion').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
@@ -326,7 +458,12 @@
     });
     root.addEventListener('keydown', ev => {
       if (ev.target.dataset.campo === 'nombre' && ev.key === 'Enter') { ev.preventDefault(); agregar(); }
-      if (ev.key === 'Escape') { S.desde = S.hacia = null; S.edit = null; render(false); }
+      if (ev.key === 'Escape') {
+        const it = G.vista === 'ej' ? estadoEj(G.cur).items : [];
+        if (S.edit != null && S.nuevo === S.edit && it[S.edit] && it[S.edit].t === 'm' && !it[S.edit].n) { it.splice(S.edit, 1); S.sel = null; guardar(); }
+        S.desde = S.hacia = null; S.edit = null; S.nuevo = null; S._nombre = ''; render(false);
+      }
+      if ((ev.key === 'Delete' || ev.key === 'Backspace') && G.vista === 'ej' && S.sel != null && S.edit == null && !/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) { ev.preventDefault(); const b = $('[data-acc="borrar"]'); if (b) b.click(); }
     });
     root.tabIndex = -1;
     render();
