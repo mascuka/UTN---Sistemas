@@ -3,7 +3,7 @@
 
 El 2º parcial es la unidad 3, diseño de arquitecturas de software: teoría (arquitectura, proceso de Gorton, RNF, vistas,
 estilos y patrones, monolito y microservicios) y un práctico con las vistas arquitectónicas de un caso (funcionalidad,
-diseño y despliegue; desde 2025, con microservicios y subdominios).
+diseño y despliegue), que puede pedirse con monolito (capas) o con microservicios (con subdominios): toma cualquiera de los dos.
 
 Arma:
 - quiz/dsi-2do-parcial.json   opción múltiple (una o varias correctas), por tema.
@@ -318,7 +318,7 @@ R_COMPOSICION = ('<p>Componer es integrar componentes entre sí y con código nu
 
 
 F23, F23B, PA, PB, PC, PREG = ('2º parcial 16/09/2023', 'Otra comisión, 2023', 'Otro parcial (A)', 'Otro parcial (B)', 'Otro parcial (C)', 'Preguntero de la cátedra')
-PRACTICAR = 'No salió en los parciales que tenemos: es el centro del práctico desde 2025'
+PRACTICAR = 'No salió en los teóricos que tenemos: es la base del práctico cuando piden microservicios'
 K1_23, K6, K3 = '2º parcial 18/09/2023 (3K1)', '3K6, 2023', '3K3'
 K5A, K5B = '3K5 (tema A)', '3K5 (tema B)'
 K7A, K7B = '2º parcial 09/09/2024 (3K7, tema A)', '2º parcial 2024 (3K7, tema B)'
@@ -548,13 +548,15 @@ def guia():
     css = A.CSS + P1.CSS_EXTRA + P.CSS_EXTRA + '.paso b.t { color: #0f766e; } li { margin: 2pt 0; }'
     h = """<div class="cab"><small>Diseño de Sistemas de Información · 2º parcial</small><h1>Guía del práctico</h1>
     <p>Qué toman y cómo se arman las vistas arquitectónicas de un caso, con monolito y con microservicios, como en los casos resueltos de la cátedra</p></div>
-    <div class="enun"><b class="t">Qué toman (60 puntos en 2023)</b>
-    <p>Un caso con glosario, descripción del dominio, objetivo y alcances, reglas de negocio, <b>lista de casos de uso</b> (con actores principales y secundarios) y <b>tabla de requerimientos no funcionales</b> con la columna SPA (significativo para la arquitectura). La consigna de la cátedra desde 2025:</p>
+    <div class="enun"><b class="t">Qué toman (60 puntos)</b>
+    <p>Un caso con glosario, descripción del dominio, objetivo y alcances, reglas de negocio, <b>lista de casos de uso</b> (con actores principales y secundarios) y <b>tabla de requerimientos no funcionales</b> con la columna SPA (significativo para la arquitectura), y las tres vistas arquitectónicas: funcionalidad (≈17 puntos), diseño (≈28) y despliegue (≈15).</p>
+    <p class="tip"><b>Monolito o microservicios: puede tomar cualquiera de los dos.</b> En 2023 y 2024 se resolvió con monolito (capas; en 2024, con un broker para los dispositivos); el tipo parcial de 2025 y el final de 2026 pidieron microservicios. Practicá los dos: el caso App Reclamos está resuelto de las dos formas.</p>
+    <p><b>Si piden microservicios</b> (la consigna del tipo parcial 2025):</p>
     <ol><li><b>Identificar los subdominios</b> en los que se descompone el dominio del problema.</li>
     <li>Construir las vistas arquitectónicas: <b>a) de funcionalidad</b>, justificando por qué se incluye cada CU; <b>b) de diseño</b> global y detallado con microservicios; <b>c) de despliegue</b> (nodos y componentes).</li>
     <li>Mencionar los <b>patrones arquitectónicos para microservicios</b> aplicados.</li></ol>
-    <p>En 2023 (monolito) eran las mismas tres vistas: funcionalidad 17 puntos, diseño 28 y despliegue 15. Con monolito, en vez de subdominios se piden los <b>patrones arquitectónicos</b> que forman el framework (capas, N-Tier, publish and subscribe).</p>
-    <p class="tip">«La interpretación de la consigna es parte de lo que se evalúa.» Leé qué estilo piden: si dice microservicios, no entregues capas.</p></div>
+    <p><b>Si piden monolito</b> (o no dicen el estilo y lo eligen los RNF): las mismas tres vistas, pero en vez de subdominios van los <b>patrones arquitectónicos</b> que forman el framework (capas, N-Tier, publish and subscribe, broker) y por qué los piden los RNF.</p>
+    <p class="tip">«La interpretación de la consigna es parte de lo que se evalúa.» Leé qué estilo piden: si dice microservicios, no entregues capas; si dice monolito, no lo partas en microservicios.</p></div>
     <h2>Paso 0 · Leer el enunciado con un objetivo</h2>
     <ul><li><b>Tabla de RNF:</b> quedate con los que tienen <b>SPA = Sí</b>. Cada uno tiene que terminar resuelto en las tres vistas. Los de SPA = No (logo, colores) no cambian la arquitectura.</li>
     <li><b>Glosario y RNF</b> → los <b>sistemas externos</b> (Google, Mercado Pago, servidor de correo o SMS, reCAPTCHA, Google Maps…). Cada uno será un actor secundario, un componente de interfaz (o servicio de integración) y un nodo.</li>
