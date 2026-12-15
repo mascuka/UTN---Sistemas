@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """DSI · 3º parcial: los enunciados que pasaron al grupo, transcriptos (sin las fotos, que tienen nombres, legajos y notas).
 
-- 3º parcial práctico del 07/11/2026 (CreditIn), dos temas: Adapter + Strategy y Observer + State.
+- 3º parcial práctico del 07/11/2026 (CreditIn), dos temas: Adapter + Strategy y Observer + State; del tema 1, la realización
+  de análisis que da la cátedra (hojas 7 a 10) y lo que marcó al corregir (de un parcial corregido del grupo).
 - 3º parcial teórico del 07/11/2026, tres temas, y el de 2025 (tres temas y el del turno mañana), con una respuesta guía
   propia (las respuestas de las fotos eran de otros alumnos). Los textos están en dsi3_teorico.py.
 - Recuperatorio práctico del 16/12/2025 (Fórmula 1): Observer y Adapter, con la realización de análisis que dio la cátedra.
@@ -88,7 +89,7 @@ def doc():
     <div class="enun"><b class="t">Cómo es el 3º parcial</b>
     <p><b>Teórico (parte 1, 40 puntos):</b> en 2026, tres preguntas conceptuales (la 1 de 10 puntos, sobre persistencia; la 2 y la 3 de 15, sobre patrones, principios y relaciones entre clases con un diagrama). En 2025 eran dos preguntas de 20 puntos más una opcional de hasta 5. La interpretación de la consigna es parte de lo que se evalúa.</p>
     <p><b>Práctico (parte 2, 60 puntos):</b> se da la realización de análisis de un caso de uso (vista dinámica con secuencia y vista estática con clases) y se pide <b>rediseñarla aplicando dos patrones de diseño</b>. Por cada patrón: el diagrama de clases de la estructura, el diagrama de secuencia y el pseudocódigo de los métodos.</p>
-    <p class="tip">En 2026 la base del práctico es la misma que la del 1º parcial: está resuelta en «1º parcial 30/05/2026 · CreditIn, resuelto». Las respuestas guía del teórico son propias (las de las fotos eran de otros alumnos).</p></div>
+    <p class="tip">En 2026 la base del práctico es la misma que la del 1º parcial: está resuelta en «1º parcial 30/05/2026 · CreditIn, resuelto». Del tema 1 está, además, la realización de análisis que dio la cátedra (vista estática y dinámica), la estructura de cada patrón para completar y lo que marcó la cátedra al corregir. Las respuestas guía del teórico son propias (las de las fotos eran de otros alumnos).</p></div>
     <h2>Práctico del 07/11/2026 · Tema 1: Adapter y Strategy</h2>
     <p>Se pide al estudiante que lea y analice la situación y, en base a ello, <b>rediseñe la realización de caso de uso de análisis presentada aplicando los patrones de diseño indicados</b> para resolver:</p>
     <ol><li>Utilizando el <b>patrón Adapter</b>, resolver la consulta de <b>central de deudores</b> de los clientes de CreditIn, asegurando que será posible interpretar la información sin importar su formato:
@@ -98,6 +99,7 @@ def doc():
     <li>Utilizando el <b>patrón Strategy</b>, realizar el rediseño necesario para modelar una solución que resuelva en forma flexible el <b>cálculo del recargo por mora del préstamo</b>, teniendo en cuenta su definición de mora asociada.</li></ol>
     {puntaje('Adapter', 'Strategy', (9, 6, 16, 12, 10, 7))}
     <h3>El caso de uso de este tema</h3>{cu_a}
+    {T.tema1_analisis_html()}
     <h2>Práctico del 07/11/2026 · Tema 2: Observer y State</h2>
     <ol><li>Utilizando el <b>patrón Observer</b>, diseñar una manera flexible de <b>informar el pago exitoso de una cuota y la finalización del préstamo</b> a un cliente. Modelar la dinámica relacionada al escenario del caso de uso descripto.</li>
     <li>Utilizando el <b>patrón State</b>, diseñar un mecanismo que permita modificar el <b>comportamiento variable de la clase Préstamo</b>, de acuerdo con la situación en la que se encuentra.</li></ol>

@@ -184,3 +184,78 @@ def recuperatorio_html(tabla_cu):
 
 
 REC_RELACIONES = REC_REL
+
+
+# ───────────── 3º parcial 07/11/2026 · Tema 1: la realización de análisis que da la cátedra (hojas 7 a 10) ─────────────
+# Pasada de las fotos de un parcial corregido que circuló en el grupo (no se publican: tienen la resolución y la nota
+# de otro alumno). Lo que se rediseña va en negrita.
+T1_CLASES = [
+    ('PantallaRegistrarPagoCuota «boundary»', 'btnConfirmar, gridCuotas, gridPrestamosActivos, lblCuotas, lblPrestamosActivos, textAreaMensajeConfirmacion',
+     'habilitarVentana(), mostrarCuotas(), mostrarPrestamosActivos(), mostrarTotalAPagar(), opcRegistrarPagoCuotaPrestamo(), pedirConfirmacion(), pedirSeleccionCuota(), pedirSeleccionPrestamosActivos(), tomarConfirmacion(), tomarSeleccionCuota(), tomarSeleccionPrestamo()'),
+    ('GestorRegistrarPagoCuota «control»', 'clienteLogueado, codigoPagoEnteExterno, cuotaSeleccionada, diasRetraso, dniClienteLogueado, emailCliente, estadoFinalizado, estadoPagada, fechaActual, formaNotificacionCliente, montoAAbonar, montoCuota, montoFijoRecargo, porcentajeRecargo, prestamoSeleccionado',
+     'buscarClienteLogueado(), buscarCuotasDelPrestamo(), buscarEstadoPagada(), buscarPrestamosActivos(), calcularDiasAtraso(), <b>calcularMontoAAbonar()</b>, <b>calcularRecargoAplicable()</b>, determinarEstadoPrestamo(), finCU(), getFechaActual(), <b>obtenerCodigoPagoEnteExterno()</b>, ordenarCuotasPorFechaVencimiento(), pagarCuota(), registrarPagoCuota(), registrarPagoCuotaPrestamo(), tomarConfirmacion(), tomarSeleccionCuota(), tomarSeleccionPrestamo(), validarEstadoCuota(), validarPrestamoEnteExterno()'),
+    ('InterfazCentralDeudores «boundary»', '—', '<b>obtenerCodigoPago()</b>'),
+    ('Sesion', 'fechaHoraFin, fechaHoraInicio', 'getUsuario()'),
+    ('Usuario', 'contraseña, nombreUsuario', '—'),
+    ('Cliente', 'apellido, dni, email, formaNotificacion, nombre, telefono', 'buscarPrestamosActivos(), esTuUsuario(), getCorreo(), getDNI(), getFormaNotificacion(), getTelefono()'),
+    ('Prestamo', 'enteExterno, fechaHoraAcreditacion, fechaHoraSolicitud, montoOtorgado, nro, saldoPendiente, tasaInteres',
+     'calcularSaldoPendiente(), contarCantidadCuotas(), estasActivo(), getCuota(), getFechaHoraAcreditacion(), getMontoOtorgado(), getNumero(), getSaldoPendiente(), obtenerEnteCobroExterno(), <b>obtenerParametrosMora()</b>, pagarCuota(), setSaldoPendiente(), validarCuotasRestantes(), validarEstadoCuotaAPagar()'),
+    ('TipoPrestamo', 'cantidadCuotasHabilitadas, descripcion, nombre, tasaInteres', '<b>obtenerParametrosMora()</b>'),
+    ('DefinicionMora', 'descripcion, montoFijoRecargo, porcentajeRecargo', 'getMontoFijoRecargo(), getPorcentajeRecargo()'),
+    ('Cuota', 'diasAtraso, fechaVencimiento, montoBase, nro', 'anular(), estasVencida(), getEstado(), getFechaVencimiento(), getMonto(), getNumero(), marcarIncobrable(), new(), pagar(), programar(), setEstado(), vencer()'),
+    ('CambioEstado', 'fechaHoraFin, fechaHoraInicio', 'estasActivo(), sosActual()'),
+    ('Estado', 'activo, ambito, descripcion, nombre', 'getNombre(), sosActivo(), sosAlDia(), sosAmbitoCuota(), sosEnMora(), sosPagada(), sosVencida()')]
+T1_REL = ('Sesion → Usuario (usuario, 1); Cliente → Usuario (usuario, 1); Cliente → Prestamo (prestamo, 0..*); Prestamo → TipoPrestamo (tipoPrestamo, 1); '
+          'TipoPrestamo → DefinicionMora (definicionMora, 1); Prestamo ◇→ Cuota (cuota, 1..*, agregación); Prestamo → CambioEstado (cambioEstado, 1..*); '
+          'CambioEstado → Estado (estado, 1); Cuota → Estado (estado, 1). El gestor depende (línea punteada) de Sesion, Cliente, Prestamo, DefinicionMora, Estado e '
+          'InterfazCentralDeudores, y la pantalla y el gestor se conocen entre sí.')
+T1_DIN = [
+    ('1 y 2', 'Cliente → Pantalla: <i>opcRegistrarPagoCuotaPrestamo()</i>; Pantalla: <i>habilitarVentana()</i>; Pantalla → Gestor: <i>registrarPagoCuotaPrestamo()</i>. '
+              'Gestor: <i>buscarClienteLogueado()</i> → actual:Sesion <i>getUsuario()</i> → :Cliente <i>*esTuUsuario()</i>. Gestor: <i>buscarPrestamosActivos()</i> → logueado:Cliente <i>buscarPrestamosActivos()</i>; '
+              '<b>loop</b> [mientras existan préstamos]: :Prestamo <i>estasActivo()</i> → :CambioEstado <i>*sosActual()</i>, cEstadoActual:CambioEstado <i>estasActivo()</i> → :Estado <i>sosActivo()</i>; '
+              ':Prestamo <i>getNumero()</i>, <i>getSaldoPendiente()</i>, <i>contarCantidadCuotas()</i>. Gestor → Pantalla: <i>mostrarPrestamosActivos()</i>, <i>pedirSeleccionPrestamosActivos()</i>.'),
+    ('3 a 5', 'Cliente → Pantalla → Gestor: <i>tomarSeleccionPrestamo()</i>. Gestor: <i>buscarCuotasDelPrestamo()</i> → seleccionado:Prestamo <i>getCuota()</i>; <b>loop</b> [mientras existan cuotas]: '
+              ':Cuota <i>getNumero()</i>, <i>getFechaVencimiento()</i>, <i>getMonto()</i>. Gestor: <i>ordenarCuotasPorFechaVencimiento()</i>; Gestor → Pantalla: <i>mostrarCuotas()</i>, <i>pedirSeleccionCuota()</i>.'),
+    ('6 y 7', 'Cliente → Pantalla → Gestor: <i>tomarSeleccionCuota()</i>. Gestor: <i>validarEstadoCuota()</i> → seleccionado:Prestamo <i>validarEstadoCuotaAPagar()</i> → seleccionada:Cuota <i>getEstado()</i> → '
+              'estadoDeCuota:Estado <i>getNombre()</i>. Gestor: <i>validarPrestamoEnteExterno()</i> → seleccionado:Prestamo <i>obtenerEnteCobroExterno()</i>.'),
+    ('8 · <b>Adapter</b>', 'Gestor: <b><i>obtenerCodigoPagoEnteExterno()</i></b> (el método de enganche) → logueado:Cliente <i>getDNI()</i>; seleccionado:Prestamo <i>getFechaHoraAcreditacion()</i>, <i>getMontoOtorgado()</i>; '
+              ':InterfazCentralDeudores <b><i>obtenerCodigoPago()</i></b> → SENASA (actor) <i>consultarDeuda()</i>.'),
+    ('9 · <b>Strategy</b>', 'Gestor: <b><i>calcularMontoAAbonar()</i></b>; <i>getFechaActual()</i>; → seleccionado:Prestamo <i>obtenerParametrosMora()</i> → delPrestamo:TipoPrestamo <i>obtenerParametrosMora()</i> → '
+              'df:DefinicionMora <i>getPorcentajeRecargo()</i>, <i>getMontoFijoRecargo()</i>. Gestor: <i>calcularDiasAtraso()</i>, <b><i>calcularRecargoAplicable()</i></b>; Gestor → Pantalla: <i>mostrarTotalAPagar()</i>.'),
+    ('10 y 11', 'Gestor → Pantalla: <i>pedirConfirmacion()</i>; Cliente → Pantalla → Gestor: <i>tomarConfirmacion()</i>.'),
+    ('12', 'Gestor: <i>registrarPagoCuota()</i> → caso de uso «Registrar pago» con una flecha «include».'),
+    ('13', 'Gestor: <i>pagarCuota()</i>, <i>buscarEstadoPagada()</i>; <b>loop</b> [mientras existan estados]: :Estado <i>sosAmbitoCuota()</i>, <i>sosPagada()</i>. Gestor → seleccionado:Prestamo <i>pagarCuota()</i> → '
+           'seleccionada:Cuota <i>pagar()</i> → <i>setEstado()</i>; el préstamo: <i>calcularSaldoPendiente()</i>, <i>setSaldoPendiente()</i>.'),
+    ('14', 'Gestor: <i>determinarEstadoPrestamo()</i> → seleccionado:Prestamo <i>validarCuotasRestantes()</i>; <b>loop</b> [mientras existan cuotas]: :Cuota <i>estasVencida()</i> → :Estado <i>sosVencida()</i>. Gestor: <i>finCU()</i>.')]
+T1_ESQUELETO = ('<ul><li><b>Estructura del Adapter:</b> GestorRegistrarPagoCuota «control» usa la interfaz <b>IAdaptadorCentralDeudores</b> «interface»; '
+                '<b>AdaptadorSENASA</b> y <b>AdaptadorAGIP</b> la implementan y cada uno conoce a su servicio, <b>ServicioSENASA</b> y <b>ServicioAGIP</b> (los adaptables). '
+                'También están Prestamo y Cliente (prestamo, 0..*), que el gestor ya conoce.</li>'
+                '<li><b>Estructura del Strategy:</b> GestorRegistrarPagoCuota «control» usa la interfaz <b>IEstrategiaCalculoMora</b> «interface»; '
+                '<b>EstrategiaCalculoPorcentual</b> y <b>EstrategiaCalculoFijo</b> «estrategia» la implementan; la porcentual conoce a <b>DefinicionMora</b>. '
+                'Siguen Prestamo → TipoPrestamo (tipoPrestamo, 1) → DefinicionMora (definicionMora, 1).</li></ul>'
+                '<p>Las cajas vienen vacías: hay que completarlas con los atributos y la <b>signatura completa</b> de los métodos (parámetros con su tipo y el tipo de retorno), como pide la consigna A.</p>')
+T1_CORRIGE = ('<ul><li><b>«No respeta interfaz»</b> (en los dos patrones): cada clase que implementa la interfaz tiene que tener <b>exactamente la misma firma</b>: el mismo nombre, los mismos parámetros y el mismo retorno. '
+              'Si una estrategia o un adaptador necesita otra cosa, se le da al crearlo o lo busca él, pero la operación de la interfaz no cambia.</li>'
+              '<li><b>Adapter · «Los parámetros no corresponden»</b>: el gestor llama a la operación de la interfaz con los datos que pide la interfaz; cada adaptador los traduce a lo que pide su servicio '
+              '(SENASA: DNI y fecha y hora, devuelve JSON, se filtra por empresa y monto; AGIP: DNI y código de empresa, devuelve XML, se filtra por fecha y monto). Los dos devuelven el código de pago.</li>'
+              '<li><b>Adapter · «Debería ser un Adaptable»</b>: los servicios externos son los <b>adaptables</b>; el gestor no les habla, les habla el adaptador. La boundary InterfazCentralDeudores del análisis la reemplaza la interfaz del adaptador.</li>'
+              '<li><b>Strategy · «¿De dónde saca el recargo?»</b>: la estrategia tiene que tener de dónde sacar el porcentaje o el monto fijo: se lo pasan o conoce a la DefinicionMora.</li>'
+              '<li><b>Strategy · «¿Cómo sabe qué estrategia usar?» y «No es responsabilidad del Gestor»</b>: tiene que quedar a la vista quién elige y crea la estrategia concreta y en función de qué (la definición de mora del tipo de préstamo), sin que el gestor haga el cálculo.</li>'
+              '<li><b>Strategy · «¿Es parte de la estrategia?»</b>: en la estrategia va solo lo que cambia entre un cálculo y otro (el recargo); lo que es igual para los dos, como los días de atraso, queda afuera.</li>'
+              '<li><b>Teórico · «Incompleto»</b>: no alcanza con nombrar el patrón o el enfoque; la consigna pide justificar con los principios de diseño y explicar el impacto en la arquitectura.</li></ul>'
+              '<p>La dinámica (el diagrama de secuencia) es lo que más vale: 16 de 35 puntos en el Adapter y 12 de 25 en el Strategy.</p>')
+
+
+def tema1_analisis_html():
+    clases = ('<table class="clases" style="width:100%"><thead><tr><th>Clase</th><th>Atributos</th><th>Métodos</th></tr></thead><tbody>'
+              + ''.join(f'<tr><td>{c}</td><td>{a}</td><td>{m}</td></tr>' for c, a, m in T1_CLASES) + '</tbody></table>')
+    din = ('<table class="clases" style="width:100%"><thead><tr><th>Paso del CU</th><th>Mensajes</th></tr></thead><tbody>'
+           + ''.join(f'<tr><td>{p}</td><td>{m}</td></tr>' for p, m in T1_DIN) + '</tbody></table>')
+    return f"""<h3>La realización de análisis que da la cátedra (hojas 7 a 9)</h3>
+    <p>Es la del escenario de este tema: «Registrar pago de cuota de un préstamo en mora» (cuota vencida, recargo porcentual, cobro por ente externo SENASA). Lo que se rediseña con cada patrón va en negrita.</p>
+    <h4>Vista estática</h4>{clases}<p><b>Relaciones:</b> {T1_REL}</p>
+    <h4>Vista dinámica, por paso del caso de uso</h4>
+    <p>Líneas de vida: Cliente, PantallaRegistrarPagoCuota, GestorRegistrarPagoCuota, actual:Sesion, :Cliente, logueado:Cliente, :Prestamo, :CambioEstado, cEstadoActual:CambioEstado, :Estado, seleccionado:Prestamo, :Cuota, seleccionada:Cuota, estadoDeCuota:Estado, delPrestamo:TipoPrestamo, df:DefinicionMora, el caso de uso «Registrar pago», :Estado, :InterfazCentralDeudores y SENASA (actor).</p>{din}
+    <h3>La hoja 10: la estructura de cada patrón, para completar</h3>{T1_ESQUELETO}
+    <h3>Lo que marcó la cátedra al corregir este tema</h3>
+    <div class="resp"><p>De un parcial corregido que circuló en el grupo (sin la resolución ni los datos del alumno): las marcas en rojo dicen qué se descuenta.</p>{T1_CORRIGE}</div>"""
