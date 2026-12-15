@@ -1,0 +1,154 @@
+/* Práctica de máquinas de estado: todo adentro de .dsm. Usa los colores de la web (--bg, --card, --text, --accent…)
+   y agrega los suyos; el modo oscuro sigue a la web (html[data-tema="oscuro"]). */
+.dsm{--q-warn:#8a6a1c;--q-warn-soft:#f6edcf;--q-bad:#a3452d;--q-bad-soft:#f7e7e3;--q-mark:#fff3c4;--q-mark-l:#e6b800;
+  --q-ent:#ea580c;--q-ent-soft:#fff1e6;--q-bnd:#0e7490;--q-bnd-soft:#dff5f9;--q-ctl:#15803d;--q-ctl-soft:#e6f6ea;--q-cab:#4b4b4b;
+  --q-mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace;position:relative;font-size:14px;line-height:1.5;color:var(--text)}
+html[data-tema="oscuro"] .dsm{--q-warn:#f2dfa6;--q-warn-soft:#463c1e;--q-bad:#f0a08c;--q-bad-soft:#46302b;--q-mark:#4a4020;--q-mark-l:#c9a227;
+  --q-ent:#fb923c;--q-ent-soft:#3d2a1c;--q-bnd:#67d3e6;--q-bnd-soft:#18343b;--q-ctl:#7fd39a;--q-ctl-soft:#1d3324;--q-cab:#5a5955}
+.dsm *{box-sizing:border-box}
+.dsm .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.dsm h2{font-size:17px;margin:0} .dsm h3{font-size:14px;margin:0 0 6px;color:var(--text)}
+.dsm .muted{color:var(--muted)} .dsm .chico{font-size:12.5px;margin:0 0 8px}
+.dsm code{font-family:var(--q-mono);font-size:12.5px;background:var(--hover);padding:0 4px;border-radius:4px}
+.dsm .btn{border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:8px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+.dsm .btn:hover:not(:disabled){background:var(--hover)} .dsm .btn:disabled{opacity:.45;cursor:default}
+.dsm .btn.prim{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600} .dsm .btn.prim:hover{filter:brightness(1.07);background:var(--accent)}
+html[data-tema="oscuro"] .dsm .btn.prim{color:#10292c}
+.dsm .btn.chico{font-size:12px;padding:4px 9px;margin-top:6px}
+.dsm .linkb{border:0;background:none;padding:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+.dsm .chip{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:20px;padding:1px 9px;font-size:11.5px;font-weight:650}
+.dsm .intro{color:var(--text2);margin:0 0 12px}
+/* migas y navegación */
+.dsm .migas{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+.dsm .miga{border:0;background:none;padding:2px 4px;color:var(--accent);font:inherit;cursor:pointer;border-radius:6px} .dsm .miga:hover{background:var(--hover)}
+.dsm .migas .sep{color:var(--line2)}
+.dsm .miga.volver{border:1px solid var(--line2);padding:4px 12px;border-radius:999px;font-weight:600} .dsm .miga.volver:hover{border-color:var(--accent)}
+.dsm .nav-ej{display:flex;align-items:center;gap:10px;margin-bottom:12px} .dsm .nav-ej h2{flex:1;text-align:center;min-width:0}
+.dsm .ok-t{color:var(--ok);font-size:13px;font-weight:600}
+/* inicio */
+.dsm .tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dsm .tarjeta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s}
+.dsm .tarjeta:hover{border-color:var(--accent)} .dsm .tarjeta p{margin:0;color:var(--text2);font-size:13.5px}
+.dsm .tarjeta h3{font-size:17px;margin:2px 0 0} .dsm .cu-nom{font-size:12.5px!important;color:var(--muted)!important}
+.dsm .etq{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.dsm .basico-t{background:var(--accent-soft);border-color:transparent}
+.dsm .t-pie{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:12.5px}
+.dsm .avance{height:6px;border-radius:4px;background:var(--hover);overflow:hidden} .dsm .avance span{display:block;height:100%;background:var(--ok)}
+/* caso: lista de partes */
+.dsm .partes{display:flex;flex-direction:column;gap:6px}
+.dsm .parte{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer}
+.dsm .parte:hover{border-color:var(--accent);background:var(--hover)}
+.dsm .parte .pn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--hover);font-weight:700;font-size:12.5px;color:var(--text2)}
+.dsm .parte.hecha .pn{background:var(--ok-soft);color:var(--ok)}
+.dsm .parte .pt{flex:1;display:flex;flex-direction:column} .dsm .parte small{color:var(--muted);font-size:12px} .dsm .parte .pi{color:var(--muted);font-size:18px}
+/* columnas */
+.dsm .cols{display:grid;grid-template-columns:minmax(320px,520px) 1fr;gap:16px;align-items:start} .dsm .cols>*{min-width:0}
+.dsm .caso-cols{grid-template-columns:minmax(300px,1fr) minmax(300px,1fr)}
+@media (max-width:1000px){ .dsm .cols,.dsm .caso-cols{grid-template-columns:1fr} }
+.dsm .consigna p{margin:0 0 6px} .dsm .repasa{font-size:13px}
+.dsm .pista{background:var(--q-warn-soft);color:var(--q-warn);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:13px}
+.dsm .contexto ul,.dsm .reglas ul,.dsm .basico ul{margin:0;padding-left:18px} .dsm .contexto li,.dsm .basico li,.dsm .reglas li{margin:3px 0;font-size:13px}
+/* el caso de uso, como en el parcial */
+.dsm .cu-tabla{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12.8px;background:var(--card);overflow-wrap:anywhere}
+.dsm .cu-tabla td{border:1px solid var(--line2);padding:3px 7px;vertical-align:top}
+.dsm .cu-tabla .cb{display:inline-block;margin-right:10px} .dsm .cu-tabla td.nro{width:24%}
+.dsm .cu-tabla tr.cab td{background:var(--q-cab);color:#fff;font-weight:700}
+.dsm .cu-tabla tr.paso td{padding-left:18px;text-indent:-11px}
+.dsm .cu-tabla tr.marca td{background:var(--q-mark);box-shadow:inset 4px 0 0 var(--q-mark-l)}
+.dsm .cu-tabla tr.alt td{font-size:12.3px}
+/* como la hoja impresa del parcial: papel, bordes negros, bandas grises y el paso marcado con resaltador (en modo oscuro también es papel) */
+.dsm .hoja{background:#fdfcf8;color:#111;border-radius:3px;padding:12px 12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 8px 22px rgba(0,0,0,.10);font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+html[data-tema="oscuro"] .dsm .hoja{background:#ebe8df;box-shadow:0 1px 2px rgba(0,0,0,.5),0 10px 26px rgba(0,0,0,.35)}
+.dsm .hoja-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:1.5px solid #222;padding-bottom:6px;margin-bottom:10px;font-size:12px;color:#222}
+.dsm .hoja-cab span{color:#444}
+.dsm .hoja .cu-tabla{background:transparent;color:#111;font-size:13.2px;line-height:1.38}
+.dsm .hoja .cu-tabla td{border:1px solid #1a1a1a;padding:3px 7px}
+.dsm .hoja .cu-tabla b{color:#000}
+.dsm .hoja .cu-tabla tr.cab td{background:#d6d6d6;color:#000}
+.dsm .hoja .cu-tabla tr.marca td{background:#fff27a;box-shadow:inset 4px 0 0 #e6b800}
+/* armado */
+.dsm .ayuda{margin:0 0 8px;font-size:13px;color:var(--text2)}
+.dsm .ayuda b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;margin:0 2px}
+.dsm .lienzo{position:relative;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);max-height:70vh}
+/* paleta de piezas para arrastrar al diagrama */
+.dsm .paleta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.dsm .pal-t{font-size:12.5px;color:var(--text2);line-height:1.25;margin-right:4px}
+.dsm .pieza{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:74px;border:1px solid var(--line2);background:var(--card);color:var(--text);border-radius:10px;padding:6px 10px 4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font:inherit;font-size:12px;font-weight:600}
+.dsm .pieza:hover{border-color:var(--accent);background:var(--hover)} .dsm .pieza:active{cursor:grabbing}
+.dsm .pieza svg{width:48px;height:25px;stroke:var(--text);fill:none;stroke-width:1.5} .dsm .pieza svg .ll{fill:var(--text);stroke:none}
+.dsm .pieza svg text{fill:var(--text);stroke:none;font:700 6.5px var(--sans)} .dsm .pieza svg path{fill:var(--hover)}
+.dsm-fantasma{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);opacity:.9;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.dsm.arrastrando,.dsm.arrastrando *{cursor:grabbing!important;user-select:none}
+/* escribir sobre el diagrama */
+.dsm .en-diag{position:absolute;z-index:5;width:240px;font:12.5px var(--q-mono);padding:4px 7px;border:2px solid var(--accent);border-radius:7px;background:var(--card);color:var(--text);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.dsm .en-diag:focus{outline:none} .dsm .en-diag-t{font-size:12.5px;color:var(--accent);flex:1;min-width:200px}
+.dsm .barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.dsm .barra label{font-size:12.5px;color:var(--text2);display:flex;gap:5px;align-items:center}
+.dsm .barra select,.dsm .barra input{font:inherit;font-size:13px;border:1px solid var(--line2);border-radius:8px;padding:6px 8px;background:var(--card);color:var(--text)}
+.dsm .barra select{max-width:190px} .dsm .barra input{flex:1;min-width:200px;font-family:var(--q-mono)}
+.dsm .barra input:focus,.dsm .barra select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+@media (max-width:560px){ .dsm .barra input{min-width:0;flex-basis:100%} .dsm .barra select{max-width:150px} .dsm .card{padding:12px} .dsm .nav-ej h2{font-size:15px} }
+.dsm .sugs{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.dsm .sug{border:1px dashed var(--line2);background:none;color:var(--text2);border-radius:6px;padding:2px 8px;font:12px var(--q-mono);cursor:pointer} .dsm .sug:hover{background:var(--hover);color:var(--text)}
+.dsm .herr,.dsm .acciones{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center} .dsm .herr .sep{flex:1}
+.dsm .acciones{border-top:1px solid var(--line);padding-top:10px}
+.dsm .res{margin-top:10px;border-radius:8px;padding:8px 12px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dsm .res.ok{background:var(--ok-soft);color:var(--ok)} .dsm .res.mal{background:var(--q-bad-soft);color:var(--q-bad)}
+.dsm .notas{list-style:none;margin:8px 0 0;padding:0} .dsm .nota{padding:5px 10px 5px 30px;border-radius:7px;margin:4px 0;font-size:13px;position:relative}
+.dsm .nota[data-fila]{cursor:pointer} .dsm .nota::before{position:absolute;left:10px;font-weight:700}
+.dsm .nota.nombre::before{content:'~';color:var(--q-warn)} .dsm .nota.mal::before,.dsm .nota.sobra::before,.dsm .nota.falta::before{content:'✗';color:var(--q-bad)}
+.dsm .nota.frag::before{content:'⟳';color:var(--q-warn)} .dsm .nota.aviso::before,.dsm .nota.opcional::before{content:'i';color:var(--muted)}
+.dsm .nota.nombre,.dsm .nota.frag{background:var(--q-warn-soft)} .dsm .nota.mal,.dsm .nota.sobra,.dsm .nota.falta{background:var(--q-bad-soft)} .dsm .nota.aviso,.dsm .nota.opcional{background:var(--hover)}
+.dsm .solucion .porque{padding-left:4px;list-style:none;font-size:13px;margin:10px 0 0} .dsm .solucion .porque li{margin:3px 0} .dsm .solucion li.opc{color:var(--muted)}
+/* lo básico */
+.dsm .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px} .dsm .grilla .card{margin:0}
+@media (max-width:520px){ .dsm .grilla{grid-template-columns:1fr} }
+.dsm .basico .cuando{font-size:13px;margin:0 0 8px;color:var(--text2)} .dsm .basico .variantes{font-size:12.5px;color:var(--text2);margin:8px 0 0}
+.dsm .mini{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:8px}
+.dsm .brilla{outline:3px solid var(--accent)}
+.dsm .aviso{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;transition:.25s;pointer-events:none;max-width:90vw;z-index:50}
+.dsm .aviso.ver{opacity:.95;transform:translate(-50%,0)}
+.dsm .diag .nota-uml polygon{fill:var(--mark);stroke:var(--mark-l)} .dsm .diag .nota-uml polyline{fill:none;stroke:var(--mark-l)} .dsm .diag .nota-uml text{fill:var(--mark-t);font-size:10.5px}
+.dsm .basico .fijo{margin:10px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12.5px}
+.dsm .basico .fijo p{margin:0;padding:6px 10px;color:var(--text)} .dsm .basico .fijo p+p{border-top:1px solid var(--line);background:var(--hover)}
+.dsm .basico .fijo p:first-child b{color:var(--ok)}
+/* el enunciado (reglas de negocio) en la hoja */
+.dsm .hoja-t{font-weight:700;font-size:13px;margin:0 0 6px;color:#111}
+.dsm .cu-tabla.rn td:first-child{width:28%}
+.dsm .cus{display:flex;flex-wrap:wrap;gap:6px} .dsm .cu-c{font-size:12.5px;background:var(--hover);border-radius:6px;padding:2px 8px;color:var(--text2)}
+.dsm .pal-tr{display:flex;align-items:center;gap:6px;max-width:300px} .dsm .pal-tr svg{width:34px;height:14px;flex:none;stroke:var(--text);fill:none;stroke-width:1.6}
+.dsm .pieza svg circle{stroke:var(--text);fill:none;stroke-width:1.5} .dsm .pieza svg .ll{fill:var(--text);stroke:none}
+.dsm .en-diag.ancho{width:380px}
+.dsm .lienzo{max-height:none} .dsm .lienzo.sol{background:var(--card)}
+/* la máquina */
+.dsm .maq{display:block;max-width:100%;height:auto;font-family:var(--sans);user-select:none;-webkit-user-select:none}
+.dsm .maq text{fill:var(--text);font-size:12.5px}
+.dsm .maq .est rect{fill:var(--card);stroke:var(--text);stroke-width:1.3}
+.dsm .maq .est text{font-weight:650} .dsm .maq text.vacio{fill:var(--muted);font-style:italic;font-weight:400}
+.dsm .maq .ini-p,.dsm .maq .fin-p{fill:var(--text)} .dsm .maq .fin-a{fill:var(--card);stroke:var(--text);stroke-width:1.4} .dsm .maq .hit{fill:transparent}
+.dsm .maq .tr-l{fill:none;stroke:var(--text);stroke-width:1.15} .dsm .maq .tr-hit{fill:none;stroke:transparent;stroke-width:12}
+.dsm .maq .tr polyline{fill:none;stroke:var(--text);stroke-width:1.15}
+.dsm .maq .ev{font-size:11.2px;fill:var(--q-bnd);paint-order:stroke;stroke:var(--bg);stroke-width:3.2px;stroke-linejoin:round}
+.dsm .lienzo.sol .maq .ev,.dsm .mini .maq .ev{stroke:var(--card)} .dsm .mini{background:var(--card)}
+.dsm .maq .unir{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 4}
+/* editar */
+.dsm .maq.edit .nodo{cursor:grab;touch-action:none} .dsm .maq.edit .tr,.dsm .maq.edit [data-etq]{cursor:pointer;touch-action:none} .dsm .maq.edit [data-etq]{cursor:grab}
+.dsm .maq .asa{fill:var(--card);stroke:var(--accent);stroke-width:1.6;cursor:crosshair;opacity:0;transition:opacity .12s;touch-action:none}
+.dsm .maq .nodo:hover .asa,.dsm .maq .nodo.sel .asa{opacity:1}
+@media (hover:none){ .dsm .maq .asa{opacity:.85} }
+.dsm .maq .nodo.sel rect,.dsm .maq .nodo.sel .fin-a{stroke:var(--accent);stroke-width:2.2} .dsm .maq .nodo.sel .ini-p{fill:var(--accent)}
+.dsm .maq .nodo.cerca rect,.dsm .maq .nodo.cerca .fin-a{stroke:var(--accent);stroke-width:2.4;fill:var(--accent-soft)}
+.dsm .maq .tr.sel .tr-l,.dsm .maq .tr.sel polyline{stroke:var(--accent);stroke-width:2.2} .dsm .maq .ev.sel{fill:var(--accent);font-weight:700}
+.dsm .maq .tr:hover .tr-l{stroke-width:2}
+.dsm .maq .nodo.fijo rect{stroke-dasharray:0}
+/* marcas de la corrección */
+.dsm .maq .nodo.ok rect{fill:var(--ok-soft);stroke:var(--ok)} .dsm .maq .tr.ok .tr-l,.dsm .maq .tr.ok polyline{stroke:var(--ok);stroke-width:1.8} .dsm .maq .ev.ok{fill:var(--ok)}
+.dsm .maq .nodo.nombre rect{fill:var(--q-warn-soft);stroke:var(--q-warn)} .dsm .maq .tr.nombre .tr-l,.dsm .maq .tr.nombre polyline{stroke:var(--q-warn);stroke-width:1.8} .dsm .maq .ev.nombre{fill:var(--q-warn)}
+.dsm .maq .nodo.mal rect,.dsm .maq .nodo.sobra rect{fill:var(--q-bad-soft);stroke:var(--q-bad)} .dsm .maq .nodo.mal .ini-p{fill:var(--q-bad)}
+.dsm .maq .tr.mal .tr-l,.dsm .maq .tr.sobra .tr-l,.dsm .maq .tr.mal polyline,.dsm .maq .tr.sobra polyline{stroke:var(--q-bad);stroke-width:1.8} .dsm .maq .ev.mal,.dsm .maq .ev.sobra{fill:var(--q-bad)}
+.dsm .maq .tr.aviso .tr-l{stroke:var(--muted);stroke-dasharray:4 3}
+.dsm .nota[data-ref]{cursor:pointer}
+.dsm .solucion .porque{padding-left:16px;list-style:disc}
+.dsm .cols{grid-template-columns:minmax(300px,430px) 1fr}   /* el lienzo necesita más lugar que el enunciado */
+@media (max-width:1000px){ .dsm .cols{grid-template-columns:1fr} }
+.dsm .mini .maq{margin:0 auto}
