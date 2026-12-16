@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arma «Teoría jugando» (DSI · 1º Parcial) para la web: practica/dsi-teoria/teoria.js.
 
-Un solo archivo con los estilos, el contenido de contenido.py y app.js. La web lo carga cuando se abre la herramienta
+Un solo archivo con los estilos, el contenido de contenido.py, los dibujos de las tarjetas (dibujos.js) y app.js. La web lo carga cuando se abre la herramienta
 (HERRAMIENTAS.teoria en index.html, ruta #/m23/p1/h/teoria) y llama a DsiTeoria.montar(elemento).
 Antes de escribirlo corre validar.js con node.
 
@@ -33,6 +33,7 @@ def main():
           '(function () { if (document.getElementById("dst-estilos")) return; const s = document.createElement("style"); s.id = "dst-estilos";\n'
           f'  s.textContent = {json.dumps(css, ensure_ascii=False)}; document.head.appendChild(s); }})();\n'
           f'window.DST_DATOS = {json.dumps(d, ensure_ascii=False)};\n'
+          + open(os.path.join(AQUI, 'dibujos.js'), encoding='utf-8').read() + '\n'
           + open(os.path.join(AQUI, 'app.js'), encoding='utf-8').read())
     os.makedirs(os.path.dirname(DESTINO), exist_ok=True)
     with open(DESTINO, 'w', encoding='utf-8') as f: f.write(js)

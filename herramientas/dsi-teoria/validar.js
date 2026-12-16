@@ -5,6 +5,7 @@
 const fs = require('fs'), path = require('path');
 const d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 global.window = { DST_DATOS: d };
+eval(fs.readFileSync(path.join(__dirname, 'dibujos.js'), 'utf8'));
 eval(fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8'));
 const T = window.DsiTeoria, ICO = new Set(T._ico), ICONOS = new Set(T._iconos);
 const errores = [];
@@ -107,5 +108,13 @@ for (const t of d.temas) {
     }
   }
 }
+// dibujos: cada uno es de una tarjeta que existe y se dibuja sin errores
+const claves = new Set(d.temas.flatMap(t => t.tarjetas.map(x => t.id + '/' + x.id)));
+let nD = 0;
+for (const [k, f] of Object.entries(T._dib)) {
+  if (!claves.has(k)) { mal('dibujo ' + k, 'no hay una tarjeta con esa clave'); continue; }
+  try { const r = f(); if (!/^<svg[\s\S]*<\/svg>$/.test(r.svg) || !(r.h > 0)) mal('dibujo ' + k, 'no devuelve un SVG'); if (/NaN|undefined/.test(r.svg)) mal('dibujo ' + k, 'tiene NaN o undefined'); nD++; }
+  catch (e) { mal('dibujo ' + k, e.message); }
+}
 if (errores.length) { console.log(errores.join('\n')); process.exit(1); }
-console.log(`OK: ${d.temas.length} temas, ${nT} tarjetas, ${nJ} juegos.`);
+console.log(`OK: ${d.temas.length} temas, ${nT} tarjetas (${nD} con dibujo), ${nJ} juegos.`);

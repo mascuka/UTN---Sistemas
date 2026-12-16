@@ -52,7 +52,23 @@ window.DsiTeoria = (function () {
     tilde: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     cruz: '<path d="M6 6l12 12M18 6L6 18"/>',
     pista: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    codigo: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+    infinito: '<path d="M12 12c-2-2.5-3.5-4-5.5-4a4 4 0 0 0 0 8c2 0 3.5-1.5 5.5-4s3.5-4 5.5-4a4 4 0 0 1 0 8c-2 0-3.5-1.5-5.5-4z"/>',
+    arena: '<path d="M6 3h12M6 21h12M7 3v2.5a5 5 0 0 0 10 0V3M7 21v-2.5a5 5 0 0 1 10 0V21"/>',
+    prohibido: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    ojo: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    engranaje: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    objetivo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+    alerta: '<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/>',
+    lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    doc: '<path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 11h6M9 15h6"/>',
+    martillo: '<path d="M3 21l9.5-9.5M12 5.5l2.5-2.5 6.5 6.5-2.5 2.5zM10.5 7l6.5 6.5"/>',
+    calc: '<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8.5 11h1M11.5 11h1M14.5 11h1M8.5 14.5h1M11.5 14.5h1M14.5 14.5h1M8.5 18h1M11.5 18h1M14.5 18h1"/>',
+    candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    enlace: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    chat: '<path d="M4 5.5h16v10H9l-5 4z"/>',
   };
+  const DIB = window.DST_DIBUJOS ? window.DST_DIBUJOS(I) : {};
   const ic = (k, c) => `<svg class="dsti ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${I[k] || ''}</svg>`;
   const conIco = s => String(s).replace(/@\{(\w+)\}/g, (m, k) => ICO[k] || m);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -234,16 +250,21 @@ window.DsiTeoria = (function () {
 
   /* ---------- tarjetas ---------- */
   function vAprender(t, i) {
-    const x = t.tarjetas[i], n = t.tarjetas.length;
+    const x = t.tarjetas[i], n = t.tarjetas.length, f = DIB[t.id + '/' + x.id], d = f ? f() : null;
     est.ultima = { v: 'aprender', t: t.id, i }; guardar();
-    const sec = (c, l, s) => s ? `<div class="f-sec ${c}"><span class="lbl">${l}</span><p>${conIco(s)}</p></div>` : '';
+    const bloque = (c, ico, l, s) => s ? `<div class="tj-b ${c}"><span class="tj-l">${ic(ico)}${l}</span><p>${conIco(s)}</p></div>` : '';
     return `${migas(migaTema(t), '<span class="aqui">Tarjetas</span>')}
       <div class="flash c-${t.color}">
         <div class="f-cab"><span>${i + 1} de ${n}</span><span class="puntos">${t.tarjetas.map((y, k) => `<button class="pt ${k === i ? 'on' : ''} ${est.vistas[t.id + '/' + y.id] ? 'vista' : ''}" data-a="aprender" data-t="${t.id}" data-i="${k}" aria-label="Tarjeta ${k + 1}"></button>`).join('')}</span></div>
         <article class="tarj">
-          ${x.ico ? `<div class="f-ico">${ICO[x.ico]}</div>` : ''}
-          <h2>${conIco(x.nombre)}</h2>
-          ${sec('que', 'Qué es', x.que)}${sec('para', 'Para qué sirve', x.para)}${sec('ej', 'Ejemplo', x.ej)}${sec('truco', 'Para acordarte', x.truco)}${sec('ojo', 'Ojo en el parcial', x.ojo)}
+          <header class="tj-cab"><span class="tj-ico">${x.ico ? ICO[x.ico] : ic(t.ico)}</span><div><small>${esc(t.titulo)}</small><h2>${conIco(x.nombre)}</h2></div></header>
+          <div class="tj-cuerpo">
+            <p class="tj-que">${conIco(x.que)}</p>
+            ${d ? `<figure class="tj-fig"><div class="tj-lienzo">${d.svg}</div>${d.pie ? `<figcaption>${conIco(d.pie)}</figcaption>` : ''}</figure>` : ''}
+            ${x.para || x.ej ? `<div class="tj-grid">${bloque('para', 'objetivo', 'Para qué sirve', x.para)}${bloque('ej', 'chat', 'Ejemplo', x.ej)}</div>` : ''}
+            ${x.truco ? `<div class="tj-truco">${ic('pista')}<div><b>Para acordarte</b><p>${conIco(x.truco)}</p></div></div>` : ''}
+            ${x.ojo ? `<div class="tj-ojo">${ic('alerta')}<div><b>Ojo en el parcial</b><p>${conIco(x.ojo)}</p></div></div>` : ''}
+          </div>
         </article>
         <div class="f-nav">
           <button class="btn" data-a="tarj-ant" ${i === 0 ? 'disabled' : ''}>‹ Anterior</button>
@@ -825,5 +846,5 @@ window.DsiTeoria = (function () {
     }
   }
 
-  return { montar, _tecla: tecla, _comparar: comparar, _ico: Object.keys(ICO), _iconos: Object.keys(I) };
+  return { montar, _tecla: tecla, _comparar: comparar, _ico: Object.keys(ICO), _iconos: Object.keys(I), _dib: DIB };
 })();
