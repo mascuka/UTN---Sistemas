@@ -157,8 +157,7 @@ window.DsiTeoria = (function () {
     R.addEventListener('drop', e => { const c = e.target.closest && e.target.closest('[data-caja]'); if (!c) return; e.preventDefault(); const k = e.dataTransfer.getData('text/plain'); if (k !== '') { G.S.sel = +k; accion('g-caja', { c: c.dataset.caja }); } });
     if (!window.__dstTeclas) { window.__dstTeclas = true; document.addEventListener('keydown', e => window.DsiTeoria && window.DsiTeoria._tecla(e)); }
     if (window.ResizeObserver) { ro = new ResizeObserver(() => requestAnimationFrame(redibujar)); ro.observe(R); }
-    if (VOZ.ok) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => llenarVoces(); } catch (e) { /* nada */ } }
-    R.addEventListener('change', e => { if (e.target.matches('[data-voz-sel]')) { est.vozNombre = e.target.value; guardar(); } });
+    if (VOZ.ok) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) { /* nada */ } }
     ir({ v: 'inicio' }, true);
   }
   function ir(v, sinScroll) {
@@ -186,7 +185,6 @@ window.DsiTeoria = (function () {
     if (G && !G.fin && G.tipo === 'vf' && V.v === 'juego' && G.S.corriendo && G.S.resp == null) arrancarReloj();
     if (V.v === 'filmina' && F && F.s >= 0 && !F.fin) aplicarPaso(false);
     if (V.v === 'filmina' && F && F.fin && !F.conf) { F.conf = true; confeti('.fpd'); }
-    if (V.v === 'filmina' && F && F.s < 0) llenarVoces();
   }
   function redibujar() { if (!R || !G || V.v !== 'juego' || G.fin) return; if (G.tipo === 'unir') dibujarUnir(); if (G.tipo === 'mapa') dibujarMapa(); }
   const migas = (...xs) => `<nav class="migas"><button class="miga" data-a="inicio">Teoría jugando</button>${xs.map(x => `<span class="sep">›</span>${x}`).join('')}</nav>`;
@@ -902,16 +900,10 @@ window.DsiTeoria = (function () {
   }
   const vocesEs = () => VOZ.ok ? speechSynthesis.getVoices().filter(v => /^es/i.test(v.lang)).sort((a, b) => puntajeVoz(b) - puntajeVoz(a) || a.name.localeCompare(b.name)) : [];
   const vozNatural = v => !!v && puntajeVoz(v) >= 30;
+  // La voz es siempre la misma: «Google español» (es-ES) de Chrome, la que mejor suena. Si el navegador no la tiene, la más natural que haya.
   function vozEs() {
     const vs = vocesEs();
-    return vs.find(v => v.name === est.vozNombre) || vs[0] || null;
-  }
-  function llenarVoces() {
-    const sel = R && R.querySelector('[data-voz-sel]'); if (!sel) return;
-    const vs = vocesEs(), v = vozEs();
-    sel.innerHTML = vs.length ? vs.map(x => `<option value="${esc(x.name)}" ${v && x.name === v.name ? 'selected' : ''}>${esc(x.name.replace(/^Microsoft |^Google /, ''))} · ${esc(x.lang)}${vozNatural(x) ? ' ★' : ''}</option>`).join('') : '<option>Cargando voces…</option>';
-    const av = R.querySelector('.fpd-vozaviso');
-    if (av) av.hidden = !vs.length || vs.some(vozNatural);
+    return vs.find(v => v.name === 'Google español') || vs.find(v => /google/i.test(v.name) && /^es[-_]ES/i.test(v.lang)) || vs[0] || null;
   }
   function decir(t) {
     return new Promise(res => {
@@ -947,8 +939,6 @@ window.DsiTeoria = (function () {
         <span class="fpd-meta">${n} filminas · unos ${minutosDeck(d)} minutos</span>
         <div class="fpd-bot"><button class="btn prim grande" data-a="fl-empezar" data-play="1">${ic('play')}Mirar</button><button class="btn grande" data-a="fl-empezar" data-play="0">${ic('adelante')}A mi ritmo</button></div>
         ${vozBoton()}
-        ${VOZ.ok ? `<div class="fpd-vozsel"><label>Voz <select data-voz-sel aria-label="Elegí la voz"><option>Cargando voces…</option></select></label><button class="linkb" data-a="fl-probar">Probar</button></div>
-        <p class="fpd-vozaviso" hidden>Tu navegador solo tiene voces de robot. En <b>Microsoft Edge</b> (o en Chrome con las voces de Google) vas a tener voces naturales: elegí una con ★.</p>` : ''}
         <p class="fpd-ayuda">«Mirar» avanza solo y se frena cuando te toca hacer algo. «A mi ritmo»: tocá la filmina o la flecha para seguir.</p>
         ${g.s > 0 && !g.fin ? `<p class="fpd-seguir">Ibas por la filmina ${g.s + 1}. <button class="linkb" data-a="fl-empezar" data-play="0" data-desde="0">Empezar desde el principio</button></p>` : ''}
         <div class="fpd-lista">${d.slides.map((x, k) => `<button class="fpd-it ${g.fin || k <= (g.s ?? -1) ? 'visto' : ''}" data-a="fl-empezar" data-play="0" data-desde="${k}"><i>${k + 1}</i>${esc(x.t || d.titulo)}</button>`).join('')}</div>
@@ -1064,7 +1054,6 @@ window.DsiTeoria = (function () {
       return irSlide(Math.min(k, F.d.slides.length - 1));
     }
     if (a === 'fl-voz') return toggleVoz();
-    if (a === 'fl-probar') { const antes = F.voz; F.voz = true; decir('Hola. Así suena esta voz explicando UML: un lenguaje para dibujar el sistema.').then(() => { F.voz = antes; }); return; }
     if (F.s < 0 || F.fin) return;
     if (a === 'fl-sig') return siguiente();
     if (a === 'fl-ant') return anterior();
