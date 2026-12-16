@@ -6,6 +6,7 @@ const fs = require('fs'), path = require('path');
 const d = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 global.window = { DST_DATOS: d };
 eval(fs.readFileSync(path.join(__dirname, 'dibujos.js'), 'utf8'));
+eval(fs.readFileSync(path.join(__dirname, 'filminas.js'), 'utf8'));
 eval(fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8'));
 const T = window.DsiTeoria, ICO = new Set(T._ico), ICONOS = new Set(T._iconos);
 const errores = [];
@@ -116,5 +117,35 @@ for (const [k, f] of Object.entries(T._dib)) {
   try { const r = f(); if (!/^<svg[\s\S]*<\/svg>$/.test(r.svg) || !(r.h > 0)) mal('dibujo ' + k, 'no devuelve un SVG'); if (/NaN|undefined/.test(r.svg)) mal('dibujo ' + k, 'tiene NaN o undefined'); nD++; }
   catch (e) { mal('dibujo ' + k, e.message); }
 }
+// filminas: los pasos, lo que aparece en cada uno, lo que se espera y los juegos que abren
+const FIL = T._fil, ESPERAS = ['voltear', 'pregunta', 'clasif', 'accion'];
+let nF = 0;
+FIL.pilares.concat(FIL.final ? [FIL.final] : []).forEach(p => (p.sueltos || []).forEach(t => { if (!d.temas.some(x => x.id === t)) mal('pilar ' + p.id, 'tema suelto inexistente ' + t); }));
+for (const [id, dk] of Object.entries(FIL.decks)) {
+  if (!FIL.pilares.some(p => p.id === id) && !(FIL.final && FIL.final.id === id)) mal('filminas ' + id, 'no es un pilar');
+  dk.slides.forEach((sl, k) => {
+    const w = `filmina ${id}/${k + 1}`, n = sl.pasos.length; let h = '';
+    try { h = sl.h(); } catch (e) { return mal(w, e.message); }
+    nF++;
+    if (!n) mal(w, 'sin pasos');
+    const ps = [...h.matchAll(/data-p="(\d+)"/g)].map(m => +m[1]);
+    if (ps.some(x => x < 1 || x > n)) mal(w, `aparece algo en un paso fuera de 1..${n}`);
+    [...h.matchAll(/data-p="(\d+)"[^>]*data-hasta="(\d+)"/g)].forEach(m => { if (+m[2] < +m[1]) mal(w, 'data-hasta antes que data-p'); });
+    sl.pasos.forEach((x, i) => {
+      if (typeof x !== 'string' && (!x || !x.d)) mal(w, `paso ${i + 1} sin subtítulo`);
+      const e = typeof x === 'object' ? x.espera : null; if (!e) return;
+      if (!ESPERAS.includes(e)) mal(w, 'espera desconocida: ' + e);
+      if (e === 'voltear' && !/fl-carta/.test(h)) mal(w, 'espera voltear sin tarjetas');
+      if (e === 'pregunta' && !/fl-preg/.test(h)) mal(w, 'espera pregunta sin pregunta');
+      if (e === 'clasif' && !/fl-clasif/.test(h)) mal(w, 'espera clasif sin fichas');
+      if (e === 'accion') { const acc = [...h.matchAll(/data-acc="(\w+)"/g)].map(m => m[1]); if (!acc.length || acc.some(a => !(sl.acciones || {})[a])) mal(w, 'espera accion sin su acción'); }
+    });
+    [...h.matchAll(/data-a="fl-juego" data-id="([\w-]+)"/g)].forEach(m => { if (!idsJ.has(m[1])) mal(w, 'juego inexistente ' + m[1]); });
+    [...h.matchAll(/<div class="fl-preg" data-ok="(\d+)">([\s\S]*?)<p class="fl-ex">/g)].forEach(m => { const ops = (m[2].match(/class="fl-op"/g) || []).length; if (+m[1] >= ops) mal(w, 'la respuesta de una pregunta no está entre las opciones'); });
+    if (/undefined|NaN/.test(h)) mal(w, 'tiene undefined o NaN');
+    const ab = (h.match(/<div\b/g) || []).length, ci = (h.match(/<\/div>/g) || []).length; if (ab !== ci) mal(w, `divs desparejos (${ab} abren, ${ci} cierran)`);
+    const sa = (h.match(/<span\b/g) || []).length, sc = (h.match(/<\/span>/g) || []).length; if (sa !== sc) mal(w, `spans desparejos (${sa}/${sc})`);
+  });
+}
 if (errores.length) { console.log(errores.join('\n')); process.exit(1); }
-console.log(`OK: ${d.temas.length} temas, ${nT} tarjetas (${nD} con dibujo), ${nJ} juegos.`);
+console.log(`OK: ${d.temas.length} temas, ${nT} tarjetas (${nD} con dibujo), ${nJ} juegos, ${nF} filminas.`);

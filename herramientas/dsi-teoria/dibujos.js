@@ -568,5 +568,7 @@ window.DST_DIBUJOS = function (ICONOS) {
     camino('M70 12H60V132H70', 'l c') + T(34, 72, 'en el\nanálisis', 'ts c'),
     'El controlador separa la pantalla de la lógica del negocio.');
 
+  // las piezas, para las filminas (no enumerable: no es un dibujo de tarjeta)
+  Object.defineProperty(D, '_h', { value: { T, TP, caja, rect, circ, elip, camino, punta, F, FC, ET, ICO, bnd, ctl, ent, EST, icoClase, actor, est, ini, fin, clase, vida, msg, ret, auto, frag, paq, nota, ok, mal, bd, hoja }, enumerable: false });
   return D;
 };

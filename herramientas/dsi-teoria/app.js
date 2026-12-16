@@ -67,8 +67,21 @@ window.DsiTeoria = (function () {
     candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     enlace: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     chat: '<path d="M4 5.5h16v10H9l-5 4z"/>',
+    play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+    pausa: '<rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>',
+    voz: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+    mudo: '<path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>',
+    pantalla: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    mano: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 15a1.5 1.5 0 0 1 2.4-1.8L9 15"/>',
+    camara: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
+    pelicula: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 8h4M3 12h4M3 16h4M17 8h4M17 12h4M17 16h4"/>',
+    tacho: '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>',
+    atras: '<path d="M15 5l-7 7 7 7"/>',
+    adelante: '<path d="M9 5l7 7-7 7"/>',
   };
   const DIB = window.DST_DIBUJOS ? window.DST_DIBUJOS(I) : {};
+  const FIL = window.DST_FILMINAS ? window.DST_FILMINAS({ ic: (k, c) => ic(k, c), ICO, D: DIB._h }) : { pilares: [], final: null, decks: {} };
+  const PIL = {}; FIL.pilares.concat(FIL.final ? [FIL.final] : []).forEach(p => { PIL[p.id] = p; });
   const ic = (k, c) => `<svg class="dsti ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${I[k] || ''}</svg>`;
   const conIco = s => String(s).replace(/@\{(\w+)\}/g, (m, k) => ICO[k] || m);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -83,7 +96,7 @@ window.DsiTeoria = (function () {
                    [3000, 'Analista senior'], [4500, 'Arquitecto del sistema'], [6500, 'Leyenda del PUD']];
 
   /* ---------- progreso ---------- */
-  const nuevo = () => ({ xp: 0, vistas: {}, juegos: {}, desafio: 0, ultima: null });
+  const nuevo = () => ({ xp: 0, vistas: {}, juegos: {}, desafio: 0, ultima: null, decks: {}, voz: false });
   function cargar() {
     try { const s = JSON.parse(localStorage.getItem(CLAVE)); if (s && typeof s === 'object') return Object.assign(nuevo(), s); } catch (e) { /* sin almacenamiento */ }
     return nuevo();
@@ -126,7 +139,7 @@ window.DsiTeoria = (function () {
   }
 
   /* ---------- montaje y navegación ---------- */
-  let R = null, V = { v: 'inicio' }, G = null, reloj = null, tragarClick = false, arr = null, ro = null;
+  let R = null, V = { v: 'inicio' }, G = null, F = null, reloj = null, tragarClick = false, arr = null, ro = null;
   function montar(el) {
     if (ro) ro.disconnect();
     el.innerHTML = '<div class="dst"></div>';
@@ -144,9 +157,11 @@ window.DsiTeoria = (function () {
     R.addEventListener('drop', e => { const c = e.target.closest && e.target.closest('[data-caja]'); if (!c) return; e.preventDefault(); const k = e.dataTransfer.getData('text/plain'); if (k !== '') { G.S.sel = +k; accion('g-caja', { c: c.dataset.caja }); } });
     if (!window.__dstTeclas) { window.__dstTeclas = true; document.addEventListener('keydown', e => window.DsiTeoria && window.DsiTeoria._tecla(e)); }
     if (window.ResizeObserver) { ro = new ResizeObserver(() => requestAnimationFrame(redibujar)); ro.observe(R); }
+    if (VOZ.ok) { try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) { /* nada */ } }
     ir({ v: 'inicio' }, true);
   }
   function ir(v, sinScroll) {
+    if (V.v === 'filmina' && v.v !== 'filmina') { pararFilmina(); if (F) F.play = false; }
     V = v; pararReloj(); pintar();
     if (!sinScroll && R.getBoundingClientRect().top < 0) R.scrollIntoView({ block: 'start' });
   }
@@ -156,6 +171,8 @@ window.DsiTeoria = (function () {
     if (V.v === 'tema') h = vTema(TEMA[V.t]);
     else if (V.v === 'aprender') h = vAprender(TEMA[V.t], V.i);
     else if (V.v === 'juego' && G) h = vJuego();
+    else if (V.v === 'sueltos') h = vSueltos();
+    else if (V.v === 'filmina' && F) h = vFilmina();
     else h = vInicio();
     R.innerHTML = h;
     despues();
@@ -166,15 +183,23 @@ window.DsiTeoria = (function () {
     if (G && G.flot) { flotar(G.flot); G.flot = null; }
     if (G && G.fin && G.res && G.res.e === 3 && !G.res.conf) { G.res.conf = true; confeti(); }
     if (G && !G.fin && G.tipo === 'vf' && V.v === 'juego' && G.S.corriendo && G.S.resp == null) arrancarReloj();
+    if (V.v === 'filmina' && F && F.s >= 0 && !F.fin) aplicarPaso(false);
+    if (V.v === 'filmina' && F && F.fin && !F.conf) { F.conf = true; confeti('.fpd'); }
   }
   function redibujar() { if (!R || !G || V.v !== 'juego' || G.fin) return; if (G.tipo === 'unir') dibujarUnir(); if (G.tipo === 'mapa') dibujarMapa(); }
   const migas = (...xs) => `<nav class="migas"><button class="miga" data-a="inicio">Teoría jugando</button>${xs.map(x => `<span class="sep">›</span>${x}`).join('')}</nav>`;
-  const migaTema = t => `<button class="miga" data-a="tema" data-t="${t.id}">${esc(t.titulo)}</button>`;
+  const migaSueltos = '<button class="miga" data-a="sueltos">Juegos sueltos</button>';
+  const migaTema = t => `${migaSueltos}<span class="sep">›</span><button class="miga" data-a="tema" data-t="${t.id}">${esc(t.titulo)}</button>`;
 
   function alClick(e) {
     if (tragarClick) { tragarClick = false; e.preventDefault(); return; }
-    const b = e.target.closest('[data-a]');
-    if (!b || !R.contains(b) || b.disabled) return;
+    let b = e.target.closest('[data-a]');
+    while (b && b.disabled) b = b.parentElement && b.parentElement.closest('[data-a]');   // un botón apagado adentro de algo que se toca (una ficha puesta en su caja)
+    if (!b || !R.contains(b)) {
+      // en una filmina, tocar la escena (fuera de los botones) avanza, como en un video
+      if (V.v === 'filmina' && e.target.closest && e.target.closest('.fl-escena') && !e.target.closest('button')) siguiente();
+      return;
+    }
     accion(b.dataset.a, b.dataset, b);
   }
   function accion(a, ds, el) {
@@ -186,19 +211,62 @@ window.DsiTeoria = (function () {
     if (a === 'tarj-sig') return tarjetaSiguiente();
     if (a === 'juego') return empezar(ds.id);
     if (a === 'desafio') return empezarDesafio();
-    if (a === 'otra') return G.tipo === 'desafio' ? empezarDesafio() : empezar(G.j.id);
+    if (a === 'sueltos') { G = null; return ir({ v: 'sueltos' }); }
+    if (a === 'deck') return abrirDeck(ds.d);
+    if (a.startsWith('fl-')) return accionF(a, ds, el);
+    if (a === 'otra') return G.tipo === 'desafio' ? empezarDesafio() : empezar(G.j.id, G.volver);
     if (a === 'seguir' && est.ultima) { const u = est.ultima; return u.v === 'juego' && JUEGO[u.id] ? empezar(u.id) : TEMA[u.t] ? ir({ v: 'aprender', t: u.t, i: u.i || 0 }) : ir({ v: 'inicio' }); }
     if (a === 'borrar-progreso') { if (confirm('¿Borrar todo el progreso de Teoría jugando (XP, estrellas y tarjetas vistas)?')) { est = nuevo(); guardar(); ir({ v: 'inicio' }); } return; }
     if (a.startsWith('g-') && G && !G.fin) { const f = ACC[G.tipo]; if (f) f(a, ds, el); }
   }
 
-  /* ---------- inicio ---------- */
+  /* ---------- inicio: el templo de los 4 pilares ---------- */
   function vInicio() {
+    const nv = nivel(est.xp), av = V.aviso && PIL[V.aviso];
+    return `
+      <div class="templo">
+        <div class="tp-techo"><small>DSI · 1º Parcial</small><b>Los 4 pilares de la teoría</b></div>
+        <div class="tp-viga"></div>
+        <div class="tp-cols">${FIL.pilares.map((p, i) => pilarHtml(p, i)).join('')}</div>
+        ${FIL.final ? baseHtml(FIL.final) : ''}
+      </div>
+      ${av ? avisoPronto(av) : ''}
+      <div class="tp-pie"><span>${ic('rayo')}Nivel ${nv.i + 1} · ${esc(nv.nombre)} · ${est.xp} XP</span><button class="linkb" data-a="sueltos">Juegos y tarjetas sueltas</button><button class="linkb" data-a="borrar-progreso">Empezar de cero</button></div>`;
+  }
+  const pctDeck = id => { const d = FIL.decks[id], g = est.decks[id] || {}; return !d ? 0 : g.fin ? 100 : Math.round(100 * ((g.s ?? -1) + 1) / d.slides.length); };
+  function pilarHtml(p, i) {
+    const d = FIL.decks[p.id], g = est.decks[p.id] || {}, pct = pctDeck(p.id);
+    return `<button class="tp-col c-${p.color} ${d ? '' : 'pronto'} ${g.fin ? 'visto' : ''}" data-a="deck" data-d="${p.id}">
+      <span class="tp-capitel"></span>
+      <span class="tp-fuste">
+        <span class="tp-num">${i + 1}</span>
+        <span class="tp-ico">${ic(p.ico)}</span>
+        <b>${esc(p.titulo)}</b><small>${esc(p.sub)}</small>
+        <span class="tp-meta">${d ? `${d.slides.length} filminas · ${minutosDeck(d)} min` : 'Próximamente'}</span>
+        ${d ? `<span class="progreso"><i style="width:${pct}%"></i></span><span class="tp-play">${ic(g.fin ? 'tilde' : 'play')}${g.fin ? 'Verlo otra vez' : pct ? 'Seguir' : 'Mirar'}</span>` : ''}
+      </span>
+      <span class="tp-basa"></span>
+    </button>`;
+  }
+  function baseHtml(p) {
+    const d = FIL.decks[p.id];
+    return `<button class="tp-base c-${p.color} ${d ? '' : 'pronto'}" data-a="deck" data-d="${p.id}">
+      <span class="tp-ico">${ic(p.ico)}</span><span class="tp-btxt"><b>${esc(p.titulo)}</b><small>${esc(p.sub)}</small></span>
+      <span class="tp-meta">${d ? `${d.slides.length} filminas` : 'Próximamente'}</span></button>`;
+  }
+  function avisoPronto(p) {
+    return `<div class="tp-aviso c-${p.color}">${ic('pista')}<div><b>${esc(p.titulo)}: todavía sin filminas.</b>
+      <p>${p.sueltos.length ? 'Primero armé UML 2.0 para que lo mires y me digas si va por ahí. Mientras, tenés sus juegos sueltos:' : 'Se arma cuando estén los cuatro pilares: ahí se ve cómo se conectan en un mismo caso.'}</p>
+      ${p.sueltos.length ? `<div class="tp-aviso-b">${p.sueltos.map(t => `<button class="btn" data-a="tema" data-t="${t}">${ic(TEMA[t].ico)}${esc(TEMA[t].titulo)}</button>`).join('')}</div>` : ''}</div></div>`;
+  }
+
+  /* ---------- juegos sueltos (la versión de tarjetas y juegos por tema) ---------- */
+  function vSueltos() {
     const nv = nivel(est.xp);
     const totE = TEMAS.reduce((a, t) => a + t.juegos.length * 3, 0), misE = TEMAS.reduce((a, t) => a + estrellasTema(t), 0);
     const meds = TEMAS.filter(medalla).length;
     const u = est.ultima, uTxt = u && u.v === 'juego' && JUEGO[u.id] ? JUEGO[u.id].j.titulo : u && TEMA[u.t] ? 'Tarjetas de ' + TEMA[u.t].titulo : '';
-    return `
+    return `${migas('<span class="aqui">Juegos sueltos</span>')}
       <div class="perfil">
         <div class="pf-nivel"><span class="pf-num">${nv.i + 1}</span>
           <div class="pf-txt"><b>${esc(nv.nombre)}</b><small>${est.xp} XP${nv.sig ? ` · faltan ${nv.falta} para <i>${esc(nv.sig)}</i>` : ' · nivel máximo'}</small>
@@ -231,7 +299,7 @@ window.DsiTeoria = (function () {
   /* ---------- tema ---------- */
   function vTema(t) {
     const v = vistasDe(t), sigT = t.tarjetas.findIndex(x => !est.vistas[t.id + '/' + x.id]);
-    return `${migas(`<span class="aqui">${esc(t.titulo)}</span>`)}
+    return `${migas(migaSueltos, `<span class="aqui">${esc(t.titulo)}</span>`)}
       <header class="t-cab c-${t.color}"><span class="t-ico">${ic(t.ico)}</span><div><h2>${esc(t.titulo)}</h2><p>${esc(t.corto)}</p></div></header>
       <section class="paso">
         <h3><span class="p-n">1</span>Aprendé <small>${v} de ${t.tarjetas.length} tarjetas vistas</small></h3>
@@ -281,9 +349,9 @@ window.DsiTeoria = (function () {
   }
 
   /* ---------- juegos: lo común ---------- */
-  function empezar(id) {
+  function empezar(id, volver) {
     const { t, j } = JUEGO[id];
-    G = { t, j, tipo: j.tipo, i: 0, ok: 0, total: 0, pts: 0, racha: 0, maxRacha: 0, errores: [], fin: false, res: null, S: null };
+    G = { t, j, tipo: j.tipo, i: 0, ok: 0, total: 0, pts: 0, racha: 0, maxRacha: 0, errores: [], fin: false, res: null, S: null, volver: volver || null };
     INI[j.tipo](G, j);
     est.ultima = { v: 'juego', id }; guardar();
     ir({ v: 'juego', id });
@@ -302,7 +370,7 @@ window.DsiTeoria = (function () {
   }
   function vJuego() {
     const t = G.t, j = G.j;
-    const aqui = `<span class="aqui">${esc(j.titulo)}</span>`, cab = t ? migas(migaTema(t), aqui) : migas(aqui);
+    const aqui = `<span class="aqui">${esc(j.titulo)}</span>`, cab = G.volver ? migas('<button class="miga" data-a="fl-volver">‹ Volver a la filmina</button>', aqui) : t ? migas(migaTema(t), aqui) : migas(migaSueltos, aqui);
     if (G.fin) return cab + vResultado();
     const p = PINTA[G.tipo](G);
     return `${cab}
@@ -328,8 +396,8 @@ window.DsiTeoria = (function () {
       ${errs ? `<div class="res-err"><h3>Para repasar</h3>${errs}</div>` : `<p class="res-perf">${ic('tilde')} Sin errores.</p>`}
       <div class="res-bot">
         <button class="btn" data-a="otra">Jugar otra vez</button>
-        ${des ? '<button class="btn prim" data-a="inicio">Volver al inicio</button>' : sig ? `<button class="btn prim" data-a="juego" data-id="${sig.id}">Siguiente: ${esc(sig.titulo)} ›</button>` : ''}
-        ${des ? '' : `<button class="btn" data-a="tema" data-t="${t.id}">Volver al tema</button>`}
+        ${G.volver ? '<button class="btn prim" data-a="fl-volver">Volver a la filmina ›</button>' : des ? '<button class="btn prim" data-a="sueltos">Volver</button>' : sig ? `<button class="btn prim" data-a="juego" data-id="${sig.id}">Siguiente: ${esc(sig.titulo)} ›</button>` : ''}
+        ${des || G.volver ? '' : `<button class="btn" data-a="tema" data-t="${t.id}">Volver al tema</button>`}
       </div>
     </div>`;
   }
@@ -810,15 +878,223 @@ window.DsiTeoria = (function () {
     svg.innerHTML = h + et;
   }
 
+  /* ---------- filminas: el reproductor ---------- */
+  const pasoDe = x => typeof x === 'string' ? { d: x } : x;
+  const slideF = () => F.d.slides[F.s];
+  const pasoF = () => pasoDe(slideF().pasos[Math.max(0, F.p - 1)]);
+  const claveF = () => F.s + ':' + F.p;
+  const hechoF = () => !pasoF().espera || F.hechos.has(claveF());
+  const durPaso = t => Math.max(2800, sinHtml(t).length * 62);
+  const minutosDeck = d => Math.max(1, Math.round(d.slides.reduce((a, sl) => a + sl.pasos.reduce((b, x) => b + Math.max(3, sinHtml(pasoDe(x).d).length / 13) + (pasoDe(x).espera ? 12 : 0), 0), 0) / 60));
+  const VOZ = { ok: typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined' };
+  function vozEs() {
+    const vs = speechSynthesis.getVoices();
+    return vs.find(v => /^es[-_]AR/i.test(v.lang)) || vs.find(v => /^es[-_](US|419|MX|CO|CL|UY)/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+  }
+  function decir(t) {
+    return new Promise(res => {
+      if (!VOZ.ok || !F || !F.voz) return res();
+      try {
+        speechSynthesis.cancel();
+        const txt = sinHtml(t).replace(/[«»]/g, '').replace(/…/g, '.'), u = new SpeechSynthesisUtterance(txt), v = vozEs();
+        u.lang = v ? v.lang : 'es-AR'; if (v) u.voice = v; u.rate = 1.04;
+        let listo = false; const fin = () => { if (!listo) { listo = true; res(); } };
+        u.onend = fin; u.onerror = fin; setTimeout(fin, 3000 + txt.length * 110);
+        speechSynthesis.speak(u);
+      } catch (e) { res(); }
+    });
+  }
+  function callar() { try { if (VOZ.ok) speechSynthesis.cancel(); } catch (e) { /* nada */ } }
+  function pararFilmina() { if (F) { F.tok++; clearTimeout(F.t); } callar(); }
+  function abrirDeck(id) {
+    if (!FIL.decks[id]) { G = null; return ir({ v: 'inicio', aviso: id }); }
+    pararFilmina();
+    F = { id, d: FIL.decks[id], s: -1, p: 0, play: false, voz: !!est.voz && VOZ.ok, tok: 0, t: null, hechos: new Set(), sel: null, fin: false };
+    G = null; ir({ v: 'filmina', d: id });
+  }
+  const vozBoton = () => VOZ.ok ? `<button class="fl-voz ${F.voz ? 'on' : ''}" data-a="fl-voz" aria-pressed="${F.voz}">${ic(F.voz ? 'voz' : 'mudo')}<span>${F.voz ? 'Con voz' : 'Sin voz'}</span></button>` : '';
+  function vFilmina() {
+    const d = F.d, p = PIL[F.id] || {}, n = d.slides.length, g = est.decks[F.id] || {}, ip = FIL.pilares.indexOf(p);
+    if (F.fin) return `${migas(`<span class="aqui">${esc(d.titulo)}</span>`)}
+      <div class="fpd c-${d.color}"><div class="fl-mega">¡Listo!</div><h2>Terminaste ${esc(d.titulo)}</h2><p>Ya lo viste entero. Si querés, fijalo con un juego o seguí con otro pilar.</p>
+        <div class="fpd-bot"><button class="btn prim grande" data-a="inicio">${ic('atras')}Volver a los pilares</button><button class="btn grande" data-a="fl-empezar" data-play="1" data-desde="0">${ic('play')}Verlo otra vez</button></div></div>`;
+    if (F.s < 0) return `${migas(`<span class="aqui">${esc(d.titulo)}</span>`)}
+      <div class="fpd c-${d.color}">
+        <span class="fpd-ico">${ic(d.ico)}</span><small>${ip >= 0 ? 'Pilar ' + (ip + 1) : 'Final'}</small>
+        <h2>${esc(d.titulo)}</h2><p>${esc(d.desc)}</p>
+        <span class="fpd-meta">${n} filminas · unos ${minutosDeck(d)} minutos</span>
+        <div class="fpd-bot"><button class="btn prim grande" data-a="fl-empezar" data-play="1">${ic('play')}Mirar</button><button class="btn grande" data-a="fl-empezar" data-play="0">${ic('adelante')}A mi ritmo</button></div>
+        ${vozBoton()}
+        <p class="fpd-ayuda">«Mirar» avanza solo y se frena cuando te toca hacer algo. «A mi ritmo»: tocá la filmina o la flecha para seguir.</p>
+        ${g.s > 0 && !g.fin ? `<p class="fpd-seguir">Ibas por la filmina ${g.s + 1}. <button class="linkb" data-a="fl-empezar" data-play="0" data-desde="0">Empezar desde el principio</button></p>` : ''}
+        <div class="fpd-lista">${d.slides.map((x, k) => `<button class="fpd-it ${g.fin || k <= (g.s ?? -1) ? 'visto' : ''}" data-a="fl-empezar" data-play="0" data-desde="${k}"><i>${k + 1}</i>${esc(x.t || d.titulo)}</button>`).join('')}</div>
+      </div>`;
+    const sl = slideF();
+    return `<div class="fl c-${d.color}">
+      <div class="fl-barra"><button class="miga" data-a="inicio">‹ Pilares</button><b>${esc(d.titulo)}</b><span class="fl-n">${F.s + 1} / ${n}</span><button class="fl-ic" data-a="fl-pantalla" title="Pantalla completa">${ic('pantalla')}</button></div>
+      <div class="fl-prog">${d.slides.map((x, k) => `<button class="fl-seg ${k < F.s ? 'lleno' : k === F.s ? 'actual' : ''}" data-a="fl-ir" data-s="${k}" title="${esc(x.t || d.titulo)}" aria-label="Filmina ${k + 1}"><i></i></button>`).join('')}</div>
+      <div class="fl-escena">${sl.t ? `<h2 class="fl-t">${esc(sl.t)}</h2>` : ''}<div class="fl-cuerpo">${sl.h()}</div></div>
+      <div class="fl-sub"><span class="fl-sub-ico">${ic('mano')}</span><p class="fl-sub-t"></p></div>
+      <div class="fl-ctrl">
+        <button class="fl-b" data-a="fl-ant" title="Atrás (←)" aria-label="Atrás">${ic('atras')}</button>
+        <button class="fl-b play" data-a="fl-play" title="Reproducir o pausar (P)" aria-label="Reproducir o pausar">${ic(F.play ? 'pausa' : 'play')}</button>
+        <button class="fl-b sig" data-a="fl-sig" title="Siguiente (→)" aria-label="Siguiente">${ic('adelante')}</button>
+        ${vozBoton()}
+      </div>
+    </div>`;
+  }
+  function animar(el) {
+    const an = el.dataset.anim || 'fade', d = parseFloat(el.dataset.d || 0) * 1000;
+    if (an === 'dibujar') {
+      el.querySelectorAll('path.l, line').forEach(pa => { let L = 0; try { L = pa.getTotalLength(); } catch (e) { /* nada */ } if (L && pa.animate) pa.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }], { duration: 800, delay: d, easing: 'ease-out', fill: 'backwards' }); });
+      el.querySelectorAll('.p').forEach(h => { if (h.animate) h.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, delay: d + 700, fill: 'backwards' }); });
+      return;
+    }
+    el.style.animationDelay = (d / 1000) + 's';
+    el.classList.remove('an-' + an); void el.getBoundingClientRect(); el.classList.add('an-' + an);
+  }
+  function aplicarPaso(anim) {
+    const E = R.querySelector('.fl-escena'); if (!E) return;
+    const p = F.p;
+    E.querySelectorAll('[data-p]').forEach(el => {
+      const n = +el.dataset.p, h = el.dataset.hasta ? +el.dataset.hasta : 1e9, vis = n <= p && p <= h;
+      if (vis && el.classList.contains('fl-oc')) { el.classList.remove('fl-oc'); if (anim && n === p) animar(el); }
+      else if (!vis) el.classList.add('fl-oc');
+      if (el.dataset.hasta) el.classList.toggle('fl-fuera', !vis);   // lo que se reemplaza en el mismo lugar no ocupa espacio mientras no está
+    });
+    E.querySelectorAll('[data-cl]').forEach(el => el.dataset.cl.split(/\s+/).forEach(x => { const [n, c] = x.split(':'); el.classList.toggle(c, p >= +n); }));
+    const t = R.querySelector('.fl-sub-t');
+    if (t) { t.innerHTML = conIco(p ? pasoF().d : ''); if (anim) { t.classList.remove('entra'); void t.offsetWidth; t.classList.add('entra'); } }
+    estadoEspera();
+    const seg = R.querySelector('.fl-seg.actual i'); if (seg) seg.style.width = Math.round(100 * p / slideF().pasos.length) + '%';
+  }
+  function estadoEspera() {
+    const falta = F.p > 0 && !hechoF(), sub = R.querySelector('.fl-sub'), sig = R.querySelector('.fl-b.sig');
+    if (sub) sub.classList.toggle('espera', falta);
+    if (sig) sig.classList.toggle('bloq', falta);
+  }
+  function alPaso() {
+    const tok = ++F.tok; clearTimeout(F.t);
+    const ps = pasoF(), t0 = Date.now();
+    const sigue = () => {
+      if (tok !== F.tok || !F.play || V.v !== 'filmina' || !hechoF()) return;
+      const falta = F.voz ? 650 : Math.max(700, durPaso(ps.d) - (Date.now() - t0));
+      F.t = setTimeout(() => { if (tok === F.tok && F.play && V.v === 'filmina') siguiente(); }, falta);
+    };
+    if (F.voz) decir(ps.d).then(sigue); else { callar(); sigue(); }
+  }
+  function completarF() {
+    if (F.hechos.has(claveF())) return;
+    F.hechos.add(claveF()); estadoEspera();
+    const tok = F.tok;
+    if (F.play) { clearTimeout(F.t); F.t = setTimeout(() => { if (tok === F.tok && F.play && V.v === 'filmina') siguiente(); }, 1600); }
+  }
+  function siguiente() {
+    if (!F || F.s < 0 || F.fin || V.v !== 'filmina') return;
+    if (!hechoF()) { const s = R.querySelector('.fl-sub'); if (s) { s.classList.remove('sacudir'); void s.offsetWidth; s.classList.add('sacudir'); } return; }
+    if (F.p < slideF().pasos.length) { F.p++; aplicarPaso(true); return alPaso(); }
+    if (F.s + 1 < F.d.slides.length) return irSlide(F.s + 1);
+    terminarDeck();
+  }
+  function irSlide(k) {
+    F.s = k; F.p = 0; F.sel = null;
+    const g = est.decks[F.id] || {}; g.s = Math.max(g.s ?? -1, k); est.decks[F.id] = g; guardar();
+    pintar(); F.p = 1; aplicarPaso(true); alPaso();
+    const f = R.querySelector('.fl'); if (f && !document.fullscreenElement && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: 'start' });
+  }
+  function anterior() {
+    if (!F || F.s < 0) return;
+    if (F.p > 1) F.p--; else if (F.s > 0) { F.s--; F.p = F.d.slides[F.s].pasos.length; } else return;
+    F.tok++; clearTimeout(F.t); callar(); pintar(); if (F.play || F.voz) alPaso();
+  }
+  function terminarDeck() {
+    const g = est.decks[F.id] || {};
+    if (!g.fin) est.xp += 50;
+    g.fin = true; g.s = F.d.slides.length - 1; est.decks[F.id] = g; guardar();
+    pararFilmina(); F.play = false; F.fin = true; F.conf = false; pintar();
+  }
+  function togglePlay() {
+    if (!F || F.s < 0) return;
+    F.play = !F.play;
+    const b = R.querySelector('.fl-b.play'); if (b) b.innerHTML = ic(F.play ? 'pausa' : 'play');
+    if (F.play) { if (hechoF()) alPaso(); } else { F.tok++; clearTimeout(F.t); callar(); }
+  }
+  function toggleVoz() {
+    F.voz = !F.voz; est.voz = F.voz; guardar();
+    R.querySelectorAll('.fl-voz').forEach(b => { b.classList.toggle('on', F.voz); b.setAttribute('aria-pressed', F.voz); b.innerHTML = ic(F.voz ? 'voz' : 'mudo') + `<span>${F.voz ? 'Con voz' : 'Sin voz'}</span>`; });
+    if (!F.voz) callar(); else if (F.s >= 0 && F.p > 0) alPaso();
+  }
+  function flotarEn(el, txt) { const s = document.createElement('span'); s.className = 'flota'; s.textContent = txt; el.appendChild(s); setTimeout(() => s.remove(), 1000); }
+  function accionF(a, ds, el) {
+    if (a === 'fl-volver') {
+      const v = G && G.volver; G = null;
+      if (!v || !FIL.decks[v.d]) return ir({ v: 'inicio' });
+      if (!F || F.id !== v.d) F = { id: v.d, d: FIL.decks[v.d], s: v.s, p: v.p, play: false, voz: !!est.voz && VOZ.ok, tok: 0, t: null, hechos: new Set(), sel: null, fin: false };
+      else Object.assign(F, { s: v.s, p: v.p, play: false, fin: false });
+      return ir({ v: 'filmina', d: v.d });
+    }
+    if (!F) return;
+    if (a === 'fl-empezar') {
+      const g = est.decks[F.id] || {}, k = ds.desde != null ? +ds.desde : g.fin ? 0 : Math.max(0, g.s || 0);
+      F.play = ds.play === '1'; F.fin = false; F.hechos = new Set();
+      return irSlide(Math.min(k, F.d.slides.length - 1));
+    }
+    if (a === 'fl-voz') return toggleVoz();
+    if (F.s < 0 || F.fin) return;
+    if (a === 'fl-sig') return siguiente();
+    if (a === 'fl-ant') return anterior();
+    if (a === 'fl-play') return togglePlay();
+    if (a === 'fl-ir') { callar(); return irSlide(+ds.s); }
+    if (a === 'fl-pantalla') { const f = R.querySelector('.fl'); try { if (document.fullscreenElement) document.exitFullscreen(); else if (f && f.requestFullscreen) f.requestFullscreen(); } catch (e) { /* nada */ } return; }
+    const espera = F.p > 0 ? pasoF().espera : null;
+    const visibles = sel => [...R.querySelectorAll('.fl-escena ' + sel)].filter(x => !x.closest('.fl-oc'));
+    if (a === 'fl-voltear') {
+      el.classList.toggle('vuelta'); el.dataset.vista = '1';
+      if (espera === 'voltear' && visibles('.fl-carta').every(c => c.dataset.vista)) completarF();
+      return;
+    }
+    if (a === 'fl-op') {
+      const q = el.closest('.fl-preg'); if (!q || q.classList.contains('resp')) return;
+      const k = +ds.k, ok = +q.dataset.ok;
+      q.classList.add('resp', k === ok ? 'bien' : 'malr');
+      q.querySelectorAll('.fl-op').forEach((b, i) => b.classList.add(i === ok ? 'ok' : i === k ? 'mal' : 'apagada'));
+      if (k === ok) { est.xp += 10; guardar(); flotarEn(el, '+10'); }
+      if (espera === 'pregunta') completarF();
+      return;
+    }
+    if (a === 'fl-ficha') {
+      R.querySelectorAll('.fl-ficha.sel').forEach(x => x.classList.remove('sel'));
+      if (F.sel === el) { F.sel = null; return; }
+      F.sel = el; el.classList.add('sel'); return;
+    }
+    if (a === 'fl-cajita') {
+      const f = F.sel; if (!f || !f.isConnected) return;
+      if (f.dataset.c === ds.c) {
+        el.querySelector('.fl-dentro').appendChild(f); f.classList.remove('sel'); f.classList.add('puesta', 'an-pop'); f.disabled = true; F.sel = null;
+        est.xp += 2; guardar();
+        const poz = el.closest('.fl-clasif').querySelector('.fl-pozo');
+        if (!poz.querySelector('.fl-ficha')) { poz.innerHTML = `<span class="fl-listo">${ic('tilde')}¡Todas en su lugar!</span>`; if (espera === 'clasif') completarF(); }
+      } else { [el, f].forEach(x => { x.classList.remove('nop'); void x.offsetWidth; x.classList.add('nop'); }); }
+      return;
+    }
+    if (a === 'fl-accion') {
+      const fn = (slideF().acciones || {})[ds.acc]; if (fn) fn(el, R.querySelector('.fl-escena'));
+      el.classList.add('hecho'); el.disabled = true;
+      if (espera === 'accion' && visibles('.fl-accion').every(b => b.classList.contains('hecho'))) completarF();
+      return;
+    }
+    if (a === 'fl-juego') { const v = { d: F.id, s: F.s, p: F.p }; pararFilmina(); F.play = false; return empezar(ds.id, v); }
+  }
+
   /* ---------- efectos ---------- */
   function flotar(txt) {
     const h = R && R.querySelector('.h-pts'); if (!h || !txt) return;
     const s = document.createElement('span'); s.className = 'flota'; s.textContent = txt; h.appendChild(s);
     setTimeout(() => s.remove(), 1000);
   }
-  function confeti() {
+  function confeti(sel) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const c = R.querySelector('.res'); if (!c) return;
+    const c = R.querySelector(sel || '.res'); if (!c) return;
     const cols = ['#e0a21f', '#0e7490', '#b23a6b', '#2f7d4f', '#6d4fc2', '#c2560c'];
     const cont = document.createElement('div'); cont.className = 'confeti';
     for (let k = 0; k < 48; k++) {
@@ -835,6 +1111,14 @@ window.DsiTeoria = (function () {
     if (!R || !R.isConnected || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
     const k = e.key;
+    if (V.v === 'filmina' && F) {
+      if (F.fin) return;
+      if (F.s < 0) { if (k === 'Enter') { e.preventDefault(); accionF('fl-empezar', { play: '1' }); } return; }
+      if (k === 'ArrowRight' || k === ' ' || k === 'PageDown') { e.preventDefault(); return siguiente(); }
+      if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); return anterior(); }
+      if (k === 'p' || k === 'P' || k === 'k') { e.preventDefault(); return togglePlay(); }
+      return;
+    }
     if (V.v === 'aprender') { if (k === 'ArrowRight') { e.preventDefault(); accion('tarj-sig'); } else if (k === 'ArrowLeft' && V.i > 0) { e.preventDefault(); accion('tarj-ant'); } return; }
     if (V.v !== 'juego' || !G || G.fin) return;
     const sig = R.querySelector('[data-a="g-sig"]');
@@ -846,5 +1130,5 @@ window.DsiTeoria = (function () {
     }
   }
 
-  return { montar, _tecla: tecla, _comparar: comparar, _ico: Object.keys(ICO), _iconos: Object.keys(I), _dib: DIB };
+  return { montar, _tecla: tecla, _comparar: comparar, _ico: Object.keys(ICO), _iconos: Object.keys(I), _dib: DIB, _fil: FIL };
 })();
