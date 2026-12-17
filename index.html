@@ -1382,7 +1382,7 @@
   .card.destacada{border-color:var(--line2)}
   .card.destacada .icon{background:var(--accent-soft);color:var(--accent)}
   #app.angosto:has(.pr-ws){max-width:none}
-  #app.angosto:has(#herr.dsq, #herr .dsq, #herr.dsm, #herr .dsm, #herr .dst){max-width:none}   /* las prácticas de secuencia y de máquina de estados y Teoría jugando usan todo el ancho */
+  #app.angosto:has(#herr.dsq, #herr .dsq, #herr.dsm, #herr .dsm){max-width:none}   /* las prácticas de secuencia y de máquina de estados usan todo el ancho */
   .pr-como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 22px}
   .pr-como > div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.9rem;line-height:1.45}
   .pr-como > div > b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
@@ -4782,9 +4782,8 @@ const MATERIAS = {
         titulo: "1º Parcial",
         descripcion: "El análisis en el proceso de desarrollo: PUD y flujo de análisis, UML 2.0, máquina de estados, realizaciones de casos de uso y patrones GRASP. Viene con 30 puntos de teoría (desde 2026, seis preguntas de opción múltiple con una o varias correctas: si marcás una incorrecta, la pregunta vale 0) y 70 de práctico sobre un caso: máquina de estados de una clase, vista de análisis solo con las clases que usa el escenario y el diagrama de secuencia, que es el tema central. Se aprueba con 55.",
         quiz: "quiz/dsi-1er-parcial.json",
-        herramientas: ["teoria", "secuencia", "maquina"],
+        herramientas: ["secuencia", "maquina"],
         herramientasEn: "practico",   // las herramientas (prácticas de secuencia y de máquina de estados, y el quiz) van arriba del Práctico
-        herramientasSec: { teorico: ["teoria"] },   // Teoría jugando va arriba del Teórico
         quizSecciones: [
           { t: "Proceso unificado y flujo de análisis", nombre: "Flujo de análisis", d: "Propósito del análisis, fases, trabajadores, actividades y dominio del problema" },
           { t: "Modelo de análisis", d: "Artefactos, clases de análisis y realizaciones de casos de uso" },
@@ -5584,9 +5583,7 @@ function abrirLado(si){
    van adentro de Parciales (en una parte de una sola página, en Práctica). on(d) dice si la pestaña está abierta según
    lo que va después de la parte en la ruta. */
 const esSeccionParcial = (p, k) => k === p.quizEn || /^parcial/.test(k);
-const herramientasParte = p => p.practicaTemas ? [] : (p.herramientas || []).filter(h => HERRAMIENTAS[h] && !secDeHerr(p, h));
-// Una herramienta puede ir en otra sección (herramientasSec: { teorico: ["teoria"] }): ahí se muestra y a ahí se vuelve
-const secDeHerr = (p, h) => Object.keys(p.herramientasSec || {}).find(k => (p.herramientasSec[k] || []).includes(h));
+const herramientasParte = p => p.practicaTemas ? [] : (p.herramientas || []).filter(h => HERRAMIENTAS[h]);
 const tieneHerramientas = p => !!p.quiz || herramientasParte(p).length > 0;
 function pestanasDe(p){
   const una = (p.secciones && !p.secciones.length) || !!p.material;
@@ -5608,7 +5605,7 @@ function pestanasDe(p){
   const kp = ks.find(k => esSeccionParcial(p, k));
   const conArch = k => cantArchivos(seccion(p, k).material) > 0;
   const kh = p.herramientasEn || kp;   // la sección que muestra las herramientas para practicar (por defecto, la de parciales)
-  const tab = k => ({ go: `/${k}/material`, t: nombreSec(p, k), on: d => (d[0] === k && d[1] !== "videos") || (d[0] === "h" && secDeHerr(p, d[1]) ? secDeHerr(p, d[1]) === k : k === kh && enHerr(d) && !p.practicaAparte) });
+  const tab = k => ({ go: `/${k}/material`, t: nombreSec(p, k), on: d => (d[0] === k && d[1] !== "videos") || (k === kh && enHerr(d) && !p.practicaAparte) });
   const conVideos = ks.find(k => seccion(p, k).videos.length);
   return [
     ...temas,
@@ -7404,9 +7401,7 @@ function viewSeccion(m, p, k, tab){
   }
   // Arriba de la sección de parciales, las herramientas para practicar (salvo que la Práctica tenga su pestaña: practicaAparte)
   const herr = !p.practicaAparte && k === (p.herramientasEn || seccionesDe(p).find(x => esSeccionParcial(p, x))) ? parcialBox(m, p) : "";
-  const propias = ((p.herramientasSec || {})[k] || []).filter(h => HERRAMIENTAS[h] && (p.herramientas || []).includes(h));
   return `${cabParte(p)}
-    ${propias.length ? `<div class="practica"><span class="pr-t">Para aprender jugando</span>${propias.map(h => `<span class="pr-btn" data-go="m${m.n}/${p.id}/h/${h}">${ICON_TOOL}<span><b>${esc(HERRAMIENTAS[h].titulo)}</b><small>${esc(HERRAMIENTAS[h].corto)}</small></span></span>`).join("")}</div>` : ""}
     ${herr}
     <div id="tabBody">${herr && !cantArchivos(s.material) ? "" : filesList(s.material)}</div>`;
 }
@@ -11538,28 +11533,10 @@ HERRAMIENTAS.maquina = {
   }
 };
 
-/* Teoría jugando (DSI · 1º Parcial): tarjetas para aprender los conceptos y juegos para fijarlos. Va en practica/dsi-teoria/teoria.js,
-   que arma herramientas/dsi-teoria/armar.py (imprime la versión para el ?v=); se carga la primera vez que se abre. */
-HERRAMIENTAS.teoria = {
-  titulo: "Teoría jugando",
-  corto: "Los 4 pilares de la teoría en filminas animadas, con voz, cosas para tocar y juegos",
-  desc: "",   // sin bajada: el templo ya se explica solo
-  montar(el){
-    const ir = () => window.DsiTeoria.montar(el);
-    if(window.DsiTeoria) return ir();
-    el.innerHTML = `<p class="pt-intro">Cargando…</p>`;
-    const s = document.createElement("script");
-    s.src = "practica/dsi-teoria/teoria.js?v=a394bd1";
-    s.onload = () => { if(el.isConnected) ir(); };
-    s.onerror = () => { el.innerHTML = `<div class="empty">No se pudo cargar. Revisá la conexión y recargá la página.</div>`; };
-    document.head.appendChild(s);
-  }
-};
-
 function viewHerramienta(m, p, id){
   const h = HERRAMIENTAS[id];
   // Las del parcial (herramientasParcial) vuelven a Parciales
-  const kp = secDeHerr(p, id) || ((p.herramientasParcial || []).includes(id) && seccionesDe(p).find(k => esSeccionParcial(p, k))) || p.herramientasEn;
+  const kp = ((p.herramientasParcial || []).includes(id) && seccionesDe(p).find(k => esSeccionParcial(p, k))) || p.herramientasEn;
   if(kp) return `
     <div class="crumbs"><span data-go="m${m.n}/${p.id}/${kp}/material">‹ ${esc(nombreSec(p, kp))}</span></div>
     <h1>${esc(h.titulo)}</h1>
