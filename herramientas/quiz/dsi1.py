@@ -6,15 +6,16 @@ Arma:
                               más las 6 reales del 30/05/2026.
 - material/diseno-de-sistemas-de-informacion/p1/teorico/preguntas-del-teorico-resueltas.pdf
       todas las preguntas de desarrollo de los parciales (2023 a 2025, recuperatorio y pregunteros), sin repetir, con respuesta.
-- material/.../p1/practico/guia-del-practico.pdf   cómo se arma la máquina de estados, la vista de análisis y la secuencia.
+  (la guía del práctico, paso a paso y anotada a mano sobre los casos de la cátedra, la arma dsi1_anotados.py)
 - material/.../p1/parciales/1p-2026-creditin-resuelto.pdf y 1p-2025-cajas-de-seguridad-resuelto.pdf (dsi1_parciales.py),
   1p-2024-draft-nba, 1p-2023-kits-de-comida y 1p-2020-subtes-de-berlin (dsi1_mas_parciales.py).
+  El diagrama de secuencia de cada uno va entero en una sola hoja larga (no se corta).
 
 Las fotos de los parciales no se publican (tienen nombres, legajos y notas de otros alumnos): van transcriptos.
 
 Desde la raíz:
   python3 herramientas/quiz/dsi1.py          (el quiz)
-  python3 herramientas/quiz/dsi1.py --pdf    (además, los cuatro PDF; necesita Chromium y pymupdf)
+  python3 herramientas/quiz/dsi1.py --pdf    (además, los PDF; necesita Chromium y pymupdf)
 """
 import argparse, json, os, sys
 
@@ -481,58 +482,6 @@ def preguntero():
     return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{h}</body></html>', n
 
 
-# ───────────────────────── Guía del práctico ─────────────────────────
-def guia():
-    css = A.CSS + P.CSS_EXTRA + '.paso b.t { color: #0f766e; } li { margin: 2pt 0; }'
-    h = """<div class="cab"><small>Diseño de Sistemas de Información · 1º parcial</small><h1>Guía del práctico</h1>
-    <p>Qué toman y cómo se arman la máquina de estados, la vista de análisis y el diagrama de secuencia, con las convenciones de la cátedra</p></div>
-    <div class="enun"><b class="t">Qué toman (70 puntos)</b>
-    <p>Siempre un caso con glosario, reglas de negocio y la descripción de un caso de uso, y tres consignas:</p>
-    <ol><li><b>Máquina de estados</b> de una clase (≈ 18 pts).</li><li><b>Vista de análisis</b>: el diagrama de clases <b>solo con las clases que necesita el escenario</b> y la máquina, no todo el dominio (≈ 25 pts).</li>
-    <li><b>Diagrama de secuencia</b> del escenario (≈ 27 pts). Es el tema central.</li></ol>
-    <p class="tip">Los casos de práctica de la cátedra traen muchas más cosas de las que se toman en el 1º parcial (pagos, reportes, otros casos de uso). Para el parcial importan el glosario, las reglas que hablan de estados y el caso de uso del escenario.</p></div>
-    <h2>Paso 0 · Leer el enunciado con un objetivo</h2>
-    <ul><li><b>Glosario y descripción</b> → las clases de entidad y sus atributos.</li>
-    <li><b>Reglas de negocio</b> → los estados y las transiciones; si piden historial o «fecha, hora y responsable de cada cambio», va <b>CambioEstado</b>; si solo importa la situación actual, alcanza con una asociación a <b>Estado</b>.</li>
-    <li><b>Caso de uso</b> → cada paso del sistema es uno o más mensajes de la secuencia; cada paso del actor es un <i>tomarX()</i>. Fijate en el escenario: es el flujo principal; los alternativos no se dibujan.</li></ul>
-    <h2>1 · Máquina de estados</h2>
-    <ol><li>Listá los estados que nombran las reglas (Programada, Vencida, Pagada…). Nombres en sustantivo o participio, sin espacios.</li>
-    <li>Estado inicial (círculo negro) con <i>/new()</i> hacia el primer estado.</li>
-    <li>Cada transición, como la escribe la cátedra: <b>N. Caso de uso que la dispara [condición] /método()</b>. Por ejemplo: <i>3. Registrar pago de cuota de un préstamo [es la última cuota] /pagar()</i> o <i>4. Validar vencimiento de préstamo [fecha actual &gt; fecha de vencimiento = SÍ] /vencer()</i>.
-      <ul><li>El <b>evento</b> es el caso de uso (con su número, si el enunciado lo da) en el que pasa el cambio. Los procesos automáticos («todos los días a la medianoche…») también son un caso de uso.</li>
-      <li>La <b>condición</b> va entre corchetes y solo si hace falta para distinguir: el mismo caso de uso puede llevar a dos estados distintos según la condición (evaluación exitosa o negativa).</li>
-      <li>El <b>método</b> tiene que estar en la clase y ser el mismo mensaje que recibe el objeto en la secuencia de ese caso de uso.</li></ul></li>
-    <li>Autotransiciones cuando el evento no cambia el estado pero importa (pagar una cuota que no es la última).</li>
-    <li>Estados finales: los que ya no cambian (Finalizado, Rechazado, DeBaja).</li>
-    <li>Es la máquina de <b>una</b> clase: lo que le pasa a otra (el préstamo cuando se paga la cuota) no va.</li></ol>
-    <h2>2 · Vista de análisis (estructura)</h2>
-    <ul><li><b>Pantalla</b> «boundary»: un método por cada cosa que muestra, pide o toma (<i>mostrarX()</i>, <i>solicitarX()</i>, <i>tomarX()</i>, <i>habilitarVentana()</i>).</li>
-    <li><b>Gestor</b> «control»: atributos con lo que va guardando (seleccionados, fecha actual) y un método por cada paso que coordina.</li>
-    <li><b>Entidades</b> del escenario, con los atributos que usa y como métodos <b>exactamente los mensajes que reciben</b> en la secuencia. También Sesion y Usuario si hay «usuario logueado», y Estado / CambioEstado si hay estados.</li>
-    <li>Asociaciones con rol y multiplicidad, navegables en el sentido en que se mandan mensajes; dependencias punteadas desde el gestor a lo que usa.</li></ul>
-    <h2>3 · Diagrama de secuencia, con las convenciones de la cátedra</h2>
-    <table class="rn"><tr><th>Paso del caso de uso</th><th>Mensajes</th></tr>
-    <tr><td>El actor elige la opción</td><td>Actor → Pantalla: <i>opcionX()</i>; Pantalla → Pantalla: <i>habilitarVentana()</i>; Pantalla → Gestor: <i>opcionX()</i></td></tr>
-    <tr><td>Usuario logueado</td><td>Gestor → Gestor: <i>buscarUsuarioLogueado()</i>; Gestor → actual:Sesion: <i>getUsuario()</i> (o <i>getCliente()</i>)</td></tr>
-    <tr><td>Buscar y mostrar objetos</td><td>Gestor → Gestor: <i>buscarX()</i>; loop sobre <i>:X</i> con <i>esX()</i> y <i>getAtributo()</i>; Gestor → Pantalla: <i>mostrarX()</i> y <i>solicitarSeleccionX()</i></td></tr>
-    <tr><td>El actor elige o ingresa</td><td>Actor → Pantalla: <i>tomarSeleccionX()</i> / <i>tomarX()</i>; Pantalla → Gestor: lo mismo</td></tr>
-    <tr><td>Saber el estado actual (con CambioEstado)</td><td>Objeto → <i>:CambioEstado</i>: <i>*esEstadoActual()</i>; Objeto → actual:CambioEstado: <i>esX()</i>; actual → <i>:Estado</i>: <i>esX()</i></td></tr>
-    <tr><td>Cambiar de estado</td><td>Gestor: <i>buscarEstadoX()</i> (loop sobre <i>:Estado</i> con <i>esAmbitoX()</i> y <i>esX()</i>) y <i>getFechaHoraActual()</i>; Gestor → objeto: <i>cambiarEstado(fecha, estado)</i>; el objeto le pone <i>setFechaHoraFin()</i> al actual y crea <i>nuevo:CambioEstado</i> con <i>new()</i></td></tr>
-    <tr><td>Confirmación</td><td>Gestor → Pantalla: <i>solicitarConfirmacion()</i>; Actor → Pantalla → Gestor: <i>tomarConfirmacion()</i></td></tr>
-    <tr><td>Caso de uso incluido</td><td>Gestor → Gestor: <i>llamarCUX()</i> o el nombre del paso, con una nota «include»</td></tr>
-    <tr><td>Fin</td><td>Gestor → Gestor: <i>finCU()</i></td></tr></table>
-    <ul><li><b>*mensaje</b> = se repite sobre varios objetos (si es uno solo). Si son varios mensajes, fragmento <b>loop</b> con la condición entre corchetes. <b>opt</b> cuando algo pasa solo si se cumple una condición.</li>
-    <li>Nombrá las instancias cuando importa cuál es: <i>actual:Sesion</i>, <i>seleccionado:Prestamo</i>, <i>nuevo:CambioEstado</i>.</li>
-    <li>El gestor no navega lejos: le pide al objeto que conoce (Experto, Bajo acoplamiento). El que contiene, crea (Creador).</li></ul>
-    <h2>4 · Antes de entregar: controles de consistencia</h2>
-    <ol><li>Cada objeto de la secuencia es de una clase que está en la vista.</li><li>Cada mensaje es un método de la clase que lo recibe, con el mismo nombre.</li>
-    <li>Si A le manda mensajes a B, hay asociación navegable A → B (o dependencia).</li><li>Cada método de una transición de la máquina está en la clase y aparece en la secuencia.</li>
-    <li>El estado al que pasa el objeto en la secuencia es el que dice la máquina.</li><li><i>new()</i> lo llama el creador y la clase creada lo tiene.</li>
-    <li>No sobran clases: si no aparece en la secuencia ni la necesita la máquina, afuera.</li></ol>
-    <p class="tip">Para practicar: los casos resueltos de la cátedra (Gestión de Eventos, Salud Mental, La Estrella de la Muerte) y los dos parciales reales resueltos (2025 y 2026), en la parte de Parciales.</p>"""
-    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{h}</body></html>'
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pdf', action='store_true')
@@ -546,7 +495,6 @@ def main():
     pie = 'Diseño de Sistemas de Información · 1º parcial'
     doc, n = preguntero()
     print('preguntero', html_a_pdf(doc, os.path.join(MAT, 'teorico', 'preguntas-del-teorico-resueltas.pdf'), pie + ' · Preguntas del teórico', 'DSI · Preguntas del teórico, resueltas'), 'págs.,', n, 'preguntas')
-    print('guía', html_a_pdf(guia(), os.path.join(MAT, 'practico', 'guia-del-practico.pdf'), pie + ' · Guía del práctico', 'DSI · Guía del práctico'), 'págs.')
     css = A.CSS + P.CSS_EXTRA
     for nombre, f, tit in (('1p-2026-creditin-resuelto', P.doc_2026, 'DSI · 1º parcial 30/05/2026 (CreditIn), resuelto'),
                            ('1p-2025-cajas-de-seguridad-resuelto', P.doc_2025, 'DSI · 1º parcial 17/05/2025 (Cajas de seguridad), resuelto'),

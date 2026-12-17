@@ -8,7 +8,7 @@ Las fotos tienen nombre, legajo y nota del alumno (y su resolución a mano): no 
 transcriptos y una resolución propia con las convenciones de la cátedra.
 """
 from dsi_diagramas import secuencia, maquina, clases
-from dsi1_parciales import tabla_rn, tabla_cu, hoja_diagrama
+from dsi1_parciales import tabla_rn, tabla_cu, hoja_diagrama, hoja_larga
 
 
 def cabecera(titulo, sub, consigna, nota=''):
@@ -18,7 +18,7 @@ def cabecera(titulo, sub, consigna, nota=''):
 
 
 def secuencias(titulo, svgs):
-    return ''.join(hoja_diagrama(titulo + (' (sigue)' if i else ''), s) for i, s in enumerate(svgs))
+    return ''.join(hoja_larga(titulo, s) for s in svgs)
 
 
 # ═════════════════════════ 18/05/2024 · Draft de la NBA (tema 1) ═════════════════════════
@@ -90,7 +90,7 @@ def secuencia_nba():
          ('loop', 'por cada jugador postulado', 'act', 'jug'), ('m', 'act', 'jug', 'esPendienteDeAprobacion()'), ('m', 'jug', 'est', 'esPendienteDeAprobacion()'),
          ('opt', 'está pendiente de aprobación', 'act', 'jug'), ('m', 'act', 'jug', 'quedarFueraDelDraft(fueraDelDraft)'), ('m', 'jug', 'jug', 'setEstado(fueraDelDraft)'), ('fin',), ('fin',),
          ('m', 'ges', 'ges', 'finCU()')]
-    return secuencia(P, M, ancho_col=98, por_hoja=560)
+    return secuencia(P, M, ancho_col=98, por_hoja=None)
 
 
 def doc_2024():
@@ -225,7 +225,7 @@ def secuencia_kit():
          ('opt', 'el kit es cancelable', 'sel', 'nce'), ('m', 'sel', 'kit', 'cancelar(fechaHora, cancelado)'), ('m', 'kit', 'cea', 'setFechaHoraFin(fechaHora)'),
          ('m', 'kit', 'nce', 'new(fechaHora, cancelado)'), ('m', 'sel', 'kit', 'getNumero()'), ('m', 'sel', 'kit', 'getFechaCreacion()'), ('fin',), ('fin',), ('fin',),
          ('m', 'ges', 'pan', 'mostrarKitsCancelados()'), ('m', 'ges', 'ges', 'finCU()')]
-    return secuencia(P, M, ancho_col=92, por_hoja=560)
+    return secuencia(P, M, ancho_col=92, por_hoja=None)
 
 
 def doc_2023():
@@ -351,7 +351,7 @@ def secuencia_ticket():
          ('m', 'sel', 'cea', 'setFechaHoraFin(fechaHora)'), ('m', 'sel', 'nce', 'new(fechaHora, vigente)'),
          ('m', 'ges', 'ges', 'generarPDF()'), ('m', 'ges', 'ges', 'enviarTicketPorMail()'), ('m', 'ges', 'pas', 'getMail()'), ('m', 'ges', 'cor', 'enviarMail(mail, pdf)'),
          ('m', 'ges', 'ges', 'finCU()')]
-    return secuencia(P, M, ancho_col=88, por_hoja=560)
+    return secuencia(P, M, ancho_col=88, por_hoja=None)
 
 
 def doc_2020():

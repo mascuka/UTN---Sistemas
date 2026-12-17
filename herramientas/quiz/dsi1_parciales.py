@@ -11,6 +11,7 @@ CSS_EXTRA = """
 .horiz { page: horiz; break-before: page; }
 .horiz img, .horiz .svg svg { width: 100%; height: auto; max-height: 142mm; }
 .svg svg { max-width: 100%; height: auto; }
+.larga { break-before: page; } .larga .svg svg { width: 100%; height: auto; }
 .mc { border: 1px solid #cbd5e1; border-radius: 8pt; padding: 7pt 11pt; margin: 8pt 0; break-inside: avoid; }
 .mc .n { font-weight: 800; color: #1e3a5f; }
 .mc ol { list-style: upper-alpha; margin: 3pt 0 3pt; padding-left: 18pt; }
@@ -46,6 +47,20 @@ def mc(n, en, ops, ok, pq, fig=''):
 
 def hoja_diagrama(titulo, svg, nota=''):
     return f'<section class="horiz"><h2>{titulo}</h2>{nota}<div class="svg">{svg}</div></section>'
+
+
+_largas = [0]
+
+
+def hoja_larga(titulo, svg, nota=''):
+    """el diagrama de secuencia entero en una sola hoja: ancho de A4 apaisada y tan alta como haga falta (no se corta)"""
+    import re
+    W = float(re.search(r"width='([\d.]+)'", svg).group(1)); H = float(re.search(r"height='([\d.]+)'", svg).group(1))
+    alto = 10 + 14 + (14 if nota else 0) + H * 277 / W + 22
+    _largas[0] += 1
+    n = _largas[0]
+    return (f'<style>@page larga{n} {{ size: 297mm {max(210, alto):.0f}mm; margin: 10mm 10mm 14mm; }}</style>'
+            f'<section class="larga" style="page: larga{n}"><h2>{titulo}</h2>{nota}<div class="svg">{svg}</div></section>')
 
 
 # ───────────────────────── 1º parcial 30/05/2026 · CreditIn ─────────────────────────
@@ -150,7 +165,7 @@ def secuencia_creditin():
          ('m', 'sel', 'cea', 'setFechaHoraFin(fechaHoraActual)'),
          ('m', 'sel', 'sel', 'crearCambioEstado()'), ('m', 'sel', 'nce', 'new(fechaHoraActual, finalizado)'),
          ('m', 'ges', 'ges', 'finCU()')]
-    return secuencia(P, M, ancho_col=98, por_hoja=540)
+    return secuencia(P, M, ancho_col=98, por_hoja=None)
 
 
 def doc_2026():
@@ -261,8 +276,7 @@ def doc_2026():
     {hoja_diagrama('1 bis · Máquina de estados de la clase Cuota', maquina_cuota(), '<p>Por si la consigna pedía la de Cuota. Es la que dio la cátedra para este mismo dominio en el 3º parcial de 2026: la evaluación del préstamo programa o anula las cuotas, la validación diaria las vence, el pago las deja pagadas y la acción judicial las vuelve incobrables.</p>')}
     {hoja_diagrama('2 · Vista de análisis (estructura) para el escenario', clases_creditin(), '<p>Solo las clases que usa el escenario. Los métodos de cada clase son los mensajes que recibe en la secuencia; las flechas punteadas son dependencias del gestor, que usa esos objetos sin guardarlos como asociación.</p>')}
     """
-    for i, svg in enumerate(secuencia_creditin()):
-        h += hoja_diagrama('3 · Diagrama de secuencia: pago de cuota programada de un préstamo al día' + (' (sigue)' if i else ''), svg)
+    h += hoja_larga('3 · Diagrama de secuencia: pago de cuota programada de un préstamo al día', secuencia_creditin()[0])
     return h
 
 
@@ -362,7 +376,7 @@ def secuencia_caja():
          ('m', 'con', 'caja', 'registrarAccesoForzado(estadoCaja)'), ('m', 'caja', 'caja', 'setEstado(conAccesoForzado)'),
          ('fin',),
          ('m', 'ges', 'ges', 'finCU()')]
-    return secuencia(P, M, ancho_col=96, por_hoja=540)
+    return secuencia(P, M, ancho_col=96, por_hoja=None)
 
 
 def doc_2025():
@@ -427,6 +441,5 @@ def doc_2025():
     {hoja_diagrama('1 · Máquina de estados de la clase CajaDeSeguridad', maquina_caja(), '<p>Cada transición lleva el caso de uso que la dispara, la condición y el método, como la cátedra. El enunciado solo numera el CU 30; los demás van con su nombre. <i>registrarAccesoForzado()</i> es el mismo mensaje que recibe la caja en la secuencia.</p>')}
     {hoja_diagrama('2 · Vista de análisis (estructura) para el escenario', clases_caja(), '<p>Solo lo que usa el escenario y la máquina. Las flechas punteadas son dependencias del gestor.</p>')}
     """
-    for i, svg in enumerate(secuencia_caja()):
-        h += hoja_diagrama('3 · Diagrama de secuencia: solicitud de acceso forzado por orden judicial' + (' (sigue)' if i else ''), svg)
+    h += hoja_larga('3 · Diagrama de secuencia: solicitud de acceso forzado por orden judicial', secuencia_caja()[0])
     return h

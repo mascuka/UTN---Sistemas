@@ -59,11 +59,14 @@ def secuencia(participantes, mensajes, ancho_col=104, paso=19, por_hoja=600, tit
       ('fin',)                        cierra el último fragmento
       ('nota', columna, texto)        nota al costado de una línea de vida
       ('corte',)                      fuerza una hoja nueva
-    por_hoja: alto máximo (en px del dibujo) de los mensajes de cada hoja.
+    por_hoja: alto máximo (en px del dibujo) de los mensajes de cada hoja; None = todo en una sola hoja (larga).
     Devuelve una lista de SVG (uno por hoja)."""
     col = {p[0]: i for i, p in enumerate(participantes)}
+    por_hoja = por_hoja or float('inf')
     X = lambda c: 60 + col[c] * ancho_col
     W = 60 + (len(participantes) - 1) * ancho_col + 70
+    ult = participantes[-1][0]                    # lugar para el texto de las autollamadas de la última columna
+    W += max([0] + [int(5.2 * len(m[3])) - 40 for m in mensajes if m[0] in 'mr' and m[1] == m[2] == ult])
     hojas, filas = [], []
     alto = lambda m: {'loop': 20, 'opt': 20, 'fin': 12, 'nota': 26}.get(m[0], paso + 9 if m[0] in 'mr' and m[1] == m[2] else paso)
     acum = 0
