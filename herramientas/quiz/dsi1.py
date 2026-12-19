@@ -9,7 +9,8 @@ Arma:
   (la guía del práctico, paso a paso y anotada a mano sobre los casos de la cátedra, la arma dsi1_anotados.py)
 - material/.../p1/parciales/1p-2026-creditin-resuelto.pdf y 1p-2025-cajas-de-seguridad-resuelto.pdf (dsi1_parciales.py),
   1p-2024-draft-nba, 1p-2023-kits-de-comida y 1p-2020-subtes-de-berlin (dsi1_mas_parciales.py).
-  El diagrama de secuencia de cada uno va entero en una sola hoja larga (no se corta).
+  El diagrama de secuencia de cada uno va entero en una sola hoja larga (no se corta), y al final se anotan a mano
+  sobre sus mismas hojas (dsi1_anotados.anotar_parcial).
 
 Las fotos de los parciales no se publican (tienen nombres, legajos y notas de otros alumnos): van transcriptos.
 
@@ -26,6 +27,7 @@ import aco_parciales_2023 as A                              # noqa: E402
 import dsi1_parciales as P                                  # noqa: E402
 import dsi1_mas_parciales as M                              # noqa: E402
 from dsi_diagramas import clases, maquina, secuencia        # noqa: E402
+import dsi1_anotados                                        # noqa: E402
 
 MAT = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'p1')
 P26 = 'Parcial 30/05/2026'
@@ -502,7 +504,9 @@ def main():
                            ('1p-2023-kits-de-comida-resuelto', M.doc_2023, 'DSI · 1º parcial 2023 (PlateUp, kits de comida), resuelto'),
                            ('1p-2020-subtes-de-berlin-resuelto', M.doc_2020, 'DSI · 1º parcial 2020 (BVG, subtes de Berlín), resuelto')):
         doc = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{f()}</body></html>'
-        print(nombre, html_a_pdf(doc, os.path.join(MAT, 'parciales', nombre + '.pdf'), pie + ' · ' + tit.split('· ', 1)[1], tit), 'págs.')
+        ruta = os.path.join(MAT, 'parciales', nombre + '.pdf')
+        html_a_pdf(doc, ruta, pie + ' · ' + tit.split('· ', 1)[1], tit)
+        print(nombre, dsi1_anotados.anotar_parcial(nombre, ruta, tit), 'págs. (anotado a mano)')
 
 
 if __name__ == '__main__':

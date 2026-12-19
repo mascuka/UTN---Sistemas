@@ -17,7 +17,7 @@ import os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import pymupdf  # noqa: E402
-from anotar import (Hoja, armar, buscar, caja_de, AZUL, ROJO, VERDE, GRIS,  # noqa: E402
+from anotar import (Hoja, armar, buscar, caja_de, anotar_pdf, AZUL, ROJO, VERDE, GRIS,  # noqa: E402
                     AMARILLO, VERDE_R, CELESTE_R, ROSA_R)
 
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
@@ -343,328 +343,279 @@ def guia_salud_mental():
     return hojas
 
 
-# ═════════════════════════ piezas comunes de los otros casos ═════════════════════════
-def hoja_titulo(titulo, bloques):
-    """hoja de cuaderno con cómo encarar el caso: bloques = [(subtítulo, html), …]"""
-    h = Hoja(595, 842)
-    h.titulo(62, 26, titulo, 27, ancho_linea=min(470, len(titulo) * 11.5))
-    y = 82
-    for sub, txt in bloques:
-        if sub:
-            h.nota(62, y, f'<b>{sub}</b>', 18, color=ROJO); y += 26
-        h.nota(70, y, txt, 15.5, ancho=480)
-        y += 22 * max(1, round(len(_texto(txt)) / 62 + .45)) + 12
-    return h
+# ═════════════════ los otros casos: anotados sobre sus mismas hojas, chiquito, como en un parcial ═════════════════
+# Sin hojas ni márgenes nuevos: cada nota va en el lugar en blanco más cercano a lo que explica (anotar.anotar_pdf).
+V, C, R, D = 'verde', 'celeste', 'circulo', 'caja'
 
 
-def _texto(html_):
-    import re
-    return re.sub('<[^>]+>', '', html_)
-
-
-def hoja_diagrama(titulo, pasos, datos, iw, ih, ancho, y_img, W=900, abajo=50):
-    """hoja de cuaderno con «qué mirar» arriba y el diagrama abajo"""
-    H = round(y_img + ancho * ih / iw + abajo)
-    h = Hoja(W, H, cuaderno=True)
-    h.titulo(40, 22, titulo, 27, ancho_linea=min(W - 120, len(titulo) * 12))
-    h.nota(40, 68, '<b>Qué mirar</b>', 19, color=ROJO)
-    h.nota(62, 96, '<ol>' + ''.join(f'<li>{t}</li>' for t in pasos) + '</ol>', 16, ancho=W - 110)
-    d = Diagrama(h, datos, (W - ancho) / 2, y_img, ancho)
-    return h, d
-
-
-def numeros_cu(h, d, pasos_y, x0=10):
-    """los números de paso del CU al costado de los mensajes, como en los apuntes"""
-    ultimo, col = -99, 0
-    for n, ny in pasos_y:
-        y = d.p(0, ny)[1]
-        col = 1 - col if y - ultimo < 14 else 0
-        xn = x0 + col * 22
-        h.nota(xn + (5 if n < 10 else 0), y - 10, str(n), 13.5, color=AZUL, peso=700)
-        h.linea_mano(xn + 17, y + 1, d.x + 6, y + 1, '#93c5fd', .8)
-        ultimo = y
-    h.nota(x0, d.y - 34, 'paso<br>del CU', 13, color=AZUL)
-
-
-def marcar(h, p, frases, color):
-    for f in frases:
-        h.resaltar(buscar(p, f), color)
-
-
-# ═════════════════════════ Gestión de Eventos ═════════════════════════
-def caso_eventos():
+def caso_eventos(destino):
     src = pymupdf.open(os.path.join(FUENTES, 'caso-gestion-de-eventos-resuelto.pdf'))
-    hojas = [hoja_titulo('Gestión de Eventos: cómo encararlo', [
-        ('① La máquina', 'Es de la clase <u>Evento</u> (lo dice la consigna). Solo lo que le pasa a un evento.'),
-        ('La trampa', 'El enunciado es largo: roles, alcances, entradas, promociones, pagos. Casi todas las RN de la hoja 3 hablan de la '
-                      '<b>Inscripción</b> (preinscripta, inscripta, anulada): son de <i>otra clase</i>, no van en la máquina de Evento.'),
-        ('Los estados de Evento (en verde)', 'EnEdicion («permanecerá en edición») · ListoParaPublicar («en condiciones de ser publicado») · '
-                                             'Publicado · InscripcionAbierta · CupoLleno · InscripcionCerrada · EnCurso · Finalizado · Cancelado.'),
-        ('③ El CU', 'Publicar Evento (hoja 4), flujo «sin inscripción abierta»: el evento pasa de ListoParaPublicar a <b>Publicado</b>.'),
-        ('GRASP', 'Esta consigna pide un ejemplo de cada patrón: <b>Controlador</b> = el gestor · <b>Experto</b> = el evento sabe si está listo '
-                  '(estaListoParaPublicar()) · <b>Creador</b> = el evento crea su HistorialEvento (new()) · <b>Bajo acoplamiento</b> y <b>Alta cohesión</b>: '
-                  'el gestor no recorre el historial, se lo pide al evento.'),
-        ('Ojo con la notación', 'En este caso la cátedra numeró los CU (1 Registrar evento, 7 Publicar evento, 32 Cancelar evento…) y los pone en cada flecha.')])]
-
-    # enunciado
-    p = src[0]; h = hoja_enunciado(src, 0)
-    r = buscar(p, 'clase Evento'); h.resaltar(r)
-    nota_margen(h, 96, '<b>①</b> la máquina es de <u>Evento</u>', flecha_a=(r[0][2], r[0][3] - 4))
-    r = buscar(p, 'identificando un ejemplo de cada patrón aplicado'); h.resaltar(r)
-    nota_margen(h, 168, 'GRASP: decí dónde usaste cada patrón (Controlador, Experto, Creador…)', flecha_a=(r[0][2], r[0][3] - 4))
-    h.velo((36, 396, 558, 766))
-    nota_margen(h, 520, 'Roles, objetivo y alcances: <b>no se usan</b> para el 1º parcial.', color=GRIS)
-    hojas.append(h)
-
-    p = src[1]; h = hoja_enunciado(src, 1)
-    h.velo((36, 76, 558, 190))
-    marcar(h, p, ['permanecerá en edición', 'en condiciones de ser publicado'], VERDE_R)
-    r = buscar(p, 'en condiciones de ser publicado')
-    nota_margen(h, 226, 'se crea → <b>EnEdicion</b><br>con el formulario → <b>ListoParaPublicar</b>', flecha_a=(r[0][2], r[0][3] - 4))
-    marcar(h, p, ['podrá cancelar el evento antes de que se cumpla la fecha de inicio'], VERDE_R)
-    r = buscar(p, 'podrá cancelar el evento antes de que se cumpla la fecha de inicio')
-    nota_margen(h, 330, '→ <b>Cancelado</b>, desde todos los estados antes del inicio', flecha_a=(r[0][2], r[0][3] - 4))
-    for y0, y1 in ((395, 638), (694, 760)):
-        h.velo((128, y0, 558, y1))
-    nota_margen(h, 460, 'Entradas, descuentos, promociones, formulario, novedades: no tocan el estado del evento.', color=GRIS)
-    marcar(h, p, ['abrir la inscripción', 'abrir las inscripciones'], VERDE_R)
-    r = buscar(p, 'abrir las inscripciones')
-    nota_margen(h, 640, '→ <b>InscripcionAbierta</b> (al publicar o después)', flecha_a=(r[0][2], r[0][3] - 4))
-    hojas.append(h)
-
-    p = src[2]; h = hoja_enunciado(src, 2)
-    marcar(h, p, ['hasta que se complete el cupo máximo', 'se alcance la fecha de cierre de inscripciones'], VERDE_R)
-    r = buscar(p, 'se alcance la fecha de cierre de inscripciones')
-    nota_margen(h, 250, 'cupo completo → <b>CupoLleno</b><br>fecha de cierre → <b>InscripcionCerrada</b>', flecha_a=(r[0][2], r[0][3] - 4))
-    h.velo((128, 96, 558, 200)); h.velo((128, 273, 558, 392)); h.velo((128, 396, 558, 489))
-    nota_margen(h, 110, '<i>Trampa:</i> preinscripta, inscripta, anulada… son estados de la <b>Inscripción</b>, no del Evento.', color=ROJO)
-    nota_margen(h, 420, 'Transferencias y acreditación: tampoco van.', color=GRIS)
-    hojas.append(h)
-
-    p = src[3]; h = hoja_enunciado(src, 3)
-    r = buscar(p, 'Nombre del Caso de uso: Publicar Evento'); h.resaltar(r)
-    nota_margen(h, 76, '<b>③</b> el escenario de la secuencia', flecha_a=(r[0][2], r[0][3] - 4))
-    r = buscar(p, 'Flujo: Publicación de evento sin inscripción abierta'); h.resaltar(r)
-    nota_margen(h, 186, 'sin inscripción abierta → termina en <b>Publicado</b>', flecha_a=(r[0][2], r[0][3] - 4))
-    r = buscar(p, 'usuario logueado'); h.resaltar(r)
-    nota_margen(h, 236, 'usuario logueado → Sesion → Usuario → Organizador', flecha_a=(r[0][2], r[0][3] - 4), tam=14)
-    r = buscar(p, 'Listo para Publicar”', 0); h.resaltar(r, VERDE_R)
-    nota_margen(h, 290, '«en estado…» → preguntarle al evento su estado actual (loop)', tam=14)
-    r = buscar(p, 'Cambia el estado del evento a “Publicado”'); h.resaltar(r, VERDE_R); h.circulo(r[0], ROJO, 1.4, 3)
-    nota_margen(h, 360, '<i><b>cambio de estado</b></i>: ListoParaPublicar → Publicado', flecha_a=(r[0][2] + 3, r[0][3] - 4), color=ROJO)
-    r = buscar(p, 'Fin del CU'); h.resaltar(r)
-    nota_margen(h, 412, 'finCU()', flecha_a=(r[0][2], r[0][3] - 4))
-    h.velo((48, 427, 558, 534))
-    nota_margen(h, 470, 'alternativos: no se dibujan', color=GRIS)
-    hojas.append(h)
-
-    # máquina
-    datos, iw, ih = imagen(src, 4)
-    h, d = hoja_diagrama('① Máquina de estados de Evento', [
-        'El ● con <b>1 Registrar evento /new()</b> al primer estado: <b>EnEdicion</b>.',
-        '<b>32 Cancelar evento /cancelar()</b> sale de todos los estados que todavía no empezaron: es la misma flecha repetida.',
-        'Mismo CU, dos destinos: <b>7 Publicar evento</b> [y no abre la inscripción] → Publicado · [y abre la inscripción] → InscripcionAbierta.',
-        '<b>Autotransición</b> (flecha que vuelve al mismo estado): el CU pasa pero el estado no cambia (34 Validar cierre [no se llenó el cupo…]).'],
-        datos, iw, ih, 640, 250, W=900)
-    h.circulo(d.r(20, 60, 45, 95), ROJO, 1.6, 4)
-    h.nota(*d.p(-184, 40), 'SIEMPRE<br>● → new()', 16, color=ROJO)
-    h.flecha(*d.p(-80, 70), *d.p(15, 78), color=ROJO, curva=.1)
-    h.circulo(d.r(325, 15, 485, 40), AZUL, 1.3, 3)
-    h.nota(*d.p(1010, 20), 'el mismo CU<br>desde muchos<br>estados → <b>Cancelado</b>', 15, color=AZUL)
-    h.flecha(*d.p(1010, 50), *d.p(665, 60), color=AZUL, curva=-.1)
-    h.circulo(d.r(198, 540, 350, 590), ROJO, 1.3, 3); h.circulo(d.r(15, 805, 150, 850), ROJO, 1.3, 3)
-    h.nota(*d.p(-184, 680), 'mismo CU (7),<br>2 salidas según<br>la <b>condición</b>', 15, color=ROJO)
-    h.flecha(*d.p(-60, 760), *d.p(10, 820), color=ROJO, curva=-.15)
-    h.circulo(d.r(200, 1060, 245, 1100), VERDE, 1.6, 4)
-    h.nota(*d.p(-184, 1000), 'autotransición:<br>vuelve al mismo<br>estado', 15, color=VERDE)
-    h.flecha(*d.p(-60, 1075), *d.p(195, 1085), color=VERDE, curva=.1)
-    h.circulo(d.r(835, 50, 860, 75), ROJO, 1.6, 4)
-    h.nota(*d.p(1010, 120), 'final ◉', 16, color=ROJO)
-    h.flecha(*d.p(1008, 130), *d.p(868, 72), color=ROJO, curva=.1)
-    hojas.append(h)
-
-    # clases
-    datos, iw, ih = imagen(src, 5)
-    h, d = hoja_diagrama('② Vista de análisis', [
-        '<b>Sí o sí</b>: la Interfaz «boundary» ⇄ el Gestor «control» (punteadas), <b>Evento</b> (la clase de la máquina) y <b>Estado</b>.',
-        '<b>HistorialEvento</b> = el CambioEstado de este caso (fechaHoraDesde / fechaHoraHasta): guarda cada cambio.',
-        'Usuario logueado → <b>Sesion</b> → <b>Usuario</b> → Organizador.',
-        'La cátedra deja en gris <b>CuentaBancaria</b>: no la usa el CU, no hace falta.'],
-        datos, iw, ih, 700, 250, W=900)
-    for c in [(48, 18, 305, 228), (498, 3, 746, 303), (318, 638, 552, 1112), (30, 292, 253, 580)]:
-        h.caja(d.r(*c), ROJO, 1.8)
-    h.circulo(d.r(305, 120, 500, 172), ROJO, 1.4, 3)
-    h.nota(*d.p(-120, -40), '<b>SIEMPRE</b>: Interfaz ⇄ Gestor (punteadas)', 16, color=ROJO)
-    h.flecha(*d.p(150, -10), *d.p(390, 120), color=ROJO, curva=-.1)
-    h.nota(*d.p(-131, 690), 'Historial<br>= Cambio-<br>Estado', 15, color=ROJO)
-    h.flecha(*d.p(-40, 740), *d.p(14, 740), color=ROJO, curva=.05)
-    h.nota(*d.p(-125, 420), 'Estado →', 16, color=ROJO, peso=700)
-    h.nota(*d.p(1000, 820), 'la clase de<br>la máquina', 15, color=ROJO)
-    h.flecha(*d.p(1000, 860), *d.p(560, 900), color=ROJO, curva=.12)
-    h.nota(*d.p(1000, 470), 'gris: no se usa<br>en el CU', 15, color=GRIS)
-    hojas.append(h)
-
-    # secuencia (una hoja larga)
-    datos, iw, ih = imagen(src, 6)
-    h, d = hoja_diagrama('③ Secuencia: Publicar Evento', [
-        'Arranca con la opción → <b>habilitarVentana()</b> → el gestor (acá lo crea la interfaz).',
-        'Usuario logueado: el gestor se lo pide a <b>actual:Sesion</b> (conocerUsuario → getNombre) y busca al Organizador (*esTuUsuario).',
-        '«eventos en estado Listo para Publicar» → <b>loop</b> por cada evento: el evento le pregunta a su historial actual y al Estado (Experto).',
-        'Cambio de estado (paso 8): buscarEstadoPublicado (*esAmbitoEvento, *esPublicado) + fecha y hora → <b>publicar()</b>: '
-        'setFechaHoraFin() al historial actual y new() del nuevo HistorialEvento.'],
-        datos, iw, ih, 860, 270, W=960)
-    numeros_cu(h, d, [(1, 60), (2, 193), (3, 481), (4, 498), (5, 815), (6, 838), (7, 936), (8, 958)])
-    h.caja(d.r(0, 52, 250, 150), ROJO, 1.6)
-    h.nota(*d.p(400, 110), '<b>SIEMPRE</b> arranca así', 16, color=ROJO)
-    h.flecha(*d.p(398, 120), *d.p(255, 120), color=ROJO, curva=.1)
-    h.caja(d.r(215, 185, 410, 255), AZUL, 1.2)
-    h.nota(*d.p(560, 185), 'usuario logueado', 15, color=AZUL)
-    h.flecha(*d.p(558, 195), *d.p(415, 215), color=AZUL, curva=.1)
-    h.circulo(d.r(430, 300, 723, 435), ROJO, 1.4, 4)
-    h.nota(*d.p(735, 445), 'loop: ¿está listo?<br>→ historial actual → Estado', 15, color=ROJO)
-    h.caja(d.r(215, 858, 830, 1080), ROJO, 1.6)
-    h.nota(*d.p(250, 750), '<b>cambio de estado</b> (el recuadro):<br>Estado nuevo + fecha → publicar() → historial', 15.5, color=ROJO)
-    h.flecha(*d.p(330, 800), *d.p(330, 855), color=ROJO, curva=.05)
-    h.resaltar([d.r(240, 1085, 275, 1098)], AMARILLO, 2)
-    h.nota(*d.p(290, 1078), '← finCU()', 15, color=ROJO)
-    hojas.append(h)
-    return hojas
+    src.delete_page(7)                                        # la hoja 8 está en blanco
+    plan = {
+        0: [{'t': 'clase Evento', 'm': 'hl', 'n': '① empezá por acá: la máquina es de <b>Evento</b>'},
+            {'t': 'identificando un ejemplo de cada patrón aplicado', 'm': 'hl', 'n': 'decí dónde usaste cada uno: Controlador, Experto, Creador…'},
+            {'velo': (36, 396, 558, 766), 'n': 'roles, objetivo y alcances: no se usan para el parcial → seguí con las reglas de negocio', 'c': GRIS}],
+        1: [{'velo': (36, 76, 558, 190)},
+            {'t': 'permanecerá en edición', 'm': V, 'n': 'se crea → <b>EnEdicion</b> (estado inicial, new())', 'c': VERDE},
+            {'t': 'en condiciones de ser publicado', 'm': V, 'n': '→ <b>ListoParaPublicar</b>', 'c': VERDE},
+            {'t': 'podrá cancelar el evento antes de que se cumpla la fecha de inicio', 'm': V, 'n': '→ <b>Cancelado</b>, desde todos los que no empezaron', 'c': VERDE},
+            {'velo': (128, 395, 558, 638), 'n': 'entradas, promos, formulario: no cambian el estado del evento', 'c': GRIS},
+            {'velo': (128, 694, 558, 760)},
+            {'t': 'abrir las inscripciones', 'm': V, 'n': '→ <b>InscripcionAbierta</b>', 'c': VERDE}],
+        2: [{'velo': (128, 96, 558, 200), 'n': '<b>ojo</b>: preinscripta, inscripta, anulada son de la <b>Inscripción</b>, no del Evento', 'c': ROJO},
+            {'velo': (128, 273, 558, 392)}, {'velo': (128, 396, 558, 489)},
+            {'t': 'hasta que se complete el cupo máximo', 'm': V, 'n': '→ <b>CupoLleno</b>', 'c': VERDE},
+            {'t': 'se alcance la fecha de cierre de inscripciones', 'm': V, 'n': '→ <b>InscripcionCerrada</b>', 'c': VERDE},
+            {'r': (40, 500, 300, 510), 'n': 'Con los estados en verde ya sale la máquina: ● con new() → EnEdicion, y una flecha por cada cambio '
+                                             '(arriba el CU que la dispara, [condición] si hace falta, /método()).'}],
+        3: [{'t': 'Nombre del Caso de uso: Publicar Evento', 'm': 'hl', 'n': '③ el escenario de la secuencia'},
+            {'t': 'Flujo: Publicación de evento sin inscripción abierta', 'm': 'hl', 'n': 'sin inscripción abierta → termina en <b>Publicado</b>'},
+            {'t': '1. Organizador: El organizador selecciona la opción', 'n': 'siempre igual: opción → habilitarVentana() → gestor'},
+            {'t': 'usuario logueado', 'm': 'hl', 'n': 'logueado → Sesion → Usuario'},
+            {'t': 'Listo para Publicar”', 'k': 0, 'm': V, 'n': 'preguntarle a cada evento su estado actual (loop)', 'c': VERDE},
+            {'t': 'Cambia el estado del evento a “Publicado”', 'm': R, 'n': '<b>cambio de estado</b>: buscar el Estado Publicado + fecha y hora', 'c': ROJO},
+            {'t': 'Fin del CU', 'm': 'hl', 'n': 'finCU()'},
+            {'velo': (48, 427, 558, 534), 'n': 'alternativos: no se dibujan', 'c': GRIS},
+            {'r': (50, 560, 300, 570), 'n': 'cada «Sistema:» = mensajes del gestor · cada «Organizador:» = tomarX() (actor → pantalla → gestor)'}],
+        4: [{'img': (20, 60, 45, 95), 'm': R, 'n': 'siempre: ● → new() al primer estado', 'c': ROJO},
+            {'img': (325, 15, 485, 40), 'm': R, 'mc': AZUL, 'n': 'el mismo CU (32) sale de todos los que no empezaron'},
+            {'img': [(198, 540, 350, 590), (15, 805, 150, 850)], 'm': R, 'n': 'mismo CU (7), 2 salidas según la [condición]', 'c': ROJO},
+            {'img': (200, 1060, 245, 1100), 'm': R, 'mc': VERDE, 'n': 'autotransición: el CU pasa pero el estado no cambia', 'c': VERDE},
+            {'img': (835, 50, 860, 75), 'm': R, 'n': 'final ◉ (sin método)', 'c': ROJO}],
+        5: [{'img': [(48, 18, 305, 228), (498, 3, 746, 303)], 'm': D, 'n': 'siempre: Interfaz ⇄ Gestor con punteadas', 'c': ROJO},
+            {'img': (318, 638, 552, 1112), 'm': D, 'n': 'la clase de la máquina: sus métodos = las transiciones', 'c': ROJO},
+            {'img': (30, 292, 253, 580), 'm': D, 'n': 'Estado: un esX() por estado (y el ámbito)', 'c': ROJO},
+            {'img': (17, 645, 202, 802), 'm': D, 'mc': AZUL, 'n': 'HistorialEvento = el CambioEstado'},
+            {'img': (870, 457, 982, 550), 'n': 'en gris: no la usa el CU, sobra', 'c': GRIS}],
+        6: [{'numeros': [(1, 60), (2, 193), (3, 481), (4, 498), (5, 815), (6, 838), (7, 936), (8, 958)], 'x': 2},
+            {'img': (0, 52, 250, 150), 'm': D, 'n': 'siempre arranca así', 'c': ROJO},
+            {'img': (215, 185, 410, 255), 'm': D, 'mc': AZUL, 'n': 'usuario logueado'},
+            {'img': (430, 300, 723, 435), 'm': R, 'n': 'loop: ¿está listo? → historial actual → Estado', 'c': ROJO},
+            {'img': (215, 858, 830, 1080), 'm': D, 'n': 'cambio de estado: Estado + fecha → publicar() → setFechaHoraFin() al actual y new() del nuevo historial', 'c': ROJO},
+            {'img': (240, 1085, 275, 1098), 'm': 'hl', 'n': 'finCU()', 'c': ROJO, 'tam': 9}],
+    }
+    return anotar_pdf(src, plan, destino, 'DSI · 1º parcial · Gestión de Eventos, resuelto y anotado', escalas={0: .86, 1: .86, 2: .86, 3: .86})
 
 
-# ═════════════════════════ La Estrella de la Muerte ═════════════════════════
-def caso_estrella():
+def caso_estrella(destino):
     src = pymupdf.open(os.path.join(FUENTES, 'caso-estrella-de-la-muerte-resuelto.pdf'))
-    hojas = [hoja_titulo('La Estrella de la Muerte: cómo encararlo', [
-        ('① La máquina', 'Es de la clase <u>OrdenReubicacion</u>.'),
-        ('Mucha historia', 'Las hojas 1 a 3 son casi todo historia. Lo que sirve: la jerarquía (una unidad militar está <b>contenida</b> en otra), '
-                           'que se guardan los <b>cambios de rango</b> (HistorialRango) y la explicación de la orden. Las RN de la hoja 4 traen los estados.'),
-        ('Los estados (en verde)', 'Creada · Aprobada · Rechazada · Comunicada · Vencida · EnProceso · EjecutadaSatisfactoriamente / '
-                                   'EjecutadaInsatisfactoriamente · Cancelada.'),
-        ('La excepción', 'Las órdenes de Darth Vader o un Gran Almirante están <b>aprobadas desde su creación</b> → del ● salen 2 flechas con '
-                         'condición: [la creó un rango inferior] /new() → Creada · [la creó un Gran Almirante o Darth Vader] /new() → Aprobada.'),
-        ('③ El CU', 'Registrar Orden de Reubicación (30), con un <b>Gran Almirante</b>: la orden nace Aprobada. En la secuencia el gestor busca el '
-                    'Estado Aprobada y crea la orden con new(); la orden crea su CambioEstado (Creador).'),
-        ('Ojo con la notación', 'En esta máquina la cátedra no puso el CU en cada flecha. En los parciales de ahora sí: <b>N. CU [condición] /método()</b>.')])]
-
-    p = src[0]; h = hoja_enunciado(src, 0)
-    r = buscar(p, 'clase OrdenReubicacion'); h.resaltar(r)
-    nota_margen(h, 140, '<b>①</b> la máquina es de <u>OrdenReubicacion</u>', flecha_a=(r[0][2], r[0][3] - 4))
-    h.velo((34, 520, 562, 674))
-    nota_margen(h, 560, 'Historia: se lee rápido.', color=GRIS)
-    nota_margen(h, 690, 'jerarquía: una unidad está dentro de otra → <b>UnidadMilitar contenedora</b>', tam=14)
-    hojas.append(h)
-
-    p = src[1]; h = hoja_enunciado(src, 1)
-    h.velo((34, 96, 562, 312)); h.velo((34, 720, 562, 750))
-    r = buscar(p, 'registro de los cambios de rango'); h.resaltar(r)
-    nota_margen(h, 600, 'historial de rangos → <b>HistorialRango</b> (en la secuencia: actual:HistorialRango)', flecha_a=(r[0][2], r[0][3] - 4), tam=14)
-    nota_margen(h, 180, 'Historia: no hace falta para el parcial.', color=GRIS)
-    hojas.append(h)
-
-    p = src[2]; h = hoja_enunciado(src, 2)
-    h.velo((34, 96, 562, 352))
-    nota_margen(h, 180, 'Historia.', color=GRIS)
-    nota_margen(h, 420, 'Desde acá: qué es la <b>orden de reubicación</b> y qué datos guarda → atributos.', tam=14)
-    hojas.append(h)
-
-    p = src[3]; h = hoja_enunciado(src, 3)
-    h.velo((34, 154, 562, 312))
-    nota_margen(h, 210, 'Objetivo y alcances: no se usan.', color=GRIS)
-    marcar(h, p, ['puede crear una Orden de Reubicación'], VERDE_R)
-    marcar(h, p, ['La orden puede ser aceptada o rechazada'], VERDE_R)
-    r = buscar(p, 'Están aprobadas desde su creación'); h.resaltar(r); h.circulo(r[0], ROJO, 1.4, 3)
-    nota_margen(h, 440, '<i><b>Excepción</b></i>: nace Aprobada → el ● tiene 2 salidas con condición', flecha_a=(r[0][2] + 3, r[0][3] - 4), color=ROJO)
-    for f in ('la misma debe ser comunicada', 'se considera como vencida', 'ejecutada satisfactoriamente', 'ejecutada insatisfactoriamente',
-              'puede cancelarla hasta antes de que haya sido aprobada'):
-        h.resaltar(buscar(p, f), VERDE_R)
-    nota_margen(h, 382, 'Creada → Aprobada / Rechazada', tam=14)
-    nota_margen(h, 530, 'Aprobada → Comunicada · si se pasa la fecha → Vencida', tam=14)
-    nota_margen(h, 660, 'condición: [se cumplió la fecha óptima] → Satisfactoriamente; si no → Insatisfactoriamente', tam=14)
-    hojas.append(h)
-
-    p = src[5]; h = hoja_enunciado(src, 5)
-    r = buscar(p, 'Registrar Orden de Reubicación'); h.resaltar(r)
-    nota_margen(h, 96, '<b>③</b> el escenario de la secuencia', flecha_a=(r[0][2], r[0][3] - 4))
-    r = buscar(p, 'Oficial de rango Gran Almirante registra una orden de reubicación'); h.resaltar(r)
-    nota_margen(h, 180, 'el escenario es con un Gran Almirante → la orden nace <b>Aprobada</b>', flecha_a=(r[0][2], r[0][3] - 4), tam=14)
-    r = buscar(p, 'Valida el rango del oficial logueado'); h.resaltar(r)
-    nota_margen(h, 262, 'usuario logueado + su rango actual (HistorialRango)', flecha_a=(r[0][2], r[0][3] - 4), tam=14)
-    r = buscar(p, 'Registra la orden de reubicación en estado aprobada'); h.resaltar(r, VERDE_R); h.circulo(r[0], ROJO, 1.4, 3)
-    nota_margen(h, 600, '<i><b>se crea</b></i> el objeto ya en un estado: Estado Aprobada + new() de la orden', color=ROJO, tam=14)
-    hojas.append(h)
-
-    # máquina
-    datos, iw, ih = imagen(src, 6)
-    h, d = hoja_diagrama('① Máquina de estados de OrdenReubicacion', [
-        'Un solo ● pero <b>2 salidas con condición</b>, según quién crea la orden: las dos con <b>/new()</b>.',
-        '<b>Autotransiciones</b> [no ha pasado la fecha de vencimiento] /controlarVencimiento(): el control corre pero el estado no cambia.',
-        'Con condición, siempre el par: [ha pasado…] → Vencida · [no ha pasado…] → se queda.',
-        'Los estados de los que no se sale van al final ◉ (sin método).'],
-        datos, iw, ih, 860, 250, W=900)
-    h.circulo(d.r(568, 65, 600, 97), ROJO, 1.6, 4)
-    h.circulo(d.r(305, 30, 545, 75), ROJO, 1.3, 3); h.circulo(d.r(605, 30, 820, 75), ROJO, 1.3, 3)
-    h.nota(*d.p(380, 130), '● con 2 salidas:<br>condición + new()', 15.5, color=ROJO)
-    h.flecha(*d.p(470, 128), *d.p(575, 95), color=ROJO, curva=-.15)
-    h.circulo(d.r(15, 55, 185, 112), VERDE, 1.4, 3)
-    h.nota(*d.p(20, 175), 'autotransición', 15.5, color=VERDE)
-    h.flecha(*d.p(60, 172), *d.p(80, 118), color=VERDE, curva=.1)
-    h.circulo(d.r(322, 400, 350, 428), ROJO, 1.6, 4)
-    h.nota(*d.p(80, 470), 'final ◉: sin método', 15.5, color=ROJO)
-    h.flecha(*d.p(200, 475), *d.p(318, 425), color=ROJO, curva=-.1)
-    hojas.append(h)
-
-    # clases
-    datos, iw, ih = imagen(src, 7)
-    h, d = hoja_diagrama('② Vista de análisis', [
-        '<b>Sí o sí</b>: Pantalla ⇄ Gestor (punteadas), <b>OrdenReubicacion</b> (la clase de la máquina), <b>Estado</b> y <b>CambioEstado</b>.',
-        'Para validar el rango del logueado: Sesion → Soldado → HistorialRango → Rango.',
-        'UnidadMilitar se contiene a sí misma (la asociación que vuelve a la misma clase = la jerarquía).'],
-        datos, iw, ih, 620, 220, W=900)
-    for c in [(25, 40, 312, 562), (400, 55, 678, 620), (340, 835, 582, 1337), (70, 583, 298, 728), (27, 768, 257, 1018)]:
-        h.caja(d.r(*c), ROJO, 1.8)
-    h.circulo(d.r(310, 215, 400, 285), ROJO, 1.4, 3)
-    h.nota(*d.p(-213, 200), '<b>SIEMPRE</b><br>Pantalla ⇄<br>Gestor<br>(punteadas)', 15.5, color=ROJO)
-    h.flecha(*d.p(-90, 300), *d.p(20, 300), color=ROJO, curva=.1)
-    h.nota(*d.p(-200, 640), 'Estado →', 16, color=ROJO, peso=700)
-    h.nota(*d.p(-213, 860), 'CambioEstado:<br>el historial →', 15.5, color=ROJO)
-    h.nota(*d.p(-213, 1080), 'la clase de<br>la máquina', 15.5, color=ROJO)
-    h.flecha(*d.p(-90, 1130), *d.p(330, 1100), color=ROJO, curva=-.05)
-    h.nota(*d.p(940, 420), 'rango del<br>logueado', 15, color=AZUL)
-    h.nota(*d.p(930, 1060), 'jerarquía:<br>se contiene<br>a sí misma', 15, color=AZUL)
-    hojas.append(h)
-
-    # secuencia: una sola hoja larga (en el original estaba cortada en dos)
+    # la secuencia estaba cortada en dos hojas: va entera en una sola hoja larga
     datos, iw, ih = imagen(src, 8)
-    h, d = hoja_diagrama('③ Secuencia: Registrar Orden de Reubicación', [
-        'Arranca igual que siempre: opción → <b>habilitarPantalla()</b> → el gestor.',
-        'Paso 2: valida el rango del logueado: Sesion → Soldado → <b>*esActual()</b> en el historial de rangos → Rango.',
-        '«busca y muestra» → <b>loop</b> por cada unidad militar (varios mensajes) · *getNombre() cuando es uno solo.',
-        'Al final no cambia un estado: <b>crea la orden ya Aprobada</b>: buscarEstadoAprobada (*esAprobada) → new() de la orden → la orden '
-        'crea su CambioEstado (Creador).'],
-        datos, iw, ih, 900, 250, W=980, abajo=60)
-    numeros_cu(h, d, [(1, 65), (2, 105), (3, 200), (4, 247), (5, 278), (6, 499), (7, 528), (8, 542), (9, 582), (10, 705), (11, 731),
-                      (12, 746), (13, 805), (14, 820), (15, 855)])
-    h.caja(d.r(25, 55, 185, 100), ROJO, 1.6)
-    h.nota(*d.p(200, 30), '<b>SIEMPRE</b> arranca así', 15.5, color=ROJO)
-    h.caja(d.r(180, 102, 490, 192), AZUL, 1.2)
-    h.nota(*d.p(510, 150), 'usuario logueado y su rango', 15, color=AZUL)
-    h.circulo(d.r(650, 305, 840, 470), ROJO, 1.4, 4)
-    h.nota(*d.p(850, 470), 'loop: varios<br>mensajes por<br>unidad', 15, color=ROJO)
-    h.caja(d.r(178, 850, 820, 1012), ROJO, 1.6)
-    h.nota(*d.p(330, 760), '<b>crear con estado</b>: Estado Aprobada + fecha<br>→ new() de la orden → new() de su CambioEstado', 15.5, color=ROJO)
-    h.flecha(*d.p(420, 805), *d.p(420, 848), color=ROJO, curva=.05)
-    h.resaltar([d.r(196, 995, 222, 1007)], AMARILLO, 2)
-    h.nota(*d.p(230, 1012), '← finCU()', 15, color=ROJO)
-    hojas.append(h)
-    return hojas
+    doc = pymupdf.open()
+    doc.insert_pdf(src, from_page=0, to_page=7)
+    alto = 123 + 780 * ih / iw + 40
+    pg = doc.new_page(width=src[8].rect.width, height=alto)
+    cab = src[8].get_pixmap(matrix=pymupdf.Matrix(3, 3), clip=pymupdf.Rect(0, 0, src[8].rect.width, 118))   # el encabezado
+    pg.insert_image(pymupdf.Rect(0, 0, src[8].rect.width, 118), stream=cab.tobytes('png'))
+    pg.insert_image(pymupdf.Rect(17, 123, 797, 123 + 780 * ih / iw), stream=datos)
+    plan = {
+        0: [{'t': 'clase OrdenReubicacion', 'm': 'hl', 'n': '① la máquina es de <b>OrdenReubicacion</b>'},
+            {'velo': (34, 520, 562, 674), 'n': 'historia: se lee rápido', 'c': GRIS},
+            {'r': (35, 687, 560, 700), 'n': 'jerarquía: una unidad militar está dentro de otra → UnidadMilitar contenedora'}],
+        1: [{'velo': (34, 96, 562, 312), 'n': 'historia: no hace falta para el parcial', 'c': GRIS}, {'velo': (34, 720, 562, 750)},
+            {'t': 'registro de los cambios de rango', 'm': 'hl', 'n': '→ <b>HistorialRango</b> (lo usa el paso 2 del CU)'}],
+        2: [{'velo': (34, 96, 562, 352), 'n': 'historia', 'c': GRIS},
+            {'r': (35, 365, 560, 376), 'n': 'desde acá: qué es la orden y qué datos guarda → atributos'}],
+        3: [{'velo': (34, 154, 562, 312), 'n': 'objetivo y alcances: no se usan', 'c': GRIS},
+            {'t': 'La orden puede ser aceptada o rechazada', 'm': V, 'n': 'Creada → Aprobada / Rechazada', 'c': VERDE},
+            {'t': 'Están aprobadas desde su creación', 'm': R, 'n': '<b>excepción</b>: nace Aprobada → del ● salen 2 flechas con condición', 'c': ROJO},
+            {'t': 'la misma debe ser comunicada', 'm': V, 'n': '→ Comunicada', 'c': VERDE},
+            {'t': 'se considera como vencida', 'm': V, 'n': '→ Vencida', 'c': VERDE},
+            {'t': 'ejecutada satisfactoriamente', 'm': V, 'n': '[se cumplió la fecha óptima] SÍ / NO → 2 salidas', 'c': VERDE},
+            {'t': 'ejecutada insatisfactoriamente', 'm': V},
+            {'t': 'puede cancelarla hasta antes de que haya sido aprobada', 'm': V, 'n': '→ Cancelada, solo desde Creada', 'c': VERDE}],
+        4: [{'t': 'mantener un registro de los cambios de rango', 'm': 'hl', 'n': 'historial: sirve para validar el rango del logueado'}],
+        5: [{'t': 'Registrar Orden de Reubicación', 'm': 'hl', 'n': '③ el escenario de la secuencia'},
+            {'t': 'Oficial de rango Gran Almirante registra una orden de reubicación', 'm': 'hl', 'n': 'Gran Almirante → la orden nace <b>Aprobada</b>'},
+            {'t': 'Selecciona la opción para registrar una orden de', 'n': 'opción → habilitarPantalla() → gestor'},
+            {'t': 'Valida el rango del oficial logueado', 'm': 'hl', 'n': 'logueado + su rango actual (*esActual())'},
+            {'t': 'Busca y muestra todas las bases', 'n': 'buscarX() + *getNombre()'},
+            {'t': 'Registra la orden de reubicación en estado aprobada', 'm': R, 'n': '<b>crear con estado</b>: Estado Aprobada + new() de la orden', 'c': ROJO},
+            {'t': 'Fin del caso de uso', 'm': 'hl', 'n': 'finCU()'},
+            {'t': 'Flujos Alternativos', 'n': 'alternativos y observaciones: no se dibujan', 'c': GRIS}],
+        6: [{'img': (568, 65, 600, 97), 'm': R, 'n': 'un solo ● con 2 salidas: [condición] /new() cada una', 'c': ROJO},
+            {'img': [(305, 30, 545, 75), (605, 30, 820, 75)], 'm': R},
+            {'img': (15, 55, 185, 112), 'm': R, 'mc': VERDE, 'n': 'autotransición: el control corre pero el estado no cambia', 'c': VERDE},
+            {'img': (322, 400, 350, 428), 'm': R, 'n': 'final ◉: sin método', 'c': ROJO},
+            {'r': (40, 540, 300, 550), 'n': 'acá la cátedra no escribió el CU en cada flecha; en los parciales de ahora sí: N. CU [condición] /método()'}],
+        7: [{'img': [(25, 40, 312, 562), (400, 55, 678, 620)], 'm': D, 'n': 'siempre: Pantalla ⇄ Gestor con punteadas', 'c': ROJO},
+            {'img': (340, 835, 582, 1337), 'm': D, 'n': 'la clase de la máquina', 'c': ROJO},
+            {'img': (70, 583, 298, 728), 'm': D, 'n': 'Estado', 'c': ROJO},
+            {'img': (27, 768, 257, 1018), 'm': D, 'n': 'CambioEstado: el historial', 'c': ROJO},
+            {'img': (737, 366, 912, 533), 'n': 'para el rango del logueado'},
+            {'img': (705, 930, 887, 1137), 'n': 'se contiene a sí misma: la jerarquía'}],
+        8: [{'numeros': [(1, 65), (2, 105), (3, 200), (4, 247), (5, 278), (6, 499), (7, 528), (8, 542), (9, 582), (10, 705), (11, 731),
+                         (12, 746), (13, 805), (14, 820), (15, 855)], 'x': 3},
+            {'img': (25, 55, 185, 100), 'm': D, 'n': 'siempre arranca así', 'c': ROJO},
+            {'img': (180, 102, 490, 192), 'm': D, 'mc': AZUL, 'n': 'logueado y su rango: Sesion → Soldado → *esActual() → Rango'},
+            {'img': (650, 305, 840, 470), 'm': R, 'n': 'loop: varios mensajes por cada unidad', 'c': ROJO},
+            {'img': (178, 850, 820, 1012), 'm': D, 'n': 'crear con estado: buscar Estado Aprobada (*esAprobada) → new() de la orden → la orden crea su CambioEstado (Creador)', 'c': ROJO},
+            {'img': (196, 995, 222, 1007), 'm': 'hl', 'n': 'finCU()', 'c': ROJO, 'tam': 9}],
+    }
+    return anotar_pdf(doc, plan, destino, 'DSI · 1º parcial · La Estrella de la Muerte, resuelto y anotado', escalas={0: .86, 1: .86, 2: .86, 3: .86, 4: .86, 5: .86})
+
+
+# ═════════════════ los parciales resueltos (los arma dsi1.py): también anotados sobre sus mismas hojas ═════════════════
+def _consigna(clase):
+    return {'t': f'máquina de estados de la clase {clase}', 'm': 'hl', 'n': f'① empezá por acá: todo lo que le pasa a <b>{clase}</b>; sus estados están en las reglas (en verde)'}
+
+
+def _fin():
+    return {'t': 'Fin del caso de uso', 'm': 'hl', 'n': 'finCU()'}
+
+
+def _opcion(texto):
+    return {'t': texto, 'n': 'paso 1, siempre igual: opción → habilitarVentana() → gestor'}
+
+
+def _maquina(cond=None, cond_n=None):
+    m = [{'t': '/new()', 'm': R, 'n': 'siempre: ● → new() al primer estado', 'c': ROJO}]
+    if cond:
+        m.append({'t': cond, 'm': R, 'mc': AZUL, 'n': cond_n})
+    return m
+
+
+def _clases(metodo, metodo_n):
+    return [{'t': '«boundary»', 'm': R, 'n': 'siempre: Pantalla ⇄ Gestor, con punteadas', 'c': ROJO}, {'t': '«control»', 'm': R},
+            {'t': metodo, 'm': 'hl', 'n': metodo_n}]
+
+
+def _secuencia(extra=()):
+    return [{'t': 'habilitarVentana()', 'm': R, 'n': 'siempre arranca así: opción → habilitarVentana() → gestor', 'c': ROJO},
+            {'t': 'loop', 'm': R, 'mc': AZUL, 'n': 'loop [por cada…]: varios mensajes a cada objeto'},
+            {'t': 'buscarEstado', 'm': R, 'n': 'cambio de estado: buscar el Estado nuevo y la fecha; después el objeto se cambia solo', 'c': ROJO},
+            *extra,
+            {'t': 'finCU()', 'm': 'hl', 'n': 'fin', 'c': ROJO, 'tam': 9}]
+
+
+def _p2020():
+    return {
+        0: [_consigna('Ticket'), {'t': 'Alcances:', 'n': 'objetivo y alcances: se leen rápido, no dan estados', 'c': GRIS}],
+        1: [{'t': 'fecha de inicio de vigencia', 'm': V, 'n': 'al comprarlo nace <b>PendienteDeVigencia</b> (new())', 'c': VERDE},
+            {'t': 'siempre que no haya entrado en vigor', 'm': V, 'n': '→ <b>Devuelto</b> [no entró en vigor]', 'c': VERDE},
+            {'t': 'Un ticket se puede pausar', 'm': V, 'n': '→ <b>Pausado</b>', 'c': VERDE},
+            {'t': 'están por vencer', 'm': V, 'n': '→ <b>ProximoAVencer</b>', 'c': VERDE},
+            {'t': 'si está próximo a vencer o vencido', 'm': V, 'n': 'renovar: desde ProximoAVencer o Vencido → Vigente', 'c': VERDE},
+            {'t': 'se dan de baja automáticamente', 'm': V, 'n': '→ <b>DeBaja</b>: un proceso automático también es un CU', 'c': VERDE},
+            {'t': 'Se necesita mantener la evolución de los estados del ticket', 'm': 'hl', 'n': 'historial → va con <b>CambioEstado</b>'}],
+        2: [{'t': 'Caso de uso: Renovar ticket', 'm': 'hl', 'n': '③ el escenario de la secuencia'},
+            {'t': 'con selección de un ticket que está en el estado «Vencido»', 'm': 'hl', 'n': 'el escenario: Vencido → Vigente'},
+            _opcion('selecciona la opción «Renovar ticket»'),
+            {'t': 'busca y muestra todos los tickets del pasajero', 'n': 'buscar + loop: a cada ticket le pregunta si es renovable'},
+            {'t': 'ejecuta el CU «Pagar ticket»', 'm': R, 'mc': AZUL, 'n': 'CU incluido: un mensaje del gestor con nota «include»'},
+            {'t': 'Cambia el estado del ticket a «Vigente»', 'm': R, 'n': '<b>cambio de estado</b>: Estado Vigente + fecha → renovar()', 'c': ROJO},
+            {'t': 'lo envía por mail al pasajero', 'n': 'mail → interfaz del servidor de correo (actor secundario)'},
+            _fin()],
+        4: _maquina('[llegó la fecha de inicio]', 'proceso automático con condición: si se cumple cambia, si no se queda'),
+        5: _clases('renovar()', 'renovar() = la transición Vencido → Vigente'),
+        6: _secuencia([{'t': 'include', 'n': 'el CU incluido (Pagar ticket)'}]),
+    }, {0: .88, 1: .88, 2: .88}
+
+
+def _p2023():
+    return {
+        0: [_consigna('KitDeComida')],
+        1: [{'t': 'está pre preparado', 'm': V, 'n': 'se crea → <b>PrePreparado</b> (new())', 'c': VERDE},
+            {'t': 'Una vez preparados, los despachan', 'm': V, 'n': 'Preparado → Despachado', 'c': VERDE},
+            {'t': 'comienza el circuito de distribución', 'm': V, 'n': '→ EnDistribucion', 'c': VERDE},
+            {'t': 'Un kit está entregado', 'm': V, 'n': '→ Entregado', 'c': VERDE},
+            {'t': 'se registra como no entregado', 'm': V, 'n': '→ NoEntregado: depende de la visita (condición)', 'c': VERDE},
+            {'t': 'el kit se dona a caridades', 'm': V, 'n': '→ Donado', 'c': VERDE},
+            {'t': 'se cancela el kit', 'm': V, 'n': '→ Cancelado, si no llegó al despacho', 'c': VERDE},
+            {'t': 'Un cliente puede pausar su plan', 'm': 'hl', 'n': '<b>ojo</b>: esto es del Plan, no del kit', 'c': ROJO}],
+        2: [{'t': 'Caso de uso: Pausar plan alimentario', 'm': 'hl', 'n': '③ el escenario de la secuencia'},
+            _opcion('selecciona la opción para pausar un plan alimentario'),
+            {'t': 'planes alimentarios activos del usuario logueado', 'm': 'hl', 'n': 'logueado → Sesion → Cliente → su suscripción → planes'},
+            {'t': 'actualiza su estado a «Pausado»', 'm': R, 'mc': AZUL, 'n': 'cambia el estado del Plan (no es la máquina pedida)'},
+            {'t': 'busca y cancela los kits de comida actuales cancelables', 'm': R, 'n': 'acá sí: cada kit cancelable → <b>Cancelado</b> (cancelar())', 'c': ROJO},
+            _fin()],
+        4: _maquina('[1ª visita: no lo recibe]', 'mismo CU con distintas condiciones → distintos estados'),
+        5: _clases('cancelar()', 'cancelar() = la transición a Cancelado'),
+        6: _secuencia(),
+    }, {0: .88, 1: .88, 2: .88}
+
+
+def _p2024():
+    return {
+        0: [_consigna('Jugador')],
+        2: [{'t': 'queda pendiente de aprobación', 'm': V, 'n': 'se postula → nace <b>PendienteDeAprobacion</b>', 'c': VERDE},
+            {'t': 'pasa a estar pendiente de que se dé inicio al draft', 'm': V, 'n': 'aprobado → PendienteDeDraft', 'c': VERDE},
+            {'t': 'o no aprobado', 'm': V, 'n': '→ NoAprobado: la condición da 2 salidas', 'c': VERDE},
+            {'t': 'puede retirarse del draft siempre que este no haya empezado', 'm': V, 'n': '→ Retirado [el draft no empezó]', 'c': VERDE},
+            {'t': 'pasan a estar fuera del draft', 'm': V, 'n': '→ <b>FueraDelDraft</b>: es la del escenario', 'c': ROJO},
+            {'t': 'pasan a estar incluidos en el draft', 'm': V, 'n': '→ IncluidoEnDraft', 'c': VERDE}],
+        3: [{'t': 'Caso de uso: Generar rondas de draft', 'm': 'hl', 'n': '③ el escenario de la secuencia'},
+            _opcion('selecciona la opción «Generar rondas de draft»'),
+            {'t': 'busca el draft del año actual generado', 'n': 'buscar + loop hasta encontrar el del año'},
+            {'t': 'le asigna el estado «Fuera del Draft»', 'm': R, 'n': '<b>cambio de estado</b>: a cada pendiente → quedarFueraDelDraft()', 'c': ROJO},
+            _fin()],
+        5: _maquina('[no fue evaluado]', 'la transición del escenario'),
+        6: _clases('quedarFueraDelDraft()', 'el método de la transición del escenario'),
+        7: _secuencia(),
+    }, {0: .88, 2: .88, 3: .88}
+
+
+def _p2025():
+    return {
+        0: [_consigna('CajaDeSeguridad')],
+        1: [{'t': 'Al crearse, la caja pasa a Asignada a Contrato', 'm': V, 'n': '→ AsignadaAContrato', 'c': VERDE},
+            {'t': 'la caja pasa a Asignada al Cliente', 'm': V, 'n': '→ AsignadaAlCliente', 'c': VERDE},
+            {'t': 'la caja queda disponible para alquilarse', 'm': V, 'n': '→ Disponible otra vez', 'c': VERDE},
+            {'t': 'la caja pasa a Inactiva', 'm': V, 'n': '→ Inactiva', 'c': VERDE},
+            {'t': 'pasa a Vacía', 'm': V, 'n': '→ Vacía', 'c': VERDE},
+            {'t': 'la caja queda bloqueada', 'm': V, 'n': '→ Bloqueada', 'c': VERDE},
+            {'t': 'el contrato pasa a con deuda', 'm': 'hl', 'n': '<b>ojo</b>: eso es del contrato, no de la caja', 'c': ROJO}],
+        2: [{'t': 'Caso de uso: Registrar solicitud de acceso forzado a cajas de seguridad', 'm': 'hl', 'n': '③ el escenario de la secuencia'},
+            _opcion('selecciona la opción Registrar solicitud de acceso forzado'),
+            {'t': 'selecciona el motivo «Orden judicial»', 'm': 'hl', 'n': 'el escenario: orden judicial'},
+            {'t': 'pasa el o los contratos a «ConAccesoForzado»', 'n': 'el contrato, con CambioEstado (fecha, hora y responsable)'},
+            {'t': 'Pasa a «ConAccesoForzado» cada caja asociada', 'm': R, 'n': '<b>cambio de estado de la caja</b> (la máquina)', 'c': ROJO},
+            _fin()],
+        4: _maquina('30. Registrar solicitud de acceso forzado', 'la transición del escenario'),
+        5: _clases('registrarAccesoForzado()', 'el mismo método en la máquina y en la secuencia'),
+        6: _secuencia(),
+    }, {0: .88, 1: .88, 2: .88}
+
+
+def _p2026():
+    return {
+        5: [{'t': 'el préstamo se considera creado', 'm': V, 'n': 'se solicita → nace <b>Creado</b> (new())', 'c': VERDE},
+            {'t': 'queda al día', 'm': V, 'n': 'evaluación positiva → AlDía', 'c': VERDE},
+            {'t': 'queda rechazado', 'm': V, 'n': 'negativa → Rechazado: la condición da 2 salidas', 'c': VERDE},
+            {'t': 'las cuotas quedan pendientes de acreditación', 'm': 'hl', 'n': '<b>ojo</b>: eso es de la Cuota (otra máquina)', 'c': ROJO},
+            {'t': 'Se debe mantener la situación actual de cada préstamo', 'm': 'hl', 'n': 'historial → va con <b>CambioEstado</b>'}],
+        6: [{'t': 'pasa a con acción judicial', 'm': V, 'n': '→ ConAcciónJudicial', 'c': VERDE},
+            {'t': 'Caso de uso: Registrar pago de cuota de un préstamo', 'm': 'hl', 'n': '③ el escenario de la secuencia'},
+            {'t': 'pago de cuota programada de un préstamo al día', 'm': 'hl', 'n': 'el escenario: cuota programada y préstamo al día'},
+            _opcion('selecciona la opción de pago de una cuota'),
+            {'t': 'obtiene los préstamos activos del cliente logueado', 'n': 'logueado + loop: ¿está activo? (le pregunta a su CambioEstado actual)'},
+            {'t': 'llama al caso de uso Registrar pago de cuota', 'm': R, 'mc': AZUL, 'n': 'CU incluido: un mensaje con nota «include»'},
+            {'t': 'Actualiza el estado del préstamo a finalizado', 'm': R, 'n': '<b>cambio de estado</b> del préstamo: finalizar()', 'c': ROJO},
+            _fin()],
+        8: _maquina('[evaluación positiva]', 'mismo CU, 2 salidas: positiva / negativa') +
+           [{'t': '[no es la última cuota impaga]', 'm': R, 'mc': VERDE, 'n': 'autotransición: paga pero no cambia de estado', 'c': VERDE}],
+        10: _clases('finalizar()', 'el método de la transición del escenario'),
+        11: _secuencia(),
+    }, {5: .88, 6: .88}
+
+
+PARCIALES = {'1p-2020-subtes-de-berlin-resuelto': _p2020, '1p-2023-kits-de-comida-resuelto': _p2023,
+             '1p-2024-draft-nba-resuelto': _p2024, '1p-2025-cajas-de-seguridad-resuelto': _p2025,
+             '1p-2026-creditin-resuelto': _p2026}
+
+
+def anotar_parcial(nombre, ruta, titulo):
+    """anota en el lugar el PDF de un parcial resuelto recién armado por dsi1.py"""
+    plan, escalas = PARCIALES[nombre]()
+    doc = pymupdf.open(stream=open(ruta, 'rb').read(), filetype='pdf')
+    return anotar_pdf(doc, plan, ruta, titulo, escalas=escalas)
 
 
 def main():
-    for nombre, f, tit in (('guia-paso-a-paso', guia_salud_mental, 'Paso a paso del práctico (Consultorio de Salud Mental)'),
-                           ('caso-gestion-de-eventos-resuelto', caso_eventos, 'Gestión de Eventos, resuelto y anotado'),
-                           ('caso-estrella-de-la-muerte-resuelto', caso_estrella, 'La Estrella de la Muerte, resuelto y anotado')):
-        n = armar(f(), os.path.join(SALIDA, nombre + '.pdf'), 'DSI · 1º parcial · ' + tit)
-        print(nombre + '.pdf', n, 'hojas')
+    n = armar(guia_salud_mental(), os.path.join(SALIDA, 'guia-paso-a-paso.pdf'), 'DSI · 1º parcial · Paso a paso del práctico (Consultorio de Salud Mental)')
+    print('guia-paso-a-paso.pdf', n, 'hojas')
+    for nombre, f in (('caso-gestion-de-eventos-resuelto', caso_eventos), ('caso-estrella-de-la-muerte-resuelto', caso_estrella)):
+        print(nombre + '.pdf', f(os.path.join(SALIDA, nombre + '.pdf')), 'hojas')
 
 
 if __name__ == '__main__':
