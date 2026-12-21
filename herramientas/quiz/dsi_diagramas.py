@@ -230,7 +230,8 @@ def maquina(estados, transiciones, W, H, iniciales=(), finales=()):
 def clases(cajas, asociaciones, W, H):
     """cajas: {nombre: dict(x, y, w, est='entity'|'boundary'|'control', at=[...], met=[...])} (x, y = esquina sup. izq.).
     asociaciones: [(desde, hacia, rol_y_multiplicidad, tipo)] con tipo 'nav' (flecha), 'dep' (dependencia punteada),
-    'comp' (rombo lleno en 'desde'), 'agr' (rombo vacío en 'desde'). Opcional 5º elemento: (dx, dy) para mover el rótulo."""
+    'comp' (rombo lleno en 'desde'), 'agr' (rombo vacío en 'desde'), 'gen' (herencia: triángulo vacío en 'hacia', la superclase).
+    Opcional 5º elemento: (dx, dy) para mover el rótulo. Una caja con abst=True es abstracta (nombre en cursiva, «abstract»)."""
     alto = {}
     s = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{H}' viewBox='0 0 {W} {H}' {FUENTE}>"]
     def h(n):
@@ -250,6 +251,8 @@ def clases(cajas, asociaciones, W, H):
         p0 = borde(d, centro(hcia)); p1 = borde(hcia, centro(d))
         if tipo == 'dep':
             lineas.append(_flecha(*p0, *p1, color='#475569', punta='abierta', guiones=True))
+        elif tipo == 'gen':
+            lineas.append(_punta(*p0, *p1, 'triangulo'))
         else:
             lineas.append(_flecha(*p0, *p1, punta='abierta'))
             if tipo in ('comp', 'agr'):
@@ -278,8 +281,8 @@ def clases(cajas, asociaciones, W, H):
         fondo = {'boundary': '#ecfeff', 'control': '#f0fdf4', 'entity': '#fff7ed'}[est]
         borde_c = {'boundary': AZ, 'control': '#15803d', 'entity': NAR}[est]
         s.append(f"<rect x='{x}' y='{y}' width='{w}' height='{hh}' fill='{fondo}' stroke='{borde_c}' stroke-width='1.2'/>")
-        s.append(_t(x + w / 2, y + 11, f'«{est}»', 7.8, 'middle', color='#475569'))
-        s.append(_t(x + w / 2, y + 24, n, 10, 'middle', 'bold'))
+        s.append(_t(x + w / 2, y + 11, '«abstract»' if c.get('abst') else f'«{est}»', 7.8, 'middle', color='#475569'))
+        s.append(_t(x + w / 2, y + 24, n, 10, 'middle', 'bold', it=bool(c.get('abst'))))
         yy = y + 30
         s.append(f"<line x1='{x}' y1='{yy}' x2='{x + w}' y2='{yy}' stroke='{borde_c}'/>")
         yy += 11

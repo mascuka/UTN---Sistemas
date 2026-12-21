@@ -52,14 +52,14 @@ def hoja_diagrama(titulo, svg, nota=''):
 _largas = [0]
 
 
-def hoja_larga(titulo, svg, nota=''):
-    """el diagrama de secuencia entero en una sola hoja: ancho de A4 apaisada y tan alta como haga falta (no se corta)"""
+def hoja_larga(titulo, svg, nota='', ancho=297):
+    """el diagrama entero en una sola hoja: ancho de A4 apaisada (o el que se pida, en mm) y tan alta como haga falta (no se corta)"""
     import re
     W = float(re.search(r"width='([\d.]+)'", svg).group(1)); H = float(re.search(r"height='([\d.]+)'", svg).group(1))
-    alto = 10 + 14 + (14 if nota else 0) + H * 277 / W + 22
+    alto = 10 + 14 + (14 if nota else 0) + H * (ancho - 20) / W + 22
     _largas[0] += 1
     n = _largas[0]
-    return (f'<style>@page larga{n} {{ size: 297mm {max(210, alto):.0f}mm; margin: 10mm 10mm 14mm; }}</style>'
+    return (f'<style>@page larga{n} {{ size: {ancho}mm {max(210, alto):.0f}mm; margin: 10mm 10mm 14mm; }}</style>'
             f'<section class="larga" style="page: larga{n}"><h2>{titulo}</h2>{nota}<div class="svg">{svg}</div></section>')
 
 
