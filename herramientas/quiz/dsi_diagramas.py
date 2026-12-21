@@ -228,9 +228,11 @@ def maquina(estados, transiciones, W, H, iniciales=(), finales=()):
 
 
 def clases(cajas, asociaciones, W, H):
-    """cajas: {nombre: dict(x, y, w, est='entity'|'boundary'|'control', at=[...], met=[...])} (x, y = esquina sup. izq.).
+    """cajas: {nombre: dict(x, y, w, est='entity'|'boundary'|'control'|'interface'|'clase', at=[...], met=[...])} (x, y = esquina sup. izq.;
+    'clase' es una clase común, sin estereotipo).
     asociaciones: [(desde, hacia, rol_y_multiplicidad, tipo)] con tipo 'nav' (flecha), 'dep' (dependencia punteada),
-    'comp' (rombo lleno en 'desde'), 'agr' (rombo vacío en 'desde'), 'gen' (herencia: triángulo vacío en 'hacia', la superclase).
+    'comp' (rombo lleno en 'desde'), 'agr' (rombo vacío en 'desde'), 'gen' (herencia: triángulo vacío en 'hacia', la superclase),
+    'real' (realización: punteada con triángulo vacío en 'hacia', la interfaz).
     Opcional 5º elemento: (dx, dy) para mover el rótulo. Una caja con abst=True es abstracta (nombre en cursiva, «abstract»)."""
     alto = {}
     s = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{H}' viewBox='0 0 {W} {H}' {FUENTE}>"]
@@ -253,6 +255,8 @@ def clases(cajas, asociaciones, W, H):
             lineas.append(_flecha(*p0, *p1, color='#475569', punta='abierta', guiones=True))
         elif tipo == 'gen':
             lineas.append(_punta(*p0, *p1, 'triangulo'))
+        elif tipo == 'real':                                   # realización de una interfaz: punteada con triángulo vacío
+            lineas.append(_punta(*p0, *p1, 'triangulo', guiones=True))
         else:
             lineas.append(_flecha(*p0, *p1, punta='abierta'))
             if tipo in ('comp', 'agr'):
@@ -278,10 +282,10 @@ def clases(cajas, asociaciones, W, H):
     for n, c in cajas.items():
         x, y, w = c['x'], c['y'], c['w']; hh = h(n)
         est = c.get('est', 'entity')
-        fondo = {'boundary': '#ecfeff', 'control': '#f0fdf4', 'entity': '#fff7ed'}[est]
-        borde_c = {'boundary': AZ, 'control': '#15803d', 'entity': NAR}[est]
+        fondo = {'boundary': '#ecfeff', 'control': '#f0fdf4', 'entity': '#fff7ed', 'interface': '#f5f3ff', 'clase': '#f8fafc'}[est]
+        borde_c = {'boundary': AZ, 'control': '#15803d', 'entity': NAR, 'interface': '#6d28d9', 'clase': '#475569'}[est]
         s.append(f"<rect x='{x}' y='{y}' width='{w}' height='{hh}' fill='{fondo}' stroke='{borde_c}' stroke-width='1.2'/>")
-        s.append(_t(x + w / 2, y + 11, '«abstract»' if c.get('abst') else f'«{est}»', 7.8, 'middle', color='#475569'))
+        s.append(_t(x + w / 2, y + 11, '«abstract»' if c.get('abst') else ('' if est == 'clase' else f'«{est}»'), 7.8, 'middle', color='#475569'))
         s.append(_t(x + w / 2, y + 24, n, 10, 'middle', 'bold', it=bool(c.get('abst'))))
         yy = y + 30
         s.append(f"<line x1='{x}' y1='{yy}' x2='{x + w}' y2='{yy}' stroke='{borde_c}'/>")
@@ -311,13 +315,14 @@ def _lineas(x, y, texto, tam, ancla='middle', peso='normal', color=TX):
     return ''.join(_t(x, y0 + i * lh, l, tam, ancla, peso, color) for i, l in enumerate(ls))
 
 
-def _punta(x1, y1, x2, y2, tipo, color=TX):
-    """Línea de (x1, y1) a (x2, y2) con punta 'abierta', 'triangulo' (generalización) o ninguna."""
+def _punta(x1, y1, x2, y2, tipo, color=TX, guiones=False):
+    """Línea de (x1, y1) a (x2, y2) con punta 'abierta', 'triangulo' (generalización; con guiones=True, realización) o ninguna."""
     ang = _m.atan2(y2 - y1, x2 - x1); c, s_ = _m.cos(ang), _m.sin(ang)
     if tipo == 'triangulo':
         L, A = 12, 7
         bx, by = x2 - L * c, y2 - L * s_
-        return (f"<line x1='{x1:.1f}' y1='{y1:.1f}' x2='{bx:.1f}' y2='{by:.1f}' stroke='{color}' stroke-width='1.1'/>"
+        g = " stroke-dasharray='5,3'" if guiones else ''
+        return (f"<line x1='{x1:.1f}' y1='{y1:.1f}' x2='{bx:.1f}' y2='{by:.1f}' stroke='{color}' stroke-width='1.1'{g}/>"
                 f"<polygon points='{x2:.1f},{y2:.1f} {bx - A * s_:.1f},{by + A * c:.1f} {bx + A * s_:.1f},{by - A * c:.1f}' fill='white' stroke='{color}' stroke-width='1.1'/>")
     return _flecha(x1, y1, x2, y2, color=color, ancho=1.1, punta=tipo)
 

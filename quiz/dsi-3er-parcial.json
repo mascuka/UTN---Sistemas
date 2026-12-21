@@ -1,0 +1,1448 @@
+{
+ "titulo": "DSI · 3º parcial",
+ "descripcion": "Teoría del 3º parcial (principios, patrones y persistencia) en opción múltiple: una o varias correctas; si marcás una incorrecta, la pregunta vale 0.",
+ "secciones": [
+  {
+   "titulo": "Diseño y principios",
+   "descripcion": "Qué es el diseño y qué se diseña, SOLID, acoplamiento y cohesión, Demeter, programar hacia la interfaz, herencia, composición y delegación",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Qué es el diseño en el desarrollo de software?",
+     "op": [
+      [
+       "Describir el problema en el lenguaje del usuario, sin pensar en la tecnología.",
+       false
+      ],
+      [
+       "Escribir el código y probarlo.",
+       false
+      ],
+      [
+       "El proceso iterativo en el que se aplican técnicas y principios para definir el sistema con el detalle suficiente para construirlo, teniendo en cuenta las restricciones.",
+       true
+      ],
+      [
+       "Elegir el lenguaje de programación.",
+       false
+      ]
+     ],
+     "ex": "El análisis dice <i>qué</i> hace el sistema; el diseño, <i>cómo</i>: pasa del modelo conceptual a un plano de la implementación, más formal y específico de una tecnología.",
+     "fuente": "3º parcial 2023 (turno mañana, tema 2)"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué se diseña en un proyecto de un sistema de información?",
+     "op": [
+      [
+       "La arquitectura (componentes, distribución, tecnologías).",
+       true
+      ],
+      [
+       "Los datos (las estructuras persistentes).",
+       true
+      ],
+      [
+       "Los procesos o componentes (clases, métodos, algoritmos).",
+       true
+      ],
+      [
+       "La interfaz y la experiencia de usuario (pantallas, entradas y salidas).",
+       true
+      ],
+      [
+       "El plan de negocios de la empresa.",
+       false
+      ]
+     ],
+     "ex": "Se diseñan arquitectura, datos, procesos (componentes), interfaz o experiencia de usuario y los procedimientos manuales. El negocio no se diseña: es el contexto.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué diferencia hay entre diseñar la arquitectura y hacer el diseño detallado?",
+     "op": [
+      [
+       "El diseño detallado se hace antes que la arquitectura.",
+       false
+      ],
+      [
+       "La arquitectura solo existe en sistemas distribuidos.",
+       false
+      ],
+      [
+       "Son lo mismo con distinto nombre.",
+       false
+      ],
+      [
+       "La arquitectura decide la estructura global (componentes, cómo se comunican, distribución, tecnologías) y el detallado define clases, signaturas y algoritmos dentro de cada componente.",
+       true
+      ]
+     ],
+     "ex": "La arquitectura son las decisiones tempranas y caras de cambiar (las toma el arquitecto); el detallado trabaja adentro de cada componente, respetando esas decisiones.",
+     "fuente": "3º parcial 2023 (turno mañana, tema 2)"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué enunciados de SOLID son correctos?",
+     "op": [
+      [
+       "SRP: una clase debería tener una sola razón para cambiar.",
+       true
+      ],
+      [
+       "OCP: abierta a la extensión, cerrada a la modificación.",
+       true
+      ],
+      [
+       "LSP: una subclase puede cambiar el contrato del padre si lo documenta.",
+       false
+      ],
+      [
+       "ISP: ningún cliente debería depender de métodos que no usa.",
+       true
+      ],
+      [
+       "DIP: los módulos de alto nivel dependen de los de bajo nivel.",
+       false
+      ]
+     ],
+     "ex": "Liskov pide que la subclase se pueda usar donde va el padre sin romper nada (no puede cambiar el contrato). DIP dice lo contrario a la última: los dos dependen de abstracciones.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué dice la ley de Demeter (principio del menor conocimiento)?",
+     "op": [
+      [
+       "Que un método solo le hable a sus «amigos inmediatos»: el propio objeto, sus parámetros, los objetos que crea y sus atributos; no a los objetos que le devuelven otros.",
+       true
+      ],
+      [
+       "Que toda clase herede de una clase abstracta.",
+       false
+      ],
+      [
+       "Que una clase no tenga más de siete métodos.",
+       false
+      ],
+      [
+       "Que no se repita código.",
+       false
+      ]
+     ],
+     "ex": "Evita cadenas como <i>a.getB().getC().hacer()</i>: cada objeto conoce poco de la estructura de los demás y baja el acoplamiento.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 1)"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué propone «Tell, don't ask» (pedir, no preguntar)?",
+     "op": [
+      [
+       "Preguntar siempre antes de modificar un objeto.",
+       false
+      ],
+      [
+       "Pedirle al objeto que haga la tarea con sus datos, en vez de pedirle los datos y decidir afuera.",
+       true
+      ],
+      [
+       "Que los objetos no tengan métodos get.",
+       false
+      ],
+      [
+       "Que el gestor haga todo el trabajo.",
+       false
+      ]
+     ],
+     "ex": "La lógica queda junto a los datos que usa (alta cohesión) y el que pide no depende de la estructura interna del otro.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué principios ayudan a bajar el acoplamiento?",
+     "op": [
+      [
+       "Inversión de dependencias (depender de abstracciones).",
+       true
+      ],
+      [
+       "Ley de Demeter.",
+       true
+      ],
+      [
+       "Programar hacia la interfaz, no hacia la implementación.",
+       true
+      ],
+      [
+       "Principio de Hollywood («no nos llames, nosotros te llamamos»).",
+       true
+      ],
+      [
+       "Heredar siempre que dos clases se parezcan.",
+       false
+      ]
+     ],
+     "ex": "Todos hacen que un módulo conozca menos de los otros. La herencia, en cambio, es el acoplamiento más fuerte: por eso se favorece la composición.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 1)"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué principios están ligados a la cohesión?",
+     "op": [
+      [
+       "Responsabilidad única (SRP).",
+       true
+      ],
+      [
+       "Separación de intereses.",
+       true
+      ],
+      [
+       "Tell, don't ask.",
+       true
+      ],
+      [
+       "Ley de Demeter.",
+       false
+      ],
+      [
+       "Inversión de dependencias.",
+       false
+      ]
+     ],
+     "ex": "Cohesión es cuánto tienen que ver entre sí las responsabilidades de un módulo: SRP, separación de intereses y Tell, don't ask la suben. Demeter e inversión de dependencias apuntan al acoplamiento.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 2)"
+    },
+    {
+     "tipo": "una",
+     "en": "<i>PlazoFijo</i> hereda de <i>CuentaBancaria</i> y redefine <i>retirar()</i> para que lance una excepción. ¿Qué principio rompe?",
+     "op": [
+      [
+       "Segregación de interfaces.",
+       false
+      ],
+      [
+       "Sustitución de Liskov.",
+       true
+      ],
+      [
+       "Ley de Demeter.",
+       false
+      ],
+      [
+       "No te repitas (DRY).",
+       false
+      ]
+     ],
+     "ex": "Quien usa una CuentaBancaria espera poder retirar: la subclase no es sustituible por el padre porque cambia el contrato.",
+     "fuente": "3º parcial 2025 (tema 3)"
+    },
+    {
+     "tipo": "una",
+     "en": "Un sistema define <i>IPersistible</i>, <i>IReadable</i>, <i>IWritable</i> e <i>ITransactional</i>, y cada clase implementa solo las que necesita. ¿Qué principio aplica?",
+     "op": [
+      [
+       "Sustitución de Liskov.",
+       false
+      ],
+      [
+       "Ninguno: conviene una sola interfaz.",
+       false
+      ],
+      [
+       "Responsabilidad única aplicada a la base de datos.",
+       false
+      ],
+      [
+       "Segregación de interfaces (ISP).",
+       true
+      ]
+     ],
+     "ex": "Interfaces chicas y cohesivas: nadie implementa métodos que no usa ni depende de ellos.",
+     "fuente": "3º parcial 2025 (tema 2)"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué significa «programar hacia la interfaz, no hacia la implementación»?",
+     "op": [
+      [
+       "Que no se usen clases abstractas.",
+       false
+      ],
+      [
+       "Que variables, parámetros y atributos se declaren con un tipo abstracto (interfaz o clase abstracta) y el código dependa de esa abstracción, no de una clase concreta.",
+       true
+      ],
+      [
+       "Que primero se diseñen las pantallas.",
+       false
+      ],
+      [
+       "Que toda clase tenga una interfaz con los mismos métodos.",
+       false
+      ]
+     ],
+     "ex": "Así se puede cambiar la clase concreta sin tocar al que la usa. Se ve en Strategy, State, Observer, Iterator y Adapter: el cliente conoce solo la interfaz.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 1)"
+    },
+    {
+     "tipo": "varias",
+     "en": "Herencia y composición como mecanismos de reutilización:",
+     "op": [
+      [
+       "La herencia es reutilización de caja blanca: la subclase ve el interior del padre.",
+       true
+      ],
+      [
+       "La composición es de caja negra y la pieza se puede cambiar en tiempo de ejecución.",
+       true
+      ],
+      [
+       "La herencia se define en tiempo de ejecución.",
+       false
+      ],
+      [
+       "Un cambio en la superclase puede romper a todas las subclases.",
+       true
+      ]
+     ],
+     "ex": "La herencia se fija al compilar y acopla fuerte; la composición (con delegación) depende solo de la interfaz del otro objeto. De ahí «favorecer la composición sobre la herencia».",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es la delegación?",
+     "op": [
+      [
+       "Que el gestor le pida datos a cada entidad.",
+       false
+      ],
+      [
+       "Que un objeto que recibe un pedido se lo pase a otro objeto que lo resuelve, en lugar de hacerlo él o de heredar ese comportamiento.",
+       true
+      ],
+      [
+       "Que dos objetos se manden mensajes cualquiera.",
+       false
+      ],
+      [
+       "Que una clase herede los métodos del padre.",
+       false
+      ]
+     ],
+     "ex": "Es la forma de lograr con composición lo que se lograría con herencia: el contexto de State le delega al estado actual; el de Strategy, a la estrategia. La colaboración es más general: cualquier pedido entre objetos, sin traspasar la responsabilidad.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 2)"
+    },
+    {
+     "tipo": "una",
+     "en": "Las clases solo comparten un contrato (los mismos métodos), pero no estado ni código. ¿Qué relación conviene?",
+     "op": [
+      [
+       "Generalización con una superclase concreta.",
+       false
+      ],
+      [
+       "Agregación.",
+       false
+      ],
+      [
+       "Realización de una interfaz.",
+       true
+      ],
+      [
+       "Una dependencia.",
+       false
+      ]
+     ],
+     "ex": "Si no hay nada en común para heredar, la interfaz alcanza y deja libre la herencia.",
+     "fuente": "3º parcial 2025 (tema 3)"
+    },
+    {
+     "tipo": "una",
+     "en": "Las clases son «tipos de» algo y comparten atributos y comportamiento. ¿Qué relación conviene?",
+     "op": [
+      [
+       "Generalización (una superclase, en general abstracta).",
+       true
+      ],
+      [
+       "Realización de una interfaz vacía.",
+       false
+      ],
+      [
+       "Composición.",
+       false
+      ],
+      [
+       "Asociación con multiplicidad 0..*.",
+       false
+      ]
+     ],
+     "ex": "Es una relación es-un con código común: va en la superclase y cada subclase redefine lo propio.",
+     "fuente": "3º parcial 2025 (tema 2)"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué distingue a la composición de la agregación?",
+     "op": [
+      [
+       "En la composición la parte no existe sin el todo (el todo maneja su ciclo de vida); en la agregación la parte puede existir sola o estar en varios todos.",
+       true
+      ],
+      [
+       "En UML se dibujan igual.",
+       false
+      ],
+      [
+       "La composición es una forma de herencia.",
+       false
+      ],
+      [
+       "La agregación es más fuerte que la composición.",
+       false
+      ]
+     ],
+     "ex": "Composición: rombo lleno (factura y sus renglones). Agregación: rombo vacío (equipo y jugadores).",
+     "fuente": "Parcial del programa anterior"
+    }
+   ]
+  },
+  {
+   "titulo": "Patrones de diseño (Gamma)",
+   "descripcion": "Qué es un patrón, sus elementos, la clasificación y a qué ayudan",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Qué es un patrón de diseño?",
+     "op": [
+      [
+       "Un estilo arquitectónico como capas o microservicios.",
+       false
+      ],
+      [
+       "Un algoritmo listo para copiar y pegar.",
+       false
+      ],
+      [
+       "Una librería de clases.",
+       false
+      ],
+      [
+       "La descripción de un problema que se repite y del núcleo de su solución, para poder usarla muchas veces.",
+       true
+      ]
+     ],
+     "ex": "Un patrón se adapta a cada caso: no es código. Los estilos arquitectónicos trabajan a nivel de todo el sistema; los patrones de diseño refinan un subsistema o componente.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles son los elementos esenciales de un patrón?",
+     "op": [
+      [
+       "El nombre.",
+       true
+      ],
+      [
+       "El problema (cuándo se aplica).",
+       true
+      ],
+      [
+       "La solución (elementos, relaciones, responsabilidades).",
+       true
+      ],
+      [
+       "Las consecuencias.",
+       true
+      ],
+      [
+       "El lenguaje de programación.",
+       false
+      ]
+     ],
+     "ex": "Nombre, problema, solución y consecuencias. La plantilla completa agrega propósito, motivación, aplicabilidad, estructura, participantes, colaboraciones e implementación.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo clasifica Gamma a los patrones según su propósito?",
+     "op": [
+      [
+       "De capas, de microservicios y de eventos.",
+       false
+      ],
+      [
+       "Simples, compuestos y abstractos.",
+       false
+      ],
+      [
+       "De análisis, de diseño y de implementación.",
+       false
+      ],
+      [
+       "De creación, de estructura y de comportamiento.",
+       true
+      ]
+     ],
+     "ex": "Y según su ámbito: de clase (con herencia, en compilación) o de objeto (con composición, en ejecución).",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué clasificaciones son correctas?",
+     "op": [
+      [
+       "State, Strategy, Observer, Iterator y Template Method son de comportamiento.",
+       true
+      ],
+      [
+       "Adapter, Composite y Facade son estructurales.",
+       true
+      ],
+      [
+       "Singleton es estructural.",
+       false
+      ],
+      [
+       "Builder, Factory Method y Abstract Factory son de creación.",
+       true
+      ]
+     ],
+     "ex": "Singleton es de creación: asegura una única instancia.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "Según Gamma, los patrones ayudan a «encontrar objetos». ¿Qué quiere decir?",
+     "op": [
+      [
+       "Que reemplazan al modelo de dominio.",
+       false
+      ],
+      [
+       "Que buscan objetos en la base de datos.",
+       false
+      ],
+      [
+       "Que encuentran errores en el código.",
+       false
+      ],
+      [
+       "Que ayudan a identificar abstracciones que no están en el dominio, como un estado, una estrategia o un iterador, y que hacen flexible el diseño.",
+       true
+      ]
+     ],
+     "ex": "Modelar solo el mundo real no alcanza: muchas clases del diseño (el estado de State, la estrategia de Strategy) aparecen al aplicar un patrón.",
+     "fuente": "3º parcial 2023 (turno mañana, tema 1)"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué significa «diseñar para el cambio»?",
+     "op": [
+      [
+       "Que el usuario pueda cambiar los colores.",
+       false
+      ],
+      [
+       "Hacer el diseño después de programar.",
+       false
+      ],
+      [
+       "Anticiparse a nuevos requisitos para que el sistema evolucione sin rediseños grandes, evitando las causas de rediseño (crear objetos con su clase concreta, dependencias de plataforma, acoplamiento fuerte, extender solo con herencia…).",
+       true
+      ],
+      [
+       "Cambiar el diseño en cada iteración.",
+       false
+      ]
+     ],
+     "ex": "Cada patrón deja variar algo sin tocar lo demás: State el comportamiento por estado, Strategy el algoritmo, Observer quién se entera, Adapter el servicio externo.",
+     "fuente": "3º parcial 2023 (turno mañana, tema 1)"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿En qué patrones la delegación es central?",
+     "op": [
+      [
+       "State: el contexto le delega al estado actual.",
+       true
+      ],
+      [
+       "Strategy: el contexto le delega el algoritmo a la estrategia.",
+       true
+      ],
+      [
+       "Adapter de objetos: el adaptador le delega al adaptado.",
+       true
+      ],
+      [
+       "Singleton: delega en la única instancia.",
+       false
+      ]
+     ],
+     "ex": "Singleton no delega: solo controla que haya una instancia. Iterator también usa delegación (el agregado le pasa el recorrido al iterador).",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué distingue a un patrón de ámbito de clase de uno de objeto?",
+     "op": [
+      [
+       "No hay diferencia.",
+       false
+      ],
+      [
+       "El de clase resuelve con herencia, fijado al compilar (Template Method, Adapter de clases); el de objeto, con composición, y se puede cambiar en ejecución.",
+       true
+      ],
+      [
+       "Los de objeto no usan interfaces.",
+       false
+      ],
+      [
+       "Los de clase solo tienen una clase.",
+       false
+      ]
+     ],
+     "ex": "La mayoría son de objeto, en línea con «favorecer la composición sobre la herencia».",
+     "fuente": "Preguntero de la cátedra"
+    }
+   ]
+  },
+  {
+   "titulo": "Los patrones que se toman",
+   "descripcion": "State, Strategy, Observer, Adapter e Iterator (y Template Method), y cuál elegir en cada situación",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Desde noviembre de 2025, ¿qué patrones toma la cátedra?",
+     "op": [
+      [
+       "State, Strategy, Observer, Adapter e Iterator.",
+       true
+      ],
+      [
+       "Singleton, Builder y Factory Method.",
+       false
+      ],
+      [
+       "Los 23 de Gamma.",
+       false
+      ],
+      [
+       "Solo State y Strategy.",
+       false
+      ]
+     ],
+     "ex": "Lo dice la filmina «Patrones que se pueden evaluar desde noviembre de 2025». Template Method, Singleton y los demás pueden aparecer en el teórico de años anteriores.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el propósito de State?",
+     "op": [
+      [
+       "Notificar a otros objetos cuando cambia el estado.",
+       false
+      ],
+      [
+       "Guardar el estado de un objeto para restaurarlo después.",
+       false
+      ],
+      [
+       "Recorrer los estados de una máquina.",
+       false
+      ],
+      [
+       "Que un objeto cambie su comportamiento cuando cambia su estado interno, como si cambiara de clase.",
+       true
+      ]
+     ],
+     "ex": "Cada estado es una clase con el comportamiento que corresponde; el contexto le delega a su estado actual. Guardar y restaurar es Memento; notificar, Observer.",
+     "fuente": "3º parcial 27/10/2025 (3K5A, tema 1)"
+    },
+    {
+     "tipo": "varias",
+     "en": "En State, ¿qué es correcto?",
+     "op": [
+      [
+       "El contexto guarda una referencia a su estado actual y le delega.",
+       true
+      ],
+      [
+       "Hay un Estado abstracto (o interfaz) con un método por cada evento de la máquina de estados.",
+       true
+      ],
+      [
+       "Cada estado concreto redefine solo lo que le corresponde y crea el estado siguiente.",
+       true
+      ],
+      [
+       "El contexto conserva un switch con todos los estados.",
+       false
+      ]
+     ],
+     "ex": "El patrón elimina justamente los condicionales por estado del contexto: el comportamiento queda repartido en los estados (encapsulado).",
+     "fuente": "3º parcial 27/10/2025 (3K5A, tema 1)"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué se diferencian State y Strategy?",
+     "op": [
+      [
+       "Son el mismo patrón.",
+       false
+      ],
+      [
+       "Strategy no usa interfaces.",
+       false
+      ],
+      [
+       "Los dos delegan en un objeto intercambiable, pero en State los mismos estados deciden el cambio según la situación y en Strategy la estrategia la elige el cliente (o el gestor).",
+       true
+      ],
+      [
+       "State es de creación y Strategy de comportamiento.",
+       false
+      ]
+     ],
+     "ex": "La estructura es casi igual; cambia la intención: State modela el ciclo de vida de un objeto, Strategy una familia de algoritmos.",
+     "fuente": "Parcial del programa anterior"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué principios aplica Observer?",
+     "op": [
+      [
+       "Abierto/cerrado: un interesado nuevo no modifica al sujeto.",
+       true
+      ],
+      [
+       "Inversión de dependencias: el sujeto conoce solo la interfaz del observador.",
+       true
+      ],
+      [
+       "Responsabilidad única: el sujeto hace lo suyo y avisa; cada observador sabe qué hacer.",
+       true
+      ],
+      [
+       "Viola Liskov porque los observadores son distintos.",
+       false
+      ]
+     ],
+     "ex": "El acoplamiento es abstracto: el sujeto no sabe quiénes son sus observadores, solo que entienden <i>actualizar()</i>.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 2)"
+    },
+    {
+     "tipo": "una",
+     "en": "Observer: ¿qué diferencia hay entre push y pull?",
+     "op": [
+      [
+       "En push el sujeto manda los datos en <i>actualizar(datos)</i>; en pull solo avisa y el observador le pide al sujeto lo que necesita.",
+       true
+      ],
+      [
+       "En pull no hay suscripción.",
+       false
+      ],
+      [
+       "Push usa herencia y pull composición.",
+       false
+      ],
+      [
+       "Push es sincrónico y pull asincrónico.",
+       false
+      ]
+     ],
+     "ex": "En los prácticos de la cátedra se usa casi siempre push: el gestor pasa en <i>actualizar()</i> los datos del mensaje.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En un práctico de Observer, ¿quién suele ser el sujeto concreto?",
+     "op": [
+      [
+       "La base de datos.",
+       false
+      ],
+      [
+       "El gestor del caso de uso, que implementa la interfaz del sujeto (suscribir, quitar, notificar); los observadores son las interfaces de mail, SMS, WhatsApp o pantallas.",
+       true
+      ],
+      [
+       "La entidad más importante del dominio.",
+       false
+      ],
+      [
+       "El actor principal.",
+       false
+      ]
+     ],
+     "ex": "Así lo resuelve la cátedra (Frigorífico, Publicidad Multipunto). A veces el sujeto puede ser la entidad que cambia (la nota de Publicidad Multipunto lo menciona).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el propósito de Adapter?",
+     "op": [
+      [
+       "Agregarle responsabilidades a un objeto.",
+       false
+      ],
+      [
+       "Ofrecer una interfaz única a un subsistema.",
+       false
+      ],
+      [
+       "Crear objetos sin decir su clase.",
+       false
+      ],
+      [
+       "Convertir la interfaz de una clase en la que espera el cliente, para que trabajen juntas clases con interfaces incompatibles.",
+       true
+      ]
+     ],
+     "ex": "Agregar responsabilidades es Decorator y la interfaz única es Facade.",
+     "fuente": "3º parcial 07/11/2026 (tema B)"
+    },
+    {
+     "tipo": "varias",
+     "en": "Adapter en el práctico (varios servicios externos con distinto formato):",
+     "op": [
+      [
+       "Una interfaz de adaptador con la misma firma para todos.",
+       true
+      ],
+      [
+       "Un adaptador concreto por cada servicio externo.",
+       true
+      ],
+      [
+       "El adaptador transforma la respuesta (JSON o XML, fechas, orden) a lo que necesita el gestor.",
+       true
+      ],
+      [
+       "El gestor llama directo a cada servicio externo.",
+       false
+      ]
+     ],
+     "ex": "El gestor conoce solo la interfaz; si mañana hay otro servicio, se agrega otro adaptador sin tocarlo.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el propósito de Iterator?",
+     "op": [
+      [
+       "Acceder en orden a los elementos de un agregado sin exponer cómo están guardados.",
+       true
+      ],
+      [
+       "Repetir un algoritmo varias veces.",
+       false
+      ],
+      [
+       "Crear colecciones.",
+       false
+      ],
+      [
+       "Ordenar una colección.",
+       false
+      ]
+     ],
+     "ex": "Cada iterador guarda su posición, así que puede haber varios recorridos a la vez y distintas formas de recorrer.",
+     "fuente": "3º parcial 2025 (tema 1)"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué métodos tiene el iterador en la forma de la cátedra?",
+     "op": [
+      [
+       "primero()",
+       true
+      ],
+      [
+       "siguiente()",
+       true
+      ],
+      [
+       "haTerminado()",
+       true
+      ],
+      [
+       "actual()",
+       true
+      ],
+      [
+       "ordenar()",
+       false
+      ]
+     ],
+     "ex": "El agregado tiene <i>crearIterador(elementos)</i>; el loop es <i>primero()</i> y, mientras no <i>haTerminado()</i>, <i>actual()</i> … <i>siguiente()</i>.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el propósito de Strategy?",
+     "op": [
+      [
+       "Definir una familia de algoritmos, encapsular cada uno y hacerlos intercambiables, para que varíen sin cambiar a quien los usa.",
+       true
+      ],
+      [
+       "Dar una interfaz común a servicios externos.",
+       false
+      ],
+      [
+       "Elegir el estado siguiente de un objeto.",
+       false
+      ],
+      [
+       "Definir el esqueleto de un algoritmo en una superclase.",
+       false
+      ]
+     ],
+     "ex": "El esqueleto en una superclase es Template Method (herencia); Strategy lo resuelve con composición.",
+     "fuente": "Parcial del programa anterior"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué hace Template Method?",
+     "op": [
+      [
+       "Define el esqueleto de un algoritmo en una superclase y deja que las subclases redefinan algunos pasos sin cambiar la estructura.",
+       true
+      ],
+      [
+       "Hace intercambiables los algoritmos en ejecución.",
+       false
+      ],
+      [
+       "Crea objetos a partir de una plantilla.",
+       false
+      ],
+      [
+       "Copia un objeto.",
+       false
+      ]
+     ],
+     "ex": "La superclase llama a los pasos de las subclases («no nos llames, nosotros te llamamos»): reutiliza el algoritmo común (DRY) y se extiende con subclases (OCP).",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 1)"
+    },
+    {
+     "tipo": "una",
+     "en": "Un sensor debe avisar cada lectura a una pantalla, a las alarmas y a una app, y el año que viene se suma otro interesado sin tocar la clase Sensor. ¿Qué patrón conviene?",
+     "op": [
+      [
+       "Adapter.",
+       false
+      ],
+      [
+       "State.",
+       false
+      ],
+      [
+       "Iterator.",
+       false
+      ],
+      [
+       "Observer.",
+       true
+      ]
+     ],
+     "ex": "Uno a muchos con interesados que cambian: el sensor es el sujeto y cada interesado se suscribe.",
+     "fuente": "3º parcial 07/11/2026 (tema A)"
+    },
+    {
+     "tipo": "una",
+     "en": "Facturación usa <i>pagar(monto)</i> y la nueva pasarela, cerrada, expone <i>realizarTransaccion(centavos, moneda)</i>. ¿Qué patrón conviene?",
+     "op": [
+      [
+       "Adapter.",
+       true
+      ],
+      [
+       "Strategy.",
+       false
+      ],
+      [
+       "Template Method.",
+       false
+      ],
+      [
+       "Observer.",
+       false
+      ]
+     ],
+     "ex": "Hay que conectar dos interfaces incompatibles sin tocar ninguna.",
+     "fuente": "3º parcial 07/11/2026 (tema B)"
+    },
+    {
+     "tipo": "una",
+     "en": "Un reporte se exporta a PDF, Excel o CSV según lo que elija el usuario, y mañana habrá JSON. ¿Qué patrón conviene?",
+     "op": [
+      [
+       "Iterator.",
+       false
+      ],
+      [
+       "Strategy.",
+       true
+      ],
+      [
+       "State.",
+       false
+      ],
+      [
+       "Observer.",
+       false
+      ]
+     ],
+     "ex": "Una familia de algoritmos intercambiables que elige el cliente.",
+     "fuente": "3º parcial 07/11/2026 (tema B)"
+    },
+    {
+     "tipo": "una",
+     "en": "Una red social guardada como grafo se recorre de tres formas, a veces dos a la vez, sin que el cliente conozca el grafo. ¿Qué patrón conviene?",
+     "op": [
+      [
+       "State.",
+       false
+      ],
+      [
+       "Iterator.",
+       true
+      ],
+      [
+       "Observer.",
+       false
+      ],
+      [
+       "Adapter.",
+       false
+      ]
+     ],
+     "ex": "Cada recorrido es un iterador y cada uno guarda su posición.",
+     "fuente": "3º parcial 07/11/2026 (tema C)"
+    },
+    {
+     "tipo": "una",
+     "en": "Una caja de seguridad se comporta distinto según esté Disponible, AsignadaAContrato, Bloqueada o ConAccesoForzado. ¿Qué patrón conviene?",
+     "op": [
+      [
+       "Adapter.",
+       false
+      ],
+      [
+       "Iterator.",
+       false
+      ],
+      [
+       "Strategy.",
+       false
+      ],
+      [
+       "State.",
+       true
+      ]
+     ],
+     "ex": "El comportamiento depende del estado y el estado cambia solo, según la máquina de estados.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Diseño de persistencia",
+   "descripcion": "Impedancia, mapeo a tablas, identidad de objetos, Super Objeto Persistente y esquema de persistencia, framework",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿En qué consiste el problema de la impedancia?",
+     "op": [
+      [
+       "En la diferencia entre el modelo de objetos (identidad, herencia, asociaciones, tipos complejos) y el relacional (tablas, tipos primitivos, claves), que obliga a traducir de uno al otro.",
+       true
+      ],
+      [
+       "En que la base de datos es lenta.",
+       false
+      ],
+      [
+       "En que los objetos no tienen atributos.",
+       false
+      ],
+      [
+       "En que SQL no tiene transacciones.",
+       false
+      ]
+     ],
+     "ex": "Se resuelve con un mapeo objeto-relacional: tablas por clase, OID como clave y claves foráneas o tablas intermedias para las asociaciones.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 1)"
+    },
+    {
+     "tipo": "varias",
+     "en": "Al mapear clases a una base relacional:",
+     "op": [
+      [
+       "Cada clase persistente tiene su tabla.",
+       true
+      ],
+      [
+       "Cada atributo primitivo es una columna.",
+       true
+      ],
+      [
+       "La clave primaria es el identificador del objeto (OID).",
+       true
+      ],
+      [
+       "Cada instancia es una fila.",
+       true
+      ],
+      [
+       "Las asociaciones se guardan como listas dentro de una columna.",
+       false
+      ]
+     ],
+     "ex": "Las asociaciones se pasan a claves foráneas (1 a 1, 1 a muchos) o a una tabla intermedia (muchos a muchos).",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se mapea una asociación uno a muchos?",
+     "op": [
+      [
+       "Con una clave foránea en la tabla del lado «uno».",
+       false
+      ],
+      [
+       "Repitiendo las columnas.",
+       false
+      ],
+      [
+       "Con una clave foránea en la tabla del lado «muchos».",
+       true
+      ],
+      [
+       "Con una tabla por cada objeto.",
+       false
+      ]
+     ],
+     "ex": "Cada fila del lado muchos apunta a su dueño. Muchos a muchos necesita una tabla intermedia con las dos claves.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué opciones hay para mapear la herencia?",
+     "op": [
+      [
+       "Una tabla para toda la jerarquía, con una columna que dice el tipo.",
+       true
+      ],
+      [
+       "Una tabla por cada subclase concreta (se elimina el padre).",
+       true
+      ],
+      [
+       "Una tabla por clase, con la misma clave primaria (supertipo y subtipo).",
+       true
+      ],
+      [
+       "No se puede mapear la herencia.",
+       false
+      ]
+     ],
+     "ex": "La primera es rápida pero deja columnas vacías; la segunda repite columnas del padre; la tercera es la más normalizada pero necesita joins.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "una",
+     "en": "Por la identidad de los objetos, ¿cómo se evita tener dos objetos para el mismo registro al materializar?",
+     "op": [
+      [
+       "Comparando todos los atributos.",
+       false
+      ],
+      [
+       "Con una clave foránea.",
+       false
+      ],
+      [
+       "Cada objeto tiene un OID y se mantiene una caché (mapa OID → objeto) que se consulta antes de materializar.",
+       true
+      ],
+      [
+       "Materializando siempre de nuevo.",
+       false
+      ]
+     ],
+     "ex": "Si el OID ya está en la caché, se devuelve ese objeto; si no, se lo crea y se lo registra.",
+     "fuente": "3º parcial 30/10/2023 (3K5, turno noche, tema 2)"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es el Super Objeto Persistente?",
+     "op": [
+      [
+       "Una tabla con todos los objetos.",
+       false
+      ],
+      [
+       "Que todas las clases persistentes hereden de una superclase que sabe guardarse y materializarse: simple, pero ata el dominio a la base y gasta la herencia.",
+       true
+      ],
+      [
+       "Una base de datos orientada a objetos.",
+       false
+      ],
+      [
+       "Un intermediario por clase.",
+       false
+      ]
+     ],
+     "ex": "El intermediario por clase es el esquema de persistencia (correspondencia indirecta).",
+     "fuente": "3º parcial 27/10/2025 (3K5A, tema 2)"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué ventajas tiene el esquema de persistencia frente al Super Objeto Persistente?",
+     "op": [
+      [
+       "El dominio queda independiente de la base.",
+       true
+      ],
+      [
+       "Se cambia de motor tocando solo los intermediarios.",
+       true
+      ],
+      [
+       "Se pueden probar las reglas de negocio sin base de datos.",
+       true
+      ],
+      [
+       "Respeta SRP, OCP y la inversión de dependencias.",
+       true
+      ],
+      [
+       "Es más simple y tiene menos clases.",
+       false
+      ]
+     ],
+     "ex": "El costo es más clases (un intermediario por cada clase persistente) y más complejidad: no es más simple.",
+     "fuente": "3º parcial 2023 (turno mañana, tema 2)"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es la materialización perezosa?",
+     "op": [
+      [
+       "No usar caché.",
+       false
+      ],
+      [
+       "Cargar un objeto relacionado recién cuando se lo usa (con un proxy virtual), y no al materializar al que lo referencia.",
+       true
+      ],
+      [
+       "Guardar los cambios al final del día.",
+       false
+      ],
+      [
+       "Materializar todos los objetos al iniciar.",
+       false
+      ]
+     ],
+     "ex": "Ahorra memoria y tiempo cuando hay grafos grandes de objetos.",
+     "fuente": "Preguntero de la cátedra"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué servicios básicos da un framework de persistencia?",
+     "op": [
+      [
+       "Materializar y desmaterializar objetos.",
+       true
+      ],
+      [
+       "Confirmar o deshacer transacciones (commit y rollback).",
+       true
+      ],
+      [
+       "Mantener una caché de objetos.",
+       true
+      ],
+      [
+       "Dibujar las pantallas.",
+       false
+      ]
+     ],
+     "ex": "También: correspondencia entre clases y tablas, identidad de objetos, materialización perezosa y manejo de conexiones.",
+     "fuente": "Preguntero de la cátedra"
+    }
+   ]
+  },
+  {
+   "titulo": "El práctico: rediseñar con un patrón",
+   "descripcion": "Qué se pide, por dónde empezar y los errores que marca la cátedra",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "¿Qué piden las consignas del práctico para cada patrón?",
+     "op": [
+      [
+       "La vista de diseño de la estructura: diagrama de clases con la signatura completa de los métodos y los atributos con su tipo.",
+       true
+      ],
+      [
+       "La vista dinámica: el diagrama de secuencia con el comportamiento rediseñado.",
+       true
+      ],
+      [
+       "La especificación de los métodos usados en la dinámica, en texto o pseudocódigo.",
+       true
+      ],
+      [
+       "El diagrama de despliegue.",
+       false
+      ]
+     ],
+     "ex": "Estructura, dinámica y especificación: en 2025 valían por ejemplo 14 + 14 + 7 para un patrón y 14 + 6 + 5 para el otro.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Por dónde conviene empezar a rediseñar?",
+     "op": [
+      [
+       "Leyendo la consigna y ubicando en el caso de uso y en la secuencia de análisis el método del gestor donde cambia el comportamiento (el «enganche»); desde ahí se rediseña.",
+       true
+      ],
+      [
+       "Escribiendo el pseudocódigo de todos los métodos.",
+       false
+      ],
+      [
+       "Eligiendo primero los nombres de las clases nuevas.",
+       false
+      ],
+      [
+       "Redibujando todo el diagrama de clases de análisis.",
+       false
+      ]
+     ],
+     "ex": "Lo demás de la realización no cambia: el rediseño arranca en el enganche (en Cajas 2025, <i>validarOrdenJudicial()</i> para Adapter y <i>actualizarEstadoCajaSeguridad()</i> para State).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En la realización de análisis, el gestor busca el estado nuevo con un loop de <i>esAmbito…()</i> y <i>esX()</i> y se lo pasa a la entidad. Con State, ¿qué cambia?",
+     "op": [
+      [
+       "Nada: State solo cambia el diagrama de clases.",
+       false
+      ],
+      [
+       "Desaparece esa búsqueda: el gestor le pide a la entidad la acción, la entidad le delega a su estado actual y ese estado crea el estado siguiente y el cambio de estado.",
+       true
+      ],
+      [
+       "El gestor crea todos los estados concretos.",
+       false
+      ],
+      [
+       "Se agrega un loop más.",
+       false
+      ]
+     ],
+     "ex": "Los estados concretos reemplazan a los objetos Estado guardados: por eso ya no hace falta buscarlos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "La cátedra corrige «no respeta interfaz». ¿Qué falló?",
+     "op": [
+      [
+       "Una clase que implementa la interfaz tiene un método con otra firma (otro nombre, otros parámetros u otro retorno).",
+       true
+      ],
+      [
+       "Se usó herencia en vez de realización.",
+       false
+      ],
+      [
+       "Falta una pantalla.",
+       false
+      ],
+      [
+       "La interfaz tiene atributos.",
+       false
+      ]
+     ],
+     "ex": "Todas las implementaciones tienen que tener exactamente la misma firma que la interfaz.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Con Observer en el práctico, ¿cuándo se suscriben los observadores?",
+     "op": [
+      [
+       "El gestor crea las interfaces (mail, SMS…) y las suscribe antes de notificar; después <i>notificar()</i> recorre los suscriptos y llama a <i>actualizar(…)</i>.",
+       true
+      ],
+      [
+       "Nunca: el gestor llama directo a enviarMail().",
+       false
+      ],
+      [
+       "La base de datos los suscribe.",
+       false
+      ],
+      [
+       "Se suscriben solos al iniciar el sistema operativo.",
+       false
+      ]
+     ],
+     "ex": "Así lo resuelve la cátedra. En algunos casos la suscripción la hace otro caso de uso; en el parcial se modela dentro del escenario.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En la secuencia rediseñada, ¿qué se modela?",
+     "op": [
+      [
+       "El escenario con el patrón aplicado: lo que no cambia se mantiene como en el análisis (se puede indicar con una nota) y se detalla todo lo que agrega el patrón.",
+       true
+      ],
+      [
+       "Solo los métodos nuevos, sin el gestor.",
+       false
+      ],
+      [
+       "La máquina de estados.",
+       false
+      ],
+      [
+       "Un diagrama distinto por cada clase.",
+       false
+      ]
+     ],
+     "ex": "Lo que pesa es que se vea la delegación (State, Strategy), la suscripción y notificación (Observer) o la adaptación (Adapter) con mensajes y objetos correctos.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  }
+ ]
+}
