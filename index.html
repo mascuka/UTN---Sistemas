@@ -725,7 +725,6 @@
   .yt-btn{display:inline-flex;flex-shrink:0;margin-top:12px;align-items:center;gap:7px;font-size:.84rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap;text-decoration:none}
   .yt-btn:hover{border-color:var(--accent);color:var(--accent)}
   .yt-btn svg{width:16px;height:16px}
-  .pl-title .yt-tag{font-size:.68rem;font-weight:600;color:#c4302b;border:1px solid currentColor;border-radius:999px;padding:0 6px;margin-left:4px;white-space:nowrap}
   .yt-solo{height:100%;display:grid;place-items:center;align-content:center;gap:14px;color:#ddd;text-align:center;padding:24px;line-height:1.45}
   .yt-solo a{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;font-weight:600;border-radius:999px;padding:9px 18px;text-decoration:none}
   .cine-btn svg{width:18px;height:18px}
@@ -7695,7 +7694,6 @@ function mountPlayer(videos, titulo){
   const soloYT = new Set((() => { try { return JSON.parse(leerLocal(CLAVE_SOLO_YT) || "[]"); } catch(e){ return []; } })());
   const esSoloYT = v => !!v.id && (v.soloYouTube || soloYT.has(v.id));
   const urlYT = v => "https://www.youtube.com/watch?v=" + v.id + (ytInicio(v.url) ? "&t=" + ytInicio(v.url) : "");
-  const etiquetaYT = ' <span class="yt-tag" title="Se ve en YouTube: tiene restricción de edad">YouTube ↗</span>';
   const alTocar = i => {
     const v = lista[i];
     if(esSoloYT(v)) window.open(urlYT(v), "_blank", "noopener");     // acá no se puede ver: directo a YouTube
@@ -7706,7 +7704,7 @@ function mountPlayer(videos, titulo){
       ? `<div class="pl-thumb" data-n="${i + 1}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" data-id="${v.id}" alt="" loading="lazy" onload="miniatura(this)" onerror="this.naturalWidth || miniatura(this)"></div>`
       : `<div class="pl-thumb">▶</div>`;
     const bloque = v.bloque && (i === 0 || lista[i - 1].bloque !== v.bloque) ? `<div class="pl-bloque">${esc(v.bloque)}</div>` : "";
-    return `${bloque}<div class="pl-item" data-i="${i}"><span class="pl-num">${i + 1}</span>${thumb}<div class="pl-title">${esc(v.titulo)}${v.nota ? ` <span class="tag nota">${esc(v.nota)}</span>` : ""}${esSoloYT(v) ? etiquetaYT : ""}</div></div>`;
+    return `${bloque}<div class="pl-item" data-i="${i}"><span class="pl-num">${i + 1}</span>${thumb}<div class="pl-title">${esc(v.titulo)}${v.nota ? ` <span class="tag nota">${esc(v.nota)}</span>` : ""}</div></div>`;
   };
   const marcarActivo = i => body.querySelectorAll(".pl-item").forEach(el => { el.classList.toggle("active", +el.dataset.i === i); if(+el.dataset.i === i) centrar(el); });
   let cine = leerLocal(CLAVE_CINE) === "1";
@@ -7791,10 +7789,8 @@ function mountPlayer(videos, titulo){
     if(!v) return;
     quitarYT();
     const url = urlYT(v);
-    if(codigo !== 100 && !esSoloYT(v)){                 // se recuerda y se marca en la lista
+    if(codigo !== 100 && !esSoloYT(v)){                 // se recuerda: la próxima vez se abre directo en YouTube
       soloYT.add(v.id); guardarLocal(CLAVE_SOLO_YT, JSON.stringify([...soloYT]));
-      const t = body.querySelector(`.pl-item[data-i="${lista.indexOf(v)}"] .pl-title`);
-      if(t) t.insertAdjacentHTML("beforeend", etiquetaYT);
     }
     $("#player").innerHTML = `<div class="yt-solo"><div>${codigo === 100
       ? "Este video ya no está en YouTube (lo borraron o lo hicieron privado)."
