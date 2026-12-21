@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""DSI · Final del 04/08/2026 (Gestión de solicitudes de servicio, patrón State): enunciado transcripto y una resolución
-propia: vista de diseño con el patrón aplicado, la secuencia del escenario rediseñada y la especificación (con pseudocódigo).
+"""DSI · Final del 04/08/2026 (Gestión de solicitudes de servicio, patrón State): una resolución propia: vista de diseño con
+el patrón aplicado, la secuencia del escenario rediseñada y la especificación (con pseudocódigo).
 
 El enunciado llegó en fotos (en blanco, sin datos de nadie). Se pasó en limpio lo que se lee bien; dos números de caso de
-uso de la máquina de estados no se leen y van sin número. Las fotos no se publican.
+uso de la máquina de estados no se leen y van sin número. Las fotos no se publican. Los datos del enunciado (glosario,
+reglas, caso de uso, máquina de estados y la realización de análisis) están acá; la hoja «en papel», como la da la cátedra
+y anotada a mano, la arma dsi_finales_papel.py.
 
-Arma material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resuelto.pdf.
+Arma material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resolucion.pdf.
 Desde la raíz:  python3 herramientas/quiz/dsi_final_state.py
 """
 import os, sys
@@ -17,7 +19,7 @@ import aco_parciales_2023 as A                                     # noqa: E402
 import dsi1_parciales as P1                                        # noqa: E402
 from dsi_diagramas import maquina, clases, secuencia               # noqa: E402
 
-DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'final', 'final-2026-08-04-state-resuelto.pdf')
+DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'final', 'final-2026-08-04-state-resolucion.pdf')
 
 GLOS = [('Gestor de servicio', 'empleado de la empresa, que trabaja en la Gerencia de Sistemas, y es responsable de la gestión de las solicitudes asociadas a un servicio en particular.'),
         ('Informador', 'empleado logueado en SST que crea solicitudes de servicio y luego da la conformidad o no a la resolución de la solicitud de servicio.'),
@@ -77,6 +79,110 @@ def maquina_ss():
          ('PendienteDeConformidad', 'Finalizada', '2. Registrar respuesta de atención de una SS.\n4. Controlar plazo de recepción de respuesta\ndel Informador [pasaron 48 horas desde la resolución\nsin recibir respuesta o el Informador acepta\nla resolución = SÍ] /finalizarSS()', (995, 318), None),
          ('Cancelada', 'F0', '', (0, 0), None), ('NoResuelta', 'F0', '', (0, 0), None), ('Finalizada', 'F0', '', (0, 0), [(760, 470), (110, 470)])]
     return maquina(E, T, 1150, 500, iniciales=[(30, 70, 'Creada', '1. Registrar solicitud\nde servicio /new()', (100, 40))], finales=[(110, 470)])
+
+
+def clases_analisis():
+    """la vista estática de la realización de análisis que da la cátedra (pasada de la foto: nombres de atributos y métodos sin tipos)"""
+    C = {
+        'PantallaAnalizarSolicitud': dict(x=8, y=8, w=290, est='boundary',
+            at=['- btnConfirmar', '- cmbEstadosPosibles', '- grdSolicitudesDeServicio', '- grdTecnicosDisponibles', '- lblDescripcionSS', '- txtDescripcionSS'],
+            met=['+ habilitarPantalla()', '+ opcionAnalizarSolicitud()', '+ pedirConfirmacion()', '+ presentarEstadosPosibles()',
+                 '+ presentarInfoComplementariaSolicitud()', '+ presentarSolicitudesPorServicioYSubservicio()', '+ presentarTecnicosDisponibles()',
+                 '+ tomarConfirmacionAsignacionDeTecnico()', '+ tomarSeleccionDeTecnico()', '+ tomarSeleccionEstadoSolicitud()', '+ tomarSeleccionSolicitud()']),
+        'GestorAnalizarSolicitud': dict(x=360, y=8, w=330, est='control',
+            at=['- cantidadDeSolicitudesPorServicioYSubservicio', '- fechaHoraActual', '- gestorDeServicio', '- serviciosYSubserviciosParaElGestor',
+                '- sesionActual', '- solicitudesDeServicio', '- solicitudesDeServicioAMostrar', '- solicitudSeleccionada', '- tecnicos',
+                '- tecnicoSeleccionado', '- usuarioLogueado'],
+            met=['+ analizarSolicitud()', '+ buscarEstadosPosiblesParaSolicitud()', '+ buscarSolicitudesDeServiciosDelGestor()', '+ buscarTecnicosDisponibles()',
+                 '+ contarAsignacionesPorTecnico()', '+ contarSolicitudesQueExcedenPlazoDeRta()', '+ contarSolicitudPorServicioYSubservicio()',
+                 '+ determinarEstadoDeSolicitud()', '+ finCU()', '+ mostrarSolicitudSeleccionada()', '+ obtenerDatosDeTecnico()', '+ obtenerEmpleadoGestor()',
+                 '+ obtenerFechaHoraActual()', '+ obtenerServiciosDelGestor()', '+ ordenarSSPorDemoraRespuesta()', '+ tomarConfirmacionAsignacionDeTecnico()',
+                 '+ tomarSeleccionDeTecnico()', '+ tomarSeleccionEstadoSolicitud()', '+ tomarSeleccionSolicitud()']),
+        'Estado': dict(x=1010, y=8, w=180, at=['- descripcion', '- nombre'], met=['+ esAsignada()', '+ esCancelada()', '+ esCreada()', '+ esReabierta()']),
+        'CambioDeEstado': dict(x=740, y=190, w=200, at=['- fechaHoraDesde', '- fechaHoraHasta'],
+            met=['+ esActual()', '+ esPendienteDeAnalisis()', '+ finalizarCambioDeEstado()', '+ getFechaHoraDesde()', '+ new()', '+ tieneEstadoAsignada()']),
+        'Archivo': dict(x=1010, y=300, w=170, at=['- archivo', '- nombre'], met=['+ mostrarArchivo()']),
+        'Usuario': dict(x=8, y=470, w=130, at=['- nombreUsuario', '- password']),
+        'Sesion': dict(x=230, y=470, w=150, at=['- fechaHoraFin', '- fechaHoraInicio'], met=['+ getUsuario()']),
+        'Empleado': dict(x=110, y=650, w=250, at=['- apellido', '- email', '- legajo', '- nombre'],
+            met=['+ esMiUsuario()', '+ mostrarNombreYApellido()', '+ obtenerMisServiciosYSubservicios()', '+ soyTecnicoDeSoporte()']),
+        'AsignacionDeTecnico': dict(x=470, y=480, w=180, at=['- fechaHora'], met=['+ esDeTecnico()', '+ new()']),
+        'SolicitudDeServicio': dict(x=760, y=470, w=340, at=['- codigoSolicitud', '- descripcion', '- fechaCreacion', '- titulo'],
+            met=['+ asignarATecnico()', '+ calcularDemoraDeRespuesta()', '+ cancelar()', '+ controlarPlazoRespuesta()', '+ crearCE()', '+ esDeSubservicio()',
+                 '+ estaAsignadaATecnico()', '+ estaEnEstadoAsignada()', '+ estoyPendienteDeAnalisis()', '+ finalizarCEActual()', '+ finalizarResolucion()',
+                 '+ finalizarSS()', '+ getArchivos()', '+ getDescripcion()', '+ getFechaCreacion()', '+ mostrarCodigoTituloNivelUrgenciaSSPteAnalisis()', '+ new()',
+                 '+ rechazarResolucion()', '+ superaPlazoDeRespuesta()', '+ tieneArchivosAdjuntos()']),
+        'Puesto': dict(x=8, y=960, w=170, at=['- nombre'], met=['+ esTecnicoDeSoporte()']),
+        'Servicio': dict(x=240, y=960, w=170, at=['- codigo', '- descripcion', '- nombre'], met=['+ getNombre()', '+ getSubservicios()']),
+        'Subservicio': dict(x=500, y=960, w=160, at=['- codigo', '- descripcion', '- nombre'], met=['+ getNombre()']),
+        'PlazoDeRespuesta': dict(x=740, y=960, w=200, at=['- plazoDeRespuesta'], met=['+ getPlazoDeRespuesta()']),
+        'NivelDeUrgencia': dict(x=1010, y=960, w=170, at=['- descripcion', '- nombre'], met=['+ getNombre()']),
+    }
+    A = [('PantallaAnalizarSolicitud', 'GestorAnalizarSolicitud', '', 'dep'), ('GestorAnalizarSolicitud', 'Sesion', '', 'dep'),
+         ('GestorAnalizarSolicitud', 'Empleado', '', 'dep'), ('GestorAnalizarSolicitud', 'SolicitudDeServicio', '', 'dep'),
+         ('Sesion', 'Usuario', 'usuario 1', 'nav'), ('Empleado', 'Usuario', 'usuario 1', 'nav'), ('Empleado', 'Puesto', 'puesto 1', 'nav'),
+         ('Servicio', 'Empleado', 'gestorDelServicio 1', 'nav'), ('Servicio', 'Subservicio', 'subservicio 1..*', 'agr'),
+         ('CambioDeEstado', 'Estado', 'estado 1', 'nav'), ('SolicitudDeServicio', 'CambioDeEstado', 'cambiosDeEstado 1..*', 'nav'),
+         ('SolicitudDeServicio', 'Archivo', 'archivo 0..*', 'nav'), ('SolicitudDeServicio', 'AsignacionDeTecnico', 'tecnicoAsignado 0..*', 'nav'),
+         ('AsignacionDeTecnico', 'Empleado', 'tecnico 1', 'nav'), ('SolicitudDeServicio', 'Empleado', 'informador 1', 'nav', (40, 18)),
+         ('SolicitudDeServicio', 'Subservicio', 'subservicio 1', 'nav'), ('SolicitudDeServicio', 'PlazoDeRespuesta', 'plazoRespuesta 1', 'nav'),
+         ('SolicitudDeServicio', 'NivelDeUrgencia', 'urgencia 1', 'nav'), ('PlazoDeRespuesta', 'Subservicio', 'subservicio 1', 'nav'),
+         ('PlazoDeRespuesta', 'NivelDeUrgencia', 'urgencia 1', 'nav')]
+    s = clases(C, A, 1200, 1110)
+    # la asociación de Empleado consigo mismo (los empleados a cargo): un lazo arriba a la derecha de la caja
+    x, y = 330, 650
+    lazo = (f"<path d='M{x} {y} L{x} {y - 26} L{x + 22} {y - 26} L{x + 22} {y}' fill='none' stroke='#0f172a' stroke-width='1.1'/>"
+            f"<path d='M{x + 17} {y - 8} L{x + 22} {y} L{x + 27} {y - 8}' fill='none' stroke='#0f172a' stroke-width='1.1'/>"
+            f"<text x='{x - 4}' y='{y - 30}' font-size='8.6' fill='#1e3a8a' text-anchor='end'>aQuienesTengoACargo 0..*</text>")
+    return s.replace('</svg>', lazo + '</svg>')
+
+
+def secuencia_analisis():
+    """la vista dinámica de análisis que da la cátedra (dos hojas apaisadas en el examen). La foto no se lee entera: está rearmada
+    con lo que se lee y con los métodos de la vista estática; lo que depende del estado es como lo da la cátedra (ver CAMBIOS)."""
+    P = [('gs', 'Gestor de servicio', 'actor'), ('p', ':PantallaAnalizarSolicitud', 'boundary'), ('g', ':GestorAnalizarSolicitud', 'control'),
+         ('ses', 'actual:Sesion', 'entity'), ('emp', ':Empleado', 'entity'), ('srv', ':Servicio', 'entity'), ('sub', ':Subservicio', 'entity'),
+         ('ss', ':SolicitudDeServicio', 'entity'), ('ce', ':CambioDeEstado', 'entity'), ('est', ':Estado', 'entity'),
+         ('niv', ':NivelDeUrgencia', 'entity'), ('pla', ':PlazoDeRespuesta', 'entity'), ('sel', 'seleccionada:SolicitudDeServicio', 'entity'),
+         ('arc', ':Archivo', 'entity'), ('est2', ':Estado', 'entity'), ('emp2', ':Empleado', 'entity'), ('pue', ':Puesto', 'entity'),
+         ('asg', ':AsignacionDeTecnico', 'entity'), ('ace', 'actual:CambioDeEstado', 'entity'), ('nce', ':CambioDeEstado', 'entity')]
+    M = [('m', 'gs', 'p', 'opcionAnalizarSolicitud()'), ('m', 'p', 'p', 'habilitarPantalla()'), ('m', 'p', 'g', 'analizarSolicitud()'),
+         ('m', 'g', 'g', 'obtenerEmpleadoGestor()'), ('m', 'g', 'ses', 'getUsuario()'), ('m', 'g', 'emp', '*esMiUsuario()'),
+         ('m', 'g', 'g', 'obtenerServiciosDelGestor()'), ('m', 'g', 'emp', 'obtenerMisServiciosYSubservicios()'),
+         ('loop', 'mientras haya servicios del gestor', 'emp', 'sub'),
+         ('m', 'emp', 'srv', 'getNombre()'), ('m', 'emp', 'srv', 'getSubservicios()'), ('m', 'srv', 'sub', '*getNombre()'), ('fin',),
+         ('m', 'g', 'g', 'obtenerFechaHoraActual()'), ('m', 'g', 'g', 'buscarSolicitudesDeServiciosDelGestor()'),
+         ('loop', 'mientras haya solicitudes de servicio', 'g', 'pla'),
+         ('m', 'g', 'ss', 'esDeSubservicio()'), ('m', 'g', 'ss', 'estoyPendienteDeAnalisis()'),
+         ('m', 'ss', 'ce', '*esActual()'), ('m', 'ss', 'ce', 'esPendienteDeAnalisis()'), ('m', 'ce', 'est', 'esCreada()'), ('m', 'ce', 'est', 'esReabierta()'),
+         ('m', 'g', 'ss', 'mostrarCodigoTituloNivelUrgenciaSSPteAnalisis()'), ('m', 'ss', 'niv', 'getNombre()'),
+         ('m', 'g', 'ss', 'superaPlazoDeRespuesta()'), ('m', 'ss', 'ss', 'calcularDemoraDeRespuesta()'), ('m', 'ss', 'pla', 'getPlazoDeRespuesta()'), ('fin',),
+         ('m', 'g', 'g', 'contarSolicitudPorServicioYSubservicio()'), ('m', 'g', 'g', 'contarSolicitudesQueExcedenPlazoDeRta()'),
+         ('m', 'g', 'g', 'ordenarSSPorDemoraRespuesta()'), ('m', 'g', 'p', 'presentarSolicitudesPorServicioYSubservicio()'),
+         ('m', 'gs', 'p', 'tomarSeleccionSolicitud()'), ('m', 'p', 'g', 'tomarSeleccionSolicitud()'),
+         ('m', 'g', 'g', 'determinarEstadoDeSolicitud()'), ('m', 'g', 'g', 'mostrarSolicitudSeleccionada()'),
+         ('m', 'g', 'sel', 'getDescripcion()'), ('m', 'g', 'sel', 'getFechaCreacion()'), ('m', 'g', 'sel', 'tieneArchivosAdjuntos()'),
+         ('m', 'g', 'sel', 'getArchivos()'), ('m', 'sel', 'arc', '*mostrarArchivo()'), ('m', 'g', 'p', 'presentarInfoComplementariaSolicitud()'),
+         ('m', 'g', 'g', 'buscarEstadosPosiblesParaSolicitud()'),
+         ('loop', 'mientras haya estados', 'g', 'est2'), ('m', 'g', 'est2', 'esAsignada()'), ('m', 'g', 'est2', 'esCancelada()'), ('fin',),
+         ('m', 'g', 'p', 'presentarEstadosPosibles()'), ('m', 'gs', 'p', 'tomarSeleccionEstadoSolicitud()'), ('m', 'p', 'g', 'tomarSeleccionEstadoSolicitud()'),
+         ('corte',),
+         ('m', 'g', 'g', 'buscarTecnicosDisponibles()'),
+         ('loop', 'mientras haya empleados', 'g', 'pue'), ('m', 'g', 'emp2', 'soyTecnicoDeSoporte()'), ('m', 'emp2', 'pue', 'esTecnicoDeSoporte()'), ('fin',),
+         ('loop', 'por cada técnico, mientras haya solicitudes de servicio', 'g', 'asg'),
+         ('m', 'g', 'ss', 'estaAsignadaATecnico()'), ('m', 'ss', 'asg', '*esDeTecnico()'),
+         ('m', 'g', 'ss', 'estaEnEstadoAsignada()'), ('m', 'ss', 'ce', '*esActual()'), ('m', 'ss', 'ce', 'tieneEstadoAsignada()'), ('m', 'ce', 'est', 'esAsignada()'),
+         ('fin',),
+         ('m', 'g', 'g', 'contarAsignacionesPorTecnico()'), ('m', 'g', 'g', 'obtenerDatosDeTecnico()'), ('m', 'g', 'emp2', '*mostrarNombreYApellido()'),
+         ('m', 'g', 'p', 'presentarTecnicosDisponibles()'),
+         ('m', 'gs', 'p', 'tomarSeleccionDeTecnico()'), ('m', 'p', 'g', 'tomarSeleccionDeTecnico()'), ('m', 'g', 'p', 'pedirConfirmacion()'),
+         ('m', 'gs', 'p', 'tomarConfirmacionAsignacionDeTecnico()'), ('m', 'p', 'g', 'tomarConfirmacionAsignacionDeTecnico()'),
+         ('loop', 'mientras haya estados', 'g', 'est2'), ('m', 'g', 'est2', 'esAsignada()'), ('fin',),
+         ('m', 'g', 'sel', 'asignarATecnico()'), ('m', 'sel', 'asg', 'new()'),
+         ('m', 'sel', 'sel', 'finalizarCEActual()'), ('m', 'sel', 'ace', '*esActual()'), ('m', 'sel', 'ace', 'finalizarCambioDeEstado()'),
+         ('m', 'sel', 'sel', 'crearCE()'), ('m', 'sel', 'nce', 'new()'),
+         ('m', 'g', 'g', 'finCU()')]
+    return secuencia(P, M, ancho_col=112, por_hoja=None)
 
 
 def clases_state():
@@ -280,32 +386,17 @@ setFechaHoraHasta(fh)     fechaHoraHasta = fh"""),
 
 
 def doc():
-    h = (f'<div class="cab"><small>Diseño de Sistemas de Información · Final</small><h1>Final 04/08/2026 · Gestión de solicitudes de servicio (patrón State), resuelto</h1>'
-         f'<p>Enunciado transcripto y una resolución propia con el patrón State: diseño, secuencia y especificación</p></div>')
+    h = (f'<div class="cab"><small>Diseño de Sistemas de Información · Final</small><h1>Final 04/08/2026 · Gestión de solicitudes de servicio (patrón State): resolución</h1>'
+         f'<p>Una resolución propia con el patrón State: diseño, secuencia y especificación</p></div>')
     h += """<div class="enun"><b class="t">Cómo fue</b>
     <p>Un solo ejercicio práctico de <b>100 puntos</b>, con un mínimo en cada consigna: el práctico del 3º parcial (patrones de diseño). «Se pide al estudiante que lea y analice atentamente la situación planteada y en base a ello: <b>rediseñe la realización de caso de uso de análisis presentada aplicando el patrón de diseño adecuado</b>, para resolver la siguiente problemática de diseño: diseñar un mecanismo que permita <b>modificar el comportamiento variable de la clase <i>SolicitudDeServicio</i>, de acuerdo con la situación en la que se encuentra</b>. Modelar la dinámica del escenario del caso de uso descripto.» El enunciado no nombra el patrón: «comportamiento que cambia según la situación (el estado) en la que está» es <b>State</b>.</p>
     <table><tr><th>Consigna</th><th>Puntaje / mínimo</th></tr>
     <tr><td style="text-align:left">A. Vista de diseño de la <b>estructura completa</b> utilizando un diagrama de clases que incluya la especificación de la signatura de los métodos utilizados y la especificación completa de los atributos, que muestre el rediseño resultante de la aplicación del patrón que resuelve el problema de diseño.</td><td>35 / 17</td></tr>
     <tr><td style="text-align:left">B. Vista dinámica utilizando un diagrama de secuencia, que modele el comportamiento resultante del rediseño del escenario de la realización de caso de uso de análisis, <b>incluyendo todos los cambios necesarios</b>, como consecuencia de la aplicación del patrón elegido.</td><td>45 / 22</td></tr>
     <tr><td style="text-align:left">C. Especificación del comportamiento: describir y explicar la utilidad del patrón, su estructura aplicada al caso en concreto, los principios de diseño involucrados y la implementación de cada uno de los métodos definidos en la estructura, con una descripción textual o pseudocódigo.</td><td>20 / 10</td></tr></table>
-    <p>El enunciado está pasado de las fotos que circularon (en blanco). Dos números de caso de uso de la máquina de estados no se leen y van sin número.</p></div>"""
-    h += '<h2>Enunciado</h2><h3>Dominio: Gestión de solicitudes de servicio</h3><p><b>Glosario</b></p><ul class="glos">' + ''.join(f'<li><b>{a}:</b> {b}</li>' for a, b in GLOS) + '</ul>'
-    h += """<p><b>Descripción del negocio.</b> La Gerencia de Sistemas de una empresa cuenta con un área de soporte dedicada a la atención de los empleados de la empresa, que funciona de forma continua, las 24 horas del día, los 7 días de la semana. Esta área recibe <b>solicitudes de servicio</b> vinculadas al soporte técnico requerido por los empleados. La necesidad planteada por la Gerencia de Sistemas refiere al desarrollo del <b>Sistema de Soporte Técnico (SST)</b>, que tendrá por objetivo la gestión integral de las mencionadas solicitudes de servicio.</p>
-    <p>SST contará con la información de todos los empleados de la empresa, considerando la estructura jerárquica; esto significa que por cada empleado se mantendrá: legajo, nombre y apellido, puesto que posee y gerencia en la que trabaja; nombre de usuario y contraseña, asignado al momento de crear el usuario en SST; los empleados a su cargo (si en la jerarquía organizacional tiene empleados a cargo).</p>
-    <p><b>Proceso de gestión de solicitudes de servicio.</b> El proceso al que le dará soporte SST tiene cuatro etapas: <b>carga de solicitud</b> (el informador carga la solicitud en SST) → <b>análisis de factibilidad y asignación a técnico de soporte</b> (el Gestor de servicio acepta o rechaza la solicitud; cada solicitud con solución factible se asigna a un Técnico de soporte) → <b>resolución</b> (la solicitud es resuelta por el Técnico de soporte) → <b>conformidad</b> (el informador acepta o rechaza la resolución de la solicitud).</p>
-    <p><b>Carga de solicitud de servicio.</b> Para cargar una solicitud de servicio, el empleado deberá estar logueado en SST. La solicitud de servicio se registrará con los siguientes datos: informador, descripción de la solicitud de servicio, fecha de creación, código de solicitud de servicio, servicio y subservicio, título de la solicitud de servicio, nivel de urgencia, estado, plazo de respuesta y archivo/s adjunto/s.</p>
-    <p><b>Análisis de factibilidad y asignación a técnico de soporte.</b> El Gestor de servicio se encargará de consultar las solicitudes de servicio creadas o reabiertas. Para las solicitudes de servicio creadas, evaluará la factibilidad de resolución, indicando en SST si la solicitud de servicio tiene solución posible. A las solicitudes de servicio reabiertas deberá analizarlas y asignarlas a un técnico de soporte. En el momento en que analiza la factibilidad de resolución, el Gestor de servicio asignará la solicitud de servicio con solución posible a un empleado con el puesto «Técnico de soporte», responsable de su resolución. El Gestor de servicio debe incluir un comentario para el técnico de soporte, a fin de informar posibles formas de resolución. La asignación al técnico de soporte provocará que en la bandeja de trabajo del técnico de soporte asignado aparezca una notificación informando la situación y se envíe un email al técnico de soporte para informar sobre la nueva asignación.</p>
-    <p><b>Resolución.</b> El técnico de soporte podrá consultar cada solicitud de servicio asignada a él, para determinar las tareas necesarias para avanzar con la resolución de la solicitud de servicio. Una vez resuelta la necesidad planteada, el técnico de soporte deberá ingresar en SST los comentarios que describan la metodología utilizada y las actividades realizadas.</p>
-    <p><b>Conformidad.</b> El empleado <i>informador</i> dispone de 48 horas para aceptar o rechazar la resolución brindada. El empleado informador deberá calificar la calidad del servicio brindado, con una escala de entre 1 y 5 estrellas. Cuando el informador rechaza la resolución, puede ingresar información adicional si fuera necesario. El rechazo provocará que la solicitud de servicio quede reabierta, para una nueva asignación a técnico de soporte (que puede ser el mismo que intervino antes u otro), quien recibirá una notificación informando la situación. También se notificará por email al Gestor del servicio informando sobre la necesidad de analizar nuevamente la solicitud de servicio, tal como se indicó en Análisis de factibilidad.</p>
-    <p><b>Seguimiento de la solicitud de servicio.</b> El empleado informador y el Gestor de servicio podrán consultar en todo momento el estado de la solicitud de servicio. La consulta en SST permitirá conocer: la información definida al momento de la creación de la solicitud; cada uno de los comentarios realizados por el Gestor de servicio o el técnico de soporte, con su fecha y hora de registro y responsable; cada una de las asignaciones de técnico de soporte efectuadas hasta el momento (una solicitud de servicio podrá ser reabierta por el informador); el estado actual y los estados previos de la solicitud de servicio.</p>
-    <p><b>Objetivo del producto:</b> gestionar las solicitudes de servicio para brindar soporte técnico a empleados de una empresa; brindar información vinculada a la gestión de solicitudes de servicio. <b>Alcances:</b> administrar servicios y subservicios; administrar empleados; administrar estructura jerárquica; administrar nivel de urgencia; administrar plazos de respuesta; gestionar solicitudes de servicio; administrar usuarios.</p>
-    <p><b>Reglas de negocio</b> (algunas de las aplicables al dominio)</p>"""
-    h += P1.tabla_rn(RN)
-    h += '<h3>Caso de uso 05 · Registrar factibilidad de resolución de solicitud de servicio</h3>' + P1.tabla_cu(CU_CAB, CU_PASOS, CU_ALT, CU_OBS)
-    h += P1.hoja_diagrama('Lo que da la cátedra · Máquina de estados de la clase SolicitudDeServicio', maquina_ss(),
-                          '<p>Cada transición: el caso de uso que la dispara, la [condición] y el /método(). Dos números de caso de uso no se leen en las fotos y van sin número.</p>')
+    <p>El enunciado completo (glosario, reglas de negocio, el caso de uso 05, la máquina de estados y la realización de análisis que da la cátedra) está en la otra hoja, como se entrega en el examen y anotado a mano.</p></div>"""
     h += """<h3>Lo que da la cátedra · La realización de análisis del escenario</h3>
-    <p>El examen trae la vista estática y la dinámica de análisis del escenario (tres hojas). Sus clases son las mismas de la vista de diseño de abajo, con estas diferencias: <b>Estado</b> es una entidad con <i>nombre</i>, <i>descripcion</i> y los métodos <i>esAsignada()</i>, <i>esCancelada()</i>, <i>esCreada()</i> y <i>esReabierta()</i>; <b>CambioDeEstado</b> (<i>fechaHoraDesde</i>, <i>fechaHoraHasta</i>) conoce a su Estado y tiene <i>esActual()</i>, <i>esPendienteDeAnalisis()</i>, <i>finalizarCambioDeEstado()</i>, <i>getFechaHoraDesde()</i>, <i>new()</i> y <i>tieneEstadoAsignada()</i>; y <b>SolicitudDeServicio</b> no conoce un estado actual: lo busca entre sus cambios de estado (<i>estoyPendienteDeAnalisis()</i>, <i>estaEnEstadoAsignada()</i>, <i>finalizarCEActual()</i>, <i>crearCE()</i>). La pantalla es <i>PantallaAnalizarSolicitud</i> y el control, <i>GestorAnalizarSolicitud</i>, con los mismos nombres de métodos que se usan abajo. En la secuencia, lo que depende del estado es lo que cambia con el patrón:</p>"""
+    <p>El examen trae la vista estática y la dinámica de análisis del escenario (están en el enunciado). Sus clases son las mismas de la vista de diseño de abajo, con estas diferencias: <b>Estado</b> es una entidad con <i>nombre</i>, <i>descripcion</i> y los métodos <i>esAsignada()</i>, <i>esCancelada()</i>, <i>esCreada()</i> y <i>esReabierta()</i>; <b>CambioDeEstado</b> (<i>fechaHoraDesde</i>, <i>fechaHoraHasta</i>) conoce a su Estado y tiene <i>esActual()</i>, <i>esPendienteDeAnalisis()</i>, <i>finalizarCambioDeEstado()</i>, <i>getFechaHoraDesde()</i>, <i>new()</i> y <i>tieneEstadoAsignada()</i>; y <b>SolicitudDeServicio</b> no conoce un estado actual: lo busca entre sus cambios de estado (<i>estoyPendienteDeAnalisis()</i>, <i>estaEnEstadoAsignada()</i>, <i>finalizarCEActual()</i>, <i>crearCE()</i>). La pantalla es <i>PantallaAnalizarSolicitud</i> y el control, <i>GestorAnalizarSolicitud</i>, con los mismos nombres de métodos que se usan abajo. En la secuencia, lo que depende del estado es lo que cambia con el patrón:</p>"""
     h += ('<table class="rn"><tr><th>Dónde</th><th>Análisis (lo que da la cátedra)</th><th>Rediseño con State</th></tr>' +
           ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in CAMBIOS) + '</table>')
     h += """<h2>Resolución</h2>
@@ -333,6 +424,6 @@ def doc():
 
 
 if __name__ == '__main__':
-    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · Final 04/08/2026 (solicitudes de servicio, State), resuelto',
-                   'DSI · Final 04/08/2026 (State), resuelto')
+    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · Final 04/08/2026 (solicitudes de servicio, State) · Resolución',
+                   'DSI · Final 04/08/2026 (State) · Resolución')
     print(os.path.relpath(DEST, RAIZ), n, 'págs.')

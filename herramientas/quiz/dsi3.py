@@ -632,7 +632,7 @@ def preguntero():
     <div class="enun"><b class="t">Cómo usarlo</b>
     <p>En 2023 el teórico eran cinco preguntas (a veces cuatro) y había que contestar tres, incluida la obligatoria (de 10 puntos; las otras, de 15). En 2025 fueron dos preguntas de 20 puntos más una de modelar con un diagrama de clases (opcional, hasta 5 puntos, o como tercera pregunta), y en 2026, tres preguntas (10, 15 y 15).
     Las de modelar piden siempre lo mismo: elegir la relación justa (generalización, realización de interfaz, composición con delegación) y dibujar el diagrama de clases con atributos, métodos, navegabilidad y multiplicidad, y justificar con principios: están juntas en el tema 4.</p>
-    <p>Debajo de cada pregunta dice en qué parcial salió. Las del programa anterior valían 20 puntos; los temas siguen en el programa. La de evolución del software («estrategias de evolución, la de mantenimiento») era del programa anterior y ya no entra.</p></div>
+    <p>Debajo de cada pregunta dice en qué parcial salió. Las del programa anterior valían 20 puntos; los temas siguen en el programa. La de evolución del software («estrategias de evolución, la de mantenimiento») ya no entra en el 3º parcial, pero sí en el teórico del final: está en la guía del final.</p></div>
     <div class="indice"><b class="t">Temas</b>{indice}</div>"""
     n = 0
     for t in temas:

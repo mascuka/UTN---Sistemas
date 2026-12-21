@@ -307,8 +307,9 @@ class _Ocupado:
         self.occ[max(0, int(y0 - borde)):min(H, int(y1 + borde) + 1), max(0, int(x0 - borde)):min(W, int(x1 + borde) + 1)] = True
         self._suma()
 
-    def lugar(self, ancla, w, h, lado=None):
-        """el lugar libre más cercano al ancla para una caja de w×h; devuelve (costo, x, y) o None"""
+    def lugar(self, ancla, w, h, lado=None, fuera=None):
+        """el lugar libre más cercano al ancla para una caja de w×h; devuelve (costo, x, y) o None.
+        fuera = (x0, x1): la columna del texto; la nota va a un margen (como se escribe a mano al costado de la hoja)"""
         np = self.np
         S, (H, W) = self.S, self.occ.shape
         w, h = int(np.ceil(w)), int(np.ceil(h))
@@ -331,6 +332,8 @@ class _Ocupado:
             costo = costo + np.where(ys < ay1, 400, 0)
         elif lado == 'arriba':
             costo = costo + np.where(ys + h > ay0, 400, 0)
+        if fuera:
+            costo = costo + np.where((xs < fuera[1]) & (xs + w > fuera[0]), 600, 0)
         i = int(np.argmin(costo))
         return float(costo[i]), int(xs[i]), int(ys[i])
 
@@ -344,6 +347,7 @@ def anotar_hoja(h, pg, marcas, tam=10.5):
     """pone las marcas y las notas de una hoja: cada marca es un dict con
     t (texto a buscar, k = cuál o 'todas') · r (rectángulo en pt) · img (rectángulo en la imagen, ancho 1000)
     m: hl / verde / celeste / circulo / caja / subraya · n: la nota · c: su color · lado · w: ancho fijo · tam
+    margen=True: la nota va al margen, fuera de la columna del texto
     velo: rectángulo que se aclara (lo que no hace falta leer); ahí también se puede escribir
     numeros: [(n, y en la imagen)] con x = dónde van (los pasos del CU al costado de la secuencia)"""
     velos = [m['velo'] for m in marcas if 'velo' in m]
@@ -351,6 +355,12 @@ def anotar_hoja(h, pg, marcas, tam=10.5):
         h.velo(v, .86)
     oc = _Ocupado(pg)
     avisos = []
+    col = None                       # la columna del texto (sin el encabezado ni el pie), para las notas con margen=True
+    if any(m.get('margen') for m in marcas):
+        H = pg.rect.height
+        xs = [(b[0], b[2]) for b in pg.get_text('blocks') if b[4].strip() and b[1] > H * .11 and b[3] < H * .92]
+        if xs:
+            col = (min(a for a, _ in xs), max(b for _, b in xs))
     for m in marcas:
         if 'numeros' in m:
             for n, ny in m['numeros']:
@@ -412,7 +422,7 @@ def anotar_hoja(h, pg, marcas, tam=10.5):
         for intento in (t, t - 1, t - 2):
             for w in ([m['w']] if 'w' in m else [150, 120, 95, 75, 64, 56, 48, 40, 190, 240]):
                 hb = _alto_nota(m['n'], w, intento)
-                r = oc.lugar(a, w + 2, hb, m.get('lado'))
+                r = oc.lugar(a, w + 2, hb, m.get('lado'), col if m.get('margen') else None)
                 costo = r and r[0] + .12 * hb + (t - intento) * 14       # letra más chica solo si queda mucho más cerca
                 if r and (mejor is None or costo < mejor[0]):
                     mejor = (costo, r[1], r[2], w, hb, intento)

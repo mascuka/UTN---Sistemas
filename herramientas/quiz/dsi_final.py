@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""DSI · Final del 21/04/2026 (Sistema de alarma y monitoreo IP CAM, con microservicios): enunciado transcripto y una
-resolución propia, con el formato de los casos resueltos de la cátedra.
+"""DSI · Final del 21/04/2026 (Sistema de alarma y monitoreo IP CAM, con microservicios): una resolución propia, con el
+formato de los casos resueltos de la cátedra. El enunciado «en papel», como lo da la cátedra y anotado a mano, lo arma
+dsi_finales_papel.py (que usa de acá los RNF y la vista de funcionalidad).
 
 El enunciado llegó escaneado (en blanco, sin datos de nadie). La cátedra da la descomposición en subdominios y la vista de
 funcionalidad; se pide justificar los casos de uso de esa vista, la vista de diseño detallada (componentes) y el despliegue.
 
-Arma material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resuelto.pdf.
+Arma material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resolucion.pdf.
 Desde la raíz:  python3 herramientas/quiz/dsi_final.py
 """
 import os, sys
@@ -17,56 +18,9 @@ import dsi1_parciales as P1                           # noqa: E402
 import dsi2_parciales as P                            # noqa: E402
 from dsi_diagramas import casos_de_uso, componentes   # noqa: E402
 
-DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'final', 'final-2026-04-21-ipcam-resuelto.pdf')
+DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'final', 'final-2026-04-21-ipcam-resolucion.pdf')
 
-GLOS = [('Movimiento', 'grabación de duración finita en la que se observan cambios en los fotogramas de video según una configuración de sensibilidad establecida.'),
-        ('Algoritmo de Machine Learning', 'algoritmos que reciben y analizan datos de entrada para predecir los valores de salida. El algoritmo identifica patrones en los datos, aprende de las observaciones y hace predicciones.'),
-        ('Interfaz de Programación de Aplicaciones (API)', 'conjunto de métodos que ofrece cierta biblioteca para ser utilizado por otro software como una capa de abstracción.'),
-        ('Producto de software', 'sinónimo de sistema y de aplicación.'),
-        ('Smartphone', 'teléfono móvil con capacidades de computación avanzadas (navegar por internet, ejecutar aplicaciones, funciones multimedia), similar a una computadora personal. También se lo llama dispositivo.'),
-        ('App', 'aplicación.'), ('N/A', 'no aplica.'), ('AP / AS', 'actor principal / actor secundario.'), ('SPA', 'significativo para la arquitectura.')]
-
-ADM, VIG, USU = 'AP: Administrador de APP IPCAM', 'AP: Vigilante', 'AP: Usuario'
-CU = [
-    ('1. Registrar nivel de sensibilidad', 'Dar de alta un valor posible de sensibilidad para permitir la configuración de sensibilidad en la detección de un movimiento.', ADM),
-    ('2. Modificar nivel de sensibilidad', 'Actualizar los datos permitidos de un nivel de sensibilidad.', ADM),
-    ('3. Consultar nivel de sensibilidad', 'Visualizar los datos de un nivel de sensibilidad.', ADM),
-    ('4. Eliminar nivel de sensibilidad', 'Dar de baja un valor de nivel de sensibilidad para que no pueda ser usado en las siguientes configuraciones.', ADM),
-    ('5 a 8. Registrar, Modificar, Consultar y Eliminar tipo de sitio de vigilancia', 'ABMC de los tipos de sitio de vigilancia, para permitir la configuración de sitios de vigilancia.', ADM),
-    ('9. Registrar sitio de vigilancia', 'Registrar un lugar y su ubicación para ser identificado como sitio de vigilancia.', VIG),
-    ('10, 11. Modificar y Consultar sitio de vigilancia', 'Actualizar o visualizar los datos permitidos de un sitio de vigilancia.', VIG),
-    ('12. Eliminar sitio de vigilancia', 'Marcar un sitio de vigilancia como eliminado, para que no pueda ser monitoreado.', VIG),
-    ('13. Registrar zona de vigilancia', 'Registrar los datos de una zona de vigilancia para un sitio de vigilancia preexistente.', VIG),
-    ('14 a 16. Modificar, Consultar y Eliminar zona de vigilancia', 'Actualizar, visualizar o dar de baja una zona de vigilancia (para que ya no pueda ser monitoreada).', VIG),
-    ('17. Registrar periodo de vigilancia', 'Registrar el periodo de vigilancia para un sitio de vigilancia, indicando hora desde y hasta para cada día de la semana.', VIG),
-    ('18 a 20. Modificar, Consultar y Eliminar periodo de vigilancia', 'ABMC de los periodos de vigilancia de un sitio.', VIG),
-    ('21. Registrar cuenta', 'Registrar una cuenta con los datos del usuario seleccionando el tipo de plan deseado.', USU),
-    ('22 a 24. Modificar, Consultar y Eliminar cuenta', 'Actualizar o visualizar los datos de la cuenta y el tipo de plan elegido, o darla de baja para que no pueda ser usada para monitoreo.', USU),
-    ('25. Registrar cuenta con Google', 'Registrar cuenta de usuario, validando las credenciales a través del servicio provisto por Google.', 'AP: Usuario<br>AS: Autenticación Google'),
-    ('26. Iniciar sesión', 'Iniciar una sesión del sistema validando los permisos del usuario. Alternativamente el inicio de sesión puede hacerse con la cuenta de Google del usuario.', 'AP: Usuario<br>AS: Servicio Autenticación Google'),
-    ('27. Cerrar sesión', 'Cerrar la sesión del usuario.', USU),
-    ('28. Establecer dispositivo como cámara', 'Configurar dispositivo en modo cámara asociándole un sitio y zona donde estará ubicado. Solicitar permisos de acceso a cámara y micrófono.', VIG),
-    ('29. Establecer cámara activa de dispositivo', 'Seleccionar la cámara activa para un dispositivo en caso de que el dispositivo posea cámara delantera y trasera.', VIG),
-    ('30. Establecer dispositivo como monitor', 'Configurar un dispositivo en modo monitor para que pueda acceder a cada sitio de vigilancia y monitorear las cámaras.', VIG),
-    ('31. Registrar plan de vigilancia', 'Dar de alta un plan de vigilancia indicando las limitaciones de uso y precio.', ADM),
-    ('32 a 34. Modificar, Consultar y Eliminar plan de vigilancia', 'Actualizar o visualizar un plan de vigilancia, o darlo de baja para que no pueda ser seleccionado en las futuras cuentas.', ADM),
-    ('35. Activar streaming de vigilancia', 'Acceder al video que se está grabando en ese momento de una cámara particular.', VIG),
-    ('36. Detectar movimiento', 'Analizar los cuadros de video y según niveles de sensibilidad registrar en el dispositivo cámara un video con fecha y hora actual. Llama al CU 37 Sincronizar movimiento para enviar y registrar el movimiento en el servidor.', 'AP: N/A<br>AS: Dispositivo Cámara'),
-    ('37. Sincronizar movimiento', 'Registrar un movimiento en el servidor asignándole una url privada, notificando al dispositivo monitor por los medios habilitados. Llama al CU 38 Almacenar video de movimiento para guardar el video del movimiento.', 'AS: Dispositivo Monitor'),
-    ('38. Almacenar video de movimiento', 'Guardar el video del movimiento en el repositorio de archivos asignándole una url privada.', 'N/A'),
-    ('39. Visualizar movimiento', 'Abrir y reproducir el video de un movimiento.', VIG),
-    ('40. Clasificar movimiento', 'Marcar un movimiento según sea positivo o falso positivo; de esta forma se va entrenando un algoritmo de machine learning que contribuye a disminuir el registro de eventos que no deberían considerarse movimientos.', VIG),
-    ('41. Guardar movimiento', 'Marcar el movimiento para que no sea eliminado dentro de los 7 días incluyendo un título y descripción.', VIG),
-    ('42. Generar url pública del movimiento', 'Generar una url pública para el movimiento registrado. Se extiende con el CU 49 Publicar movimiento en redes sociales.', VIG),
-    ('43. Caducar movimientos', 'Eliminar el video del movimiento que tenga más de 7 días de antigüedad (la historia del movimiento no se pierde, sí el video).', 'N/A'),
-    ('44. Medir salud de dispositivo', 'Registrar los valores censados (nivel de batería, nivel de señal de conexión, cantidad de fotogramas registrados por segundo y cantidad de decibeles por segundo) para un dispositivo cámara cada 5 minutos.', 'AP: N/A<br>AS: Dispositivo Cámara'),
-    ('45. Verificar movimiento positivo', 'Marcar aquellos movimientos como positivos si ya han sido vistos por el usuario pasados 3 días desde su creación.', 'N/A'),
-    ('46. Generar reporte de salud por dispositivo', 'Mostrar gráficas para cada variable censada de un dispositivo cámara en un periodo de tiempo.', VIG),
-    ('47. Generar reporte de movimientos por sitio', 'Mostrar listado de movimientos por sitio de vigilancia en un periodo de tiempo, excluyendo los falsos positivos.', VIG),
-    ('48. Generar reporte de movimientos «falso positivo»', 'Mostrar listado de movimientos marcados como falsos positivos en un periodo de tiempo.', VIG),
-    ('49. Publicar movimiento en redes sociales', 'Publicar el link público del movimiento en una publicación para compartir por redes sociales de Meta (Facebook, Instagram y/o WhatsApp).', 'AP: Vigilante<br>AS: Servicio Publicación Meta'),
-]
-
+# El glosario y la lista de casos de uso, tal como vienen en el examen, están en dsi_finales_papel.py (IP_GLOS e IP_CU).
 RNF = [
     ('1', 'Arquitectura web', 'Las funcionalidades relacionadas a la administración del sistema deben desarrollarse en un entorno web.', 'Sí', 'El lenguaje de programación a utilizar debe ser compatible con la arquitectura web.'),
     ('2', 'Arquitectura mobile', 'Se dispondrá de una aplicación móvil que dará soporte al funcionamiento de un dispositivo como cámara IP de vigilancia, para llevar a cabo el seguimiento de lo que sucede en un espacio determinado en tiempo real, o como monitor para controlar y ver cada uno de los dispositivos establecidos como cámara, asociados a la cuenta.', 'Sí',
@@ -219,31 +173,15 @@ def cab(sub, tit, info):
 
 
 def doc():
-    h = cab('Enunciado transcripto y una resolución propia con microservicios', 'Final 21/04/2026 · Sistema de alarma y monitoreo IP CAM, resuelto',
+    h = cab('Una resolución propia con microservicios', 'Final 21/04/2026 · Sistema de alarma y monitoreo IP CAM: resolución',
               '<b class="t">Cómo fue</b><p>Un solo ejercicio práctico de <b>100 puntos</b>, con un mínimo en cada consigna (10, 25 y 15 puntos): «lea y analice atentamente la situación planteada y en base a ello diseñe las siguientes vistas arquitectónicas utilizando un estilo arquitectónico de microservicios». '
               'La cátedra da la descomposición en subdominios y la vista de funcionalidad; se pide justificarla y armar el diseño detallado y el despliegue. Es el práctico del 2º parcial, entero.</p>'
               '<table><tr><th>Consigna</th><th>Puntaje máx./mín.</th></tr>'
               '<tr><td style="text-align:left">1. Dada la vista arquitectónica de la funcionalidad presentada, justifique la inclusión de cada caso de uso en esta vista.</td><td>20 / 10</td></tr>'
               '<tr><td style="text-align:left">2. Vista de diseño detallada, utilizando un diagrama de componentes.</td><td>50 / 25</td></tr>'
               '<tr><td style="text-align:left">3. Vista de despliegue: distribución de software en hardware.</td><td>30 / 15</td></tr></table>'
-              '<p>El enunciado está pasado del escaneo que circuló (en blanco). Algunos ABMC de la lista se agruparon en una fila.</p>')
-    h += '<h2>Enunciado</h2><h3>Glosario</h3><ul class="glos">' + ''.join(f'<li><b>{a}:</b> {b}</li>' for a, b in GLOS) + '</ul>'
-    h += """<h3>Descripción del caso de estudio</h3>
-    <p>Una empresa emergente de la ciudad de Córdoba decidió invertir en una solución económica alternativa a los sistemas de alarma y monitoreo privados de costo elevado: una aplicación móvil, <b>IPCam</b>, que convierte un smartphone en una cámara de vigilancia (Android o iOS). Permite seguir en tiempo real lo que sucede en un espacio, como una habitación de una casa o un negocio. Los datos que captura con la cámara y el micrófono se envían a un servidor central, y desde cualquier dispositivo o página web se pueden consultar. Requiere acceso a una red Wi-Fi, 3G o 4G para enviar en tiempo real lo que está capturando.</p>
-    <p>IPCam se descarga desde el store de Android o iOS. Una vez instalada se crea una cuenta de usuario (email, nombre y apellido), que permite acceder desde cualquier otro dispositivo al video en tiempo real y demás opciones de configuración. Hay dos <b>planes de usuario</b>: <b>free</b> (gratuito: 1 dispositivo funcionando como cámara, hasta 12 s de grabación por movimiento y un único plan de vigilancia) y <b>premium</b> (precio anual, dispositivos ilimitados, resolución HD, hasta 30 s de grabación por movimiento y hasta 30 planes de vigilancia). En ambos casos la app solicita permisos de almacenamiento, cámara y micrófono. Creada y validada la cuenta, el usuario configura la vigilancia. Al iniciar sesión se valida que una cuenta gratuita no supere el máximo de dispositivos permitido; si lo supera, falla el inicio de sesión.</p>
-    <p><b>App Monitor.</b> El dispositivo monitor controla y ve cada uno de los dispositivos establecidos como cámara y asociados a la cuenta. Si el dispositivo se establece como monitor, el sistema solicita registrar y configurar un sitio de vigilancia: nombre, descripción, dirección y tipo de sitio (Hogar, Comercio o Depósito). Los sitios se pueden sectorizar en una o más zonas, con número, superficie y nivel de sensibilidad al movimiento (alta, media o baja). Se puede automatizar la vigilancia definiendo, según los planes de vigilancia disponibles para la cuenta, un <b>periodo de vigilancia</b>: un horario por cada día de la semana en que estará habilitada la detección de movimiento en cada sitio. Desde el monitor se puede elegir cualquier cámara de la cuenta, activar el streaming en tiempo real y cambiar entre la cámara trasera o delantera del dispositivo.</p>
-    <p><b>App Cámara.</b> Si al iniciar la aplicación el dispositivo se establece como cámara, se indica un nombre para la cámara, el sitio y la zona de vigilancia en la que estará ubicada. Además se puede establecer la cámara activa (delantera o trasera), habilitar o deshabilitar el micrófono, la resolución HD y la detección y registro de movimiento.</p>
-    <p><b>Detección de movimientos.</b> Finalizada la configuración, si está activada la detección, IPCam comienza a grabar. Los videos se analizan cada 10 segundos en busca de cambios en los fotogramas mediante un algoritmo de inteligencia artificial que, con determinados umbrales, establece si hubo o no movimiento; los umbrales varían según la sensibilidad configurada para cada zona. Si no hay movimiento, los últimos 10 segundos se descartan; si lo hay, se guarda el video, de entre 2 segundos y el máximo del plan. Los videos permanecen en la memoria del dispositivo hasta que se puedan enviar al servidor central; si no hay internet, se descartan luego del 3er intento de sincronización y nunca se registra el movimiento. Con conexión, el video se envía al servidor y se crea un movimiento en estado <b>Detectado</b>, con la url de la ubicación del video dentro de un repositorio de archivos, y se envía una notificación push al monitor (si las notificaciones están habilitadas para la zona). Cada movimiento queda asociado a la zona donde se produjo, con fecha y hora de creación, duración y la cámara que lo detectó.</p>
-    <p>Al recibir la notificación, el usuario puede reproducir el video (queda registrado que fue visto) y marcarlo como <b>negativo</b> si se trata, por ejemplo, de la mascota o de un cambio de iluminación o un reflejo: así se entrena un algoritmo de machine learning que disminuye los eventos que no deberían considerarse movimientos. Si pasados 3 días de visto no se clasificó como negativo, pasa automáticamente a <b>positivo</b>, para alimentar al algoritmo con casos positivos también. Los videos se mantienen en el servidor 7 días. Si el usuario guarda un movimiento (con un título y un mensaje descriptivo), se registra la fecha y hora y no se elimina a los 7 días, pero sí al mes. Los movimientos guardados se pueden compartir con un link público, registrando la fecha y hora en que se compartió. Si un movimiento no se guardó ni compartió, su video se elimina a los 7 días de su creación.</p>
-    <p><b>Estado de salud de las cámaras.</b> Cada dispositivo cámara registra cada 5 minutos su estado de salud: nivel de batería, nivel de señal de conexión, fotogramas registrados por segundo y decibeles por segundo.</p>
-    <p><b>Reportes.</b> El usuario puede ver sus movimientos desde el monitor y desde la web, iniciando sesión. Desde ambos puede obtener reportes de los movimientos detectados en un periodo para cada sitio o zona, y el estado de salud de cada dispositivo indicando la cantidad de desconexiones.</p>
-    <p><b>Objetivo del producto:</b> gestionar movimientos detectados en zonas de vigilancia utilizando dispositivos como cámaras y obtener reportes relacionados con los movimientos y los dispositivos. <b>Alcance:</b> administrar sitios de vigilancia y sus tipos; administrar zonas de vigilancia; administrar niveles de sensibilidad; gestionar planes de vigilancia; gestionar dispositivos; gestionar movimientos; administrar usuarios con sus perfiles y permisos; generar reportes de movimientos detectados y de la salud de los dispositivos.</p>
-    <p><b>Listado de casos de uso</b> (no exhaustivo):</p>"""
-    h += P.tabla(['Caso de uso', 'Objetivo o breve descripción', 'Actor'], CU, 'lcu')
-    h += '<p><b>Requerimientos no funcionales</b></p>' + P.tabla(['Nº', 'Nombre', 'Descripción', 'SPA', 'Justificación'], RNF, 'rnf')
-    h += """<h3>Descomposición por subdominios (la da la cátedra)</h3>
-    <p>Tres «service containment spaces»: <b>dominios core</b> (Aprendizaje sobre movimientos, Gestión de movimientos), <b>dominios de soporte</b> (Lugares de vigilancia, Cámaras, Planes de vigilancia, Tipos de cuentas de usuario) y <b>dominios genéricos</b> (Integración con Google, Integración con Meta, Notificaciones push, Usuarios). La vista de funcionalidad que da la cátedra está en la primera hoja apaisada.</p>
-    <h2>Resolución</h2>
+              '<p>El enunciado completo (glosario, caso de estudio, los 49 casos de uso, los RNF, la descomposición en subdominios y la vista de funcionalidad que da la cátedra) está en la otra hoja, como se entrega en el examen y anotado a mano.</p>')
+    h += """    <h2>Resolución</h2>
     <div class="porque">Una resolución posible, con el formato de los casos resueltos de la cátedra (App Reclamos y el tipo parcial del Consultorio, en el 2º parcial). Lo que más se evalúa: que cada caso de uso tenga una razón arquitectónica (un RNF, un subdominio núcleo, un actor secundario externo o un patrón que define a los demás) y que cada subdominio sea un microservicio con su base.</div>
     <h3>1 · Por qué cada caso de uso de la vista de funcionalidad</h3>"""
     h += P.tabla(['Caso de uso', 'Justificación'], JUST, 'just')
@@ -253,9 +191,7 @@ def doc():
     <li><b>Descomposición por subdominio</b> y <b>base de datos por servicio</b>: un servicio por subdominio, con sus datos privados.</li>
     <li><b>API Gateway con Backends for Frontends:</b> un gateway para la app móvil, otro para la web y uno público para los sistemas externos (Google, Meta y el proveedor de notificaciones push).</li>
     <li><b>Multiple Services per Host</b> (RNF 10): todo en un solo servidor en la nube, cada servicio en su proceso o contenedor.</li></ul>
-    <p>Ojo con lo que corre <b>en el celular</b>: la detección (cada 10 segundos, con los umbrales de la zona), el almacén local de videos con los 3 reintentos de sincronización y la medición de salud cada 5 minutos van en la app, no en el servidor. Las hojas que siguen tienen la vista de funcionalidad, el diseño global, el diseño detallado y el despliegue.</p>"""
-    h += P.hoja('1 · Vista arquitectónica de la funcionalidad (la da la cátedra)', cu_ipcam(),
-                '<p>El Administrador y el Vigilante heredan de Usuario el inicio de sesión. El 37 <b>extiende</b> al 36 (si hay movimiento, se sincroniza) e <b>incluye</b> al 38; el 49 extiende al 42. Los dispositivos y los servicios de Google y Meta son actores secundarios.</p>', alto=156)
+    <p>Ojo con lo que corre <b>en el celular</b>: la detección (cada 10 segundos, con los umbrales de la zona), el almacén local de videos con los 3 reintentos de sincronización y la medición de salud cada 5 minutos van en la app, no en el servidor. Las hojas que siguen tienen el diseño global, el diseño detallado y el despliegue (la vista de funcionalidad está en el enunciado: el 37 <b>extiende</b> al 36 e <b>incluye</b> al 38; el 49 extiende al 42).</p>"""
     nota = """<ul><li><b>Interfaces de usuario:</b> la app móvil (modo cámara y modo monitor) y la web para administración y reportes.</li>
     <li><b>Backends for Frontends:</b> cada interfaz entra por su gateway; los sistemas externos, por el PublicAPIGateway.</li>
     <li><b>Un microservicio por subdominio</b>, cada uno con su base; los de integración (Google, Meta, push) sin base.</li></ul>"""
@@ -272,5 +208,5 @@ def doc():
 
 if __name__ == '__main__':
     os.makedirs(os.path.dirname(DEST), exist_ok=True)
-    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · Final 21/04/2026 (IP CAM), resuelto', 'DSI · Final 21/04/2026 (IP CAM), resuelto')
+    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · Final 21/04/2026 (IP CAM) · Resolución', 'DSI · Final 21/04/2026 (IP CAM) · Resolución')
     print(os.path.relpath(DEST, RAIZ), n, 'págs.')
