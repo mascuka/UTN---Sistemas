@@ -69,6 +69,13 @@ def secuencia(participantes, mensajes, ancho_col=104, paso=19, por_hoja=600, tit
     W = 60 + (len(participantes) - 1) * ancho_col + 70
     ult = participantes[-1][0]                    # lugar para el texto de las autollamadas de la última columna
     W += max([0] + [int(5.2 * len(m[3])) - 40 for m in mensajes if m[0] in 'mr' and m[1] == m[2] == ult])
+    def derecha(m):                               # hasta dónde llega a la derecha cada mensaje o recuadro (para que no se corte)
+        if m[0] in ('m', 'r'):
+            return X(m[1]) + 24 + 5.2 * len(m[3]) if m[1] == m[2] else min(X(m[1]), X(m[2])) + 10 + 5.2 * len(m[3])
+        if m[0] in ('loop', 'opt'):
+            return max(X(m[2]) + 50 + 5.0 * len(m[1]), X(m[3]) + 34)
+        return 0
+    W = max(W, int(max([0] + [derecha(m) for m in mensajes])) + 12)
     hojas, filas = [], []
     alto = lambda m: {'loop': 20, 'opt': 20, 'fin': 12, 'nota': 26}.get(m[0], paso + 9 if m[0] in 'mr' and m[1] == m[2] else paso)
     acum = 0
@@ -235,7 +242,9 @@ def clases(cajas, asociaciones, W, H):
     asociaciones: [(desde, hacia, rol_y_multiplicidad, tipo)] con tipo 'nav' (flecha), 'dep' (dependencia punteada),
     'comp' (rombo lleno en 'desde'), 'agr' (rombo vacío en 'desde'), 'gen' (herencia: triángulo vacío en 'hacia', la superclase),
     'real' (realización: punteada con triángulo vacío en 'hacia', la interfaz).
-    Opcional 5º elemento: (dx, dy) para mover el rótulo. Una caja con abst=True es abstracta (nombre en cursiva, «abstract»)."""
+    Opcional 5º elemento: (dx, dy) para mover el rótulo (o None); 6º: lista de puntos (x, y) por donde pasa la línea, para que no
+    cruce otras cajas (la punta va en el último tramo). Si hay dos asociaciones entre las mismas clases, van en paralelo.
+    Una caja con abst=True es abstracta (nombre en cursiva, «abstract»)."""
     alto = {}
     s = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='{H}' viewBox='0 0 {W} {H}' {FUENTE}>"]
     def h(n):
@@ -249,10 +258,32 @@ def clases(cajas, asociaciones, W, H):
         return x + dx * f, y + dy * f
     import math
     lineas, rotulos = [], []
+    # si hay varias asociaciones entre las mismas dos clases (p. ej. origen y destino), las líneas van separadas, en paralelo
+    total, vista = {}, {}
+    for a in asociaciones:
+        total[frozenset(a[:2])] = total.get(frozenset(a[:2]), 0) + 1
     for a in asociaciones:
         d, hcia, rot, tipo = a[:4]
-        mov = a[4] if len(a) > 4 else (0, 0)
-        p0 = borde(d, centro(hcia)); p1 = borde(hcia, centro(d))
+        mov = (a[4] if len(a) > 4 else None) or (0, 0)
+        via = list(a[5]) if len(a) > 5 and a[5] else []      # puntos de quiebre, para que la línea no pase por encima de otra caja
+        p0 = borde(d, via[0] if via else centro(hcia)); p1 = borde(hcia, via[-1] if via else centro(d))
+        par = frozenset((d, hcia)); k = vista.get(par, 0); vista[par] = k + 1
+        diamante_hacia = via[0] if via else None
+        if via:                                                 # los tramos hasta el último quiebre, sin punta
+            g = " stroke-dasharray='5,3'" if tipo in ('dep', 'real') else ''
+            col = '#475569' if tipo == 'dep' else TX
+            for (xa, ya), (xb, yb) in zip([p0] + via[:-1], via):
+                lineas.append(f"<line x1='{xa:.1f}' y1='{ya:.1f}' x2='{xb:.1f}' y2='{yb:.1f}' stroke='{col}' stroke-width='1.1'{g}/>")
+            if tipo in ('comp', 'agr'):
+                p_diam = p0
+            p0 = via[-1]
+        elif total[par] > 1:
+            off = (k - (total[par] - 1) / 2) * 16
+            L = math.hypot(p1[0] - p0[0], p1[1] - p0[1]) or 1
+            nx, ny = -(p1[1] - p0[1]) / L * off, (p1[0] - p0[0]) / L * off
+            if tuple(sorted((d, hcia))) != (d, hcia):      # el mismo lado para las dos, vayan en el sentido que vayan
+                nx, ny = -nx, -ny
+            p0, p1 = (p0[0] + nx, p0[1] + ny), (p1[0] + nx, p1[1] + ny)
         if tipo == 'dep':
             lineas.append(_flecha(*p0, *p1, color='#475569', punta='abierta', guiones=True))
         elif tipo == 'gen':
@@ -262,8 +293,9 @@ def clases(cajas, asociaciones, W, H):
         else:
             lineas.append(_flecha(*p0, *p1, punta='abierta'))
             if tipo in ('comp', 'agr'):
-                ang = math.atan2(p1[1] - p0[1], p1[0] - p0[0]); c_, s_ = math.cos(ang), math.sin(ang)
-                pts = [(p0[0], p0[1]), (p0[0] + 7 * c_ - 4 * s_, p0[1] + 7 * s_ + 4 * c_), (p0[0] + 14 * c_, p0[1] + 14 * s_), (p0[0] + 7 * c_ + 4 * s_, p0[1] + 7 * s_ - 4 * c_)]
+                q0, q1 = (p_diam, diamante_hacia) if via else (p0, p1)
+                ang = math.atan2(q1[1] - q0[1], q1[0] - q0[0]); c_, s_ = math.cos(ang), math.sin(ang)
+                pts = [(q0[0], q0[1]), (q0[0] + 7 * c_ - 4 * s_, q0[1] + 7 * s_ + 4 * c_), (q0[0] + 14 * c_, q0[1] + 14 * s_), (q0[0] + 7 * c_ + 4 * s_, q0[1] + 7 * s_ - 4 * c_)]
                 lineas.append("<polygon points='" + ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts) + f"' fill='{TX if tipo == 'comp' else 'white'}' stroke='{TX}'/>")
         if rot:
             # rótulo cerca de la punta (lado "hacia")
@@ -274,7 +306,7 @@ def clases(cajas, asociaciones, W, H):
                 ax, ay, aw = tx - 2.6 * len(rot) - 2, ty - 9, 5.2 * len(rot) + 4
                 return any(ax < c['x'] + c['w'] and ax + aw > c['x'] and ay < c['y'] + h(n) and ay + 12 > c['y'] for n, c in cajas.items())
             # si el rótulo cae sobre una caja, se prueba más adentro de la línea o un poco arriba/abajo
-            cands = [(fr0, 0)] if len(a) > 4 else [(fr, dy) for dy in (0, -10, 12, -22, 24) for fr in (fr0, 0.4, 0.5, 0.6, 0.25, 0.7)]
+            cands = [(fr0, 0)] if len(a) > 4 and a[4] else [(fr, dy) for dy in (0, -10, 12, -22, 24) for fr in (fr0, 0.4, 0.5, 0.6, 0.25, 0.7)]
             tx, ty = next((lugar(*c_) for c_ in cands if not pisa(*lugar(*c_))), lugar(fr0, 0))
             if pisa(tx, ty):
                 import sys; print(f'aviso: el rótulo «{rot}» ({d} → {hcia}) pisa una caja', file=sys.stderr)
