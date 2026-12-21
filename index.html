@@ -721,6 +721,12 @@
   .now-row > div{flex:1;min-width:0}
   .cine-btn{display:none;flex-shrink:0;margin-top:12px;align-items:center;gap:7px;font:inherit;font-size:.84rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
   .cine-btn:hover{border-color:var(--accent);color:var(--accent)}
+  /* «Ver en YouTube»: siempre visible (los videos con restricción de edad solo se pueden ver allá) */
+  .yt-btn{display:inline-flex;flex-shrink:0;margin-top:12px;align-items:center;gap:7px;font-size:.84rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;white-space:nowrap;text-decoration:none}
+  .yt-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .yt-btn svg{width:16px;height:16px}
+  .yt-solo{height:100%;display:grid;place-items:center;align-content:center;gap:14px;color:#ddd;text-align:center;padding:24px;line-height:1.45}
+  .yt-solo a{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#111;font-weight:600;border-radius:999px;padding:9px 18px;text-decoration:none}
   .cine-btn svg{width:18px;height:18px}
   .pl-flechas{display:none;gap:6px;margin-left:auto}
   .pl-flechas button{width:32px;height:32px;display:grid;place-items:center;font:inherit;font-size:1.2rem;line-height:1;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:50%;cursor:pointer}
@@ -7699,6 +7705,7 @@ function mountPlayer(videos, titulo){
           <div class="player" id="player"></div>
           <div class="now-row">
             <div><div class="now-title" id="nowTitle"></div><div class="now-desc" id="nowDesc"></div></div>
+            <a class="yt-btn" id="ytBtn" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>Ver en YouTube</a>
             <button class="cine-btn" id="cineBtn" type="button"></button>
           </div>
         </div>
@@ -7764,6 +7771,18 @@ function mountPlayer(videos, titulo){
     const i = lista.findIndex(v => (v.id || null) === actual);
     for(let j = i + 1; j < lista.length; j++) if(lista[j].id){ elegido = true; play(j, true); return; }
   };
+  // YouTube no deja ver acá los videos con restricción de edad (ni con la cuenta de un mayor de edad) ni los que su dueño no
+  // deja insertar: en vez del cartel de YouTube, se explica y se ofrece abrirlo allá
+  const soloEnYouTube = codigo => {
+    const v = lista.find(x => (x.id || null) === actual);
+    if(!v) return;
+    quitarYT();
+    const url = "https://www.youtube.com/watch?v=" + v.id + (ytInicio(v.url) ? "&t=" + ytInicio(v.url) : "");
+    $("#player").innerHTML = `<div class="yt-solo"><div>${codigo === 100
+      ? "Este video ya no está en YouTube (lo borraron o lo hicieron privado)."
+      : "YouTube no deja ver este video dentro de otra página: tiene <b>restricción de edad</b> o su dueño no permite insertarlo.<br>En YouTube sí se ve: si tu cuenta es de mayor de edad, entra directo."}</div>
+      <a href="${url}" target="_blank" rel="noopener">Ver en YouTube ↗</a></div>`;
+  };
   const crearYT = (YT, v, auto) => {
     $("#player").innerHTML = '<div id="ytPlayer"></div>';
     const vars = { rel: 0, playsinline: 1, autoplay: auto ? 1 : 0 };
@@ -7788,7 +7807,8 @@ function mountPlayer(videos, titulo){
             if(Math.abs(e.target.getPlaybackRate() - velGuardada()) > 0.01) e.target.setPlaybackRate(velGuardada());
           }
           if(e.data === YT.PlayerState.ENDED) siguiente();
-        }
+        },
+        onError: e => { if([100, 101, 150, 153].includes(e.data)) soloEnYouTube(e.data); }
       }
     });
   };
@@ -7801,6 +7821,8 @@ function mountPlayer(videos, titulo){
     $("#nowDesc").textContent = [v.bloque, `Video ${i + 1} de ${lista.length}`, v.detalle].filter(Boolean).join(" · ");
     $("#plCount").textContent = `${i + 1} / ${lista.length}`;
     marcarActivo(i);
+    const ytb = $("#ytBtn");
+    if(ytb){ ytb.hidden = !v.id; if(v.id) ytb.href = "https://www.youtube.com/watch?v=" + v.id + (ytInicio(v.url) ? "&t=" + ytInicio(v.url) : ""); }
     if(!v.id){
       quitarYT();
       $("#player").innerHTML = `<div style="height:100%;display:grid;place-items:center;color:#aaa;text-align:center;padding:20px">Este video todavía no tiene link.<br>Pegá la URL de YouTube en el código.</div>`;
