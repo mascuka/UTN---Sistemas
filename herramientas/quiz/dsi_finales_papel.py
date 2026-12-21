@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""DSI · los dos finales de 2026 con el enunciado «en papel», como lo entrega la cátedra, y anotado a mano.
+"""DSI · los dos finales de 2026: el enunciado «en papel», como lo entrega la cátedra y anotado a mano, y a continuación,
+en el mismo PDF, la resolución (con el estilo de siempre, en colores), para que se note qué es lo que te dan y qué es la
+resolución.
 
-- material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-enunciado.pdf
-- material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-enunciado.pdf
+- material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resuelto.pdf
+- material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resuelto.pdf
 
 La hoja copia el formato del examen: el encabezado de la cátedra en cada hoja (escudo de la UTN, «EXAMEN FINAL – fecha»),
 el recuadro para el nombre, la tabla de consignas con el puntaje, las tablas del glosario, las reglas de negocio y el caso
@@ -14,14 +16,15 @@ Los textos están pasados de las fotos y el escaneo que circularon (en blanco, s
 encabezado de un parcial de la cátedra (fuentes/dsi3). En el del 04/08, la vista dinámica de análisis no se lee entera en
 la foto: está rearmada con lo que se lee y con los métodos de la vista estática (y lo dice una nota a mano).
 
-Las resoluciones van aparte: dsi_final_state.py (State) y dsi_final.py (IP CAM).
+Las resoluciones (el HTML) están en dsi_final_state.py (State) y dsi_final.py (IP CAM). El PDF tiene marcadores para saltar
+a cada parte, y la primera hoja dice, a mano, desde qué hoja empieza la resolución.
 Desde la raíz:  python3 herramientas/quiz/dsi_finales_papel.py [state|ipcam]
 """
 import os, re, subprocess, sys, tempfile
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import pymupdf                                                    # noqa: E402
-from aco import chromium, RAIZ                                    # noqa: E402
+from aco import chromium, html_a_pdf, RAIZ                        # noqa: E402
 import dsi_final_state as ST                                      # noqa: E402
 import dsi_final as IP                                            # noqa: E402
 from anotar import anotar_pdf, AZUL, ROJO, VERDE, GRIS            # noqa: E402
@@ -466,6 +469,7 @@ def repartir(d, marcas):
 def plan_state(d):
     """lo que marcaría alguien que estudia el final"""
     return repartir(d, [
+        {'t': 'Apellido y Nombre:', 'n': f'así te lo dan · la resolución sigue después de la hoja {len(d)}', 'c': VERDE, 'lado': 'arriba'},
         {'t': 'modificar el comportamiento variable de la clase', 'm': 'hl', 'n': 'comportamiento que cambia según el estado → patrón <b>STATE</b>', 'c': ROJO},
         {'t': 'de acuerdo con la situación en la que se encuentra', 'm': 'hl'},
         {'t': 'incluyendo todos los cambios necesarios', 'm': R, 'n': 'no alcanza con dibujar: marcar qué mensajes cambian'},
@@ -498,6 +502,7 @@ def plan_state(d):
 
 def plan_ipcam(d):
     return repartir(d, [
+        {'t': 'Apellido y Nombre:', 'n': f'así te lo dan · la resolución sigue después de la hoja {len(d)}', 'c': VERDE, 'lado': 'arriba'},
         {'t': 'estilo arquitectónico de microservicios', 'm': 'hl', 'n': 'un servicio por subdominio, cada uno con su BD', 'c': ROJO},
         {'t': 'justifique la', 'm': 'hl', 'n': 'por qué es SPA: RNF, actor externo, núcleo o el que define a los demás (ABMC, reporte)'},
         {'t': '50/25', 'm': R, 'n': 'lo que más pesa', 'c': ROJO},
@@ -531,31 +536,42 @@ def plan_ipcam(d):
 
 
 FINALES = {
-    'state': dict(doc=doc_state, plan=plan_state, catedra='Cátedra Diseño de Sistemas de Información', examen='EXAMEN FINAL – 04/08/2026', pie='pagina',
-                  destino='final-2026-08-04-state-enunciado.pdf', titulo='DSI · Final 04/08/2026 (solicitudes de servicio) · Enunciado anotado'),
-    'ipcam': dict(doc=doc_ipcam, plan=plan_ipcam, catedra='Cátedra de Diseño de Sistemas de Información', examen='EXAMEN FINAL – 21/04/2026', pie='hoja',
-                  destino='final-2026-04-21-ipcam-enunciado.pdf', titulo='DSI · Final 21/04/2026 (IP CAM) · Enunciado anotado'),
+    'state': dict(doc=doc_state, plan=plan_state, res=ST.doc, catedra='Cátedra Diseño de Sistemas de Información', examen='EXAMEN FINAL – 04/08/2026', pie='pagina',
+                  destino='final-2026-08-04-state-resuelto.pdf', titulo='DSI · Final 04/08/2026 (solicitudes de servicio, State), resuelto',
+                  pie_res='Diseño de Sistemas de Información · Final 04/08/2026 (solicitudes de servicio, State) · Resolución'),
+    'ipcam': dict(doc=doc_ipcam, plan=plan_ipcam, res=IP.doc, catedra='Cátedra de Diseño de Sistemas de Información', examen='EXAMEN FINAL – 21/04/2026', pie='hoja',
+                  destino='final-2026-04-21-ipcam-resuelto.pdf', titulo='DSI · Final 21/04/2026 (IP CAM, microservicios), resuelto',
+                  pie_res='Diseño de Sistemas de Información · Final 21/04/2026 (IP CAM) · Resolución'),
 }
 
 
-def armar(cual, sin_notas=False):
+def armar(cual):
+    """el enunciado en la hoja de la cátedra, anotado, y detrás la resolución, en un solo PDF"""
     f = FINALES[cual]
     with tempfile.TemporaryDirectory() as tmp:
-        crudo = os.path.join(tmp, 'crudo.pdf')
-        d = encabezar(html_a_pdf_papel(f['doc'](), crudo), f['catedra'], f['examen'], f['pie'])
-        destino = os.path.join(DIR, f['destino'])
-        if sin_notas:
-            d.set_metadata({'title': f['titulo'], 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': ''})
-            d.save(destino, garbage=4, deflate=True)
-            return len(d)
+        d = encabezar(html_a_pdf_papel(f['doc'](), os.path.join(tmp, 'crudo.pdf')), f['catedra'], f['examen'], f['pie'])
         limpio = os.path.join(tmp, 'limpio.pdf'); d.save(limpio)
         d = pymupdf.open(limpio)
         escalas = {i: .84 for i, pg in enumerate(d) if pg.rect.width < 900}        # las hojas de texto se achican para las notas
-        return anotar_pdf(d, f['plan'](d), destino, f['titulo'], tam=10.5, escalas=escalas)
+        anotado, resolucion = os.path.join(tmp, 'enunciado.pdf'), os.path.join(tmp, 'resolucion.pdf')
+        anotar_pdf(d, f['plan'](d), anotado, f['titulo'], tam=10.5, escalas=escalas)
+        html_a_pdf(f['res'](), resolucion, f['pie_res'], f['titulo'])
+        out = pymupdf.open(anotado)
+        n_enun = len(out)
+        out.insert_pdf(pymupdf.open(resolucion))
+        out.set_toc([[1, 'El examen, como lo da la cátedra (anotado)', 1], [1, 'Resolución', n_enun + 1]])
+        out.set_metadata({'title': f['titulo'], 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': ''})
+        out.del_xml_metadata()
+        destino = os.path.join(DIR, f['destino'])
+        out.save(destino, garbage=4, deflate=True)
+        return n_enun, len(out) - n_enun
+
+
+def main(cuales=None):
+    for c in cuales or list(FINALES):
+        e, r = armar(c)
+        print(os.path.relpath(os.path.join(DIR, FINALES[c]['destino']), RAIZ), f'{e} hojas de enunciado + {r} de resolución')
 
 
 if __name__ == '__main__':
-    cuales = [a for a in sys.argv[1:] if a in FINALES] or list(FINALES)
-    for c in cuales:
-        n = armar(c, '--sin-notas' in sys.argv)
-        print(os.path.relpath(os.path.join(DIR, FINALES[c]['destino']), RAIZ), n, 'hojas')
+    main([a for a in sys.argv[1:] if a in FINALES])

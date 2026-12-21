@@ -7,19 +7,18 @@ uso de la máquina de estados no se leen y van sin número. Las fotos no se publ
 reglas, caso de uso, máquina de estados y la realización de análisis) están acá; la hoja «en papel», como la da la cátedra
 y anotada a mano, la arma dsi_finales_papel.py.
 
-Arma material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resolucion.pdf.
+La resolución va en el mismo PDF que el enunciado, después de la hoja de la cátedra:
+material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resuelto.pdf (lo arma dsi_finales_papel.py).
 Desde la raíz:  python3 herramientas/quiz/dsi_final_state.py
 """
 import os, sys
 from html import escape
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from aco import html_a_pdf, RAIZ                                   # noqa: E402
 import aco_parciales_2023 as A                                     # noqa: E402
 import dsi1_parciales as P1                                        # noqa: E402
 from dsi_diagramas import maquina, clases, secuencia               # noqa: E402
 
-DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'final', 'final-2026-08-04-state-resolucion.pdf')
 
 GLOS = [('Gestor de servicio', 'empleado de la empresa, que trabaja en la Gerencia de Sistemas, y es responsable de la gestión de las solicitudes asociadas a un servicio en particular.'),
         ('Informador', 'empleado logueado en SST que crea solicitudes de servicio y luego da la conformidad o no a la resolución de la solicitud de servicio.'),
@@ -387,14 +386,14 @@ setFechaHoraHasta(fh)     fechaHoraHasta = fh"""),
 
 def doc():
     h = (f'<div class="cab"><small>Diseño de Sistemas de Información · Final</small><h1>Final 04/08/2026 · Gestión de solicitudes de servicio (patrón State): resolución</h1>'
-         f'<p>Una resolución propia con el patrón State: diseño, secuencia y especificación</p></div>')
+         f'<p>Hasta acá, el examen como te lo dan. Desde acá, una resolución propia con el patrón State: diseño, secuencia y especificación</p></div>')
     h += """<div class="enun"><b class="t">Cómo fue</b>
     <p>Un solo ejercicio práctico de <b>100 puntos</b>, con un mínimo en cada consigna: el práctico del 3º parcial (patrones de diseño). «Se pide al estudiante que lea y analice atentamente la situación planteada y en base a ello: <b>rediseñe la realización de caso de uso de análisis presentada aplicando el patrón de diseño adecuado</b>, para resolver la siguiente problemática de diseño: diseñar un mecanismo que permita <b>modificar el comportamiento variable de la clase <i>SolicitudDeServicio</i>, de acuerdo con la situación en la que se encuentra</b>. Modelar la dinámica del escenario del caso de uso descripto.» El enunciado no nombra el patrón: «comportamiento que cambia según la situación (el estado) en la que está» es <b>State</b>.</p>
     <table><tr><th>Consigna</th><th>Puntaje / mínimo</th></tr>
     <tr><td style="text-align:left">A. Vista de diseño de la <b>estructura completa</b> utilizando un diagrama de clases que incluya la especificación de la signatura de los métodos utilizados y la especificación completa de los atributos, que muestre el rediseño resultante de la aplicación del patrón que resuelve el problema de diseño.</td><td>35 / 17</td></tr>
     <tr><td style="text-align:left">B. Vista dinámica utilizando un diagrama de secuencia, que modele el comportamiento resultante del rediseño del escenario de la realización de caso de uso de análisis, <b>incluyendo todos los cambios necesarios</b>, como consecuencia de la aplicación del patrón elegido.</td><td>45 / 22</td></tr>
     <tr><td style="text-align:left">C. Especificación del comportamiento: describir y explicar la utilidad del patrón, su estructura aplicada al caso en concreto, los principios de diseño involucrados y la implementación de cada uno de los métodos definidos en la estructura, con una descripción textual o pseudocódigo.</td><td>20 / 10</td></tr></table>
-    <p>El enunciado completo (glosario, reglas de negocio, el caso de uso 05, la máquina de estados y la realización de análisis que da la cátedra) está en la otra hoja, como se entrega en el examen y anotado a mano.</p></div>"""
+    <p>El enunciado completo (glosario, reglas de negocio, el caso de uso 05, la máquina de estados y la realización de análisis que da la cátedra) está en las hojas de antes, como se entrega en el examen y anotado a mano.</p></div>"""
     h += """<h3>Lo que da la cátedra · La realización de análisis del escenario</h3>
     <p>El examen trae la vista estática y la dinámica de análisis del escenario (están en el enunciado). Sus clases son las mismas de la vista de diseño de abajo, con estas diferencias: <b>Estado</b> es una entidad con <i>nombre</i>, <i>descripcion</i> y los métodos <i>esAsignada()</i>, <i>esCancelada()</i>, <i>esCreada()</i> y <i>esReabierta()</i>; <b>CambioDeEstado</b> (<i>fechaHoraDesde</i>, <i>fechaHoraHasta</i>) conoce a su Estado y tiene <i>esActual()</i>, <i>esPendienteDeAnalisis()</i>, <i>finalizarCambioDeEstado()</i>, <i>getFechaHoraDesde()</i>, <i>new()</i> y <i>tieneEstadoAsignada()</i>; y <b>SolicitudDeServicio</b> no conoce un estado actual: lo busca entre sus cambios de estado (<i>estoyPendienteDeAnalisis()</i>, <i>estaEnEstadoAsignada()</i>, <i>finalizarCEActual()</i>, <i>crearCE()</i>). La pantalla es <i>PantallaAnalizarSolicitud</i> y el control, <i>GestorAnalizarSolicitud</i>, con los mismos nombres de métodos que se usan abajo. En la secuencia, lo que depende del estado es lo que cambia con el patrón:</p>"""
     h += ('<table class="rn"><tr><th>Dónde</th><th>Análisis (lo que da la cátedra)</th><th>Rediseño con State</th></tr>' +
@@ -424,6 +423,5 @@ def doc():
 
 
 if __name__ == '__main__':
-    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · Final 04/08/2026 (solicitudes de servicio, State) · Resolución',
-                   'DSI · Final 04/08/2026 (State) · Resolución')
-    print(os.path.relpath(DEST, RAIZ), n, 'págs.')
+    import dsi_finales_papel
+    dsi_finales_papel.main(['state'])

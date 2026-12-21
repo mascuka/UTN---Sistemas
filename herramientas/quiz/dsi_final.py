@@ -6,19 +6,18 @@ dsi_finales_papel.py (que usa de acá los RNF y la vista de funcionalidad).
 El enunciado llegó escaneado (en blanco, sin datos de nadie). La cátedra da la descomposición en subdominios y la vista de
 funcionalidad; se pide justificar los casos de uso de esa vista, la vista de diseño detallada (componentes) y el despliegue.
 
-Arma material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resolucion.pdf.
+La resolución va en el mismo PDF que el enunciado, después de la hoja de la cátedra:
+material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resuelto.pdf (lo arma dsi_finales_papel.py).
 Desde la raíz:  python3 herramientas/quiz/dsi_final.py
 """
 import os, sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-from aco import html_a_pdf, RAIZ                      # noqa: E402
 import aco_parciales_2023 as A                        # noqa: E402
 import dsi1_parciales as P1                           # noqa: E402
 import dsi2_parciales as P                            # noqa: E402
 from dsi_diagramas import casos_de_uso, componentes   # noqa: E402
 
-DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'final', 'final-2026-04-21-ipcam-resolucion.pdf')
 
 # El glosario y la lista de casos de uso, tal como vienen en el examen, están en dsi_finales_papel.py (IP_GLOS e IP_CU).
 RNF = [
@@ -173,14 +172,14 @@ def cab(sub, tit, info):
 
 
 def doc():
-    h = cab('Una resolución propia con microservicios', 'Final 21/04/2026 · Sistema de alarma y monitoreo IP CAM: resolución',
+    h = cab('Hasta acá, el examen como te lo dan. Desde acá, una resolución propia con microservicios', 'Final 21/04/2026 · Sistema de alarma y monitoreo IP CAM: resolución',
               '<b class="t">Cómo fue</b><p>Un solo ejercicio práctico de <b>100 puntos</b>, con un mínimo en cada consigna (10, 25 y 15 puntos): «lea y analice atentamente la situación planteada y en base a ello diseñe las siguientes vistas arquitectónicas utilizando un estilo arquitectónico de microservicios». '
               'La cátedra da la descomposición en subdominios y la vista de funcionalidad; se pide justificarla y armar el diseño detallado y el despliegue. Es el práctico del 2º parcial, entero.</p>'
               '<table><tr><th>Consigna</th><th>Puntaje máx./mín.</th></tr>'
               '<tr><td style="text-align:left">1. Dada la vista arquitectónica de la funcionalidad presentada, justifique la inclusión de cada caso de uso en esta vista.</td><td>20 / 10</td></tr>'
               '<tr><td style="text-align:left">2. Vista de diseño detallada, utilizando un diagrama de componentes.</td><td>50 / 25</td></tr>'
               '<tr><td style="text-align:left">3. Vista de despliegue: distribución de software en hardware.</td><td>30 / 15</td></tr></table>'
-              '<p>El enunciado completo (glosario, caso de estudio, los 49 casos de uso, los RNF, la descomposición en subdominios y la vista de funcionalidad que da la cátedra) está en la otra hoja, como se entrega en el examen y anotado a mano.</p>')
+              '<p>El enunciado completo (glosario, caso de estudio, los 49 casos de uso, los RNF, la descomposición en subdominios y la vista de funcionalidad que da la cátedra) está en las hojas de antes, como se entrega en el examen y anotado a mano.</p>')
     h += """    <h2>Resolución</h2>
     <div class="porque">Una resolución posible, con el formato de los casos resueltos de la cátedra (App Reclamos y el tipo parcial del Consultorio, en el 2º parcial). Lo que más se evalúa: que cada caso de uso tenga una razón arquitectónica (un RNF, un subdominio núcleo, un actor secundario externo o un patrón que define a los demás) y que cada subdominio sea un microservicio con su base.</div>
     <h3>1 · Por qué cada caso de uso de la vista de funcionalidad</h3>"""
@@ -207,6 +206,5 @@ def doc():
 
 
 if __name__ == '__main__':
-    os.makedirs(os.path.dirname(DEST), exist_ok=True)
-    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · Final 21/04/2026 (IP CAM) · Resolución', 'DSI · Final 21/04/2026 (IP CAM) · Resolución')
-    print(os.path.relpath(DEST, RAIZ), n, 'págs.')
+    import dsi_finales_papel
+    dsi_finales_papel.main(['ipcam'])
