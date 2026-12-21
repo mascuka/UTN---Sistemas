@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
-"""DSI · 3º parcial: tres prácticos de patrones resueltos (cada patrón con la vista de diseño de la estructura, la secuencia
+"""DSI · 3º parcial: cinco prácticos de patrones resueltos (cada patrón con la vista de diseño de la estructura, la secuencia
 del escenario rediseñado y la especificación con pseudocódigo).
+
+- 3º parcial del 07/11/2026 · CreditIn, los dos temas: Adapter (centrales de deudores SENASA y AGIP) y Strategy (recargo por
+  mora); Observer (avisar al cliente) y State (Prestamo). El enunciado sale de dsi3_enunciados.py y dsi3_teorico.py.
+- Recuperatorio del 16/12/2025 · F1 neumáticos: Observer (avisar a la escudería) y Adapter (Pirelli, Michelin, Bridgestone).
 
 - 3º parcial del 01/11/2025 · Cajas de seguridad robotizadas: Adapter (consulta de órdenes judiciales a dos servicios
   judiciales) y State (CajaDeSeguridad). Llegó en fotos de un parcial con la nota y las respuestas de un alumno: se
@@ -9,9 +13,10 @@ del escenario rediseñado y la especificación con pseudocódigo).
 - Ejercicio tipo 3º parcial 2025 · Consultorio de Salud Mental: Observer (avisar a pacientes y profesional) y State (Turno).
   Estos dos son documentos de la cátedra en blanco: van tal cual (sin metadatos, en fuentes/dsi3/) y la resolución sigue.
 
-Arma material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-11-01-cajas-de-seguridad-resuelto.pdf,
+Arma en material/diseno-de-sistemas-de-informacion/p3/parciales/: 3p-2026-11-07-creditin-resuelto.pdf,
+3p-2025-12-16-recuperatorio-neumaticos-resuelto.pdf, 3p-2025-11-01-cajas-de-seguridad-resuelto.pdf,
 3p-2025-11-29-recuperatorio-fia-resuelto.pdf y 3p-2025-tipo-parcial-consultorio-resuelto.pdf.
-Desde la raíz:  python3 herramientas/quiz/dsi3_parciales.py
+Desde la raíz:  python3 herramientas/quiz/dsi3_parciales.py [creditin neumaticos cajas fia consultorio]
 """
 import os, sys, tempfile
 from html import escape
@@ -20,6 +25,7 @@ sys.path.insert(0, AQUI)
 from aco import html_a_pdf, RAIZ                                   # noqa: E402
 import aco_parciales_2023 as A                                     # noqa: E402
 import dsi1_parciales as P1                                        # noqa: E402
+import dsi3_teorico as T                                           # noqa: E402
 from dsi_diagramas import maquina, clases, secuencia               # noqa: E402
 
 DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'p3', 'parciales')
@@ -41,8 +47,8 @@ def tabla_analisis(filas):
             ''.join(f'<tr><td>{c}</td><td>{a}</td><td>{m}</td></tr>' for c, a, m in filas) + '</table>')
 
 
-def documento(h):
-    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{h}</body></html>'
+def documento(h, css_extra=''):
+    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS}{css_extra}</style></head><body>{h}</body></html>'
 
 
 # ═════════════════════════ 3º parcial 01/11/2025 · Cajas de seguridad robotizadas ═════════════════════════
@@ -726,6 +732,457 @@ def doc_consultorio():
     return documento(h)
 
 
+# ═════════════════════════ 3º parcial 07/11/2026 · CreditIn (tema 1: Adapter y Strategy; tema 2: Observer y State) ═════════════════════════
+def cr_clases_adapter():
+    C = {'GestorRegistrarPagoCuota': dict(x=8, y=8, w=400, est='control',
+                                          at=['- clienteLogueado: Cliente', '- prestamoSeleccionado: Prestamo', '- enteExterno: String',
+                                              '- adaptadorCentralDeudores: IAdaptadorCentralDeudores', '- codigoPagoEnteExterno: String'],
+                                          met=['+ validarPrestamoEnteExterno(): void', '+ crearAdaptadorCentralDeudores(ente: String): void',
+                                               '+ obtenerCodigoPagoEnteExterno(): void', '+ calcularMontoAAbonar(): void']),
+         'IAdaptadorCentralDeudores': dict(x=570, y=40, w=470, est='interface',
+                                           met=['+ obtenerCodigoPago(dni: String, fhAcreditacion: DateTime, monto: decimal): String']),
+         'AdaptadorSENASA': dict(x=320, y=210, w=470, est='clase', at=['- servicio: ServicioSENASA', '- nombreEmpresa: String'],
+                                 met=['+ new()', '+ obtenerCodigoPago(dni: String, fhAcreditacion: DateTime, monto: decimal): String',
+                                      '- interpretarJSON(json: String): String[][]', '- buscarPorEmpresaYMonto(historial: String[][], monto: decimal): String[]']),
+         'AdaptadorAGIP': dict(x=830, y=210, w=470, est='clase', at=['- servicio: ServicioAGIP', '- codigoEmpresa: String'],
+                               met=['+ new()', '+ obtenerCodigoPago(dni: String, fhAcreditacion: DateTime, monto: decimal): String',
+                                    '- interpretarXML(xml: String): String[][]', '- buscarPorFechaYMonto(historial: String[][], fh: DateTime, monto: decimal): String[]']),
+         'ServicioSENASA': dict(x=320, y=420, w=470, est='clase', met=['+ consultarDeuda(dni: String, fechaHora: DateTime): String']),
+         'ServicioAGIP': dict(x=830, y=420, w=470, est='clase', met=['+ consultarAdeudamiento(dni: String, codigoEmpresa: String): String']),
+         'Cliente': dict(x=8, y=220, w=270, est='entity', at=['- dni: String'], met=['+ getDNI(): String']),
+         'Prestamo': dict(x=8, y=340, w=270, est='entity', at=['- enteExterno: String', '- montoOtorgado: decimal'],
+                          met=['+ obtenerEnteCobroExterno(): String', '+ getFechaHoraAcreditacion(): DateTime', '+ getMontoOtorgado(): decimal'])}
+    A = [('GestorRegistrarPagoCuota', 'IAdaptadorCentralDeudores', 'adaptadorCentralDeudores 1', 'nav', (0, -10)),
+         ('AdaptadorSENASA', 'IAdaptadorCentralDeudores', '', 'real'), ('AdaptadorAGIP', 'IAdaptadorCentralDeudores', '', 'real'),
+         ('AdaptadorSENASA', 'ServicioSENASA', 'servicio 1', 'nav'), ('AdaptadorAGIP', 'ServicioAGIP', 'servicio 1', 'nav'),
+         ('GestorRegistrarPagoCuota', 'Cliente', 'clienteLogueado 1', 'nav'), ('Cliente', 'Prestamo', 'prestamo 0..*', 'nav')]
+    return clases(C, A, 1310, 480)
+
+
+def cr_secuencia_adapter():
+    P = [('cl', 'Cliente', 'actor'), ('p', ':PantallaRegistrar\nPagoCuota', 'boundary'), ('g', ':GestorRegistrar\nPagoCuota', 'control'),
+         ('cli', 'logueado:Cliente', 'entity'), ('pre', 'seleccionado:Prestamo', 'entity'), ('ad', ':AdaptadorSENASA', 'objeto'), ('sv', ':ServicioSENASA', 'objeto')]
+    M = [('nota', 'g', 'Pasos 1 a 5: igual que el análisis'),
+         ('m', 'cl', 'p', 'tomarSeleccionCuota()'), ('m', 'p', 'g', 'tomarSeleccionCuota(cuota)'),
+         ('m', 'g', 'g', 'validarEstadoCuota()'), ('nota', 'g', 'Igual que el análisis: la cuota está vencida'),
+         ('m', 'g', 'g', 'validarPrestamoEnteExterno()'), ('m', 'g', 'pre', 'obtenerEnteCobroExterno()'), ('r', 'pre', 'g', '"SENASA"'),
+         ('m', 'g', 'g', 'crearAdaptadorCentralDeudores("SENASA")'), ('m', 'g', 'ad', 'new()'),
+         ('m', 'g', 'g', 'obtenerCodigoPagoEnteExterno()'), ('nota', 'g', 'Adapter: el enganche; el gestor solo conoce IAdaptadorCentralDeudores'),
+         ('m', 'g', 'cli', 'getDNI()'), ('m', 'g', 'pre', 'getFechaHoraAcreditacion()'), ('m', 'g', 'pre', 'getMontoOtorgado()'),
+         ('m', 'g', 'ad', 'obtenerCodigoPago(dni, fhAcreditacion, montoOtorgado)'),
+         ('m', 'ad', 'sv', 'consultarDeuda(dni, fhAcreditacion)'), ('r', 'sv', 'ad', 'json'),
+         ('m', 'ad', 'ad', 'interpretarJSON(json)'), ('m', 'ad', 'ad', 'buscarPorEmpresaYMonto(historial, monto)'), ('r', 'ad', 'g', 'codigoPago'),
+         ('nota', 'g', 'Sigue el paso 9 (Strategy)')]
+    return secuencia(P, M, ancho_col=160, por_hoja=None)
+
+
+def cr_clases_strategy():
+    C = {'GestorRegistrarPagoCuota': dict(x=8, y=8, w=380, est='control',
+                                          at=['- prestamoSeleccionado: Prestamo', '- cuotaSeleccionada: Cuota', '- diasAtraso: int', '- montoAAbonar: decimal',
+                                              '- estrategiaMora: IEstrategiaCalculoMora'],
+                                          met=['+ calcularMontoAAbonar(): void', '+ getFechaActual(): Date', '+ calcularDiasAtraso(): int']),
+         'IEstrategiaCalculoMora': dict(x=510, y=30, w=400, est='interface', met=['+ calcularRecargo(montoBase: decimal, diasAtraso: int): decimal']),
+         'EstrategiaCalculoPorcentual': dict(x=360, y=190, w=380, est='clase', at=['- definicionMora: DefinicionMora'],
+                                             met=['+ new(df: DefinicionMora)', '+ calcularRecargo(montoBase: decimal, diasAtraso: int): decimal']),
+         'EstrategiaCalculoFijo': dict(x=780, y=190, w=380, est='clase', at=['- definicionMora: DefinicionMora'],
+                                       met=['+ new(df: DefinicionMora)', '+ calcularRecargo(montoBase: decimal, diasAtraso: int): decimal']),
+         'DefinicionMora': dict(x=560, y=380, w=360, est='entity', at=['- descripcion: String', '- porcentajeRecargo: decimal', '- montoFijoRecargo: decimal'],
+                                met=['+ crearEstrategia(): IEstrategiaCalculoMora', '+ esPorcentual(): boolean', '+ getPorcentajeRecargo(): decimal', '+ getMontoFijoRecargo(): decimal']),
+         'Prestamo': dict(x=8, y=200, w=290, est='entity', met=['+ obtenerEstrategiaMora(): IEstrategiaCalculoMora']),
+         'TipoPrestamo': dict(x=8, y=330, w=290, est='entity', at=['- nombre: String'], met=['+ obtenerEstrategiaMora(): IEstrategiaCalculoMora'])}
+    A = [('GestorRegistrarPagoCuota', 'IEstrategiaCalculoMora', 'estrategiaMora 1', 'nav'),
+         ('EstrategiaCalculoPorcentual', 'IEstrategiaCalculoMora', '', 'real'), ('EstrategiaCalculoFijo', 'IEstrategiaCalculoMora', '', 'real'),
+         ('EstrategiaCalculoPorcentual', 'DefinicionMora', 'definicionMora 1', 'nav'), ('EstrategiaCalculoFijo', 'DefinicionMora', 'definicionMora 1', 'nav'),
+         ('GestorRegistrarPagoCuota', 'Prestamo', 'prestamoSeleccionado', 'nav'), ('Prestamo', 'TipoPrestamo', 'tipoPrestamo 1', 'nav'),
+         ('TipoPrestamo', 'DefinicionMora', 'definicionMora 1', 'nav')]
+    return clases(C, A, 1170, 525)
+
+
+def cr_secuencia_strategy():
+    P = [('p', ':PantallaRegistrar\nPagoCuota', 'boundary'), ('g', ':GestorRegistrar\nPagoCuota', 'control'), ('pre', 'seleccionado:Prestamo', 'entity'),
+         ('tp', 'delPrestamo:TipoPrestamo', 'entity'), ('df', 'df:DefinicionMora', 'entity'), ('es', ':EstrategiaCalculo\nPorcentual', 'objeto'),
+         ('cu', 'seleccionada:Cuota', 'entity')]
+    M = [('m', 'g', 'g', 'calcularMontoAAbonar()'), ('nota', 'g', 'Strategy: el enganche'),
+         ('m', 'g', 'pre', 'obtenerEstrategiaMora()'), ('m', 'pre', 'tp', 'obtenerEstrategiaMora()'), ('m', 'tp', 'df', 'crearEstrategia()'),
+         ('m', 'df', 'df', 'esPorcentual()'), ('nota', 'df', 'La definición de mora sabe qué cálculo le toca: crea la estrategia'),
+         ('m', 'df', 'es', 'new(this)'), ('r', 'df', 'g', 'estrategia'),
+         ('m', 'g', 'g', 'getFechaActual()'), ('m', 'g', 'g', 'calcularDiasAtraso()'), ('m', 'g', 'cu', 'getFechaVencimiento()'), ('m', 'g', 'cu', 'getMonto()'),
+         ('nota', 'g', 'Los días de atraso son iguales para los dos cálculos: quedan fuera de la estrategia'),
+         ('m', 'g', 'es', 'calcularRecargo(montoBase, diasAtraso)'), ('m', 'es', 'df', 'getPorcentajeRecargo()'), ('r', 'es', 'g', 'recargo'),
+         ('m', 'g', 'p', 'mostrarTotalAPagar(montoBase + recargo)')]
+    return secuencia(P, M, ancho_col=165, por_hoja=None)
+
+
+def cr_clases_observer():
+    C = {'GestorRegistrarPagoCuota': dict(x=8, y=8, w=390, est='control',
+                                          at=['- observadores: IObservadorPagoCuota[]', '- clienteLogueado: Cliente', '- mensaje: String'],
+                                          met=['+ validarFormaNotificacion(): void', '+ crearObservadores(formas: String[]): void', '+ suscribir(o: IObservadorPagoCuota): void',
+                                               '+ quitar(o: IObservadorPagoCuota): void', '+ notificar(): void', '+ armarMensaje(): String', '+ finCU(): void']),
+         'ISujetoPagoCuota': dict(x=470, y=8, w=320, est='interface', met=['+ suscribir(o: IObservadorPagoCuota): void', '+ quitar(o: IObservadorPagoCuota): void', '+ notificar(): void']),
+         'IObservadorPagoCuota': dict(x=470, y=160, w=320, est='interface', met=['+ actualizar(mensaje: String): void']),
+         'InterfazMail': dict(x=330, y=300, w=300, est='boundary', at=['- correo: String'],
+                              met=['+ new(correo: String)', '+ actualizar(mensaje: String): void', '- enviarMail(correo: String, msj: String): void']),
+         'InterfazSMS': dict(x=660, y=300, w=300, est='boundary', at=['- telefono: String'],
+                             met=['+ new(telefono: String)', '+ actualizar(mensaje: String): void', '- enviarSMS(telefono: String, msj: String): void']),
+         'Cliente': dict(x=8, y=300, w=290, est='entity', at=['- email: String', '- telefono: String', '- formaNotificacion: String[]'],
+                         met=['+ getFormaNotificacion(): String[]', '+ getCorreo(): String', '+ getTelefono(): String'])}
+    A = [('GestorRegistrarPagoCuota', 'ISujetoPagoCuota', '', 'real'), ('GestorRegistrarPagoCuota', 'IObservadorPagoCuota', 'observadores 0..*', 'nav'),
+         ('InterfazMail', 'IObservadorPagoCuota', '', 'real'), ('InterfazSMS', 'IObservadorPagoCuota', '', 'real'),
+         ('GestorRegistrarPagoCuota', 'Cliente', 'clienteLogueado 1', 'nav')]
+    return clases(C, A, 980, 430)
+
+
+def cr_secuencia_observer():
+    P = [('g', ':GestorRegistrar\nPagoCuota', 'control'), ('cli', 'logueado:Cliente', 'entity'), ('im', ':InterfazMail', 'boundary'), ('is', ':InterfazSMS', 'boundary')]
+    M = [('nota', 'g', 'Pasos 1 a 15 (cuota pagada y préstamo finalizado): igual que el análisis o, con State, el punto 2'),
+         ('m', 'g', 'g', 'validarFormaNotificacion()'), ('m', 'g', 'cli', 'getFormaNotificacion()'), ('m', 'g', 'cli', 'getCorreo()'), ('m', 'g', 'cli', 'getTelefono()'),
+         ('m', 'g', 'g', 'crearObservadores(formas)'), ('nota', 'g', 'Observer: uno por cada forma activa (en el escenario, mail y SMS)'),
+         ('m', 'g', 'im', 'new(correo)'), ('m', 'g', 'is', 'new(telefono)'), ('m', 'g', 'g', 'suscribir(interfazMail)'), ('m', 'g', 'g', 'suscribir(interfazSMS)'),
+         ('m', 'g', 'g', 'armarMensaje()'), ('m', 'g', 'g', 'notificar()'),
+         ('loop', 'para cada observador suscripto', 'g', 'is'),
+         ('m', 'g', 'im', 'actualizar(mensaje)'), ('m', 'im', 'im', 'enviarMail(correo, mensaje)'),
+         ('m', 'g', 'is', 'actualizar(mensaje)'), ('m', 'is', 'is', 'enviarSMS(telefono, mensaje)'), ('fin',),
+         ('m', 'g', 'g', 'finCU()')]
+    return secuencia(P, M, ancho_col=190, por_hoja=None)
+
+
+CR_ESTADOS = [('Creado', ['acreditar(p, fh)', 'rechazar(p, fh)']), ('AlDia', ['esActivo(): boolean', 'pagarCuota(p, c, pagada, fh)', 'marcarEnMora(p, fh)']),
+              ('EnMora', ['esActivo(): boolean', 'pagarCuota(p, c, pagada, fh)', 'iniciarAccionJudicial(p, fh)']),
+              ('Finalizado', []), ('Rechazado', []), ('ConAccionJudicial', [])]
+
+
+def cr_clases_state():
+    C = {'Prestamo': dict(x=400, y=8, w=500, est='entity', at=['- numero: int', '- saldoPendiente: decimal', '- estadoActual: EstadoPrestamo'],
+                          met=['+ estasActivo(): boolean', '+ acreditar(fh: DateTime): void', '+ rechazar(fh: DateTime): void',
+                               '+ pagarCuota(c: Cuota, pagada: Estado, fh: DateTime): void', '+ marcarEnMora(fh: DateTime): void', '+ iniciarAccionJudicial(fh: DateTime): void',
+                               '+ actualizarSaldo(): void', '+ tieneCuotasPendientes(): boolean', '+ tieneCuotasVencidas(): boolean', '+ getNombreEstado(): String',
+                               '+ getCambioEstadoActual(): CambioEstado', '+ agregarCambioEstado(ce: CambioEstado): void', '+ setEstado(e: EstadoPrestamo): void']),
+         'Cuota': dict(x=8, y=8, w=320, est='entity', at=['- nro: int', '- montoBase: decimal'], met=['+ pagar(pagada: Estado): void', '+ estasVencida(): boolean', '+ estasPendiente(): boolean']),
+         'CambioEstado': dict(x=1000, y=8, w=330, est='entity', at=['- fechaHoraInicio: DateTime', '- fechaHoraFin: DateTime', '- estado: EstadoPrestamo'],
+                              met=['+ new(fh: DateTime, e: EstadoPrestamo)', '+ esActual(): boolean', '+ setFechaHoraFin(fh: DateTime): void']),
+         'EstadoPrestamo': dict(x=400, y=300, w=500, est='entity', abst=True, at=['- nombre: String'],
+                                met=['+ getNombre(): String', '+ esActivo(): boolean', '+ acreditar(p: Prestamo, fh: DateTime): void', '+ rechazar(p: Prestamo, fh: DateTime): void',
+                                     '+ pagarCuota(p: Prestamo, c: Cuota, pagada: Estado, fh: DateTime): void', '+ marcarEnMora(p: Prestamo, fh: DateTime): void',
+                                     '+ iniciarAccionJudicial(p: Prestamo, fh: DateTime): void', '# cambiarEstado(p: Prestamo, fh: DateTime, nuevo: EstadoPrestamo): void'])}
+    izq, der, abajo = CR_ESTADOS[:2], CR_ESTADOS[2:3], CR_ESTADOS[3:]
+    for col, x, w in ((izq, 70, 280), (der, 960, 290)):
+        y = 300
+        for n, ms in col:
+            C[n] = dict(x=x, y=y, w=w, est='entity', met=['+ ' + (m if ':' in m else m + ': void') for m in ms])
+            y += 44 + 11.5 * len(ms) + 12
+    for i, (n, _) in enumerate(abajo):
+        C[n] = dict(x=380 + 200 * i, y=540, w=170, est='entity')
+    A = [('Prestamo', 'Cuota', 'cuota 1..*', 'comp'), ('Prestamo', 'CambioEstado', 'cambiosEstado 1..*', 'comp'),
+         ('Prestamo', 'EstadoPrestamo', 'estadoActual 1', 'nav'), ('CambioEstado', 'EstadoPrestamo', 'estado 1', 'nav')]
+    A += [(n, 'EstadoPrestamo', '', 'gen') for n, _ in CR_ESTADOS]
+    return clases(C, A, 1340, 600)
+
+
+def cr_secuencia_state():
+    P = [('g', ':GestorRegistrar\nPagoCuota', 'control'), ('cli', 'logueado:Cliente', 'entity'), ('pre', ':Prestamo', 'entity'), ('est', 'estadoActual:\nEstadoPrestamo', 'entity'),
+         ('sel', 'seleccionado:Prestamo', 'entity'), ('ad', 'actual:AlDia', 'entity'), ('cu', 'seleccionada:Cuota', 'entity'), ('ce', 'actual:CambioEstado', 'entity'),
+         ('fin', 'nuevo:Finalizado', 'entity'), ('nce', 'nuevo:CambioEstado', 'entity')]
+    M = [('m', 'g', 'g', 'buscarPrestamosActivos()'), ('m', 'g', 'cli', 'buscarPrestamosActivos()'),
+         ('loop', 'mientras haya préstamos', 'cli', 'est'), ('m', 'cli', 'pre', 'estasActivo()'), ('m', 'pre', 'est', 'esActivo()'), ('fin',),
+         ('nota', 'g', 'State, paso 2: ya no recorre los CambioEstado (*sosActual) ni le pregunta al Estado (sosActivo)'),
+         ('nota', 'g', 'Pasos 3 a 12: igual que el análisis'),
+         ('m', 'g', 'g', 'pagarCuota()'), ('m', 'g', 'g', 'buscarEstadoPagada()'), ('nota', 'g', 'Igual: el estado Pagada es de la cuota, que no tiene State'),
+         ('m', 'g', 'sel', 'pagarCuota(cuota, pagada, fechaHora)'), ('m', 'sel', 'ad', 'pagarCuota(this, cuota, pagada, fh)'),
+         ('nota', 'ad', 'State: el préstamo delega en su estado actual'),
+         ('m', 'ad', 'cu', 'pagar(pagada)'), ('m', 'ad', 'sel', 'actualizarSaldo()'), ('m', 'ad', 'sel', 'tieneCuotasPendientes()'),
+         ('nota', 'ad', '[no quedan cuotas por pagar] → Finalizado (paso 15)'),
+         ('m', 'ad', 'fin', 'new()'), ('m', 'ad', 'ad', 'cambiarEstado(p, fh, finalizado)'), ('m', 'ad', 'sel', 'getCambioEstadoActual()'),
+         ('m', 'ad', 'ce', 'setFechaHoraFin(fh)'), ('m', 'ad', 'nce', 'new(fh, finalizado)'), ('m', 'ad', 'sel', 'agregarCambioEstado(nuevoCE)'),
+         ('m', 'ad', 'sel', 'setEstado(finalizado)'), ('nota', 'g', 'Paso 16: el punto 1 (Observer)')]
+    return secuencia(P, M, ancho_col=140, por_hoja=None)
+
+
+CR_PSEUDO_ADAPTER = [
+    ('GestorRegistrarPagoCuota (el cliente del patrón)', """validarPrestamoEnteExterno()
+    enteExterno = prestamoSeleccionado.obtenerEnteCobroExterno()          "SENASA", "AGIP" o nulo
+    si enteExterno no es nulo entonces crearAdaptadorCentralDeudores(enteExterno);  obtenerCodigoPagoEnteExterno()
+crearAdaptadorCentralDeudores(ente)
+    si ente = "SENASA" entonces adaptadorCentralDeudores = new AdaptadorSENASA()   si no  new AdaptadorAGIP()   (A9)
+obtenerCodigoPagoEnteExterno()
+    codigoPagoEnteExterno = adaptadorCentralDeudores.obtenerCodigoPago(clienteLogueado.getDNI(),
+                                    prestamoSeleccionado.getFechaHoraAcreditacion(), prestamoSeleccionado.getMontoOtorgado())"""),
+    ('AdaptadorSENASA', """obtenerCodigoPago(dni, fhAcreditacion, monto): String
+    json = servicio.consultarDeuda(dni, fhAcreditacion)          historial de préstamos acreditados para esa fecha
+    historial = interpretarJSON(json)                            [montoOriginal, fechaAcreditacion, codigoPago, empresa] por préstamo
+    devolver buscarPorEmpresaYMonto(historial, monto)[codigoPago]
+buscarPorEmpresaYMonto(historial, monto)
+    devolver el elemento con empresa = nombreEmpresa ("CreditIn") y montoOriginal = monto"""),
+    ('AdaptadorAGIP', """obtenerCodigoPago(dni, fhAcreditacion, monto): String
+    xml = servicio.consultarAdeudamiento(dni, codigoEmpresa)    historial de préstamos de CreditIn a ese cliente
+    historial = interpretarXML(xml)                              [fechaAcreditacion, montoFinal, codigoPago] por préstamo
+    devolver buscarPorFechaYMonto(historial, fhAcreditacion, monto)[codigoPago]
+buscarPorFechaYMonto(historial, fh, monto)
+    devolver el elemento con fechaAcreditacion = fh y montoFinal = monto"""),
+]
+
+CR_PSEUDO_STRATEGY = [
+    ('GestorRegistrarPagoCuota (el contexto)', """calcularMontoAAbonar()
+    estrategiaMora = prestamoSeleccionado.obtenerEstrategiaMora()
+    diasAtraso = calcularDiasAtraso()                       getFechaActual() − cuotaSeleccionada.getFechaVencimiento()
+    montoBase = cuotaSeleccionada.getMonto()
+    montoAAbonar = montoBase + estrategiaMora.calcularRecargo(montoBase, diasAtraso)
+    pantalla.mostrarTotalAPagar(montoAAbonar)"""),
+    ('Quién elige la estrategia (lo que pedía la cátedra: «¿cómo sabe qué estrategia usar?»)', """Prestamo.obtenerEstrategiaMora()       devolver tipoPrestamo.obtenerEstrategiaMora()
+TipoPrestamo.obtenerEstrategiaMora()   devolver definicionMora.crearEstrategia()
+DefinicionMora.crearEstrategia(): IEstrategiaCalculoMora
+    si esPorcentual() entonces devolver new EstrategiaCalculoPorcentual(this)
+    si no                      devolver new EstrategiaCalculoFijo(this)
+DefinicionMora.esPorcentual()          devolver porcentajeRecargo no es nulo"""),
+    ('Estrategias concretas (misma firma que la interfaz)', """EstrategiaCalculoPorcentual.calcularRecargo(montoBase, diasAtraso): decimal
+    devolver montoBase × definicionMora.getPorcentajeRecargo() × diasAtraso          (observación 2.a)
+EstrategiaCalculoFijo.calcularRecargo(montoBase, diasAtraso): decimal
+    devolver definicionMora.getMontoFijoRecargo() × diasAtraso                       (observación 2.b; el monto base no se usa)"""),
+]
+
+CR_PSEUDO_OBS = [
+    ('GestorRegistrarPagoCuota (sujeto concreto: implementa ISujetoPagoCuota)', """validarFormaNotificacion()
+    formas = clienteLogueado.getFormaNotificacion()            ["mail", "SMS"] en el escenario
+    crearObservadores(formas)
+    mensaje = armarMensaje()                                   pago exitoso de la cuota, finalización del préstamo y monto pagado
+    notificar()
+crearObservadores(formas)
+    si "mail" está en formas entonces suscribir(new InterfazMail(clienteLogueado.getCorreo()))
+    si "SMS" está en formas  entonces suscribir(new InterfazSMS(clienteLogueado.getTelefono()))
+suscribir(o)   observadores.agregar(o)          quitar(o)   observadores.quitar(o)
+notificar()    para cada o de observadores: o.actualizar(mensaje)"""),
+    ('Observadores concretos (push)', """InterfazMail.actualizar(mensaje)   enviarMail(correo, mensaje)
+InterfazSMS.actualizar(mensaje)    enviarSMS(telefono, mensaje)"""),
+]
+
+CR_PSEUDO_STATE = [
+    ('Prestamo (contexto)', """estasActivo(): boolean                 devolver estadoActual.esActivo()
+pagarCuota(c, pagada, fh)              estadoActual.pagarCuota(this, c, pagada, fh)
+acreditar(fh), rechazar(fh), marcarEnMora(fh), iniciarAccionJudicial(fh): igual, delegan
+actualizarSaldo()                      saldoPendiente = total a devolver − pagos registrados
+tieneCuotasPendientes()                alguna cuota con estasPendiente() (programada o vencida)
+tieneCuotasVencidas()                  alguna cuota con estasVencida()
+setEstado(e)                           estadoActual = e"""),
+    ('EstadoPrestamo (abstracta)', """esActivo(): boolean      devolver falso
+las transiciones           por defecto: error «operación no válida para un préstamo en estado <nombre>»
+cambiarEstado(p, fh, nuevo)          (protegido)
+    p.getCambioEstadoActual().setFechaHoraFin(fh)
+    p.agregarCambioEstado(new CambioEstado(fh, nuevo))
+    p.setEstado(nuevo)"""),
+    ('Estados concretos (la máquina de Préstamo)', """Creado    acreditar(p, fh):  cambiarEstado(p, fh, new AlDia())                  (CU 2, evaluación positiva)
+          rechazar(p, fh):   cambiarEstado(p, fh, new Rechazado())              (CU 2, evaluación negativa)
+AlDia     esActivo():        devolver verdadero
+          pagarCuota(p, c, pagada, fh):
+              c.pagar(pagada);  p.actualizarSaldo()
+              si no p.tieneCuotasPendientes() entonces cambiarEstado(p, fh, new Finalizado())     (A5 del escenario: si quedan, sigue AlDia)
+          marcarEnMora(p, fh):  cambiarEstado(p, fh, new EnMora())               (CU 4)
+EnMora    esActivo():        devolver verdadero
+          pagarCuota(p, c, pagada, fh):
+              c.pagar(pagada);  p.actualizarSaldo()
+              si no p.tieneCuotasPendientes() entonces cambiarEstado(p, fh, new Finalizado())
+              si no, si no p.tieneCuotasVencidas() entonces cambiarEstado(p, fh, new AlDia())   (era la única vencida)
+          iniciarAccionJudicial(p, fh):  cambiarEstado(p, fh, new ConAccionJudicial())   (CU 10)
+Finalizado, Rechazado, ConAccionJudicial: finales, no redefinen nada"""),
+]
+
+
+def doc_creditin_2026():
+    import dsi3_enunciados as E
+    h = ('<div class="cab"><small>Diseño de Sistemas de Información · 3º parcial</small><h1>3º parcial 07/11/2026 · CreditIn, los dos temas del práctico, resueltos</h1>'
+         '<p>Tema 1: Adapter y Strategy. Tema 2: Observer y State. Cada tema con su consigna y su caso de uso, y una resolución propia</p></div>')
+    h += """<div class="enun"><b class="t">Cómo fue</b><p>La parte 2 (práctico, 60 puntos) sobre el mismo dominio del 1º parcial (CreditIn, préstamos y cuotas; está resuelto en «1º parcial 30/05/2026 · CreditIn, resuelto»).
+    Del tema 1 está la realización de análisis que dio la cátedra y lo que marcó al corregir; del tema 2 no, así que se parte de la del mismo caso de uso. El teórico de esa fecha está en «3º parcial: teóricos de 2025 y 2026».</p></div>"""
+    h += E.dominio_2026_html()
+    h += E.practico_2026_html(1)
+    h += """<h2>Tema 1 · Resolución</h2>
+    <div class="porque"><b>Cómo se lee la consigna.</b> Punto 1: dos centrales de deudores con endpoints, parámetros y formatos distintos (JSON y XML), y hay que obtener siempre el código de pago → <b>Adapter</b>. El enganche es <i>obtenerCodigoPagoEnteExterno()</i> (paso 8), que llamaba a InterfazCentralDeudores. Punto 2: el recargo se calcula de dos maneras según la definición de mora del tipo de préstamo → <b>Strategy</b>. El enganche es <i>calcularMontoAAbonar()</i> (paso 9), donde el gestor traía el porcentaje y el monto fijo y calculaba él (<i>calcularRecargoAplicable()</i>).</div>
+    <h3>Punto 1 · Adapter</h3>
+    <ul><li><b>Interfaz:</b> <i>«interface» IAdaptadorCentralDeudores</i>, con <i>obtenerCodigoPago(dni, fhAcreditacion, monto)</i>: el gestor le da lo que tiene y recibe el código de pago, sea cual sea la central.</li>
+    <li><b>Adaptadores:</b> <i>AdaptadorSENASA</i> (llama a <i>consultarDeuda(dni, fechaHora)</i>, interpreta el JSON y filtra por empresa y monto) y <i>AdaptadorAGIP</i> (llama a <i>consultarAdeudamiento(dni, codigoEmpresa)</i>, interpreta el XML y filtra por fecha y monto). <b>Misma firma</b> en los dos; lo que cada servicio pide distinto (la fecha o el código de empresa) lo resuelve su adaptador.</li>
+    <li><b>Adaptables:</b> los servicios <i>ServicioSENASA</i> y <i>ServicioAGIP</i>: al gestor ya no le hablan; reemplazan a InterfazCentralDeudores.</li></ul>"""
+    h += P1.hoja_larga('Tema 1 · Punto 1 · A · Vista de diseño de la estructura con Adapter', cr_clases_adapter(), '<p>Solo las clases que participan del patrón.</p>')
+    h += P1.hoja_larga('Tema 1 · Punto 1 · B · Secuencia de los pasos 6 a 8, con el rediseño', cr_secuencia_adapter()[0],
+                       '<p>Con AGIP (A9), lo mismo con :AdaptadorAGIP, <i>consultarAdeudamiento()</i>, <i>interpretarXML()</i> y <i>buscarPorFechaYMonto()</i>.</p>')
+    h += '<h3>Tema 1 · Punto 1 · C · Especificación</h3>' + pseudo(CR_PSEUDO_ADAPTER)
+    h += """<h3>Punto 2 · Strategy</h3>
+    <ul><li><b>Contexto:</b> el gestor, que tiene una <i>estrategiaMora</i> y le pide el recargo; ya no calcula él.</li>
+    <li><b>Estrategia:</b> <i>«interface» IEstrategiaCalculoMora</i> con <i>calcularRecargo(montoBase, diasAtraso)</i>; <i>EstrategiaCalculoPorcentual</i> y <i>EstrategiaCalculoFijo</i> la implementan con la misma firma y conocen a su <i>DefinicionMora</i> (de ahí sacan el porcentaje o el monto fijo).</li>
+    <li><b>Quién la elige:</b> la <i>DefinicionMora</i> del tipo de préstamo, que sabe si es porcentual o fija (<i>crearEstrategia()</i>); al gestor le llega por el préstamo y su tipo. No es responsabilidad del gestor.</li>
+    <li>Los <b>días de atraso</b> quedan afuera: son iguales para los dos cálculos.</li></ul>"""
+    h += P1.hoja_larga('Tema 1 · Punto 2 · A · Vista de diseño de la estructura con Strategy', cr_clases_strategy())
+    h += P1.hoja_larga('Tema 1 · Punto 2 · B · Secuencia del paso 9, con el rediseño', cr_secuencia_strategy()[0],
+                       '<p>En el escenario la mora es porcentual. Si fuera fija, la definición crea :EstrategiaCalculoFijo y esa le pide <i>getMontoFijoRecargo()</i>.</p>')
+    h += '<h3>Tema 1 · Punto 2 · C · Especificación</h3>' + pseudo(CR_PSEUDO_STRATEGY)
+    h += '<p><b>Principios:</b> abierto/cerrado (otro cálculo de mora u otra central es otra clase), inversión de dependencias (el gestor conoce interfaces), responsabilidad única y Experto (la definición de mora sabe cuál le toca).</p>'
+    h += E.practico_2026_html(2)
+    h += P1.hoja_diagrama('Tema 2 · Máquina de estados de la clase Préstamo', P1.maquina_prestamo(),
+                          '<p>En este tema la cátedra no dio la de Préstamo (dio la de Cuota, en la hoja siguiente): esta es la que sale de las reglas de negocio, la misma que en la resolución del 1º parcial.</p>')
+    h += P1.hoja_diagrama('Máquina de estados de la clase Cuota (la dio la cátedra)', P1.maquina_cuota(),
+                          '<p>Las transiciones como las escribe la cátedra: número y nombre del caso de uso, la [condición] y el /método().</p>')
+    h += """<h2>Tema 2 · Resolución</h2>
+    <div class="porque"><b>Cómo se lee la consigna.</b> Punto 1: avisar al cliente el pago y la finalización del préstamo por mail y/o SMS según su forma de notificación → <b>Observer</b>; el enganche es el paso 16 (en el análisis, el gestor llamaba directo a la interfaz de mail y a la de SMS). Punto 2: el comportamiento del préstamo cambia según esté creado, al día, en mora, etc. → <b>State</b> sobre la máquina de Préstamo; los enganches son el paso 2 (saber si está activo) y los pasos 14 y 15 (decidir si cambia de estado después del pago).</div>
+    <h3>Punto 1 · Observer</h3>
+    <ul><li><b>Sujeto:</b> el gestor, que implementa <i>«interface» ISujetoPagoCuota</i> (<i>suscribir, quitar, notificar</i>).</li>
+    <li><b>Observadores:</b> <i>InterfazMail</i> e <i>InterfazSMS</i>, que implementan <i>«interface» IObservadorPagoCuota</i> (<i>actualizar(mensaje)</i>), creadas con el correo o el teléfono del cliente. Push: el gestor arma el mensaje.</li></ul>"""
+    h += P1.hoja_larga('Tema 2 · Punto 1 · A · Vista de diseño de la estructura con Observer', cr_clases_observer())
+    h += P1.hoja_larga('Tema 2 · Punto 1 · B · Secuencia del paso 16, con el rediseño', cr_secuencia_observer()[0])
+    h += '<h3>Tema 2 · Punto 1 · C · Especificación</h3>' + pseudo(CR_PSEUDO_OBS)
+    h += """<h3>Punto 2 · State</h3>
+    <ul><li><b>Contexto:</b> <i>Prestamo</i>, con <i>estadoActual</i>; <i>estasActivo()</i> y las transiciones delegan.</li>
+    <li><b>Estado abstracto:</b> <i>EstadoPrestamo</i> (<i>esActivo()</i> falso por defecto, las transiciones dan error, y <i>cambiarEstado()</i> compartido).</li>
+    <li><b>Estados concretos:</b> Creado, AlDia, EnMora, Finalizado, Rechazado y ConAccionJudicial. Después de pagar, el estado decide si el préstamo termina, se regulariza o sigue igual: sale del gestor <i>determinarEstadoPrestamo()</i> con sus búsquedas de Estado.</li></ul>"""
+    h += P1.hoja_larga('Tema 2 · Punto 2 · A · Vista de diseño de la estructura con State', cr_clases_state(), '<p>«abstract» y cursiva = clase abstracta; # = protegido.</p>')
+    h += P1.hoja_larga('Tema 2 · Punto 2 · B · Secuencia del escenario (pasos 2 y 13 a 15), con el rediseño', cr_secuencia_state()[0], ancho=330)
+    h += '<h3>Tema 2 · Punto 2 · C · Especificación</h3>' + pseudo(CR_PSEUDO_STATE)
+    h += '<p><b>Principios:</b> abierto/cerrado, responsabilidad única, polimorfismo, inversión de dependencias y composición con delegación en lugar de condicionales.</p>'
+    return documento(h, E.CSS)
+
+
+# ═════════════════════════ Recuperatorio 16/12/2025 · Fórmula 1 (neumáticos): Observer y Adapter ═════════════════════════
+def nm_clases_observer():
+    C = {'GestorDefinicionEstrategia': dict(x=8, y=8, w=400, est='control',
+                                            at=['- observadores: IObservadorEstrategia[]', '- escuderiaJefe: Escuderia', '- contactos: String[][]', '- detalleEstrategia: String'],
+                                            met=['+ notificarMiembrosEscuderia(): void', '+ buscarContactos(): void', '+ crearObservadores(): void',
+                                                 '+ suscribir(o: IObservadorEstrategia): void', '+ quitar(o: IObservadorEstrategia): void', '+ notificar(): void',
+                                                 '+ armarDetalleEstrategia(): String', '+ finCU(): void']),
+         'ISujetoEstrategia': dict(x=470, y=8, w=320, est='interface', met=['+ suscribir(o: IObservadorEstrategia): void', '+ quitar(o: IObservadorEstrategia): void', '+ notificar(): void']),
+         'IObservadorEstrategia': dict(x=470, y=160, w=400, est='interface', met=['+ actualizar(contactos: String[][], detalle: String): void']),
+         'InterfazMail': dict(x=520, y=280, w=360, est='boundary', met=['+ actualizar(contactos: String[][], detalle: String): void', '- enviarNotificacion(mail: String, texto: String): void']),
+         'InterfazSMS': dict(x=900, y=280, w=360, est='boundary', met=['+ actualizar(contactos: String[][], detalle: String): void', '- enviarNotificacion(tel: String, texto: String): void']),
+         'Escuderia': dict(x=8, y=300, w=300, est='entity', at=['- nombre: String'], met=['+ obtenerDatosContactoMiembros(): String[][]']),
+         'Piloto': dict(x=8, y=420, w=300, est='entity', at=['- mail: String', '- telefono: String', '- notificacionMail: boolean', '- notificacionSMS: boolean'],
+                        met=['+ validarFormasNotificacion(): boolean[]', '+ getMail(): String', '+ getTelefono(): String']),
+         'MiembroEquipo': dict(x=420, y=380, w=300, est='entity', at=['- mail: String', '- telefono: String', '- notificacionMail: boolean', '- notificacionSMS: boolean'],
+                               met=['+ esJefeDeEquipo(): boolean', '+ esJefeMecanica(): boolean', '+ esEstratega(): boolean', '+ validarFormasNotificacion(): boolean[]', '+ getMail(): String', '+ getTelefono(): String'])}
+    A = [('GestorDefinicionEstrategia', 'ISujetoEstrategia', '', 'real'), ('GestorDefinicionEstrategia', 'IObservadorEstrategia', 'observadores 0..*', 'nav'),
+         ('InterfazMail', 'IObservadorEstrategia', '', 'real'), ('InterfazSMS', 'IObservadorEstrategia', '', 'real'),
+         ('GestorDefinicionEstrategia', 'Escuderia', 'escuderiaJefe 1', 'nav'), ('Escuderia', 'Piloto', 'pilotos 2', 'nav'), ('Escuderia', 'MiembroEquipo', 'miembrosEquipo 1..*', 'nav')]
+    return clases(C, A, 1270, 560)
+
+
+def nm_secuencia_observer():
+    P = [('g', ':GestorDefinicion\nEstrategia', 'control'), ('esc', 'escuderiaJefe:Escuderia', 'entity'), ('pil', ':Piloto', 'entity'), ('mie', ':MiembroEquipo', 'entity'),
+         ('im', ':InterfazMail', 'boundary'), ('is', ':InterfazSMS', 'boundary')]
+    M = [('nota', 'g', 'Pasos 1 a 14 (estrategia generada): igual que el análisis o, con Adapter, el punto 2'),
+         ('m', 'g', 'g', 'notificarMiembrosEscuderia()'), ('m', 'g', 'g', 'buscarContactos()'), ('m', 'g', 'esc', 'obtenerDatosContactoMiembros()'),
+         ('loop', 'para cada piloto', 'esc', 'pil'), ('m', 'esc', 'pil', 'validarFormasNotificacion()'), ('m', 'esc', 'pil', 'getMail()'), ('m', 'esc', 'pil', 'getTelefono()'), ('fin',),
+         ('loop', 'para cada miembro (jefe de equipo, de mecánica y estrategas)', 'esc', 'mie'), ('m', 'esc', 'mie', 'esJefeDeEquipo() / esJefeMecanica() / esEstratega()'),
+         ('m', 'esc', 'mie', 'validarFormasNotificacion()'), ('m', 'esc', 'mie', 'getMail()'), ('m', 'esc', 'mie', 'getTelefono()'), ('fin',),
+         ('r', 'esc', 'g', 'contactos [[mail o vacío, teléfono o vacío]…]'),
+         ('m', 'g', 'g', 'crearObservadores()'), ('m', 'g', 'im', 'new()'), ('m', 'g', 'is', 'new()'), ('m', 'g', 'g', 'suscribir(interfazMail)'), ('m', 'g', 'g', 'suscribir(interfazSMS)'),
+         ('m', 'g', 'g', 'armarDetalleEstrategia()'), ('m', 'g', 'g', 'notificar()'),
+         ('loop', 'para cada observador suscripto', 'g', 'is'),
+         ('m', 'g', 'im', 'actualizar(contactos, detalle)'), ('m', 'im', 'im', '*enviarNotificacion(mail, detalle)'),
+         ('m', 'g', 'is', 'actualizar(contactos, detalle)'), ('m', 'is', 'is', '*enviarNotificacion(telefono, detalle)'), ('fin',),
+         ('m', 'g', 'g', 'finCU()')]
+    return secuencia(P, M, ancho_col=175, por_hoja=None)
+
+
+def nm_clases_adapter():
+    sig = '+ obtenerCompuestosDisponibles(codEscuderia: String, gp: GranPremio): String[][]'
+    C = {'GestorDefinicionEstrategia': dict(x=8, y=8, w=420, est='control',
+                                            at=['- gpActual: GranPremio', '- codigoEscuderia: String', '- proveedorNeumaticos: String',
+                                                '- adaptadorProveedor: IAdaptadorProveedorNeumaticos', '- compuestosDisponibles: String[][]'],
+                                            met=['+ buscarProveedorGPActual(): void', '+ crearAdaptadorProveedor(nombre: String): void',
+                                                 '+ consultarServicioProveedor(): void', '+ buscarCompuestosDisponiblesDeProveedor(): void']),
+         'IAdaptadorProveedorNeumaticos': dict(x=570, y=40, w=450, est='interface', met=[sig]),
+         'GranPremio': dict(x=1080, y=8, w=290, est='entity', at=['- fechaInicio: Date', '- codigo: String'],
+                            met=['+ getFechaInicio(): Date', '+ getCodigo(): String', '+ getAnio(): int', '+ getCodigoCircuito(): String']),
+         'AdaptadorPirelli': dict(x=8, y=230, w=460, est='clase', at=['- servicio: ServicioPirelli', '- apiKey: String'],
+                                  met=['+ new()', sig, '- formatearFecha(f: Date): String', '- interpretarJSON(json: String): String[][]', '- quitarNoDisponibles(items: String[][]): String[][]']),
+         'AdaptadorMichelin': dict(x=488, y=230, w=460, est='clase', at=['- servicio: ServicioMichelin', '- apiKey: String'],
+                                   met=['+ new()', sig, '- separarItems(texto: String): String[][]']),
+         'AdaptadorBridgestone': dict(x=968, y=230, w=460, est='clase', at=['- servicio: ServicioBridgestone', '- apiKey: String'],
+                                      met=['+ new()', sig, '- leerMatriz(m: String[][]): String[][]']),
+         'ServicioPirelli': dict(x=8, y=450, w=460, est='clase', met=['+ obtenerCompuestos(apiKey: String, codEsc: String, fecha: String, codCircuito: String): String']),
+         'ServicioMichelin': dict(x=488, y=450, w=460, est='clase', met=['+ consultarNeumaticos(apiKey: String, codEsc: String, codGP: String, anio: int): String']),
+         'ServicioBridgestone': dict(x=968, y=450, w=460, est='clase', met=['+ consultarCompuestosCircuito(apiKey: String, codEsc: String, codCircuito: String): String[][]'])}
+    A = [('GestorDefinicionEstrategia', 'IAdaptadorProveedorNeumaticos', 'adaptadorProveedor 1', 'nav', (0, -10)),
+         ('AdaptadorPirelli', 'IAdaptadorProveedorNeumaticos', '', 'real'), ('AdaptadorMichelin', 'IAdaptadorProveedorNeumaticos', '', 'real'),
+         ('AdaptadorBridgestone', 'IAdaptadorProveedorNeumaticos', '', 'real'),
+         ('AdaptadorPirelli', 'ServicioPirelli', 'servicio 1', 'nav'), ('AdaptadorMichelin', 'ServicioMichelin', 'servicio 1', 'nav'),
+         ('AdaptadorBridgestone', 'ServicioBridgestone', 'servicio 1', 'nav'), ('IAdaptadorProveedorNeumaticos', 'GranPremio', '', 'dep')]
+    return clases(C, A, 1440, 510)
+
+
+def nm_secuencia_adapter():
+    P = [('p', ':PantallaDefinicion\nEstrategia', 'boundary'), ('g', ':GestorDefinicion\nEstrategia', 'control'), ('gp', 'gpActual:GranPremio', 'entity'),
+         ('cp', ':ContratoProveedor', 'entity'), ('pv', ':ProveedorNeumatico', 'entity'), ('ad', ':AdaptadorPirelli', 'objeto'), ('sv', ':ServicioPirelli', 'objeto')]
+    M = [('nota', 'g', 'Pasos 1 a 5: igual que el análisis'),
+         ('m', 'g', 'g', 'buscarProveedorGPActual()'), ('m', 'g', 'gp', 'obtenerProveedorNeumaticos()'), ('m', 'gp', 'cp', 'obtenerProveedor()'), ('m', 'cp', 'pv', 'getNombre()'),
+         ('r', 'pv', 'g', '"Pirelli"'),
+         ('m', 'g', 'g', 'crearAdaptadorProveedor("Pirelli")'), ('m', 'g', 'ad', 'new()'),
+         ('m', 'g', 'g', 'consultarServicioProveedor()'), ('nota', 'g', 'Adapter: el enganche; reemplaza a InterfazProveedorNeumaticos'),
+         ('m', 'g', 'ad', 'obtenerCompuestosDisponibles(codigoEscuderia, gpActual)'),
+         ('m', 'ad', 'gp', 'getFechaInicio()'), ('m', 'ad', 'gp', 'getCodigoCircuito()'), ('m', 'ad', 'ad', 'formatearFecha(fecha)'),
+         ('m', 'ad', 'sv', 'obtenerCompuestos(apiKey, codEscuderia, "aaaa/mm/dd", codCircuito)'), ('r', 'sv', 'ad', 'json'),
+         ('m', 'ad', 'ad', 'interpretarJSON(json)'), ('m', 'ad', 'ad', 'quitarNoDisponibles(items)'), ('r', 'ad', 'g', '[[códigoCompuesto, vueltas]…]'),
+         ('m', 'g', 'g', 'buscarCompuestosDisponiblesDeProveedor()'), ('loop', 'para cada compuesto devuelto', 'g', 'pv'), ('m', 'g', 'pv', 'esTuCompuesto(codigo)'), ('fin',),
+         ('m', 'g', 'p', 'mostrarDatosCompuestosDisponibles(compuestos)'), ('nota', 'g', 'Pasos 9 a 15: igual que el análisis')]
+    return secuencia(P, M, ancho_col=165, por_hoja=None)
+
+
+NM_PSEUDO_OBS = [
+    ('GestorDefinicionEstrategia (sujeto concreto: implementa ISujetoEstrategia)', """notificarMiembrosEscuderia()
+    buscarContactos()                     contactos = escuderiaJefe.obtenerDatosContactoMiembros()
+    crearObservadores()
+    detalleEstrategia = armarDetalleEstrategia()     compuestos, sets por compuesto liso y vuelta de cambio (observación 3)
+    notificar()
+crearObservadores()                   suscribir(new InterfazMail());  suscribir(new InterfazSMS())
+suscribir(o)  observadores.agregar(o)        quitar(o)  observadores.quitar(o)
+notificar()   para cada o de observadores: o.actualizar(contactos, detalleEstrategia)"""),
+    ('Escuderia', """obtenerDatosContactoMiembros(): String[][]
+    para cada piloto y para cada miembro que es jefe de equipo, jefe de mecánica o estratega:
+        formas = x.validarFormasNotificacion()
+        agregar [ x.getMail() si formas[mail] si no vacío,  x.getTelefono() si formas[SMS] si no vacío ]"""),
+    ('Observadores concretos (push)', """InterfazMail.actualizar(contactos, detalle)   para cada c de contactos con c[0] no vacío: enviarNotificacion(c[0], detalle)
+InterfazSMS.actualizar(contactos, detalle)    para cada c de contactos con c[1] no vacío: enviarNotificacion(c[1], detalle)"""),
+]
+
+NM_PSEUDO_ADAPTER = [
+    ('GestorDefinicionEstrategia (el cliente del patrón)', """buscarProveedorGPActual()        proveedorNeumaticos = gpActual.obtenerProveedorNeumaticos()   (igual que el análisis)
+crearAdaptadorProveedor(nombre)
+    según nombre: "Pirelli" → new AdaptadorPirelli();  "Michelin" → new AdaptadorMichelin();  "Bridgestone" → new AdaptadorBridgestone()   (A2, A3)
+consultarServicioProveedor()
+    compuestosDisponibles = adaptadorProveedor.obtenerCompuestosDisponibles(codigoEscuderia, gpActual)"""),
+    ('AdaptadorPirelli (JSON)', """obtenerCompuestosDisponibles(codEscuderia, gp): String[][]
+    fecha = formatearFecha(gp.getFechaInicio())                 "aaaa/mm/dd"
+    json = servicio.obtenerCompuestos(apiKey, codEscuderia, fecha, gp.getCodigoCircuito())
+    devolver quitarNoDisponibles(interpretarJSON(json))       se queda con [código, vueltas] de los que tienen disponible = verdadero"""),
+    ('AdaptadorMichelin (un String separado por comas)', """obtenerCompuestosDisponibles(codEscuderia, gp): String[][]
+    texto = servicio.consultarNeumaticos(apiKey, codEscuderia, gp.getCodigo(), gp.getAnio())
+    devolver separarItems(texto)                               corta por comas y arma pares [código, vueltas]"""),
+    ('AdaptadorBridgestone (matriz)', """obtenerCompuestosDisponibles(codEscuderia, gp): String[][]
+    m = servicio.consultarCompuestosCircuito(apiKey, codEscuderia, gp.getCodigoCircuito())
+    devolver leerMatriz(m)                                     cada fila → [código, vueltas]"""),
+]
+
+
+def doc_f1_neumaticos():
+    import dsi3_enunciados as E
+    h = ('<div class="cab"><small>Diseño de Sistemas de Información · 3º parcial</small><h1>Recuperatorio 16/12/2025 · Fórmula 1, estrategia de neumáticos (Observer y Adapter), resuelto</h1>'
+         '<p>El enunciado transcripto (consigna, caso de uso 43 y la realización de análisis que dio la cátedra) y una resolución propia</p></div>')
+    enun = T.recuperatorio_html(P1.tabla_cu(*T.REC_CU))
+    h += enun[:enun.index('<h3>Cómo encararlo</h3>')]
+    h += """<h2>Resolución</h2>
+    <div class="porque"><b>Cómo se lee la consigna.</b> Punto 1: avisar a los miembros de la escudería (jefes, estrategas y pilotos) por correo y/o SMS cuando se genera la estrategia, «de manera modificable» → <b>Observer</b>; el enganche es <i>notificarMiembrosEscuderia()</i> (paso 15), que llamaba a <i>enviarMail()</i> y <i>enviarSMS()</i>. Punto 2: no dice el patrón, pero «interpretar la información independientemente de su formato» de tres proveedores con endpoints, parámetros y respuestas distintas (JSON, un String con comas, una matriz) es <b>Adapter</b>; el enganche es <i>consultarServicioProveedor()</i> (paso 7).</div>
+    <h3>Punto 1 · Observer</h3>
+    <ul><li><b>Sujeto:</b> el gestor, que implementa <i>«interface» ISujetoEstrategia</i>.</li>
+    <li><b>Observadores:</b> <i>InterfazMail</i> e <i>InterfazSMS</i>, que implementan <i>«interface» IObservadorEstrategia</i> con <i>actualizar(contactos, detalle)</i>. Los contactos son pares [mail, teléfono], con vacío donde esa persona no tiene activa la forma de notificación: cada interfaz usa la columna que le toca.</li></ul>"""
+    h += P1.hoja_larga('Punto 1 · A · Vista de diseño de la estructura con Observer', nm_clases_observer())
+    h += P1.hoja_larga('Punto 1 · B · Secuencia del paso 15, con el rediseño', nm_secuencia_observer()[0])
+    h += '<h3>Punto 1 · C · Especificación</h3>' + pseudo(NM_PSEUDO_OBS)
+    h += """<h3>Punto 2 · Adapter</h3>
+    <ul><li><b>Interfaz:</b> <i>«interface» IAdaptadorProveedorNeumaticos</i> con <i>obtenerCompuestosDisponibles(codEscuderia, gp)</i>, que devuelve siempre la lista [código de compuesto, vueltas recomendadas]. Recibe el Gran Premio: cada adaptador le pide lo que su servicio necesita (la fecha, el código de circuito, el código del GP o el año).</li>
+    <li><b>Adaptadores:</b> <i>AdaptadorPirelli</i>, <i>AdaptadorMichelin</i> y <i>AdaptadorBridgestone</i>, con la misma firma; cada uno con su API Key.</li>
+    <li><b>Adaptables:</b> los tres servicios. Reemplazan a InterfazProveedorNeumaticos del análisis.</li></ul>"""
+    h += P1.hoja_larga('Punto 2 · A · Vista de diseño de la estructura con Adapter', nm_clases_adapter(), ancho=330)
+    h += P1.hoja_larga('Punto 2 · B · Secuencia de los pasos 6 a 8 (Pirelli), con el rediseño', nm_secuencia_adapter()[0],
+                       '<p>Con Michelin o Bridgestone (A2, A3) cambia el adaptador y lo que hace adentro; el gestor hace lo mismo.</p>')
+    h += '<h3>Punto 2 · C · Especificación</h3>' + pseudo(NM_PSEUDO_ADAPTER)
+    h += '<p><b>Principios:</b> abierto/cerrado (otro proveedor u otro canal es otra clase), inversión de dependencias y programar hacia la interfaz, responsabilidad única y bajo acoplamiento.</p>'
+    return documento(h)
+
+
 # ═════════════════════════ Armado ═════════════════════════
 def con_original(original, html_resolucion, destino, pie, titulo):
     """el enunciado de la cátedra tal cual (sus hojas) y, a continuación, la resolución"""
@@ -741,8 +1198,14 @@ def con_original(original, html_resolucion, destino, pie, titulo):
         return len(d)
 
 
-def main(que=('cajas', 'fia', 'consultorio')):
+def main(que=('cajas', 'fia', 'consultorio', 'creditin', 'neumaticos')):
     pie = 'Diseño de Sistemas de Información · 3º parcial'
+    if 'creditin' in que:
+        dst = os.path.join(DEST, '3p-2026-11-07-creditin-resuelto.pdf')
+        print(os.path.relpath(dst, RAIZ), html_a_pdf(doc_creditin_2026(), dst, pie + ' 07/11/2026 (CreditIn), resuelto', 'DSI · 3º parcial 07/11/2026 (CreditIn, temas 1 y 2), resuelto'), 'págs.')
+    if 'neumaticos' in que:
+        dst = os.path.join(DEST, '3p-2025-12-16-recuperatorio-neumaticos-resuelto.pdf')
+        print(os.path.relpath(dst, RAIZ), html_a_pdf(doc_f1_neumaticos(), dst, pie + ' · recuperatorio 16/12/2025 (neumáticos), resuelto', 'DSI · Recuperatorio del 3º parcial 16/12/2025 (F1, neumáticos), resuelto'), 'págs.')
     if 'cajas' in que:
         dst = os.path.join(DEST, '3p-2025-11-01-cajas-de-seguridad-resuelto.pdf')
         print(os.path.relpath(dst, RAIZ), html_a_pdf(doc_cajas(), dst, pie + ' 01/11/2025 (cajas de seguridad), resuelto', 'DSI · 3º parcial 01/11/2025 (Cajas de seguridad), resuelto'), 'págs.')
@@ -757,4 +1220,4 @@ def main(que=('cajas', 'fia', 'consultorio')):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:] or ('cajas', 'fia', 'consultorio'))
+    main(sys.argv[1:] or ('cajas', 'fia', 'consultorio', 'creditin', 'neumaticos'))

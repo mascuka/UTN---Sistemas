@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """DSI · 3º parcial: los enunciados que pasaron al grupo, transcriptos (sin las fotos, que tienen nombres, legajos y notas).
 
-- 3º parcial práctico del 07/11/2026 (CreditIn), dos temas: Adapter + Strategy y Observer + State; del tema 1, la realización
-  de análisis que da la cátedra (hojas 7 a 10) y lo que marcó al corregir (de un parcial corregido del grupo).
-- 3º parcial teórico del 07/11/2026, tres temas, y el de 2025 (tres temas y el del turno mañana), con una respuesta guía
-  propia (las respuestas de las fotos eran de otros alumnos). Los textos están en dsi3_teorico.py.
-- Recuperatorio práctico del 16/12/2025 (Fórmula 1): Observer y Adapter, con la realización de análisis que dio la cátedra.
+- Los teóricos del 07/11/2026 (tres temas) y de 2025 (tres temas y el del turno mañana), tal como se tomaron, con una
+  respuesta guía propia (las respuestas de las fotos eran de otros alumnos). Los textos están en dsi3_teorico.py.
+  Arma material/diseno-de-sistemas-de-informacion/p3/parciales/3p-teoricos-2025-2026.pdf.
+- Los prácticos del 07/11/2026 (CreditIn, dos temas) y del recuperatorio del 16/12/2025 (Fórmula 1): acá están sus
+  enunciados (consigna, caso de uso, dominio), que usa dsi3_parciales.py para armar cada práctico con su resolución.
 
-Arma material/diseno-de-sistemas-de-informacion/p3/parciales/3p-enunciados-2025-2026.pdf.
 Desde la raíz:  python3 herramientas/quiz/dsi3_enunciados.py
 """
 import os, sys
@@ -16,10 +15,9 @@ sys.path.insert(0, AQUI)
 from aco import html_a_pdf, RAIZ             # noqa: E402
 import aco_parciales_2023 as A               # noqa: E402
 import dsi1_parciales as P                   # noqa: E402
-from dsi_diagramas import maquina            # noqa: E402
 import dsi3_teorico as T                     # noqa: E402
 
-DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'p3', 'parciales', '3p-enunciados-2025-2026.pdf')
+DEST = os.path.join(RAIZ, 'material', 'diseno-de-sistemas-de-informacion', 'p3', 'parciales', '3p-teoricos-2025-2026.pdf')
 
 PASOS_BASE = ['<b>Cliente:</b> selecciona la opción de pago de una cuota.',
               '<b>Sistema:</b> obtiene los préstamos activos del cliente logueado, y muestra de cada uno su número, saldo pendiente, y cantidad de cuotas del préstamo. Ver observación 1.',
@@ -28,11 +26,10 @@ PASOS_BASE = ['<b>Cliente:</b> selecciona la opción de pago de una cuota.',
               '<b>Sistema:</b> solicita que se seleccione la o las cuotas que se desean pagar.',
               '<b>Cliente:</b> selecciona una cuota.']
 
-
 maquina_cuota_catedra = P.maquina_cuota
 
 
-def doc():
+def _piezas():
     glos = [('Acreditación', 'momento en el cual el cliente puede disponer de los fondos otorgados por el préstamo.'),
             ('Cliente', 'persona que solicita y/o posee uno o más préstamos otorgados por la empresa.'),
             ('Cuota', 'obligación de pago en la que se divide un préstamo, con una fecha de vencimiento y un monto asociado.'),
@@ -81,16 +78,14 @@ def doc():
                                  f'<tr><td style="text-align:left">B. La <b>vista dinámica</b>: diagrama de secuencia con el comportamiento resultante del rediseño</td><td>{a[2]}</td><td>{a[3]}</td></tr>'
                                  f'<tr><td style="text-align:left">C. La <b>especificación del comportamiento</b> de los métodos usados en la dinámica, en texto o pseudocódigo</td><td>{a[4]}</td><td>{a[5]}</td></tr>'
                                  f'<tr><th style="text-align:right">Total por patrón</th><th>{a[0] + a[2] + a[4]}</th><th>{a[1] + a[3] + a[5]}</th></tr></table>')
-    def preg(n, en, resp, pts=''):
-        cab = f'<span class="pts">{pts} puntos</span>' if pts else ''
-        return f'<div class="preg">{cab}<div class="en">{n}. {en}</div>{resp}</div>'
-    h = f"""<div class="cab"><small>Diseño de Sistemas de Información · 3º parcial</small><h1>3º parcial: enunciados de 2025 y 2026</h1>
-    <p>Los prácticos del 07/11/2026 (CreditIn, dos temas) y del recuperatorio del 16/12/2025 (Fórmula 1), y los teóricos de 2025 y 2026 con una respuesta guía, transcriptos</p></div>
-    <div class="enun"><b class="t">Cómo es el 3º parcial</b>
-    <p><b>Teórico (parte 1, 40 puntos):</b> en 2026, tres preguntas conceptuales (la 1 de 10 puntos, sobre persistencia; la 2 y la 3 de 15, sobre patrones, principios y relaciones entre clases con un diagrama). En 2025 eran dos preguntas de 20 puntos más una opcional de hasta 5. La interpretación de la consigna es parte de lo que se evalúa.</p>
-    <p><b>Práctico (parte 2, 60 puntos):</b> se da la realización de análisis de un caso de uso (vista dinámica con secuencia y vista estática con clases) y se pide <b>rediseñarla aplicando dos patrones de diseño</b>. Por cada patrón: el diagrama de clases de la estructura, el diagrama de secuencia y el pseudocódigo de los métodos.</p>
-    <p class="tip">En 2026 la base del práctico es la misma que la del 1º parcial: está resuelta en «1º parcial 30/05/2026 · CreditIn, resuelto». Del tema 1 está, además, la realización de análisis que dio la cátedra (vista estática y dinámica), la estructura de cada patrón para completar y lo que marcó la cátedra al corregir. Las respuestas guía del teórico son propias (las de las fotos eran de otros alumnos).</p></div>
-    <h2>Práctico del 07/11/2026 · Tema 1: Adapter y Strategy</h2>
+    return dict(glos=glos, rn_nuevas=rn_nuevas, cu_a=cu_a, cu_b=cu_b, puntaje=puntaje)
+
+
+def practico_2026_html(tema):
+    """la consigna, el puntaje y el caso de uso de un tema del práctico del 07/11/2026 (y, del tema 1, la realización de análisis que dio la cátedra)"""
+    p = _piezas(); puntaje, cu_a, cu_b = p['puntaje'], p['cu_a'], p['cu_b']
+    if tema == 1:
+        return f"""    <h2>Práctico del 07/11/2026 · Tema 1: Adapter y Strategy</h2>
     <p>Se pide al estudiante que lea y analice la situación y, en base a ello, <b>rediseñe la realización de caso de uso de análisis presentada aplicando los patrones de diseño indicados</b> para resolver:</p>
     <ol><li>Utilizando el <b>patrón Adapter</b>, resolver la consulta de <b>central de deudores</b> de los clientes de CreditIn, asegurando que será posible interpretar la información sin importar su formato:
       <ol type="a"><li><b>Servicio SENASA:</b> tiene un endpoint <i>consultarDeuda</i> que recibe el DNI del cliente y una fecha y hora, y devuelve un JSON en formato cadena de caracteres con el historial de préstamos del cliente acreditados para esa fecha (con su monto original, fecha de acreditación, código de pago y nombre de la empresa prestadora). Para determinar el elemento correspondiente al préstamo vigente, se debe filtrar por nombre de la empresa y monto del préstamo.</li>
@@ -99,42 +94,58 @@ def doc():
     <li>Utilizando el <b>patrón Strategy</b>, realizar el rediseño necesario para modelar una solución que resuelva en forma flexible el <b>cálculo del recargo por mora del préstamo</b>, teniendo en cuenta su definición de mora asociada.</li></ol>
     {puntaje('Adapter', 'Strategy', (9, 6, 16, 12, 10, 7))}
     <h3>El caso de uso de este tema</h3>{cu_a}
-    {T.tema1_analisis_html()}
-    <h2>Práctico del 07/11/2026 · Tema 2: Observer y State</h2>
+    {T.tema1_analisis_html()}"""
+    return f"""    <h2>Práctico del 07/11/2026 · Tema 2: Observer y State</h2>
     <ol><li>Utilizando el <b>patrón Observer</b>, diseñar una manera flexible de <b>informar el pago exitoso de una cuota y la finalización del préstamo</b> a un cliente. Modelar la dinámica relacionada al escenario del caso de uso descripto.</li>
     <li>Utilizando el <b>patrón State</b>, diseñar un mecanismo que permita modificar el <b>comportamiento variable de la clase Préstamo</b>, de acuerdo con la situación en la que se encuentra.</li></ol>
     {puntaje('Observer', 'State', (6, 9, 12, 16, 7, 10))}
-    <h3>El caso de uso de este tema</h3>{cu_b}
-    <h2>El dominio de 2026 (común a los dos temas)</h2>
+    <h3>El caso de uso de este tema</h3>{cu_b}"""
+
+
+def dominio_2026_html():
+    p = _piezas(); glos, rn_nuevas = p['glos'], p['rn_nuevas']
+    return f"""    <h2>El dominio de 2026 (común a los dos temas)</h2>
     <p>Es el mismo CreditIn del 1º parcial del 30/05/2026 (la descripción, los préstamos, la mora y el pago de cuotas, y casi todas las reglas de negocio están en ese PDF). Lo que cambia o se agrega:</p>
     <h3>Glosario</h3><ul class="glos">{''.join(f'<li><b>{a}:</b> {b}</li>' for a, b in glos)}</ul>
     <p><b>Objetivo del producto:</b> gestionar los préstamos de CreditIn: registro de clientes, administración de préstamos y sus cuotas, seguimiento de la situación del préstamo a lo largo del tiempo, registro de pagos y cálculo de recargos por mora. <b>Alcances:</b> clientes, tipos de préstamo, préstamos y cuotas, recargos por mora, pagos y medios de pago, evaluación crediticia. <b>No contempla:</b> integración con entidades financieras externas, gestión contable o impositiva ni administración de cartera de cobranza externa.</p>
     <h3>Reglas de negocio que cambian o se agregan</h3>{P.tabla_rn(rn_nuevas)}
-    <p>La máquina de estados de la clase Cuota que dio la cátedra está en la última hoja.</p>
-    <h2>Teórico del 07/11/2026 · Parte 1 (40 puntos)</h2>
-    <div class="enun"><p>Tres temas, según las fotos. La hoja 2 de cada tema (preguntas 2 y 3) trae impreso el encabezado «Segundo parcial 26/09/2026», que quedó de la plantilla: es parte de este teórico (10 + 15 + 15 = 40 puntos).</p></div>
-    """
-    for t, qs in T.TEO_2026:
-        h += f'<h3>{t}</h3>' + ''.join(preg(i, en, r, pts) for i, (pts, en, r) in enumerate(qs, 1))
-    h += T.recuperatorio_html(P.tabla_cu(*T.REC_CU))
-    h += """<h2>Teórico de 2025</h2>
-    <div class="enun"><p>Valor de cada respuesta correcta: 20 puntos. <b>Pregunta opcional</b>, máximo 5 puntos: pueden elegir si la responden; si no contestan no suma, si contestan mal no suma y si contestan bien se asignan hasta 5 puntos según la respuesta. La interpretación de la consigna es parte de lo que se evalúa.</p></div>
-    """
-    for t, qs, opc, ropc in T.TEO_2025:
-        h += f'<h3>{t}</h3>' + ''.join(preg(i, en, r) for i, (en, r) in enumerate(qs, 1)) + preg(3, '<b>Opcional (5 pts).</b> ' + opc, ropc)
-    h += '<h3>Turno mañana</h3>' + ''.join(preg(i, en, r) for i, (en, r) in enumerate(T.TEO_2025_TM, 1)) + preg(3, '<b>Opcional (5 pts).</b> ' + T.TEO_2025_TM_OPC[0], T.TEO_2025_TM_OPC[1])
-    h += f"""<section class="horiz"><h2>Máquina de estados de la clase Cuota (la dio la cátedra en 2026)</h2>
-    <p>Fijate cómo escribe las transiciones: el número y el nombre del caso de uso que dispara el cambio, la condición entre corchetes y el método.</p><div class="svg">{maquina_cuota_catedra()}</div></section>"""
-    css = A.CSS + P.CSS_EXTRA + '''
+"""
+
+
+def preg(n, en, resp, pts=''):
+    cab = f'<span class="pts">{pts} puntos</span>' if pts else ''
+    return f'<div class="preg">{cab}<div class="en">{n}. {en}</div>{resp}</div>'
+
+
+CSS = A.CSS + P.CSS_EXTRA + '''
     .preg { border: 1px solid #cbd5e1; border-radius: 8pt; padding: 7pt 11pt; margin: 8pt 0; break-inside: auto; }
     .preg .en { font-weight: 700; color: #1e3a5f; break-after: avoid; } .preg .pts { float: right; font-size: 8pt; color: #64748b; }
     .resp { border-left: 3px solid #0f766e; background: #f0fdfa; padding: 5pt 9pt; margin-top: 5pt; font-size: 9.2pt; }
     .clases td, .clases th { font-size: 8pt; text-align: left; vertical-align: top; padding: 2pt 5pt; } .clases td:first-child { font-weight: 700; width: 22%; }
     .clases, .cu { break-inside: auto; } .clases tr, .cu tr { break-inside: avoid; } thead { display: table-header-group; }
     '''
-    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{h}</body></html>'
+
+
+def doc():
+    h = """<div class="cab"><small>Diseño de Sistemas de Información · 3º parcial</small><h1>3º parcial: teóricos de 2025 y 2026</h1>
+    <p>Las preguntas tal como se tomaron (07/11/2026, tres temas; 2025, tres temas y el turno mañana), con una respuesta guía propia</p></div>
+    <div class="enun"><b class="t">Cómo es el teórico</b>
+    <p><b>Parte 1, 40 puntos.</b> En 2026, tres preguntas conceptuales (la 1 de 10 puntos, sobre persistencia; la 2 y la 3 de 15, sobre patrones, principios y relaciones entre clases con un diagrama). En 2025 eran dos preguntas de 20 puntos más una opcional de hasta 5. La interpretación de la consigna es parte de lo que se evalúa.</p>
+    <p class="tip">Las respuestas guía son propias (las de las fotos eran de otros alumnos). Todas estas preguntas, junto con las de 2023 y las del preguntero de la cátedra, ordenadas por tema, están en «Preguntas del teórico, resueltas». Los prácticos de estas fechas están resueltos aparte, cada uno con su enunciado.</p></div>
+    <h2>Teórico del 07/11/2026 · Parte 1 (40 puntos)</h2>
+    <div class="enun"><p>Tres temas, según las fotos. La hoja 2 de cada tema (preguntas 2 y 3) trae impreso el encabezado «Segundo parcial 26/09/2026», que quedó de la plantilla: es parte de este teórico (10 + 15 + 15 = 40 puntos).</p></div>
+    """
+    for t, qs in T.TEO_2026:
+        h += f'<h3>{t}</h3>' + ''.join(preg(i, en, r, pts) for i, (pts, en, r) in enumerate(qs, 1))
+    h += """<h2>Teórico de 2025</h2>
+    <div class="enun"><p>Valor de cada respuesta correcta: 20 puntos. <b>Pregunta opcional</b>, máximo 5 puntos: pueden elegir si la responden; si no contestan no suma, si contestan mal no suma y si contestan bien se asignan hasta 5 puntos según la respuesta. La interpretación de la consigna es parte de lo que se evalúa.</p></div>
+    """
+    for t, qs, opc, ropc in T.TEO_2025:
+        h += f'<h3>{t}</h3>' + ''.join(preg(i, en, r) for i, (en, r) in enumerate(qs, 1)) + preg(3, '<b>Opcional (5 pts).</b> ' + opc, ropc)
+    h += '<h3>Turno mañana</h3>' + ''.join(preg(i, en, r) for i, (en, r) in enumerate(T.TEO_2025_TM, 1)) + preg(3, '<b>Opcional (5 pts).</b> ' + T.TEO_2025_TM_OPC[0], T.TEO_2025_TM_OPC[1])
+    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS}</style></head><body>{h}</body></html>'
 
 
 if __name__ == '__main__':
-    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · 3º parcial · Enunciados 2025 y 2026', 'DSI · 3º parcial: enunciados de 2025 y 2026')
+    n = html_a_pdf(doc(), DEST, 'Diseño de Sistemas de Información · 3º parcial · Teóricos 2025 y 2026', 'DSI · 3º parcial: teóricos de 2025 y 2026')
     print(os.path.relpath(DEST, RAIZ), n, 'págs.')

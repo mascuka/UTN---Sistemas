@@ -1,5 +1,5 @@
 """DSI · 3º parcial: las preguntas del teórico (2025 y 2026) con una respuesta guía, y el recuperatorio práctico del
-16/12/2025 (Fórmula 1), transcriptos de las fotos del grupo. Lo usa dsi3_enunciados.py para armar el PDF.
+16/12/2025 (Fórmula 1), transcriptos de las fotos del grupo. Los usan dsi3_enunciados.py (teóricos) y dsi3_parciales.py (prácticos).
 
 Las respuestas de las fotos eran de otros alumnos y no se publican: las respuestas guía son propias.
 """
