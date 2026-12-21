@@ -9,7 +9,8 @@ dos primeros salen bien, casi no preguntan; el consejo es hablar mucho y seguido
 - Tema 1: las respuestas de las preguntas del 3º parcial (dsi3.py) y un cuadro de qué principios cumple cada patrón.
 - Tema 2: UX/UI (pasado en limpio de las filminas de la cátedra, Unidad 4) y evolución del software (del resumen del
   3º parcial, Unidad 5, págs. 73–89).
-- Tema 3: un hilo corto para GRASP, los workflows de análisis y de diseño y arquitectura, con dónde leer más.
+- Tema 3: un hilo corto para GRASP, los workflows (análisis, diseño, implementación, prueba y despliegue) y arquitectura, con dónde
+  leer más.
 
 Arma material/diseno-de-sistemas-de-informacion/final/guia-del-teorico-del-final.pdf.
 Desde la raíz:  python3 herramientas/quiz/dsi_final_teorico.py
@@ -103,7 +104,10 @@ TEMA3 = """
 <li><b>Bajo acoplamiento y alta cohesión:</b> los dos criterios para evaluar cada decisión. Y en diseño: polimorfismo, fabricación pura, indirección y variaciones protegidas (los que aparecen en los patrones de Gamma).</li></ul>
 <h3>Workflows del Proceso Unificado</h3>
 <ul><li><b>Análisis:</b> refinar y estructurar los requerimientos en un <b>modelo de análisis</b> (conceptual, sin tecnología): clases de análisis (<i>boundary</i>, <i>control</i> y <i>entity</i>), realizaciones de caso de uso de análisis (clases y secuencia), paquetes de análisis y la descripción de la arquitectura. Trabajadores: arquitecto, ingeniero de casos de uso e ingeniero de componentes. Actividades: análisis de la arquitectura, analizar un caso de uso, analizar una clase y analizar un paquete. Se puede hacer y mantener, hacer y no mantener, o no hacer.</li>
-<li><b>Diseño:</b> darle forma al sistema, incluida la arquitectura, para que cumpla todos los requerimientos, también los no funcionales y las restricciones de tecnología; es la entrada de la implementación. Artefactos: modelo de diseño (clases y realizaciones de diseño, subsistemas e interfaces), modelo de despliegue y descripción de la arquitectura. Es el workflow que más recursos consume; lo más importante que se diseña es la arquitectura.</li></ul>
+<li><b>Diseño:</b> darle forma al sistema, incluida la arquitectura, para que cumpla todos los requerimientos, también los no funcionales y las restricciones de tecnología; es la entrada de la implementación. Artefactos: modelo de diseño (clases y realizaciones de diseño, subsistemas e interfaces), modelo de despliegue y descripción de la arquitectura. Es el workflow que más recursos consume; lo más importante que se diseña es la arquitectura.</li>
+<li><b>Implementación, prueba y despliegue</b> (si piden «workflow», también pueden ser estos; en el programa anterior eran la Unidad 4). <b>Implementación:</b> del diseño a <b>componentes</b> (código, ejecutables, librerías, tablas); el artefacto principal es el <b>modelo de implementación</b>, junto con los subsistemas de implementación, las interfaces y el <b>plan de integración de construcciones</b> (cada construcción es una versión ejecutable que se integra y se prueba antes de la siguiente). Trabajadores: arquitecto, ingeniero de componentes (implementa y hace la prueba de unidad) e integrador de sistemas. Es el centro de la fase de construcción.</li>
+<li><b>Prueba:</b> verificar cada construcción; se planifica, se diseñan los <b>casos de prueba</b> (qué probar) y los procedimientos (cómo), se automatiza con componentes de prueba y se registran los <b>defectos</b> y la evaluación. Niveles: de unidad (caja negra: el comportamiento visto de afuera; caja blanca: el código por dentro), de integración, de sistema y de aceptación (la hace el cliente). Trabajadores: diseñador de pruebas, ingeniero de componentes e ingenieros de pruebas de integración y de sistema.</li>
+<li><b>Despliegue:</b> llevar el producto al usuario final: empaquetar, distribuir, instalar, capacitar y migrar datos. El artefacto clave es la <b>release</b> (el ejecutable, lo de instalación, las notas de la versión y los manuales). Actividades: plan de despliegue, material de soporte, probar en el lugar de desarrollo, crear la release, beta test y probar en el lugar de instalación.</li></ul>
 <h3>Arquitectura</h3>
 <ul><li>El conjunto de <b>decisiones significativas</b> sobre cómo resolver los requerimientos no funcionales (los atributos de calidad) afectando lo menos posible a los funcionales.</li>
 <li>Se describe con <b>vistas</b>: la de funcionalidad (los casos de uso significativos), la de diseño (global y detallada, con componentes) y la de despliegue (software sobre hardware). Estilos: en capas, cliente-servidor, MVC, monolítico y <b>microservicios</b> (un servicio por subdominio, base de datos por servicio, API gateway).</li>
@@ -138,6 +142,8 @@ def doc():
     h += '<h2>Tema 3 · Lo eligen ellos</h2>'
     h += caja('GRASP, workflows y arquitectura, en corto', TEMA3)
     h += """<div class="enun"><b class="t">Dónde leer más (en esta misma página)</b><ul>
+    <li><b>Resumen anexo para el final</b> (en el Teórico del final): UX/UI completo (principios, reglas de oro, heurísticas de Nielsen, estilos de interacción, proceso y evaluación), DRY, TDA y SOLID, qué principios aplica cada patrón, herencia y composición, persistencia, arquitectura y evolución.</li>
+    <li><b>Implementación, prueba y despliegue:</b> el resumen de la Unidad 4 del programa anterior (en el Teórico del final).</li>
     <li><b>Patrones, principios y persistencia:</b> 3º parcial → Teórico (resumen y preguntas resueltas).</li>
     <li><b>Evolución:</b> el resumen del 3º parcial, págs. 73 a 89 (Unidad 5).</li>
     <li><b>GRASP y workflow de análisis:</b> 1º parcial → Teórico (resumen, preguntas y filminas de GRASP).</li>

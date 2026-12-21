@@ -29,6 +29,8 @@ import dsi1_mas_parciales as M1                                   # noqa: E402
 import dsi2_parciales as P2                                       # noqa: E402
 import dsi3_parciales as P3                                       # noqa: E402
 import dsi1_anotados as AN                                        # noqa: E402
+import dsi1_2026_papel as Q26                                     # noqa: E402
+import dsi_finales_papel as FP                                    # noqa: E402
 from dsi_finales_papel import en_gris, escudo, repartir, CARLITO  # noqa: E402
 from anotar import anotar_pdf, AZUL, ROJO, VERDE, GRIS           # noqa: E402
 
@@ -127,9 +129,10 @@ PARCIALES = {
         carpeta='p1', doc=P1.doc_2026, titulo2='Primer Parcial', fecha='30/05/2026', ciclo=2026,
         cortes=[('<h2>Parte 1 · Preguntas de opción múltiple</h2>', '<h2>Parte 2 · Enunciado', 'copiar'),
                 ('<h2>Parte 2 · Enunciado', '<h2>Resolución del práctico</h2>', 'mover')],
-        antes=lambda partes: MC_INTRO + partes[0].replace('<h2>Parte 1 · Preguntas de opción múltiple</h2>', '') +
-                             '<div class="parte" style="break-before:page">Parte 2 – Aplicación práctica (70 puntos)</div>' +
-                             consigna_p1('Préstamo', (18, 25, 27)) + partes[1],
+        antes=lambda partes: '',
+        # de este hay fotos del examen: la hoja va tal cual (dsi1_2026_papel.py), con el encabezado de la cátedra de 2026
+        papel=lambda: Q26.papel(P1.doc_2026()), notas=Q26.NOTAS,
+        catedra='Cátedra Diseño de Sistemas de Información', examen='PRIMER PARCIAL- 30/05/2026',
         titulo='DSI · 1º parcial 30/05/2026 (CreditIn), resuelto'),
     '1p-2025-cajas-de-seguridad-resuelto': dict(
         carpeta='p1', doc=P1.doc_2025, titulo2='Primer Parcial', fecha='17/05/2025', ciclo=2025,
@@ -324,7 +327,7 @@ def plan_p1(nombre, d_papel):
             grupos.append((ancla, marcas))
         else:
             papel += marcas
-    return repartir(d_papel, papel), grupos
+    return (repartir(d_papel, papel) if d_papel is not None else {}), grupos
 
 
 def notas_resolucion(d, grupos):
@@ -345,6 +348,9 @@ def armar(nombre):
         if 'original' in cfg:                                 # la hoja original de la cátedra
             d = pymupdf.open(os.path.join(P3.FUENTES, cfg['original']))
             res = avisar_resolucion(cfg['doc']())
+        elif 'papel' in cfg:                                  # la hoja pasada tal cual de las fotos, con el formato de 2026
+            _, res = cortar(cfg)
+            d = FP.encabezar(FP.html_a_pdf_papel(cfg['papel'](), os.path.join(tmp, 'crudo.pdf')), cfg['catedra'], cfg['examen'], 'hoja')
         else:
             cuerpo, res = cortar(cfg)
             d = encabezar(_hoja_pdf(cuerpo, os.path.join(tmp, 'crudo.pdf')), cfg['titulo2'], cfg['fecha'], cfg['ciclo'])
@@ -352,7 +358,10 @@ def armar(nombre):
         d = pymupdf.open(limpio)
         grupos = []
         if cfg['carpeta'] == 'p1':
-            plan, grupos = plan_p1(nombre, d)
+            if 'notas' in cfg:                                # las notas de la hoja tal cual (y las de los diagramas, a la resolución)
+                plan, grupos = repartir(d, cfg['notas']), plan_p1(nombre, None)[1]
+            else:
+                plan, grupos = plan_p1(nombre, d)
         else:
             plan = repartir(d, NOTAS.get(nombre, []))
         if d[0].search_for('Apellido y Nombre:'):            # arriba de todo: desde dónde empieza la resolución
