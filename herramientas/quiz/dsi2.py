@@ -11,7 +11,8 @@ Arma:
       todas las preguntas de desarrollo de los parciales y del preguntero de la cátedra, sin repetir, con respuesta.
 - material/.../p2/practico/guia-del-practico.pdf   cómo se arman las vistas, paso a paso, con monolito y con microservicios.
 - material/.../p2/parciales/2p-2023-app-figuritas-resuelto.pdf, 2p-2024-control-de-acceso-resuelto.pdf y
-  2p-2025-tipo-parcial-consultorio-resuelto.pdf (dsi2_parciales.py).
+  2p-2025-tipo-parcial-consultorio-resuelto.pdf (el HTML en dsi2_parciales.py; el PDF, con la hoja de la cátedra
+  anotada y después la resolución, lo arma dsi_parciales_papel.py).
 
 Desde la raíz:
   python3 herramientas/quiz/dsi2.py          (el quiz)
@@ -630,12 +631,8 @@ def main():
     doc, n = preguntero()
     print('preguntero', html_a_pdf(doc, os.path.join(MAT, 'teorico', 'preguntas-del-teorico-resueltas.pdf'), pie + ' · Preguntas del teórico', 'DSI · 2º parcial · Preguntas del teórico, resueltas'), 'págs.,', n, 'preguntas')
     print('guía', html_a_pdf(guia(), os.path.join(MAT, 'practico', 'guia-del-practico.pdf'), pie + ' · Guía del práctico', 'DSI · 2º parcial · Guía del práctico'), 'págs.')
-    css = A.CSS + P1.CSS_EXTRA + P.CSS_EXTRA
-    for nombre, f, tit in (('2p-2023-app-figuritas-resuelto', P.doc_2023, 'DSI · 2º parcial 16/09/2023 (App de figuritas), resuelto'),
-                           ('2p-2024-control-de-acceso-resuelto', P.doc_2024, 'DSI · 2º parcial 2024 (Sistema de control de acceso), resuelto'),
-                           ('2p-2025-tipo-parcial-consultorio-resuelto', P.doc_2025, 'DSI · Tipo parcial 2025 (Consultorio de Salud Mental), resuelto')):
-        doc = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css}</style></head><body>{f()}</body></html>'
-        print(nombre, html_a_pdf(doc, os.path.join(MAT, 'parciales', nombre + '.pdf'), pie + ' · ' + tit.split('· ', 1)[1], tit), 'págs.')
+    import dsi_parciales_papel      # el parcial en la hoja de la cátedra, anotado, y después la resolución
+    dsi_parciales_papel.main([n for n in dsi_parciales_papel.PARCIALES if n.startswith('2p-')])
 
 
 if __name__ == '__main__':

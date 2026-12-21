@@ -18,7 +18,7 @@ Arma en material/diseno-de-sistemas-de-informacion/p3/parciales/: 3p-2026-11-07-
 3p-2025-11-29-recuperatorio-fia-resuelto.pdf y 3p-2025-tipo-parcial-consultorio-resuelto.pdf.
 Desde la raíz:  python3 herramientas/quiz/dsi3_parciales.py [creditin neumaticos cajas fia consultorio]
 """
-import os, sys, tempfile
+import os, sys
 from html import escape
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -1184,39 +1184,13 @@ def doc_f1_neumaticos():
 
 
 # ═════════════════════════ Armado ═════════════════════════
-def con_original(original, html_resolucion, destino, pie, titulo):
-    """el enunciado de la cátedra tal cual (sus hojas) y, a continuación, la resolución"""
-    import pymupdf
-    with tempfile.TemporaryDirectory() as tmp:
-        res = os.path.join(tmp, 'resolucion.pdf')
-        html_a_pdf(html_resolucion, res, pie, titulo)
-        d = pymupdf.open(os.path.join(FUENTES, original))
-        d.insert_pdf(pymupdf.open(res))
-        d.set_metadata({'title': titulo})
-        d.del_xml_metadata()
-        d.save(destino, garbage=4, deflate=True)
-        return len(d)
-
-
 def main(que=('cajas', 'fia', 'consultorio', 'creditin', 'neumaticos')):
-    pie = 'Diseño de Sistemas de Información · 3º parcial'
-    if 'creditin' in que:
-        dst = os.path.join(DEST, '3p-2026-11-07-creditin-resuelto.pdf')
-        print(os.path.relpath(dst, RAIZ), html_a_pdf(doc_creditin_2026(), dst, pie + ' 07/11/2026 (CreditIn), resuelto', 'DSI · 3º parcial 07/11/2026 (CreditIn, temas 1 y 2), resuelto'), 'págs.')
-    if 'neumaticos' in que:
-        dst = os.path.join(DEST, '3p-2025-12-16-recuperatorio-neumaticos-resuelto.pdf')
-        print(os.path.relpath(dst, RAIZ), html_a_pdf(doc_f1_neumaticos(), dst, pie + ' · recuperatorio 16/12/2025 (neumáticos), resuelto', 'DSI · Recuperatorio del 3º parcial 16/12/2025 (F1, neumáticos), resuelto'), 'págs.')
-    if 'cajas' in que:
-        dst = os.path.join(DEST, '3p-2025-11-01-cajas-de-seguridad-resuelto.pdf')
-        print(os.path.relpath(dst, RAIZ), html_a_pdf(doc_cajas(), dst, pie + ' 01/11/2025 (cajas de seguridad), resuelto', 'DSI · 3º parcial 01/11/2025 (Cajas de seguridad), resuelto'), 'págs.')
-    if 'fia' in que and 'doc_fia' in globals():
-        dst = os.path.join(DEST, '3p-2025-11-29-recuperatorio-fia-resuelto.pdf')
-        print(os.path.relpath(dst, RAIZ), con_original('recuperatorio-2025-11-29-fia.pdf', doc_fia(), dst, pie + ' · recuperatorio 29/11/2025 (FIA), resolución',
-                                                       'DSI · Recuperatorio del 3º parcial 29/11/2025 (FIA Fórmula 1), resuelto'), 'págs.')
-    if 'consultorio' in que and 'doc_consultorio' in globals():
-        dst = os.path.join(DEST, '3p-2025-tipo-parcial-consultorio-resuelto.pdf')
-        print(os.path.relpath(dst, RAIZ), con_original('tipo-parcial-3-2025-consultorio.pdf', doc_consultorio(), dst, pie + ' · tipo parcial 2025 (consultorio), resolución',
-                                                       'DSI · Tipo 3º parcial 2025 (Consultorio de Salud Mental), resuelto'), 'págs.')
+    """los PDF los arma dsi_parciales_papel.py: el parcial en la hoja de la cátedra (anotado) y después la resolución"""
+    import dsi_parciales_papel
+    nombres = {'creditin': '3p-2026-11-07-creditin-resuelto', 'neumaticos': '3p-2025-12-16-recuperatorio-neumaticos-resuelto',
+               'cajas': '3p-2025-11-01-cajas-de-seguridad-resuelto', 'fia': '3p-2025-11-29-recuperatorio-fia-resuelto',
+               'consultorio': '3p-2025-tipo-parcial-consultorio-resuelto'}
+    dsi_parciales_papel.main([nombres[q] for q in que if q in nombres])
 
 
 if __name__ == '__main__':
