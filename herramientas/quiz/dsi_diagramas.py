@@ -42,6 +42,8 @@ def _icono(tipo, cx, cy):
                 f"<line x1='{cx}' y1='{cy - 4}' x2='{cx}' y2='{cy + 7}' stroke='{TX}'/>"
                 f"<line x1='{cx - 7}' y1='{cy}' x2='{cx + 7}' y2='{cy}' stroke='{TX}'/>"
                 f"<polyline points='{cx - 6},{cy + 15} {cx},{cy + 7} {cx + 6},{cy + 15}' fill='none' stroke='{TX}'/>")
+    if tipo == 'objeto':                       # un objeto sin estereotipo (adaptador, servicio externo, observador…)
+        return f"<rect x='{cx - 12}' y='{cy - 9}' width='24' height='18' rx='2' fill='#f1f5f9' stroke='#475569' stroke-width='1.2'/>"
     base = f"<circle cx='{cx}' cy='{cy}' r='{r}' fill='{AZC}' stroke='{AZ}' stroke-width='1.3'/>"
     if tipo == 'boundary':
         return base + f"<line x1='{cx - r - 6}' y1='{cy - 9}' x2='{cx - r - 6}' y2='{cy + 9}' stroke='{AZ}' stroke-width='1.3'/><line x1='{cx - r - 6}' y1='{cy}' x2='{cx - r}' y2='{cy}' stroke='{AZ}' stroke-width='1.3'/>"
@@ -51,7 +53,7 @@ def _icono(tipo, cx, cy):
 
 
 def secuencia(participantes, mensajes, ancho_col=104, paso=19, por_hoja=600, titulo=''):
-    """participantes: lista de (id, rótulo, tipo) con tipo en actor/boundary/control/entity.
+    """participantes: lista de (id, rótulo, tipo) con tipo en actor/boundary/control/entity/objeto (objeto = sin estereotipo).
     mensajes: lista de tuplas:
       ('m', desde, hasta, texto)      mensaje (si desde == hasta, autollamada)
       ('r', desde, hasta, texto)      respuesta (línea punteada)
