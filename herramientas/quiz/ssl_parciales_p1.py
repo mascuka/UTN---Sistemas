@@ -147,6 +147,66 @@ def examenes():
          p('1) T^{*}(p) contiene a v, así que λ se acepta, y el AFD que sale tiene todos sus estados de aceptación y completos: ' + ok('L = {0, 1}^{*} = {λ, 0, 1, 00, 01, …}') + '.') + hb7),
     ]))
 
+    # ───────────────────────── 14/02/2024 · Simulacro ─────────────────────────
+    G_s = 'S := 01 | 1E | 0A, A := B | λ | 000 | C, B := 0 | 1 | B1, C := 1 | 0 | C2 | 1A, D := 1E | 3E | 0C | D, E := 2E | 1E | E1'
+    for g in ('S := 01 | 0A, A := B | λ | 000 | C, B := 0 | 1 | B1, C := 1 | 0 | C2 | 1A',
+              'S := 01 | 0A | 0, A := 000 | 0 | 1 | B1 | C2 | 1A, B := 0 | 1 | B1, C := 0 | 1 | C2 | 1A',
+              'S := 01 | 0A | 0, A := 000 | 0 | 1 | B1 | C2 | 1A, B := 0 | 1 | 0X | 1X, X := 1 | 1X, C := 0 | 1 | 1A | 0Y | 1Y | 1AY, Y := 2 | 2Y',
+              'S := 0U | 0A | 0, A := 0ZZ | 0 | 1 | 1A | 0U | 1U | 0XU | 1XU | 0W | 1W | 1AW | 0YW | 1YW | 1AYW, X := 1 | 1X, Y := 2 | 2Y, Z := 0, U := 1, W := 2',
+              'S := ZU | ZA | 0, A := ZM | 0 | 1 | BU | CW | UA, M := ZZ, B := 0 | 1 | BU, C := 0 | 1 | CW | UA, Z := 0, U := 1, W := 2'):
+        misma_gramatica(G_s, 'S', g, 'S', 8)
+    assert '011000' in genera(reglas(G_s), 'S', 8)
+    sim = afd_de({'A': 'BC', 'B': 'EE', 'C': 'DD', 'D': 'FF', 'E': 'FF', 'F': 'AG', 'G': 'FF', 'H': 'II', 'I': 'GG'}, 'A', 'F', '01')
+    h_sim, m_sim = minimo(sim)
+    g_reg = genera(reglas('S := 0B | 1B, B := 0D | 1D, D := 0F | 1F | 0 | 1, F := 0S | 1D'), 'S', 9)
+    assert g_reg == {w for w in palabras('01', 9) if acepta_afnd(sim, w)}
+    er3 = afd_de({'q0': ['q0', 'q1', '-'], 'q1': ['-', 'q1', 'q2'], 'q2': ['-', '-', 'q3'], 'q3': ['-', 'q4', '-'], 'q4': ['q2', '-', '-']}, 'q0', ['q2'], '012')
+    igual_a_er(er3, r'0*11*2(210)*', 9)
+    nd4 = af({'q0': {'0': ['q0', 'q1'], '1': ['q0']}, 'q1': {'1': ['q2']}, 'q2': {}}, 'q0', ['q2'], '01')
+    igual_a_er(nd4, r'(0|1)*01', 8)
+    X.append(dict(t='14/02/2024 · Simulacro', sub='Simulacro de la primera evaluación parcial · ciclo 2024 (febrero 2025) · 4 ejercicios de 25 %',
+                  intro='Es el simulacro que está publicado en blanco en esta misma sección. Una resolución a mano de un alumno circulaba en fotos; esta es propia y comprobada con el programa.', q=[
+        ('E1', '25 %', p('G = ({0, 1, 2, 3}, {S, A, B, C, D, E}, S, P), P = {S := 01 | 1E | 0A, A := B | λ | 000 | C, B := 0 | 1 | B1, C := 1 | 0 | C2 | 1A, D := 1E | 3E | 0C | D, E := 2E | 1E | E1}.')
+         + ol('Sin modificar nada, qué tipo de gramática es; justifique.', 'Una gramática limpia equivalente, con los pasos.', 'Una bien formada equivalente a la de (b), con los pasos.', 'Si la hubiere, eliminar la recursividad por izquierda de (c).',
+              'Pasar la de (d) a la forma normal de Greibach.', 'Pasar la de (c) a la forma normal de Chomsky.', 'Con la de (f), un árbol sintáctico de alguna palabra de más de 5 caracteres que termine con 3 ceros.',
+              'Si generamos los árboles de todas las palabras de la gramática de (f), ¿cada nodo nunca tendrá más de dos hijos? V o F; justifique.'),
+         ol('Todas las reglas tienen un solo no terminal a la izquierda: ' + ok('tipo 2, independiente del contexto') + '. No es regular: S := 01 tiene dos terminales y hay reglas lineales por izquierda (B := B1, E := E1) junto con otras por derecha (C := 1A). (A := λ no es del axioma: se saca al dejarla bien formada.)',
+            'Innecesaria: D := D. Superfluo: E (E := 2E | 1E | E1 nunca termina) → se van S := 1E, D := 1E y D := 3E. Inaccesible: D (nadie lo nombra desde S), y con él el terminal 3.<br>'
+            + ok('G\' = ({0, 1, 2}, {S, A, B, C}, S, {S := 01 | 0A, A := B | λ | 000 | C, B := 0 | 1 | B1, C := 1 | 0 | C2 | 1A})'),
+            'No generativa A := λ: donde aparece A se agrega la versión sin A (S := 0A da S := 0; C := 1A da C := 1, que ya estaba). Redenominaciones: A := B pasa a A := 0 | 1 | B1 y A := C a A := 0 | 1 | C2 | 1A.<br>'
+            + ok('G\'\' = ({0, 1, 2}, {S, A, B, C}, S, {S := 01 | 0A | 0, A := 000 | 0 | 1 | B1 | C2 | 1A, B := 0 | 1 | B1, C := 0 | 1 | C2 | 1A})'),
+            'B := B1 y C := C2 son recursivas por izquierda: ' + ok('B := 0 | 1 | 0X | 1X, X := 1 | 1X') + ' y ' + ok('C := 0 | 1 | 1A | 0Y | 1Y | 1AY, Y := 2 | 2Y') + ' (A no tiene recursividad, ni directa ni indirecta).',
+            'En A se reemplazan B y C (A := B1 y A := C2) por sus alternativas, para que todo empiece con terminal; después los terminales que no van primero pasan a Z := 0, U := 1 y W := 2 (B y C quedan inaccesibles):<br>'
+            + ok('S := 0U | 0A | 0, A := 0ZZ | 0 | 1 | 1A | 0U | 1U | 0XU | 1XU | 0W | 1W | 1AW | 0YW | 1YW | 1AYW, X := 1 | 1X, Y := 2 | 2Y, Z := 0, U := 1, W := 2'),
+            'Desde (c): los terminales acompañados pasan a Z := 0, U := 1 y W := 2, y A := 000 se parte con M := ZZ:<br>'
+            + ok('S := ZU | ZA | 0, A := ZM | 0 | 1 | BU | CW | UA, M := ZZ, B := 0 | 1 | BU, C := 0 | 1 | CW | UA, Z := 0, U := 1, W := 2'),
+            'La palabra 011000 (6 caracteres, termina en 000): S ⇒ ZA ⇒ 0A ⇒ 0UA ⇒ 01A ⇒ 01UA ⇒ 011A ⇒ 011ZM ⇒ 0110M ⇒ 0110ZZ ⇒ 011000.',
+            ok('Verdadero') + ': en FNC las reglas son A := BC (dos hijos) o A := a (uno), así que ningún nodo tiene más de dos hijos.')
+         + fig(arbol(('S', [('Z', ['0']), ('A', [('U', ['1']), ('A', [('U', ['1']), ('A', [('Z', ['0']), ('M', [('Z', ['0']), ('Z', ['0'])])])])])])))
+         + p('Comprobado: las cinco gramáticas generan las mismas palabras que la original (hasta largo 8).')),
+        ('E2', '25 %', p('AFD = ({0, 1}, {A, B, C, D, E, F, G, H, I}, A, {F}, f).') + tabla_af(sim, det=True)
+         + ol('Si los hubiere, eliminar los estados no conexos.', '¿El autómata es determinista o no determinista? Justifique.', '¿Se cumple siempre para este autómata la función de transición f(q, a) = Q, con q ∈ Q y a ∈ Σ? Justifique.',
+              'Construir el AFD mínimo equivalente y dibujar su grafo.', 'Construir la gramática regular por derecha.'),
+         p('a) Desde A se llega a B, C, D, E, F y G; ' + ok('H e I no son conexos') + ' y se eliminan.',
+           'b) ' + ok('Determinista') + ': para cada estado y cada símbolo hay un solo estado siguiente, y no hay transiciones λ.',
+           'c) Si se lee como f: Q × Σ → Q (cada par (q, a) va a un único estado de Q), ' + ok('sí') + ': la tabla está completa y en cada celda hay un estado. Si se lee al pie de la letra como f(q, a) = q (quedarse en el mismo estado), no: por ejemplo f(A, 0) = B.',
+           'd)') + h_sim + dos(tabla_af(m_sim, det=True), fig(grafo_af(m_sim)))
+         + p('e) Con S = [A], B = [BC], D = [DEG] y F = [F] (de aceptación: cada transición que llega a F da también la regla con el terminal solo):', ok('G = ({0, 1}, {S, B, D, F}, S, {S := 0B | 1B, B := 0D | 1D, D := 0F | 1F | 0 | 1, F := 0S | 1D})'),
+             'Comprobado: genera exactamente lo que acepta el AFD (hasta largo 9).')),
+        ('E3', '25 %', p('Diseñar un AFD o AFND que acepte el lenguaje de la expresión regular 0^{*}11^{*}2(210)^{*}: a) su grafo; b) su definición formal; c) 3 cadenas de ejemplo.'),
+         dos(fig(grafo_af(er3)), tabla_af(er3, det=True)) + p('b) ' + def_af(er3)[3:-4], 'c) ' + ok('12') + ', ' + ok('00112') + ' y ' + ok('012210210') + '.')),
+        ('E4', '25 %', p('Responda:') + ol('La etapa de ____ en el proceso de compilación está relacionada con los autómatas finitos.',
+                                         'Dada una gramática G y una palabra generada por ella: si esa palabra puede ser derivada por diferentes caminos, entonces es ambigua. ¿V o F?',
+                                         '¿Una gramática que tenga reglas recursivas por derecha puede estar en FNC y en FNG al mismo tiempo?', 'Dar un ejemplo de autómata finito no determinista con su digrafo y su función de transición.',
+                                         'Las reglas P = {S := 0A | 1 | 12C, A := 01X | 0, B := 0B | 12, C := 2, X := 1}, ¿en qué forma normal están?', '¿Es posible convertir la gramática anterior a FNC sin agregar un no terminal nuevo?'),
+         ol(ok('Análisis léxico') + ' (dentro de la etapa de análisis).',
+            ok('Falso') + ': casi toda palabra tiene varias derivaciones (por izquierda, por derecha…) con el mismo árbol. Es ambigua si tiene más de un árbol de derivación (o más de una derivación por izquierda).',
+            ok('No') + ': para estar en las dos, todas las reglas tendrían que ser A := a (la FNC pide A := BC o A := a y la FNG pide A := aα, y A := BC no empieza con terminal). Con solo reglas A := a no puede haber recursividad.',
+            'Uno que acepta las cadenas que terminan en 01: desde q_{0}, con 0, puede quedarse o pasar a q_{1}.' + dos(fig(grafo_af(nd4)), tabla_af(nd4)),
+            ok('En ninguna') + ': no es FNC (S := 0A mezcla terminal y no terminal) ni FNG (S := 12C, A := 01X y B := 12 tienen terminales después del primero). Además B es inaccesible.',
+            ok('No') + ': ya hay X := 1 y C := 2, pero falta un no terminal que dé solo 0 (para S := 0A y A := 01X), y las reglas de tres símbolos (S := 12C, A := 01X) hay que partirlas con no terminales nuevos.')),
+    ]))
+
     # ───────────────────────── 13/05/2023 · Temas A y B ─────────────────────────
     a7g = af({'S': {'0': 'DF', '1': 'DEF'}, 'E': {'0': 'EF', '1': 'EF'}, 'D': {'0': 'EF'}, 'F': {}}, 'S', 'F', '01')
     acepta_lo_mismo(a7g, 'S := 0 | 1 | 1E | 0D | 1D, E := 0E | 1E | 0 | 1, D := 0E | 0', 'S')
@@ -413,6 +473,16 @@ QUIZ = [
     quiz('una', 'En la misma gramática, B := aBA pasada a forma normal de Chomsky queda:',
          [['B := MA, M := YB, Y := a', True], ['B := Ma, M := YB, Y := a', False], ['B := aM, M := BA', False], ['B := YBA, Y := a', False]],
          'En FNC las reglas son A := BC o A := a: Y := a reemplaza al terminal y M := YB parte la regla en dos.', F('11/05/2024 · Tema A')),
+    quiz('vf', 'Si una palabra generada por una gramática puede derivarse por caminos distintos, entonces es ambigua.', [['Verdadero', False], ['Falso', True]],
+         'Casi toda palabra tiene varias derivaciones con el mismo árbol. Es ambigua cuando tiene más de un árbol (o más de una derivación por izquierda).', F('simulacro 14/02/2024')),
+    quiz('una', '¿Una gramática con reglas recursivas puede estar a la vez en forma normal de Chomsky (FNC) y de Greibach (FNG)?',
+         [['No: para estar en las dos, todas sus reglas tendrían que ser A := a', True], ['Sí, si la recursividad es por derecha', False], ['Sí, siempre que esté limpia', False], ['Solo si no tiene reglas λ', False]],
+         'La FNC pide A := BC o A := a; la FNG, A := aα. Lo único que cumple las dos es A := a, y así no hay recursividad.', F('simulacro 14/02/2024')),
+    quiz('una', 'P = {S := 0A | 1 | 12C, A := 01X | 0, B := 0B | 12, C := 2, X := 1}. ¿En qué forma normal está la gramática?',
+         [['En ninguna', True], ['Forma normal de Greibach', False], ['Forma normal de Chomsky', False], ['En las dos', False]],
+         'No es FNC (S := 0A) ni FNG (S := 12C, A := 01X y B := 12 tienen terminales después del primero).', F('simulacro 14/02/2024')),
+    quiz('vf', 'En los árboles de derivación de una gramática en forma normal de Chomsky, ningún nodo tiene más de dos hijos.', [['Verdadero', True], ['Falso', False]],
+         'Las reglas son A := BC (dos hijos) o A := a (uno).', F('simulacro 14/02/2024')),
     quiz('una', 'Al compilar, el compilador informa «error: suma de cadena y número». ¿Qué tipo de error es?',
          [['Semántico', True], ['Lexicográfico', False], ['Sintáctico', False], ['De ejecución', False], ['Aritmético', False]],
          'La sentencia está bien formada, pero los tipos no son compatibles: lo detecta el análisis semántico.', F('13/05/2023')),
