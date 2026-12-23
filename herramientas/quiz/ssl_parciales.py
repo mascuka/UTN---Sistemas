@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sintaxis y Semántica de los Lenguajes · parciales y finales anteriores, pasados en limpio desde las fotos (sin nombres,
 legajos ni notas de nadie) y resueltos «en papel» (ssl_papel.py): la hoja del examen como la entrega la cátedra, con lo
-importante resaltado y la respuesta escrita a mano, y después el desarrollo de las consignas que no entran a mano. Cada autómata, máquina y gramática de las resoluciones se comprueba con
+importante resaltado y la respuesta escrita a mano, y abajo el desarrollo de lo que no entra; cada examen en una sola hoja larga. Cada autómata, máquina y gramática de las resoluciones se comprueba con
 ssl_maquinas.py antes de dibujarse (si algo no da, el script se corta).
 
 Los datos están en ssl_parciales_p1.py, ssl_parciales_p2.py y ssl_parciales_final.py; cada uno tiene examenes() (lo que
@@ -92,27 +92,18 @@ def imprimir(doc, destino):
 
 
 def armar_pdf(parte, titulo, bajada, examenes, destino, css_f, html_dir=None):
-    """la portada con el índice y, por cada examen, la hoja (resaltada y resuelta a mano) y su desarrollo"""
+    """la portada con el índice y, por cada examen, una sola hoja larga: la hoja de la cátedra resuelta a mano y, abajo,
+    el desarrollo. Cada examen empieza en su propia página, del alto que necesite."""
     import pymupdf
-    out, toc, numerar = pymupdf.open(), [], []
+    out, toc = pymupdf.open(), []
     with tempfile.TemporaryDirectory() as tmp:
         p = os.path.join(tmp, 'portada.pdf'); imprimir(portada(titulo, bajada, examenes, css_f), p)
         out.insert_pdf(pymupdf.open(p))
         for i, x in enumerate(examenes):
-            h = os.path.join(tmp, f'h{i}.pdf'); PAPEL.a_pdf(PAPEL.hoja(x, parte), h, CHROMIUM)
-            n0 = len(out); out.insert_pdf(pymupdf.open(h))
-            toc += [[1, x['t'], n0 + 1], [2, 'El examen', n0 + 1]]
-            dev = PAPEL.desarrollo(x, parte)
-            if dev:
-                r = os.path.join(tmp, f'd{i}.pdf'); PAPEL.a_pdf(dev, r, CHROMIUM, css_f)
-                n1 = len(out); out.insert_pdf(pymupdf.open(r)); numerar += range(n1, len(out))
-                toc.append([2, 'Desarrollo', n1 + 1])
+            h = os.path.join(tmp, f'e{i}.pdf'); PAPEL.a_pdf_largo(PAPEL.examen(x, parte), h, CHROMIUM, css_f)
+            toc.append([1, x['t'], len(out) + 1]); out.insert_pdf(pymupdf.open(h))
             if html_dir and i == 0:
-                open(os.path.join(html_dir, os.path.basename(destino).replace('.pdf', '-hoja.html')), 'w').write(PAPEL.hoja(x, parte))
-    for i in numerar:
-        pag = out[i]; r = pag.rect
-        t = f'{i + 1} / {len(out)}'
-        pag.insert_text((r.width - 40 - pymupdf.get_text_length(t, fontsize=7), r.height - 20), t, fontsize=7, color=(.3, .3, .3))
+                open(os.path.join(html_dir, os.path.basename(destino).replace('.pdf', '-hoja.html')), 'w').write(PAPEL.examen(x, parte))
     out.set_toc(toc)
     out.set_metadata({'title': titulo, 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': '', 'creationDate': '', 'modDate': ''})
     out.del_xml_metadata()

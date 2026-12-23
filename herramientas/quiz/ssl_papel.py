@@ -222,29 +222,52 @@ def _idea(rta):
     return m
 
 
+_FIG = re.compile(r'\s*<(?:table|svg|div class="(?:fig|dos)")')
+
+
+def _sacar(rta, p, t=None):
+    """saca el párrafo p del desarrollo. Si presentaba una figura o tabla, deja su rótulo («b)» o «… de G1:»)."""
+    t = p.group(1) if t is None else t
+    queda, sigue = '', rta[p.end():]
+    pie = re.search(r'(?<=[.)])\s+([^.<>]*:)\s*$', t)
+    if pie and _FIG.match(sigue):
+        t, queda = t[:pie.start()], f'<p>{pie.group(1)}</p>'
+    else:
+        rot = re.match(r'\s*([a-f]\))\s', _plano(p.group(1)))
+        if rot and _FIG.match(sigue): queda = f'<p><b>{rot.group(1)}</b></p>'
+    return t, rta[:p.start()] + queda + rta[p.end():]
+
+
 def _resumen(rta):
-    """→ (lo que se escribe en la hoja, lo que queda para el desarrollo)"""
+    """→ (lo que se escribe en la hoja, lo que queda para el desarrollo): la idea y las respuestas cortas arriba;
+    los grafos, tablas y pasos atrás, sin repetir lo de arriba"""
+    cortos, total = [], 0
     m = _idea(rta)
     if m:
-        return 'idea: ' + _a_mano_html(m.group(1)), rta[:m.start()] + rta[m.end():]
+        cortos.append('idea: ' + _a_mano_html(m.group(1))); total = _largo(m.group(1))
+        rta = rta[:m.start()] + rta[m.end():]
     parrafos = [p for p in re.finditer(r'<p>((?:(?!<p>).)*?)</p>', rta, flags=re.S)
                 if '<span class="res">' in p.group(1) and _cabe_a_mano(p.group(1)) and _largo(p.group(1)) <= 340]
-    if parrafos and sum(_largo(p.group(1)) for p in parrafos) <= 520:
-        cortos = []
+    if parrafos and total + sum(_largo(p.group(1)) for p in parrafos) <= 520:
+        sueltos = []
         for p in reversed(parrafos):
-            t, queda = p.group(1), ''
-            pie = re.search(r'(?<=[.)])\s+([^.<>]*:)\s*$', t)     # «… Árboles de G1:» presenta la figura: se queda atrás
-            if pie: t, queda = t[:pie.start()], f'<p>{pie.group(1)}</p>'
-            cortos.insert(0, _a_mano_html(t))
-            rta = rta[:p.start()] + queda + rta[p.end():]
-        return '<br>'.join(cortos), rta
+            t, rta = _sacar(rta, p)
+            # si el párrafo de antes lo presenta («b) Las reglas entran reflejadas…:»), van juntos a la hoja
+            antes = re.search(r'<p>((?:(?!<p>).)*?:)</p>\s*$', rta[:p.start()], flags=re.S)
+            if antes and '<span class="res">' not in antes.group(1) and _cabe_a_mano(antes.group(1)) and _largo(antes.group(1)) <= 200:
+                t = antes.group(1) + ' ' + t
+                rta = rta[:antes.start()] + rta[antes.end():]
+            sueltos.insert(0, _a_mano_html(t))
+        cortos += sueltos
+    if cortos: return '<br>'.join(cortos), rta
     primero = re.search(r'<p>((?:(?!<p>).)*?)</p>', rta, flags=re.S)
     if primero and _cabe_a_mano(primero.group(1)):
         t = primero.group(1)
         corte = next((c for c in re.finditer(r'(?<=[^\s.])\.\s', t) if _afuera(t, c.start()) and 40 <= c.start() <= 260
                       and _plano(t[:c.start()]).count('(') == _plano(t[:c.start()]).count(')')), None)
         if corte is None and 30 <= _largo(t) <= 260:
-            return _a_mano_html(t), rta[:primero.start()] + rta[primero.end():]
+            t, rta = _sacar(rta, primero)
+            return _a_mano_html(t), rta
         if corte is not None:
             return (_a_mano_html(t[:corte.start() + 1]),
                     rta[:primero.start()] + '<p>' + t[corte.end():] + '</p>' + rta[primero.end():])
@@ -272,6 +295,8 @@ def repartir(en, rta):
         corto, dev = _resumen(rta)
         mano = (corto + ' ' if corto else '') + '<span class="atras">(sigue atrás)</span>'
         if _vacio(dev): mano, dev = corto, ''
+        elif _FIG.match(dev) and re.search(r'(?<![\w(])a\)\s', _plano(en)):
+            dev = '<p><b>a)</b></p>' + dev                # el grafo sin rótulo es la parte a)
     dev = atras + (dev or '')
     return en, mano, (dev if not _vacio(dev) else None)
 
@@ -325,6 +350,31 @@ def desarrollo(x, parte):
     t1, t3, fecha, _ = datos(x, parte)
     return (f'<div class="dev"><div class="devcab"><b>Desarrollo</b><span>{t1} · {x["t"]}</span></div>'
             f'<div class="filas">{filas}</div></div>')
+
+
+def examen(x, parte):
+    """el examen entero en una sola hoja larga: la hoja de la cátedra resuelta a mano y, abajo, el desarrollo"""
+    dev = desarrollo(x, parte)
+    return hoja(x, parte) + (dev or '')
+
+
+LARGA = ("@page { size: 210mm 4000mm; margin: 12mm 13mm 0 13mm; }"
+         " .dev { margin-top: 10mm; border-top: 1.2pt dashed #94a3b8; padding-top: 7mm; }")
+
+
+def a_pdf_largo(cuerpo, destino, chromium, css_extra=''):
+    """una sola página del alto justo: se imprime en una hoja muy alta y se recorta debajo de lo último que hay"""
+    import pymupdf
+    crudo = destino + '.crudo.pdf'
+    a_pdf(cuerpo, crudo, chromium, css_extra + LARGA)
+    d = pymupdf.open(crudo)
+    assert len(d) == 1, f'el examen no entra en una hoja de 4 m ({len(d)} páginas)'
+    pag = d[0]; W, H = pag.rect.width, pag.rect.height
+    cajas = [pymupdf.Rect(r) for _, r in pag.get_bboxlog()]
+    fondo = max(r.y1 for r in cajas if not r.is_empty and r.height < H * .9)
+    alto = min(H, fondo + 34)                                  # 12 mm de margen abajo
+    pag.set_mediabox(pymupdf.Rect(0, H - alto, W, H))         # en coordenadas PDF: se queda la parte de arriba
+    d.save(destino); d.close(); os.remove(crudo)
 
 
 def a_pdf(cuerpo, destino, chromium, css_extra=''):
