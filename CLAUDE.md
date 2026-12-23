@@ -18,9 +18,11 @@ Todo está explicado en `LEEME.md`. Lo más importante para no romper nada:
   - Al terminar, contarle en una lista corta qué quedó, qué se descartó y por qué.
 - **Los trabajos prácticos van siempre, en una parte aparte.** Los TP, laboratorios, exposiciones y demás entregables sirven de base para quien curse después, aunque el dueño no los mencione (no se acuerda de todo lo que pasa). Van en su propia parte, «Trabajos prácticos», al lado de los parciales (1º Parcial, 2º Parcial, Trabajos prácticos y, si hay, Final), nunca adentro de un parcial. Si hay resolución, va la resuelta, sin nombres, legajos ni mails del grupo.
 - **Antes de descartar algo por «copia» o «repetido», mirar qué tiene adentro:** a veces la copia es la versión resuelta.
-- **Parciales y finales de cualquier materia: en papel, anotados y después resueltos** (como en DSI y SSL). Si se ve solo una resolución con estilo de IA, la gente la ignora. Por cada examen:
-  1. La hoja tal como la entrega la cátedra (encabezado, tabla de consignas, puntajes, tipografía), pasada en limpio y bien clara. Nunca la foto ni el escaneo: se transcribe.
-  2. Encima, anotaciones a mano (letra manuscrita, resaltador, flechas): la respuesta corta de cada consigna y, si la hoja estaba corregida, lo que marcó el docente.
-  3. Después, la resolución completa y clara, consigna por consigna.
-  Herramientas: `herramientas/quiz/anotar.py` (anotaciones sobre un PDF), `dsi_parciales_papel.py` y `ssl_papel.py` (hojas tipo cátedra).
+- **Parciales y finales de cualquier materia: en papel, resueltos a mano encima, una página por examen** (el modelo es SSL, `ssl_papel.py`). Si se ve solo una resolución con estilo de IA, la gente la ignora. Por cada examen:
+  1. **Una sola página del alto que haga falta** (nunca un examen partido entre hojas): arriba la hoja y abajo, después de una línea punteada, el desarrollo. El examen siguiente arranca en otra página.
+  2. La hoja tal como la entrega la cátedra (encabezado, tabla de consignas, puntajes, tipografía), pasada en limpio. Nunca la foto ni el escaneo: se transcribe completa.
+  3. Encima, resuelta a mano (letra manuscrita en azul): la opción correcta **encerrada**; en las consignas con ítems, la respuesta **debajo de cada ítem**; las tablas para completar, **completadas a mano**; lo que entra, escrito entero; resaltador en lo que pide la consigna (nunca en una opción). Lo que no entra queda como idea o resultado corto con «(sigue atrás)».
+  4. El desarrollo, con el mismo aspecto de hoja (número y puntaje, rótulo a), b)… en cada figura o tabla): solo grafos, tablas y pasos largos, **sin repetir** lo que ya está escrito arriba.
+  5. Si algo estaba mal (la clave de la cátedra, la hoja de un alumno), va directamente lo correcto. Nada de notas de corrección («ojo», «el docente marcó»), comentarios sobre el formato («primero el examen…»), «Comprobado con…» ni frases cortadas con «…».
+  Herramientas: `ssl_papel.py` (`repartir()` decide qué va en la hoja y qué al desarrollo; `a_pdf_largo()` arma la página larga), `herramientas/quiz/anotar.py` (anotaciones sobre un PDF) y `dsi_parciales_papel.py`.
 - Las reglas de Firestore están en `firestore.rules`, con el mail del dueño como `MAIL_DEL_DUEÑO`. Si cambian, el dueño las pega en Firebase con su mail real. El mail no se escribe en el repo, que es público.
