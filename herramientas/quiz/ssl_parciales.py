@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Sintaxis y Semántica de los Lenguajes · parciales y finales anteriores, pasados en limpio desde las fotos (sin nombres,
-legajos ni notas de nadie) y resueltos. Cada autómata, máquina y gramática de las resoluciones se comprueba con
+legajos ni notas de nadie) y resueltos. Cada examen va primero «en papel», como lo entrega la cátedra y con la respuesta
+corta escrita a mano (ssl_papel.py), y enseguida su resolución completa. Cada autómata, máquina y gramática de las resoluciones se comprueba con
 ssl_maquinas.py antes de dibujarse (si algo no da, el script se corta).
 
 Los datos están en ssl_parciales_p1.py, ssl_parciales_p2.py y ssl_parciales_final.py; cada uno tiene examenes() (lo que
@@ -13,12 +14,13 @@ Salida:
 Necesita Chromium (el de Playwright), pymupdf y Graphviz (dot). Desde la raíz:
   python3 herramientas/quiz/ssl_parciales.py [--fuente CARPETA_OPEN_SANS] [--html CARPETA]
 """
-import argparse, os, shutil, subprocess, sys, tempfile
+import argparse, os, re, shutil, subprocess, sys, tempfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, AQUI)
 import ssl_parciales_p1 as P1, ssl_parciales_p2 as P2, ssl_parciales_final as FIN  # noqa: E402
+import ssl_papel as PAPEL                                                             # noqa: E402
 
 MAT = os.path.join(RAIZ, 'material', 'sintaxis-y-semantica-de-los-lenguajes')
 CHROMIUM = next((c for c in (os.environ.get('CHROMIUM'), '/opt/pw-browsers/chromium', shutil.which('chromium'), shutil.which('chromium-browser')) if c and os.path.exists(c)), None)
@@ -41,7 +43,9 @@ h2 { background: #1e3a5f; color: #fff; font-size: 12pt; border-radius: 6pt; padd
 .qh { display: flex; gap: 6pt; align-items: center; break-after: avoid; margin-bottom: 2pt; }
 .qh .n { background: #6d28d9; color: #fff; font-weight: 700; border-radius: 10pt; padding: 0 8pt; font-size: 9pt; }
 .qh .pts { color: #6d28d9; font-size: 8.4pt; font-weight: 600; }
-.en { border: 1px solid #cbd5e1; border-radius: 7pt; background: #f8fafc; padding: 6pt 10pt; break-inside: avoid; }
+.en { border-left: 2pt solid #cbd5e1; padding: 1pt 9pt; color: #475569; font-size: 8.8pt; break-inside: avoid; }
+.en table.t { font-size: 8.2pt; }
+.banda { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 8pt; padding: 6pt 11pt; font-size: 9pt; margin: 0 0 8pt; }
 .rs { border-left: 3pt solid #10b981; background: #f0fdf4; border-radius: 0 7pt 7pt 0; padding: 5pt 10pt 6pt; margin-top: 4pt; }
 .rs .rt { display: block; color: #047857; font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1pt; break-after: avoid; }
 p { margin: 2pt 0; } ul, ol { margin: 2pt 0 2pt 15pt; padding: 0; } li { margin: 1pt 0; }
@@ -73,53 +77,70 @@ def fuentes(carpeta):
     return css
 
 
-def documento(titulo, bajada, examenes, css_f):
+def portada(titulo, bajada, examenes, css_f):
     indice = ''.join(f'<tr><td>{x["t"]}</td><td>{x["sub"]}</td></tr>' for x in examenes)
-    cuerpo = ''
-    for x in examenes:
-        cuerpo += f'<section class="ex"><h2>{x["t"]}</h2><div class="sub">{x["sub"]}</div>'
-        if x.get('intro'): cuerpo += f'<div class="intro">{x["intro"]}</div>'
-        for n, pts, en, rta in x['q']:
-            cuerpo += (f'<div class="q"><div class="qh"><span class="n">{n}</span><span class="pts">{pts}</span></div>'
-                       f'<div class="en">{en}</div><div class="rs"><b class="rt">Resolución</b>{rta}</div></div>')
-        cuerpo += '</section>'
-    como = ('Cada consigna está pasada en limpio desde la foto del examen, con el puntaje que tenía, y abajo va la resolución. '
-            'Los autómatas y máquinas se probaron con un programa (aceptan lo que tienen que aceptar y nada más), así que podés '
-            'confiar en los grafos y las tablas. En las pilas el tope va a la derecha (#xy: y es el tope), como en clase. '
-            'Cuando una hoja tenía la corrección del docente, se cuenta qué marcó.')
+    como = ('Cada examen está dos veces. Primero, <b>la hoja como la entrega la cátedra</b>, pasada en limpio desde las fotos, con la '
+            'respuesta corta escrita a mano (y en rojo lo que marcó el docente, cuando la hoja estaba corregida). Después, '
+            '<b>la resolución completa</b>, consigna por consigna. Los autómatas y máquinas se probaron con un programa (aceptan lo que '
+            'tienen que aceptar y nada más), así que podés confiar en los grafos y las tablas. En las pilas el tope va a la derecha '
+            '(#xy: y es el tope), como en clase.')
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{titulo}</title><style>{css_f}{CSS}</style></head><body>'
             f'<div class="cab"><small>Sintaxis y Semántica de los Lenguajes</small><h1>{titulo}</h1><p>{bajada}</p></div>'
-            f'<div class="como">{como}</div><table class="indice">{indice}</table>{cuerpo}</body></html>')
+            f'<div class="como">{como}</div><table class="indice">{indice}</table></body></html>')
 
 
-def a_pdf(doc, destino, titulo, html_dir=None):
-    import pymupdf
+def resolucion(x, css_f):
+    cuerpo = f'<h2>{x["t"]} · Resolución</h2><div class="sub">{x["sub"]}</div>'
+    cuerpo += '<div class="banda">Hasta acá, el examen como lo entregan. Desde acá, la resolución.' + (f' {x["intro"]}' if x.get('intro') else '') + '</div>'
+    for n, pts, en, rta in x['q']:
+        cuerpo += (f'<div class="q"><div class="qh"><span class="n">{n}</span><span class="pts">{pts}</span></div>'
+                   f'<div class="en">{en}</div><div class="rs"><b class="rt">Resolución</b>{rta}</div></div>')
+    return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css_f}{CSS}</style></head><body>{cuerpo}</body></html>')
+
+
+def imprimir(doc, destino):
     with tempfile.TemporaryDirectory() as tmp:
         h = os.path.join(tmp, 'doc.html'); open(h, 'w', encoding='utf-8').write(doc)
-        if html_dir: shutil.copy(h, os.path.join(html_dir, os.path.basename(destino).replace('.pdf', '.html')))
-        crudo = os.path.join(tmp, 'doc.pdf')
         subprocess.run([CHROMIUM, '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--disable-background-networking',
-                        '--allow-file-access-from-files', '--no-first-run', f'--print-to-pdf={crudo}', 'file://' + h], check=True, capture_output=True)
-        d = pymupdf.open(crudo)
-        pie = 'Sintaxis y Semántica de los Lenguajes · ' + titulo
-        for i, pag in enumerate(d):
-            r = pag.rect
-            pag.insert_text((40, r.height - 20), pie, fontsize=6.5, color=(.39, .45, .55))
-            t = f'{i + 1} / {len(d)}'
-            pag.insert_text((r.width - 40 - pymupdf.get_text_length(t, fontsize=6.5), r.height - 20), t, fontsize=6.5, color=(.39, .45, .55))
-        d.set_metadata({'title': titulo, 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': '', 'creationDate': '', 'modDate': ''})
-        d.del_xml_metadata()
-        os.makedirs(os.path.dirname(destino), exist_ok=True)
-        d.save(destino, garbage=4, deflate=True)
-        return len(d)
+                        '--allow-file-access-from-files', '--no-first-run', f'--print-to-pdf={destino}', 'file://' + h], check=True, capture_output=True)
+
+
+def armar_pdf(parte, titulo, bajada, examenes, destino, css_f, html_dir=None):
+    """portada, y por cada examen: la hoja en papel (anotada) y su resolución. Pie y número solo en las hojas de resolución."""
+    import pymupdf
+    out, toc, pies = pymupdf.open(), [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        p = os.path.join(tmp, 'portada.pdf'); imprimir(portada(titulo, bajada, examenes, css_f), p)
+        out.insert_pdf(pymupdf.open(p)); pies += range(len(out))
+        for i, x in enumerate(examenes):
+            h = os.path.join(tmp, f'h{i}.pdf'); PAPEL.a_pdf(PAPEL.hoja(x, parte), h, CHROMIUM)
+            r = os.path.join(tmp, f'r{i}.pdf'); imprimir(resolucion(x, css_f), r)
+            if html_dir and i == 0:
+                open(os.path.join(html_dir, os.path.basename(destino).replace('.pdf', '-hoja.html')), 'w').write(PAPEL.hoja(x, parte))
+            n0 = len(out)
+            out.insert_pdf(pymupdf.open(h)); n1 = len(out)
+            out.insert_pdf(pymupdf.open(r)); pies += range(n1, len(out))
+            toc += [[1, x['t'], n0 + 1], [2, 'El examen, como lo entregan', n0 + 1], [2, 'Resolución', n1 + 1]]
+    pie = 'Sintaxis y Semántica de los Lenguajes · ' + titulo
+    for i in pies:
+        pag = out[i]; r = pag.rect
+        pag.insert_text((40, r.height - 20), pie, fontsize=6.5, color=(.39, .45, .55))
+        t = f'{i + 1} / {len(out)}'
+        pag.insert_text((r.width - 40 - pymupdf.get_text_length(t, fontsize=6.5), r.height - 20), t, fontsize=6.5, color=(.39, .45, .55))
+    out.set_toc(toc)
+    out.set_metadata({'title': titulo, 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': '', 'creationDate': '', 'modDate': ''})
+    out.del_xml_metadata()
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    out.save(destino, garbage=4, deflate=True)
+    return len(out)
 
 
 SALIDAS = [
-    (P1, os.path.join(MAT, 'p1', 'parciales', 'parciales-anteriores-resueltos.pdf'), 'Parciales anteriores resueltos · 1º parcial',
+    ('p1', P1, os.path.join(MAT, 'p1', 'parciales', 'parciales-anteriores-resueltos.pdf'), 'Parciales anteriores resueltos · 1º parcial',
      'Los primeros parciales que pasaron por las fotos (2017 a 2024), teóricos y prácticos, con cada consigna resuelta.'),
-    (P2, os.path.join(MAT, 'p2', 'parciales', 'parciales-anteriores-resueltos.pdf'), 'Parciales anteriores resueltos · 2º parcial',
+    ('p2', P2, os.path.join(MAT, 'p2', 'parciales', 'parciales-anteriores-resueltos.pdf'), 'Parciales anteriores resueltos · 2º parcial',
      'Los segundos parciales y el simulacro (2022 a 2024): autómatas con pila, analizadores sintácticos, ALA, máquinas de Turing, complejidad y semántica.'),
-    (FIN, os.path.join(MAT, 'final', 'finales-anteriores-resueltos.pdf'), 'Finales anteriores resueltos',
+    ('final', FIN, os.path.join(MAT, 'final', 'finales-anteriores-resueltos.pdf'), 'Finales anteriores resueltos',
      'Los finales de 2023 y 2024 que estaban en las fotos, con toda la materia: teoría, gramáticas, autómatas y máquinas.'),
 ]
 
@@ -130,9 +151,9 @@ def main():
     a = ap.parse_args()
     if not CHROMIUM: raise SystemExit('No encuentro Chromium (poné su ruta en la variable CHROMIUM).')
     css_f = fuentes(os.path.abspath(a.fuente) if a.fuente else None)
-    for mod, destino, titulo, bajada in SALIDAS:
+    for parte, mod, destino, titulo, bajada in SALIDAS:
         exs = mod.examenes()
-        n = a_pdf(documento(titulo, bajada, exs, css_f), destino, titulo, a.html)
+        n = armar_pdf(parte, titulo, bajada, exs, destino, css_f, a.html)
         print(os.path.relpath(destino, RAIZ), n, 'páginas ·', len(exs), 'exámenes ·', sum(len(x['q']) for x in exs), 'consignas ·', len(mod.QUIZ), 'al quiz')
 
 
