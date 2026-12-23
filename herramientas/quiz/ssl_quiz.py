@@ -2,7 +2,9 @@
 #  1) herramientas/cuestionarios-ssl/preguntas.json, con el que herramientas/cuestionarios-back/generar.py arma los PDF de la
 #     sección Cuestionarios (uno por unidad, con el estilo de la revisión del campus), y
 #  2) los quiz de cada parcial: quiz/ssl-1er-parcial.json (U1 a U4), quiz/ssl-2do-parcial.json (U5 a U7) y quiz/ssl-tpi.json
-#     (la evaluación individual del TPI con JFLAP).
+#     (la evaluación individual del TPI con JFLAP). A los de los parciales se les suma la sección «Parciales anteriores»
+#     (las preguntas de teoría de las fotos, de ssl_parciales_p1.py y ssl_parciales_p2.py), y quiz/ssl-final.json junta las
+#     de los finales (ssl_parciales_final.py).
 # Las figuras de la cátedra están en quiz/img/ssl/ (son las de las preguntas; las tablas se pasaron a texto).
 # Uso, desde la raíz:  python3 herramientas/quiz/ssl_quiz.py
 #   y después:          python3 herramientas/cuestionarios-back/generar.py --fuente CARPETA_OPEN_SANS --datos herramientas/cuestionarios-ssl/preguntas.json
@@ -12,6 +14,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, AQUI)
 import ssl_datos_p1 as P1, ssl_datos_p2 as P2
+import ssl_parciales_p1 as PP1, ssl_parciales_p2 as PP2, ssl_parciales_final as PFIN   # preguntas de los parciales y finales anteriores
 
 UNIDADES = {
     'U1': ('Informática teórica', 'informatica-teorica', 'Máquinas abstractas, jerarquía de Chomsky, compiladores e intérpretes y sus fases.'),
@@ -209,8 +212,8 @@ def main():
     os.makedirs(os.path.join(RAIZ, 'herramientas', 'cuestionarios-ssl'), exist_ok=True)
     json.dump(datos, open(os.path.join(RAIZ, 'herramientas', 'cuestionarios-ssl', 'preguntas.json'), 'w'), ensure_ascii=False, indent=1)
     usadas = set(re.findall(r'quiz/img/ssl/[\w.-]+', json.dumps(datos)))
-    for nombre, unidades, titulo, desc in [('ssl-1er-parcial', ['U1', 'U2', 'U3', 'U4'], 'Sintaxis y Semántica · 1º Parcial', 'Las preguntas de los cuestionarios del campus de las unidades 1 a 4, sin repetir, con la respuesta y por qué.'),
-                                           ('ssl-2do-parcial', ['U5', 'U6', 'U7'], 'Sintaxis y Semántica · 2º Parcial', 'Las preguntas de los cuestionarios del campus de las unidades 5 a 7, sin repetir, con la respuesta y por qué.')]:
+    for nombre, unidades, titulo, desc in [('ssl-1er-parcial', ['U1', 'U2', 'U3', 'U4'], 'Sintaxis y Semántica · 1º Parcial', 'Las preguntas de los cuestionarios del campus de las unidades 1 a 4, sin repetir, y las de teoría de los parciales anteriores, con la respuesta y por qué.'),
+                                           ('ssl-2do-parcial', ['U5', 'U6', 'U7'], 'Sintaxis y Semántica · 2º Parcial', 'Las preguntas de los cuestionarios del campus de las unidades 5 a 7, sin repetir, y las de teoría de los parciales anteriores, con la respuesta y por qué.')]:
         secs = []
         for u in unidades:
             vistas, ps = set(), []
@@ -218,11 +221,18 @@ def main():
                 if q['k'] in vistas: continue
                 vistas.add(q['k']); ps += al_quiz(q)
             secs.append({'titulo': f'{u} · {UNIDADES[u][0]}', 'descripcion': UNIDADES[u][2], 'preguntas': ps})
+        anteriores = PP1.QUIZ if nombre == 'ssl-1er-parcial' else PP2.QUIZ
+        secs.append({'titulo': 'Parciales anteriores', 'descripcion': 'Las preguntas de teoría de los parciales de las fotos (2017 a 2024), con la respuesta y por qué.', 'preguntas': anteriores})
         qz = {'titulo': titulo, 'descripcion': desc, 'secciones': secs}
         qz['glosario'] = glosario_para(qz)
         json.dump(qz, open(os.path.join(RAIZ, 'quiz', nombre + '.json'), 'w'), ensure_ascii=False, indent=1)
         usadas |= set(re.findall(r'quiz/img/ssl/[\w.-]+', json.dumps(qz)))
         print(nombre, sum(len(s['preguntas']) for s in secs), 'preguntas')
+    qz = {'titulo': 'Sintaxis y Semántica · Final', 'descripcion': 'Las preguntas de los finales anteriores (2023 y 2024), con la respuesta y por qué.',
+          'secciones': [{'titulo': 'Finales anteriores', 'descripcion': 'Preguntas de teoría y de los ejercicios de los finales de las fotos.', 'preguntas': PFIN.QUIZ}]}
+    qz['glosario'] = glosario_para(qz)
+    json.dump(qz, open(os.path.join(RAIZ, 'quiz', 'ssl-final.json'), 'w'), ensure_ascii=False, indent=1)
+    print('ssl-final', len(PFIN.QUIZ), 'preguntas')
     qz = {'titulo': 'Sintaxis y Semántica · TPI con JFLAP', 'descripcion': 'La evaluación individual del TPI: JFLAP y lo que se hizo en el trabajo.',
           'secciones': [{'titulo': 'Evaluación individual del TPI', 'descripcion': 'Preguntas de la evaluación individual sobre JFLAP y el trabajo.', 'preguntas': [dict(p, en=h(p['en']), ex=h(p['ex']), fuente='Evaluación del TPI') for p in TPI]}]}
     qz['glosario'] = glosario_para(qz)

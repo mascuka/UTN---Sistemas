@@ -1,0 +1,694 @@
+{
+ "titulo": "Sintaxis y Semántica · Final",
+ "descripcion": "Las preguntas de los finales anteriores (2023 y 2024), con la respuesta y por qué.",
+ "secciones": [
+  {
+   "titulo": "Finales anteriores",
+   "descripcion": "Preguntas de teoría y de los ejercicios de los finales de las fotos.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Qué debe suceder para que un autómata con pila acepte una cadena por estado final y pila vacía?",
+     "fuente": "Final · 19/12/2024",
+     "op": [
+      [
+       "(q<sub>0</sub>, α, #) ⊢<sup>*</sup> (q<sub>f</sub>, λ, #) con q<sub>f</sub> ∈ A",
+       true
+      ],
+      [
+       "(q<sub>0</sub>, α, #) ⊢<sup>*</sup> (q<sub>f</sub>, α, #) con q<sub>f</sub> ∈ A",
+       false
+      ],
+      [
+       "(q<sub>0</sub>, α, #) ⊢<sup>*</sup> (q<sub>f</sub>, λ, δ) con δ ∈ Γ<sup>*</sup>",
+       false
+      ],
+      [
+       "(q<sub>0</sub>, λ, #) ⊢<sup>*</sup> (q<sub>f</sub>, α, #)",
+       false
+      ]
+     ],
+     "ex": "Tiene que leer toda la cadena (λ), quedar en un estado de aceptación y con solo # en la pila."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué máquina abstracta se obtiene al aplicar el algoritmo de Thompson a una expresión regular?",
+     "fuente": "Final · 19/12/2024",
+     "op": [
+      [
+       "Un AFND-λ",
+       true
+      ],
+      [
+       "Un AFD mínimo",
+       false
+      ],
+      [
+       "Un autómata con pila",
+       false
+      ],
+      [
+       "Una gramática regular",
+       false
+      ]
+     ],
+     "ex": "Después hay que pasarlo a AFD y minimizarlo para usarlo en el analizador léxico."
+    },
+    {
+     "tipo": "vf",
+     "en": "El compilador puede usar en forma directa el autómata que da el algoritmo de Thompson.",
+     "fuente": "Final · 19/12/2024",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "ex": "Es un AFND-λ: hay que pasarlo a AFD (subconjuntos) y minimizarlo."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué fase de la compilación «lee los caracteres del código fuente y los agrupa en tokens»?",
+     "fuente": "Final · 19/12/2024",
+     "op": [
+      [
+       "Análisis léxico",
+       true
+      ],
+      [
+       "Análisis sintáctico",
+       false
+      ],
+      [
+       "Análisis semántico",
+       false
+      ],
+      [
+       "Tabla de símbolos",
+       false
+      ]
+     ],
+     "ex": "El analizador léxico, que se implementa con autómatas finitos."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué fase de la compilación «mejora el código intermedio para que se ejecute más rápido u ocupe menos espacio»?",
+     "fuente": "Final · 19/12/2024",
+     "op": [
+      [
+       "Optimización de código",
+       true
+      ],
+      [
+       "Generación de código intermedio",
+       false
+      ],
+      [
+       "Análisis semántico",
+       false
+      ],
+      [
+       "Generación de código objeto",
+       false
+      ]
+     ],
+     "ex": "La optimización trabaja sobre el código intermedio, en la etapa de síntesis."
+    },
+    {
+     "tipo": "una",
+     "en": "¿De qué tipo es una gramática con P = {S := 1D1 | 1B0, 1B0 := 100 | 110, 1D1 := 1111 | 101}?",
+     "fuente": "Final · 19/12/2024",
+     "op": [
+      [
+       "Tipo 1, dependiente del contexto",
+       true
+      ],
+      [
+       "Tipo 0, sin restricciones",
+       false
+      ],
+      [
+       "Tipo 2, independiente del contexto",
+       false
+      ],
+      [
+       "Tipo 3, regular",
+       false
+      ]
+     ],
+     "ex": "1B0 := 100 cambia B por 0 manteniendo el contexto 1…0, y ninguna regla acorta la cadena."
+    },
+    {
+     "tipo": "una",
+     "en": "¿De qué tipo es una gramática con P = {S := 0A, 0A := 1 | 002B, 2B := 21 | 2 | λ}?",
+     "fuente": "Final · 19/12/2024",
+     "op": [
+      [
+       "Tipo 0, sin restricciones",
+       true
+      ],
+      [
+       "Tipo 1, dependiente del contexto",
+       false
+      ],
+      [
+       "Tipo 2",
+       false
+      ],
+      [
+       "Tipo 3",
+       false
+      ]
+     ],
+     "ex": "0A := 1 y 2B := λ acortan la cadena: solo lo permite el tipo 0."
+    },
+    {
+     "tipo": "una",
+     "en": "Un AP apila z por cada 0 y w por cada 1. Con 01011* y q<sub>0</sub> haciendo todo el apilado, ¿cuál es el tercer movimiento?",
+     "fuente": "Final · 08/08/2024",
+     "op": [
+      [
+       "(q<sub>0</sub>, 011*, #zw) ⊢ (q<sub>0</sub>, 11*, #zwz)",
+       true
+      ],
+      [
+       "(q<sub>0</sub>, 1011*, #z) ⊢ (q<sub>0</sub>, 011*, #zw)",
+       false
+      ],
+      [
+       "(q<sub>0</sub>, 01011*, #) ⊢ (q<sub>0</sub>, 1011*, #z)",
+       false
+      ],
+      [
+       "(q<sub>0</sub>, 11*, #zwz) ⊢ (q<sub>0</sub>, 1*, #zwzw)",
+       false
+      ]
+     ],
+     "ex": "El primero lee el 0, el segundo el 1 y el tercero el otro 0."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Son iguales los lenguajes de R<sub>1</sub> = ed(e<sup>*</sup>d + e) y R<sub>2</sub> = e(dee<sup>*</sup>d + de<sup>*</sup>d)?",
+     "fuente": "Final · 08/08/2024",
+     "op": [
+      [
+       "No: R<sub>1</sub> genera ede y R<sub>2</sub> no",
+       true
+      ],
+      [
+       "Sí: las dos son ede<sup>*</sup>d",
+       false
+      ],
+      [
+       "No: R<sub>2</sub> genera edd y R<sub>1</sub> no",
+       false
+      ],
+      [
+       "Sí, porque las dos empiezan con ed",
+       false
+      ]
+     ],
+     "ex": "R<sub>2</sub> = ede<sup>*</sup>d y R<sub>1</sub> = ede<sup>*</sup>d + ede. Las más cortas: edd y ede (R<sub>1</sub>) y edd (R<sub>2</sub>)."
+    },
+    {
+     "tipo": "una",
+     "en": "Una MT tiene T(n) = 8, 10, 12, 14 y E(n) = 8, 11, 14, 17 para cadenas de largo 3, 4, 5 y 6. Entonces…",
+     "fuente": "Final · 08/08/2024",
+     "op": [
+      [
+       "T(n) = 2n + 2 y E(n) = 3n − 1",
+       true
+      ],
+      [
+       "T(n) = 2n + 2 y E(n) = 3n",
+       false
+      ],
+      [
+       "T(n) = 2n y E(n) = 3n − 1",
+       false
+      ],
+      [
+       "T(n) = n + 5 y E(n) = 3n − 1",
+       false
+      ]
+     ],
+     "ex": "T sube de a 2 (8 con n = 3) y E de a 3 (8 con n = 3)."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué debe verificarse para que termine la minimización de un autómata finito?",
+     "fuente": "Final · 25/07/2024",
+     "op": [
+      [
+       "Q/E<sub>k+1</sub> = Q/E<sub>k</sub>",
+       true
+      ],
+      [
+       "Que queden dos clases",
+       false
+      ],
+      [
+       "Que Q/E<sub>0</sub> tenga un solo estado",
+       false
+      ],
+      [
+       "Que todos los estados sean de aceptación",
+       false
+      ]
+     ],
+     "ex": "Cuando una pasada no separa ninguna clase, se termina."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué etapa o fase «tiene su salida apropiada al recurso máquina y al sistema operativo» donde se va a ejecutar?",
+     "fuente": "Final · 25/07/2024",
+     "op": [
+      [
+       "Generación de código objeto",
+       true
+      ],
+      [
+       "Análisis semántico",
+       false
+      ],
+      [
+       "Optimización de código intermedio",
+       false
+      ],
+      [
+       "Análisis léxico",
+       false
+      ]
+     ],
+     "ex": "Es la generación de código, en la etapa de síntesis. «Etapa de síntesis» a secas no alcanzó en la corrección."
+    },
+    {
+     "tipo": "una",
+     "en": "Se dice que tiene fuerte dependencia del programa fuente:",
+     "fuente": "Final · 25/07/2024",
+     "op": [
+      [
+       "La etapa de análisis",
+       true
+      ],
+      [
+       "La etapa de síntesis",
+       false
+      ],
+      [
+       "La optimización",
+       false
+      ],
+      [
+       "El enlazador",
+       false
+      ]
+     ],
+     "ex": "El análisis depende del lenguaje fuente; la síntesis, de la máquina destino."
+    },
+    {
+     "tipo": "varias",
+     "en": "En el AFND con q –dígito→ u (u acepta, lazo dígito), q –dígito→ r (lazo dígito), r –punto→ s y s –dígito→ t (t acepta, lazo dígito), ¿qué es cierto?",
+     "fuente": "Final · 25/07/2024",
+     "op": [
+      [
+       "Reconoce números naturales y números con parte decimal",
+       true
+      ],
+      [
+       "Es no determinista porque desde q, con un dígito, va a u y a r",
+       true
+      ],
+      [
+       "El AFD equivalente tiene un estado {r, u} de aceptación",
+       true
+      ],
+      [
+       "Acepta «1.»",
+       false
+      ]
+     ],
+     "ex": "L = d<sup>+</sup>(pd<sup>+</sup>)<sup>?</sup>. Para «1.» faltan dígitos después del punto."
+    },
+    {
+     "tipo": "una",
+     "en": "En un AFD con q<sub>0</sub> = p y A = {p, s}, ¿se reconoce la palabra vacía λ?",
+     "fuente": "Final · 27/07/2023",
+     "op": [
+      [
+       "Sí, porque el estado inicial es de aceptación",
+       true
+      ],
+      [
+       "No, porque es determinista",
+       false
+      ],
+      [
+       "No se puede saber",
+       false
+      ],
+      [
+       "Solo si hay transiciones λ",
+       false
+      ]
+     ],
+     "ex": "(p, λ) es a la vez la configuración inicial y una de aceptación."
+    },
+    {
+     "tipo": "una",
+     "en": "Una gramática es ambigua cuando…",
+     "fuente": "Final · 27/07/2023",
+     "op": [
+      [
+       "Genera al menos una cadena con más de un árbol de derivación",
+       true
+      ],
+      [
+       "Tiene dos derivaciones posibles desde el axioma",
+       false
+      ],
+      [
+       "Tiene recursividad por izquierda",
+       false
+      ],
+      [
+       "Tiene reglas λ",
+       false
+      ]
+     ],
+     "ex": "Casi toda cadena tiene varias derivaciones; lo que la hace ambigua son los árboles distintos (o las derivaciones por izquierda distintas)."
+    },
+    {
+     "tipo": "varias",
+     "en": "En la minimización de un AFD, A y B son equivalentes de longitud n > 0. Entonces:",
+     "fuente": "Final · 27/07/2023",
+     "op": [
+      [
+       "A y B son equivalentes de longitud n − 1",
+       true
+      ],
+      [
+       "Si B no es de aceptación y A es el inicial, λ no se acepta",
+       true
+      ],
+      [
+       "A y B son equivalentes de longitud n + 1",
+       false
+      ],
+      [
+       "A es de aceptación y B no",
+       false
+      ]
+     ],
+     "ex": "La equivalencia de longitud n incluye a todas las palabras más cortas (incluida λ). De la n + 1 no se puede saber."
+    },
+    {
+     "tipo": "una",
+     "en": "Para medir un problema resuelto con un ALA, ¿qué medida de complejidad no aporta?",
+     "fuente": "Final · 27/07/2023",
+     "op": [
+      [
+       "La espacial: el ALA siempre usa n + 2 celdas",
+       true
+      ],
+      [
+       "La temporal",
+       false
+      ],
+      [
+       "La estructural de Shannon",
+       false
+      ],
+      [
+       "Ninguna aporta",
+       false
+      ]
+     ],
+     "ex": "El ALA no puede salirse de ├α┤: su espacio es siempre el de la entrada."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué analizador sintáctico se construye para evaluar atributos sintetizados?",
+     "fuente": "Final · sin fecha",
+     "op": [
+      [
+       "Un ascendente (ASA)",
+       true
+      ],
+      [
+       "Un descendente (ASD)",
+       false
+      ],
+      [
+       "Un autómata finito",
+       false
+      ],
+      [
+       "Una MT universal",
+       false
+      ]
+     ],
+     "ex": "Los sintetizados se calculan con los hijos, de abajo hacia arriba, como arma el árbol un ASA."
+    },
+    {
+     "tipo": "vf",
+     "en": "Un ALA que transforma un byte (niega bits o los reemplaza) podría construirse con un autómata con pila.",
+     "fuente": "Final · sin fecha",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "ex": "El AP no escribe en la cinta de entrada: no puede transformar la cadena. Una MT sí podría."
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué función de transición tiene una máquina de Turing?",
+     "fuente": "Final · sin fecha",
+     "op": [
+      [
+       "f: Q × Γ → Q × Γ × {I, D, N, P}",
+       true
+      ],
+      [
+       "f: Q × (Σ<sub>E</sub> ∪ {λ}) → P(Q)",
+       false
+      ],
+      [
+       "f: Q × (Σ<sub>E</sub> ∪ {λ}) × Γ → Q × Γ<sup>*</sup>",
+       false
+      ],
+      [
+       "f: Q × Σ<sub>E</sub> → Q",
+       false
+      ]
+     ],
+     "ex": "La segunda es del AFND-λ y la tercera del APD."
+    }
+   ]
+  }
+ ],
+ "glosario": [
+  {
+   "t": "AF y AFD",
+   "sig": "Autómata Finito (Determinista)",
+   "que": "Lee la cadena de izquierda a derecha y cambia de estado; en el determinista, para cada estado y símbolo hay un solo estado siguiente: f : Q × Σ → Q. Reconoce lenguajes regulares.",
+   "re": "\\bAFD?\\b|autómatas? finitos?"
+  },
+  {
+   "t": "AFND",
+   "sig": "Autómata Finito No Determinista",
+   "que": "Para un estado y un símbolo puede haber varios estados siguientes: f : Q × Σ → P(Q). El AFND-λ además se mueve sin leer.",
+   "re": "AFND|no determinista|no determinismo"
+  },
+  {
+   "t": "Autómata con pila",
+   "sig": "AP",
+   "que": "Autómata finito con una pila (memoria LIFO) con # en el fondo. Reconoce los lenguajes independientes del contexto (tipo 2).",
+   "re": "\\bAPN?D?\\b|autómatas? con pila|\\bpila\\b",
+   "i": true
+  },
+  {
+   "t": "ALA",
+   "sig": "Autómata Linealmente Acotado",
+   "que": "Lee y escribe sobre su cinta, acotada por ├ y ┤, y mueve el cabezal a los dos lados. Reconoce los dependientes del contexto (tipo 1).",
+   "re": "\\bALA\\b|linealmente acotado",
+   "i": true
+  },
+  {
+   "t": "Máquina de Turing",
+   "sig": "MT",
+   "que": "Cinta ilimitada en la que lee, escribe y se mueve a los dos lados. Reconoce los estructurados por frases (tipo 0).",
+   "re": "\\bMTG?\\b|máquinas? de Turing",
+   "i": true
+  },
+  {
+   "t": "ASD y ASA",
+   "sig": "Analizador Sintáctico Descendente / Ascendente",
+   "que": "AP construidos desde una GIC. El descendente parte del axioma y expande (derivación por izquierda); el ascendente desplaza y reduce hasta llegar al axioma (derivación por derecha, al revés).",
+   "re": "\\bAS[DA]\\b|analizador(es)? sintáctico|\\bLL\\b|\\bLR\\b",
+   "i": true
+  },
+  {
+   "t": "GIC",
+   "sig": "Gramática Independiente del Contexto",
+   "que": "Cada regla tiene un solo no terminal a la izquierda (tipo 2 de Chomsky).",
+   "re": "\\bGIC\\b|independientes? del contexto|contexto libre",
+   "i": true
+  },
+  {
+   "t": "Jerarquía de Chomsky",
+   "que": "Tipo 3 regulares ⊂ tipo 2 independientes del contexto ⊂ tipo 1 dependientes del contexto ⊂ tipo 0 estructurados por frases. Cada tipo tiene su máquina: AF, AP, ALA y MT.",
+   "re": "Chomsky|\\bTipo [0-3]|estructurad[oa]s? por frases?|dependientes? del contexto|irrestrict|sin restricciones",
+   "i": true
+  },
+  {
+   "t": "Gramática formal",
+   "que": "G = (Σ_T, Σ_N, S, P): terminales, no terminales, axioma S y producciones. Genera las palabras de terminales que se derivan del axioma.",
+   "re": "gramáticas?|\\bG = \\(|producci[oó]n",
+   "i": true
+  },
+  {
+   "t": "Axioma",
+   "que": "El no terminal desde el que empiezan todas las derivaciones (S en general).",
+   "re": "axioma",
+   "i": true
+  },
+  {
+   "t": "Derivación",
+   "que": "Aplicar una producción a una cadena (derivación directa, ⇒) o varias seguidas (⇒*). La reducción es lo inverso.",
+   "re": "deriva|reducci|⇒",
+   "i": true
+  },
+  {
+   "t": "Palabra vacía",
+   "sig": "λ",
+   "que": "La cadena de largo 0. Es el neutro de la concatenación y no es un símbolo de ningún alfabeto.",
+   "re": "λ|palabra vacía|cadena vacía",
+   "i": true
+  },
+  {
+   "t": "Alfabeto",
+   "sig": "Σ",
+   "que": "Conjunto finito y no vacío de símbolos.",
+   "re": "alfabetos?|Σ",
+   "i": true
+  },
+  {
+   "t": "Lenguaje",
+   "que": "Un conjunto de palabras sobre un alfabeto (L ⊆ Σ*). Puede ser finito o infinito.",
+   "re": "lenguajes?\\b|\\bL = |\\bL\\(",
+   "i": true
+  },
+  {
+   "t": "Expresión regular",
+   "sig": "ER",
+   "que": "Describe un lenguaje regular con símbolos, + (unión), concatenación y * (clausura). Por ejemplo, (0+1)*100.",
+   "re": "expresi[oó]n(es)? regular|\\bER\\b|[a-z)]\\*",
+   "i": true
+  },
+  {
+   "t": "Recursividad por izquierda",
+   "que": "Una regla A := Aα. Se elimina con A := β | βX y X := α | αX (hace falta para Greibach y para el análisis descendente).",
+   "re": "recursi",
+   "i": true
+  },
+  {
+   "t": "Ambigüedad",
+   "que": "Una cadena es ambigua si tiene más de un árbol de derivación; un lenguaje es inherentemente ambiguo si todas sus gramáticas son ambiguas.",
+   "re": "ambigu",
+   "i": true
+  },
+  {
+   "t": "Movimiento",
+   "sig": "├",
+   "que": "Pasar de una configuración a la siguiente en un paso (├); ├* son varios movimientos seguidos.",
+   "re": "movimiento|├",
+   "i": true
+  },
+  {
+   "t": "Estado de aceptación",
+   "que": "Estado final: si la máquina termina ahí (habiendo leído la cadena), la acepta. En las tablas se marca con *.",
+   "re": "aceptaci[oó]n|acepta\\b|aceptad|final",
+   "i": true
+  },
+  {
+   "t": "Minimización",
+   "que": "Sacar los estados inaccesibles y juntar los equivalentes, separando clases (conjuntos cocientes Q/E) hasta que dos seguidos sean iguales.",
+   "re": "minimiz|mínimo|cociente|Q/E|equivalen",
+   "i": true
+  },
+  {
+   "t": "Función de transición",
+   "sig": "f",
+   "que": "Dice a qué estado (y en el AP qué se apila, o en la MT qué se escribe y adónde se mueve) pasa la máquina según el estado y lo que lee.",
+   "re": "funci[oó]n de transici|transici[oó]n|\\bf\\(|\\bf :|rótulo",
+   "i": true
+  },
+  {
+   "t": "Tabla operativa",
+   "que": "La tabla de configuraciones de un AP para una cadena: estado, lo que falta leer y la pila, fila por fila.",
+   "re": "tabla operativa|tabla",
+   "i": true
+  },
+  {
+   "t": "Compilador e intérprete",
+   "que": "El compilador traduce todo el programa fuente y genera un programa objeto; el intérprete ejecuta sentencia por sentencia sin generarlo.",
+   "re": "compila|intérprete|decompilador|ensamblador",
+   "i": true
+  },
+  {
+   "t": "Fases del análisis",
+   "que": "Léxico (tokens, con un AF), sintáctico (estructura, con un AP) y semántico (significado, tipos). Los acompañan la tabla de símbolos y el gestor de errores.",
+   "re": "análisis|léxic|sintáctic|semántic|tabla de símbolos",
+   "i": true
+  },
+  {
+   "t": "Máquina abstracta",
+   "que": "Modelo matemático de una máquina que lee símbolos, cambia de estado con su función de transición y, en algunos casos, escribe. El tiempo es discreto.",
+   "re": "máquinas? abstractas?|máquinas? reconocedora|esquema|cinta|cabezal",
+   "i": true
+  },
+  {
+   "t": "Gramática atribuida",
+   "sig": "GA",
+   "que": "Gramática a la que se le suman atributos (A), reglas semánticas para calcularlos (R) y condiciones (C): GA = (Σ_T, Σ_N, S, P, A, R, C).",
+   "re": "atribu|\\bGA\\b",
+   "i": true
+  },
+  {
+   "t": "Sintetizado y heredado",
+   "que": "Sintetizado: el atributo del lado izquierdo se calcula con los del derecho (de abajo hacia arriba, como un ASA). Heredado: al revés (como un ASD).",
+   "re": "sintetizad|heredad|antecedente|consecuente",
+   "i": true
+  },
+  {
+   "t": "Especificación semántica",
+   "que": "Natural (en lenguaje común) o formal: operacional (una máquina que ejecuta), denotacional (funciones matemáticas) o axiomática (lógica).",
+   "re": "natural|operacional|denotacional|axiomátic|especificaci|semántica",
+   "i": true
+  },
+  {
+   "t": "Complejidad",
+   "que": "Cuánto crecen los movimientos (temporal) o las celdas (espacial) de una MT cuando crece el largo n de la entrada: lineal, cuadrática, exponencial…",
+   "re": "complejidad|T\\(n\\)|\\bP = NP",
+   "i": true
+  },
+  {
+   "t": "Preanálisis",
+   "sig": "lookahead",
+   "que": "Mirar el próximo símbolo de la entrada antes de elegir la regla, para que un analizador no determinista funcione de forma determinista (analizadores LL(k)).",
+   "re": "preanálisis|determinista",
+   "i": true
+  }
+ ]
+}
