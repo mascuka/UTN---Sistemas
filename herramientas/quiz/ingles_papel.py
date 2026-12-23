@@ -129,7 +129,7 @@ def _ubicar(pg, a, texto, tipo, ocupado, w_max=None, tams=(12, 11.5, 11, 10.5, 1
             if not un_renglon and x > a[0]:                     # al costado, solo si entra en el mismo renglón
                 continue
             ancho = min(w, A._ancho_texto(texto, t) + 4) if un_renglon else w      # lo que ocupa de verdad
-            caja = (x, y + 1.5, x + ancho, y + h - 1)
+            caja = (x, (a[1] + .5) if x > a[0] else (y + 1.5), x + ancho, y + h - 1)   # al costado no pisa el renglón de arriba
             if _libre(caja, ocupado, W):
                 return x, y, ancho + 2, t, caja
     return None

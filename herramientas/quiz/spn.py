@@ -15,7 +15,7 @@ Uso, desde la raíz del repo:
   python3 herramientas/quiz/spn.py                                   (las prácticas)
   python3 herramientas/quiz/spn.py --pdf --fuente CARPETA_OPEN_SANS  (además, los recuperatorios resueltos)
 """
-import argparse, html, json, os, random, shutil, subprocess, tempfile, zlib
+import argparse, html, json, os, random, shutil, subprocess, sys, tempfile, zlib
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 DESTINO = os.path.join(RAIZ, 'material', 'sistemas-y-procesos-de-negocio')
@@ -169,6 +169,7 @@ GLOSARIO1 = [
 
 # ───────────────────────── 2º Parcial: organización, procesos y sistemas de información ─────────────────────────
 R = dict(fuente=REC)
+CAMPUS = dict(fuente='Preguntas del campus')
 TC = 'de Todo Casa'
 PARCIAL2 = [
     ('Organización y autoridad', [
@@ -219,6 +220,44 @@ PARCIAL2 = [
             ['La ejecución de un procedimiento escrito', 'El control de los resultados', 'La delegación de autoridad'], None, **P),
         una('Las decisiones que se toman ante problemas repetitivos y rutinarios, con un procedimiento ya establecido, son…', 'Programadas',
             ['No programadas', 'Estratégicas', 'Informales'], 'Las no programadas son para problemas nuevos o poco estructurados.', **P),
+    ]),
+    ('Planeación, control y compras', [
+        vf('La visión por procesos analiza la organización a través del organigrama, la jerarquía y las áreas que la componen.', False,
+           'Eso es la visión vertical (por funciones). La visión por procesos es horizontal: sigue el flujo de actividades hasta el cliente.', **CAMPUS),
+        una('Un procedimiento es…', 'La descripción detallada, paso a paso, de cómo se realiza una fase del proceso',
+            ['El conjunto de actividades que transforma entradas en un resultado para el cliente', 'El gráfico con los procesos estratégicos, esenciales y de soporte',
+             'El documento que respalda una operación (factura, remito)'], None, **CAMPUS),
+        una('Entre los tipos de planes, los fines hacia los que se dirige la actividad de la organización son…', 'Objetivos o metas',
+            ['Estrategias', 'Políticas', 'Procedimientos', 'Presupuestos'], None, **CAMPUS),
+        una('Entre los tipos de planes, la determinación de los objetivos básicos a largo plazo, los cursos de acción y la asignación de los recursos para alcanzarlos se llama…',
+            'Estrategia', ['Objetivo o meta', 'Política', 'Programa', 'Regla'], None, **CAMPUS),
+        una('Entre los tipos de planes, el que expresa los resultados esperados en términos numéricos es…', 'El presupuesto',
+            ['El procedimiento', 'La estrategia', 'La regla', 'La política'], None, **CAMPUS),
+        una('Entre los tipos de planes, los que establecen un método de actuación para manejar actividades futuras son…', 'Los procedimientos',
+            ['Los presupuestos', 'Las estrategias', 'Los propósitos o misiones', 'Los objetivos'], None, **CAMPUS),
+        varias('¿Cuáles de estos son pasos de la planeación?', [('Establecer objetivos', 1), ('Desarrollar premisas', 1), ('Evaluar cursos alternativos', 1),
+               ('Medir el desempeño', 0), ('Corregir las desviaciones', 0)],
+               'Planeación: atender las oportunidades, establecer objetivos, desarrollar premisas, identificar alternativas, evaluarlas, elegir una, formular planes de apoyo y llevarlos a presupuestos. Medir y corregir son del control.', **CAMPUS),
+        una('¿Cuál NO es un paso del proceso de toma de decisiones?', 'Establecer los objetivos',
+            ['Establecer las premisas', 'Identificar alternativas', 'Evaluar las alternativas', 'Elegir una alternativa'],
+            'Los objetivos ya vienen de la planeación; la decisión arranca con las premisas.', **CAMPUS),
+        varias('¿Cuáles de estos pasos corresponden al proceso de control?', [('Establecer estándares', 1), ('Medir el desempeño', 1), ('Corregir las variaciones', 1),
+               ('Identificar alternativas', 0), ('Departamentalizar', 0)], None, **CAMPUS),
+        varias('Según el nivel de la organización, los planes son…', [('Estratégicos', 1), ('Tácticos', 1), ('Operativos', 1), ('Informales', 0)], None, **CAMPUS),
+        varias('¿Cuáles son factores relevantes para elegir un proveedor?', [('Calidad del producto o servicio', 1), ('Precio', 1), ('Plazo de entrega', 1), ('Financiación', 1),
+               ('La cantidad de empleados del proveedor', 0)], None, **CAMPUS),
+        varias('Vista desde una perspectiva vertical (por funciones), la organización…', [('No muestra al cliente', 1), ('No muestra el producto o servicio que se le da al cliente', 1),
+               ('No muestra el flujo de actividades a través de la organización', 1), ('Es una gestión orientada al cliente', 0)],
+               'La perspectiva vertical es la del organigrama: áreas y jerarquía.', **CAMPUS),
+        varias('Vista desde una perspectiva horizontal (por procesos), la organización…', [('Tiene una gestión orientada al cliente', 1), ('Permite conocer mejor las interrelaciones entre los procesos', 1),
+               ('No muestra al cliente', 0), ('Se describe con el organigrama', 0)], None, **CAMPUS),
+        varias('¿Cuáles son documentos que intervienen en el proceso de compra?', [('Orden de compra', 1), ('Presupuesto (cotización)', 1), ('Remito', 1), ('Recibo de sueldo', 0), ('Factura de venta al cliente', 0)],
+               'Otros: la nota de pedido o de reposición, el pedido de cotización y la factura del proveedor.', **CAMPUS),
+        varias('¿Qué datos debería tener un pedido de cotización?', [('Descripción precisa y completa del artículo', 1), ('Precios según la condición de pago', 1), ('Fecha de entrega', 1),
+               ('El número de factura', 0), ('La firma del cliente', 0)], None, **CAMPUS),
+        una('La secuencia del proceso de ventas a crédito es…', 'Formulación y análisis del pedido → análisis de la situación crediticia → despacho y distribución → facturación → registro contable',
+            ['Facturación → formulación del pedido → despacho → análisis crediticio → registro contable', 'Análisis crediticio → despacho → formulación del pedido → registro contable → facturación',
+             'Despacho → facturación → formulación del pedido → análisis crediticio → registro contable'], None, **CAMPUS),
     ]),
     ('Sistemas de información', [
         varias('¿Cuáles de estas son características de la información?', [('Estándar', 0), ('Eficiente', 0), ('Completa', 1), ('Relevante', 1), ('Oportuna', 1)], None, **R),
@@ -304,6 +343,10 @@ GLOSARIO2 = [
     dict(t='Mapa de procesos', que='Los procesos de la organización en tres grupos: estratégicos (arriba), esenciales u operativos (en el medio, los que generan el producto o servicio) y de soporte (abajo). Cada proceso se nombra con un verbo y su objeto.', re=r'mapa de procesos|lista de procesos|son procesos|NO son procesos', i=True),
     dict(t='Diagrama de estructura básica', que='El proceso en el centro, la entrada (el evento que lo dispara) a la izquierda, la salida (el resultado) a la derecha, el objetivo arriba y los recursos (las personas) abajo.', re=r'estructura b[aá]sica', i=True),
     dict(t='Diagrama de secuencia de actividades', que='Las actividades del proceso en orden, en carriles (uno por responsable): inicio y fin, actividades, rombos de decisión y documentos.', re=r'diagrama de secuencia|s[ií]mbolos|bifurcaci[oó]n|remito', i=True),
+    dict(t='Planeación y tipos de planes', que='Planear es decidir de antemano qué hacer, cómo y quién. Tipos de planes: propósitos o misiones, <b>objetivos o metas</b> (los fines), <b>estrategias</b> (objetivos a largo plazo, cursos de acción y recursos), políticas, <b>procedimientos</b> (métodos de actuación), reglas, programas y <b>presupuestos</b> (en números). Por nivel: estratégicos, tácticos y operativos.', re=r'plane|planes|presupuesto|estrategia|objetivos o metas', i=True),
+    dict(t='Control', que='Medir y corregir el desempeño para asegurar que se cumplan los planes: establecer estándares, medir el desempeño y corregir las variaciones.', re=r'control', i=True),
+    dict(t='Perspectiva vertical y horizontal', que='<b>Vertical</b> (por funciones): la del organigrama; no muestra al cliente ni el flujo de actividades. <b>Horizontal</b> (por procesos): sigue el flujo hasta el cliente y muestra cómo se relacionan los procesos.', re=r'vertical|horizontal|visión por procesos', i=True),
+    dict(t='Proceso de compras', que='Pedido interno (nota de pedido o de reposición) → pedido de cotización a varios proveedores → análisis de las cotizaciones (calidad, precio, plazo, financiación) → orden de compra → recepción con remito → control contra la orden → factura del proveedor.', re=r'compra|proveedor|cotizaci|ventas a cr', i=True),
     dict(t='Toma de decisiones', que='Elegir un curso de acción entre alternativas. <b>Programadas</b>: problemas rutinarios con un procedimiento. <b>No programadas</b>: problemas nuevos o poco estructurados.', re=r'decisi[oó]n|decisiones', i=True),
     dict(t='Dato e información', que='<b>Dato</b>: un hecho aislado. <b>Información</b>: datos organizados con un valor adicional. Su <b>valor</b> es el beneficio que da; su <b>costo</b>, los recursos para obtenerla.', re=r'dato|informaci[oó]n', i=True),
     dict(t='Sistema de información (SI)', que='Componentes que recolectan, procesan, almacenan y distribuyen información para la toma de decisiones y el control. Su objetivo es <b>brindar información</b> para un proceso; sus alcances son lo que hace con los datos (registrar, consultar, generar, emitir).', re=r'sistema de informaci[oó]n|\bSI\b', i=True),
@@ -597,6 +640,115 @@ def todo_casa_html(css_fuentes):
     return pagina('SPN · Recuperatorio del 2º parcial 2023 · Todo Casa (resuelto)', c, css_fuentes)
 
 
+# ── Comer Sano (recuperatorio del 2º parcial 2021) «en papel»: la hoja original resuelta a mano (ingles_papel.py) y el desarrollo
+def comer_sano_estructura_svg():
+    s = f'<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">{DEFS}'
+    s += f'<rect x="190" y="4" width="260" height="68" fill="#fff" stroke="{LINEA}" stroke-width="1.3"/>' + texto(320, 38, 'Conseguir la materia prima del plan de producción, a productores certificados, al mejor precio y plazo de entrega', 38, 10)
+    s += chevron(220, 110, 200, 70, 'Comprar materia prima', '#eef6f7')
+    s += f'<rect x="10" y="112" width="140" height="66" fill="#fff" stroke="{LINEA}" stroke-width="1.3"/>' + texto(80, 145, 'Un nuevo plan de producción (la Nota Interna de Requerimiento)', 20, 10)
+    s += f'<rect x="490" y="110" width="140" height="70" fill="#fff" stroke="{LINEA}" stroke-width="1.3"/>' + texto(560, 145, 'Materia prima recibida, controlada y en Almacén', 20, 10)
+    s += f'<rect x="200" y="214" width="240" height="64" fill="#fff" stroke="{LINEA}" stroke-width="1.3"/>'
+    for i, t in enumerate(('Encargado de Producción', 'Encargado de Compras', 'Responsable de Ingresos')):
+        s += f'<text x="218" y="{234 + i * 17}" font-size="10.5" fill="{LINEA}">– {E(t)}</text>'
+    s += flecha([(150, 145), (236, 145)]) + flecha([(420, 145), (490, 145)]) + flecha([(320, 110), (320, 74)]) + flecha([(320, 214), (320, 182)])
+    for x, y, t in ((80, 104, 'Entrada (evento)'), (560, 102, 'Salida (resultado)'), (480, 40, 'Objetivo'), (480, 250, 'Recursos')):
+        s += f'<text x="{x}" y="{y}" font-size="9" font-weight="700" fill="#b8541b" text-anchor="middle">{t}</text>'
+    return s + '</svg>'
+
+
+def comer_sano_actividades_svg():
+    W, H, L = 1100, 700, 34
+    carriles = [('Enc. de Producción', 0, 120), ('Encargado de Compras', 120, 430), ('Responsable de Ingresos', 430, 700)]
+    s = f'<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">{DEFS}'
+    for nombre, y0, y1 in carriles:
+        s += f'<rect x="0" y="{y0}" width="{W}" height="{y1 - y0}" fill="#fff" stroke="{LINEA}" stroke-width="1.2"/>'
+        s += f'<rect x="0" y="{y0}" width="{L}" height="{y1 - y0}" fill="#b9cbe8" stroke="{LINEA}" stroke-width="1.2"/>'
+        cy = (y0 + y1) / 2
+        s += f'<text x="{L / 2}" y="{cy}" font-size="11" font-weight="600" fill="{LINEA}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90 {L / 2} {cy})">{E(nombre)}</text>'
+    # Encargado de Producción
+    s += inicio(65, 60) + flecha([(74, 60), (104, 60)]) + actividad(160, 60, 'Confeccionar la Nota Interna de Requerimiento')
+    s += documento(262, 64, 'Nota Interna de Req.', (216, 52)) + flecha([(160, 83), (160, 157)])
+    # Encargado de Compras: fila A (180), fila B (290) y, aparte, lo trimestral (fila C, 385)
+    s += actividad(160, 180, 'Consultar la Nota Interna de Requerimiento') + flecha([(216, 180), (244, 180)])
+    s += actividad(300, 180, 'Controlar el stock de materia prima') + flecha([(356, 180), (390, 180)])
+    s += rombo(410, 180, '¿Hay stock suficiente?') + flecha([(430, 180), (480, 180)], 'sí', (455, 174)) + fin(492, 180, 'Materia prima disponible')
+    s += flecha([(410, 200), (410, 267)], 'no', (423, 236))
+    s += actividad(410, 290, 'Generar el pedido de cotización (a tres productores o más)') + flecha([(466, 290), (504, 290)])
+    s += documento(318, 262, 'Pedido de cotización') + f'<path d="M335 270 L354 270" stroke="{LINEA}" stroke-dasharray="3 3" fill="none"/>'
+    s += actividad(560, 290, 'Analizar las cotizaciones (precio y fecha de entrega)') + flecha([(616, 290), (654, 290)])
+    s += documento(560, 222, 'Cotización')
+    s += f'<path d="M560 244 L560 267" stroke="{LINEA}" stroke-dasharray="3 3" fill="none"/>'
+    s += actividad(710, 290, 'Seleccionar el productor') + flecha([(766, 290), (804, 290)])
+    s += actividad(860, 290, 'Generar la orden de compra y enviarla por mail') + flecha([(916, 290), (956, 290)]) + conector(968, 290, 1)
+    s += documento(860, 352, 'Orden de compra', (860, 314))
+    s += inicio(65, 395) + flecha([(74, 395), (104, 395)]) + actividad(160, 395, 'Cada tres meses, analizar las calificaciones') + flecha([(216, 395), (264, 395)])
+    s += rombo(284, 395) + texto(284, 368, '¿Más de tres negativas?', 22, 9.5, 600, AZUL)
+    s += flecha([(304, 395), (354, 395)], 'sí', (329, 389)) + actividad(410, 395, 'Dar de baja al productor') + flecha([(466, 395), (496, 395)]) + fin(508, 395)
+    s += flecha([(284, 415), (284, 424), (508, 424), (508, 406)], 'no', (300, 421))
+    # Responsable de Ingresos: fila A (490), fila B (585), fila C (655)
+    s += conector(70, 490, 1) + flecha([(81, 490), (114, 490)])
+    s += actividad(170, 490, 'Recibir la materia prima con el remito') + flecha([(226, 490), (249, 490)])
+    s += documento(170, 562, 'Remito', (170, 513))
+    s += actividad(305, 490, 'Controlar los paquetes contra el remito') + flecha([(361, 490), (400, 490)])
+    s += rombo(420, 490, '¿Coincide?') + flecha([(440, 490), (504, 490)], 'sí', (470, 484))
+    s += actividad(560, 490, 'Firmar la conformidad y devolver el original') + flecha([(616, 490), (644, 490)])
+    s += flecha([(420, 510), (420, 562)], 'no', (433, 538)) + actividad(420, 585, 'Consignar las diferencias, firmar y devolver')
+    s += flecha([(476, 585), (700, 585), (700, 513)])
+    s += actividad(700, 490, 'Controlar lo recibido contra la orden de compra') + flecha([(756, 490), (795, 490)])
+    s += rombo(815, 490, '¿Hay diferencias?') + flecha([(835, 490), (894, 490)], 'no', (862, 484))
+    s += flecha([(815, 510), (815, 562)], 'sí', (828, 538)) + actividad(815, 585, 'Notificar a Facturación (notas de crédito o débito)')
+    s += flecha([(871, 585), (930, 585), (930, 513)])
+    s += actividad(950, 490, 'Cargar los productos en el sistema') + flecha([(1006, 490), (1060, 490), (1060, 655), (1006, 655)])
+    s += actividad(950, 655, 'Enviar la materia prima a Almacén') + flecha([(894, 655), (866, 655)])
+    s += actividad(810, 655, 'Actualizar la calificación del productor') + flecha([(754, 655), (724, 655)]) + fin(712, 655)
+    return s + '</svg>'
+
+
+def comer_sano_desarrollo_html(css_fuentes):
+    c = ('<div class="devcab"><b>Desarrollo</b><span>Recuperatorio del 2º parcial 2021 · Comer Sano</span></div>'
+         '<h2>2) Diagrama de estructura básica · Comprar materia prima</h2>'
+         f'<div style="max-width:165mm;margin:6pt auto 0">{comer_sano_estructura_svg()}</div>'
+         f'<div class="horizontal"><h2>3) Diagrama de secuencia de actividades · Comprar materia prima</h2>{comer_sano_actividades_svg()}</div>')
+    css_dev = ('.devcab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.8pt solid #000;padding-bottom:3pt;margin-bottom:6pt}'
+               '.devcab b{font-family:Georgia,serif;font-size:15pt;font-weight:400}.devcab span{font-size:9.5pt;color:#333}h2:first-of-type{border-top:0}')
+    return pagina('SPN · Recuperatorio del 2º parcial 2021 · Comer Sano', c, css_fuentes + css_dev)
+
+
+COMER_SANO_PLAN = [   # la hoja original resuelta a mano (ver ingles_papel.py)
+    (0, 'resalta', 'Nota Interna de Requerimiento', ''), (0, 'resalta', 'Pedido de Cotización', ''), (0, 'resalta', 'Orden de Compra', ''),
+    (0, 'resalta', 'Remito', ''), (0, 'resalta', 'notificación a Facturación', ''), (0, 'resalta', 'actualiza la calificación', ''),
+    (1, 'der', 'a. Nombre del proceso', '<b>Comprar materia prima</b>'),
+    (1, 'der', 'b. Objetivo', 'conseguir la MP del plan de producción, al mejor precio y plazo'),
+    (1, 'der', 'c. Recursos (considere sólo los humanos)', 'Enc. Producción, Enc. Compras, Resp. Ingresos'),
+    (1, 'der', 'd. Evento que genera el inicio del proceso', 'un nuevo plan de producción'),
+    (1, 'der', 'e. Resultado de valor del proceso.', 'MP recibida, controlada y en Almacén'),
+    (1, 'abajo', '6) Determine las Entradas, Proceso/Alcance y las Salidas del Sistema de Información',
+     '<b>1) Estratégico.</b> Planificar la producción: definir qué y cuánto fabricar en cada período, según las ventas estacionales y los relevamientos del área comercial.<br>'
+     '<b>Esenciales.</b> Fabricar los productos naturales: elaborarlos según el plan, con la higiene y seguridad que pide la ANMAT. '
+     'Vender por mayor: comercializar los productos a negocios de la zona Centro del país.<br>'
+     '<b>Soporte.</b> Comprar materia prima: conseguir a tiempo la MP del plan, a cooperativas certificadas, al mejor precio y plazo. '
+     'Almacenar los productos: conservarlos en las cámaras frigoríficas hasta su venta. '
+     'Facturar: registrar las facturas de venta y las de los productores, con sus notas de crédito o débito. '
+     'Liquidar sueldos: pagar los sueldos y el bono mensual de los vendedores.<br>'
+     '<b>2) y 3)</b> los gráficos, atrás.<br>'
+     '<b>4)</b> Nota Interna de Requerimiento, Pedido de Cotización, Cotización del productor, Orden de Compra, Remito (con la conformidad o las diferencias), '
+     'notificación de diferencias a Facturación, factura del productor y notas de crédito o débito.<br>'
+     '<b>5)</b> Objetivo del SI: brindar información para gestionar la compra de materia prima: requerimientos, cotizaciones, órdenes de compra, '
+     'recepción y calificación de los productores.<br>'
+     '<b>6) Entradas:</b> datos de las notas de requerimiento, de las cotizaciones, de los remitos, del stock de MP (del software de Stock) y de los productores.<br>'
+     '<b>Alcances.</b> Enc. de Producción: registrar la nota de requerimiento. Enc. de Compras: consultar las notas y el stock; generar los pedidos de cotización; '
+     'registrar las cotizaciones; consultar el comparativo (precio y entrega); generar la orden de compra; el informe trimestral de calificaciones; '
+     'dar de baja a los productores con más de tres negativas. Resp. de Ingresos: consultar la OC; registrar la recepción y las diferencias; '
+     'notificar a Facturación; registrar el ingreso (actualiza el stock); calificar al productor.<br>'
+     '<b>Salidas:</b> pedidos de cotización, órdenes de compra, notificación de diferencias, stock de MP actualizado, informe de calificaciones, '
+     'listado de productores activos y dados de baja.', dict(w=470)),
+]
+EN_PAPEL = [  # (archivo, hoja original en herramientas/quiz/fuentes/spn/, plan, desarrollo, título)
+    ('p2/09-recuperatorio-2do-parcial-2021-comer-sano.pdf', 'recuperatorio-2do-parcial-2021-comer-sano.pdf', COMER_SANO_PLAN, comer_sano_desarrollo_html,
+     'Recuperatorio del 2º parcial 2021 · Comer Sano'),
+]
+
+
 ORIGINALES = [  # (archivo, hojas del enunciado, cómo se arma la resolución)
     ('p1/03-recuperatorio-1er-parcial-2023-semybal.pdf', 2, semybal_html, 'Recuperatorio del 1º parcial 2023 · SEMYBAL'),
     ('p2/08-recuperatorio-2do-parcial-2023-todo-casa.pdf', 2, todo_casa_html, 'Recuperatorio del 2º parcial 2023 · Todo Casa'),
@@ -656,6 +808,24 @@ def main():
             final.close()
             os.replace(ruta + '.tmp', ruta)
             print(nombre, hojas, '+', pymupdf.open(ruta).page_count - hojas, 'hojas')
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import anotar, ingles_papel                                    # noqa: E402
+        for nombre, fuente, plan, desarrollo, titulo in EN_PAPEL:         # la hoja original en blanco, resuelta a mano y el desarrollo
+            src = pymupdf.open(os.path.join(RAIZ, 'herramientas', 'quiz', 'fuentes', 'spn', fuente))
+            por_hoja = ingles_papel.marcas(src, plan)
+            atras = [m['_atras'] for lista_ in por_hoja.values() for m in lista_ if '_atras' in m]
+            if atras: raise SystemExit(f'{nombre}: no entra a mano: {atras}')
+            anotada, dev = os.path.join(tmp, 'anotada.pdf'), os.path.join(tmp, 'dev.pdf')
+            anotar.anotar_pdf(src, {n: [m for m in l_ if 'fijo' in m or 'm' in m or set(m) <= {'libres'}] for n, l_ in por_hoja.items()}, anotada, titulo)
+            imprimir(chromium, desarrollo(css), dev)
+            ruta = os.path.join(DESTINO, nombre)
+            final = pymupdf.open()
+            final.insert_pdf(src); final.insert_pdf(pymupdf.open(anotada)); final.insert_pdf(pymupdf.open(dev))
+            final.set_metadata({'title': f'SPN · {titulo}', 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': '', 'creationDate': '', 'modDate': ''})
+            final.del_xml_metadata()
+            final.save(ruta + '.tmp', garbage=3, deflate=True); final.close()
+            os.replace(ruta + '.tmp', ruta)
+            print(nombre, pymupdf.open(ruta).page_count, 'hojas')
 
 
 if __name__ == '__main__':
