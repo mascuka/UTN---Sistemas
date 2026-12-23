@@ -7,19 +7,24 @@ El parcial es de lectocomprensión: un texto técnico en inglés y ejercicios qu
 - La práctica son frases y palabras cortas para escribir: traducir frases nominales, vocabulario, conectores
   (traducción y relación), antónimos (también con prefijos), sinónimos y referentes. Cada una tiene las respuestas
   que valen ("resp"); la página las corrige sola (tipo "escribir").
-- Cada parcial o práctica queda en un PDF: primero en blanco, tal cual, y a continuación el mismo resuelto.
-  Las respuestas son nuestras (el material no traía la corrección).
-- La práctica del campus («Práctica primer parcial», primera ley de Newton) se vuelve a escribir: la impresión del
-  campus no se publica.
+- Cada parcial o práctica queda en un PDF «en papel» (ingles_papel.py): la hoja original de la cátedra en blanco y,
+  a continuación, la misma hoja con las respuestas escritas a mano en su lugar (celdas, renglones, opciones
+  encerradas). Lo que no entra en la hoja va a una hoja de desarrollo al final. Las respuestas son nuestras.
+- La práctica del campus («Práctica primer parcial», primera ley de Newton) se vuelve a escribir (la impresión del
+  campus no se publica): en blanco y después con las respuestas a mano.
 
 Uso, desde la raíz del repo:
   python3 herramientas/quiz/ingles_1.py                                   (la práctica)
   python3 herramientas/quiz/ingles_1.py --pdf --fuente CARPETA_OPEN_SANS  (además, los PDF de material/ingles-1/)
 """
-import argparse, html, json, os, shutil, subprocess, tempfile
+import argparse, html, json, os, shutil, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ingles_papel  # noqa: E402
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 DESTINO = os.path.join(RAIZ, 'material', 'ingles-1')
+FUENTES = os.path.join(RAIZ, 'herramientas', 'quiz', 'fuentes', 'ingles1')   # las hojas originales, en blanco y sin metadatos
 
 # ───────────────────────── La práctica para escribir ─────────────────────────
 ADI, CTR, CAU, CSQ, CND, FIN, EJE, TIE = (
@@ -59,6 +64,12 @@ FRASES = [  # (inglés, respuestas, por qué)
     ('external force', ['fuerza externa'], None),
     ('reference frame', ['marco de referencia', 'sistema de referencia'], None),
     ('harmless joke', ['broma inofensiva'], None),
+    ('man-machine interfaces', ['interfaces hombre-máquina', 'interfaces hombre máquina', 'interfaces humano-máquina'], 'Núcleo al final: <i>interfaces</i>.'),
+    ('in the latter half of the 20th century', ['en la segunda mitad del siglo XX', 'en la segunda mitad del siglo 20', 'en la última mitad del siglo XX'], '<i>the latter</i> = el último de dos: la segunda mitad.'),
+    ('unwanted signals', ['señales no deseadas', 'señales indeseadas'], None),
+    ('labeled training data', ['datos de entrenamiento etiquetados'], 'Núcleo: <i>data</i> → de entrenamiento → etiquetados.'),
+    ('natural language processing', ['procesamiento del lenguaje natural', 'procesamiento de lenguaje natural'], None),
+    ('speech recognition', ['reconocimiento de voz', 'reconocimiento del habla'], None),
 ]
 VOCABULARIO = [
     ('scarcity', ['escasez']), ('issue', ['tema', 'problema', 'cuestión', 'asunto']), ('trend', ['tendencia']),
@@ -86,6 +97,8 @@ CONECTORES = [  # (conector, traducciones, relación)
     ('since', ['ya que', 'dado que', 'puesto que'], CAU),
     ('meanwhile', ['mientras tanto', 'entretanto'], TIE),
     ('as a result', ['como resultado', 'como consecuencia', 'por consiguiente'], CSQ),
+    ('as well as', ['así como', 'además de', 'y también'], ADI),
+    ('but', ['pero', 'sino', 'aunque'], CTR),
 ]
 ANTONIMOS = [  # (palabra, antónimos que valen, por qué)
     ('strong', ['weak'], None), ('scarcity', ['abundance', 'plenty'], None), ('cheap', ['expensive', 'costly'], None),
@@ -94,6 +107,8 @@ ANTONIMOS = [  # (palabra, antónimos que valen, por qué)
     ('always', ['never'], None), ('high', ['low'], None), ('large', ['small', 'little'], None), ('simple', ['complex', 'complicated'], None),
     ('public', ['private'], None), ('straight', ['curved', 'crooked'], None), ('moving', ['resting', 'still', 'stationary', 'static'], None),
     ('local', ['global'], None), ('dormant', ['active'], None), ('destructive', ['harmless', 'constructive'], None),
+    ('in particular', ['in general', 'generally'], None), ('desired', ['unwanted', 'undesired', 'undesirable'], None),
+    ('encouraging', ['suppressing', 'discouraging'], None), ('flexible', ['fixed', 'rigid'], None),
 ]
 PREFIJOS = [
     ('possible', ['impossible'], '<i>im-</i> delante de p, b y m.'), ('connected', ['disconnected'], None),
@@ -114,6 +129,8 @@ SINONIMOS = [
     ('get', ['obtain', 'receive', 'acquire', 'gain']), ('show', ['display', 'present', 'exhibit']), ('often', ['frequently', 'usually']),
     ('fast', ['quick', 'rapid', 'speedy']), ('main', ['principal', 'primary', 'chief', 'major']), ('damage', ['harm', 'injury']),
     ('enough', ['sufficient']), ('help', ['assist', 'aid', 'support']), ('whole', ['entire', 'complete', 'total']),
+    ('particularly', ['especially', 'specially', 'in particular']), ('analyzing', ['reviewing', 'examining', 'studying']),
+    ('give', ['provide', 'supply', 'offer']), ('divided into', ['separated into', 'split into']), ('for instance', ['for example', 'e.g.']),
 ]
 REFERENTES = [  # (oración, palabra, respuestas)
     ('Companies want to secure THEIR own electricity supply.', 'THEIR', ['companies', 'empresas', 'compañías']),
@@ -189,71 +206,130 @@ def armar_quiz():
     )
 
 
-# ───────────────────────── Las resoluciones ─────────────────────────
-# Cada documento: título y sus ejercicios, con la misma numeración que el original.
-# Un ejercicio es (consigna, [(ítem, respuesta), …]) o (consigna, 'tabla', [(conector, traducción, relación, idea 1, idea 2), …])
-PARCIAL_2023 = ('Parcial 2023 · Energía renovable', [
-    ('1) Responder las siguientes preguntas en ESPAÑOL.', [
-        ('¿Qué puede llegar a pasar en la transición entre energía tradicional y energía sustentable?',
-         'Que la electricidad limpia se vuelva escasa: al pasar de la energía tradicional (barata y accesible) a la energía verde puede faltar electricidad limpia. Por eso las empresas buscan asegurarse su propio suministro (líneas 6 a 9).')]),
-    ('2) Traducir los siguientes fragmentos al ESPAÑOL.', [
-        ('Energy resources scarcity is a concerning issue.', 'La escasez de recursos energéticos es un tema preocupante.'),
-        ('There is every reason to believe that society will continue to use more and more machines and devices.', 'Hay todas las razones para creer que la sociedad seguirá usando cada vez más máquinas y dispositivos.'),
-        ('The self-generated clean energy trend', 'La tendencia de la energía limpia autogenerada.'),
-        ('Installing your own energy production is a long-term investment', 'Instalar tu propia producción de energía es una inversión a largo plazo.')]),
-    ('3) Referencia contextual. Indicar a qué o quién hacen referencia las siguientes palabras o frases.', [
-        ('Themselves (línea 3)', 'companies (las empresas)'), ('Their (línea 9)', 'companies (las empresas)'),
-        ('Which (línea 13)', 'IKEA'), ('Its (línea 14)', 'IKEA'), ('Which (línea 20)', 'solar arrays (los paneles solares)'),
-        ('He (línea 27)', 'Mats Alvem')]),
-    ('4) Indicar los antónimos de las siguientes palabras.', [
-        ('Abundance (línea 1)', 'scarcity'), ('Finished (línea 11)', 'began'), ('Weak (línea 28)', 'strong')]),
-    ('5) Indicar los sinónimos de las siguientes palabras.', [
-        ('Guarantee (línea 9)', 'secure'), ('Reported (línea 15)', 'announced'), ('Ultra modern (línea 19)', 'state-of-the-art')]),
-    ('6) Completar el siguiente cuadro de conectores en ESPAÑOL.', 'tabla', [
-        ('therefore (línea 5)', 'por lo tanto', 'consecuencia', 'La sociedad va a seguir usando cada vez más máquinas y dispositivos.', 'Va a consumir más electricidad.'),
-        ('This is why (línea 7)', 'es por esto que / por eso', 'consecuencia', 'La electricidad limpia podría volverse escasa.', 'Las empresas buscan asegurar su propio suministro de electricidad.'),
-        ('In order to (línea 14)', 'para / con el fin de', 'finalidad', 'IKEA empezó a poner paneles solares en los techos de sus edificios.', 'Ayudar a reducir su huella de carbono.'),
-        ('Such as (línea 23)', 'como / tales como', 'ejemplificación', 'Los grandes minoristas fueron de los primeros en generar su propia energía.', 'Apple e IKEA.')]),
-])
-MODELO_IOT = ('Modelo de parcial · Internet de las cosas', [
-    ('1) Responder las siguientes preguntas en ESPAÑOL.', [
-        ('¿Cuáles son las preocupaciones respecto al crecimiento de productos y tecnologías de IoT?',
-         'Los riesgos en la privacidad y en la seguridad. Por eso la industria y los gobiernos empezaron a desarrollar normas internacionales y locales, guías y marcos regulatorios.')]),
-    ('2) Traducir los siguientes fragmentos al ESPAÑOL.', [
-        ('Processing ability', 'Capacidad de procesamiento.'), ('Increasingly powerful embedded systems', 'Sistemas embebidos cada vez más potentes.'),
-        ('The concept of the “smart home”', 'El concepto de «casa inteligente».'), ('Short-range mobile transceivers', 'Transceptores móviles de corto alcance.')]),
-    ('3) Referencia contextual. Indicar a qué o quién hacen referencia las siguientes palabras o frases.', [
-        ('That (línea 2)', 'physical objects: los objetos físicos (con sus sensores, su software y otras tecnologías), que son los que se conectan e intercambian datos'),
-        ('They (línea 4)', 'devices (los dispositivos)'), ('Itself (línea 17)', 'the term «Internet of things» (el término)'),
-        ('Him (línea 19)', 'Peter T. Lewis'), ('He (línea 22)', 'Kevin Ashton'), ('Themselves (línea 26)', 'things (las cosas)')]),
-    ('4) Completar el siguiente cuadro de conectores en ESPAÑOL.', 'tabla', [
-        ('Due to (línea 6)', 'debido a', 'causa', 'El campo (de la IoT) evolucionó.', 'La convergencia de múltiples tecnologías.'),
-        ('Such as (línea 12)', 'como / tales como', 'ejemplificación', 'Dispositivos asociados a ese ecosistema.', 'Teléfonos inteligentes y parlantes inteligentes.')]),
-])
-PRACTICA_VIRUS = ('Práctica de clase · The anatomy of a virus', [
-    ('1. Leer el texto y encontrar las respuestas a las siguientes preguntas (en español).', [
-        ('How are computer viruses like biological viruses?', 'Los dos son muy pequeños, infectan a un huésped (una célula o un sistema informático), usan sus recursos para reproducirse y muchas veces le causan daño.'),
-        ('What is the effect of a virus patching the operating system?', 'Le permite detectar los archivos de programa (como los COM o EXE) para copiarse dentro de ellos.'),
-        ('Why are some viruses designed to be loaded into memory?', 'Para quedar residentes en memoria y, desde ahí, infectar otros programas hasta que se apague la computadora.'),
-        ('What examples of payload does the writer of the text provide?', 'Uno inofensivo: mostrar un mensaje en el monitor. Uno destructivo: borrar archivos del disco rígido.'),
-        ('How does a Trojan differ from a virus?', 'El troyano tiene payload, pero no tiene rutina de reproducción: no se copia a otros programas.')]),
-    ('2. Unir cada rutina de virus con su función.', [
-        ('I. Misdirection', 'c) Hides the presence of the code'), ('II. Reproduction', 'b) Attaches a copy of itself to another program'),
-        ('III. Trigger', 'd) Decides when and how to activate the payload'), ('IV. Payload', 'a) Does the damage')]),
-    ('3. Conectores. Completar el siguiente cuadro en español.', 'tabla', [
-        ('Such as', 'como / tales como', 'ejemplificación', 'Archivos de programa.', 'Archivos COM o EXE.'),
-        ('Also', 'también', 'adición', 'El virus se queda en memoria e infecta otros programas.', 'Puede contener un payload.'),
-        ('To', 'para', 'finalidad', 'Ser un virus.', 'Un programa solo necesita una rutina de reproducción.'),
-        ('But', 'pero', 'contraste', 'El programa tiene un payload.', 'No tiene rutina de reproducción.')]),
-    ('4. Referencia contextual. Encontrar los referentes a las siguientes palabras.', [
-        ('Itself', 'a biological virus (el virus biológico)'), ('Them', 'living cells (las células vivas, el huésped)'),
-        ('Its', 'a computer system (el sistema informático)'), ('It', 'an infected program (el programa infectado)'),
-        ('Which', 'the host program (el programa huésped)')]),
-    ('5. Traducir las siguientes frases.', [
-        ('host computer system', 'sistema informático huésped (anfitrión)'), ('common programming techniques', 'técnicas de programación comunes'),
-        ('normal sequence of instructions', 'secuencia normal de instrucciones'), ('harmless joke', 'broma inofensiva'),
-        ('deleting files on the hard disk', 'borrar archivos del disco rígido')]),
-])
+# ───────────────────────── Los parciales y prácticas, resueltos a mano sobre la hoja original ─────────────────────────
+# Cada uno: (archivo de salida, título, hoja original en herramientas/quiz/fuentes/ingles1/, plan para ingles_papel.py).
+# Plan: (hoja, tipo, ancla, texto, opciones); ver ingles_papel.py. 'ej' e 'item' sirven si la respuesta no entra y va al desarrollo.
+def _e(n, item=''): return {'ej': f'Ejercicio {n}', 'item': item}
+
+
+PARCIAL_2023 = [
+    (1, 'abajo', 'sustentable?', 'Que la electricidad limpia se vuelva escasa: al pasar de la energía tradicional (barata y accesible) a la verde, puede faltar electricidad limpia. Por eso las empresas buscan asegurarse su propia energía (líneas 6 a 9).', dict(_e(1), w=400)),
+    (1, 'der', 'Energy resources scarcity is a concerning issue.', 'La escasez de recursos energéticos es un tema preocupante.', _e(2, 'Energy resources scarcity…')),
+    (1, 'cerca', 'machines and devices.', 'Hay todas las razones para creer que la sociedad seguirá usando cada vez más máquinas y dispositivos.', _e(2, 'There is every reason…')),
+    (1, 'der', 'The self-generated clean energy trend', 'La tendencia de la energía limpia autogenerada.', _e(2, 'The self-generated…')),
+    (1, 'der', 'Installing your own energy production is a long-term investment', 'Instalar tu propia producción de energía es una inversión a largo plazo.', _e(2, 'Installing your own…')),
+    (1, 'der', 'Themselves (línea 3)', '<b>companies</b> (las empresas)', _e(3, 'themselves')),
+    (1, 'der', 'Their (línea 9', '<b>companies</b> (las empresas)', _e(3, 'their')),
+    (1, 'der', '(línea 13)', '<b>IKEA</b>', _e(3, 'which')),
+    (1, 'der', '(línea 14)', '<b>IKEA</b>', _e(3, 'its')),
+    (1, 'der', '(línea 20)', '<b>solar arrays</b> (los paneles solares)', _e(3, 'which')),
+    (1, 'der', 'He (línea 27)', '<b>Mats Alvem</b>', _e(3, 'he')),
+    (1, 'der', 'Abundance (línea 1)', '<b>scarcity</b>', _e(4)),
+    (1, 'der', 'Finished (línea 11)', '<b>began</b>', _e(4)),
+    (1, 'der', 'Weak (línea 28)', '<b>strong</b>', _e(4)),
+    (1, 'der', 'Guarantee (línea 9)', '<b>secure</b>', _e(5)),
+    (1, 'der', 'Reported (línea 15)', '<b>announced</b>', _e(5)),
+    (1, 'der', 'Ultra modern (línea 19)', '<b>state-of-the-art</b>', _e(5)),
+    (2, 'celda', 'therefore', {1: 'por lo tanto', 2: 'consecuencia', 3: 'La sociedad va a seguir usando cada vez más máquinas y dispositivos.', 4: 'Va a consumir más electricidad.'}, _e(6, 'therefore')),
+    (2, 'celda', 'This is why', {1: 'es por esto que, por eso', 2: 'consecuencia', 3: 'La electricidad limpia podría volverse escasa.', 4: 'Las empresas buscan asegurarse su propia electricidad.'}, _e(6, 'this is why')),
+    (2, 'celda', 'In order to', {1: 'para, con el fin de', 2: 'finalidad', 3: 'IKEA empezó a poner paneles solares en los techos.', 4: 'Reducir su huella de carbono.'}, _e(6, 'in order to')),
+    (2, 'celda', 'Such as', {1: 'como, tales como', 2: 'ejemplificación', 3: 'Los grandes minoristas fueron de los primeros en generar su propia energía.', 4: 'Apple e IKEA.'}, _e(6, 'such as')),
+]
+MODELO_IOT = [
+    (1, 'abajo', '¿Cuáles son las preocupaciones', 'Los riesgos para la privacidad y la seguridad. Por eso la industria y los gobiernos empezaron a desarrollar normas internacionales y locales, guías y marcos regulatorios.', dict(_e(1), w=420)),
+    (1, 'der', 'Processing ability', 'Capacidad de procesamiento.', _e(2, 'a')),
+    (1, 'der', 'Increasingly powerful embedded systems', 'Sistemas embebidos cada vez más potentes.', _e(2, 'b')),
+    (1, 'der', 'smart home', 'El concepto de «casa inteligente».', _e(2, 'c')),
+    (1, 'der', 'Short-range mobile transceivers', 'Transceptores móviles de corto alcance.', _e(2, 'd')),
+    (1, 'der', '(línea 2)', '<b>physical objects</b> (los objetos físicos)', _e(3, 'that')),
+    (1, 'der', '(línea 4)', '<b>devices</b> (los dispositivos)', _e(3, 'they')),
+    (1, 'der', '(línea 17)', 'the term <b>«Internet of things»</b>', _e(3, 'itself')),
+    (1, 'der', '(línea 19)', '<b>Peter T. Lewis</b>', _e(3, 'him')),
+    (1, 'der', '(línea 22)', '<b>Kevin Ashton</b>', _e(3, 'he')),
+    (1, 'der', '(línea 26)', '<b>things</b> (las cosas)', _e(3, 'themselves')),
+    (1, 'celda', 'Due to (línea', {1: 'debido a', 2: 'causa', 3: 'El campo (de la IoT) evolucionó.', 4: 'La convergencia de múltiples tecnologías.'}, _e(4, 'due to')),
+    (1, 'celda', 'Such as (línea', {1: 'como, tales como', 2: 'ejemplificación', 3: 'Dispositivos asociados a ese ecosistema.', 4: 'Teléfonos y parlantes inteligentes.'}, _e(4, 'such as')),
+]
+PRACTICA_VIRUS = [
+    (0, 'cerca', 'How are computer viruses like biological viruses?', 'Los dos son muy chicos, infectan a un huésped (una célula o un sistema), usan sus recursos para reproducirse y suelen dañarlo.', _e(1, '1)')),
+    (0, 'cerca', 'What is the effect of a virus patching the operating system?', 'Le permite detectar los archivos de programa (COM o EXE) para copiarse en ellos.', _e(1, '2)')),
+    (0, 'cerca', 'Why are some viruses designed to be loaded into memory?', 'Para quedar residentes en memoria e infectar otros programas hasta que se apague la computadora.', _e(1, '3)')),
+    (1, 'cerca', 'What examples of payload does the writer of the text provide?', 'Uno inofensivo: mostrar un mensaje en el monitor. Uno destructivo: borrar archivos del disco rígido.', _e(1, '4)')),
+    (1, 'cerca', 'How does a Trojan differ from a virus?', 'El troyano tiene payload pero no rutina de reproducción: no se copia a otros programas.', _e(1, '5)')),
+    (1, 'der', '=Misdirection', '→ <b>c)</b>', _e(2)),
+    (1, 'der', '=Reproduction', '→ <b>b)</b>', _e(2)),
+    (1, 'der', '=Trigger', '→ <b>d)</b>', _e(2)),
+    (1, 'der', '=Payload', '→ <b>a)</b>', _e(2)),
+    (1, 'celda', 'Such as', {1: 'como, tales como', 2: 'ejemplificación', 3: 'Archivos de programa.', 4: 'Archivos COM o EXE.'}, _e(3, 'such as')),
+    (1, 'celda', '=Also', {1: 'también', 2: 'adición', 3: 'El virus queda en memoria e infecta otros programas.', 4: 'Puede tener un payload.'}, _e(3, 'also')),
+    (1, 'celda', '=To', {1: 'para', 2: 'finalidad', 3: 'Ser un virus.', 4: 'Solo necesita una rutina de reproducción.'}, _e(3, 'to')),
+    (2, 'celda', '=But', {1: 'pero', 2: 'contraste', 3: 'El programa tiene un payload.', 4: 'No tiene rutina de reproducción.'}, _e(3, 'but')),
+    (2, 'der', '=Itself', '<b>a biological virus</b> (el virus biológico)', _e(4, 'itself')),
+    (2, 'der', '=Them', '<b>living cells</b> (las células vivas)', _e(4, 'them')),
+    (2, 'der', '=Its', '<b>a computer system</b> (el sistema informático)', _e(4, 'its')),
+    (2, 'der', '=It', '<b>an infected program</b> (el programa infectado)', _e(4, 'it')),
+    (2, 'der', '=Which', '<b>the host program</b> (el programa huésped)', _e(4, 'which')),
+    (2, 'der', '-host computer system', 'sistema informático huésped (anfitrión)', _e(5)),
+    (2, 'der', '-common programming techniques', 'técnicas de programación comunes', _e(5)),
+    (2, 'der', '-normal sequence of instructions', 'secuencia normal de instrucciones', _e(5)),
+    (2, 'der', '-harmless joke', 'broma inofensiva', _e(5)),
+    (2, 'der', '-deleting files on the hard disk', 'borrar archivos del disco rígido', _e(5)),
+]
+PARCIAL_2022 = [
+    (0, 'resalta', 'such as machine learning', '', _e(4)),
+    (0, 'resalta', 'as well as', '', _e(4)),
+    (0, 'resalta', '=because', '', _e(4)),
+    (1, 'circulo', '=Simulation', 'va un sustantivo: «the … of»', _e(1, 'a')),
+    (1, 'circulo', '=Requires', 'verbo con -s: «AI requires»', _e(1, 'b')),
+    (1, 'circulo', '=Learn', 'después de «can», el verbo sin -s', _e(1, 'c')),
+    (1, 'circulo', '=Continually', 'adverbio: modifica a «fine-tune»', _e(1, 'd')),
+    (1, 'celda', 'Their (4)', {1: '<b>vendors</b> (los proveedores)'}, _e(2, 'their (4)')),
+    (1, 'celda', 'Rules (14)', {1: 'las <b>rules</b> de la línea 13'}, _e(2, 'rules')),
+    (1, 'celda', 'Which (14)', {1: '<b>the rules</b> (las reglas)'}, _e(2, 'which')),
+    (1, 'celda', 'It (20)', {1: '<b>AI</b> (la IA)'}, _e(2, 'it')),
+    (1, 'celda', 'They (20)', {1: '<b>enterprises</b> (las empresas)'}, _e(2, 'they')),
+    (1, 'celda', 'Their (24)', {1: '<b>enterprises</b> (las empresas)'}, _e(2, 'their (24)')),
+    (1, 'celda', 'Particularly (1)', {1: '<b>especially</b>'}, _e(3, 'particularly')),
+    (1, 'celda', 'Analyzing (11)', {1: '<b>reviewing</b>'}, _e(3, 'analyzing')),
+    (1, 'celda', 'In particular (8)', {1: '<b>in general</b>'}, _e(3, 'in particular')),
+    (1, 'celda', 'Not adjust (18)', {1: '<b>fine-tune</b>'}, _e(3, 'not adjust')),
+    (1, 'celda', 'Línea', {1: 'such as', 2: 'ejemplificación', 3: 'A menudo, lo que llaman IA es solo un componente de la IA, como el aprendizaje automático.'}, dict(_e(4, 'línea 5'), k=0)),
+    (1, 'celda', 'Línea', {1: 'as well as', 2: 'adición', 3: 'La programación de IA se centra en tres habilidades: el aprendizaje y el razonamiento, así como la autocorrección.'}, dict(_e(4, 'línea 12'), k=1)),
+    (1, 'celda', 'Línea', {1: 'because', 2: 'causa', 3: 'La IA es importante porque puede darles a las empresas información sobre sus operaciones que antes quizás no conocían.'}, dict(_e(4, 'línea 20'), k=2)),
+    (2, 'celda', 'La programación de IA se centra', {-1: '<b>V</b>', 1: '12'}, _e(5, '1')),
+    (2, 'celda', 'El proceso de aprendizaje se enfoca', {-1: '<b>F</b>', 1: '13-14 y 16'}, _e(5, '2')),
+    (2, 'abajo', 'make predictions about future states.', 'Los sistemas de IA funcionan incorporando grandes cantidades de datos, analizándolos en busca de correlaciones y patrones, y usando esos patrones para hacer predicciones sobre estados futuros.', dict(_e(6, 'a'), w=470)),
+    (2, 'abajo', 'gain advantage on their competitors.', 'Las empresas más grandes y exitosas de hoy usan la IA para mejorar sus operaciones y sacarles ventaja a sus competidores.', dict(_e(6, 'b'), w=470)),
+    (2, 'abajo', '¿Qué es la inteligencia artificial?', 'Es la simulación de los procesos de la inteligencia humana por parte de máquinas, sobre todo sistemas informáticos; por ejemplo, sistemas expertos, procesamiento del lenguaje natural, reconocimiento de voz y visión artificial (líneas 1 y 2).', dict(_e(7), w=450)),
+]
+PRACTICA_SIGNALS = [
+    (1, 'abajo', 'a) ¿A qué se dedica el campo', 'Al estudio formal del contenido de información de las señales (línea 11).', dict(_e(1, 'a'), w=420)),
+    (1, 'abajo', 'b) ¿Cómo se define', 'Como una perturbación aleatoria no deseada; a veces también abarca las señales no deseadas que interfieren con la señal buscada, como la diafonía (líneas 12 y 13).', dict(_e(1, 'b'), w=420)),
+    (1, 'celda', 'Such as', {1: 'como, tal como', 2: 'ejemplificación', 3: 'Cualquier cantidad que varía en el tiempo o en el espacio puede ser una señal.', 4: 'Una imagen.'}, _e(2, 'such as')),
+    (1, 'celda', 'For example', {1: 'por ejemplo', 2: 'ejemplificación', 3: 'La señal se convierte en otra forma de energía con un transductor.', 4: 'Un micrófono convierte una señal acústica en voltaje (y un parlante, al revés).'}, _e(2, 'for example')),
+    (1, 'celda', '=But', {1: 'pero', 2: 'contraste', 3: 'Ruido suele ser una perturbación aleatoria no deseada.', 4: 'Muchas veces incluye las señales no deseadas que chocan con la deseada.'}, _e(2, 'but')),
+    (1, 'der', '=That', '<b>a signal</b> (una señal), línea 3', _e(3, 'that')),
+    (1, 'der', '=Which', '<b>the output of a thermocouple</b> (la salida de una termocupla), línea 7', _e(3, 'which')),
+    (1, 'der', '=which', '<b>signal recovery</b> (la recuperación de señales), línea 15', _e(3, 'which')),
+    (1, 'der', 'give (línea 4)', '<b>provide</b>', _e(4)),
+    (1, 'der', 'divided into (19)', '<b>separated into</b>', _e(4)),
+    (1, 'der', 'for instance (23)', '<b>for example</b>', _e(4)),
+    (2, 'der', 'desired (13)', '<b>unwanted</b>', _e(5)),
+    (2, 'der', 'encouraging (16)', '<b>suppressing</b>', _e(5)),
+    (2, 'der', 'flexible (25)', '<b>fixed</b>', _e(5)),
+    (2, 'abajo', 'a) Any quantity exhibiting', 'Cualquier cantidad que presente variación en el tiempo o en el espacio.', dict(_e(6, 'a'), w=420)),
+    (2, 'abajo', 'b) Unwanted signals conflicting', 'Señales no deseadas que entran en conflicto con la señal deseada.', dict(_e(6, 'b'), w=420)),
+    (2, 'abajo', 'c) In the latter half', 'En la segunda mitad del siglo XX.', dict(_e(6, 'c'), w=420)),
+    (2, 'abajo', 'd) Man-machine interfaces', 'Interfaces hombre-máquina.', dict(_e(6, 'd'), w=420)),
+    (2, 'abajo', 'e) Digital signals often arise', 'Las señales digitales suelen surgir del muestreo de señales analógicas.', dict(_e(6, 'e'), w=420)),
+]
+EN_PAPEL = [
+    ('02-parcial-2023-energia-renovable.pdf', 'Parcial 2023 · Energía renovable', 'parcial-2023-energia-renovable.pdf', PARCIAL_2023),
+    ('03-modelo-de-parcial-internet-de-las-cosas.pdf', 'Modelo de parcial · Internet de las cosas', 'modelo-internet-de-las-cosas.pdf', MODELO_IOT),
+    ('04-practica-the-anatomy-of-a-virus.pdf', 'Práctica de clase · The anatomy of a virus', 'practica-the-anatomy-of-a-virus.pdf', PRACTICA_VIRUS),
+    ('06-parcial-2022-inteligencia-artificial.pdf', 'Parcial 2022 · Inteligencia artificial', 'parcial-2022-inteligencia-artificial.pdf', PARCIAL_2022),
+    ('07-practica-las-senales.pdf', 'Práctica · Las señales (signals)', 'practica-signals.pdf', PRACTICA_SIGNALS),
+]
 NEWTON_TEXTO = [
     'Newton’s First Law states that an object will remain at rest or in uniform motion in a straight line unless acted upon by an external force. It may be seen as a statement about inertia, that objects will remain in their state of motion unless a force acts to change the motion. Any change in motion involves an acceleration, and then Newton’s Second Law applies. The First Law could be viewed as just a special case of the Second Law for which the net external force is zero, but that carries some presumptions about the frame of reference in which the motion is being viewed.',
     'The statements of both the Second Law and the First Law here are presuming that the measurements are being made in a reference frame which is not itself accelerating. Such a frame is often referred to as an “inertial frame”. The statement of these laws must be generalized if you are dealing with a rotating reference frame or any frame which is accelerating.',
@@ -306,32 +382,26 @@ td.a { color: #1f5fbf; }
 
 
 def ejercicios_html(doc, resuelto):
+    """los ejercicios de una práctica escrita en HTML: en blanco o con la respuesta escrita a mano debajo de cada ítem"""
     e = html.escape
     titulo, ejs = doc
     c = ''
     for ej in ejs:
         c += f'<div class="ej">{e(ej[0])}</div>'
-        if ej[1] == 'tabla':
-            filas = ''.join(f'<tr><td><b>{e(f[0])}</b></td>' + ''.join(f'<td class="a">{e(x) if resuelto else "&nbsp;"}</td>' for x in f[1:]) + '</tr>' for f in ej[2])
-            c += f'<table><tr><th style="width:16%">Conector</th><th style="width:16%">Traducción</th><th style="width:14%">Tipo de relación</th><th>Idea uno</th><th>Idea dos</th></tr>{filas}</table>'
-        else:
-            for it, r in ej[1]:
-                c += f'<div class="it">• {e(it)}' + (f'<div class="r">→ {e(r)}</div>' if resuelto else '<div style="height:16pt"></div>') + '</div>'
+        for it, r in ej[1]:
+            c += f'<div class="it">• {e(it)}' + (f'<div class="mano">{e(r)}</div>' if resuelto else '<div style="height:16pt"></div>') + '</div>'
     return c
 
 
-def doc_resuelto(doc, css_fuentes):
-    cuerpo = f'<span class="resuelto">RESUELTO</span><h1>{html.escape(doc[0])}</h1><p class="bajada">Las respuestas van en azul. Las consignas son las mismas de las hojas anteriores.</p>{ejercicios_html(doc, True)}'
-    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css_fuentes}{CSS}</style></head><body>{cuerpo}</body></html>'
-
-
 def doc_newton(css_fuentes):
+    """la práctica del campus, pasada en limpio: en blanco y, en la hoja siguiente, la misma resuelta a mano"""
     e = html.escape
     texto = '<div class="texto">' + ''.join(f'<p>{e(p)}</p>' for p in NEWTON_TEXTO) + '</div>'
-    cuerpo = (f'<h1>{e(PRACTICA_NEWTON[0])}</h1><p class="bajada">La práctica del campus «Práctica primer parcial», escrita de nuevo. Primero en blanco y después resuelta.</p>'
-              f'{texto}{ejercicios_html(PRACTICA_NEWTON, False)}'
-              f'<div class="salto"></div><span class="resuelto">RESUELTO</span><h1>{e(PRACTICA_NEWTON[0])}</h1>{ejercicios_html(PRACTICA_NEWTON, True)}')
-    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{e(PRACTICA_NEWTON[0])}</title><style>{css_fuentes}{CSS}</style></head><body>{cuerpo}</body></html>'
+    hoja = lambda resuelta: f'<h1>{e(PRACTICA_NEWTON[0])}</h1>{texto}{ejercicios_html(PRACTICA_NEWTON, resuelta)}'
+    cuerpo = hoja(False) + '<div class="salto"></div>' + hoja(True)
+    mano = (f"@font-face{{font-family:Mano;src:url('file://{os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fuentes-mano', 'caveat-latin-500-normal.woff2')}')}}"
+            ".mano{font-family:Mano;color:#1d4ed8;font-size:14pt;line-height:1.1;margin:1pt 0 4pt 6pt;transform:rotate(-.4deg)}")
+    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{e(PRACTICA_NEWTON[0])}</title><style>{css_fuentes}{CSS}{mano}</style></head><body>{cuerpo}</body></html>'
 
 
 PASOS = [
@@ -341,6 +411,7 @@ PASOS = [
     ('Antónimos y sinónimos', 'Te dan una palabra que <b>no</b> está en el texto y una línea: buscá en esa línea la palabra opuesta (antónimo) o equivalente (sinónimo), de la misma clase (sustantivo, verbo, adjetivo).'),
     ('Cuadro de conectores', 'Por cada conector: su traducción, el <b>tipo de relación</b> y las dos ideas que une (la de antes y la de después), resumidas en español.'),
     ('Título y verdadero o falso', 'El título es el que cubre <b>todo</b> el texto, ni más amplio ni más chico. En el verdadero o falso mirá los detalles: <i>any</i> = cualquier, no «ningún».'),
+    ('Afijos: la palabra correcta', 'Mirá qué clase de palabra pide el hueco: después de <i>the</i> o antes de <i>of</i>, un <b>sustantivo</b> (<i>-tion, -ment, -ness</i>); después de <i>can</i> o <i>to</i>, el <b>verbo</b> sin -s; con sujeto en tercera persona, el verbo con -s; delante de otro verbo, un <b>adverbio</b> (<i>-ly</i>).'),
 ]
 CONECTORES_TABLA = [
     ('Adición', 'and, also, moreover, in addition, as well as', 'y, también, además'),
@@ -351,6 +422,9 @@ CONECTORES_TABLA = [
     ('Finalidad', 'to, in order to, so that', 'para, con el fin de, para que'),
     ('Ejemplificación', 'such as, for example, for instance, like', 'como, tales como, por ejemplo'),
     ('Tiempo', 'when, then, after, before, until, meanwhile', 'cuando, luego, después, antes, hasta, mientras tanto'),
+    ('Disyunción', 'either … or, neither … nor, whether … or', 'o … o, ni … ni, si … o'),
+    ('Énfasis y aclaración', 'in fact, indeed, particularly · that is, i.e., in other words', 'de hecho, en particular · es decir, o sea'),
+    ('Conclusión', 'in conclusion, to sum up', 'en conclusión, en resumen'),
 ]
 PRONOMBRES = [
     ('it · its · itself', 'eso · su · sí mismo', 'algo singular'), ('they · them · their · themselves', 'ellos · los · sus · sí mismos', 'algo plural'),
@@ -372,21 +446,15 @@ def resumen_html(css_fuentes):
     c += '<h2>Conectores y su relación</h2>' + tabla(['Relación', 'En inglés', 'En español'], [(f'<b>{a}</b>', f'<i>{b}</i>', x) for a, b, x in CONECTORES_TABLA])
     c += '<div class="tip"><b>Idea uno e idea dos:</b> la idea uno es lo que está antes del conector y la idea dos, lo que viene después. Se escriben resumidas y en español.</div>'
     c += '<h2>Pronombres (referencia contextual)</h2>' + tabla(['En inglés', 'En español', 'Reemplaza a…'], [(f'<i>{a}</i>', b, x) for a, b, x in PRONOMBRES])
+    c += ('<div class="tip"><b>Casos especiales:</b> <i>I, we</i> → <b>el autor</b>; <i>you</i> → <b>el lector</b>. En <i>It is important to study…</i> el <i>it</i> anticipa '
+          'lo que viene después. <i>The former … the latter</i> = el primero … el segundo. <i>One</i> reemplaza un sustantivo (<i>the new one</i>).</div>')
     c += '<h2>Antónimos con prefijos y sufijos</h2>' + tabla(['Prefijo o sufijo', 'Ejemplos'], [(f'<b>{a}</b>', f'<i>{b}</i>') for a, b in PREFIJOS_TABLA])
     c += ('<h2>Frases nominales</h2><p>En inglés lo que describe va <b>antes</b> del sustantivo; en español, después. Encontrá el núcleo (el último sustantivo) y traducí de derecha a izquierda:</p>'
           + tabla(['En inglés', 'En español'], [(f'<i>{a}</i>', b) for a, b in (
               ('renewable energy sources', 'fuentes de energía renovable'), ('the self-generated clean energy trend', 'la tendencia de la energía limpia autogenerada'),
-              ('short-range mobile transceivers', 'transceptores móviles de corto alcance'), ('host computer system', 'sistema informático huésped'),
-              ('long-term investment', 'inversión a largo plazo'))]))
-    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Inglés 1 · Cómo se encara el parcial</title><style>{css_fuentes}{CSS}</style></head><body>{c}</body></html>'
-
-
-# Los originales (en blanco) y cuántas hojas tienen: el PDF final es esas hojas + las resueltas
-ORIGINALES = [
-    ('02-parcial-2023-energia-renovable.pdf', 3, PARCIAL_2023),
-    ('03-modelo-de-parcial-internet-de-las-cosas.pdf', 3, MODELO_IOT),
-    ('04-practica-the-anatomy-of-a-virus.pdf', 3, PRACTICA_VIRUS),
-]
+              ('short-range mobile transceivers', 'transceptores móviles de corto alcance'))]))
+    apretado = 'h2{margin:9pt 0 4pt;padding-top:4pt} .paso{margin:3pt 0} td,th{padding:2.6pt 5pt} table{margin:3pt 0 5pt} .tip{margin:4pt 0}'   # que entre en dos hojas
+    return f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Inglés 1 · Cómo se encara el parcial</title><style>{css_fuentes}{CSS}{apretado}</style></head><body>{c}</body></html>'
 
 
 def fuentes_css(carpeta):
@@ -436,18 +504,9 @@ def main():
             d = pymupdf.open(ruta)
             print(nombre, d.page_count, 'hojas')
             guardar(d, os.path.join(DESTINO, nombre), titulo)
-        for nombre, hojas, doc in ORIGINALES:
-            ruta = os.path.join(DESTINO, nombre)
-            res = os.path.join(tmp, 'res.pdf')
-            imprimir(chromium, doc_resuelto(doc, css), res)
-            orig = pymupdf.open(ruta)
-            final = pymupdf.open()
-            final.insert_pdf(orig, to_page=hojas - 1)          # las hojas en blanco, tal cual
-            final.insert_pdf(pymupdf.open(res))                # y a continuación, resuelto
-            orig.close()
-            print(nombre, final.page_count, 'hojas')
-            guardar(final, ruta, f'Inglés 1 · {doc[0]}')
-
+        for nombre, titulo, fuente, plan in EN_PAPEL:
+            n, atras = ingles_papel.anotar_pdf(os.path.join(FUENTES, fuente), plan, os.path.join(DESTINO, nombre), f'Inglés 1 · {titulo}', css, chromium)
+            print(nombre, n, 'hojas' + (f' · {atras} respuestas en el desarrollo' if atras else ''))
 
 if __name__ == '__main__':
     main()

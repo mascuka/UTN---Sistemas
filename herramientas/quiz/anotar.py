@@ -348,12 +348,15 @@ def anotar_hoja(h, pg, marcas, tam=10.5):
     t (texto a buscar, k = cuál o 'todas') · r (rectángulo en pt) · img (rectángulo en la imagen, ancho 1000)
     m: hl / verde / celeste / circulo / caja / subraya · n: la nota · c: su color · lado · w: ancho fijo · tam
     margen=True: la nota va al margen, fuera de la columna del texto
+    fijo: (x, y, ancho, tamaño): la nota va ahí, sin buscar lugar (por ejemplo, dentro de una celda)
+    libres: rectángulos que cuentan como lugar en blanco aunque tengan algo (los renglones «____» o «……» para escribir)
+    Si una nota no entra en ningún lado, la marca queda con _sin_lugar=True (para mandarla a otra hoja)
     velo: rectángulo que se aclara (lo que no hace falta leer); ahí también se puede escribir
     numeros: [(n, y en la imagen)] con x = dónde van (los pasos del CU al costado de la secuencia)"""
     velos = [m['velo'] for m in marcas if 'velo' in m]
     for v in velos:
         h.velo(v, .86)
-    oc = _Ocupado(pg)
+    oc = _Ocupado(pg, [r for m in marcas for r in m.get('libres', ())])   # libres: renglones «____» o «……» donde se puede escribir
     avisos = []
     col = None                       # la columna del texto (sin el encabezado ni el pie), para las notas con margen=True
     if any(m.get('margen') for m in marcas):
@@ -362,6 +365,13 @@ def anotar_hoja(h, pg, marcas, tam=10.5):
         if xs:
             col = (min(a for a, _ in xs), max(b for _, b in xs))
     for m in marcas:
+        if set(m) <= {'libres'}:
+            continue
+        if 'fijo' in m:                                  # lugar decidido de antemano (una celda de tabla): x, y, ancho, tamaño
+            x, y, w, t = m['fijo']
+            h.nota(x, y, m['n'], t, ancho=w, color=m.get('c', AZUL))
+            oc.marcar(x, y, x + w, y + _alto_nota(m['n'], w, t))
+            continue
         if 'numeros' in m:
             for n, ny in m['numeros']:
                 y = _rect_imagen(pg, (0, ny, 0, ny))[1]
@@ -371,7 +381,7 @@ def anotar_hoja(h, pg, marcas, tam=10.5):
         if 't' in m:
             rs = pg.search_for(m['t'])
             if not rs:
-                avisos.append(f'no encontré «{m["t"]}»'); continue
+                avisos.append(f'no encontré «{m["t"]}»'); m['_sin_lugar'] = True; continue
             k = m.get('k', 0)
             if k == 'todas':
                 anclas = [(r.x0, r.y0, r.x1, r.y1) for r in rs]
@@ -427,7 +437,7 @@ def anotar_hoja(h, pg, marcas, tam=10.5):
                 if r and (mejor is None or costo < mejor[0]):
                     mejor = (costo, r[1], r[2], w, hb, intento)
         if not mejor:
-            avisos.append(f'sin lugar para «{m["n"][:40]}»'); continue
+            avisos.append(f'sin lugar para «{m["n"][:40]}»'); m['_sin_lugar'] = True; continue
         _, x, y, w, hb, ti = mejor
         color = m.get('c', AZUL)
         h.nota(x, y, m['n'], ti, ancho=w + 2, color=color)
