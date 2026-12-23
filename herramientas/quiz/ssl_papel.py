@@ -41,7 +41,7 @@ table.t.izq td { text-align: left; }
 table.t.mt td { font-size: 8.4pt; white-space: nowrap; padding: 1pt 4pt; }
 .en .fig svg { max-width: 60%; }
 .en .tip, .en .pie { display: none; }
-mark { background: linear-gradient(transparent 12%, rgba(253, 224, 71, .75) 12%, rgba(253, 224, 71, .75) 88%, transparent 88%); color: inherit; padding: 0 1pt; }
+mark { background: #fde68a; color: inherit; padding: 0 1pt; }   /* color liso: los degradés con transparencia se ven negros en algunos lectores */
 .mano { font-family: Mano; color: #1d4ed8; font-size: 13.5pt; line-height: 1.08; margin: 5pt 0 2pt 4pt; transform: rotate(-.4deg); transform-origin: 0 0; }
 .mano b { font-weight: 700; }
 .mano sup, .mano sub { font-size: .7em; }
@@ -64,7 +64,7 @@ table.tmano th { font-weight: 700; }
 .dev p:has(> b:only-child), .dev .item > b:first-child { break-after: avoid; }
 .dev .item > p:first-of-type { display: inline; }
 .devcab b { font-size: 13pt; } .devcab span { font-size: 9.5pt; color: #333; }
-.dev .res { background: linear-gradient(transparent 10%, rgba(253, 224, 71, .7) 10%, rgba(253, 224, 71, .7) 90%, transparent 90%); font-weight: 700; padding: 0 2pt; }
+.dev .res { background: #fde68a; font-weight: 700; padding: 0 2pt; }
 .dev .tip { font-style: italic; color: #444; margin: 3pt 0; }
 .dev .fig { margin: 4pt 0; text-align: center; break-inside: avoid; }
 .dev .fig svg { height: auto; }

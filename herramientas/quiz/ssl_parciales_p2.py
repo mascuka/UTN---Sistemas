@@ -372,6 +372,28 @@ r1: 0/0,D->r0; 1/A,I->q2; b/b,N->qf""", 'q0', ['qf'])
          + mt_html(mt_aa, ['0', '1', 'A', '#', BL], ['0', '1'], ['0', '1', 'A', '#', BL])),
     ]))
 
+    # ───────────────────────── Práctico sin fecha · ejercicio 3 (foto de un compañero) ─────────────────────────
+    mt_13 = mt_de("""
+s0: 1/1,D->s1
+s1: 1/1,D; 2/2,D; 3/3,D; b/b,I->s2
+s2: 3/3,I->s3
+s3: 1/1,I; 2/2,I; 3/3,I; b/b,D->m0
+m0: X/X,D; 2/2,D; 1/X,D->m1; 3/X,D->m2; b/b,N->qf
+m1: 1/1,D; 2/2,D; X/X,D; 3/X,I->v
+m2: 3/3,D; 2/2,D; X/X,D; 1/X,I->v
+v: 1/1,I; 2/2,I; 3/3,I; X/X,I; b/b,D->m0""", 's0', ['qf'])
+    L13 = lambda w: w[:1] == '1' and w[-1:] == '3' and w.count('1') == w.count('3')
+    for w in palabras('123', 8):
+        assert corre_mt(mt_13, w)[0] == L13(w), w
+    assert all(corre_mt(mt_13, w)[0] for w in ('13', '1233113')) and not any(corre_mt(mt_13, w)[0] for w in ('131', '213'))
+    X.append(dict(t='Práctico (sin fecha) · Ejercicio 3', sub='Segundo parcial práctico · ejercicio 3 (35 %)', q=[
+        ('E3', '35 %', p('Dado Σ_{E} = {1, 2, 3}, se pide diseñar una máquina de Turing que reconozca cadenas sin longitud fija que comiencen con un símbolo «1» y terminen con un símbolo «3». Las cadenas a ser reconocidas no vienen ordenadas ascendentemente, es decir, los símbolos 1, 2 y 3 pueden estar ubicados en cualquier orden, pero se respeta la condición de que siempre existe igual cantidad de símbolos «1» que de símbolos «3». Dar la definición formal de la máquina de Turing (25 %).',
+                             'Cadenas a ser aceptadas: «13», «1233113». Cadenas a no ser aceptadas: «131», «213».'),
+         p('Idea: primero controla los extremos (s_{0} exige un 1 al principio; s_{1} va hasta el final y s_{2} exige un 3 en el último lugar) y vuelve al principio. Después, en cada vuelta, m_{0} busca el primer 1 o 3 sin marcar y lo tacha con X: si es un 1, m_{1} busca un 3 a la derecha; si es un 3, m_{2} busca un 1. Los 2 se saltean. Si m_{0} llega al blanco sin encontrar ninguno, quedaron todos en pareja y acepta; si falta la pareja, no hay transición y rechaza.')
+         + mt_html(mt_13, ['1', '2', '3', 'X', BL], ['1', '2', '3'], ['1', '2', '3', 'X', BL])
+         + p('Con los ejemplos: 13 y 1233113 llegan a q_{f}; 131 se traba en s_{2} (el último es un 1) y 213 en s_{0} (empieza con 2).')),
+    ]))
+
     # ───────────────────────── 25/06/2022 · Teórico Temas A y B ─────────────────────────
     X.append(dict(t='25/06/2022 · Teórico · Tema A', sub='2do parcial teórico · 100 puntos', q=[
         ('1', '20 puntos', p('¿Qué es la semántica en los lenguajes formales? ¿Qué serían los atributos en la gramática con atributos?'),
