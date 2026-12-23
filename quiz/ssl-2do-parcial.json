@@ -1,0 +1,3356 @@
+{
+ "titulo": "Sintaxis y Semántica · 2º Parcial",
+ "descripcion": "Las preguntas de los cuestionarios del campus de las unidades 5 a 7, sin repetir, con la respuesta y por qué.",
+ "secciones": [
+  {
+   "titulo": "U5 · Autómata con pila",
+   "descripcion": "AP determinista y no determinista, aceptación, tablas operativas y analizadores sintácticos descendente y ascendente.",
+   "preguntas": [
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Es no determinista cuando algún no terminal tiene más de una producción: con el mismo tope de pila hay varias transiciones λ para elegir. La recursión o la ambigüedad no son la causa, y la gramática sigue siendo de contexto libre.",
+     "en": "Si un ASD diseñado a partir de una GIC es no determinista, eso significa (seleccione las opciones correctas):",
+     "tipo": "varias",
+     "op": [
+      [
+       "Que el lenguaje que reconoce el ASD sólo puede generarse con reglas recursivas",
+       false
+      ],
+      [
+       "Que hay reglas recursivas entre las reglas de producción de la gramática que genera el lenguaje",
+       false
+      ],
+      [
+       "Que la gramática que genera el lenguaje que reconoce el ASD tiene más de una derivación directa desde algún no terminal",
+       true
+      ],
+      [
+       "Que la gramática que genera el lenguaje no es de contexto libre",
+       false
+      ],
+      [
+       "Que la gramática que genera el lenguaje que reconoce el ASD es ambigua",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Tiene que consumir una a de la entrada y sacar el 1 del tope (el de la derecha). En b no lee nada, y en d aparece una b que no estaba en la entrada.",
+     "en": "Si un AP está en el estado s, lee el símbolo de entrada a con un 1 en el tope de la pila, pasa al estado t y desapila, ¿qué movimientos pueden representar esta situación?",
+     "tipo": "varias",
+     "op": [
+      [
+       "(s, aa, #011) ├ (t, a, #01)",
+       true
+      ],
+      [
+       "(s, aabaa, #0011) ├ (t, aabaa, #001)",
+       false
+      ],
+      [
+       "(s, aba, #11) ├ (t, ba, #1)",
+       true
+      ],
+      [
+       "(s, aa, #1) ├ (t, b, #)",
+       false
+      ],
+      [
+       "(s, aabaa, #0011) ├ (t, abaa, #001)",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Es la definición del AP (no determinista).",
+     "mal": "El campus descontó algo (0,93) sin mostrar qué. En la cátedra el orden es (Σe, Γ, Q, q0, #, A, f): el # va antes que A, como en los AP de las otras preguntas.",
+     "tipo": "una",
+     "en": "¿Cuál es la función de transición del autómata con pila (no determinista)?",
+     "op": [
+      [
+       "f : Q × (Σe ∪ {λ}) × Γ → P(Q × Γ*)",
+       true
+      ],
+      [
+       "f : Q × Σe × Γ → Q × Γ",
+       false
+      ],
+      [
+       "f : Q × (Σe ∪ {λ}) → P(Q)",
+       false
+      ],
+      [
+       "f : Q × Γ → Q × Γ × {I, D, N}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Las transiciones λ no lo hacen no determinista por sí solas: un APD puede tenerlas si, para ese estado y tope, no hay otra opción. Puede ser APD o APND.",
+     "en": "Indique las afirmaciones correctas respecto a los autómatas con pila:",
+     "tipo": "varias",
+     "op": [
+      [
+       "Un autómata que posee transiciones λ nunca es un APD.",
+       false
+      ],
+      [
+       "Un autómata que posee transiciones λ puede ser un APND.",
+       true
+      ],
+      [
+       "Un autómata que posee transiciones λ puede ser un APD.",
+       true
+      ],
+      [
+       "Un autómata que posee transiciones λ siempre es un APND.",
+       false
+      ],
+      [
+       "Un autómata que posee transiciones λ siempre es un APD.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "El ascendente va de la cadena al axioma reduciendo, y así arma una derivación por la derecha (al revés). La derivación por la izquierda es la del descendente.",
+     "en": "En un analizador sintáctico ascendente, construido como un AP desde una GIC, se puede decir que al funcionar:",
+     "tipo": "varias",
+     "op": [
+      [
+       "Trabaja desde el axioma de la gramática hacia la cadena a analizar",
+       false
+      ],
+      [
+       "Trabaja desde la cadena de entrada hacia el axioma de la gramática",
+       true
+      ],
+      [
+       "Siempre funciona en forma determinista",
+       false
+      ],
+      [
+       "Construye una derivación por la izquierda de la cadena de entrada",
+       false
+      ],
+      [
+       "Construye una derivación por la derecha de la cadena de entrada",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "En el ASD hay una transición λ por cada producción (λ, S / parte derecha) y una por cada terminal, que lo lee y lo desapila (0, 0 / λ y 1, 1 / λ). Apilar lo leído (0, λ / 0) es del ascendente.",
+     "en": "Dada la GIC = ({0, 1}, {S}, S, {S := 1S | 0SS | 001}), complete el Analizador Sintáctico Descendente seleccionando los rótulos correctos de las transiciones:",
+     "img": "quiz/img/ssl/u5-i1-p3-125.png",
+     "tipo": "varias",
+     "op": [
+      [
+       "0 , λ / 0",
+       false
+      ],
+      [
+       "λ , S / 001",
+       true
+      ],
+      [
+       "λ , S00 / 1",
+       false
+      ],
+      [
+       "0 , 0 / λ",
+       true
+      ],
+      [
+       "1 , 1 / λ",
+       true
+      ],
+      [
+       "λ , S1 / S",
+       false
+      ],
+      [
+       "λ , S0S / S",
+       false
+      ],
+      [
+       "λ , S / 0SS",
+       true
+      ],
+      [
+       "1 , λ / 1",
+       false
+      ],
+      [
+       "λ , S / 1S",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "En q0 se apilan los 0 y los 1. El primer 2 llega con un 1 en el tope (n ≥ 1) y, como p = m + n, cada 2 desapila uno: 2, 1 / λ.",
+     "en": "El AP = ({0, 1, 2}, {0, 1, #}, {q0, q1, q2}, q0, #, {q2}, f) del grafo se construyó para reconocer L = {0<sup>m</sup> 1<sup>n</sup> 2<sup>p</sup> / m ≥ 1, n ≥ 1, p = m + n}. ¿Qué rótulo corresponde al arco que no tiene rótulo?",
+     "img": "quiz/img/ssl/u5-i1-p3-493.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "2, 0 / λ",
+       false
+      ],
+      [
+       "2, 2 / λ",
+       false
+      ],
+      [
+       "2, 1 / λ",
+       true
+      ],
+      [
+       "2, 1 / 1",
+       false
+      ],
+      [
+       "2, 1 / 12",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "La inicial tiene toda la cadena por leer y la pila con #; la final es la última fila, con todo leído.",
+     "en": "A partir de la tabla operativa, seleccione la opción que expresa la configuración inicial y final del AP:<div class=\"qz-tabla\"><table class=\"t\"><tr><th>Estado</th><th>Cadena a leer</th><th>Pila</th></tr><tr><td>P</td><td>0111*1011</td><td>#</td></tr><tr><td>P</td><td>111*1011</td><td>#</td></tr><tr><td>P</td><td>11*1011</td><td>#1</td></tr><tr><td>P</td><td>1*1011</td><td>#11</td></tr><tr><td>P</td><td>*1011</td><td>#111</td></tr><tr><td>Q</td><td>1011</td><td>#111</td></tr><tr><td>Q</td><td>011</td><td>#11</td></tr><tr><td>Q</td><td>11</td><td>#11</td></tr><tr><td>Q</td><td>1</td><td>#1</td></tr><tr><td>Q</td><td>λ</td><td>#</td></tr><tr><td>R</td><td>λ</td><td>#</td></tr></table></div>",
+     "tipo": "una",
+     "op": [
+      [
+       "Inicial K<sub>0</sub> = (P, 0111*1011, #) · Final K<sub>9</sub> = (R, λ, #)",
+       true
+      ],
+      [
+       "Inicial K<sub>0</sub> = (P, λ, #) · Final K<sub>9</sub> = (R, λ, #)",
+       false
+      ],
+      [
+       "Inicial K<sub>0</sub> = (P, λ, #0111*1011) · Final K<sub>9</sub> = (R, λ, #)",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Tiene 4 a, 1 c y 2 d: 4 ≠ 1 + 2. No pertenece (el AP terminaría con una a en la pila).",
+     "en": "El AP = ({a, b, c, d}, {a, Z}, {p, q, r, s, t, E, z}, p, Z, {z}, f) reconoce L = {a<sup>n</sup> b c<sup>q</sup> d<sup>r</sup> / n = q + r, n &gt; 0, q &gt; 0, r &gt; 0}. ¿La cadena α = aaaabcdd pertenece al lenguaje L?",
+     "img": "quiz/img/ssl/u5-i1-p4-510.jpeg",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "En el grafo están f(q0, b, b) y f(q0, c, b). No hay transición que lea a con b en el tope (las a van antes que las b), ni que lea b en q1, ni c en la pila.",
+     "en": "Dado el AP = ({a, b, c}, {a, b, #}, {q0, q1, q2}, q0, #, {q2}, f) del grafo, indique cuáles son transiciones válidas:",
+     "img": "quiz/img/ssl/u5-i1-p5-113.jpeg",
+     "tipo": "varias",
+     "op": [
+      [
+       "f(q0, b, b) = {(q0, bb)}",
+       true
+      ],
+      [
+       "f(q0, a, b) = {(q0, bb)}",
+       false
+      ],
+      [
+       "f(q0, c, b) = {(q1, λ)}",
+       true
+      ],
+      [
+       "f(q1, b, b) = {(q1, bb)}",
+       false
+      ],
+      [
+       "f(q1, a, c) = {(q1, λ)}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "LL lee de izquierda a derecha y deriva por izquierda: es el descendente. LR lee de izquierda a derecha y reduce siempre lo de más a la izquierda (arma la derivación por derecha al revés): es el ascendente.",
+     "en": "Hablando de analizadores sintácticos construidos como un autómata con pila desde una gramática independiente del contexto:",
+     "tipo": "varias",
+     "op": [
+      [
+       "LL significa: lee la cadena por izquierda y deriva por izquierda, y corresponde a un ASD",
+       true
+      ],
+      [
+       "Ninguna de las otras respuestas es correcta",
+       false
+      ],
+      [
+       "LR significa: lee la cadena por izquierda y reduce por izquierda, y corresponde a un ASD",
+       false
+      ],
+      [
+       "LL significa: lee la cadena por izquierda y deriva por izquierda, y corresponde a un ASA",
+       false
+      ],
+      [
+       "LR significa: lee la cadena por izquierda y hace reducciones por izquierda, y corresponde a un ASA",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Acepta todos los independientes del contexto y, como los regulares están incluidos, también todos los regulares. Los dependientes y los estructurados por frases necesitan ALA o MT.",
+     "en": "Un autómata con pila no determinista puede aceptar todos los lenguajes:",
+     "tipo": "varias",
+     "op": [
+      [
+       "Independientes del contexto",
+       true
+      ],
+      [
+       "Estructurados por Frases",
+       false
+      ],
+      [
+       "Regulares",
+       true
+      ],
+      [
+       "Irrestrictos",
+       false
+      ],
+      [
+       "Dependientes del contexto",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Por ejemplo, los palíndromos sin marca en el medio: los acepta un APND y ningún APD.",
+     "en": "Los autómatas con pila no deterministas tienen mayor poder de cómputo que los deterministas: hay lenguajes que un APD no puede aceptar y un APND sí.",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Depende de las producciones: si un no terminal tiene varias reglas, el analizador tiene que elegir y es no determinista.",
+     "en": "Que un ASD o un ASA diseñados a partir de una GIC sean deterministas o no depende:",
+     "tipo": "una",
+     "op": [
+      [
+       "Del lenguaje que tenga que reconocer",
+       false
+      ],
+      [
+       "Del tipo (según Chomsky) de gramática que genere el lenguaje",
+       false
+      ],
+      [
+       "Del alfabeto de pila del analizador sintáctico",
+       false
+      ],
+      [
+       "De las reglas de producción de la gramática que lo genera",
+       true
+      ],
+      [
+       "Del alfabeto de entrada del analizador sintáctico",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Se lee el tope b y se escribe lo de la derecha: λ lo saca, b lo deja igual, bδ agrega δ arriba y a lo cambia por otro símbolo.",
+     "mal": "La revisión no muestra la lista de opciones del campus: los nombres pueden estar escritos de otra forma.",
+     "en": "Un autómata con pila puede efectuar diversas operaciones sobre su pila. Indique la operación según cada ejemplo de su función de transición:<p><b>f(p, aα, bβ) = {(q, λ)}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Desapila (saca b)",
+       true
+      ],
+      [
+       "No cambia el contenido de la pila",
+       false
+      ],
+      [
+       "Apila (agrega δ sobre b)",
+       false
+      ],
+      [
+       "Reemplaza el tope (cambia b por a)",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Se lee el tope b y se escribe lo de la derecha: λ lo saca, b lo deja igual, bδ agrega δ arriba y a lo cambia por otro símbolo.",
+     "mal": "La revisión no muestra la lista de opciones del campus: los nombres pueden estar escritos de otra forma.",
+     "en": "Un autómata con pila puede efectuar diversas operaciones sobre su pila. Indique la operación según cada ejemplo de su función de transición:<p><b>f(p, aα, bβ) = {(q, b)}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Desapila (saca b)",
+       false
+      ],
+      [
+       "No cambia el contenido de la pila",
+       true
+      ],
+      [
+       "Apila (agrega δ sobre b)",
+       false
+      ],
+      [
+       "Reemplaza el tope (cambia b por a)",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Se lee el tope b y se escribe lo de la derecha: λ lo saca, b lo deja igual, bδ agrega δ arriba y a lo cambia por otro símbolo.",
+     "mal": "La revisión no muestra la lista de opciones del campus: los nombres pueden estar escritos de otra forma.",
+     "en": "Un autómata con pila puede efectuar diversas operaciones sobre su pila. Indique la operación según cada ejemplo de su función de transición:<p><b>f(p, aα, bβ) = {(q, bδ)}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Desapila (saca b)",
+       false
+      ],
+      [
+       "No cambia el contenido de la pila",
+       false
+      ],
+      [
+       "Apila (agrega δ sobre b)",
+       true
+      ],
+      [
+       "Reemplaza el tope (cambia b por a)",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Se lee el tope b y se escribe lo de la derecha: λ lo saca, b lo deja igual, bδ agrega δ arriba y a lo cambia por otro símbolo.",
+     "mal": "La revisión no muestra la lista de opciones del campus: los nombres pueden estar escritos de otra forma.",
+     "en": "Un autómata con pila puede efectuar diversas operaciones sobre su pila. Indique la operación según cada ejemplo de su función de transición:<p><b>f(p, aα, bβ) = {(q, a)}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Desapila (saca b)",
+       false
+      ],
+      [
+       "No cambia el contenido de la pila",
+       false
+      ],
+      [
+       "Apila (agrega δ sobre b)",
+       false
+      ],
+      [
+       "Reemplaza el tope (cambia b por a)",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Apila los primeros 1 (1, # / #1 y 1, 1 / 11), deja pasar los 0 sin tocar la pila (0, 1 / 1) y desapila un 1 por cada 1 del final (1, 1 / λ). Acepta cuando vuelve a quedar #.",
+     "en": "Dado el lenguaje L = {1<sup>m</sup> 0<sup>n</sup> 1<sup>m</sup> / m ≥ 1, n ≥ 1}, indique cuál de los siguientes AP lo reconoce:",
+     "tipo": "una",
+     "op": [
+      [
+       "<img src=\"quiz/img/ssl/u5-i2-p3-138.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i2-p3-208.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i2-p3-272.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       true
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i2-p3-339.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i2-p3-418.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Cada a se apila; la b pasa a r sin tocar la pila (b, a / a), así que en r siguen las dos a; la c y la d desapilan una cada una y al final queda #.",
+     "en": "El AP = ({a, b, c, d}, {a, Z}, {p, q, r, s, t, E, z}, p, Z, {z}, f) reconoce L = {a<sup>n</sup> b c<sup>q</sup> d<sup>r</sup> / n = q + r, n &gt; 0, q &gt; 0, r &gt; 0}. ¿Cuál es la tabla operativa para la cadena α = aabcd? (En las tablas, Z = #.)",
+     "img": "quiz/img/ssl/u5-i2-p4-145.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "<div class=\"qz-tabla\"><table class=\"t\"><tr><th>Estado</th><th>Cadena a leer</th><th>Pila</th></tr><tr><td>p</td><td>aabcd</td><td>#</td></tr><tr><td>q</td><td>abcd</td><td>#a</td></tr><tr><td>q</td><td>bcd</td><td>#aa</td></tr><tr><td>r</td><td>cd</td><td>#a</td></tr><tr><td>s</td><td>d</td><td>#a</td></tr><tr><td>t</td><td>λ</td><td>#</td></tr><tr><td>z</td><td>λ</td><td>#</td></tr></table></div>",
+       false
+      ],
+      [
+       "<div class=\"qz-tabla\"><table class=\"t\"><tr><th>Estado</th><th>Cadena a leer</th><th>Pila</th></tr><tr><td>p</td><td>aabcd</td><td>#</td></tr><tr><td>q</td><td>abcd</td><td>#a</td></tr><tr><td>q</td><td>bcd</td><td>#aa</td></tr><tr><td>r</td><td>cd</td><td>#aa</td></tr><tr><td>s</td><td>d</td><td>#a</td></tr><tr><td>t</td><td>λ</td><td>#</td></tr><tr><td>z</td><td>λ</td><td>#</td></tr></table></div>",
+       true
+      ],
+      [
+       "<div class=\"qz-tabla\"><table class=\"t\"><tr><th>Estado</th><th>Cadena a leer</th><th>Pila</th></tr><tr><td>p</td><td>aabcd</td><td>#</td></tr><tr><td>q</td><td>abcd</td><td>#a</td></tr><tr><td>q</td><td>bcd</td><td>#a</td></tr><tr><td>r</td><td>cd</td><td>#aa</td></tr><tr><td>s</td><td>d</td><td>#a</td></tr><tr><td>t</td><td>λ</td><td>#</td></tr><tr><td>z</td><td>λ</td><td>#</td></tr></table></div>",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Una transición λ por producción (λ, S / aSS y λ, S / aaa) y una que lee cada a y la desapila (a, a / λ).",
+     "en": "Dada la GIC = ({a}, {S}, S, {S := aSS | aaa}), complete el Analizador Sintáctico Descendente seleccionando los rótulos correctos:",
+     "img": "quiz/img/ssl/u5-i2-p5-125.png",
+     "tipo": "varias",
+     "op": [
+      [
+       "a , λ / a",
+       false
+      ],
+      [
+       "λ , a / a",
+       false
+      ],
+      [
+       "λ , aSS / S",
+       false
+      ],
+      [
+       "λ , S / aSS",
+       true
+      ],
+      [
+       "λ , Saaa / λ",
+       false
+      ],
+      [
+       "λ , S / aaa",
+       true
+      ],
+      [
+       "a , a / λ",
+       true
+      ],
+      [
+       "λ , Sa / aa",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Cada reducción (λ, parte derecha / no terminal) es una producción: M := 0T1 | 2, N := 2 | 2T, T := 0 | N2 | 1. Los terminales que se desplazan son 0, 1 y 2.",
+     "en": "Dado el ASA = ({0, 1, 2}, {0, 1, 2, M, N, T, #}, {A, B}, A, #, {B}, f) del grafo, indique a cuál de las siguientes gramáticas corresponde:",
+     "img": "quiz/img/ssl/u5-i2-p5-443.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "G = ({0, 1}, {M, N, T}, M, P) con P = {M := 0T1 | 2 | 2M, N := 2 | 2T, T := 0 | N2 | 1}",
+       false
+      ],
+      [
+       "G = ({0, 1}, {M, N, T}, M, P) con P = {M := 0T1 | 01 | 1T, N := 2 | 2T, T := 0 | N2 | 1}",
+       false
+      ],
+      [
+       "G = ({0, 1, 2}, {M, N, T}, M, P) con P = {M := 0T1 | 2, N := 2 | 2T, T := 0 | N2 | 1}",
+       true
+      ],
+      [
+       "G = ({0, 1, 2}, {M, N, T}, M, P) con P = {M := 0T2 | 1, N := 2 | 1T, T := 0 | N2 | 1}",
+       false
+      ],
+      [
+       "G = ({0, 1, 2}, {M, T}, M, P) con P = {M := 0T1 | 2T | 02 | 1, T := 0 | T2 | 1M | 12}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Falta la producción N := 0Q1, que en el ASD es λ, N / 0Q1: sin leer, cambia la N del tope por su parte derecha.",
+     "en": "El ASD = ({0, 1}, {0, 1, M, N, Q, #}, {A, B, D}, A, #, {D}, f) del grafo está incompleto. Para que reconozca el lenguaje generado por G = ({0, 1}, {M, N, Q}, M, P) con P = {M := 0NQ | 1, N := 0Q1 | Q1 | 1, Q := 1 | 0}, ¿qué rótulo agregaría al estado B?",
+     "img": "quiz/img/ssl/u5-i2-p6-113.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "0, λ / 0",
+       false
+      ],
+      [
+       "λ, 0Q1 / λ",
+       false
+      ],
+      [
+       "λ, N / 0Q1",
+       true
+      ],
+      [
+       "0, N / 0Q1",
+       false
+      ],
+      [
+       "N, λ / 0N1",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "La imagen en P(Q × Γ*), un conjunto de pares, es la del APND: para una misma situación puede haber varias opciones.",
+     "en": "En un AP, la función de transición definida como f : Q × (Σe ∪ {λ}) × Γ → P(Q × Γ*) corresponde a:",
+     "tipo": "una",
+     "op": [
+      [
+       "Todos los subconjuntos que se pueden formar con los elementos de Q del APD",
+       false
+      ],
+      [
+       "Ninguna de las demás opciones es correcta",
+       false
+      ],
+      [
+       "Función de transición del APND",
+       true
+      ],
+      [
+       "Todas las transiciones de un APD",
+       false
+      ],
+      [
+       "Función de transición del APD que incluye transiciones λ",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Un movimiento es el paso de una configuración a la siguiente, aplicando una transición.",
+     "en": "El movimiento en un autómata con pila se define como:",
+     "tipo": "una",
+     "op": [
+      [
+       "K<sub>n</sub> = (q, λ, δ) con t = n",
+       false
+      ],
+      [
+       "Tránsito de una configuración a otra en un paso",
+       true
+      ],
+      [
+       "Tránsito de la configuración inicial a la final",
+       false
+      ],
+      [
+       "Una transición en la función de transición, sólo si es entre distintos estados.",
+       false
+      ],
+      [
+       "K<sub>0</sub> = (q, λ, #) con t = 0",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "En el AFND, f : Q × Σ → P(Q): Q y Σ son finitos, así que el dominio es finito, y P(Q) también.",
+     "mal": "Si se piensa en el AP (f : Q × (Σ ∪ {λ}) × Γ → P(Q × Γ*)), el dominio es finito pero el codominio es infinito, porque Γ* lo es. La pregunta habla del autómata finito no determinista.",
+     "en": "En la función de transición de un autómata finito no determinista, se verifica que:",
+     "tipo": "una",
+     "op": [
+      [
+       "Solo si el rango es finito, el dominio es finito.",
+       false
+      ],
+      [
+       "La función del AP no tiene dominio y rango",
+       false
+      ],
+      [
+       "El dominio es finito y el rango es infinito",
+       false
+      ],
+      [
+       "El dominio es infinito y el rango es infinito",
+       false
+      ],
+      [
+       "El dominio es finito y el rango es finito",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "├ (una vez) es un movimiento en un paso; ├* son varios movimientos seguidos.",
+     "en": "Pensando en un autómata con pila, relacione cada descripción simbólica con su concepto:<p><b>(q0, α, #) ├* (q<sub>m</sub>, β, δ) con |α| &gt; |β|</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Movimientos (finitos) desde K<sub>0</sub> a K<sub>m</sub>",
+       true
+      ],
+      [
+       "Configuración o Descripción Instantánea",
+       false
+      ],
+      [
+       "Configuración Final",
+       false
+      ],
+      [
+       "Configuración Inicial",
+       false
+      ],
+      [
+       "Movimiento en un paso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "├ (una vez) es un movimiento en un paso; ├* son varios movimientos seguidos.",
+     "en": "Pensando en un autómata con pila, relacione cada descripción simbólica con su concepto:<p><b>K<sub>t</sub> = (q, β, δ): q es el estado actual, β la subcadena a leer y δ el contenido de la pila</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Movimientos (finitos) desde K<sub>0</sub> a K<sub>m</sub>",
+       false
+      ],
+      [
+       "Configuración o Descripción Instantánea",
+       true
+      ],
+      [
+       "Configuración Final",
+       false
+      ],
+      [
+       "Configuración Inicial",
+       false
+      ],
+      [
+       "Movimiento en un paso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "├ (una vez) es un movimiento en un paso; ├* son varios movimientos seguidos.",
+     "en": "Pensando en un autómata con pila, relacione cada descripción simbólica con su concepto:<p><b>K<sub>n</sub> = (q, λ, δ), con δ ∈ Γ*</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Movimientos (finitos) desde K<sub>0</sub> a K<sub>m</sub>",
+       false
+      ],
+      [
+       "Configuración o Descripción Instantánea",
+       false
+      ],
+      [
+       "Configuración Final",
+       true
+      ],
+      [
+       "Configuración Inicial",
+       false
+      ],
+      [
+       "Movimiento en un paso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "├ (una vez) es un movimiento en un paso; ├* son varios movimientos seguidos.",
+     "en": "Pensando en un autómata con pila, relacione cada descripción simbólica con su concepto:<p><b>K<sub>0</sub> = (q0, α, #), con α ∈ Σ*</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Movimientos (finitos) desde K<sub>0</sub> a K<sub>m</sub>",
+       false
+      ],
+      [
+       "Configuración o Descripción Instantánea",
+       false
+      ],
+      [
+       "Configuración Final",
+       false
+      ],
+      [
+       "Configuración Inicial",
+       true
+      ],
+      [
+       "Movimiento en un paso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "├ (una vez) es un movimiento en un paso; ├* son varios movimientos seguidos.",
+     "en": "Pensando en un autómata con pila, relacione cada descripción simbólica con su concepto:<p><b>(p, aβ, δb) ├ (q, β, δbb), si f(p, a, b) = {(q, bb)} es una transición válida</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Movimientos (finitos) desde K<sub>0</sub> a K<sub>m</sub>",
+       false
+      ],
+      [
+       "Configuración o Descripción Instantánea",
+       false
+      ],
+      [
+       "Configuración Final",
+       false
+      ],
+      [
+       "Configuración Inicial",
+       false
+      ],
+      [
+       "Movimiento en un paso",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "La pila es LIFO (Last In – First Out): sale primero lo último que entró.",
+     "en": "El tipo de memoria de un autómata con pila es FIFO (First In – First Out).",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "El grafo es la gramática S := aTV | b, T := aTb | Vb | b, V := b | a. aba: S ⇒ aTV ⇒ abV ⇒ aba; abb: S ⇒ aTV ⇒ abV ⇒ abb; aabba: S ⇒ aTV ⇒ aaTbV ⇒ aabbV ⇒ aabba. aaa no sale (T no da «a») y bbb tampoco.",
+     "en": "Dado el ASD = ({a, b}, {a, b, S, T, V, #}, {A, B, D}, A, #, {D}, f) del grafo, indique cuáles de las siguientes cadenas son aceptadas:",
+     "img": "quiz/img/ssl/u5-i3-p3-113.jpeg",
+     "tipo": "varias",
+     "op": [
+      [
+       "aba",
+       true
+      ],
+      [
+       "aaa",
+       false
+      ],
+      [
+       "bbb",
+       false
+      ],
+      [
+       "aabba",
+       true
+      ],
+      [
+       "abb",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Las transiciones λ del lazo son las producciones: λ, S / bBa es S := bBa, y λ, B / bBa y λ, B / c son B := bBa | c.",
+     "en": "Dado el analizador sintáctico AS = ({a, b, c}, {Z, a, b, c, S, B}, {p, q, r}, p, Z, {r}, f), determine a cuál de las siguientes gramáticas está asociado:",
+     "img": "quiz/img/ssl/u5-i3-p3-516.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "G = ({a, b, c}, {S, B}, S, P) con P = {S := bBa, B := aBb, B := c}",
+       false
+      ],
+      [
+       "G = ({a, b, c}, {S, B}, S, P) con P = {S := bBa, B := bBa, B := c}",
+       true
+      ],
+      [
+       "G = ({a, b, c}, {S, B}, S, P) con P = {S := aBb, B := bBa, B := c}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Apila las A y después las B. Las C se comparan con lo último que entró (las B) y después las D con las A: es LIFO.",
+     "en": "Dado el lenguaje L = {A<sup>n</sup> B<sup>p</sup> C<sup>p</sup> D<sup>n</sup> / n ≥ 1, p ≥ 1}, seleccione el procedimiento que realizará un AP para reconocerlo:",
+     "tipo": "una",
+     "op": [
+      [
+       "El autómata guarda en memoria todos los símbolos A y B; con los C y D desapila, comenzando por los C con B o A y los que queden en memoria con los D restantes.",
+       false
+      ],
+      [
+       "El autómata guarda en memoria todos los símbolos A y B; con los C y D desapila, comenzando con los C, que deben coincidir con los de A, y luego los D, que deben coincidir con los de B.",
+       false
+      ],
+      [
+       "El autómata guarda en memoria todos los símbolos A y B; con los C y D desapila, comenzando con los C, que deben coincidir con los de B, y luego los D, que deben coincidir con los de A.",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Primero se carga el axioma (λ, # / #S); cada producción es una transición λ que reemplaza el no terminal del tope, y cada terminal leído se desapila.",
+     "en": "A partir de G = ({a, b, c}, {S, M, N}, S, P) con P = {S := cMc, M := aMa | bNb | c, N := a | b | c} se construye un ASD. Empareje cada descripción con su rótulo:<p><b>Sin leer la entrada y con el axioma en el tope, se desapila y se reemplaza por la parte derecha de su producción</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "λ, #; #S",
+       false
+      ],
+      [
+       "λ, S; cMc",
+       true
+      ],
+      [
+       "a, a; λ",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Primero se carga el axioma (λ, # / #S); cada producción es una transición λ que reemplaza el no terminal del tope, y cada terminal leído se desapila.",
+     "en": "A partir de G = ({a, b, c}, {S, M, N}, S, P) con P = {S := cMc, M := aMa | bNb | c, N := a | b | c} se construye un ASD. Empareje cada descripción con su rótulo:<p><b>Cargar el axioma en la pila</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "λ, #; #S",
+       true
+      ],
+      [
+       "λ, S; cMc",
+       false
+      ],
+      [
+       "a, a; λ",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Primero se carga el axioma (λ, # / #S); cada producción es una transición λ que reemplaza el no terminal del tope, y cada terminal leído se desapila.",
+     "en": "A partir de G = ({a, b, c}, {S, M, N}, S, P) con P = {S := cMc, M := aMa | bNb | c, N := a | b | c} se construye un ASD. Empareje cada descripción con su rótulo:<p><b>Lee de la entrada una «a» y en el tope de la pila hay una «a»</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "λ, #; #S",
+       false
+      ],
+      [
+       "λ, S; cMc",
+       false
+      ],
+      [
+       "a, a; λ",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Del lazo salen S := aTV | b, T := aTb | Vb | b y V := b | a, con axioma S (el que se carga primero) y terminales a y b.",
+     "en": "Dado el ASD = ({a, b}, {a, b, S, T, V, #}, {A, B, D}, A, #, {D}, f) del grafo, indique a cuál de las siguientes gramáticas corresponde:",
+     "img": "quiz/img/ssl/u5-i3-p5-113.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "G = ({a, b}, {S, T, V}, S, P) con P = {S := aT | bV, T := aTb | Vb | b, V := b | a}",
+       false
+      ],
+      [
+       "G = ({a, b, c}, {S, T}, S, P) con P = {S := aTV | b, T := aTb | Vb | b | c}",
+       false
+      ],
+      [
+       "G = ({a, b}, {S, T, V}, S, P) con P = {S := aTV | b, T := aTb | Vb | b, V := b | a}",
+       true
+      ],
+      [
+       "G = ({a, b, c}, {S, T, V}, S, P) con P = {S := aTV | b, T := aTb | Vc | b, V := b | c}",
+       false
+      ],
+      [
+       "G = ({a, b}, {S, T, V}, T, P) con P = {S := aTV | b, T := aTb | Vb | b, V := b | a}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "En el APD, para cada estado y tope hay a lo sumo una opción: si hay una transición λ, no puede haber otra que lea un símbolo.",
+     "en": "En un APD, si la función de transición está definida como f : Q × (Σe ∪ {λ}) × Γ → Q × Γ*, significa que:",
+     "tipo": "una",
+     "op": [
+      [
+       "Se debe cumplir: si |f(q, λ, x)| = 1, entonces |f(q, a, x)| = 0 para todo a en Σ y x en Γ",
+       true
+      ],
+      [
+       "La función de transición corresponde a un APND",
+       false
+      ],
+      [
+       "Están incluidas todas las transiciones de un APD",
+       false
+      ],
+      [
+       "Todos los subconjuntos que se pueden formar con los elementos de Q del APD",
+       false
+      ],
+      [
+       "Se cumple: f(q, λ, #) ≠ ∅ y f(q, a, #) ≠ ∅ para todo a en Σ",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Preanálisis (lookahead): mirar el próximo símbolo de la entrada (o los k próximos) antes de elegir la producción. Así funcionan los analizadores predictivos LL(k).",
+     "tipo": "escribir",
+     "en": "Para que un analizador sintáctico no determinista funcione de forma determinista, en algunas situaciones se puede usar la técnica llamada…",
+     "resp": [
+      "Preanálisis",
+      "lookahead",
+      "look ahead",
+      "preanalisis"
+     ],
+     "ph": "Una palabra"
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Termina de leer en un estado de aceptación (z ∈ A) con cualquier contenido en la pila (β).",
+     "en": "Dado el lenguaje aceptado por un AP: L = {α / (q<sub>0</sub>, α, #) ├* (z, λ, β), con z ∈ A, α ∈ Σ*, β ∈ Γ*}, significa que el autómata acepta cadenas por:",
+     "tipo": "una",
+     "op": [
+      [
+       "Estado de aceptación",
+       true
+      ],
+      [
+       "Pila vacía",
+       false
+      ],
+      [
+       "Estado final y pila vacía",
+       false
+      ],
+      [
+       "Pila vacía y estado de aceptación",
+       false
+      ],
+      [
+       "Estado inicial",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Verifica que la estructura de las sentencias responda a la gramática. Los componentes (tokens) son del léxico y el significado, del semántico.",
+     "en": "Un analizador sintáctico construido con un AP:",
+     "tipo": "una",
+     "op": [
+      [
+       "Está destinado a identificar los componentes de una sentencia de un lenguaje.",
+       false
+      ],
+      [
+       "Puede ser utilizado para reconocer lenguajes estructurados por frases.",
+       false
+      ],
+      [
+       "Puede ser utilizado para reconocer lenguajes dependientes del contexto.",
+       false
+      ],
+      [
+       "Se ocupa del significado de las sentencias del lenguaje sintácticamente correctas.",
+       false
+      ],
+      [
+       "Verifica que la estructura sintáctica de las sentencias de un lenguaje responda a las reglas de reescritura de la gramática asociada.",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Con transiciones λ puede moverse sin leer. Reconoce todos los regulares (tipo 3) pero no todos los tipo 1. La pila es LIFO, y una transición λ sola no lo hace no determinista.",
+     "en": "Indique las afirmaciones correctas respecto a los autómatas con pila:",
+     "tipo": "varias",
+     "op": [
+      [
+       "Un AP podría operar sin leer la cadena de la cinta de entrada.",
+       true
+      ],
+      [
+       "Los AP pueden reconocer todos los lenguajes de tipo 1.",
+       false
+      ],
+      [
+       "Los AP pueden reconocer todos los lenguajes de tipo 3.",
+       true
+      ],
+      [
+       "Los AP presentan memoria de tipo FIFO.",
+       false
+      ],
+      [
+       "La sola presencia de la transición lambda en la función de transición dota de la capacidad de no determinismo al AP.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Carga el axioma (#S), cambia S por bBa (en la pila #aBb, con la b arriba), lee las b desapilándolas, cambia B por bBa y después por c, y lee el resto: es el descendente para S := bBa, B := bBa | c.",
+     "en": "El siguiente árbol de configuraciones instantáneas de la cadena α = bbcaa, ¿corresponde a un analizador sintáctico descendente?",
+     "code": "(p, bbcaa, #)\n(p, bbcaa, #S)\n(q, bbcaa, #aBb)\n(q, bcaa, #aB)\n(q, bcaa, #aaBb)\n(q, caa, #aaB)\n(q, caa, #aac)\n(q, aa, #aa)\n(q, a, #a)\n(q, λ, #)\n(r, λ, #)",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "En q0 se apila cada a; la última a pasa a q1 sin apilar (a, a / a). Después, de cada par de b, la primera no toca la pila y la segunda desapila. Con n + 1 a quedan n apiladas: hacen falta 2n b.",
+     "en": "Dado el AP = ({a, b}, {a, #}, {q0, q1, q2, q3}, q0, #, {q3}, f) del grafo, indique cuál de los siguientes lenguajes reconoce:",
+     "img": "quiz/img/ssl/u5-i4-p4-125.png",
+     "tipo": "una",
+     "op": [
+      [
+       "L = {a<sup>n</sup> b<sup>2n</sup> / n ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>n+1</sup> b<sup>2n</sup> / n ≥ 1}",
+       true
+      ],
+      [
+       "L = {a<sup>n</sup> b<sup>2n-1</sup> / n ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>n</sup> b<sup>2n+1</sup> / n ≥ 1}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Desplaza (apila) b, b y c, reduce c a B, desplaza la a, reduce bBa a B, desplaza la otra a y reduce bBa a S: va de la cadena al axioma, como un ascendente.",
+     "en": "El siguiente árbol de configuraciones instantáneas de la cadena α = bbcaa, ¿corresponde a un analizador sintáctico ascendente?",
+     "code": "(p, bbcaa, #)\n(p, bcaa, #b)\n(p, caa, #bb)\n(p, aa, #bbc)\n(p, aa, #bbB)\n(p, a, #bbBa)\n(p, a, #bB)\n(p, λ, #bBa)\n(p, λ, #S)\n(q, λ, #)",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Para tener un 1 más al final, el primer 1 después de los 0 se lee sin desapilar (1, 1 / 1 de B a C) y recién después se desapila uno por cada 1. La b desapila desde el primero: reconoce 1<sup>m</sup> 0<sup>n</sup> 1<sup>m</sup>.",
+     "en": "Dado el lenguaje L = {1<sup>m</sup> 0<sup>n</sup> 1<sup>m+1</sup> / m ≥ 1, n ≥ 1}, indique cuál de los siguientes AP reconoce el lenguaje dado:",
+     "tipo": "una",
+     "op": [
+      [
+       "<img src=\"quiz/img/ssl/u5-i4-p5-137.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i4-p5-205.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i4-p5-275.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i4-p5-345.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       true
+      ],
+      [
+       "<img src=\"quiz/img/ssl/u5-i4-p5-413.jpeg\" alt=\"\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px\">",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "El ascendente desplaza cada 0 sobre cualquier tope (0, # / #0; 0, 0 / 00; 0, S / S0) y reduce cada parte derecha a su no terminal (λ, 000 / S y λ, 0SS / S). λ, S / 0SS es del descendente.",
+     "en": "Dada la GIC = ({0}, {S}, S, {S := 0SS | 000}), complete el Analizador Sintáctico Ascendente seleccionando las transiciones correctas:",
+     "img": "quiz/img/ssl/u5-i4-p6-125.png",
+     "tipo": "varias",
+     "op": [
+      [
+       "λ , S0S / S",
+       false
+      ],
+      [
+       "λ , 000 / S",
+       true
+      ],
+      [
+       "λ , S0 / 00",
+       false
+      ],
+      [
+       "0 , S / S0",
+       true
+      ],
+      [
+       "λ , 0SS / S",
+       true
+      ],
+      [
+       "0 , 0 / 00",
+       true
+      ],
+      [
+       "0 , # / #0",
+       true
+      ],
+      [
+       "λ , S / 0SS",
+       false
+      ],
+      [
+       "λ , S0 / SS",
+       false
+      ],
+      [
+       "λ , 0 / 0",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "La pila es LIFO: solo se accede al tope.",
+     "en": "Un autómata con pila incorpora al autómata finito una memoria:",
+     "tipo": "una",
+     "op": [
+      [
+       "Con acceso secuencial",
+       false
+      ],
+      [
+       "De acceso directo",
+       false
+      ],
+      [
+       "El AP no tiene memoria",
+       false
+      ],
+      [
+       "Con acceso FIFO",
+       false
+      ],
+      [
+       "Con acceso LIFO",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Σ y Γ pueden compartir símbolos (en los analizadores, los terminales están en los dos), pero no tienen por qué.",
+     "mal": "Como # está siempre en Γ y nunca en Σ, también es cierto que Γ no puede estar incluido en Σ y que los dos alfabetos son distintos; en otra versión de esta pregunta el campus dio por buenas esas ideas. Acá contó solo la a.",
+     "en": "Las relaciones que hay entre el alfabeto de entrada Σ y el alfabeto de pila Γ en un autómata con pila son (seleccione las correctas):",
+     "tipo": "varias",
+     "op": [
+      [
+       "Que Σ y Γ pueden tener elementos en común",
+       true
+      ],
+      [
+       "Que nunca Γ puede estar incluido en Σ",
+       false
+      ],
+      [
+       "Que Σ siempre es un subconjunto de Γ",
+       false
+      ],
+      [
+       "Que Σ y Γ siempre son diferentes",
+       false
+      ],
+      [
+       "Que Σ y Γ siempre son iguales",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Los palíndromos (de largo par o impar) y aⁿbⁿ son independientes del contexto: los reconoce un APND. aⁿbⁿcⁿ y β•δ con β = δ (una cadena repetida) no lo son: hacen falta un ALA o una MT.",
+     "en": "¿Cuáles de los siguientes lenguajes pueden ser reconocidos por un autómata con pila no determinista?",
+     "tipo": "varias",
+     "op": [
+      [
+       "{α / α ∈ {0, 1, •}* y α está compuesta por «β•δ», con las cadenas binarias β y δ iguales}",
+       false
+      ],
+      [
+       "Palíndromos de largo impar",
+       true
+      ],
+      [
+       "{a<sup>n</sup> b<sup>n</sup> c<sup>n</sup> / n ≥ 2}",
+       false
+      ],
+      [
+       "{a<sup>n</sup> b<sup>n</sup> / n ≥ 2}",
+       true
+      ],
+      [
+       "Palíndromos de largo par",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Es un autómata con pila no determinista, con memoria LIFO. Una máquina secuencial traduce, no reconoce.",
+     "en": "¿Qué es un ASD construido desde una gramática independiente del contexto?",
+     "tipo": "varias",
+     "op": [
+      [
+       "Un AF con memoria FIFO.",
+       false
+      ],
+      [
+       "Un AFDB con memoria LIFO.",
+       false
+      ],
+      [
+       "Un APND con memoria LIFO.",
+       true
+      ],
+      [
+       "Una máquina secuencial con memoria LIFO.",
+       false
+      ],
+      [
+       "Una máquina secuencial con memoria FIFO.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Σ (con λ) está en el dominio: Q × (Σ ∪ {λ}) × Γ. La intersección de Σ y Γ puede ser vacía o no: ningún «siempre» ni «nunca» vale. Σ no está en la imagen, que es P(Q × Γ*).",
+     "en": "Indique las afirmaciones correctas respecto a los autómatas con pila:",
+     "tipo": "varias",
+     "op": [
+      [
+       "La intersección entre el alfabeto de símbolos de entrada y el alfabeto de símbolos de pila nunca es vacía.",
+       false
+      ],
+      [
+       "El alfabeto de símbolos de entrada pertenece a la imagen de la función de transición.",
+       false
+      ],
+      [
+       "El alfabeto de símbolos de entrada es uno de los componentes que intervienen en el dominio de la función de transición.",
+       true
+      ],
+      [
+       "La intersección entre el alfabeto de símbolos de entrada y el alfabeto de símbolos de pila puede ser vacía.",
+       true
+      ],
+      [
+       "La intersección entre el alfabeto de símbolos de entrada y el alfabeto de símbolos de pila debe ser vacía.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Desplazar cada terminal sobre cualquier tope (a, x / xa y b, x / xb) y reducir cada parte derecha: λ, bS / S; λ, aSS / S; λ, aba / S.",
+     "en": "Dada la GIC = ({a, b}, {S}, S, {S := bS | aSS | aba}), complete el Analizador Sintáctico Ascendente seleccionando las transiciones correctas:",
+     "img": "quiz/img/ssl/u5-i5-p3-125.png",
+     "tipo": "varias",
+     "op": [
+      [
+       "λ , S / SSa",
+       false
+      ],
+      [
+       "λ , bS / S",
+       true
+      ],
+      [
+       "a , x / a  para toda x del alfabeto de pila",
+       false
+      ],
+      [
+       "a , x / xa  para toda x del alfabeto de pila",
+       true
+      ],
+      [
+       "λ , aSS / S",
+       true
+      ],
+      [
+       "a , λ / a",
+       false
+      ],
+      [
+       "λ , aba / S",
+       true
+      ],
+      [
+       "b , b / λ",
+       false
+      ],
+      [
+       "λ , S / aba",
+       false
+      ],
+      [
+       "b , x / xb  para toda x del alfabeto de pila",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Apila las n a. De cada par de b, una no toca la pila y la otra desapila: con 2n b se vacían las a, y la última b se lee con # en el tope (b, # / #): 2n + 1.",
+     "en": "Dado el AP = ({a, b}, {a, #}, {q0, q1, q2, q3}, q0, #, {q3}, f) del grafo, indique cuál de los siguientes lenguajes reconoce:",
+     "img": "quiz/img/ssl/u5-i5-p3-513.png",
+     "tipo": "una",
+     "op": [
+      [
+       "L = {a<sup>n</sup> b<sup>2n+1</sup> / n ≥ 1}",
+       true
+      ],
+      [
+       "L = {a<sup>n+1</sup> b<sup>2n</sup> / n ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>n</sup> b<sup>2n-1</sup> / n ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>2n+1</sup> b<sup>n</sup> / n ≥ 1}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Los 0 no se apilan (0, Z / Z y 0, 1 / 1): solo se cuentan los 1 antes y después del *.",
+     "en": "Analice el AP = ({0, 1, *}, {1, Z}, {p, q, r, E}, p, Z, {r}, f) para cadenas del tipo 010011*11001 y marque la opción correcta:",
+     "img": "quiz/img/ssl/u5-i5-p4-113.png",
+     "tipo": "una",
+     "op": [
+      [
+       "Este AP controla el balanceo de los símbolos «1» y «0».",
+       false
+      ],
+      [
+       "Este AP controla el balanceo de los símbolos «1» únicamente.",
+       true
+      ],
+      [
+       "Este AP no utiliza la pila para controlar las cadenas que acepta.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Apila las a y desapila una por cada b; acepta cuando vuelve a quedar #: a<sup>p</sup> b<sup>p</sup>.",
+     "en": "El autómata con pila del digrafo reconoce uno de los siguientes lenguajes. Indique cuál:",
+     "img": "quiz/img/ssl/u5-i5-p4-425.png",
+     "tipo": "una",
+     "op": [
+      [
+       "L = {(ab)<sup>p</sup> / p ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>n</sup> b<sup>p</sup> / p ≥ 1, n ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>p</sup> b<sup>p</sup> / p ≥ 1}",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Las a son opcionales (puede empezar con b, # / #b), pero tiene que haber al menos una b, porque se pasa a q1 con c, b / λ. Después cada c desapila una a o una b: m ≥ 0, n &gt; 0, p = m + n.",
+     "en": "Dado el AP = ({a, b, c}, {a, b, #}, {q0, q1, q2}, q0, #, {q2}, f) del grafo, indique cuál de los siguientes lenguajes reconoce:",
+     "img": "quiz/img/ssl/u5-i5-p5-113.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "L = {a<sup>m</sup> b<sup>n</sup> c<sup>p</sup> / m ≥ 0, n &gt; 0, p = m + n}",
+       true
+      ],
+      [
+       "L = {a<sup>m</sup> b<sup>n</sup> c<sup>p</sup> / m &gt; 0, n ≥ 0, p = m + n}",
+       false
+      ],
+      [
+       "L = {a<sup>m</sup> b<sup>n</sup> c<sup>p</sup> / m &gt; 0, n &gt; 0, p = m + n}",
+       false
+      ],
+      [
+       "L = {a<sup>m</sup> b<sup>n</sup> c<sup>p</sup> / m ≥ 1, n &gt; 0, p = m + n}",
+       false
+      ],
+      [
+       "L = {a<sup>m</sup> b<sup>n</sup> c<sup>p</sup> / m ≥ 0, n ≥ 0, p = m + n}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Un AP puede simular un AFND (sin usar la pila). El paso de una configuración a otra es el movimiento (la transición es la regla de f), y la terna (estado, subcadena, pila) es la configuración. El APD reconoce lenguajes infinitos, y la configuración siempre dice qué falta leer.",
+     "en": "Indique las afirmaciones correctas respecto a los autómatas con pila:",
+     "tipo": "varias",
+     "op": [
+      [
+       "La transición se define como el paso de una configuración a otra.",
+       false
+      ],
+      [
+       "En algún instante de tiempo el AP puede desconocer la subcadena a ser leída.",
+       false
+      ],
+      [
+       "El APD solo puede reconocer lenguajes finitos.",
+       false
+      ],
+      [
+       "El AP puede simular el funcionamiento de un autómata finito no determinista.",
+       true
+      ],
+      [
+       "Un movimiento es una terna compuesta por un estado, subcadena a ser leída y contenido de la pila.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Si no se lee la cadena (queda α) no hay criterio. Con λ y # se pide pila vacía; con q<sub>f</sub> ∈ A, estado de aceptación; con las dos cosas, ambos criterios.",
+     "en": "Indique, según la expresión simbólica, el nombre del criterio de aceptación de cadenas para un AP:<p><b>L = {α / (q0, α, #) ├* (q<sub>f</sub>, α, #), q<sub>f</sub> ∈ A}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Ninguno",
+       true
+      ],
+      [
+       "Aceptación por vaciado de pila y estado de aceptación",
+       false
+      ],
+      [
+       "Aceptación por vaciado de pila",
+       false
+      ],
+      [
+       "Aceptación por estado de aceptación",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Si no se lee la cadena (queda α) no hay criterio. Con λ y # se pide pila vacía; con q<sub>f</sub> ∈ A, estado de aceptación; con las dos cosas, ambos criterios.",
+     "en": "Indique, según la expresión simbólica, el nombre del criterio de aceptación de cadenas para un AP:<p><b>L = {α / (q0, α, #) ├* (q<sub>f</sub>, λ, #), q<sub>f</sub> ∈ A}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Ninguno",
+       false
+      ],
+      [
+       "Aceptación por vaciado de pila y estado de aceptación",
+       true
+      ],
+      [
+       "Aceptación por vaciado de pila",
+       false
+      ],
+      [
+       "Aceptación por estado de aceptación",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Si no se lee la cadena (queda α) no hay criterio. Con λ y # se pide pila vacía; con q<sub>f</sub> ∈ A, estado de aceptación; con las dos cosas, ambos criterios.",
+     "en": "Indique, según la expresión simbólica, el nombre del criterio de aceptación de cadenas para un AP:<p><b>L = {α / (q0, α, #) ├* (q<sub>f</sub>, λ, #)}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Ninguno",
+       false
+      ],
+      [
+       "Aceptación por vaciado de pila y estado de aceptación",
+       false
+      ],
+      [
+       "Aceptación por vaciado de pila",
+       true
+      ],
+      [
+       "Aceptación por estado de aceptación",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Si no se lee la cadena (queda α) no hay criterio. Con λ y # se pide pila vacía; con q<sub>f</sub> ∈ A, estado de aceptación; con las dos cosas, ambos criterios.",
+     "en": "Indique, según la expresión simbólica, el nombre del criterio de aceptación de cadenas para un AP:<p><b>L = {α / (q0, α, #) ├* (q<sub>f</sub>, λ, δ), q<sub>f</sub> ∈ A, δ ∈ Γ*}</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Ninguno",
+       false
+      ],
+      [
+       "Aceptación por vaciado de pila y estado de aceptación",
+       false
+      ],
+      [
+       "Aceptación por vaciado de pila",
+       false
+      ],
+      [
+       "Aceptación por estado de aceptación",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Parte del axioma y expande el no terminal de más a la izquierda: arma una derivación por izquierda. No siempre es determinista.",
+     "en": "En un analizador sintáctico descendente, construido como un AP desde una GIC, se puede decir que al funcionar:",
+     "tipo": "varias",
+     "op": [
+      [
+       "Construye una derivación por la izquierda de la cadena de entrada",
+       true
+      ],
+      [
+       "Trabaja desde el axioma de la gramática hacia la cadena a analizar",
+       true
+      ],
+      [
+       "Trabaja desde la cadena de entrada hacia el axioma de la gramática",
+       false
+      ],
+      [
+       "Construye una derivación por la derecha de la cadena de entrada",
+       false
+      ],
+      [
+       "Siempre funciona en forma determinista",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "El AP reconoce los independientes del contexto (tipo 2). Los estructurados por frases (tipo 0) son de la máquina de Turing.",
+     "tipo": "una",
+     "en": "Un autómata con pila reconoce lenguajes:",
+     "op": [
+      [
+       "Independientes del contexto (tipo 2)",
+       true
+      ],
+      [
+       "Estructurados por frases (tipo 0)",
+       false
+      ],
+      [
+       "Dependientes del contexto (tipo 1)",
+       false
+      ],
+      [
+       "Solo regulares (tipo 3)",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Tiene que consumir el 0 y dejar xy donde estaba x (con y arriba). En b la pila queda mal (xxy desde una sola x) y en d no lee el 0.",
+     "en": "Si un AP está en el estado p, lee un 0 con x en el tope de la pila, pasa al estado q y apila y sobre x, ¿qué movimientos pueden representar esta situación?",
+     "tipo": "varias",
+     "op": [
+      [
+       "(p, 0110, #yx) ├ (q, 110, #yxy)",
+       true
+      ],
+      [
+       "(p, 00110, #x) ├ (q, 0110, #xxy)",
+       false
+      ],
+      [
+       "(p, 00110, #xx) ├ (q, 0110, #xxy)",
+       true
+      ],
+      [
+       "(p, 0110, #xx) ├ (q, 0110, #xxy)",
+       false
+      ],
+      [
+       "(p, 0110, #x) ├ (q, 110, #xy)",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Después de cargar S se aplica S := cMc (#cMc). Tras leer la c y aplicar M := bNb queda (q, babc, #cbNb); al leer la b se desapila: (q, abc, #cbN).",
+     "en": "Dado el ASD = ({a, b, c}, {#, a, b, c, S, M, N}, {p, q, r}, p, {r}, #, f), indique la opción correcta para completar la porción del árbol de descripciones instantáneas:<img class=\"qz-img\" src=\"quiz/img/ssl/u5-i6-p3-268.png\" alt=\"\">",
+     "img": "quiz/img/ssl/u5-i6-p3-125.png",
+     "tipo": "una",
+     "op": [
+      [
+       "(q, cbabc, #cMc) ; (q, abc, #cbNbb)",
+       false
+      ],
+      [
+       "(q, cbabc, #cMc) ; (q, abc, #cbNb)",
+       false
+      ],
+      [
+       "(q, cbabc, #cMc) ; (q, abc, #cbN)",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "La primera b ya desapila una a (de q0 a q1 con b, a / λ); después, de cada par de b, una no toca la pila y la otra desapila. Con n a: 1 + 2(n − 1) = 2n − 1 b.",
+     "en": "Dado el AP = ({a, b}, {a, #}, {q0, q1, q2, q3}, q0, #, {q3}, f) del grafo, indique cuál de los siguientes lenguajes reconoce:",
+     "img": "quiz/img/ssl/u5-i6-p4-125.png",
+     "tipo": "una",
+     "op": [
+      [
+       "L = {a<sup>n</sup> b<sup>2n+1</sup> / n ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>n</sup> b<sup>2n-1</sup> / n ≥ 1}",
+       true
+      ],
+      [
+       "L = {a<sup>n+1</sup> b<sup>2n</sup> / n ≥ 1}",
+       false
+      ],
+      [
+       "L = {a<sup>n</sup> b<sup>2n</sup> / n ≥ 1}",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Falta N := 0N1: λ, N / 0N1.",
+     "en": "El ASD = ({0, 1}, {0, 1, M, N, Q, #}, {A, B, D}, A, #, {D}, f) del grafo está incompleto. Para que reconozca el lenguaje generado por G = ({0, 1}, {M, N, Q}, M, P) con P = {M := 0NQ | 1, N := 0N1 | Q1 | 1, Q := 1 | 0}, ¿qué rótulo agregaría al estado B?",
+     "img": "quiz/img/ssl/u5-i6-p4-428.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "λ, N / 0Q1",
+       false
+      ],
+      [
+       "λ, 0N1 / λ",
+       false
+      ],
+      [
+       "a, λ / a",
+       false
+      ],
+      [
+       "a, N / 0N1",
+       false
+      ],
+      [
+       "λ, N / 0N1",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Como p = m + n + 1, el primer 2 se lee sin desapilar (2, 1 / 1) y después cada 2 desapila uno.",
+     "en": "El AP = ({0, 1, 2}, {0, 1, #}, {q0, q1, q2}, q0, #, {q2}, f) del grafo se construyó para reconocer L = {0<sup>m</sup> 1<sup>n</sup> 2<sup>p</sup> / m ≥ 1, n ≥ 1, p = m + n + 1}. ¿Qué rótulo corresponde al arco que no tiene rótulo?",
+     "img": "quiz/img/ssl/u5-i6-p5-125.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "2, 1 / 1",
+       true
+      ],
+      [
+       "2, 1 / 12",
+       false
+      ],
+      [
+       "2, 0 / λ",
+       false
+      ],
+      [
+       "2, 1 / λ",
+       false
+      ],
+      [
+       "2, 2 / λ",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "La gramática es M := 0T1 | 2, N := 2 | 2T, T := 0 | N2 | 1. 001: M ⇒ 0T1 ⇒ 001. 0221: M ⇒ 0T1 ⇒ 0N21 ⇒ 0221. 021 necesitaría T ⇒ 2, que no existe.",
+     "en": "Dado el ASA = ({0, 1, 2}, {0, 1, 2, M, N, T, #}, {A, B}, A, #, {B}, f) del grafo, indique cuáles de las siguientes cadenas son reconocidas:",
+     "img": "quiz/img/ssl/u5-i6-p5-473.jpeg",
+     "tipo": "varias",
+     "op": [
+      [
+       "12001",
+       false
+      ],
+      [
+       "021",
+       false
+      ],
+      [
+       "0221",
+       true
+      ],
+      [
+       "001",
+       true
+      ],
+      [
+       "02221",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "No pide que z sea de aceptación, solo que la pila vuelva a #: aceptación por pila vacía.",
+     "en": "Dado el lenguaje aceptado por un AP: L = {α / (q, α, #) ├* (z, λ, #), con q estado inicial, q, z ∈ Q, α ∈ Σ*, # ∈ Γ}, el autómata acepta cadenas por:",
+     "tipo": "una",
+     "op": [
+      [
+       "Estado final y pila vacía",
+       false
+      ],
+      [
+       "Pila vacía y estado de aceptación",
+       false
+      ],
+      [
+       "Ninguna de las otras opciones es verdadera",
+       false
+      ],
+      [
+       "Pila vacía",
+       true
+      ],
+      [
+       "Estado final",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Son analizadores sintácticos: verifican la estructura. El análisis semántico (tipos, significado) se especifica con gramáticas atribuidas.",
+     "en": "Los analizadores sintácticos construidos como AP desde una GIC son utilizados en el análisis semántico de los lenguajes de programación.",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Pide las dos cosas: z ∈ A (estado de aceptación) y la pila con # (vacía).",
+     "en": "Dado el lenguaje aceptado por un AP: L = {α / (q, α, #) ├* (z, λ, #), con q estado inicial, z ∈ A, α ∈ Σ*, # ∈ Γ}, el autómata acepta cadenas por:",
+     "tipo": "una",
+     "op": [
+      [
+       "Pila vacía",
+       false
+      ],
+      [
+       "Pila vacía y estado de aceptación",
+       true
+      ],
+      [
+       "Por estado inicial",
+       false
+      ],
+      [
+       "Estado final y pila vacía",
+       false
+      ],
+      [
+       "Estado de aceptación",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "# está siempre en Γ y nunca en Σ: no pueden ser iguales y Γ no puede estar incluido en Σ. Además pueden no compartir ningún símbolo.",
+     "en": "Las relaciones que existen entre el alfabeto de entrada Σ y el alfabeto de pila Γ en un autómata con pila son (indique las correctas):",
+     "tipo": "varias",
+     "op": [
+      [
+       "Que Σ y Γ nunca pueden ser iguales",
+       true
+      ],
+      [
+       "Que Σ siempre está incluido en Γ",
+       false
+      ],
+      [
+       "Que Σ y Γ pueden no tener elementos en común",
+       true
+      ],
+      [
+       "Que nunca Γ puede estar incluido en Σ",
+       true
+      ],
+      [
+       "Que Γ siempre está incluido en Σ",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "aⁿbⁿcⁿ y la cadena repetida no son independientes del contexto: un AP no los reconoce. Palíndromos y aⁿbⁿ sí.",
+     "en": "¿Cuáles de los siguientes lenguajes NO pueden ser reconocidos por un autómata con pila no determinista?",
+     "tipo": "varias",
+     "op": [
+      [
+       "Palíndromos de largo impar",
+       false
+      ],
+      [
+       "{a<sup>n</sup> b<sup>n</sup> / n ≥ 2}",
+       false
+      ],
+      [
+       "{a<sup>n</sup> b<sup>n</sup> c<sup>n</sup> / n ≥ 2}",
+       true
+      ],
+      [
+       "Palíndromos de largo par",
+       false
+      ],
+      [
+       "{α / α ∈ {0, 1, •}* y α está compuesta por «β•δ», con las cadenas binarias β y δ iguales}",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Los 0 no se apilan y cada 1 antes del * sí: después de 01 queda (p, 11*1011, #1). Después del *, el 1 desapila y el 0 no toca la pila: (q, 011, #11).",
+     "en": "Dado el AP = ({0, 1, *}, {1, #}, {p, q, r, E}, p, #, {r}, f) del grafo, ¿cuáles son las descripciones instantáneas que completan las filas vacías (?) de la tabla operativa?<div class=\"qz-tabla\"><table class=\"t\"><tr><th>Estado</th><th>Cadena a leer</th><th>Pila</th></tr><tr><td>p</td><td>0111*1011</td><td>#</td></tr><tr><td>p</td><td>111*1011</td><td>#</td></tr><tr><td>?</td><td>?</td><td>?</td></tr><tr><td>p</td><td>1*1011</td><td>#11</td></tr><tr><td>p</td><td>*1011</td><td>#111</td></tr><tr><td>q</td><td>1011</td><td>#111</td></tr><tr><td>?</td><td>?</td><td>?</td></tr><tr><td>q</td><td>11</td><td>#11</td></tr><tr><td>q</td><td>1</td><td>#1</td></tr><tr><td>q</td><td>λ</td><td>#</td></tr><tr><td>r</td><td>λ</td><td>#</td></tr></table></div>",
+     "img": "quiz/img/ssl/u5-i7-p3-113.png",
+     "tipo": "una",
+     "op": [
+      [
+       "p · 11*1011 · #10   y   q · 001 · #1",
+       false
+      ],
+      [
+       "p · 11*1011 · #1   y   q · 011 · #11",
+       true
+      ],
+      [
+       "p · 11*1011 · #   y   q · 001 · #10",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U5 · 2024",
+     "ex": "Apila las a, la b no toca la pila y cada c y cada d desapila una a; si sobra o falta alguna, va a E. Acepta cuando vuelve a quedar Z: reconoce justo ese lenguaje.",
+     "en": "El AP = ({a, b, c, d}, {a, Z}, {p, q, r, s, t, E, z}, p, Z, {z}, f) del grafo reconoce cadenas del lenguaje L = {a<sup>n</sup> b c<sup>q</sup> d<sup>r</sup> / n = q + r, n &gt; 0, q &gt; 0, r &gt; 0}.",
+     "img": "quiz/img/ssl/u5-i7-p4-146.jpeg",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "U6 · ALA y máquina de Turing",
+   "descripcion": "Autómata linealmente acotado, máquina de Turing, qué hace cada máquina y complejidad.",
+   "preguntas": [
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "MT: tipo 0 (estructurados por frases). ALA: tipo 1 (dependientes del contexto).",
+     "en": "La clase más amplia de lenguajes que reconocen:<p><b>Las Máquinas de Turing es:</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Estructurados por frases",
+       true
+      ],
+      [
+       "Dependientes del contexto",
+       false
+      ],
+      [
+       "Independientes del contexto",
+       false
+      ],
+      [
+       "Regulares",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "MT: tipo 0 (estructurados por frases). ALA: tipo 1 (dependientes del contexto).",
+     "en": "La clase más amplia de lenguajes que reconocen:<p><b>Los Autómatas Linealmente Acotados es:</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Estructurados por frases",
+       false
+      ],
+      [
+       "Dependientes del contexto",
+       true
+      ],
+      [
+       "Independientes del contexto",
+       false
+      ],
+      [
+       "Regulares",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "(Estado actual, contenido de la cinta, posición del cabezal). No es «lo que falta leer», porque la MT puede volver y reescribir.",
+     "en": "La descripción instantánea o configuración de una máquina de Turing está compuesta por:",
+     "tipo": "una",
+     "op": [
+      [
+       "Estado actual, cadena que resta de leerse, posición del cabezal en la cinta",
+       false
+      ],
+      [
+       "Estado actual, cadena en la cinta, movimiento del cabezal",
+       false
+      ],
+      [
+       "Estado inicial, cadena en la cinta, próximo movimiento",
+       false
+      ],
+      [
+       "Estado actual, cadena en la cinta, posición del cabezal sobre la cinta",
+       true
+      ],
+      [
+       "Estado final, cadena en la cinta, movimiento del cabezal",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Si solo avanza y no cambia nada, trabaja como un autómata finito: lenguajes regulares.",
+     "en": "Si la función de transición de una máquina de Turing siempre mueve el cabezal a la derecha y graba el mismo símbolo que leyó, hasta encontrar un blanco (que no altera, y se detiene), esa MT podrá reconocer como máximo lenguajes:",
+     "tipo": "una",
+     "op": [
+      [
+       "Independientes del contexto",
+       false
+      ],
+      [
+       "Regulares",
+       true
+      ],
+      [
+       "Ambiguos",
+       false
+      ],
+      [
+       "Dependientes del contexto",
+       false
+      ],
+      [
+       "Estructurados por frases",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Al duplicar n, las celdas se duplican: espacial lineal. Los movimientos crecen con 4ⁿ: temporal exponencial.",
+     "en": "Una máquina de Turing procesa una cadena α de largo n en m movimientos, sin usar más celdas que las que ocupa α. Si al duplicar el largo de la cadena los movimientos son 3<sup>2</sup> + 4<sup>n</sup> + m y se usa el doble de celdas, se puede afirmar que:",
+     "tipo": "varias",
+     "op": [
+      [
+       "La complejidad espacial de la MT es lineal",
+       true
+      ],
+      [
+       "La complejidad temporal de la MT es exponencial",
+       true
+      ],
+      [
+       "La complejidad temporal de la MT es cuadrática",
+       false
+      ],
+      [
+       "La complejidad espacial de la MT es cuadrática",
+       false
+      ],
+      [
+       "Las complejidades temporal y espacial de la MT son lineales",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Acepta si se detiene en un estado de aceptación con el cabezal en la posición n + 1, sobre ┤ (por ejemplo, (q2, ├01010┤, 6) para una cadena de largo 5).",
+     "en": "Un autómata linealmente acotado acepta una cadena de entrada β de largo n si se detiene:",
+     "tipo": "una",
+     "op": [
+      [
+       "En un estado cualquiera, pero habiendo leído por completo la cadena de entrada.",
+       false
+      ],
+      [
+       "En un estado inicial con su cabezal en la posición n de la cinta.",
+       false
+      ],
+      [
+       "En un estado de aceptación con su cabezal en la posición n+1 de la cinta.",
+       true
+      ],
+      [
+       "En un estado de aceptación.",
+       false
+      ],
+      [
+       "En un estado de aceptación con su cabezal sobre el símbolo de inicio de cinta.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Marca un símbolo de la izquierda (C si es 0, U si es 1), cruza el * y escribe X (por 0) o Y (por 1) sobre el primer símbolo sin marcar de la derecha; vuelve, restaura la marca y sigue. Al llegar al * cambia X por 0 e Y por 1: la izquierda queda copiada sobre la derecha, y la izquierda no cambia.",
+     "en": "Analice la MT = ({0, 1, *}, {C, U, X, Y, 0, 1, *, b}, {q0, …, q7}, q0, {q7}, f, b) e indique cuál es su función:",
+     "img": "quiz/img/ssl/u6-i1-p3-113.png",
+     "tipo": "una",
+     "op": [
+      [
+       "Copia la cadena del lado derecho del asterisco encima de la cadena del lado izquierdo",
+       false
+      ],
+      [
+       "Intercambia las cadenas ubicadas a ambos lados del asterisco",
+       false
+      ],
+      [
+       "Copia la cadena del lado izquierdo del asterisco encima de la cadena de la derecha",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "En cada vuelta marca una d (Y) y una e (Z) por cada c, y vuelve restaurando la c. Cuando se acaban las c, recorre las Y y Z restaurándolas y acepta en el blanco; si sobra una d o una e va a E, y si falta alguna se detiene sin transición.",
+     "en": "La MT = ({c, d, e}, {X, Y, Z, c, d, e, ƀ}, {p, q, r, s, t, z, E}, p, {z}, ƀ, f) del grafo reconoce el lenguaje L = {c<sup>n</sup> d<sup>n</sup> e<sup>n</sup> / n &gt; 0}.",
+     "img": "quiz/img/ssl/u6-i1-p3-530.png",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Va hasta el final (n movimientos) y uno más sobre el blanco; vuelve cambiando 1 por 0 hasta un 0 o un blanco y después, si hace falta, sigue hasta el principio: en el peor caso n + 1 más. Total 2n + 2 (lineal).",
+     "en": "Dada la MT = ({0, 1}, {0, 1, b}, {q0, q1, q2, q3}, q0, {q3}, f, b) del grafo, indique cuál de las siguientes expresiones corresponde a la complejidad temporal:",
+     "img": "quiz/img/ssl/u6-i1-p4-113.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "T(n) = n + 2",
+       false
+      ],
+      [
+       "T(n) = n<sup>2</sup> + 2",
+       false
+      ],
+      [
+       "T(n) = 2n + 2",
+       true
+      ],
+      [
+       "T(n) = 2n",
+       false
+      ],
+      [
+       "T(n) = 2n<sup>2</sup>",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Por cada 0 (que marca con c) busca el primer 1 y marca dos (x, x); vuelve, restaura el 0 y sigue. Cuando se acaban los 0 recorre las x restaurándolas y acepta en el blanco.",
+     "mal": "Si sobran 1 al final (por ejemplo 0111), la máquina se detiene en t, que es de aceptación, sin llegar al blanco. Con la regla «acepta si se detiene en un estado final», eso sería aceptar de más; la cátedra la da por buena igual.",
+     "en": "La MT = ({0, 1}, {0, 1, c, x, ƀ}, {p, q, r, s, t, E}, p, {t}, f, ƀ) del grafo reconoce el lenguaje L = {0<sup>n</sup> 1<sup>2n</sup> / n ≥ 1}. (En el grafo ƀ es □, y S, L y R son P, I y D.)",
+     "img": "quiz/img/ssl/u6-i1-p4-504.jpeg",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "La tabla lleva una columna por cada símbolo de Γ, también P e I aunque queden vacías. La a no tiene esas columnas y la b agrega transiciones que no están en el grafo. (La máquina escribe I o P al final según la cantidad de ceros sea impar o par.)",
+     "en": "Dada la MT = ({0, 1}, {0, 1, P, I, b}, {q0, q1, q2, q3}, q0, {q3}, f, b) del grafo, indique cuál es su función de transición:",
+     "img": "quiz/img/ssl/u6-i1-p5-125.png",
+     "tipo": "una",
+     "op": [
+      [
+       "<div class=\"qz-tabla\"><table class=\"t\"><tr><th>f</th><th>0</th><th>1</th><th>ƀ</th></tr><tr><td>→q0</td><td>q1,0,R</td><td>q0,1,R</td><td>q3,ƀ,S</td></tr><tr><td>q1</td><td>q2,0,R</td><td>q1,1,R</td><td>q3,I,S</td></tr><tr><td>q2</td><td>q1,0,R</td><td>q2,1,R</td><td>q3,P,S</td></tr><tr><td>*q3</td><td></td><td></td><td></td></tr></table></div>",
+       false
+      ],
+      [
+       "<div class=\"qz-tabla\"><table class=\"t\"><tr><th>f</th><th>0</th><th>1</th><th>ƀ</th><th>I</th><th>P</th></tr><tr><td>→q0</td><td>q1,0,R</td><td>q0,1,R</td><td>q3,ƀ,S</td><td></td><td></td></tr><tr><td>q1</td><td>q2,0,R</td><td>q1,1,R</td><td>q3,I,S</td><td>I,I,S</td><td>P,P,S</td></tr><tr><td>q2</td><td>q1,0,R</td><td>q2,1,R</td><td>q3,P,S</td><td></td><td></td></tr><tr><td>*q3</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>",
+       false
+      ],
+      [
+       "<div class=\"qz-tabla\"><table class=\"t\"><tr><th>f</th><th>0</th><th>1</th><th>ƀ</th><th>I</th><th>P</th></tr><tr><td>→q0</td><td>q1,0,R</td><td>q0,1,R</td><td>q3,ƀ,S</td><td></td><td></td></tr><tr><td>q1</td><td>q2,0,R</td><td>q1,1,R</td><td>q3,I,S</td><td></td><td></td></tr><tr><td>q2</td><td>q1,0,R</td><td>q2,1,R</td><td>q3,P,S</td><td></td><td></td></tr><tr><td>*q3</td><td></td><td></td><td></td><td></td><td></td></tr></table></div>",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "La MT acepta si se detiene en un estado de aceptación, esté donde esté el cabezal: sobre un blanco o en la posición 1 son casos de eso. Haber leído toda la cadena no alcanza si el estado no es de aceptación.",
+     "en": "Una máquina de Turing acepta una cadena de entrada β de largo n si se detiene en alguna de las siguientes condiciones:",
+     "tipo": "varias",
+     "op": [
+      [
+       "En un estado cualquiera, pero habiendo leído por completo la cadena de entrada.",
+       false
+      ],
+      [
+       "En un estado de aceptación con su cabezal sobre un símbolo blanco.",
+       true
+      ],
+      [
+       "En un estado de aceptación con su cabezal en la posición 1 de la cinta.",
+       true
+      ],
+      [
+       "En un estado de aceptación.",
+       true
+      ],
+      [
+       "En un estado inicial con su cabezal en el último símbolo «blanco» de la cinta.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Se sabe que P ⊆ NP, pero que sean iguales no está demostrado: es un problema abierto.",
+     "en": "En el contexto de clases de problemas según su complejidad: P = NP.",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Tiene varias cintas o varios cabezales (y reconoce lo mismo que la MT). Interpretar otra MT es la MT universal.",
+     "en": "Una máquina de Turing generalizada (MTG) se caracteriza, entre otras cosas, por:",
+     "tipo": "una",
+     "op": [
+      [
+       "Ser no determinista",
+       false
+      ],
+      [
+       "Interpretar otra MT descripta en su cinta y funcionar como ella lo haría",
+       false
+      ],
+      [
+       "Disponer de varias cintas o varios cabezales",
+       true
+      ],
+      [
+       "Ser la combinación de varias MT",
+       false
+      ],
+      [
+       "Mover su cabezal sólo hacia la derecha durante su funcionamiento",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Es de entrada y salida, se puede reescribir y se extiende todo lo que haga falta.",
+     "en": "En una máquina de Turing la cinta es:",
+     "tipo": "una",
+     "op": [
+      [
+       "Sólo un medio de salida de largo infinito",
+       false
+      ],
+      [
+       "Sólo un medio de entrada de longitud infinita",
+       false
+      ],
+      [
+       "Un medio de entrada/salida que puede cambiar de contenido y de extensión",
+       true
+      ],
+      [
+       "Un medio de entrada/salida que tiene un largo inalterado",
+       false
+      ],
+      [
+       "Solo un medio de entrada que permanece inalterado",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "K<sub>t</sub> = (q, ├α┤, k): el estado, el contenido de la cinta (que se puede reescribir) y la posición del cabezal.",
+     "tipo": "una",
+     "en": "¿Qué componentes tiene la descripción instantánea K<sub>t</sub> de un ALA?",
+     "op": [
+      [
+       "Estado actual, contenido de la cinta y posición del cabezal",
+       true
+      ],
+      [
+       "Estado actual, cadena a ser leída y número constante",
+       false
+      ],
+      [
+       "Estado actual, cadena a ser leída y contenido de la pila",
+       false
+      ],
+      [
+       "Estado inicial, contenido de la cinta y próximo movimiento",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Termina en q2 (aceptación) con el cabezal sobre ┤, en la posición n + 1 = 6, y la cinta con sus cotas.",
+     "en": "Dado el ALA = ({0, 1}, {├, ┤, 0, 1}, {q0, q1, q2}, q0, {q2}, f), la configuración final para la cadena α = 01010 es:",
+     "img": "quiz/img/ssl/u6-i2-p2-475.png",
+     "tipo": "una",
+     "op": [
+      [
+       "(q<sub>0</sub>, ├01010┤, 0)",
+       false
+      ],
+      [
+       "(q<sub>2</sub>, 01010, 5)",
+       false
+      ],
+      [
+       "(q<sub>2</sub>, ├01010┤, 6)",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Cuando encuentra un 1 seguido de un 0, los intercambia (escribe 1 sobre el 0, vuelve y escribe 0 sobre el 1): los 0 van quedando adelante. Ordena de menor a mayor (0…01…1).",
+     "en": "Dado el ALA = ({0, 1}, {0, 1, ├, ┤}, {p, q, r, u}, p, {u}, f), ¿su tarea es ordenar de mayor a menor los símbolos de una cadena binaria?",
+     "img": "quiz/img/ssl/u6-i2-p3-129.jpeg",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Va al final y desde ahí cambia los 1 por 0 hasta encontrar un 0 (que pasa a 1) o un blanco (donde escribe 1): es sumar 1 en binario.",
+     "en": "Dada la MT = ({0, 1}, {0, 1, b}, {q0, q1, q2, q3}, q0, {q3}, f, b) del grafo, y considerando que las cadenas son números binarios positivos, ¿qué tarea efectúa?",
+     "img": "quiz/img/ssl/u6-i2-p3-400.jpeg",
+     "tipo": "una",
+     "op": [
+      [
+       "Si la cadena termina en 0, escribe 1 en el primer blanco a la derecha.",
+       false
+      ],
+      [
+       "Niega el último bit de la cadena binaria.",
+       false
+      ],
+      [
+       "Suma 1 al número binario dado.",
+       true
+      ],
+      [
+       "Niega todos los bits de la cadena.",
+       false
+      ],
+      [
+       "Resta 1 al número binario dado.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Marca cada símbolo (X o Y), cruza el blanco y lo que ya copió, escribe el mismo símbolo al final, vuelve y lo restaura. Cuando llega al blanco del medio termina: queda α ƀ α.",
+     "en": "La MT = ({0, 1}, {X, Y, 0, 1, ƀ}, {p, q, r, s, t, u, v}, p, {v}, f, ƀ) del digrafo tiene por tarea reproducir una cadena de ceros y unos al final de la misma, luego de un blanco.",
+     "img": "quiz/img/ssl/u6-i2-p4-141.png",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U6 · 2024",
+     "ex": "Primera parte: q1 y q2 recuerdan el primer símbolo, y q3 o q4 solo siguen si el último es igual. Segunda parte: lee el penúltimo; si es 0, vuelve al principio y escribe 1 en el segundo símbolo (q8 escribe 1 con 0 o con 1); si es 1, el segundo queda como estaba (q12 escribe lo mismo que lee).",
+     "en": "Dado el ALA = ({0, 1}, {0, 1, ├, ┤}, {q0, …, q12}, q0, {q9}, f), seleccione las opciones correctas sobre su funcionamiento:",
+     "img": "quiz/img/ssl/u6-i2-p4-437.jpeg",
+     "tipo": "varias",
+     "op": [
+      [
+       "Si el penúltimo símbolo es cero, el segundo símbolo será cero (segunda parte).",
+       false
+      ],
+      [
+       "Si el penúltimo símbolo es igual al segundo símbolo se procesa la cadena (segunda parte).",
+       false
+      ],
+      [
+       "Si el primer símbolo es igual al último símbolo se procesa la cadena (primera parte).",
+       true
+      ],
+      [
+       "Si el penúltimo símbolo es uno, el segundo símbolo será cero (segunda parte).",
+       false
+      ],
+      [
+       "Si el penúltimo símbolo es cero, el segundo símbolo será uno (segunda parte).",
+       true
+      ],
+      [
+       "Si el penúltimo símbolo es cero, el segundo símbolo será negado (segunda parte).",
+       false
+      ],
+      [
+       "Si el penúltimo símbolo es uno, el segundo símbolo será el negado del que tenga la cadena (segunda parte).",
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "titulo": "U7 · Semántica",
+   "descripcion": "Especificación natural y formal, gramáticas atribuidas y atributos sintetizados, heredados, estáticos y dinámicos.",
+   "preguntas": [
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Según cuándo se calculan son estáticos (antes de ejecutar, al compilar) o dinámicos (durante la ejecución); su naturaleza depende de la información, la fase y el momento del cálculo.",
+     "en": "En una gramática atribuida, el valor de los atributos debe ser calculado (marque una o más):",
+     "tipo": "varias",
+     "op": [
+      [
+       "Se crean durante la ejecución del programa en el momento que serán usados.",
+       false
+      ],
+      [
+       "Si son calculados previamente a la ejecución del programa se los llama variables.",
+       false
+      ],
+      [
+       "Si son calculados previamente a la ejecución del programa se los llama estáticos.",
+       true
+      ],
+      [
+       "Si son calculados durante la ejecución del programa se los llama dinámicos.",
+       true
+      ],
+      [
+       "Su naturaleza varía según la información que contienen, la fase de procesamiento y el momento en el que son calculados.",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "A son los atributos, R las reglas semánticas (cómo se calculan) y C las condiciones.",
+     "en": "En la definición de una gramática con atributos, GA = (Σ<sub>T</sub>, Σ<sub>N</sub>, S, P, A, R, C), ¿qué significa R?",
+     "tipo": "una",
+     "op": [
+      [
+       "Conjunto de condiciones asociado a cada una de las reglas de producción",
+       false
+      ],
+      [
+       "El conjunto de reglas semánticas",
+       true
+      ],
+      [
+       "El conjunto de posibles atributos de la gramática",
+       false
+      ],
+      [
+       "El conjunto de reglas de producción",
+       false
+      ],
+      [
+       "El alfabeto de símbolos terminales",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Es la especificación con gramáticas atribuidas: a cada símbolo se le agregan atributos y a cada regla, las reglas semánticas para calcularlos.",
+     "mal": "La revisión no muestra la lista del campus; puede figurar como «Gramáticas con atributos».",
+     "tipo": "una",
+     "en": "Ampliar la gramática de la sintaxis con propiedades de los símbolos y los procedimientos para calcularlas es especificar la semántica con…",
+     "op": [
+      [
+       "Gramáticas atribuidas (con atributos)",
+       true
+      ],
+      [
+       "Lenguaje natural",
+       false
+      ],
+      [
+       "Semántica axiomática",
+       false
+      ],
+      [
+       "Semántica operacional",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Es no circular si ningún atributo depende de sí mismo, directa o indirectamente: así se pueden evaluar todos.",
+     "tipo": "escribir",
+     "en": "En una gramática atribuida, cuando se pueden evaluar todos los atributos de todas sus sentencias, se dice que es…",
+     "resp": [
+      "no circular",
+      "nocircular"
+     ],
+     "ph": "Dos palabras"
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "La formal usa una formulación matemática rigurosa del significado o comportamiento, sin lenguaje coloquial.",
+     "en": "De las formas básicas de describir los contenidos semánticos de los lenguajes de programación, la especificación formal:",
+     "tipo": "una",
+     "op": [
+      [
+       "Se realiza sobre la base de una formulación matemática rigurosa del significado esperado de programas y complementada por lenguaje coloquial.",
+       false
+      ],
+      [
+       "Se basa en utilizar lenguaje natural para definir las características semánticas que no sean deducibles de la gramática.",
+       false
+      ],
+      [
+       "Se realiza sobre la base de una formulación matemática rigurosa del significado o comportamiento esperado de programas.",
+       true
+      ],
+      [
+       "Se basa en utilizar lenguaje natural para reforzar las características semánticas deducibles de la gramática.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "C son las condiciones asociadas a las producciones (lo que tiene que cumplirse, por ejemplo que los tipos coincidan).",
+     "en": "En la definición de una gramática con atributos, GA = (Σ<sub>T</sub>, Σ<sub>N</sub>, S, P, A, R, C), ¿qué significa la C?",
+     "tipo": "una",
+     "op": [
+      [
+       "El conjunto de atributos posibles de la gramática",
+       false
+      ],
+      [
+       "Conjunto de condiciones asociado a cada una de las reglas de producción",
+       true
+      ],
+      [
+       "El conjunto de reglas de producción",
+       false
+      ],
+      [
+       "El alfabeto de símbolos terminales",
+       false
+      ],
+      [
+       "El conjunto de reglas semánticas",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Está escrita en lenguaje natural, sin formalismo: es natural. La operacional describe la ejecución en una máquina abstracta.",
+     "tipo": "una",
+     "en": "«En Python, una asignación es una instrucción X = Y, donde X puede ser una variable o una lista de variables…». ¿Qué tipo de especificación semántica es?",
+     "op": [
+      [
+       "Natural",
+       true
+      ],
+      [
+       "Operacional",
+       false
+      ],
+      [
+       "Denotacional",
+       false
+      ],
+      [
+       "Axiomática",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "La semántica da significado a las sentencias que ya son sintácticamente correctas.",
+     "tipo": "escribir",
+     "en": "Se entiende por semántica de un lenguaje al conjunto de reglas que proveen de sentido a una sentencia…",
+     "resp": [
+      "sintácticamente correcta",
+      "sintacticamente correcta"
+     ],
+     "ph": "Dos palabras"
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Los atributos son de los símbolos: tipo y valor de terminales y no terminales, y el axioma es un no terminal más. Las producciones no tienen atributos.",
+     "en": "En una gramática con atributos, ejemplos de atributos son (marque una o más):",
+     "tipo": "varias",
+     "op": [
+      [
+       "El tipo de los símbolos terminales",
+       true
+      ],
+      [
+       "El valor de los símbolos no terminales",
+       true
+      ],
+      [
+       "El valor de las producciones",
+       false
+      ],
+      [
+       "El tipo de las producciones",
+       false
+      ],
+      [
+       "El tipo del axioma",
+       true
+      ],
+      [
+       "El tipo de los símbolos no terminales",
+       true
+      ],
+      [
+       "El valor de los símbolos terminales",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "La operacional se basa en modelos (una máquina abstracta que ejecuta el programa); la axiomática, en la lógica, y la denotacional, en funciones matemáticas.",
+     "en": "Marque la o las semánticas formales de la categoría de metalenguajes basadas en modelos:",
+     "tipo": "varias",
+     "op": [
+      [
+       "De acciones",
+       false
+      ],
+      [
+       "Operacional",
+       true
+      ],
+      [
+       "Axiomática",
+       false
+      ],
+      [
+       "Notacional",
+       false
+      ],
+      [
+       "Ninguna de las demás opciones es correcta",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Los heredados van de arriba hacia abajo: un símbolo de la derecha de la producción toma su valor del de la izquierda (o de sus hermanos).",
+     "tipo": "una",
+     "en": "Los atributos de un símbolo del lado derecho de una producción que se calculan a partir de los del lado izquierdo (o de sus hermanos) son…",
+     "op": [
+      [
+       "Heredados",
+       true
+      ],
+      [
+       "Sintetizados",
+       false
+      ],
+      [
+       "Dinámicos",
+       false
+      ],
+      [
+       "Generalizados",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "En la denotacional el significado se da con funciones matemáticas (denotaciones). Las sentencias lógicas son de la axiomática.",
+     "en": "En la semántica denotacional, el significado de una cadena se describe mediante sentencias lógicas que tienen un efecto en la ejecución de un programa.",
+     "tipo": "vf",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Es la especificación natural.",
+     "tipo": "una",
+     "en": "Explicar con el lenguaje cotidiano cómo funciona cada instrucción es una especificación semántica…",
+     "op": [
+      [
+       "Natural",
+       true
+      ],
+      [
+       "Axiomática",
+       false
+      ],
+      [
+       "Operacional",
+       false
+      ],
+      [
+       "Denotacional",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "El ascendente va de las hojas a la raíz, como los sintetizados; el descendente, de la raíz a las hojas, como los heredados.",
+     "en": "Al especificar la semántica con una gramática atribuida, según cómo se clasifique el atributo conviene un enfoque de análisis sintáctico u otro. Relacione:<p><b>Análisis sintáctico ascendente (ASA)</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Atributo sintetizado",
+       true
+      ],
+      [
+       "Atributo heredado",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "El ascendente va de las hojas a la raíz, como los sintetizados; el descendente, de la raíz a las hojas, como los heredados.",
+     "en": "Al especificar la semántica con una gramática atribuida, según cómo se clasifique el atributo conviene un enfoque de análisis sintáctico u otro. Relacione:<p><b>Análisis sintáctico descendente (ASD)</b></p>",
+     "tipo": "una",
+     "op": [
+      [
+       "Atributo sintetizado",
+       false
+      ],
+      [
+       "Atributo heredado",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Según el momento: estático (al compilar) o dinámico (al ejecutar). Sintetizado y heredado es según de dónde toma su valor.",
+     "en": "En gramáticas atribuidas, según el momento en el que se determina el valor de un atributo, éste puede clasificarse como:",
+     "tipo": "varias",
+     "op": [
+      [
+       "Semántico",
+       false
+      ],
+      [
+       "Estático",
+       true
+      ],
+      [
+       "Sintetizado",
+       false
+      ],
+      [
+       "Heredado",
+       false
+      ],
+      [
+       "Dinámico",
+       true
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "La natural usa lenguaje natural para definir lo que no se deduce de la gramática. La formulación matemática rigurosa es la formal.",
+     "en": "De las formas básicas de describir los contenidos semánticos de los lenguajes de programación, la especificación natural:",
+     "tipo": "una",
+     "op": [
+      [
+       "Se basa en utilizar lenguaje natural para definir las características semánticas que no sean deducibles de la gramática.",
+       true
+      ],
+      [
+       "Se realiza sobre la base de una formulación matemática rigurosa del significado esperado de programas y complementada por lenguaje coloquial.",
+       false
+      ],
+      [
+       "Se realiza sobre la base de una formulación matemática rigurosa del significado o comportamiento esperado de programas.",
+       false
+      ],
+      [
+       "Se basa en utilizar lenguaje natural para reforzar las características semánticas deducibles de la gramática.",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Los sintetizados van de abajo hacia arriba: el símbolo de la izquierda toma su valor de los de la derecha.",
+     "tipo": "una",
+     "en": "Los atributos del lado izquierdo (antecedente) de una producción que se calculan a partir de los del lado derecho (consecuente) son…",
+     "op": [
+      [
+       "Sintetizados",
+       true
+      ],
+      [
+       "Heredados",
+       false
+      ],
+      [
+       "Generalizados",
+       false
+      ],
+      [
+       "Estáticos",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Es la semántica axiomática: pre y poscondiciones y reglas de inferencia.",
+     "tipo": "una",
+     "en": "Establecer principios fundamentales del lenguaje y deducir con la lógica el significado de sus construcciones es la semántica…",
+     "op": [
+      [
+       "Axiomática",
+       true
+      ],
+      [
+       "Denotacional",
+       false
+      ],
+      [
+       "Operacional",
+       false
+      ],
+      [
+       "Natural",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "El valor de una expresión con variables recién se sabe al ejecutar (dinámico); el nombre de un identificador lo da el léxico; el tipo se hereda (descendente) y lo que se calcula de abajo hacia arriba es sintetizado (ascendente).",
+     "mal": "La revisión no muestra todas las opciones del campus: la última fila puede tener otro texto.",
+     "tipo": "una",
+     "en": "¿Qué atributo solo puede determinarse durante la ejecución del programa?",
+     "op": [
+      [
+       "El valor de una expresión aritmética que involucra variables",
+       true
+      ],
+      [
+       "El nombre de un identificador o variable",
+       false
+      ],
+      [
+       "El tipo de dato",
+       false
+      ],
+      [
+       "El nombre del atributo asignado a un símbolo",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "El valor de una expresión con variables recién se sabe al ejecutar (dinámico); el nombre de un identificador lo da el léxico; el tipo se hereda (descendente) y lo que se calcula de abajo hacia arriba es sintetizado (ascendente).",
+     "mal": "La revisión no muestra todas las opciones del campus: la última fila puede tener otro texto.",
+     "tipo": "una",
+     "en": "¿Qué atributo puede determinarse durante la compilación, ya en el análisis léxico?",
+     "op": [
+      [
+       "El nombre de un identificador o variable",
+       true
+      ],
+      [
+       "El valor de una expresión aritmética que involucra variables",
+       false
+      ],
+      [
+       "El tipo de dato de una expresión",
+       false
+      ],
+      [
+       "El resultado de una función",
+       false
+      ]
+     ]
+    },
+    {
+     "fuente": "Cuestionario U7 · 2024",
+     "ex": "Son propiedades de los símbolos de la gramática (terminales y no terminales, incluido el axioma), no de las producciones ni del lenguaje.",
+     "en": "En una gramática con atributos, los atributos son (marque una o más):",
+     "tipo": "varias",
+     "op": [
+      [
+       "Características de los símbolos no terminales",
+       true
+      ],
+      [
+       "Propiedades de las producciones",
+       false
+      ],
+      [
+       "Propiedades del lenguaje que genera la gramática",
+       false
+      ],
+      [
+       "Características del axioma",
+       true
+      ],
+      [
+       "Propiedades de los símbolos terminales",
+       true
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "glosario": [
+  {
+   "t": "AF y AFD",
+   "sig": "Autómata Finito (Determinista)",
+   "que": "Lee la cadena de izquierda a derecha y cambia de estado; en el determinista, para cada estado y símbolo hay un solo estado siguiente: f : Q × Σ → Q. Reconoce lenguajes regulares.",
+   "re": "\\bAFD?\\b|autómatas? finitos?"
+  },
+  {
+   "t": "AFND",
+   "sig": "Autómata Finito No Determinista",
+   "que": "Para un estado y un símbolo puede haber varios estados siguientes: f : Q × Σ → P(Q). El AFND-λ además se mueve sin leer.",
+   "re": "AFND|no determinista|no determinismo"
+  },
+  {
+   "t": "AFDB",
+   "sig": "Autómata Finito Determinista Bidireccional",
+   "que": "Mueve el cabezal a izquierda o derecha (I, D, N) sobre una cinta acotada por ├ y ┤, sin escribir. Reconoce lo mismo que el AFD.",
+   "re": "AFDB|AFB\\b|bidireccional"
+  },
+  {
+   "t": "Autómata con pila",
+   "sig": "AP",
+   "que": "Autómata finito con una pila (memoria LIFO) con # en el fondo. Reconoce los lenguajes independientes del contexto (tipo 2).",
+   "re": "\\bAPN?D?\\b|autómatas? con pila|\\bpila\\b",
+   "i": true
+  },
+  {
+   "t": "ALA",
+   "sig": "Autómata Linealmente Acotado",
+   "que": "Lee y escribe sobre su cinta, acotada por ├ y ┤, y mueve el cabezal a los dos lados. Reconoce los dependientes del contexto (tipo 1).",
+   "re": "\\bALA\\b|linealmente acotado",
+   "i": true
+  },
+  {
+   "t": "Máquina de Turing",
+   "sig": "MT",
+   "que": "Cinta ilimitada en la que lee, escribe y se mueve a los dos lados. Reconoce los estructurados por frases (tipo 0).",
+   "re": "\\bMTG?\\b|máquinas? de Turing",
+   "i": true
+  },
+  {
+   "t": "ASD y ASA",
+   "sig": "Analizador Sintáctico Descendente / Ascendente",
+   "que": "AP construidos desde una GIC. El descendente parte del axioma y expande (derivación por izquierda); el ascendente desplaza y reduce hasta llegar al axioma (derivación por derecha, al revés).",
+   "re": "\\bAS[DA]\\b|analizador(es)? sintáctico|\\bLL\\b|\\bLR\\b",
+   "i": true
+  },
+  {
+   "t": "GIC",
+   "sig": "Gramática Independiente del Contexto",
+   "que": "Cada regla tiene un solo no terminal a la izquierda (tipo 2 de Chomsky).",
+   "re": "\\bGIC\\b|independientes? del contexto|contexto libre",
+   "i": true
+  },
+  {
+   "t": "Jerarquía de Chomsky",
+   "que": "Tipo 3 regulares ⊂ tipo 2 independientes del contexto ⊂ tipo 1 dependientes del contexto ⊂ tipo 0 estructurados por frases. Cada tipo tiene su máquina: AF, AP, ALA y MT.",
+   "re": "Chomsky|\\bTipo [0-3]|estructurad[oa]s? por frases?|dependientes? del contexto|irrestrict|sin restricciones",
+   "i": true
+  },
+  {
+   "t": "Gramática formal",
+   "que": "G = (Σ_T, Σ_N, S, P): terminales, no terminales, axioma S y producciones. Genera las palabras de terminales que se derivan del axioma.",
+   "re": "gramáticas?|\\bG = \\(|producci[oó]n",
+   "i": true
+  },
+  {
+   "t": "Axioma",
+   "que": "El no terminal desde el que empiezan todas las derivaciones (S en general).",
+   "re": "axioma",
+   "i": true
+  },
+  {
+   "t": "Derivación",
+   "que": "Aplicar una producción a una cadena (derivación directa, ⇒) o varias seguidas (⇒*). La reducción es lo inverso.",
+   "re": "deriva|reducci|⇒",
+   "i": true
+  },
+  {
+   "t": "Palabra vacía",
+   "sig": "λ",
+   "que": "La cadena de largo 0. Es el neutro de la concatenación y no es un símbolo de ningún alfabeto.",
+   "re": "λ|palabra vacía|cadena vacía",
+   "i": true
+  },
+  {
+   "t": "Alfabeto",
+   "sig": "Σ",
+   "que": "Conjunto finito y no vacío de símbolos.",
+   "re": "alfabetos?|Σ",
+   "i": true
+  },
+  {
+   "t": "Lenguaje",
+   "que": "Un conjunto de palabras sobre un alfabeto (L ⊆ Σ*). Puede ser finito o infinito.",
+   "re": "lenguajes?\\b|\\bL = |\\bL\\(",
+   "i": true
+  },
+  {
+   "t": "Prefijo, sufijo y subpalabra",
+   "que": "Si ω = αχβ: α es prefijo, β sufijo y χ subpalabra. Propios son los que no son la palabra entera ni la vacía.",
+   "re": "prefijo|sufijo|subpalabra|metapalabra|subcadena",
+   "i": true
+  },
+  {
+   "t": "Recursividad por izquierda",
+   "que": "Una regla A := Aα. Se elimina con A := β | βX y X := α | αX (hace falta para Greibach y para el análisis descendente).",
+   "re": "recursi",
+   "i": true
+  },
+  {
+   "t": "Ambigüedad",
+   "que": "Una cadena es ambigua si tiene más de un árbol de derivación; un lenguaje es inherentemente ambiguo si todas sus gramáticas son ambiguas.",
+   "re": "ambigu",
+   "i": true
+  },
+  {
+   "t": "Configuración",
+   "sig": "Descripción instantánea",
+   "que": "La situación de una máquina en un instante: en el AF (estado, lo que falta leer); en el AP se suma la pila; en ALA y MT, (estado, cinta, posición del cabezal).",
+   "re": "configuraci|descripci[oó]n(es)? instant|\\bK_|K<sub>",
+   "i": true
+  },
+  {
+   "t": "Movimiento",
+   "sig": "├",
+   "que": "Pasar de una configuración a la siguiente en un paso (├); ├* son varios movimientos seguidos.",
+   "re": "movimiento|├",
+   "i": true
+  },
+  {
+   "t": "Estado de aceptación",
+   "que": "Estado final: si la máquina termina ahí (habiendo leído la cadena), la acepta. En las tablas se marca con *.",
+   "re": "aceptaci[oó]n|acepta\\b|aceptad|final",
+   "i": true
+  },
+  {
+   "t": "Mealy y Moore",
+   "que": "Máquinas secuenciales (traductoras): emiten una salida en vez de aceptar. En Mealy la salida depende del estado y la entrada; en Moore, solo del estado.",
+   "re": "Mealy|Moore|máquinas? secuencial",
+   "i": true
+  },
+  {
+   "t": "Función de transición",
+   "sig": "f",
+   "que": "Dice a qué estado (y en el AP qué se apila, o en la MT qué se escribe y adónde se mueve) pasa la máquina según el estado y lo que lee.",
+   "re": "funci[oó]n de transici|transici[oó]n|\\bf\\(|\\bf :|rótulo",
+   "i": true
+  },
+  {
+   "t": "Tabla operativa",
+   "que": "La tabla de configuraciones de un AP para una cadena: estado, lo que falta leer y la pila, fila por fila.",
+   "re": "tabla operativa|tabla",
+   "i": true
+  },
+  {
+   "t": "LIFO",
+   "sig": "Last In, First Out",
+   "que": "La memoria de la pila: sale primero lo último que entró. FIFO (la de una cola) es al revés.",
+   "re": "LIFO|FIFO",
+   "i": true
+  },
+  {
+   "t": "T y T*",
+   "que": "En el AFND-λ: T es la relación de transición λ y T* su cierre (los estados a los que se llega con cualquier cantidad de transiciones λ).",
+   "re": "\\bT\\*|\\bT:|transici[oó]n lambda",
+   "i": true
+  },
+  {
+   "t": "Compilador e intérprete",
+   "que": "El compilador traduce todo el programa fuente y genera un programa objeto; el intérprete ejecuta sentencia por sentencia sin generarlo.",
+   "re": "compila|intérprete|decompilador|ensamblador",
+   "i": true
+  },
+  {
+   "t": "Fases del análisis",
+   "que": "Léxico (tokens, con un AF), sintáctico (estructura, con un AP) y semántico (significado, tipos). Los acompañan la tabla de símbolos y el gestor de errores.",
+   "re": "análisis|léxic|sintáctic|semántic|tabla de símbolos",
+   "i": true
+  },
+  {
+   "t": "Máquina abstracta",
+   "que": "Modelo matemático de una máquina que lee símbolos, cambia de estado con su función de transición y, en algunos casos, escribe. El tiempo es discreto.",
+   "re": "máquinas? abstractas?|máquinas? reconocedora|esquema|cinta|cabezal",
+   "i": true
+  },
+  {
+   "t": "Gramática atribuida",
+   "sig": "GA",
+   "que": "Gramática a la que se le suman atributos (A), reglas semánticas para calcularlos (R) y condiciones (C): GA = (Σ_T, Σ_N, S, P, A, R, C).",
+   "re": "atribu|\\bGA\\b",
+   "i": true
+  },
+  {
+   "t": "Sintetizado y heredado",
+   "que": "Sintetizado: el atributo del lado izquierdo se calcula con los del derecho (de abajo hacia arriba, como un ASA). Heredado: al revés (como un ASD).",
+   "re": "sintetizad|heredad|antecedente|consecuente",
+   "i": true
+  },
+  {
+   "t": "Estático y dinámico",
+   "que": "Según cuándo se calcula el atributo: al compilar (estático) o al ejecutar (dinámico).",
+   "re": "estátic|dinámic|ejecuci",
+   "i": true
+  },
+  {
+   "t": "Especificación semántica",
+   "que": "Natural (en lenguaje común) o formal: operacional (una máquina que ejecuta), denotacional (funciones matemáticas) o axiomática (lógica).",
+   "re": "natural|operacional|denotacional|axiomátic|especificaci|semántica",
+   "i": true
+  },
+  {
+   "t": "Complejidad",
+   "que": "Cuánto crecen los movimientos (temporal) o las celdas (espacial) de una MT cuando crece el largo n de la entrada: lineal, cuadrática, exponencial…",
+   "re": "complejidad|T\\(n\\)|\\bP = NP",
+   "i": true
+  },
+  {
+   "t": "Preanálisis",
+   "sig": "lookahead",
+   "que": "Mirar el próximo símbolo de la entrada antes de elegir la regla, para que un analizador no determinista funcione de forma determinista (analizadores LL(k)).",
+   "re": "preanálisis|determinista",
+   "i": true
+  }
+ ]
+}

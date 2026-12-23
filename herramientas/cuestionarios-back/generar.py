@@ -7,7 +7,12 @@
 #   --fuente: carpeta con open-sans-latin-{400,600,700}-normal.woff2 (de @fontsource/open-sans). Sin eso usa DejaVu Sans.
 #   --datos: los cuestionarios de otra materia (por ejemplo herramientas/cuestionarios-dao/preguntas.json). Arriba del JSON
 #            van "materia", "destino" (la carpeta de los PDF, desde la raíz) y, si se quiere, "codigoEnLinea": true
-#            para que lo que está entre `acentos graves` salga como código.
+#            para que lo que está entre `acentos graves` salga como código. Con "html": true los textos ya vienen
+#            en HTML (exponentes, tablas, <img src="quiz/...">) y no se escapan (así salen los de SSL, que arma
+#            herramientas/quiz/ssl.py). Cada cuestionario puede traer "intentos": [{n, fecha, nota}] y cada pregunta
+#            su "intento": primero va el intento 1 entero y después, de cada intento, solo las preguntas nuevas.
+#            Una pregunta puede tener "img" (y "img2"), y en vez de opciones, "filas": [{t, r, ok}] para las de
+#            emparejar o completar (t: el texto, r: lo que se respondió, ok: lo correcto).
 # Necesita Chromium (el de Playwright) y pymupdf. Escribe en material/backend-de-aplicaciones/cuestionarios/ (o en "destino").
 import argparse, html, json, os, re, shutil, subprocess, tempfile
 import pymupdf
@@ -68,6 +73,25 @@ pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; line-height:
 .out .ojo { color: #5b4a00; }
 .out b { font-weight: 600; }
 code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.8pt; }
+img.fig { display: block; max-width: 100%; max-height: 62mm; margin: 4pt 0; border: 1px solid #c9e6f0; background: #fff; }
+.txt img { display: block; max-width: 100%; max-height: 40mm; margin: 2pt 0; }
+table.t { border-collapse: collapse; margin: 4pt 0; background: #fff; }
+table.t th, table.t td { border: 1px solid #9fc3d1; padding: 1.4pt 7pt; text-align: center; font-size: 9pt; font-weight: 400; }
+table.t tr:first-child th, table.t tr:first-child td { background: #eef6f9; font-weight: 600; }
+.filas { margin-top: 3pt; }
+.fila { display: flex; align-items: flex-start; gap: 8pt; padding: 2pt 0; }
+.fila .ft { flex: 1.25; }
+.fila .rta { flex: 1; border: 1px solid #8f959e; border-radius: 3pt; background: #fff; padding: 1pt 6pt; color: #343a40; }
+.fila .ic { flex: none; margin-top: 2pt; }
+.out ul { margin: 2pt 0 3pt 14pt; padding: 0; }
+"""
+
+# Con figuras y tablas las preguntas son largas: pueden seguir en la hoja siguiente, pero sin cortar
+# una opción, una fila, una figura o una tabla (si no, quedan medias hojas en blanco).
+CSS_HTML = """
+.q { break-inside: auto; }
+.info { break-after: avoid; }
+.op, .fila, img.fig, table.t, .out, .en { break-inside: avoid; }
 """
 
 def fuentes(carpeta):
@@ -82,8 +106,10 @@ def fuentes(carpeta):
 def e(t): return html.escape(t, quote=False)
 
 EN_LINEA = False   # "codigoEnLinea" del JSON: `así` sale como código
+HTML = False       # "html" del JSON: los textos ya son HTML
 
 def tx(t):
+    if HTML: return t.replace('src="quiz/', f'src="file://{RAIZ}/quiz/')
     t = e(t)
     return re.sub(r'`([^`]+)`', r'<code>\1</code>', t) if EN_LINEA else t
 
@@ -101,21 +127,42 @@ def opcion(p, i, t):
 def correcta(p):
     ok = p['ok']
     if p['vf']: return f"La respuesta correcta es «{tx(p['op'][ok[0]])}»."
-    partes = [f"{LETRAS[i]}. {tx(p['op'][i].rstrip('.'))}" for i in ok]
+    # Si la opción es una figura o una tabla, alcanza con la letra
+    partes = [LETRAS[i] if re.search(r'<(img|table)', p['op'][i]) else f"{LETRAS[i]}. {tx(p['op'][i].rstrip('.'))}" for i in ok]
     if len(ok) == 1: return 'La respuesta correcta es: <b>' + partes[0] + '</b>'
     return 'Las respuestas correctas son: <b>' + '</b> · <b>'.join(partes) + '</b>'
 
+def filas(p):
+    h = ''
+    for f in p['filas']:
+        bien = f['r'] == f['ok']
+        h += (f'<div class="fila"><span class="ft">{tx(f["t"])}</span><span class="rta">{tx(f["r"])}</span>'
+              f'{TILDE if bien else CRUZ}</div>')
+    return f'<div class="filas">{h}</div>'
+
+def correcta_filas(p):
+    mal = [f for f in p['filas'] if f['r'] != f['ok']]
+    if not mal: return 'Todo bien respondido.'
+    return 'Lo correcto:<ul>' + ''.join(f'<li>{tx(f["t"]) + " → " if f["t"] else ""}<b>{tx(f["ok"])}</b></li>' for f in mal) + '</ul>'
+
 def pregunta(p, n, anio_intento):
     tuyo = p['origen'] == str(anio_intento)
-    chip = f'<span class="chip tuyo">Tu {"otro " if p.get("otro") else ""}intento {p["origen"]}</span>' if tuyo else f'<span class="chip otro">Cuestionario {p["origen"]}</span>'
+    if p.get('intento'): chip = f'<span class="chip tuyo">Intento {p["intento"]}</span>'
+    else: chip = f'<span class="chip tuyo">Tu {"otro " if p.get("otro") else ""}intento {p["origen"]}</span>' if tuyo else f'<span class="chip otro">Cuestionario {p["origen"]}</span>'
     puntua = f'<div>Puntúa {coma(p["puntos"][0])} sobre {coma(p["puntos"][1])}</div>' if p.get('puntos') else ''
     info = (f'<div class="info"><div><div class="num">Pregunta<b>{n}</b></div><div class="est">{p["estado"]}</div>'
             f'{puntua}</div>{chip}</div>')
     cuerpo = f'<div class="en">{tx(p["en"])}</div>'
+    for k in ('img', 'img2'):
+        if p.get(k): cuerpo += f'<img class="fig" src="file://{RAIZ}/{p[k]}">'
     if p.get('codigo'): cuerpo += '<pre>' + e('\n'.join(p['codigo'])) + '</pre>'
-    cuerpo += '<div class="sel">' + ('Seleccione una o más de una:' if p['varias'] else 'Seleccione una:') + '</div>'
-    cuerpo += ''.join(opcion(p, i, t) for i, t in enumerate(p['op']))
-    out = f'<p class="rc">{correcta(p)}</p><p class="pq"><b>Por qué:</b> {tx(p["ex"])}</p>'
+    if p.get('filas'):
+        cuerpo += filas(p)
+        out = f'<p class="rc">{correcta_filas(p)}</p><p class="pq"><b>Por qué:</b> {tx(p["ex"])}</p>'
+    else:
+        cuerpo += '<div class="sel">' + ('Seleccione una o más de una:' if p['varias'] else 'Seleccione una:') + '</div>'
+        cuerpo += ''.join(opcion(p, i, t) for i, t in enumerate(p['op']))
+        out = f'<p class="rc">{correcta(p)}</p><p class="pq"><b>Por qué:</b> {tx(p["ex"])}</p>'
     if p.get('corr'): out += f'<p class="corr"><b>Corrección:</b> {tx(p["corr"])}</p>'
     if p.get('ojo'): out += f'<p class="ojo"><b>Ojo:</b> {tx(p["ojo"])}</p>'
     return f'<div class="q">{info}<div class="form">{cuerpo}</div><div class="out">{out}</div></div>'
@@ -126,7 +173,20 @@ def documento(c, css_fuentes, materia='Backend de Aplicaciones'):
     # Primero tu intento; después, del otro intento (c['otro'], las preguntas con "otro"), solo las que no estaban
     grupos, filas = [], [('Preguntas', f'{len(ps)}, sin repetir')]
     con_corr = lambda g: sum(1 for p in g if p['estado'] != 'Correcta')
-    if anio:
+    if c.get('intentos'):
+        for it in c['intentos']:
+            g = [p for p in ps if p.get('intento') == it['n']]
+            if not g: continue
+            corr = con_corr(g)
+            if it['n'] == c['intentos'][0]['n']:
+                grupos.append((f"Intento {it['n']} · {it['fecha']} · {it['nota']}", g))
+                filas_t = f"{len(g)} preguntas · {it['nota']} · {corr} con corrección"
+            else:
+                grupos.append((f"Intento {it['n']} · {it['fecha']} · {it['nota']}: las que no estaban", g))
+                ya = it['preguntas'] - len(g)
+                filas_t = f"{it['nota']} · {len(g)} nuevas" + (f" (las otras {ya} ya están arriba)" if ya else '') + f" · {corr} con corrección"
+            filas.append((f"Intento {it['n']} · {it['fecha']}", filas_t))
+    elif anio:
         mias = [p for p in ps if p['origen'] == str(anio) and not p.get('otro')]
         otras = [p for p in ps if p['origen'] == str(anio) and p.get('otro')]
         grupos.append((f'Tu intento {anio}', mias))
@@ -151,7 +211,7 @@ def documento(c, css_fuentes, materia='Backend de Aplicaciones'):
             n += 1
             cuerpo += pregunta(p, n, anio)
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Cuestionario {c["n"]} · {e(c["titulo"])}</title>'
-            f'<style>{css_fuentes}{CSS}</style></head><body>'
+            f'<style>{css_fuentes}{CSS}{CSS_HTML if HTML else ""}</style></head><body>'
             f'<div class="sup">{e(materia)}{" · " + e(c["unidad"]) if c.get("unidad") else ""} · Cuestionario {c["n"]}</div><h1>{e(c["titulo"])}</h1>'
             f'<table class="res">{tabla}</table>{cuerpo}</body></html>')
 
@@ -169,9 +229,10 @@ def main():
     ap.add_argument('--datos', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), 'preguntas.json'))
     a = ap.parse_args()
     if not CHROMIUM: raise SystemExit('No encuentro Chromium (poné su ruta en la variable CHROMIUM).')
-    global EN_LINEA
+    global EN_LINEA, HTML
     datos = json.load(open(a.datos))
     EN_LINEA = bool(datos.get('codigoEnLinea'))
+    HTML = bool(datos.get('html'))
     materia = datos.get('materia', 'Backend de Aplicaciones')
     a.salida = a.salida or (os.path.join(RAIZ, datos['destino']) if datos.get('destino') else DESTINO)
     os.makedirs(a.salida, exist_ok=True)
@@ -186,7 +247,7 @@ def main():
             crudo = os.path.join(tmp, c['n'] + '.pdf')
             imprimir(h, crudo)
             d = pymupdf.open(crudo)
-            d.set_metadata({'title': f"Cuestionario {c['n']} · {c['titulo']}", 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': ''})
+            d.set_metadata({'title': f"Cuestionario {c['n']} · {c['titulo']}", 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': '', 'creationDate': '', 'modDate': ''})
             d.del_xml_metadata()
             salida = os.path.join(a.salida, c['archivo'])
             d.save(salida, garbage=4, deflate=True)
