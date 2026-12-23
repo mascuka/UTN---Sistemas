@@ -148,8 +148,7 @@ v2: _/_,N->qf""", 's0', ['qf'], blanco='_')
     Ls = {'a' * (n + 1) + 'b' * n + 'c' * (n + 1) for n in range(1, 4)}
     for w in palabras('abc', 9):
         assert corre_mt(mt3, w)[0] == (w in Ls), w
-    X.append(dict(t='28/02/2024 · Simulacro', sub='Simulacro de la segunda evaluación parcial · ciclo 2024 (febrero 2025) · 4 consignas de 25 %',
-                  intro='La resolución que circulaba escrita a mano tenía errores (en la 1 usaba otra palabra y apilaba al leer los 0 del medio; en la 2 los movimientos no eran los del ASD); acá va corregida.', q=[
+    X.append(dict(t='28/02/2024 · Simulacro', sub='Simulacro de la segunda evaluación parcial · ciclo 2024 (febrero 2025) · 4 consignas de 25 %', q=[
         ('1', '25 %', p('L = {0^{n} 1^{n} 2^{p} 0^{k} 1^{p} / n ≥ 0, p ≥ 1, k ≥ 2}. a) Diseñar un autómata con pila que reconozca el lenguaje. b) Construir la tabla operativa para la palabra 0011201.'),
          p('Idea: X por cada 0 del principio y se desapila con los 1; Y por cada 2, se ignoran los 0 del medio (al menos dos: q_{4} → q_{5}) y se desapila Y con los 1 finales.')
          + fig(grafo_ap(ap1, estados_ap(ap1))) + def_ap(ap1, estados_ap(ap1), ['0', '1', '2'], ['X', 'Y', '#'])
@@ -198,8 +197,7 @@ s5: Y'/Y,I; X/X,I; Z'/Z,I; b/b,D->qf""", 's0', ['qf'])
         assert ac and sal == (w + '=' if a_ == c_ else 'Z' * a_ + BL * b_ + 'Y' * c_), w
     tabla_c = [(3, 8, 9), (4, 10, 12), (5, 12, 15), (6, 14, 18)]
     assert all(t == 2 * n + 2 and e == 3 * n for n, t, e in tabla_c)
-    X.append(dict(t='14/11/2023 · Tema A', sub='Segunda evaluación parcial · 100 puntos',
-                  intro='De este tema hay una hoja corregida: se cuenta qué marcó el docente donde sirve.', q=[
+    X.append(dict(t='14/11/2023 · Tema A', sub='Segunda evaluación parcial · 100 puntos', q=[
         ('1', '30 puntos', p('Dado Σ_{E} = {1, 2, 3, 4} y L = {(12)^{s} 3^{p} 4^{p} / s ≤ 2, p ≥ 1}, diseñar un autómata con pila que acepte las cadenas del lenguaje (incluya los casos de error de balanceo). a) Grafo del APD (20p). b) Definirlo formalmente (5p). c) Representar simbólica y prácticamente los movimientos luego de que el AP leyó la subcadena 12 de la cadena 1234 (5p).'),
          p('Idea: los «12» (cero, una o dos veces) se leen sin tocar la pila (q_{0} a q_{4}). Cada 3 apila X y cada 4 desapila una. Errores de balanceo: un 4 con # en el tope (más 4 que 3) o un 3 después de un 4 llevan al estado de error E; si faltan 4, la cadena termina con X en la pila y no llega a q_{7}.')
          + fig(grafo_ap(ap_b, estados_ap(ap_b), error=['E'], rotulos=rot_b)) + def_ap(ap_b, estados_ap(ap_b), ['1', '2', '3', '4'], ['X', '#'])
@@ -209,8 +207,7 @@ s5: Y'/Y,I; X/X,I; Z'/Z,I; b/b,D->qf""", 's0', ['qf'])
         ('3', '5 puntos', p('Siendo Σ_{E} = {0, 1}, indique la máquina más restrictiva capaz de reconocer cada lenguaje, y si es determinista o no: L1 = αα^{-1} · L2 = 10α·α01 · L3 = αα · L4 = α·α^{-1}.'),
          ul('L1 = αα^{-1} (palíndromos de largo par, sin marca en el medio): ' + ok('APND') + ' (no sabe cuándo empieza la segunda mitad).',
             'L2 = 10αα01: el «αα» es una copia, que no es independiente del contexto → ' + ok('ALA') + ' (alcanza uno determinista: marca y compara).',
-            'L3 = αα → ' + ok('ALA') + ' (determinista).', 'L4 = α·α^{-1} → ' + ok('APND') + ', como L1.')
-         + nota('En la hoja corregida marcaron mal APD para L1 y MTD para L2 y L4 (la MT reconoce, pero no es la más restrictiva), y en L3 preguntaron «¿cuál?»: hay que decir si es determinista.')),
+            'L3 = αα → ' + ok('ALA') + ' (determinista).', 'L4 = α·α^{-1} → ' + ok('APND') + ', como L1.')),
         ('4', '25 puntos', p('Diseñar una MT que, al leer de su cinta una cadena de símbolos Z, X, Y dispuestos en ese orden, sin longitud fija y con al menos uno de cada uno, realice: I) si la cantidad de Z es igual a la de Y, grabar al final de la cadena un «=», dejar la cadena original y parar en un estado de aceptación; II) si es distinta, borrar todas las X grabando blancos sobre ellas y terminar en un estado de aceptación. Ejemplos: ZZXYY → ZZXYY= · ZZXXY → ZZb̂b̂Y. a) Grafo (20p). b) Definición formal (5p).'),
          p('Idea: se marca una Z (Z\') y la primera Y sin marcar (Y\'), y se vuelve. Si se acaban las Z y no quedan Y sin marcar, son iguales: se graba = y se vuelve restaurando las marcas. Si una Z no encuentra Y (s_{1} llega al blanco) o sobran Y (s_{3} ve una Y), son distintas: s_{4} vuelve a la izquierda restaurando y borrando las X.')
          + mt_html(mtz, ['Z', 'X', 'Y', "Z'", "Y'", '=', BL], ['Z', 'X', 'Y'], ['Z', 'X', 'Y', "Z'", "Y'", '=', BL])),
@@ -218,7 +215,7 @@ s5: Y'/Y,I; X/X,I; Z'/Z,I; b/b,D->qf""", 's0', ['qf'])
          p('MT: ' + ok('K_{t} = (q_{t}, b̂α_{t}b̂, n)') + ': q_{t} ∈ Q el estado en el instante t, α_{t} ∈ Γ^{*} el contenido de la cinta (puede crecer) y n ∈ Z la posición del cabezal.',
            'ALA: ' + ok('K_{t} = (q_{t}, ├α_{t}┤, n)') + ', con 0 ≤ n ≤ |α_{t}| + 1 y |α_{t}| constante (no puede salirse de los marcadores).')),
         ('6', '10 puntos', p('Dada la tabla, dar la expresión de la complejidad temporal T(n) y la espacial E(n) de la MT.') + tab([['cadena β', 'abc', 'abca', 'abcac', 'abcacb'], ['T(n)', 8, 10, 12, 14], ['E(n)', 9, 12, 15, 18]]),
-         p('n = 3, 4, 5, 6: T sube de a 2 y E de a 3. ' + ok('T(n) = 2n + 2') + ' y ' + ok('E(n) = 3n') + ' (las dos lineales).') + nota('En la hoja corregida, T(n) = n + 2 estaba mal (con n = 3 da 5, no 8).')),
+         p('n = 3, 4, 5, 6: T sube de a 2 y E de a 3. ' + ok('T(n) = 2n + 2') + ' y ' + ok('E(n) = 3n') + ' (las dos lineales).')),
         ('7', '10 puntos', p('Explique la diferencia entre el contenido inicial y final de la cinta en un AFDB, un ALA y una MT, indicando en símbolos la configuración de cada máquina.'),
          ul('<b>AFDB</b>: solo lee; la cinta termina igual que empezó. (q, ├α┤, n), inicial (q_{0}, ├α┤, 0).', '<b>ALA</b>: lee y escribe, pero entre ├ y ┤: cambia el contenido, no el largo. (q, ├α_{t}┤, n) con |α_{t}| = |α|.',
             '<b>MT</b>: lee y escribe en una cinta infinita: cambia el contenido y el largo. (q, b̂α_{t}b̂, n), inicial (q_{0}, b̂αb̂, 1).')),
@@ -239,11 +236,9 @@ q3: 0/0,I; 1/1,I; #/#,I; X/1,D->q0""", 'q0', ['qf'])
         ac, sal, _, _ = corre_mt(mt8, w)
         assert ac and sal == w + '#' * pares(w), w
     celdas = corre_mt(mt8, '1110101011')[3]
-    X.append(dict(t='01/07/2023 · Tema B', sub='Segunda evaluación parcial · 100 puntos',
-                  intro='De este tema hay tres hojas (una sin resolver y dos de alumnos corregidas); se cuenta qué marcaron los docentes.', q=[
+    X.append(dict(t='01/07/2023 · Tema B', sub='Segunda evaluación parcial · 100 puntos', q=[
         ('1', '10 puntos', p('Un autómata con pila recibe cadenas del alfabeto Σ = {a, b, •} y apila una letra «x» por cada «a» y una «y» por cada «b» hasta que llega a •. Siendo el estado inicial q_{0}, donde realiza todo el apilado, y con la cadena de entrada ababb•, represente en símbolos el segundo y el tercer movimiento.'),
-         p('El primero es (q_{0}, ababb•, #) ⊢ (q_{0}, babb•, #x).', 'Segundo: ' + ok('(q_{0}, babb•, #x) ⊢ (q_{0}, abb•, #xy)'), 'Tercero: ' + ok('(q_{0}, abb•, #xy) ⊢ (q_{0}, bb•, #xyx)'))
-         + nota('En las hojas corregidas, poner el primero y el segundo, o escribir solo la transición (f(q_{1}, b, #a) …), no sumó.')),
+         p('El primero es (q_{0}, ababb•, #) ⊢ (q_{0}, babb•, #x).', 'Segundo: ' + ok('(q_{0}, babb•, #x) ⊢ (q_{0}, abb•, #xy)'), 'Tercero: ' + ok('(q_{0}, abb•, #xy) ⊢ (q_{0}, bb•, #xyx)'))),
         ('2', '10 puntos', p('Defina y explique qué es una gramática con atributos y para qué se utiliza.'),
          p('Es una GIC a la que se le suman atributos, reglas semánticas y condiciones: ' + ok('GA = (Σ_{T}, Σ_{N}, S, P, A, R, C)') + '. A son los atributos de los símbolos, R las acciones o reglas semánticas que los calculan en cada producción y C las condiciones que tienen que cumplir.',
            'Se usa para especificar formalmente la semántica de un lenguaje y hacer el análisis semántico: chequear tipos, calcular valores, verificar declaraciones. Los atributos pueden ser sintetizados (de los hijos) o heredados (del padre y los hermanos).')),
@@ -252,13 +247,11 @@ q3: 0/0,I; 1/1,I; #/#,I; X/1,D->q0""", 'q0', ['qf'])
             'Por estado de aceptación: L = {α ∈ Σ_{E}^{*} / (q_{0}, α, #) ⊢^{*} (q_{f}, λ, δ), q_{f} ∈ A, δ ∈ Γ^{*}}',
             'Por vaciado de pila y estado de aceptación: L = {α ∈ Σ_{E}^{*} / (q_{0}, α, #) ⊢^{*} (q_{f}, λ, #), q_{f} ∈ A}') + p('En las tres se lee toda la cadena (λ).')),
         ('4', '10 puntos', p('Dado Σ = {0, 1, 2}, indique la máquina abstracta más restrictiva capaz de reconocer cada lenguaje y si debe ser determinista o no: a) L = {αψα / α, ψ ∈ Σ^{*} y α = ψ^{-1}} b) L = {δ / δ = (10)^{*} 2 (10)^{*} (10)^{*}}'),
-         p('a) Con ψ = α^{-1} queda αα^{-1}α: hay que comparar tres partes y una pila no alcanza → ' + ok('ALA') + ' (determinista).', 'b) Es una expresión regular → ' + ok('AFD') + '.')
-         + nota('En una hoja corregida, «AP no determinista» para la a) se marcó mal.')),
+         p('a) Con ψ = α^{-1} queda αα^{-1}α: hay que comparar tres partes y una pila no alcanza → ' + ok('ALA') + ' (determinista).', 'b) Es una expresión regular → ' + ok('AFD') + '.')),
         ('5', '10 puntos', p('Explique el funcionamiento del ALA y la MT como ejecutoras de procedimientos.'),
          p('Transforman la cadena de entrada en una de salida: ' + ok('(q_{0}, α, 1) ⊢^{*} (q_{f}, β, k)') + ', con α ∈ Σ_{E}^{*} y β ∈ Γ^{*}: el resultado es lo que queda en la cinta al detenerse (procedimiento efectivo). Si el proceso se repite sin fin, (p, α, 1) ⊢^{∞} … La diferencia es que el ALA trabaja dentro de ├α┤ y la MT puede usar más cinta.')),
         ('6', '5 puntos', p('Un ALA recibe cadenas del alfabeto Σ = {x, y, z}. Represente la transición que, estando en el estado A, con la cadena ├zzy┤ en la cinta y el cabezal en la posición 2, pasa al estado C, graba un 0 y mueve el cabezal a la derecha.'),
-         p('En la posición 2 hay una z (├ es la posición 0). ' + ok('f(A, z) = (C, 0, D)'))
-         + nota('El docente marcó «z/0,D: no es transición» (es el rótulo del grafo) y también marcó mal escribir el movimiento (A, ├zzy┤, 2) ⊢ (C, ├z0y┤, 3) en vez de la transición.')),
+         p('En la posición 2 hay una z (├ es la posición 0). ' + ok('f(A, z) = (C, 0, D)'))),
         ('7', '15 puntos', p('Dada G = ({c, d}, {S, A, B, C}, S, P) con P = {S := AcB, A := cc | dB, B := c | dC, C := c | d}: a) construir el grafo del analizador sintáctico ascendente (10p); b) escribir su definición formal (5p).'),
          p('En p: desplazar cada terminal (c, z/zc y d, z/zd) y reducir cada regla (λ, α/A, con α como queda en la pila); de p a q: λ, #S/#.')
          + parser_html(asa7, 'ASA', ['c', 'd'], ['c', 'd', 'S', 'A', 'B', 'C', '#'], G7)
@@ -270,8 +263,7 @@ q3: 0/0,I; 1/1,I; #/#,I; X/1,D->q0""", 'q0', ['qf'])
     ]))
 
     # ───────────────────────── 01/03/2023 · intensivo ─────────────────────────
-    X.append(dict(t='01/03/2023 · Teórico', sub='Segunda evaluación parcial · ciclo 2022, turno unificado (intensivo) · 8 preguntas de 12,5 puntos',
-                  intro='Hay una hoja de alumno con 10; las respuestas siguen esa línea, con las correcciones del docente.', q=[
+    X.append(dict(t='01/03/2023 · Teórico', sub='Segunda evaluación parcial · ciclo 2022, turno unificado (intensivo) · 8 preguntas de 12,5 puntos', q=[
         ('1', '12,5 puntos', p('Dado el movimiento (p, aaab, #) ⊢ (p, aaab, #S), donde p es el estado inicial, ¿se puede determinar de qué analizador sintáctico se trata? Justifique.'),
          p(ok('Sí, un ASD') + ': apila el axioma sin leer nada, que es como arranca el descendente (el ascendente termina con el axioma, no empieza).')),
         ('2', '12,5 puntos', p('¿El lenguaje L = {1^{2n} 0^{n} 1^{3n} / n ≥ 1} puede ser reconocido por un autómata con pila? Justifique.'),
@@ -287,7 +279,7 @@ q3: 0/0,I; 1/1,I; #/#,I; X/1,D->q0""", 'q0', ['qf'])
         ('7', '12,5 puntos', p('Una MT está en un estado y, al leer un símbolo de la entrada, transita a otro estado escribiendo otro símbolo y mueve el cabezal a la derecha y a la izquierda (ambos). ¿Es determinista, no determinista o está mal definida? Justifique.'),
          p(ok('No determinista') + ': para la misma configuración hay dos siguientes, f: Q × Γ → P(Q × Γ × {I, D, N, P}).')),
         ('8', '12,5 puntos', p('En una MT, la complejidad espacial está dada por E(n) = n + 5. ¿Podemos determinar la temporal? ¿Se podría dar una cota mínima de la temporal sabiendo que esos 5 elementos los escribe después de la cadena de entrada?'),
-         p('La temporal no se deduce de la espacial. Pero, para escribir en la celda n + 5 arrancando en la 1, el cabezal tiene que pasar por todas: ' + ok('T(n) ≥ n + 4') + ' (y por lo tanto es por lo menos lineal).') + nota('El docente corrigió «mayor que n + 5» por n + 4.')),
+         p('La temporal no se deduce de la espacial. Pero, para escribir en la celda n + 5 arrancando en la 1, el cabezal tiene que pasar por todas: ' + ok('T(n) ≥ n + 4') + ' (y por lo tanto es por lo menos lineal).')),
     ]))
     ap_i = ap_de("""
 q0: 0,#/#X->q1
@@ -339,7 +331,7 @@ g: A/0,I; B/1,I; b/b,D->qf""", 'a', ['qf'])
          tab([['', 'Tipo', 'Transiciones'], ['A1', 'AFD', 'a: f(q_{1}, 1) = q_{2} · b: f(q_{2}, 1) = q_{3}'], ['A2', 'AFND (mismo estado y símbolo, dos destinos)', 'c y d: f(q_{1}, a) = {q_{2}, q_{3}}'],
               ['A3', 'AFND-λ (el 2º no consume nada)', 'e: q_{2} ∈ f(q_{1}, x) · f: q_{3} ∈ f(q_{2}, λ)'], ['A4', 'AFND-λ', 'g: q_{2} ∈ f(q_{1}, 0) · h: q_{3} ∈ f(q_{2}, λ)']], 't izq')),
         ('2', '20 puntos', p('Siendo la expresión regular 1 0^{*} 2 (1 + 2^{*}), dar la gramática G que genera el lenguaje que denota.'),
-         p('Después de 1 0^{*} 2 viene «1», o 2^{*} (que puede ser vacío):', ok('G = ({0, 1, 2}, {S, A, B, C}, S, {S := 1A, A := 0A | 2 | 2B, B := 1 | 2 | 2C, C := 2 | 2C})'), 'Comprobado: genera exactamente las cadenas de la expresión (hasta largo 9).')),
+         p('Después de 1 0^{*} 2 viene «1», o 2^{*} (que puede ser vacío):', ok('G = ({0, 1, 2}, {S, A, B, C}, S, {S := 1A, A := 0A | 2 | 2B, B := 1 | 2 | 2C, C := 2 | 2C})'))),
         ('3', '20 puntos', p('Diga cuáles de estos lenguajes pueden ser reconocidos por autómatas con pila, aclarando si son APD o APND (Σ_{E} = {0, 1, 2, x}, α ∈ {0, 1, 2}^{*}, n, m, p ≥ 1): L1 = 0^{n} 1 2 1^{2n} · L2 = 0^{m} 2^{n} 1^{p} con n = m + p · L3 = α x α · L4 = α x α^{-1} · L5 = α α^{-1}.'),
          ul('L1: ' + ok('APD') + ' (apila dos por cada 0, o desapila una cada dos 1).', 'L2 = 0^{m} 2^{m+p} 1^{p}: ' + ok('APD') + ' (los 2 primero desapilan los 0 y después apilan para los 1).',
             'L3 = αxα: ' + ok('no') + ' es independiente del contexto (es una copia): hace falta un ALA.', 'L4 = αxα^{-1}: ' + ok('APD') + ' (la x marca el medio).', 'L5 = αα^{-1}: ' + ok('APND') + ' (no sabe dónde está el medio).')),
@@ -370,7 +362,7 @@ r1: 0/0,D->r0; 1/A,I->q2; b/b,N->qf""", 'q0', ['qf'])
     for t in itertools.product('01', repeat=8):
         w = ''.join(t); sal = corre_mt(mt_aa, w)[1]
         assert sal == (reemplaza(w, 'A') if '11' in w else w + '#'), w
-    X.append(dict(t='2022 · Práctico · Tema A', sub='Segundo parcial práctico · 30 % + 35 % + 35 % · hoja de un alumno con 10', q=[
+    X.append(dict(t='2022 · Práctico · Tema A', sub='Segundo parcial práctico · 30 % + 35 % + 35 %', q=[
         ('E1', '30 %', p('Dado el AFND-λ de la tabla: a) construir los conjuntos T y T^{*} (5 %); b) convertirlo a AFD equivalente (20 %); c) dar la definición formal (5 %).') + tabla_af(a1),
          tabla_T(a1) + p('b)') + t1 + dos(tabla_af(d1, lam=False, det=True), fig(grafo_af(d1))) + p('c) ' + def_af(d1)[3:-4])),
         ('E2', '35 %', p('Dada G = ({a, b}, {S, D, E, M}, S, P), P = {S := DaE, D := aa | bE, E := a | bM, M := a | b}: a) construir el analizador sintáctico descendente a través de su grafo (15 %); b) definición formal del autómata (5 %); c) tabla operativa para la palabra «baaa» (15 %).'),
@@ -381,7 +373,7 @@ r1: 0/0,D->r0; 1/A,I->q2; b/b,N->qf""", 'q0', ['qf'])
     ]))
 
     # ───────────────────────── 25/06/2022 · Teórico Temas A y B ─────────────────────────
-    X.append(dict(t='25/06/2022 · Teórico · Tema A', sub='2do parcial teórico · 100 puntos · hoja de un alumno con 7', q=[
+    X.append(dict(t='25/06/2022 · Teórico · Tema A', sub='2do parcial teórico · 100 puntos', q=[
         ('1', '20 puntos', p('¿Qué es la semántica en los lenguajes formales? ¿Qué serían los atributos en la gramática con atributos?'),
          p('La semántica estudia el ' + ok('significado') + ' de las expresiones sintácticamente correctas: el conjunto de reglas que dicen qué significa cada sentencia bien escrita.',
            'Los atributos son propiedades asociadas a los símbolos de la gramática (valor, tipo, dirección…) que se calculan con las reglas semánticas de cada producción; pueden ser sintetizados o heredados.')),
@@ -393,24 +385,23 @@ r1: 0/0,D->r0; 1/A,I->q2; b/b,N->qf""", 'q0', ['qf'])
         ('4', '10 puntos', p('Si un AP está en el estado p, lee 0 con x en el tope, pasa a q y apila y sobre x, ¿qué movimientos pueden representar la situación? (p, 00110, #xx) ⊢ (q, 0110, #xxy) · (p, 00110, #x) ⊢ (q, 0110, #xxy) · (p, 0110, #x) ⊢ (q, 110, #xy) · (p, 0110, #xx) ⊢ (q, 0110, #xxy).'),
          p('f(p, 0, x) = (q, xy): consume un 0 y cambia la x del tope por xy. ' + ok('Sirven el 1º y el 3º') + '. El 2º agrega dos símbolos y el 4º no consume el 0.')),
         ('5', '10 puntos', p('Escriba la configuración o descripción instantánea inicial y de aceptación de una MT determinista; explique cada símbolo utilizado.'),
-         p('Inicial: ' + ok('(q_{0}, b̂αb̂, 1)') + ': estado inicial, la cadena entre blancos y el cabezal en la posición 1 (el primer símbolo).', 'De aceptación: ' + ok('(q_{f}, b̂βb̂, k) con q_{f} ∈ A') + ' y la MT detenida: β lo que quedó en la cinta y k la posición del cabezal.')
-         + nota('En la hoja corregida, el tercer elemento es la posición del cabezal, no «el movimiento inicial».')),
+         p('Inicial: ' + ok('(q_{0}, b̂αb̂, 1)') + ': estado inicial, la cadena entre blancos y el cabezal en la posición 1 (el primer símbolo).', 'De aceptación: ' + ok('(q_{f}, b̂βb̂, k) con q_{f} ∈ A') + ' y la MT detenida: β lo que quedó en la cinta y k la posición del cabezal.')),
         ('6', '10 puntos', p('¿Cuál es la definición formal de un APND? Explique cada símbolo; no se olvide de la función de transición.'),
          p(ok('APND = (Σ_{E}, Γ, Q, q_{0}, A, f, #)') + ': Σ_{E} alfabeto de entrada; Γ alfabeto de pila; Q estados (finito, no vacío); q_{0} ∈ Q inicial; A ⊆ Q de aceptación; # ∈ Γ el fondo de pila (# ∉ Σ_{E}); ' + ok('f: Q × (Σ_{E} ∪ {λ}) × Γ → P(Q × Γ^{*})') + '.')),
         ('7', '10 puntos', p('¿Qué significan las siglas LR(k)?'),
          p(ok('Left to right, Rightmost derivation') + ': lee la entrada de izquierda a derecha y arma la derivación por derecha (al revés), mirando k símbolos de preanálisis. Es la familia de los analizadores ascendentes.')),
         ('8', '10 puntos', p('Calcule la complejidad espacial, temporal y estructural: una MT que, al recibir una cadena de n dígitos, demora 2 veces el tamaño de la cadena en procesarla, pero el tamaño de la cadena siempre se mantiene constante. El alfabeto de entrada tiene 2 símbolos, usa 4 símbolos auxiliares y tiene 6 estados.'),
-         p(ok('T(n) = 2n') + ' · ' + ok('E(n) = n') + ' (la cinta no crece) · ' + ok('S = |Q| · |Γ| = 6 · (2 + 4 + 1) = 42') + ' (Γ incluye el blanco).') + nota('En la hoja corregida, E = 6 y 24 estaban mal. En el Tema B, con 4 + 2 + 1 = 7 símbolos y 5 estados, el docente dio por buena 35, que confirma que se cuenta el blanco.')),
+         p(ok('T(n) = 2n') + ' · ' + ok('E(n) = n') + ' (la cinta no crece) · ' + ok('S = |Q| · |Γ| = 6 · (2 + 4 + 1) = 42') + ' (Γ incluye el blanco).')),
         ('9', '10 puntos', p('¿A qué se llaman problemas tratables e intratables?'),
          p(ok('Tratables') + ': los que tienen solución con complejidad polinómica o menor (se resuelven en un tiempo razonable). ' + ok('Intratables') + ': los que solo tienen soluciones de orden mayor que polinómico (exponencial, factorial…).')),
     ]))
-    X.append(dict(t='25/06/2022 · Teórico · Tema B', sub='2do parcial teórico · 100 puntos · hoja de un alumno con 8', q=[
+    X.append(dict(t='25/06/2022 · Teórico · Tema B', sub='2do parcial teórico · 100 puntos', q=[
         ('1', '20 puntos', p('¿Qué es una gramática con atributos? ¿Cómo se obtienen los valores de los atributos?'),
          p('GA = (Σ_{T}, Σ_{N}, S, P, A, R, C): una GIC con atributos (A), reglas semánticas (R) y condiciones (C). Los valores se calculan con las reglas semánticas de cada producción, recorriendo el árbol: los ' + ok('sintetizados') + ' con los atributos de los hijos (de abajo hacia arriba) y los ' + ok('heredados') + ' con los del padre y los hermanos.')),
         ('2', '10 puntos', p('Defina en símbolos, y aclare cada uno, el lenguaje aceptado por un AP no determinista.'),
          p('Las mismas tres formas que en el determinista (vaciado de pila, estado de aceptación, o las dos), con f: Q × (Σ_{E} ∪ {λ}) × Γ → P(Q × Γ^{*}): la cadena se acepta si ' + ok('alguna') + ' secuencia de movimientos llega a la configuración de aceptación.')),
         ('3', '10 puntos', p('Relaciones entre Σ y Γ en un AP (marcar las correctas): nunca pueden ser iguales · pueden no tener elementos en común · Γ siempre está incluido en Σ · Σ siempre está incluido en Γ · nunca Γ puede estar incluido en Σ.'),
-         p(ok('Nunca iguales, pueden no tener elementos en común y nunca Γ incluido en Σ') + '. (Lo que marcó bien la hoja con 10/10.)')),
+         p(ok('Nunca iguales, pueden no tener elementos en común y nunca Γ incluido en Σ') + '.')),
         ('4', '10 puntos', p('El AP está en p, lee 0 con x en el tope, pasa a q y apila y sobre x. Opciones: (p, 00110, #xx) ⊢ (q, 0110, #xxy) · (p, 00110, #x) ⊢ (q, 0110, #xxy) · (p, 0110, #yx) ⊢ (q, 110, #yxy) · (p, 0110, #x) ⊢ (q, 110, #xy) · (p, 0110, #xx) ⊢ (q, 0110, #xxy).'),
          p(ok('Sirven la 1ª, la 3ª y la 4ª') + ': en todas se consume un 0 y la x del tope pasa a xy, sin importar lo que hay debajo.')),
         ('5', '10 puntos', p('Escriba la configuración o descripción instantánea inicial y de aceptación en un ALA; explique cada símbolo.'),
@@ -418,7 +409,7 @@ r1: 0/0,D->r0; 1/A,I->q2; b/b,N->qf""", 'q0', ['qf'])
         ('6', '10 puntos', p('Una máquina de Turing acepta dos interpretaciones. Indique cuáles son y explique cada una.'),
          p(ok('Reconocedora de lenguajes') + ': acepta o rechaza la cadena (reconoce los lenguajes tipo 0). ' + ok('Ejecutora de procedimientos') + ' (transductora): transforma la cadena de entrada en un resultado que queda en la cinta.')),
         ('7', '10 puntos', p('¿Qué significan las siglas LL(k)?'),
-         p(ok('Left to right, Leftmost derivation') + ': lee de izquierda a derecha y arma la derivación por izquierda, con k símbolos de preanálisis. Son los analizadores descendentes predictivos.') + nota('En la hoja corregida faltó decir qué significan las dos L.')),
+         p(ok('Left to right, Leftmost derivation') + ': lee de izquierda a derecha y arma la derivación por izquierda, con k símbolos de preanálisis. Son los analizadores descendentes predictivos.')),
         ('8', '10 puntos', p('Una MT, al recibir una cadena de n dígitos, demora 3 veces el tamaño de la cadena, que se mantiene constante; el alfabeto de entrada tiene 4 símbolos, usa 2 auxiliares y tiene 5 estados. Complejidad espacial, temporal y estructural.'),
          p(ok('T(n) = 3n') + ' · ' + ok('E(n) = n') + ' · ' + ok('S = 5 · (4 + 2 + 1) = 35'))),
         ('9', '10 puntos', p('¿A qué se llaman problemas P, NP y NP-completos?'),
@@ -437,7 +428,7 @@ q3: A/A,I; B/B,I; •/•,I; Y/B,D->q0""", 'q0', ['qA'])
     for w in palabras('AB', 8):
         ac, sal, _, _ = corre_mt(mt_ab, w)
         assert ac == ('AB' in w) and sal == w + '•' * w.count('AB'), w
-    X.append(dict(t='2º parcial (sin fecha)', sub='Segunda evaluación parcial · 100 puntos · hoja con algunas respuestas marcadas', q=[
+    X.append(dict(t='2º parcial (sin fecha)', sub='Segunda evaluación parcial · 100 puntos', q=[
         ('1', '5 puntos', p('Expresar en símbolos la configuración inicial de un autómata con pila e indicar qué es cada componente.'),
          p(ok('(q_{0}, α, #)') + ': q_{0} el estado inicial, α ∈ Σ_{E}^{*} la cadena entera por leer y # el símbolo de fondo, solo en la pila.')),
         ('2', '14 puntos', p('Analizadores sintácticos: colocar una X en la casilla correcta (ASD o ASA), 2 puntos cada una.'),
@@ -520,7 +511,7 @@ QUIZ = [
     quiz('varias', '¿Qué relaciones hay entre el alfabeto de entrada Σ y el de pila Γ de un autómata con pila?', [['Nunca pueden ser iguales', True], ['Pueden no tener elementos en común', True], ['Nunca Γ puede estar incluido en Σ', True], ['Σ siempre está incluido en Γ', False]],
          '# está siempre en Γ y nunca en Σ.', F('25/06/2022')),
     quiz('una', 'Una MT tiene 6 estados, un alfabeto de entrada de 2 símbolos y usa 4 auxiliares. ¿Cuál es su complejidad estructural?', [['42', True], ['36', False], ['24', False], ['12', False]],
-         'S = |Q| · |Γ| = 6 · (2 + 4 + 1): Γ incluye el blanco. En el Tema B (5 estados, 4 + 2 auxiliares) el docente dio 35.', F('25/06/2022')),
+         'S = |Q| · |Γ| = 6 · (2 + 4 + 1): Γ incluye el blanco. En el Tema B, con 5 estados y 4 + 2 auxiliares, da 5 · 7 = 35.', F('25/06/2022')),
     quiz('una', '¿Qué significan las siglas LR(k)?', [['Lectura de izquierda a derecha y derivación por derecha, con k símbolos de preanálisis', True], ['Lectura de izquierda a derecha y derivación por izquierda', False], ['Left Recursion de k niveles', False], ['Lenguaje regular de k estados', False]],
          'Es la familia de los analizadores ascendentes; LL(k) es la de los descendentes (derivación por izquierda).', F('25/06/2022')),
     quiz('varias', 'Marque los que son módulos conceptuales de un compilador:', [['Análisis léxico', True], ['Análisis semántico', True], ['Administración de la tabla de símbolos', True], ['Optimizador de código', True], ['Enlazador', False], ['Depurador', False]],

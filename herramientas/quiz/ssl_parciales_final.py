@@ -60,7 +60,7 @@ q5: 4,X/λ; λ,#/#->q6; 4,#/#->E""", 'q0', ['q6'])
          + fig(grafo_ap(ap9, estados_ap(ap9), error=['E'])) + def_ap(ap9, estados_ap(ap9), ['0', '1', '2', '3', '4'], ['X', '#'])
          + p('Por ejemplo, 01111223344 (n = 2, m = 2, p = 2):') + tabla_operativa(acepta_ap(ap9, '01111223344'))),
         ('10', '17 puntos', p('Ejercicio 3. Diseñe una máquina de Turing que, al leer de su cinta una cadena de bits sin longitud fija, realice … los «0» los cambie por símbolos «C». Si la cadena …'),
-         nota('La foto corta el enunciado en esa línea y no hay otra hoja con el resto, así que no se resuelve. Para practicar una parecida, mirá en el 2º parcial las MT que reemplazan «11» por «AA» o por «00».')),
+         p('En la foto el enunciado está cortado y no se lee el resto: no se resuelve. Para practicar una parecida: las MT del 2º parcial que cambian «11» por «AA» o por «00».')),
     ]))
 
     # ───────────────────────── 08/08/2024 ─────────────────────────
@@ -107,7 +107,7 @@ r0: X/1,I; Y/2,I; b/b,D->qf""", 's0', ['qf'])
          p('a) Innecesaria: B := B. Superfluos: D (D := 1D | D01 nunca termina) y C (C := 10D); se van A := 0D y B := 1D. Inaccesibles: B, y los terminales 2 y 3.', ok('G\' = ({0, 1}, {S, A}, S, {S := 0A11 | 00A1 | 011, A := 00A | A1 | λ})'),
            'b) Se elimina la no generativa A := λ y se agregan las versiones sin A: S := 011 (ya estaba) y S := 001, A := 00, A := 1. No hay redenominaciones.', ok('G\'\' = ({0, 1}, {S, A}, S, {S := 0A11 | 00A1 | 011 | 001, A := 00A | 00 | A1 | 1})'),
            'c) A := A1 es recursiva por izquierda: A := 00A | 00 | 1 | 00AX | 00X | 1X con X := 1 | 1X. Después, los terminales que no van primero se cambian por Z := 0 y U := 1:',
-           ok('S := 0AUU | 0ZAU | 0UU | 0ZU, A := 0ZA | 0Z | 1 | 0ZAX | 0ZX | 1X, X := 1 | 1X, Z := 0, U := 1'), 'Comprobado: las tres generan las mismas palabras (hasta largo 9).')),
+           ok('S := 0AUU | 0ZAU | 0UU | 0ZU, A := 0ZA | 0Z | 1 | 0ZAX | 0ZX | 1X, X := 1 | 1X, Z := 0, U := 1'))),
         ('7', '26 puntos', p('Diseñar una MT que, dada una cadena sin longitud fija formada por «1» y «2», si termina con «A» la ordene en forma ascendente, y si termina con «B» la borre. La subcadena ordenada se escribe a la derecha de la «A»; si termina con «B», solo se borra la subcadena de «1» y «2», dejando la «B». a) Grafo y definición formal (18p). b) Complejidad temporal y espacial (8p). Ejemplos: 12112A → 12112A11122 · 12112B → b̂b̂b̂b̂b̂B.'),
          p('Idea: s_{0} recorre hasta la letra. Con B, e vuelve borrando. Con A: u_{0} marca cada 1 (X) y u_{1} lo copia al final; cuando no quedan 1, v_{0} hace lo mismo con los 2 (Y); r_{0} restaura las marcas.')
          + mt_html(mt7, ['1', '2', 'A', 'B', 'X', 'Y', BL], ['1', '2', 'A', 'B'], ['1', '2', 'A', 'B', 'X', 'Y', BL])
@@ -129,33 +129,31 @@ s3: 0/0,I; 1/1,I; b/b,D->qf""", 's0', ['qf'])
     for v in range(0, 300):
         w = bin(v)[2:]
         assert int(corre_mt(mt_mas, w)[1], 2) == v + 2, w
-    X.append(dict(t='25/07/2024', sub='Examen final · 100 puntos · hoja de un alumno corregida (41,5)', q=[
+    X.append(dict(t='25/07/2024', sub='Examen final · 100 puntos', q=[
         ('1', '10 puntos', p('Algoritmo de Thompson: a) defina qué es; b) dada la expresión L = (0 + 1)^{*}, aplíquelo.'),
          p('a) Construye un AFND-λ a partir de una expresión regular: un autómata chico por cada símbolo y reglas fijas para la unión, la concatenación y la clausura, con un solo estado inicial y uno final.',
            'b) 0 y 1 son dos autómatas de una transición (3 –0→ 4 y 5 –1→ 6); la unión agrega 2 y 7 con transiciones λ; la clausura agrega 1 y 8, la vuelta 7 –λ→ 2 y el salto 1 –λ→ 8 (para la palabra vacía).')
-         + fig(grafo_af(th)) + p('Acepta {0, 1}^{*}, como la expresión.') + nota('En la hoja corregida la b) estaba mal: faltaban las transiciones λ de la clausura.')),
+         + fig(grafo_af(th)) + p('Acepta {0, 1}^{*}, como la expresión.')),
         ('2', '10 puntos', p('Complejidad de la máquina de Turing: a) ¿qué estudia la teoría de la computabilidad? b) Nombrar, explicar y dar un ejemplo de cada indicador o parámetro de la complejidad computacional.'),
          p('a) Qué problemas se pueden resolver con un procedimiento efectivo (un algoritmo, una MT) y cuáles no: qué es computable.',
            'b) ' + ok('Complejidad temporal T(n)') + ': movimientos que hace la MT con una entrada de largo n (una MT que recorre la cadena una vez: T(n) = n + 1, lineal). ' + ok('Complejidad espacial E(n)') + ': celdas de cinta que usa (una MT que copia la cadena: E(n) = 2n + 1). Se comparan por su orden: O(1), O(n), O(n^{2}), O(2^{n})…')),
         ('3', '10 puntos', p('Analizadores sintácticos: a) exprese en símbolos cómo se construye un ASA a partir de una GIC; b) ¿qué significa LL(k)? c) Los analizadores sintácticos se caracterizan por ser no deterministas. Explique por qué.'),
          p('a) AP = (Σ_{T}, Σ_{T} ∪ Σ_{N} ∪ {#}, {p, q}, p, {q}, f, #) con ' + ok('f(p, a, z) = (p, za)') + ' para todo a ∈ Σ_{T} y z ∈ Γ (desplazar), ' + ok('f(p, λ, α) = (p, A)') + ' por cada A := α (reducir) y ' + ok('f(p, λ, #S) = (q, #)') + ' (aceptar).',
            'b) Left to right, Leftmost derivation, con k símbolos de preanálisis: analizador descendente predictivo.',
-           'c) En el ASD, un no terminal con varias reglas da varias transiciones posibles con el mismo tope; en el ASA, en cada paso puede desplazar o reducir (y a veces reducir de varias formas). Hay más de un movimiento posible: se resuelve con preanálisis.')
-         + nota('En la hoja corregida la a) estaba mal.')),
+           'c) En el ASD, un no terminal con varias reglas da varias transiciones posibles con el mismo tope; en el ASA, en cada paso puede desplazar o reducir (y a veces reducir de varias formas). Hay más de un movimiento posible: se resuelve con preanálisis.')),
         ('4', '5 puntos', p('En el proceso de minimización de un AF, ¿qué se debe verificar para que finalice el proceso?'),
          p('Que ' + ok('Q/E_{k+1} = Q/E_{k}') + ': una pasada no separa ninguna clase.')),
         ('5', '15 puntos', p('Exprese qué etapas y/o fases del proceso de compilación realizan estas actividades.'),
          tab([['Actividad', 'Etapa o fase'], ['Su salida es apropiada al recurso máquina en el que va a operar y al sistema operativo sobre el que se ejecutará', 'Generación de código (objeto), etapa de síntesis'],
               ['Reúne información sobre las declaraciones y verificación de tipos de variables', 'Análisis semántico'], ['Registra los nombres de los símbolos, es completada en varias fases', 'Tabla de símbolos'],
-              ['Se dice que tiene fuerte dependencia del programa fuente', 'Etapa de análisis'], ['Se identifican uno o más lexemas de cada cadena de caracteres', 'Análisis léxico']], 't izq')
-         + nota('En la hoja corregida, para la primera, «etapa de síntesis» a secas no alcanzó: es la generación de código.')),
+              ['Se dice que tiene fuerte dependencia del programa fuente', 'Etapa de análisis'], ['Se identifican uno o más lexemas de cada cadena de caracteres', 'Análisis léxico']], 't izq')),
         ('6', '30 puntos', p('Dado el dígrafo de un AFND (q inicial; q –dígito→ u, de aceptación con lazo dígito; q –dígito→ r, con lazo dígito; r –punto→ s; s –dígito→ t, de aceptación con lazo dígito), se pide: a) con sus palabras, qué lenguaje reconoce (3p); b) por qué es no determinista (2p); c) la tabla de la función de transición (5p); d) el AFD equivalente, tabla y grafo (10p); e) una gramática regular que describa el mismo lenguaje (10p). (d = dígito, p = punto)'),
          p('a) ' + ok('Números naturales o números con parte decimal') + ': uno o más dígitos, o dígitos, un punto y dígitos.', 'b) Desde q, con un dígito, puede ir a u o a r.')
          + dos(fig(grafo_af(nd)), tabla_af(nd)) + p('d)') + tnd + dos(tabla_af(ndd, lam=False, det=True), fig(grafo_af(ndd)))
-         + p('e) Del AFD: ' + ok('G = ({d, p}, {S, A, B}, S, {S := dA | d, A := dA | d | pB, B := dB | d})') + '.') + nota('En la hoja corregida, d) y e) estaban sin hacer o mal.')),
+         + p('e) Del AFD: ' + ok('G = ({d, p}, {S, A, B}, S, {S := dA | d, A := dA | d | pB, B := dB | d})') + '.')),
         ('7', '15 puntos', p('Construya una MT que sume 10 (dos, en binario) a la cadena binaria de cualquier longitud no vacía que reciba como entrada. Ejemplo: 11011 → 11101. (5p) Escriba su definición formal.'),
          p('Idea: ir al final, saltear el último bit (sumar 10 es sumar 1 al penúltimo) y sumar 1 ahí con acarreo: un 1 pasa a 0 y sigue a la izquierda; un 0 o un blanco pasan a 1 y termina.')
-         + mt_html(mt_mas, ['0', '1', BL], ['0', '1'], ['0', '1', BL]) + p('Comprobado con todos los números del 0 al 299: 1 → 11, 11011 → 11101.')),
+         + mt_html(mt_mas, ['0', '1', BL], ['0', '1'], ['0', '1', BL]) + p('Ejemplos: 1 → 11 y 11011 → 11101.')),
     ]))
 
     # ───────────────────────── 27/07/2023 ─────────────────────────
@@ -183,14 +181,12 @@ c: A/a,I; B/b,I; ├/├,N->d
 d: ├/├,D->e
 e: a/a,D; b/b,D; ┤/┤,P->qf""", 'q0', ['qf'], blanco='_')
     for w in palabras('ab', 8): assert corre_ala(ala9, w)[:2] == (True, w[::-1]), w
-    X.append(dict(t='27/07/2023', sub='Examen final · 100 puntos · hoja de un alumno corregida', q=[
+    X.append(dict(t='27/07/2023', sub='Examen final · 100 puntos', q=[
         ('1', '8 puntos', p('Siendo el AFD = (Σ_{e} = {0, 1}, Q = {p, q, r, s}, q_{0} = p, A = {p, s}, f), complete escribiendo INI (si es inicial), FIN (si es final), NIN (si no es ni inicial ni final) o XXX (si no es configuración): (r, 001) · (p, λ) · (r, 0) · (s, λ). ¿En este caso el AFD reconoce la palabra vacía λ? SÍ, NO o no se puede saber. Justifique.'),
          tab([['(r, 001)', '(p, λ)', '(r, 0)', '(s, λ)'], ['NIN', 'FIN (y es la inicial si la entrada es λ)', 'NIN', 'FIN']])
-         + p('Una configuración inicial es (p, α) con toda la cadena por leer; una final, (q, λ). ¿Reconoce λ? ' + ok('Sí') + ': el estado inicial p es de aceptación, así que (p, λ) es a la vez inicial y de aceptación.')
-         + nota('En la hoja corregida, «no, porque es determinista» se marcó mal.')),
+         + p('Una configuración inicial es (p, α) con toda la cadena por leer; una final, (q, λ). ¿Reconoce λ? ' + ok('Sí') + ': el estado inicial p es de aceptación, así que (p, λ) es a la vez inicial y de aceptación.')),
         ('2', '8 puntos', p('Complete: una cadena es ambigua cuando… y una gramática es ambigua cuando…'),
-         p('Una cadena es ambigua cuando ' + ok('tiene más de un árbol de derivación') + ' (o más de una derivación por izquierda). Una gramática es ambigua cuando ' + ok('genera al menos una cadena ambigua') + '.')
-         + nota('«Tiene dos derivaciones desde el axioma» no alcanza: casi toda cadena tiene varias derivaciones; lo que importa son los árboles.')),
+         p('Una cadena es ambigua cuando ' + ok('tiene más de un árbol de derivación') + ' (o más de una derivación por izquierda). Una gramática es ambigua cuando ' + ok('genera al menos una cadena ambigua') + '.')),
         ('3', '10 puntos', p('Describa en símbolos la aceptación de lenguajes solo por vaciado de pila de un AP. Indique un ejemplo de un lenguaje que solo pueda ser reconocido por un AP y no por un AF.'),
          p(ok('L = {α ∈ Σ_{E}^{*} / (q_{0}, α, #) ⊢^{*} (q, λ, #), q ∈ Q}') + ' (no importa si q es de aceptación). Ejemplo: {0^{n}1^{n} / n ≥ 1}: hay que contar los 0, y un AF no tiene memoria para eso.')),
         ('4', '10 puntos', p('Si en la minimización de un AFD los estados A y B resultan equivalentes de longitud n > 0, entonces: ¿A y B son equivalentes de longitud n − 1? ¿Y de longitud n + 1? Si B no es de aceptación y A es el inicial, ¿λ es aceptada? (SÍ / NO / no se puede saber)'),
@@ -199,22 +195,20 @@ e: a/a,D; b/b,D; ┤/┤,P->qf""", 'q0', ['qf'], blanco='_')
         ('5', '6 puntos', p('Dé las medidas de complejidad estudiadas. ¿Cuál podría ser útil y cuál no para determinar la complejidad de un problema resuelto con un ALA? Explique la medida y justifique.'),
          p('Temporal T(n), espacial E(n) y estructural de Shannon (|Q| · |Γ|). Con un ALA ' + ok('sirven la temporal y la estructural') + '; la ' + ok('espacial no aporta') + ': el ALA no puede salirse de ├α┤, así que siempre usa n + 2 celdas.')),
         ('6', '8 puntos', p('En una gramática con atributos: a) ¿qué es un atributo? b) ¿Cómo se clasifican según la forma de calcular sus valores? c) ¿Y según cuándo se determinan?'),
-         p('a) Una propiedad asociada a un símbolo de la gramática (terminal o no terminal), como su valor, su tipo o su dirección, que se calcula con las reglas semánticas de las producciones.', 'b) ' + ok('Sintetizados y heredados') + '. c) ' + ok('Estáticos') + ' (al compilar) y ' + ok('dinámicos') + ' (al ejecutar).')
-         + nota('El docente pidió ser más específico que «está relacionado con Σ_{T} y Σ_{N}».')),
+         p('a) Una propiedad asociada a un símbolo de la gramática (terminal o no terminal), como su valor, su tipo o su dirección, que se calcula con las reglas semánticas de las producciones.', 'b) ' + ok('Sintetizados y heredados') + '. c) ' + ok('Estáticos') + ' (al compilar) y ' + ok('dinámicos') + ' (al ejecutar).')),
         ('7', '20 puntos', p('G = ({x, y, z}, {S, T, U, V, W}, S, P), P = {S := xTV | yU | zxW | λ, T := xT | yUV | zyVy | λ, U := yU | W, V := xyV | zW | λ, W := yWx | zUx}. a) Obtener la gramática bien formada equivalente (10). b) Definirla formalmente (2,5). c) Obtener la equivalente en forma normal de Greibach (5). d) Definirla formalmente (2,5).'),
          p('a) Limpieza: U y W son superfluos (U := yU | W y W := yWx | zUx se llaman entre sí y ninguno termina); se van S := yU, S := zxW, T := yUV y V := zW. No hay inaccesibles ni redenominaciones.',
            'Reglas λ: S := λ se queda (S es el axioma y no aparece a la derecha). T := λ y V := λ se eliminan agregando las versiones sin T o sin V: S := xT | xV | x, T := x, T := zyy, V := xy.',
            'b) ' + ok('G\' = ({x, y, z}, {S, T, V}, S, {S := xTV | xT | xV | x | λ, T := xT | x | zyVy | zyy, V := xyV | xy})'),
            'c) No hay recursividad por izquierda y todas empiezan con terminal; solo hay que cambiar las y que no van primero por Y := y.',
-           'd) ' + ok('G\'\' = ({x, y, z}, {S, T, V, Y}, S, {S := xTV | xT | xV | x | λ, T := xT | x | zYVY | zYY, V := xYV | xY, Y := y})'), 'Comprobado: las tres generan lo mismo (hasta largo 8).')),
+           'd) ' + ok('G\'\' = ({x, y, z}, {S, T, V, Y}, S, {S := xTV | xT | xV | x | λ, T := xT | x | zYVY | zYY, V := xYV | xY, Y := y})'))),
         ('8', '15 puntos', p('Dado L = {0^{2n} (11)^{n+1} / n ≥ 1}: a) obtener las 3 cadenas de menor longitud (2,5); b) construir un autómata con pila que acepte las cadenas del lenguaje (10); c) definirlo formalmente (2,5).'),
          p('a) n = 1: ' + ok('001111') + ' · n = 2: ' + ok('0000111111') + ' · n = 3: ' + ok('00000011111111') + '.',
            'b) Apila una X por cada 0, controlando que sean pares (q_{1}/q_{2}). Cada 1 desapila una X: los 2n primeros 1 vacían la pila y tienen que sobrar exactamente dos más (q_{3} → q_{4} → q_{5}).')
          + fig(grafo_ap(ap8, estados_ap(ap8))) + def_ap(ap8, estados_ap(ap8), ['0', '1'], ['X', '#']) + tabla_operativa(acepta_ap(ap8, '001111'))),
         ('9', '15 puntos', p('Diseñar y definir formalmente un ALA que, dada una cadena sobre Σ = {a, b}, invierta la cadena. Ejemplos: ├ab┤ → ├ba┤ · ├baaba┤ → ├abaab┤.'),
          p('Idea: el ALA no tiene cinta extra, así que intercambia los extremos. q_{1} busca el primer símbolo sin procesar, lo cambia por * y lo «lleva» en el estado (r_{a} o r_{b}) hasta el último sin procesar; ahí escribe el que lleva (en mayúscula, ya procesado) y vuelve con el que levantó (l_{a}/l_{b}) hasta el *. Al terminar, c pasa las mayúsculas a minúsculas y e lleva el cabezal hasta ┤.')
-         + mt_html(ala9, ['├', 'a', 'b', 'A', 'B', '*', '┤'], ['a', 'b'], ['a', 'b', 'A', 'B', '*', '├', '┤'], ala=True)
-         + p('Comprobado con todas las cadenas de hasta 8 símbolos.')),
+         + mt_html(ala9, ['├', 'a', 'b', 'A', 'B', '*', '┤'], ['a', 'b'], ['a', 'b', 'A', 'B', '*', '├', '┤'], ala=True)),
     ]))
 
     # ───────────────────────── Sin fecha (A) ─────────────────────────
@@ -244,7 +238,7 @@ r0: X/2,I; Y/4,I; 1/1,I; 3/3,I; b/b,D->qf""", 's0', ['qf'])
         ('3', '10 puntos', p('Una de las características de los analizadores sintácticos descendentes es ser no deterministas. Explique por qué y dé un ejemplo.'),
          p('Cuando en el tope hay un no terminal con varias producciones, hay varias transiciones λ posibles (una por regla) y no sabe cuál conviene. Ejemplo: A := aB | b da λ, A/Ba y λ, A/b; la correcta depende del próximo símbolo de la entrada, y se elige con preanálisis (LL(1)).')),
         ('4', '10 puntos', p('Exprese en símbolos el movimiento generalizado desde la configuración inicial a la de aceptación de una MT, indicando qué significa cada símbolo.'),
-         p(ok('(q_{0}, b̂αb̂, 1) ⊢^{*} (q_{f}, b̂βb̂, k), q_{f} ∈ A') + ' (ver el final del 19/12/2024).') + nota('En la hoja, poner solo (q_{0}, b̂αb̂, b̂c) no sumó.')),
+         p(ok('(q_{0}, b̂αb̂, 1) ⊢^{*} (q_{f}, b̂βb̂, k), q_{f} ∈ A') + ' (ver el final del 19/12/2024).')),
         ('5', '6 puntos', p('Enumere las características de una máquina abstracta.'),
          ul('Lee símbolos de una cinta de entrada dividida en celdas, con un cabezal.', 'Tiene un conjunto finito de estados, uno inicial y (si reconoce) estados de aceptación.', 'La rige una función de transición: según el estado y lo que lee, pasa a otro estado (y, según la máquina, escribe, apila o mueve el cabezal).',
             'El tiempo es discreto: un movimiento por intervalo.', 'Puede tener memoria auxiliar (pila, cinta) y salida (las traductoras).')),
@@ -257,12 +251,10 @@ r0: X/2,I; Y/4,I; 1/1,I; 3/3,I; b/b,D->qf""", 's0', ['qf'])
          p('a) Innecesaria: E := E. Superfluo: F (F := aF nunca termina) → se va S := bF. Inaccesible: E, y el terminal c.', ok('G\' = ({a, b}, {T, Q, R, S}, T, {T := Qb | Sa, Q := Qb | bR | S, R := a | b | λ, S := a})'),
            'b) No generativa R := λ → Q := bR | b. Redenominación Q := S → Q := a.', ok('G\'\' = ({a, b}, {T, Q, R, S}, T, {T := Qb | Sa, Q := Qb | bR | b | a, R := a | b, S := a})'),
            'c) Q := Qb es recursiva por izquierda: ' + ok('Q := bR | b | a | bRX | bX | aX, X := b | bX'),
-           'd) En T se reemplaza Q por sus alternativas y S por a; las b y a que no van primero pasan a Z := b y U := a (Q y S quedan inaccesibles):', ok('T := bRZ | bZ | aZ | bRXZ | bXZ | aXZ | aU, R := a | b, X := b | bX, Z := b, U := a'),
-           'Comprobado: todas generan las mismas palabras (hasta largo 8).')),
+           'd) En T se reemplaza Q por sus alternativas y S por a; las b y a que no van primero pasan a Z := b y U := a (Q y S quedan inaccesibles):', ok('T := bRZ | bZ | aZ | bRXZ | bXZ | aXZ | aU, R := a | b, X := b | bX, Z := b, U := a'))),
         ('9', '25 puntos', p('Dado Σ_{E} = {1, 2, 3, 4}, diseñar una MT que, al leer una cadena, grabe a su derecha un asterisco y a continuación copie todos los símbolos pares que contenga, en orden creciente. Dar su definición formal. Ejemplo: 31242 → 31242*224.'),
          p('Idea: graba * al final. Después, de izquierda a derecha, marca cada 2 (X) y lo copia al final; cuando no quedan 2, hace lo mismo con los 4 (Y). Al terminar restaura las marcas.')
-         + mt_html(mt9, ['1', '2', '3', '4', '*', 'X', 'Y', BL], ['1', '2', '3', '4'], ['1', '2', '3', '4', '*', 'X', 'Y', BL])
-         + p('Comprobado con todas las cadenas de hasta 5 símbolos.')),
+         + mt_html(mt9, ['1', '2', '3', '4', '*', 'X', 'Y', BL], ['1', '2', '3', '4'], ['1', '2', '3', '4', '*', 'X', 'Y', BL])),
     ]))
 
     # ───────────────────────── Sin fecha (B) ─────────────────────────
@@ -282,8 +274,7 @@ q6: 0/0,D; 1/1,D; O/O,D; ┤/┤,P->qf""", 'q0', ['qf'])
         ('1', '9 puntos', p('Estructura conceptual del compilador: para la etapa de análisis, complete por fase la máquina abstracta relacionada y los errores que aparecen en cada una (puede usar ejemplos de shell script, SOP o algoritmos).'),
          tab([['Fase', 'Máquina abstracta', 'Errores'], ['1: Análisis léxico', 'Autómata finito (AFD)', 'Símbolos que no son del alfabeto, identificadores o números mal formados (3x, 1.2.3)'],
               ['2: Análisis sintáctico', 'Autómata con pila', 'Estructura incorrecta: falta un ;, paréntesis o llaves desbalanceados, un if sin condición'],
-              ['3: Análisis semántico', 'Gramática con atributos, evaluada sobre el analizador sintáctico (AP)', 'Identificador sin declarar, tipos incompatibles, cantidad de parámetros equivocada']], 't izq')
-         + nota('En la hoja corregida, poner «analizador lexicográfico» o «analizador sintáctico» como máquina se marcó mal: pedían el autómata.')),
+              ['3: Análisis semántico', 'Gramática con atributos, evaluada sobre el analizador sintáctico (AP)', 'Identificador sin declarar, tipos incompatibles, cantidad de parámetros equivocada']], 't izq')),
         ('2', '9 puntos', p('Explique la jerarquía de lenguajes de Chomsky: indique tipo, nombre y formato de las reglas de producción.'), CHOMSKY + p('Es inclusiva: tipo 3 ⊂ tipo 2 ⊂ tipo 1 ⊂ tipo 0.')),
         ('3', '12 puntos', p('Complete la tabla para AFND-λ, APD y MT: lenguaje aceptado (tipo y nombre, 3p), definición formal (3p) y función de transición (6p).'),
          tab([['Máquina', 'Lenguaje', 'Definición formal', 'Función de transición'], ['AFND-λ', 'Tipo 3, regulares', '(Σ_{E}, Q, q_{0}, A, f)', 'f: Q × (Σ_{E} ∪ {λ}) → P(Q)'],
@@ -331,7 +322,7 @@ QUIZ = [
     quiz('una', '¿Qué debe verificarse para que termine la minimización de un autómata finito?', [['Q/E_{k+1} = Q/E_{k}', True], ['Que queden dos clases', False], ['Que Q/E_{0} tenga un solo estado', False], ['Que todos los estados sean de aceptación', False]],
          'Cuando una pasada no separa ninguna clase, se termina.', F('25/07/2024')),
     quiz('una', '¿Qué etapa o fase «tiene su salida apropiada al recurso máquina y al sistema operativo» donde se va a ejecutar?', [['Generación de código objeto', True], ['Análisis semántico', False], ['Optimización de código intermedio', False], ['Análisis léxico', False]],
-         'Es la generación de código, en la etapa de síntesis. «Etapa de síntesis» a secas no alcanzó en la corrección.', F('25/07/2024')),
+         'Es la generación de código, en la etapa de síntesis.', F('25/07/2024')),
     quiz('una', 'Se dice que tiene fuerte dependencia del programa fuente:', [['La etapa de análisis', True], ['La etapa de síntesis', False], ['La optimización', False], ['El enlazador', False]],
          'El análisis depende del lenguaje fuente; la síntesis, de la máquina destino.', F('25/07/2024')),
     quiz('varias', 'En el AFND con q –dígito→ u (u acepta, lazo dígito), q –dígito→ r (lazo dígito), r –punto→ s y s –dígito→ t (t acepta, lazo dígito), ¿qué es cierto?',

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sintaxis y Semántica de los Lenguajes · parciales y finales anteriores, pasados en limpio desde las fotos (sin nombres,
-legajos ni notas de nadie) y resueltos. Cada examen va primero «en papel», como lo entrega la cátedra y con la respuesta
-corta escrita a mano (ssl_papel.py), y enseguida su resolución completa. Cada autómata, máquina y gramática de las resoluciones se comprueba con
+legajos ni notas de nadie) y resueltos «en papel» (ssl_papel.py): la hoja del examen como la entrega la cátedra, con lo
+importante resaltado y la respuesta escrita a mano, y después el desarrollo de las consignas que no entran a mano. Cada autómata, máquina y gramática de las resoluciones se comprueba con
 ssl_maquinas.py antes de dibujarse (si algo no da, el script se corta).
 
 Los datos están en ssl_parciales_p1.py, ssl_parciales_p2.py y ssl_parciales_final.py; cada uno tiene examenes() (lo que
@@ -79,23 +79,9 @@ def fuentes(carpeta):
 
 def portada(titulo, bajada, examenes, css_f):
     indice = ''.join(f'<tr><td>{x["t"]}</td><td>{x["sub"]}</td></tr>' for x in examenes)
-    como = ('Cada examen está dos veces. Primero, <b>la hoja como la entrega la cátedra</b>, pasada en limpio desde las fotos, con la '
-            'respuesta corta escrita a mano (y en rojo lo que marcó el docente, cuando la hoja estaba corregida). Después, '
-            '<b>la resolución completa</b>, consigna por consigna. Los autómatas y máquinas se probaron con un programa (aceptan lo que '
-            'tienen que aceptar y nada más), así que podés confiar en los grafos y las tablas. En las pilas el tope va a la derecha '
-            '(#xy: y es el tope), como en clase.')
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{titulo}</title><style>{css_f}{CSS}</style></head><body>'
             f'<div class="cab"><small>Sintaxis y Semántica de los Lenguajes</small><h1>{titulo}</h1><p>{bajada}</p></div>'
-            f'<div class="como">{como}</div><table class="indice">{indice}</table></body></html>')
-
-
-def resolucion(x, css_f):
-    cuerpo = f'<h2>{x["t"]} · Resolución</h2><div class="sub">{x["sub"]}</div>'
-    cuerpo += '<div class="banda">Hasta acá, el examen como lo entregan. Desde acá, la resolución.' + (f' {x["intro"]}' if x.get('intro') else '') + '</div>'
-    for n, pts, en, rta in x['q']:
-        cuerpo += (f'<div class="q"><div class="qh"><span class="n">{n}</span><span class="pts">{pts}</span></div>'
-                   f'<div class="en">{en}</div><div class="rs"><b class="rt">Resolución</b>{rta}</div></div>')
-    return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{css_f}{CSS}</style></head><body>{cuerpo}</body></html>')
+            f'<table class="indice">{indice}</table></body></html>')
 
 
 def imprimir(doc, destino):
@@ -106,27 +92,27 @@ def imprimir(doc, destino):
 
 
 def armar_pdf(parte, titulo, bajada, examenes, destino, css_f, html_dir=None):
-    """portada, y por cada examen: la hoja en papel (anotada) y su resolución. Pie y número solo en las hojas de resolución."""
+    """la portada con el índice y, por cada examen, la hoja (resaltada y resuelta a mano) y su desarrollo"""
     import pymupdf
-    out, toc, pies = pymupdf.open(), [], []
+    out, toc, numerar = pymupdf.open(), [], []
     with tempfile.TemporaryDirectory() as tmp:
         p = os.path.join(tmp, 'portada.pdf'); imprimir(portada(titulo, bajada, examenes, css_f), p)
-        out.insert_pdf(pymupdf.open(p)); pies += range(len(out))
+        out.insert_pdf(pymupdf.open(p))
         for i, x in enumerate(examenes):
             h = os.path.join(tmp, f'h{i}.pdf'); PAPEL.a_pdf(PAPEL.hoja(x, parte), h, CHROMIUM)
-            r = os.path.join(tmp, f'r{i}.pdf'); imprimir(resolucion(x, css_f), r)
+            n0 = len(out); out.insert_pdf(pymupdf.open(h))
+            toc += [[1, x['t'], n0 + 1], [2, 'El examen', n0 + 1]]
+            dev = PAPEL.desarrollo(x, parte)
+            if dev:
+                r = os.path.join(tmp, f'd{i}.pdf'); PAPEL.a_pdf(dev, r, CHROMIUM, css_f)
+                n1 = len(out); out.insert_pdf(pymupdf.open(r)); numerar += range(n1, len(out))
+                toc.append([2, 'Desarrollo', n1 + 1])
             if html_dir and i == 0:
                 open(os.path.join(html_dir, os.path.basename(destino).replace('.pdf', '-hoja.html')), 'w').write(PAPEL.hoja(x, parte))
-            n0 = len(out)
-            out.insert_pdf(pymupdf.open(h)); n1 = len(out)
-            out.insert_pdf(pymupdf.open(r)); pies += range(n1, len(out))
-            toc += [[1, x['t'], n0 + 1], [2, 'El examen, como lo entregan', n0 + 1], [2, 'Resolución', n1 + 1]]
-    pie = 'Sintaxis y Semántica de los Lenguajes · ' + titulo
-    for i in pies:
+    for i in numerar:
         pag = out[i]; r = pag.rect
-        pag.insert_text((40, r.height - 20), pie, fontsize=6.5, color=(.39, .45, .55))
         t = f'{i + 1} / {len(out)}'
-        pag.insert_text((r.width - 40 - pymupdf.get_text_length(t, fontsize=6.5), r.height - 20), t, fontsize=6.5, color=(.39, .45, .55))
+        pag.insert_text((r.width - 40 - pymupdf.get_text_length(t, fontsize=7), r.height - 20), t, fontsize=7, color=(.3, .3, .3))
     out.set_toc(toc)
     out.set_metadata({'title': titulo, 'author': '', 'subject': '', 'keywords': '', 'creator': '', 'producer': '', 'creationDate': '', 'modDate': ''})
     out.del_xml_metadata()

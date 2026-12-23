@@ -1,12 +1,11 @@
-# Sintaxis y Semántica · la hoja de cada examen «en papel», como la entrega la cátedra, con lo que escribiría a mano
-# alguien que lo resolvió (letra Caveat en birome azul; en rojo, lo que marcó el docente). Después de la hoja va la
-# resolución de siempre (ssl_parciales.py arma el PDF: hoja, resolución, hoja, resolución…).
-#
-# La hoja copia el formato de la cátedra: escudo de la UTN y facultad a la izquierda, el título del examen, la materia y el
-# tema al centro, nota, curso, fecha y docente a la derecha, el renglón de «Apellido y Nombres / Legajo», la tabla de
-# consignas con el puntaje en la segunda columna y el pie con el ciclo lectivo. Letra Calibri (Carlito, que mide igual).
-# Lo escrito a mano sale de la misma resolución: la respuesta corta de cada consigna (lo que va resaltado en verde) y las
-# notas de lo que marcó el docente en las hojas corregidas.
+# Sintaxis y Semántica · cada examen «en papel», como lo entrega la cátedra, resuelto por alguien que lo estudió:
+#  1) la hoja del examen completa (escudo y encabezado de la UTN, tabla de consignas con el puntaje, letra Calibri
+#     —Carlito, que mide igual—), con lo importante de cada consigna resaltado y la respuesta escrita a mano
+#     (Caveat en birome azul) en el espacio de cada consigna;
+#  2) después, solo para las consignas que no entran a mano (grafos, tablas, pasos), el «desarrollo», con el mismo
+#     aspecto de hoja: el número y el puntaje de la consigna a la izquierda y el desarrollo al lado, sin repetir el
+#     enunciado ni lo que ya está escrito.
+# ssl_parciales.py arma los PDF (hoja, desarrollo, hoja, desarrollo…) a partir de los datos de cada examen.
 import base64, html, os, re, subprocess, tempfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -30,24 +29,67 @@ body { margin: 0; font-family: Carlito, Calibri, 'DejaVu Sans', sans-serif; font
 .alu { display: flex; justify-content: space-between; font-size: 11pt; margin: 7pt 2pt 5pt; }
 table.cons { width: 100%; border-collapse: collapse; }
 table.cons td { border: .7pt solid #000; padding: 4pt 6pt; vertical-align: top; }
-table.cons td.n { width: 16pt; text-align: center; font-weight: 700; }
+table.cons td.n { width: 18pt; text-align: center; font-weight: 700; }
 table.cons td.pt { width: 30pt; text-align: center; font-size: 9.5pt; }
 table.cons tr { break-inside: avoid; }
-.en p { margin: 0 0 3pt; } .en ul, .en ol { margin: 1pt 0 3pt 15pt; padding: 0; } .en li { margin: 1pt 0; }
+.en p, .dev p { margin: 0 0 3pt; } .en ul, .en ol, .dev ul, .dev ol { margin: 1pt 0 3pt 15pt; padding: 0; } .en li, .dev li { margin: 1pt 0; }
 .en .res { font-weight: 400; background: none; color: inherit; padding: 0; }
-.en table.t { border-collapse: collapse; margin: 4pt 0; font-size: 9.5pt; }
-.en table.t td, .en table.t th { border: .6pt solid #000; padding: 1pt 6pt; text-align: center; background: #fff; }
-.en table.t th { font-weight: 700; }
+table.t { border-collapse: collapse; margin: 4pt 0; font-size: 9.5pt; background: #fff; break-inside: avoid; }
+table.t td, table.t th { border: .6pt solid #000; padding: 1pt 6pt; text-align: center; }
+table.t th { font-weight: 700; background: #f1f1f1; }
+table.t.izq td { text-align: left; }
+table.t.mt td { font-size: 8.4pt; white-space: nowrap; padding: 1pt 4pt; }
 .en .fig svg { max-width: 60%; }
 .en .tip, .en .pie { display: none; }
-.mano { font-family: Mano; color: #1d4ed8; font-size: 13.5pt; line-height: 1.06; margin: 5pt 0 2pt 4pt; transform: rotate(-.5deg); transform-origin: 0 0; }
+mark { background: linear-gradient(transparent 12%, rgba(253, 224, 71, .75) 12%, rgba(253, 224, 71, .75) 88%, transparent 88%); color: inherit; padding: 0 1pt; }
+.mano { font-family: Mano; color: #1d4ed8; font-size: 13.5pt; line-height: 1.08; margin: 5pt 0 2pt 4pt; transform: rotate(-.4deg); transform-origin: 0 0; }
+.mano b { font-weight: 700; }
 .mano sup, .mano sub { font-size: .7em; }
-.mano.rojo { color: #c81e1e; font-size: 12.5pt; transform: rotate(.4deg); }
-.mano .tilde { font-weight: 700; }
-.arriba { font-family: Mano; color: #15803d; font-size: 13pt; text-align: right; margin: -2pt 0 2pt; transform: rotate(-.8deg); }
+.mano .atras { color: #475569; font-size: 12pt; }
+.mano.it { margin: 1pt 0 3pt 2pt; font-size: 13pt; }
+.circ { display: inline-block; border: 1.3pt solid #1d4ed8; border-radius: 50%; padding: 0 2pt; margin: -1pt 1pt -1pt 1pt; transform: rotate(-8deg); }
+table.tmano { border-collapse: collapse; margin: 2pt 0 2pt 0; font-size: 12.5pt; line-height: 1.05; }
+table.tmano td, table.tmano th { border: .9pt solid rgba(29, 78, 216, .5); padding: 1pt 5pt; text-align: left; vertical-align: top; }
+table.tmano th { font-weight: 700; }
 .pie2 { display: flex; justify-content: space-between; font-size: 8.2pt; color: #333; margin-top: 6pt; }
+/* desarrollo */
+.devcab { display: flex; justify-content: space-between; align-items: baseline; border-bottom: .8pt solid #000; padding-bottom: 3pt; margin-bottom: 6pt; }
+.filas { border-top: .7pt solid #000; }
+.fila { display: grid; grid-template-columns: 30pt 42pt 1fr; border: .7pt solid #000; border-top: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.fila > div { padding: 4pt 6pt; }
+.fila .n { border-right: .7pt solid #000; text-align: center; font-weight: 700; padding: 4pt 0; }
+.fila .pt { border-right: .7pt solid #000; text-align: center; font-size: 9.5pt; padding: 4pt 0; }
+.fila .c { min-width: 0; }
+.dev .item { margin: 0 0 5pt; }
+.dev p:has(> b:only-child), .dev .item > b:first-child { break-after: avoid; }
+.dev .item > p:first-of-type { display: inline; }
+.devcab b { font-size: 13pt; } .devcab span { font-size: 9.5pt; color: #333; }
+.dev .res { background: linear-gradient(transparent 10%, rgba(253, 224, 71, .7) 10%, rgba(253, 224, 71, .7) 90%, transparent 90%); font-weight: 700; padding: 0 2pt; }
+.dev .tip { font-style: italic; color: #444; margin: 3pt 0; }
+.dev .fig { margin: 4pt 0; text-align: center; break-inside: avoid; }
+.dev .fig svg { height: auto; }
+.dev .fig .pie { font-size: 8pt; color: #555; }
+.dev .mono { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.6pt; }
+.dev .dos { display: flex; gap: 14pt; align-items: flex-start; flex-wrap: wrap; }
 sub, sup { font-size: .72em; line-height: 0; }
 """
+
+# lo que se resalta en cada consigna: lo primero que aparece de esta lista (lo que pide, en pocas palabras)
+CLAVES = [
+    'estado final y vaciado de pila', 'gramática atribuida', 'mecanismo de evaluación', 'máquina abstracta más restrictiva', 'más restrictiva', 'determinista o no determinista', 'determinista o no',
+    'segundo y el tercer movimiento', 'segundo y tercer movimiento', 'primeros 3 movimientos', 'tabla operativa', 'árbol de descripciones instantáneas',
+    'árbol de configuraciones', 'complejidad estructural', 'complejidad espacial', 'complejidad temporal', 'definición formal', 'Definir formalmente',
+    'forma normal de Greibach', 'Forma Normal de Greibach', 'forma normal de Chomsky', 'Forma Normal de Chomsky', 'FNG', 'FNC',
+    'recursividad por izquierda', 'recursión por izquierda', 'gramática limpia', 'Gramática Limpia', 'bien formada', 'AFD mínimo', 'mínimo',
+    'no conexos', 'conjunto cociente', 'T y T', 'AFD equivalente', 'expresión regular', 'expresiones regulares', 'analizador sintáctico ascendente',
+    'analizador sintáctico descendente', 'Analizador Sintáctico Descendente', 'ASD', 'ASA', 'LL(k)', 'LR(k)', 'clase P', 'P y NP', 'tratables',
+    'ejecutora de procedimientos', 'ejecutoras de procedimientos', 'ejecutores de procedimientos', 'movimiento generalizado', 'configuración',
+    'descripción instantánea', 'función de transición', 'gramática con atributos', 'Gramática con Atributos', 'atributos', 'semántica',
+    'Algoritmo de Thompson', 'algoritmo de Thompson', 'Thompson', 'ambigua', 'jerarquía', 'Chomsky', 'equivalentes', 'Q/E', 'conexo',
+    'lenguaje generado', 'lenguaje aceptado', 'acepta', 'Máquina de Turing', 'máquina de Turing', 'MT', 'ALA', 'autómata con pila', 'AP',
+    'compilador', 'compilación', 'Mealy', 'Moore', 'AFDB', 'AFND', 'AFD', 'gramática', 'accesible', 'no deterministas',
+    'NP-completos', 'tiempo polinómico', 'clase de problemas P', 'iguales', 'minimización', 'características', 'movimiento',
+]
 
 
 def escudo_uri():
@@ -57,66 +99,181 @@ def escudo_uri():
     return 'data:image/png;base64,' + base64.b64encode(d.extract_image(info['xref'])['image']).decode()
 
 
-def _texto(h):
+def _plano(h):
+    """el texto de un HTML, sin etiquetas (salvo exponentes y subíndices)"""
     return html.unescape(re.sub(r'<(?!/?su[bp]\b)[^>]+>', '', h)).strip()
 
 
-def _corto(t, n):
-    t = re.sub(r'\s+', ' ', t)
-    if len(re.sub('<[^>]+>', '', t)) <= n: return t
-    corte = t[:n]
-    fin = max(corte.rfind('. '), corte.rfind(': '))         # mejor cortar donde termina una idea
-    if fin > n * .45:
-        return corte[:fin + 1]
-    corte = corte[:max(corte.rfind(' '), n * 2 // 3)]
-    return corte.rstrip(' ,;:·') + '…'
+def _largo(h): return len(re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', '', h))).strip())
 
 
-def _desde_ok(t, n):
-    """el texto de un renglón, desde un poco antes de lo resaltado, recortado a n"""
-    txt = _texto(t)
-    if len(txt) <= n: return txt
-    ok = _texto(re.search(r'<span class="res">(.*?)</span>', t, flags=re.S).group(1))
-    i = txt.find(ok)
-    if i > 25: txt = '…' + txt[i - 20:]
-    return _corto(txt, n)
+def necesita_desarrollo(rta):
+    """lo que no entra a mano en la hoja: grafos, tablas grandes, árboles o una resolución larga"""
+    return bool(re.search(r'<svg|<table|class="mono"', rta)) or _largo(rta) > 620
 
 
-def a_mano(rta):
-    """lo que alguien escribiría en la hoja: los renglones de la resolución que tienen la respuesta resaltada, recortados.
-    Si la consigna tiene varios ítems (una lista con respuesta en cada uno), una línea corta por ítem, numerada."""
-    items = re.findall(r'<li>(.*?)</li>', rta, flags=re.S)
-    con_ok = [(i, t) for i, t in enumerate(items, 1) if '<span class="res">' in t]
-    if len(con_ok) >= 3:
-        return '<br>'.join(f'{i}) {_desde_ok(t, 78)}' for i, t in con_ok[:9])
-    trozos = [t for t in re.split(r'</p>|</li>|</div>|<br\s*/?>', rta) if '<span class="res">' in t]
-    partes, largo = [], 0
-    for t in trozos:
-        txt = _desde_ok(t, 150)
-        if partes and largo + len(txt) > 240: break
-        partes.append(txt); largo += len(txt)
-    if not partes and '<table' in rta:                      # la respuesta es una tabla: una línea por fila
-        filas = re.findall(r'<tr>(.*?)</tr>', rta, flags=re.S)[1:]
-        lineas = []
-        for f in filas[:8]:
-            c = [_texto(x) for x in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', f, flags=re.S)]
-            if len(c) >= 2: lineas.append(f'{_corto(c[0], 30)} → {_corto(c[-1], 46)}')
-        if lineas: return '<br>'.join(lineas)
-    if not partes:
-        primero = re.search(r'<p>(.*?)</p>', rta, flags=re.S)
-        t = _texto(primero.group(1)) if primero else _texto(rta)
-        partes = [_corto(t, 150)]
-    return '→ ' + ' <br>→ '.join(partes)
+def resaltar(en):
+    """resalta en el enunciado lo que pide la consigna (lo primero de CLAVES que aparezca fuera de las etiquetas)"""
+    opc = next((o.start() for o in re.finditer(r'(?:(?<=^)|(?<=[\s:>¿]))a\)\s', en) if _afuera(en, o.start())), len(en))
+    for c in CLAVES:                                         # (nunca dentro de las opciones: no se resalta una opción)
+        m = re.search(r'(?<![\w>])' + re.escape(c) + r'(?![\w])', en[:opc])
+        if m and _afuera(en, m.start()):
+            return en[:m.start()] + f'<mark>{c}</mark>' + en[m.end():]
+    return en
 
 
-def ojo(rta):
-    """lo que marcó el docente (las notas amarillas de la resolución), en rojo"""
-    out = []
-    for x in re.findall(r'<div class="tip">(.*?)</div>', rta, flags=re.S):
-        t = _texto(x)
-        if 'docente' in t or 'corregida' in t or 'marc' in t:
-            out.append('ojo: ' + _corto(re.sub(r'^En (la|una) hoja corregida,?\s*', '', t), 150))
-    return out
+def _afuera(h, i):
+    """True si la posición i del HTML está fuera de una etiqueta"""
+    return h.rfind('<', 0, i) <= h.rfind('>', 0, i)
+
+
+def _a_mano_html(rta):
+    """la resolución corta, pasada a lo que se escribe a mano: renglones por ítem y lo resaltado en negrita"""
+    h = re.sub(r'<span class="res">(.*?)</span>', r'<b>\1</b>', rta, flags=re.S)
+    h = re.sub(r'<div class="tip">.*?</div>', '', h, flags=re.S)
+    h = re.sub(r'<li>', '<br>• ', h)
+    h = re.sub(r'</p>\s*<p>', '<br>', h)
+    h = re.sub(r'<(?!/?(?:b|br|sub|sup)\b)[^>]+>', '', h)
+    h = re.sub(r'^(\s*<br>)+', '', h.strip())
+    h = re.sub(r'(<br>\s*)+$', '', h)
+    return re.sub(r'\s+', ' ', h).strip()
+
+
+def _cabe_a_mano(h):
+    return not re.search(r'<svg|<table|class="mono"|class="dos"', h) and _largo(h) <= 420
+
+
+# ── 1) opción múltiple: la letra correcta se encierra a mano en el enunciado ─────────────────────────────────
+def _opciones(en, rta):
+    m = re.match(r'\s*(<p>)?\s*<span class="res">(.*?)</span>', rta, flags=re.S)
+    if not m: return en, rta
+    letras = re.match(r'^((?:[a-f]\)(?:\s*(?:,|y)\s*)?)+)', _plano(m.group(2)))
+    if not letras: return en, rta
+    elegidas = re.findall(r'([a-f])\)', letras.group(1))
+    # las opciones del enunciado, en orden: a), b), c)… (la primera de cada letra después de la anterior)
+    pos, desde = {}, 0
+    for L in 'abcdef':
+        for o in re.finditer(r'(?:(?<=^)|(?<=[\s:>¿]))(?<!, )' + L + r'\)', en):
+            if o.start() >= desde and _afuera(en, o.start()):
+                pos[L] = o.start(); desde = o.end(); break
+        else:
+            break
+    if not all(L in pos for L in elegidas): return en, rta
+    for L in sorted(elegidas, key=lambda L: -pos[L]):
+        i = pos[L]
+        en = en[:i] + f'<span class="circ">{L})</span>' + en[i + 2:]
+    # en lo escrito a mano ya no hace falta la letra: queda la explicación
+    res = re.sub(r'^\s*(?:[a-f]\)(?:\s*(?:,|y)\s*)?)+', '', m.group(2)).strip()
+    despues = rta[m.end():]
+    if res and _largo(despues) == 0 and _plano(res) in _plano(en): res = ''    # «a) AF»: la opción ya está encerrada
+    despues = re.sub(r'^\s*[:.,]\s*', '', despues) if not res else despues
+    nuevo = (m.group(1) or '') + (f'<span class="res">{res}</span>' if res else '') + despues
+    return en, nuevo
+
+
+# ── 2) consignas con ítems: la respuesta de cada ítem se escribe debajo del ítem ─────────────────────────────
+_LISTA = re.compile(r'<(ul|ol)>((?:(?!<(?:ul|ol)>).)*?)</\1>', re.S)
+
+
+def _items(h):
+    return re.findall(r'<li>((?:(?!<li>).)*?)</li>', h, flags=re.S)
+
+
+def _por_item(en, rta):
+    le, lr = _LISTA.search(en), _LISTA.search(rta)
+    if not le or not lr: return en, rta, ''
+    ie, ir = _items(le.group(2)), _items(lr.group(2))
+    if len(ie) < 2 or len(ie) != len(ir): return en, rta, ''
+    atras, nuevos = '', []
+    for k, (e, r) in enumerate(zip(ie, ir), 1):
+        if _cabe_a_mano(r):
+            nota = _a_mano_html(r)
+        else:
+            corto, resto = _resumen(r)
+            nota = (corto + ' ' if corto else '') + '<span class="atras">(sigue atrás)</span>'
+            atras += f'<div class="item"><b>{k})</b> {resto}</div>'
+        nuevos.append(f'<li>{e}<div class="mano it">{nota}</div></li>')
+    lista = f'<{le.group(1)}>' + ''.join(nuevos) + f'</{le.group(1)}>'
+    en = en[:le.start()] + lista + en[le.end():]
+    rta = rta[:lr.start()] + rta[lr.end():]
+    return en, rta, atras
+
+
+# ── 3) una tabla para completar: se completa a mano ──────────────────────────────────────────────────────────
+def _tabla_simple(h):
+    tablas = re.findall(r'<table.*?</table>', h, flags=re.S)
+    if len(tablas) != 1 or re.search(r'<svg|class="mono"|class="dos"', h): return False
+    filas = len(re.findall(r'<tr>', tablas[0]))
+    fuera = _largo(h.replace(tablas[0], ''))
+    return 2 <= filas <= 10 and _largo(tablas[0]) <= 950 and fuera <= 200
+
+
+def _tabla_a_mano(h):
+    t = re.sub(r'<table class="[^"]*">', '<table class="tmano">', h)
+    t = t.replace('✔', 'X')
+    t = re.sub(r'<span class="res">(.*?)</span>', r'<b>\1</b>', t, flags=re.S)
+    t = re.sub(r'<div class="tip">.*?</div>', '', t, flags=re.S)
+    return re.sub(r'</?p>', '', t)
+
+
+# ── 4) lo que va al desarrollo: en la hoja, la idea o lo resaltado; atrás, el resto (sin repetir) ───────────
+def _idea(rta):
+    m = re.search(r'<p>(?:(?!<p>).)*?Idea:\s*((?:(?!<p>).)*?)</p>', rta, flags=re.S)
+    return m
+
+
+def _resumen(rta):
+    """→ (lo que se escribe en la hoja, lo que queda para el desarrollo)"""
+    m = _idea(rta)
+    if m:
+        return 'idea: ' + _a_mano_html(m.group(1)), rta[:m.start()] + rta[m.end():]
+    parrafos = [p for p in re.finditer(r'<p>((?:(?!<p>).)*?)</p>', rta, flags=re.S)
+                if '<span class="res">' in p.group(1) and _cabe_a_mano(p.group(1)) and _largo(p.group(1)) <= 340]
+    if parrafos and sum(_largo(p.group(1)) for p in parrafos) <= 520:
+        cortos = []
+        for p in reversed(parrafos):
+            t, queda = p.group(1), ''
+            pie = re.search(r'(?<=[.)])\s+([^.<>]*:)\s*$', t)     # «… Árboles de G1:» presenta la figura: se queda atrás
+            if pie: t, queda = t[:pie.start()], f'<p>{pie.group(1)}</p>'
+            cortos.insert(0, _a_mano_html(t))
+            rta = rta[:p.start()] + queda + rta[p.end():]
+        return '<br>'.join(cortos), rta
+    primero = re.search(r'<p>((?:(?!<p>).)*?)</p>', rta, flags=re.S)
+    if primero and _cabe_a_mano(primero.group(1)):
+        t = primero.group(1)
+        corte = next((c for c in re.finditer(r'(?<=[^\s.])\.\s', t) if _afuera(t, c.start()) and 40 <= c.start() <= 260
+                      and _plano(t[:c.start()]).count('(') == _plano(t[:c.start()]).count(')')), None)
+        if corte is None and 30 <= _largo(t) <= 260:
+            return _a_mano_html(t), rta[:primero.start()] + rta[primero.end():]
+        if corte is not None:
+            return (_a_mano_html(t[:corte.start() + 1]),
+                    rta[:primero.start()] + '<p>' + t[corte.end():] + '</p>' + rta[primero.end():])
+    res = list(dict.fromkeys(_plano(x) for x in re.findall(r'<span class="res">(.*?)</span>', rta, flags=re.S)))
+    corto = ' · '.join(f'<b>{html.escape(x)}</b>' for x in res if len(x) <= 120)[:400] if res else ''
+    return corto, rta
+
+
+def _vacio(h): return not h or (_largo(h) == 0 and not re.search(r'<svg|<table', h))
+
+
+def repartir(en, rta):
+    """una consigna → (enunciado con las marcas a mano, lo escrito a mano debajo, el desarrollo o None)"""
+    en = resaltar(en)
+    en, rta = _opciones(en, rta)
+    en, rta, atras = _por_item(en, rta)
+    rta = re.sub(r'<div class="tip">.*?</div>', '', rta, flags=re.S)
+    if _vacio(rta):
+        mano, dev = '', ''
+    elif _tabla_simple(rta):
+        mano, dev = _tabla_a_mano(rta), ''
+    elif not necesita_desarrollo(rta):
+        mano, dev = _a_mano_html(rta), ''
+    else:
+        corto, dev = _resumen(rta)
+        mano = (corto + ' ' if corto else '') + '<span class="atras">(sigue atrás)</span>'
+        if _vacio(dev): mano, dev = corto, ''
+    dev = atras + (dev or '')
+    return en, mano, (dev if not _vacio(dev) else None)
 
 
 def datos(x, parte):
@@ -130,20 +287,26 @@ def datos(x, parte):
         t1 = ('Primera' if parte == 'p1' else 'Segunda') + ' Evaluación Parcial'
     tema = re.search(r'Temas? [AB](?: y [AB])?', t)
     extra = [s for s in ('Teórico', 'Práctico') if s in t]
-    t3 = ' · '.join(([tema.group(0).upper()] if tema else []) + [e.upper() for e in extra]) or ('TEMA ÚNICO' if parte != 'final' else '')
+    t3 = ' · '.join(([tema.group(0).upper()] if tema else []) + [e.upper() for e in extra])
     anio = fecha[-4:] if fecha else (re.search(r'(20\d\d)', t + x['sub']) or [None, ''])[1]
     return t1, t3, fecha or '…… / …… / ……', anio
 
 
+def _num(n): return html.escape(n.split(' ')[0])
+
+
+def _pts(pts): return html.escape(pts.replace(' puntos', '').replace('puntos', ''))
+
+
 def hoja(x, parte):
-    """el cuerpo HTML de la hoja del examen, con lo escrito a mano"""
+    """el cuerpo HTML de la hoja del examen, con lo resaltado y lo escrito a mano"""
     t1, t3, fecha, anio = datos(x, parte)
     filas = ''
     for n, pts, en, rta in x['q']:
-        notas = f'<div class="mano">{a_mano(rta)}</div>' + ''.join(f'<div class="mano rojo">{o}</div>' for o in ojo(rta))
-        filas += f'<tr><td class="n">{html.escape(n.split(" ")[0])}</td><td class="pt">{html.escape(pts.replace(" puntos", "").replace("puntos", ""))}</td><td><div class="en">{en}</div>{notas}</td></tr>'
-    return (f'<div class="arriba">así lo entregan · a mano, la respuesta corta · la resolución completa sigue después del examen</div>'
-            f'<div class="cab"><div class="uni"><img src="{escudo_uri()}" alt="">Universidad Tecnológica Nacional<br>Facultad Regional Córdoba<br>Ing. en Sistemas de Información</div>'
+        en2, mano, _ = repartir(en, rta)
+        filas += (f'<tr><td class="n">{_num(n)}</td><td class="pt">{_pts(pts)}</td><td><div class="en">{en2}</div>'
+                  + (f'<div class="mano">{mano}</div>' if mano else '') + '</td></tr>')
+    return (f'<div class="cab"><div class="uni"><img src="{escudo_uri()}" alt="">Universidad Tecnológica Nacional<br>Facultad Regional Córdoba<br>Ing. en Sistemas de Información</div>'
             f'<div class="tit"><div class="t1">{t1}</div><div class="t2">SINTAXIS Y SEMÁNTICA DE LOS LENGUAJES</div><div class="t3">{t3}</div></div>'
             f'<div class="datos">Nota: ……… (………………)<br>Curso: 2K…… Fecha: {fecha}<br>Docente: ………………………</div></div>'
             f'<div class="alu"><span>Apellido y Nombres: …………………………………………………………</span><span>Legajo: ………………</span></div>'
@@ -151,8 +314,22 @@ def hoja(x, parte):
             f'<div class="pie2"><span>↑ La segunda columna indica el puntaje de cada consigna.</span><span>Ciclo lectivo: {anio or "……"}</span></div>')
 
 
-def a_pdf(cuerpo, destino, chromium):
-    doc = f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS.replace("%(m)s", MANO)}</style></head><body>{cuerpo}</body></html>'
+def desarrollo(x, parte):
+    """lo que no entró a mano, con el mismo formato de hoja (número y puntaje, sin repetir el enunciado). None si no hay."""
+    filas = ''
+    for n, pts, en, rta in x['q']:
+        dev = repartir(en, rta)[2]
+        if dev:
+            filas += f'<div class="fila"><div class="n">{_num(n)}</div><div class="pt">{_pts(pts)}</div><div class="c">{dev}</div></div>'
+    if not filas: return None
+    t1, t3, fecha, _ = datos(x, parte)
+    return (f'<div class="dev"><div class="devcab"><b>Desarrollo</b><span>{t1} · {x["t"]}</span></div>'
+            f'<div class="filas">{filas}</div></div>')
+
+
+def a_pdf(cuerpo, destino, chromium, css_extra=''):
+    doc = (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><style>{CSS.replace("%(m)s", MANO)}{css_extra}</style></head>'
+           f'<body>{cuerpo}</body></html>')
     with tempfile.TemporaryDirectory() as tmp:
         h = os.path.join(tmp, 'hoja.html'); open(h, 'w', encoding='utf-8').write(doc)
         subprocess.run([chromium, '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--disable-background-networking',

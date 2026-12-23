@@ -125,7 +125,7 @@ def examenes():
             'Escriba todas las reglas con recursividad directa por izquierda y agregue las producciones para eliminarlas.'),
          ul(ok('Está limpia') + ': no hay A := A, todos se alcanzan desde A y todos terminan (C ⇒ b, B ⇒ λ, A ⇒ C ⇒ b).',
             ok('A := C, B := aA') + ': donde aparece B se agrega la versión sin B (A := BC da A := C, que ya estaba; B := aBA da B := aA).',
-            ok('Ninguna de las dos') + ': A := C se reemplaza por las reglas de C, A := Ca | b. (En el Tema B el docente corrigió lo mismo: hay que poner las alternativas de verdad.)',
+            ok('Ninguna de las dos') + ': A := C se reemplaza por las reglas de C, A := Ca | b.',
             ok('B := MA, M := YB, Y := a') + ': Y := a deja la regla como B := YBA y M := YB la parte en dos.',
             'C := Ca | b tiene recursividad directa por izquierda → ' + ok('C := b | bX, X := a | aX') + '.')),
         ('7', '30 puntos', p('Dado el AFND-λ = ({a, b}, {s, t, u, w}, s, {w}, f) de la tabla, resolverlo hasta un AFD equivalente, paso a paso: 1) indique por enumeración (al menos 3 elementos) el lenguaje (10p); 2) calcule T y T^{*} (10p); 3) la función de transición del autómata resultante (10p).') + tabla_af(a7),
@@ -142,7 +142,7 @@ def examenes():
         ('5', '10 puntos', p('Formato de las producciones de una gramática tipo 0, a qué conjunto pertenece cada elemento y con qué máquina se corresponde.'),
          p(ok('αAβ := γ') + ' con A ∈ Σ_{N} y α, β, γ ∈ (Σ_{T} ∪ Σ_{N})^{*}: a la izquierda tiene que haber al menos un no terminal; la derecha puede ser cualquier cosa, incluso λ. Son las estructuradas por frases (sin restricciones) y su máquina es la <b>máquina de Turing</b>.')),
         ('6', '20 puntos', p('G = ({d, e}, {D, E, F}, D, P), P = {D := EF | F, E := dED | Fd | λ, F := Fd | e}: elegir en cada par (limpia o no; reglas para sacar E := λ: «D := F | λ, E := dD | d» / «D := F, E := dD»; para sacar D := F: «D := Fe» / «D := Fe | e»; FNC de E := dED: «E := MD, M := YE, Y := d» / «E := Md, M := YE, Y := d») y eliminar la recursividad directa por izquierda.'),
-         ul(ok('Está limpia') + '.', ok('D := F, E := dD') + '.', ok('Ninguna') + ': D := F se reemplaza por las reglas de F, ' + ok('D := Fd | e') + ' (lo que marcó el docente).', ok('E := MD, M := YE, Y := d') + '.', 'F := Fd | e → ' + ok('F := e | eX, X := d | dX') + '.')),
+         ul(ok('Está limpia') + '.', ok('D := F, E := dD') + '.', ok('Ninguna') + ': D := F se reemplaza por las reglas de F, ' + ok('D := Fd | e') + '.', ok('E := MD, M := YE, Y := d') + '.', 'F := Fd | e → ' + ok('F := e | eX, X := d | dX') + '.')),
         ('7', '30 puntos', p('AFND-λ = ({0, 1}, {p, q, r, v}, p, {v}, f): 1) el lenguaje por enumeración (3 o más); 2) T y T^{*}; 3) la función de transición del AFD.') + tabla_af(b7),
          p('1) T^{*}(p) contiene a v, así que λ se acepta, y el AFD que sale tiene todos sus estados de aceptación y completos: ' + ok('L = {0, 1}^{*} = {λ, 0, 1, 00, 01, …}') + '.') + hb7),
     ]))
@@ -164,8 +164,7 @@ def examenes():
     igual_a_er(er3, r'0*11*2(210)*', 9)
     nd4 = af({'q0': {'0': ['q0', 'q1'], '1': ['q0']}, 'q1': {'1': ['q2']}, 'q2': {}}, 'q0', ['q2'], '01')
     igual_a_er(nd4, r'(0|1)*01', 8)
-    X.append(dict(t='14/02/2024 · Simulacro', sub='Simulacro de la primera evaluación parcial · ciclo 2024 (febrero 2025) · 4 ejercicios de 25 %',
-                  intro='Es el simulacro que está publicado en blanco en esta misma sección. Una resolución a mano de un alumno circulaba en fotos; esta es propia y comprobada con el programa.', q=[
+    X.append(dict(t='14/02/2024 · Simulacro', sub='Simulacro de la primera evaluación parcial · ciclo 2024 (febrero 2025) · 4 ejercicios de 25 %', q=[
         ('E1', '25 %', p('G = ({0, 1, 2, 3}, {S, A, B, C, D, E}, S, P), P = {S := 01 | 1E | 0A, A := B | λ | 000 | C, B := 0 | 1 | B1, C := 1 | 0 | C2 | 1A, D := 1E | 3E | 0C | D, E := 2E | 1E | E1}.')
          + ol('Sin modificar nada, qué tipo de gramática es; justifique.', 'Una gramática limpia equivalente, con los pasos.', 'Una bien formada equivalente a la de (b), con los pasos.', 'Si la hubiere, eliminar la recursividad por izquierda de (c).',
               'Pasar la de (d) a la forma normal de Greibach.', 'Pasar la de (c) a la forma normal de Chomsky.', 'Con la de (f), un árbol sintáctico de alguna palabra de más de 5 caracteres que termine con 3 ceros.',
@@ -182,8 +181,7 @@ def examenes():
             + ok('S := ZU | ZA | 0, A := ZM | 0 | 1 | BU | CW | UA, M := ZZ, B := 0 | 1 | BU, C := 0 | 1 | CW | UA, Z := 0, U := 1, W := 2'),
             'La palabra 011000 (6 caracteres, termina en 000): S ⇒ ZA ⇒ 0A ⇒ 0UA ⇒ 01A ⇒ 01UA ⇒ 011A ⇒ 011ZM ⇒ 0110M ⇒ 0110ZZ ⇒ 011000.',
             ok('Verdadero') + ': en FNC las reglas son A := BC (dos hijos) o A := a (uno), así que ningún nodo tiene más de dos hijos.')
-         + fig(arbol(('S', [('Z', ['0']), ('A', [('U', ['1']), ('A', [('U', ['1']), ('A', [('Z', ['0']), ('M', [('Z', ['0']), ('Z', ['0'])])])])])])))
-         + p('Comprobado: las cinco gramáticas generan las mismas palabras que la original (hasta largo 8).')),
+         + fig(arbol(('S', [('Z', ['0']), ('A', [('U', ['1']), ('A', [('U', ['1']), ('A', [('Z', ['0']), ('M', [('Z', ['0']), ('Z', ['0'])])])])])])))),
         ('E2', '25 %', p('AFD = ({0, 1}, {A, B, C, D, E, F, G, H, I}, A, {F}, f).') + tabla_af(sim, det=True)
          + ol('Si los hubiere, eliminar los estados no conexos.', '¿El autómata es determinista o no determinista? Justifique.', '¿Se cumple siempre para este autómata la función de transición f(q, a) = Q, con q ∈ Q y a ∈ Σ? Justifique.',
               'Construir el AFD mínimo equivalente y dibujar su grafo.', 'Construir la gramática regular por derecha.'),
@@ -191,8 +189,7 @@ def examenes():
            'b) ' + ok('Determinista') + ': para cada estado y cada símbolo hay un solo estado siguiente, y no hay transiciones λ.',
            'c) Si se lee como f: Q × Σ → Q (cada par (q, a) va a un único estado de Q), ' + ok('sí') + ': la tabla está completa y en cada celda hay un estado. Si se lee al pie de la letra como f(q, a) = q (quedarse en el mismo estado), no: por ejemplo f(A, 0) = B.',
            'd)') + h_sim + dos(tabla_af(m_sim, det=True), fig(grafo_af(m_sim)))
-         + p('e) Con S = [A], B = [BC], D = [DEG] y F = [F] (de aceptación: cada transición que llega a F da también la regla con el terminal solo):', ok('G = ({0, 1}, {S, B, D, F}, S, {S := 0B | 1B, B := 0D | 1D, D := 0F | 1F | 0 | 1, F := 0S | 1D})'),
-             'Comprobado: genera exactamente lo que acepta el AFD (hasta largo 9).')),
+         + p('e) Con S = [A], B = [BC], D = [DEG] y F = [F] (de aceptación: cada transición que llega a F da también la regla con el terminal solo):', ok('G = ({0, 1}, {S, B, D, F}, S, {S := 0B | 1B, B := 0D | 1D, D := 0F | 1F | 0 | 1, F := 0S | 1D})'))),
         ('E3', '25 %', p('Diseñar un AFD o AFND que acepte el lenguaje de la expresión regular 0^{*}11^{*}2(210)^{*}: a) su grafo; b) su definición formal; c) 3 cadenas de ejemplo.'),
          dos(fig(grafo_af(er3)), tabla_af(er3, det=True)) + p('b) ' + def_af(er3)[3:-4], 'c) ' + ok('12') + ', ' + ok('00112') + ' y ' + ok('012210210') + '.')),
         ('E4', '25 %', p('Responda:') + ol('La etapa de ____ en el proceso de compilación está relacionada con los autómatas finitos.',
@@ -225,18 +222,16 @@ def examenes():
                    ['1', 'Dependientes (sensibles) del contexto', 'αAβ := αγβ o S := λ, γ ∈ (Σ_{T} ∪ Σ_{N})^{+}', 'ALA'],
                    ['2', 'Independientes del contexto (de contexto libre)', 'A := α o S := λ, α ∈ (Σ_{T} ∪ Σ_{N})^{+}', 'AP'],
                    ['3', 'Regulares (lineales)', 'A := a | aB (por derecha) o A := a | Ba (por izquierda), S := λ', 'AF']], 't izq')
-    X.append(dict(t='13/05/2023 · Temas A y B', sub='Primera evaluación parcial · las consignas 1 a 6 eran iguales en los dos temas; de las 7 a 9 hay una de cada tema',
-                  intro='Las respuestas de 1 a 6 y del práctico del Tema A son las de la clave de la cátedra (salvo un error en la 8, que se marca). Del Tema B hay una hoja corregida (8): se cuenta qué marcó el docente.', q=[
+    X.append(dict(t='13/05/2023 · Temas A y B', sub='Primera evaluación parcial · las consignas 1 a 6 eran iguales en los dos temas; de las 7 a 9 hay una de cada tema', q=[
         ('1', '5 puntos', p('Al compilar un programa, el compilador informa: «error: suma de cadena y número». Este error es: a) lexicográfico b) sintáctico c) semántico d) de ejecución e) aritmético f) falla del compilador.'),
          p(ok('c) semántico') + ': la sentencia está bien escrita (léxico y sintaxis), pero sumar una cadena y un número no tiene sentido: es un error de tipos, que se detecta en el análisis semántico.')),
         ('2', '5 puntos', p('Explique las diferencias entre un compilador y un intérprete.'),
          p('El <b>compilador</b> traduce el programa fuente (alto nivel) entero a un programa objeto (bajo nivel), que después se ejecuta. El <b>intérprete</b> interpreta y ejecuta las sentencias del fuente una tras otra, sin generar un programa objeto completo.')),
         ('3', '10 puntos', p('¿Qué inconveniente se busca evitar cuando se elimina en una GIC la recursión por izquierda? Indique cómo se elimina en un paso.'),
          p('Que el análisis sintáctico (descendente) entre en un <b>lazo infinito</b>: con A := Aα, el analizador expande A otra vez sin leer nada.',
-           'A := Aα_{1} | … | Aα_{n} | β_{1} | … | β_{m} se reemplaza por ' + ok('A := β_{1} | … | β_{m} | β_{1}X | … | β_{m}X y X := α_{1} | … | α_{n} | α_{1}X | … | α_{n}X') + ' (X es un no terminal nuevo).')
-         + nota('En la hoja corregida, «problemas de codificación» no alcanzó: hay que decir el lazo infinito.')),
+           'A := Aα_{1} | … | Aα_{n} | β_{1} | … | β_{m} se reemplaza por ' + ok('A := β_{1} | … | β_{m} | β_{1}X | … | β_{m}X y X := α_{1} | … | α_{n} | α_{1}X | … | α_{n}X') + ' (X es un no terminal nuevo).')),
         ('4', '10 puntos', p('Sobre la jerarquía de Chomsky, complete la tabla (número, nombre del lenguaje, formato de producciones, autómata reconocedor).'),
-         chomsky + nota('En la hoja corregida le marcaron el tipo 3 escrito como A := α: el formato regular es A := a | aB (o A := a | Ba).')),
+         chomsky),
         ('5', '10 puntos', p('Pensando en la conversión de AFND-λ a AFD: a) ¿qué característica debe tener el estado inicial del AFD si el lenguaje reconocido tiene la palabra vacía λ? b) ¿Para todo AFND existe un AFND-λ equivalente? SÍ / NO. Explique.'),
          p('a) El estado inicial del AFD tiene que ser ' + ok('también de aceptación') + ' (T^{*} del inicial contiene un estado de aceptación).',
            'b) ' + ok('Sí') + ': todo AFND ya es un AFND-λ (con f(q, λ) = ∅, o con las transiciones λ reflexivas de cada estado sobre sí mismo).')),
@@ -247,8 +242,7 @@ def examenes():
          p('a) Cada no terminal es un estado y se agrega F de aceptación: A := aB da A –a→ B y A := a da A –a→ F.') + dos(fig(grafo_af(a7g)), tabla_af(a7g))
          + p('b) ' + def_af(a7g, 'AF')[3:-4], 'c) Según las producciones puede salir AFD, AFND o AFND-λ; acá es un ' + ok('AFND') + ' (desde S con 0 hay dos destinos).')),
         ('8 · Tema A', '20 puntos', p('L = {1^{t} (01)^{p} 1^{q} / t ≥ 1, p ≥ 0, q ≥ 0}, Σ = {0, 1}. a) Diseñar el AFD que acepte el lenguaje (10p). b) Su definición formal (5p). c) La aceptación de 10111 a través del árbol de configuraciones (5p).'),
-         nota('La clave de la cátedra daba P –1→ Q, Q con lazo 1, Q –0→ R, R –1→ S, S –0→ R y S con lazo 1 (Q y S finales). Ese AFD acepta 101101, que no está en L: después de los 1 del final no puede volver a aparecer 01. Hace falta un estado más para los 1 finales.')
-         + dos(fig(grafo_af(a8)), tabla_af(a8, det=True)) + p('b) ' + def_af(a8)[3:-4], 'c) (P, 10111) ⊢ (Q, 0111) ⊢ (R, 111) ⊢ (S, 11) ⊢ (T, 1) ⊢ (T, λ): termina en T, que es de aceptación → ' + ok('acepta') + ' (t = 1, p = 1, q = 2).')),
+         dos(fig(grafo_af(a8)), tabla_af(a8, det=True)) + p('b) ' + def_af(a8)[3:-4], 'c) (P, 10111) ⊢ (Q, 0111) ⊢ (R, 111) ⊢ (S, 11) ⊢ (T, 1) ⊢ (T, λ): termina en T, que es de aceptación → ' + ok('acepta') + ' (t = 1, p = 1, q = 2).')),
         ('9 · Tema A', '10 puntos', p('G = ({0, 1}, {S, A, B}, S, {S := 0A1, A := 1B1, B := 0 | 1}): llevarla a la forma normal de Greibach, indicando los pasos.'),
          p('Está limpia, bien formada y sin recursividad por izquierda. Las reglas empiezan con terminal; solo sobra el 1 del final, que se cambia por un no terminal nuevo C := 1:', ok('S := 0AC, A := 1BC, B := 0 | 1, C := 1'))),
         ('7 · Tema B', '20 puntos', p('G = ({x, y}, {S, A, B}, S, {S := x | y | yA | xB | yB, A := xA | yA | x | y, B := xA | x}). a) AF que reconoce el mismo lenguaje. b) Definición formal. c) ¿Qué tipo de AF es posible construir?'),
@@ -297,8 +291,7 @@ def examenes():
         ('5', '12,5 puntos', p('¿Al terminar qué fase y etapa de la compilación se considera que el programa fuente está bien escrito?'),
          p('Al terminar el ' + ok('análisis semántico') + ', la última fase de la ' + ok('etapa de análisis') + ' (después del léxico y del sintáctico).')),
         ('6', '12,5 puntos', p('Escriba la configuración de un AFDB, aclarando cada símbolo.'),
-         p(ok('(q, ├α┤, n)') + ': q ∈ Q es el estado actual, ├α┤ la cadena en la cinta (no cambia: el AFDB no escribe) y n la posición del cabezal, 0 ≤ n ≤ |α| + 1.')
-         + nota('El docente marcó en una hoja que q es el estado actual, no el inicial.')),
+         p(ok('(q, ├α┤, n)') + ': q ∈ Q es el estado actual, ├α┤ la cadena en la cinta (no cambia: el AFDB no escribe) y n la posición del cabezal, 0 ≤ n ≤ |α| + 1.')),
         ('7', '12,5 puntos', p('Escriba el movimiento de un AFD que, desde la configuración inicial, recibe un 0 y transita a q_{3}, con α = 0010.'),
          p(ok('(q_{0}, 0010) ⊢ (q_{3}, 010)'))),
     ]))
@@ -316,7 +309,7 @@ def examenes():
         ('2', '10 puntos', p('Escriba la función de transición del AFDB y diga la diferencia entre Γ y Σ_{e}.'),
          p(ok('f: Q × Γ → Q × {I, D, N}') + ' (pasa a un estado y mueve el cabezal a izquierda, derecha o lo deja). Γ = Σ_{E} ∪ {├, ┤}: la cinta suma los marcadores de inicio y fin.')),
         ('3', '5 puntos', p('Formato de las producciones de una gramática tipo 0, con el conjunto de cada elemento.'),
-         p(ok('αAβ := γ') + ' con A ∈ Σ_{N} y α, β, γ ∈ (Σ_{T} ∪ Σ_{N})^{*}.') + nota('En la hoja corregida faltaba decir a qué conjunto pertenece el no terminal.')),
+         p(ok('αAβ := γ') + ' con A ∈ Σ_{N} y α, β, γ ∈ (Σ_{T} ∪ Σ_{N})^{*}.')),
         ('4', '10 puntos', p('¿Cómo se denomina f^{*}(q, β) = p? Explique.'), p(ok('Función de transición extendida a palabras') + ': desde q, leyendo toda β, termina en p.')),
         ('5', '15 puntos', p('V o F: existe un AFD M tal que en su minimización |Q/E_{k}| = s y |Q/E_{k+1}| = p con p &lt; s.'),
          p(ok('Falso') + ': cada paso solo parte clases (Q/E_{k+1} refina a Q/E_{k}), así que la cantidad de clases nunca baja: |Q/E_{k+1}| ≥ |Q/E_{k}|.')),
