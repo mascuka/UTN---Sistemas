@@ -25,14 +25,15 @@ TEMAS = {
     '23': 'Archivos', '24': 'Archivos de texto', '25': 'Archivos: aplicaciones', '26': 'Archivos: gestión ABM',
     '27': 'Análisis de algoritmos', '28': 'Pilas y colas', '29': 'Árboles binarios de búsqueda', '30': 'Grafos',
     '31': 'Divide y vencerás', '32': 'Ávidos, programación dinámica y backtracking',
-    'p5': 'Parcial 5 (24/11/2023)', 'f21': 'Final teórico (09/12/2021)',
+    'p5': 'Parcial 5 (24/11/2023)', 'p521': 'Parcial 5 (19/11/2021)', 'f21': 'Final teórico (09/12/2021)', 'f20': 'Final teórico (03/12/2020)',
 }
 PARCIALES = [  # (archivo, nombre, cuestionarios)
     ('1er-parcial', '1º Parcial', range(1, 10)), ('2do-parcial', '2º Parcial', range(10, 15)),
     ('3er-parcial', '3º Parcial', range(15, 23)), ('4to-parcial', '4º Parcial', range(23, 28)),
     ('parcial-5', 'Parcial 5', range(28, 33)),
 ]
-EXTRA = {'parcial-5': ['p5', 'f21']}   # además de los cuestionarios: el Parcial 5 de 2023 y las del final teórico 2021 que no estaban
+EXTRA = {'parcial-5': ['p5', 'p521', 'f21', 'f20']}   # además de los cuestionarios: el Parcial 5 de 2023 y, de 2021 y del final teórico 2020 y 2021, las que no estaban
+CHIPS = {'p5': 'Parcial 5', 'p521': 'Parcial 5 · 2021', 'f21': 'Final 2021', 'f20': 'Final 2020'}
 DESTINO_PDF = 'material/algoritmos-y-estructuras-de-datos/cuestionarios'
 
 
@@ -84,7 +85,7 @@ def preguntas():
 
 
 def para_pdf(p):
-    q = dict(origen='2023', seccion=p['c'], chip=f"Cuestionario {p['c']}" if p['c'].isdigit() else ('Parcial 5' if p['c'] == 'p5' else 'Final 2021'), en=p['en'], estado=p['estado'] or 'Correcta',
+    q = dict(origen='2023', seccion=p['c'], chip=f"Cuestionario {p['c']}" if p['c'].isdigit() else CHIPS[p['c']], en=p['en'], estado=p['estado'] or 'Correcta',
              puntos=p['puntos'], ex=p['ex'])
     if p.get('img'): q['img'] = p['img']
     if p['tipo'] in ('filas', 'num'):
@@ -157,6 +158,18 @@ def main():
             json.dump(quiz, fh, ensure_ascii=False, indent=1)
             fh.write('\n')
         print(os.path.basename(ruta), sum(len(s['preguntas']) for s in secciones), 'preguntas ·', ', '.join(f"{s['titulo'][:8]} {len(s['preguntas'])}" for s in secciones))
+    # 3) el del final: todo junto, una sección por parcial (el final teórico sale de las mismas preguntas)
+    secciones = []
+    for arch, nombre, rango in PARCIALES:
+        qs = [q for c in [f'{i:02d}' for i in rango] + EXTRA.get(arch, []) for k, p in P.items() if p['c'] == c for q in para_quiz(p)]
+        secciones.append(dict(titulo=f'{nombre} · fichas {rango[0]:02d} a {rango[-1]:02d}', preguntas=qs))
+    quiz = dict(titulo='AED · Final', descripcion='Todas las preguntas de los cuestionarios del campus, de los parciales 5 y de los finales teóricos, por parcial.',
+                secciones=secciones)
+    ruta = os.path.join(RAIZ, 'quiz', 'aed-final.json')
+    with open(ruta, 'w', encoding='utf-8') as fh:
+        json.dump(quiz, fh, ensure_ascii=False, indent=1)
+        fh.write('\n')
+    print(os.path.basename(ruta), sum(len(s['preguntas']) for s in secciones), 'preguntas ·', ', '.join(f"{s['titulo'][:10]} {len(s['preguntas'])}" for s in secciones))
 
 
 if __name__ == '__main__':

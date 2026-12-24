@@ -8031,6 +8031,220 @@
      ]
     }
    ]
+  },
+  {
+   "n": "p521",
+   "fecha": "19/11/2021",
+   "nota": null,
+   "puntos": null,
+   "preguntas": [
+    {
+     "n": 1,
+     "tipo": "una",
+     "en": "<p>¿Qué elementos son necesarios para que una función <b>recursiva</b> se considere bien planteada?</p>",
+     "op": [
+      "La función debe tener al menos un ciclo en su bloque de acciones, y ese ciclo debe estar planteado de forma tal que nunca entre en un lazo infinito.",
+      "La función debe tener al menos una invocación a si misma en su bloque de acciones, y después de esas invocaciones debe tener una o más condiciones de control que permitan interrumpir el proceso recursivo si se ha llegado a alcanzar alguna de las situaciones triviales o base del problema.",
+      "La función debe tener al menos una invocación a si misma en su bloque de acciones, y antes de esas invocaciones debe tener una o más condiciones de control que permitan interrumpir el proceso recursivo si se ha llegado a alcanzar alguna de las situaciones triviales o base del problema.",
+      "La función deben tener al menos una invocación a si misma en su bloque de acciones."
+     ],
+     "marcadas": [
+      2
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 2,
+     "tipo": "una",
+     "en": "<p>¿Qué hace el siguiente programa (que incluye una función recursiva)?</p><pre>def repetir(numero, rep, res):\n    if rep != 0:\n        res.append(numero)\n        repetir(numero, (rep - 1), res)\n\nv = [1, 3, 3, 7]\nres = []\nfor i in range(len(v)):\n    repetir(v[i], 2, res)\nprint(res)</pre>",
+     "op": [
+      "Genera y muestra un nuevo vector res con cada elemento del vector original v repetido dos veces.",
+      "Genera y muestra un nuevo vector res con los números que en el vector original v eran negativos.",
+      "Produce un error de ejecución al intentar el print() final, ya que el vector res no es generado en ningún momento.",
+      "Produce un error de ejecución, porque la función recursiva no tiene valor de retorno."
+     ],
+     "marcadas": [
+      0
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 3,
+     "tipo": "una",
+     "en": "<p>Considere la siguiente función (vista en clases) basada en <b>backtracking</b> para resolución del Problema de las Ocho Reinas, e indique cuál de las opciones que se muestran es correcta:</p><pre>def intend(col):\n    global rc, qr, qid, qnd\n    fil, res = -1, False\n    while not res and fil != 7:\n        res = False\n        fil += 1\n        di = col + fil\n        dn = (col - fil) + 7\n        if qr[fil] and qid[di] and qnd[dn]:\n            rc[col] = fil\n            qr[fil] = qid[di] = qnd[dn] = False\n            if col &lt; 7:\n                res = intend(col + 1)\n                if not res:\n                    qr[fil] = qid[di] = qnd[dn] = True\n                    rc[col] = -1\n            else:\n                res = True\n    return res</pre>",
+     "op": [
+      "La función es correcta y funciona sin problemas.",
+      "La función no es correcta porque la diagonal normal debe almacenar valores <b>(columna + fila)</b>.",
+      "La función no es correcta porque <b>qr</b> debe señalar las columnas disponibles y no  las filas.",
+      "La función no es correcta porque no debe asignarse a <b>rc[col]</b> el valor de -1."
+     ],
+     "marcadas": [
+      0
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 4,
+     "tipo": "una",
+     "en": "<p>Dada la siguiente función recursiva del factorial:</p><pre>def factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n - 1)</pre><p>Seleccione cuál de las siguientes opciones es la correcta, si se le pasa como parámetro actual a esta función el valor −4.</p>",
+     "op": [
+      "La función devuelve como resultado: 24.",
+      "La función devuelve como resultado: -24.",
+      "Así como está planteada, si entra el -4 (o cualquier otro negativo) como parámetro, la condición de corte nunca es cierta y se producirá un error de stack overflow en algún momento",
+      "La función no tiene definido ningún caso base, que es aquel caso que se resuelve sin recursividad, y por lo tanto no está bien planteada."
+     ],
+     "marcadas": [
+      2
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 5,
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes afirmaciones son correctas respecto del algoritmo de <b>backtracking</b> que se propuso en clases para el problema de las Ocho Reinas (que mostramos más abajo)? (Más de una respuesta puede ser cierta, por lo que marque todas las que considere correctas).</p><pre>def intend(col):\n    global rc, qr, qid, qnd\n    fil, res = -1, False\n    while not res and fil != 7:\n        res = False\n        fil += 1\n        di = col + fil\n        dn = (col - fil) + 7\n        if qr[fil] and qid[di] and qnd[dn]:\n            rc[col] = fil\n            qr[fil] = qid[di] = qnd[dn] = False\n            if col &lt; 7:\n                res = intend(col + 1)\n                if not res:\n                    qr[fil] = qid[di] = qnd[dn] = True\n                    rc[col] = -1\n            else:\n                res = True\n    return res</pre>",
+     "op": [
+      "El algoritmo de resolución del problema nunca analiza las diagonales del tablero (solo las filas y las columnas), y de allí deduce las soluciones correctas.",
+      "Se usan cuatro arreglos unidimensionales para llevar el control de las casillas disponibles y un quinto arreglo para representar la solución.",
+      "Para mostrar todas las posibles soluciones básicas o simétricas, básicamente solo hay que cambiar el ciclo while y la bandera usada para cortar al encontrar una solución, por un for que obligatoriamente recorra las ocho filas en cada una de las ocho columnas.",
+      "Una invocación de la forma intend(5) significa que se va a intentar posicionar en alguna fila a la reina de la columna 5."
+     ],
+     "marcadas": [
+      2,
+      3
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 6,
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son ciertas respecto de la estrategia de resolución de problemas conocida como <b>Algoritmos Ávidos</b>?</p>",
+     "op": [
+      "Normalmente, una ventaja de un algoritmo ávido es que, si la regla local aplicada es correcta, suele ser sencillo de plantear y de comprender, además de veloz para ejecutar.",
+      "Se trata de un planteo basado en identificar una regla local que intuitivamente parece correcta, y aplicarla una y otra vez sin volver atrás ni analizar caminos alternativos, hasta llegar a la solución del problema global.",
+      "Se trata de un planteo basado en explorar y analizar cada camino posible para resolver un problema, de forma que si detecta que algún camino conduce a una solución incorrecta, se abandone ese camino y se regrese para explorar otros posibles, hasta dar con la solución correcta.",
+      "Normalmente, una ventaja de intentar aplicar un algoritmo ávido es que si bien la validez de la regla local debe ser demostrada formalmente, eso es comúnmente fácil de hacer."
+     ],
+     "marcadas": [
+      0,
+      1
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 7,
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes afirmaciones son correctas respecto de las características de la recursividad? (Más de una puede ser cierta, por lo que marque todas las que considere válidas):</p>",
+     "op": [
+      "La recursividad puede ocupar más memoria que un algoritmo iterativo equivalente.",
+      "La recursividad utiliza memoria de stack.",
+      "La recursividad utiliza memoria ROM.",
+      "La recursividad siempre ocupa más memoria que el algoritmo iterativo equivalente."
+     ],
+     "marcadas": [
+      0,
+      1
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    }
+   ]
+  },
+  {
+   "n": "f20",
+   "fecha": "03/12/2020",
+   "nota": null,
+   "puntos": null,
+   "preguntas": [
+    {
+     "n": 1,
+     "tipo": "varias",
+     "en": "<p>El siguiente script permite la creación por comprensión de un arreglo de números:</p><pre>import math\nlista_resultante = [math.pow(i, 2) for i in range(1, 5)]\nprint(lista_resultante)</pre><p>Indique cuál de las siguientes opciones es correcta (más de una puede ser cierta: marque todas las que considere válidas):</p>",
+     "op": [
+      "Muestra la salida: [1.0, 8.0, 27.0, 64.0]",
+      "En el ejemplo, la expresión math.pow(i, 2) equivale a elevar al cuadrado el valor de i, y a su vez el valor de i está en un rango de valores del 1 a 4.",
+      "Muestra la salida: [1.0, 4.0, 9.0, 16.0]",
+      "En el ejemplo, la expresión math.pow(i, 2) equivale a multiplicar por 2 el valor de i, y a su vez el valor i está en un rango de valores de 1 a 5."
+     ],
+     "marcadas": [
+      1,
+      2
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 2,
+     "tipo": "varias",
+     "en": "<p>En el problema 51 de la Ficha 18 se introdujo la explicación de cómo generar en forma aleatoria un vector de registros. ¿Cuáles podrían ser razones válidas por las que sería útil generar datos en forma automática? (Más de una puede ser cierta... marque TODAS las que considere correctas)</p>",
+     "op": [
+      "No hay una razón válida para hacerlo. Los datos siempre deben ser cargados por teclado o recuperados desde un archivo externo si el mismo existe.",
+      "Para facilitar la prueba de un programa antes de dejarlo en su versión definitiva.",
+      "Para ganar tiempo (sobre todo en fase de prueba o cuando el programa es una simulación): la generación automática ahorra mucho tiempo si los datos reales a cargar son muchos y/o si constan de combinaciones complicadas de valores.",
+      "Para aplicar técnicas de generación de valores aleatorios y selección de valores aleatoriamente de una secuencia: aun cuando en un programa real los datos se carguen desde el teclado o desde un archivo, la generación automática es un recurso válido de aprendizaje y prueba."
+     ],
+     "marcadas": [
+      1,
+      2,
+      3
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 3,
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes expresiones Python <b>NO</b> calcula la raíz cuarta del valor contenido en la variable <code>a</code>? (Suponga que a contiene un número positivo)</p>",
+     "op": [
+      "<code>r1 = pow(a, (1/4))</code>",
+      "<code>r1 = a**(1/4)</code>",
+      "<code>r1 = pow(0.25, a)</code>",
+      "<code>r1 = a**0.25</code>"
+     ],
+     "marcadas": [
+      2
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 4,
+     "tipo": "una",
+     "en": "<p>¿Cuál es el objetivo del siguiente algoritmo?</p><pre>v = ['Esta', 'es', 'una', 'pregunta', 'del', 'examen', 'de', 'AED']\nr = []\nfor i in range(len(v)-1, -1, -1):\n    r.append(v[i])\nprint(r)</pre>",
+     "op": [
+      "Recorre de izquierda a derecha los elementos del arreglo v y los agrega al arreglo r para luego mostrar r.",
+      "Agrega al arreglo r los elementos de v que se encuentran en casillas con índice par, para luego mostrar r.",
+      "Recorre el arreglo v en forma inversa y agrega cada uno de sus elementos al arreglo r para luego mostrar r.",
+      "Agrega al arreglo r los elementos de v que se encuentran en casillas con índice impar, para luego mostrar r."
+     ],
+     "marcadas": [
+      2
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    },
+    {
+     "n": 5,
+     "tipo": "una",
+     "en": "<p>En la Ficha 24, problema número 52, se pidió gestionar un arreglo de registros que representaban artículos publicados en una revista científica (es decir, un arreglo con registros de tipo <i>Articulo</i>). Cada registro contenía un campo llamado <i>titulo</i> (para el título del artículo) y otro campo <i>codigo</i> (para el código numérico de identificación del artículo). El arreglo de registros debía cargarse por teclado, pero de forma que al agregar un nuevo artículo el arreglo quedase siempre ordenado de menor a mayor de acuerdo al valor del campo <i>titulo</i>. Entre las opciones a disponer en el menú, debía incluirse una para buscar un registro por su título, y otra para buscar un registro por su código numérico. La búsqueda por título se hacía con una función que aplicaba el algoritmo de búsqueda binaria, y la búsqueda por código se hacía con otra función que aplicaba búsqueda secuencial...</p><p>¿Por qué razón el programa propuesto incluyó dos funciones diferentes para las búsquedas pedidas? ¿Por qué fueron necesarios dos algoritmos diferentes para hacer las dos búsquedas requeridas en el enunciado?</p>",
+     "op": [
+      "En realidad, debería haberse aplicado el algoritmo de búsqueda secuencial para ambos requerimientos de búsqueda, sin importar si el arreglo está ordenado por algún campo en particular.",
+      "No hay ninguna razón para preferir un algoritmo sobre el otro, ya que ambos cumplen el objetivo pedido. El programa incluyó los dos por una razón didáctica, para mostrar al estudiante la aplicación de ambos en una misma unidad de análisis.",
+      "En realidad, debería haberse aplicado el algoritmo de búsqueda binaria para ambos requerimientos de búsqueda. El arreglo está ordenado, por lo que la búsqueda binaria es aplicable.",
+      "Porque el arreglo de artículos estaba ordenado en todo momento de acuerdo al valor del campo titulo, y no de acuerdo al campo codigo. Si se puede garantizar que el arreglo estará siempre ordenado por un campo en particular (titulo en este caso) y permanecerá así, no hay razón para no aplicar la búsqueda binaria cuando se busque un título. Pero como el arreglo no está ordenado por el campo codigo, y de acuerdo al contexto del enunciado, no queda entonces remedio y debe aplicarse la búsqueda secuencial cuando se pida buscar un código."
+     ],
+     "marcadas": [
+      3
+     ],
+     "estado": "Correcta",
+     "puntos": null
+    }
+   ]
   }
  ]
 }

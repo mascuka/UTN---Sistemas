@@ -577,6 +577,19 @@ EX = {
     'f21.7': 'Cada llamada guarda en el stack su dirección de retorno y sus variables locales; el stack se llena con la cascada de llamadas y se vacía al volver. Una función recursiva puede invocarse más de una vez (Fibonacci) y puede tener ciclos.',
     'f21.11': 'input() devuelve una cadena: n <= 0 compara un str con un int y lanza TypeError en la primera vuelta. Faltó convertir con int().',
     'f21.21': 'seek() mueve el file pointer a un byte dado: sirve para ir hacia atrás o hacia adelante. No busca texto ni registros: eso hay que programarlo.',
+    # ── Parcial 5 de 2021 y final teórico de 2020 (de otro compañero): las que no estaban ──
+    'p521.1': 'Tiene que llamarse a sí misma y, antes de esa llamada, controlar el caso base: si la condición de corte va después, la llamada se hace igual y la recursión no termina. Un ciclo no es lo que la hace recursiva.',
+    'p521.2': 'repetir() agrega numero a res y se llama con rep − 1 hasta que rep llega a 0: con rep = 2 cada valor entra dos veces y se muestra [1, 1, 3, 3, 3, 3, 7, 7]. No necesita return: modifica la lista res que recibe.',
+    'p521.3': 'Es la función de clase tal cual: qr marca las filas libres, qid la diagonal inversa (col + fil) y qnd la normal (col − fil + 7). Si más adelante no hay lugar, se liberan las marcas y rc[col] vuelve a −1: esa es la vuelta atrás.',
+    'p521.4': 'El caso base es solo n == 0: con −4 se llama con −5, −6… y nunca llega a 0. La cascada de llamadas llena el stack hasta el error (en Python, RecursionError). Caso base tiene, pero no cubre los negativos.',
+    'p521.5': 'intend(col) busca una fila para la reina de esa columna, y para obtener todas las soluciones alcanza con cambiar el while y la bandera por un for que pruebe las ocho filas. Sí analiza las diagonales (qid y qnd), y usa tres arreglos de control (qr, qid, qnd) más rc para la solución.',
+    'p521.6': 'Un algoritmo ávido aplica una regla local una y otra vez sin volver atrás; si la regla es correcta, es simple y rápido. Explorar caminos y volver atrás es backtracking, y demostrar que la regla local es correcta suele ser lo difícil.',
+    'p521.7': 'Cada llamada ocupa lugar en el stack segment, por eso puede usar más memoria que la versión iterativa; pero no siempre: hay casos del mismo orden. La memoria ROM no tiene nada que ver.',
+    'f20.1': 'range(1, 5) da 1, 2, 3 y 4, y math.pow(i, 2) eleva al cuadrado (devuelve float): se muestra [1.0, 4.0, 9.0, 16.0].',
+    'f20.2': 'Generar los datos al azar sirve para probar rápido (sobre todo con muchos datos o combinaciones complicadas) y para practicar con random; en el programa final los datos pueden venir del teclado o de un archivo.',
+    'f20.3': 'pow(0.25, a) es 0.25 elevado a la a, no a elevado a 0.25. Las otras tres calculan a elevado a 1/4, que es la raíz cuarta.',
+    'f20.4': 'range(len(v) − 1, −1, −1) va del último índice al 0: r queda con los elementos de v al revés.',
+    'f20.5': 'La búsqueda binaria solo sirve sobre el campo por el que el arreglo está ordenado (titulo); por codigo no está ordenado, así que hay que buscar en forma secuencial.',
 }
 
 MISMA = {'p5.1': '14.5', 'p5.3': '28.8', 'p5.4': '29.3', 'p5.5': '27.16', 'p5.6': '22.6', 'p5.7': '14.8', 'p5.8': '30.3', 'p5.9': '28.10',
