@@ -1,0 +1,2371 @@
+{
+ "titulo": "AED · 4º Parcial",
+ "descripcion": "Las preguntas de los cuestionarios del campus de las fichas 23 a 27 (2023), con la respuesta correcta y el porqué.",
+ "secciones": [
+  {
+   "titulo": "Ficha 23 · Archivos",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes afirmaciones es <b>FALSA</b> respecto de la serialización en Python?</p>",
+     "op": [
+      [
+       "El método del módulo pickle que permite grabar una variable directamente es pickle.dump() y el que permite recuperar una variable serializada es pickle.load().",
+       false
+      ],
+      [
+       "El módulo pickle es uno de los que brindan funciones para serializar en Python, pero no es el único (existen otros, tales como json).",
+       false
+      ],
+      [
+       "La serialización es un proceso por el cual el contenido de una variable se convierte automáticamente en una secuencia de bytes listos para ser almacenados en un archivo, y luego recuperarse desde el archivo y volver a crear la variable original.",
+       false
+      ],
+      [
+       "En Python no se pueden serializar variables de tipo simple (variables de tipo int, float, bool, etc.)",
+       true
+      ]
+     ],
+     "ex": "Con pickle se puede serializar cualquier variable, también las simples (int, float, bool). Lo demás es cierto: dump() graba, load() recupera, y json es otra opción.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes afirmaciones es <b>CIERTA</b> respecto de la operación para obtener el tamaño en bytes de un archivo en Python?</p>",
+     "op": [
+      [
+       "La función os.path.getsize() toma como parámetro el nombre físico de un archivo, y retorna la longitud en bytes de ese archivo.",
+       true
+      ],
+      [
+       "El método tell() de los objetos manejadores de archivos, no toma parámetro alguno y retorna siempre el tamaño en bytes del archivo para el cual fue invocado.",
+       false
+      ],
+      [
+       "La función open() toma como parámetro el nombre físico de un archivo y el modo de apertura deseado, abre el archivo y retorna el tamaño en bytes del mismo.",
+       false
+      ],
+      [
+       "En Python no hay forma de obtener el tamaño en bytes de un archivo.",
+       false
+      ]
+     ],
+     "ex": "os.path.getsize(nombre) retorna el tamaño del archivo en bytes. open() no lo informa y tell() da la posición actual, no el tamaño.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes es claramente falsa respecto de las características y propiedades de un objeto para manejar archivos en Python (un file object, tal como lo crea y lo retorna la función open()?</p>",
+     "op": [
+      [
+       "Un file object (o un file-like object) representa sólo archivos de texto (y nunca archivos binarios).",
+       true
+      ],
+      [
+       "Un file object (o un file-like object) representa archivos en los que es posible acceder en forma directa a cualquiera de sus bytes mediante el método seek().",
+       false
+      ],
+      [
+       "Un file object (o un file-like object) en última instancia permite interpretar el contenido de un archivo como si se tratase de un arreglo de bytes en memoria externa.",
+       false
+      ],
+      [
+       "Un file object (o un file-like object) contiene métodos que permiten tanto grabar como leer datos del archivo representado, independientemente de que eso también puede hacerse con funciones de serialización incluidas en módulos separados (como pickle o json).",
+       false
+      ]
+     ],
+     "ex": "Un file object maneja archivos de texto y binarios: el modo (t o b) se elige al abrirlo.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes es <b>FALSA</b>respecto del file pointer en un file object?</p>",
+     "op": [
+      [
+       "El file pointer de un archivo puede apuntar a algún byte que esté fuera del archivo, a la derecha del final del archivo, pero no puede contener un valor negativo.",
+       false
+      ],
+      [
+       "El valor inicial del file pointer es asignado por la función open() al abrir el archivo.",
+       false
+      ],
+      [
+       "Cada vez que termina una operación de lectura o grabación en el archivo, el file pointer queda apuntando al byte siguiente al último que se leyó o grabó.",
+       false
+      ],
+      [
+       "La <b>única forma</b>en que puede cambiar el valor del file pointer de un archivo es invocando al método seek() del file object que lo maneja.",
+       true
+      ]
+     ],
+     "ex": "El file pointer cambia con seek(), pero también con cada lectura o grabación (avanza lo leído o grabado).",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Si bien sabemos que todo archivo contiene datos representados en binario (y en ese sentido, todo archivo es un archivo binario), el hecho es que los archivos en general se clasifican en archivos binarios y archivos de texto. ¿Cuál es la diferencia entre ambos?</p>",
+     "op": [
+      [
+       "No hay ninguna diferencia. Todos los archivos son binarios, y esa distinción es incorrecta.",
+       false
+      ],
+      [
+       "Un archivo de texto sólo (en la plataforma Windows) debería contener bytes cuyos valores sean mayores a 31 (caracteres visualizables), y <b>sólo bytes mayores a 31</b>. La presencia de cualquier byte con valor menor a 32, lleva a que ese archivo sea considerado binario (por la presencia de bytes que no representan caracteres visualizables).",
+       false
+      ],
+      [
+       "Todos los archivos son binarios en cuanto a su contenido. La distinción se hace en cuanto a cómo se <b>interpreta</b>ese contenido. En los archivos de texto, todos los bytes se interpretan como caracteres visualizables, salvo los saltos de línea y/o retornos de carro. Pero en los archivos binarios, cada byte puede representar cualquier tipo de dato. La interpretación depende del programa que procese a ese archivo.",
+       true
+      ],
+      [
+       "No es cierto que todos los archivos son binarios. Algunos contienen efectivamente texto, otros contienen imágenes, otros contienen números, y en definitiva pueden contener datos del tipo que sea.",
+       false
+      ]
+     ],
+     "ex": "Todo archivo es una secuencia de bytes: lo que cambia es cómo se interpreta. En uno de texto cada byte (o grupo) es un carácter; en uno binario representa datos de cualquier tipo.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Analice el siguiente script Python, en el cual se están grabando registros de tipo Libro en un archivo por serialización:</p>\n<pre>__author__ = 'Catedra de AED'\nimport pickle\nclass Libro:\n    def __init__(self, cod, tit, aut):\n        self.isbn = cod\n        self.titulo = tit\n        self.autor = aut\ndef display(libro):\n    print('ISBN:', libro.isbn, end='')\n    print(' - Título:', libro.titulo, end='')\n    print(' - Autor:', libro.autor)\ndef test():\n    print('Prueba de grabación de varios registros...')\n    lib1 = Libro(2134, 'Fundación', 'Isaac Asimov')\n    lib2 = Libro(5587, 'Fundación e Imperio', 'Isaac Asimov')\n    lib3 = Libro(3471, 'Segunda Fundación', 'Isaac Asimov')\n    fd = 'libros.dat'\n    m = open(fd, 'wb')\n    pickle.dump(lib1, m)\n    pickle.dump(lib2, m)\n    m.close()\n    print('Se grabaron varios registros en el archivo', fd)\n    m = open(fd, 'rb')\n    lib1 = pickle.load(m)\n    lib2 = pickle.load(m)\n    lib3 = pickle.load(m)\n    m.close()\n    print('Se recuperaron estos registros desde el archivo', fd, ':')\n    display(lib1)\n    display(lib2)\n    display(lib3)\nif __name__ == '__main__':\n    test()</pre>\n<p>¿Hay algún problema con este script?</p>",
+     "op": [
+      [
+       "Sí. El problema es que no se pueden grabar registros en un archivo si el mismo fue abierto con open(). Debió usar open_register_file().",
+       false
+      ],
+      [
+       "Sí. Se grabaron sólo dos registros en el archivo, pero luego se intentaron tres lecturas. La tercera fallará por encontrar el final del archivo en forma inesperada.",
+       true
+      ],
+      [
+       "Sí. El problema es que el archivo fue abierto en modo wb cuando se pretendió grabar, pero en ese modo no se puede grabar.",
+       false
+      ],
+      [
+       "No hay nada de malo en este segmento.",
+       false
+      ]
+     ],
+     "ex": "Se grabaron dos registros y se hacen tres pickle.load(): la tercera llega al final del archivo y lanza EOFError.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué ocurre si se intenta leer en un archivo y el file pointer del mismo está apuntando en ese momento al final del archivo (o sea, al primer byte ubicado fuera del archivo)?</p>",
+     "op": [
+      [
+       "Se lanza un error de intérprete de la forma EOFError, y el programa se interrumpe.",
+       true
+      ],
+      [
+       "Se leen los bytes que siguen al final del archivo, bajo responsabilidad del programador, y el programa continúa normalmente.",
+       false
+      ],
+      [
+       "No ocurre nada. La lectura no se realiza, pero tampoco se lanza un error. El programa simplemente ignora la orden y continúa.",
+       false
+      ],
+      [
+       "La pregunta no tiene sentido: el file pointer<b>no puede</b>estar apuntando al final del archivo.",
+       false
+      ]
+     ],
+     "ex": "Leer con pickle.load() estando en el final del archivo lanza EOFError.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué ocurre si en un programa Python se usa el método seek() de un file object y se salta con ese método a un byte que está más allá del final del archivo?</p>",
+     "op": [
+      [
+       "Se interrumpe el programa lanzando un error de la forma EOFError.",
+       false
+      ],
+      [
+       "El método seek() no puede saltar a un byte que esté fuera del archivo, por lo tanto, no hará nada.",
+       false
+      ],
+      [
+       "El file pointer quedará posicionado en ese byte, y el tamaño del archivo se ajustará a ese byte.",
+       false
+      ],
+      [
+       "El file pointer del archivo quedará posicionado en ese byte, aunque esté fuera del archivo.",
+       true
+      ]
+     ],
+     "ex": "seek() puede dejar el file pointer más allá del final: no da error ni cambia el tamaño hasta que se grabe algo.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Suponga que en un programa en Python necesita abrir un archivo de tal forma que: El archivo se maneje como archivo binario (y no como archivo de texto). Si el archivo no existía NO sea creado. Se permita tanto leer como grabar su contenido. No se destruya el contenido si el archivo ya existía. Se pueda leer en cualquier posición del archivo y también grabar en cualquier posición del mismo. </p>\n<p>¿Cuál de los posibles modos de apertura disponibles para open() tendría que emplear al abrir ese archivo?</p>",
+     "op": [
+      [
+       "El modo a+b.",
+       false
+      ],
+      [
+       "El modo rb.",
+       false
+      ],
+      [
+       "El modo r+t.",
+       false
+      ],
+      [
+       "El modo r+b.",
+       true
+      ]
+     ],
+     "ex": "r+b: binario (b), lectura y grabación (+) y sin crear el archivo si no existe (r). a+b lo crearía y rb no permite grabar.",
+     "fuente": "Cuestionario 23 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué valor tendrá el file pointer del archivo representado por m luego de terminar de realizar las operaciones que se indican? (ignore cualquier situación de error que podría producirse al abrir el archivo o al hacer las grabaciones: sólo analice las lineas dadas suponiendo un contexto correcto):</p>\n<pre>import pickle\nimport os.path\na = 25\nb = 2.876\nc = 'Hola mundo'\nm = open('prueba.dat', 'wb')\npickle.dump(a, m)  # suponer que aquí se grabaron 5 bytes...\npickle.dump(b, m)  # suponer que aquí se grabaron 12 bytes...\npickle.dump(c, m)  # suponer que aquí se grabaron 20 bytes..\nm.close()</pre>",
+     "op": [
+      [
+       "32",
+       false
+      ],
+      [
+       "20",
+       false
+      ],
+      [
+       "5",
+       false
+      ],
+      [
+       "37",
+       true
+      ]
+     ],
+     "ex": "Cada grabación o lectura deja el file pointer en el byte siguiente a lo procesado, y seek() lo mueve: siguiendo la secuencia de operaciones queda en 37.",
+     "fuente": "Cuestionario 23 (2023)"
+    }
+   ]
+  },
+  {
+   "titulo": "Ficha 24 · Archivos de texto",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Para cada método o atributo de un file object, seleccione la descripción de su funcionamiento.<div style=\"margin-top:6px\"><b>flush()</b></div>",
+     "op": [
+      [
+       "Trunca (o expande) el contenido del archivo a una cantidad igual a t bytes.",
+       false
+      ],
+      [
+       "Graba en el archivo los buffers de grabación, sin cerrarlo.",
+       true
+      ],
+      [
+       "Retorna True si el archivo está cerrado.",
+       false
+      ],
+      [
+       "Graba el contenido de la lista lines en el archivo.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser leído.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser grabado.",
+       false
+      ]
+     ],
+     "ex": "flush() vuelca al archivo lo que está en el buffer sin cerrarlo; close() lo cierra; tell() da la posición del file pointer; seek() lo mueve; readable() y writable() dicen si se puede leer o grabar.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada método o atributo de un file object, seleccione la descripción de su funcionamiento.<div style=\"margin-top:6px\"><b>truncate(t)</b></div>",
+     "op": [
+      [
+       "Graba el contenido de la lista lines en el archivo.",
+       false
+      ],
+      [
+       "Graba en el archivo los buffers de grabación, sin cerrarlo.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser grabado.",
+       false
+      ],
+      [
+       "Trunca (o expande) el contenido del archivo a una cantidad igual a t bytes.",
+       true
+      ],
+      [
+       "Retorna True si el archivo está cerrado.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser leído.",
+       false
+      ]
+     ],
+     "ex": "flush() vuelca al archivo lo que está en el buffer sin cerrarlo; close() lo cierra; tell() da la posición del file pointer; seek() lo mueve; readable() y writable() dicen si se puede leer o grabar.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada método o atributo de un file object, seleccione la descripción de su funcionamiento.<div style=\"margin-top:6px\"><b>writable()</b></div>",
+     "op": [
+      [
+       "Trunca (o expande) el contenido del archivo a una cantidad igual a t bytes.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser leído.",
+       false
+      ],
+      [
+       "Graba el contenido de la lista lines en el archivo.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser grabado.",
+       true
+      ],
+      [
+       "Retorna True si el archivo está cerrado.",
+       false
+      ],
+      [
+       "Graba en el archivo los buffers de grabación, sin cerrarlo.",
+       false
+      ]
+     ],
+     "ex": "flush() vuelca al archivo lo que está en el buffer sin cerrarlo; close() lo cierra; tell() da la posición del file pointer; seek() lo mueve; readable() y writable() dicen si se puede leer o grabar.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada método o atributo de un file object, seleccione la descripción de su funcionamiento.<div style=\"margin-top:6px\"><b>writelines(lines)</b></div>",
+     "op": [
+      [
+       "Trunca (o expande) el contenido del archivo a una cantidad igual a t bytes.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser leído.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está cerrado.",
+       false
+      ],
+      [
+       "Graba en el archivo los buffers de grabación, sin cerrarlo.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser grabado.",
+       false
+      ],
+      [
+       "Graba el contenido de la lista lines en el archivo.",
+       true
+      ]
+     ],
+     "ex": "flush() vuelca al archivo lo que está en el buffer sin cerrarlo; close() lo cierra; tell() da la posición del file pointer; seek() lo mueve; readable() y writable() dicen si se puede leer o grabar.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada método o atributo de un file object, seleccione la descripción de su funcionamiento.<div style=\"margin-top:6px\"><b>closed</b></div>",
+     "op": [
+      [
+       "Trunca (o expande) el contenido del archivo a una cantidad igual a t bytes.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está cerrado.",
+       true
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser grabado.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser leído.",
+       false
+      ],
+      [
+       "Graba en el archivo los buffers de grabación, sin cerrarlo.",
+       false
+      ],
+      [
+       "Graba el contenido de la lista lines en el archivo.",
+       false
+      ]
+     ],
+     "ex": "flush() vuelca al archivo lo que está en el buffer sin cerrarlo; close() lo cierra; tell() da la posición del file pointer; seek() lo mueve; readable() y writable() dicen si se puede leer o grabar.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada método o atributo de un file object, seleccione la descripción de su funcionamiento.<div style=\"margin-top:6px\"><b>readable()</b></div>",
+     "op": [
+      [
+       "Retorna True si el archivo está disponible para ser grabado.",
+       false
+      ],
+      [
+       "Trunca (o expande) el contenido del archivo a una cantidad igual a t bytes.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está disponible para ser leído.",
+       true
+      ],
+      [
+       "Graba en el archivo los buffers de grabación, sin cerrarlo.",
+       false
+      ],
+      [
+       "Graba el contenido de la lista lines en el archivo.",
+       false
+      ],
+      [
+       "Retorna True si el archivo está cerrado.",
+       false
+      ]
+     ],
+     "ex": "flush() vuelca al archivo lo que está en el buffer sin cerrarlo; close() lo cierra; tell() da la posición del file pointer; seek() lo mueve; readable() y writable() dicen si se puede leer o grabar.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuántos caracteres diferentes pueden representarse usando el estándar ASCII 7, y cuántos pueden representarse usando ASCII 8?</p>",
+     "op": [
+      [
+       "4294967296 con ASCII 7 y 8589934592 con ASCII 8.",
+       false
+      ],
+      [
+       "128 con ASCII 7 y 256 con ASCII 8.",
+       true
+      ],
+      [
+       "256 con ASCII 7 y 128 con ASCII 8.",
+       false
+      ],
+      [
+       "32768 con ASCII 7 y 65536 con ASCII 8.",
+       false
+      ]
+     ],
+     "ex": "ASCII 7 usa 7 bits: 2⁷ = 128 caracteres; ASCII 8 (extendido) usa 8 bits: 2⁸ = 256.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son características propias del método read(), contenido en cualquier variable file object usada para manipular un archivo de texto en Python? (Más de una respuesta puede ser válida, por lo que marque todas las que considere correctas).</p>",
+     "op": [
+      [
+       "Si m es el file object que representa un archivo de texto y n es un número entero mayor a 0, la invocación cad = m.read(n) lee una cantidad n de bytes del archivo los retorna como una cadena de caracteres, asignando esa cadena en este caso en la variable cad. Si el archivo no llega a tener n bytes, se retorna la cadena vacía (\"\").",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación cad =m.read() lee el contenido completo del archivo y lo retorna como una cadena de caracteres, asignando esa cadena en este caso en la variable cad. Los caracteres de salto de línea que pudiese contener el archivo, no se preservan: la cadena devuelta no contendrá saltos de línea de ningún tipo, en ninguna posición.",
+       false
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación cad =m.read() lee el contenido completo del archivo y lo retorna como una cadena de caracteres, asignando esa cadena en este caso en la variable cad.",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación cad =m.read() lee el contenido completo del archivo y lo retorna como una cadena de caracteres, asignando esa cadena en este caso en la variable cad. Los caracteres de salto de línea que pudiese contener el archivo, se preservan y se retornan con la cadena devuelta.",
+       true
+      ]
+     ],
+     "ex": "read() lee todo el archivo y lo devuelve como una cadena (con los saltos de línea); read(n) lee hasta n caracteres. Si no queda nada, devuelve la cadena vacía.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son características propias del método readline(), contenido en cualquier variable file object usada para manipular un archivo de texto en Python? (Más de una respuesta puede ser válida, por lo que marque todas las que considere correctas).</p>",
+     "op": [
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación cad =m.readline() lee una sola línea de texto del archivo y la retorna como una cadena de caracteres, asignando esa cadena en este caso en la variable cad.",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación cad =m.readline() se detendrá en el primer caracter de espacio en blanco que readline()encuentre, o bien cuando encuentre el final del archivo. La cadena devuelta será asignada en este caso en la variable cad.",
+       false
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, y la invocación cad =m.readline() no puede leer ninguna cadena (por la razón que sea...) se lanzará un error de runtime y el programa se interrumpirá.",
+       false
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación cad =m.readline() se detendrá en el primer caracter de salto de línea que readline()encuentre, o bien cuando encuentre el final del archivo. La cadena devuelta será asignada en este caso en la variable cad.",
+       true
+      ]
+     ],
+     "ex": "readline() lee una línea: se detiene en el salto de línea (que queda incluido) o en el final. Si no hay más, devuelve '' sin error.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son características propias del método readlines() (con una s al final) contenido en cualquier variable file object usada para manipular un archivo de texto en Python? (Más de una respuesta puede ser válida, por lo que marque todas las que considere correctas).</p>",
+     "op": [
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación v =m.readlines() lee el contenido completo del archivo y lo retorna como una lista o arreglo de cadenas de caracteres, que contiene un elemento por cada línea de texto que el archivo tenía, asignando ese arreglo en este caso en la variable v. Cada una de las cadenas almacenadas en el arreglo v conservará el caracter de salto de línea que hubiese tenido en el archivo.",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación v =m.readlines() lee el contenido completo del archivo y lo retorna como una lista o arreglo de cadenas de caracteres, que contiene un elemento por cada línea de texto que el archivo tenía, asignando ese arreglo en este caso en la variable v.",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto y n es un número entero mayor a 0, la invocación v = m.readlines(n) lee hasta n bytes del archivo y los retorna como una lista o arreglo de cadenas de caracteres, que contiene un elemento por cada línea de texto que haya logrado leer hasta completar n bytes, asignando ese arreglo en este caso en la variable v.",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto, la invocación v =m.readlines() lee el contenido completo del archivo y lo retorna como una lista o arreglo de cadenas de caracteres, que contiene un elemento por cada línea de texto que el archivo tenía, asignando ese arreglo en este caso en la variable v. Ninguna de las cadenas almacenadas en el arreglo v conservará el caracter de salto de línea que hubiese tenido en el archivo.",
+       false
+      ]
+     ],
+     "ex": "readlines() devuelve una lista con una cadena por línea (cada una con su \\n); readlines(n) lee líneas hasta juntar unos n bytes.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son características propias del método write(), contenido en cualquier variable file object usada para manipular un archivo de texto en Python? (Más de una respuesta puede ser válida, por lo que marque todas las que considere correctas).</p>",
+     "op": [
+      [
+       "Si m es el file object que representa un archivo de texto y cad es una cadena de caracteres, la invocación m.write(cad) graba la cadena contenida en cad y retorna la cantidad de caracteres que efectivamente grabó.",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto y cad es una cadena de caracteres, la invocación m.write(cad) graba la cadena contenida en cad sin importar en qué modo haya sido abierto el archivo (sólo importa que se haya indicado que es de texto usando una 't' en el modo de apertura, y no una 'b').",
+       false
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto y cad es una cadena de caracteres, la invocación m.write(cad) graba la cadena contenida en cad en forma directa y simple en un archivo de texto.",
+       true
+      ],
+      [
+       "Si m es el file object que representa un archivo de texto y cad es una cadena de caracteres, la invocación m.write(cad) graba la cadena contenida en cad pero no agrega un caracter de salto de línea al final, a menos que cad ya lo contenga previamente.",
+       true
+      ]
+     ],
+     "ex": "write(cad) graba la cadena tal cual, no agrega el salto de línea (hay que ponerle \\n) y retorna cuántos caracteres grabó. El archivo tiene que estar abierto en un modo que permita grabar.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes <b>no es</b>una forma de codificación de caracteres para el estándar Unicode?</p>",
+     "op": [
+      [
+       "UTF-8",
+       false
+      ],
+      [
+       "UTF-16",
+       false
+      ],
+      [
+       "EBCDIC",
+       true
+      ],
+      [
+       "UTF-32",
+       false
+      ]
+     ],
+     "ex": "UTF-8, UTF-16 y UTF-32 son codificaciones de Unicode; EBCDIC es otra codificación de IBM.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes <b>son ciertas</b>en relación al procesamiento de archivos de texto que contienen números, representados como cadenas de caracteres a razón de un número/cadena por cada línea del archivo? (Más de una respuesta puede ser válida, por lo que marque todas las que considere correctas).</p>",
+     "op": [
+      [
+       "Cuando se necesita procesar un archivo así, se leen desde el archivo las cadenas que representan números, se las convierte a números en el formato correcto (int o float), se almacenan esos números en alguna estructura de datos (como un arreglo), y finalmente se retorna esa estructura.",
+       true
+      ],
+      [
+       "El motivo por el que se suelen almacenar números como cadenas en un archivo de texto, es el de evitar problemas de incompatibilidad de formatos numéricos, si se prevé que distintos programadores usen lenguajes diferentes para procesar el mismo archivo.",
+       true
+      ],
+      [
+       "Normalmente, cada línea de un archivo de este tipo contiene un \"número\" representado como una cadena de caracteres (sólo caracteres que representan dígitos) y cada número se separa del siguiente con un salto de línea u otro caracter clásico como un espacio en blanco, un tabulador, una coma, etc.",
+       true
+      ],
+      [
+       "En realidad, no hay ningún motivo válido que justifique el uso de archivos con este criterio. Se deben almacenar directamente los números, en su formato numérico originial, sin convertirlos a cadenas.",
+       false
+      ]
+     ],
+     "ex": "Guardar los números como texto, uno por línea, evita problemas de formato entre lenguajes; al procesarlos se leen, se convierten con int() o float() y se usan.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de los siguientes es el inconveniente principal que supone procesar el mismo archivo de texto en diferentes plataformas (o sistemas operativos)?</p>",
+     "op": [
+      [
+       "El tratamiento dado al salto de linea: en algunas plataformas se representa con un caracter de control simple (\\n) y en otras con una pareja (\\r\\n). En general, los lenguajes de programación modernos (como Python) resuelven automáticamente este inconveniente.",
+       true
+      ],
+      [
+       "La forma en que se distinguen las mayúsculas de las minúsculas dentro del archivo.",
+       false
+      ],
+      [
+       "La forma en que se trata y reconoce el final del archivo. Cada plataforma hace esto de forma diferente en un archivo de texto, y con cada lenguaje de programación debe considerarse este problema en forma particular.",
+       false
+      ],
+      [
+       "No hay ningún inconveniente especial. El mismo archivo de texto puede abrirse y manejarse sin problema alguno en cualquier plataforma, sin tener que tomar precauciones particulares.",
+       false
+      ]
+     ],
+     "ex": "El salto de línea es \\n en Unix y \\r\\n en Windows; Python lo traduce solo en modo texto.",
+     "fuente": "Cuestionario 24 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes <b>es cierta</b> respecto del uso y aplicación del método seek() en archivos de texto con Python?</p>",
+     "op": [
+      [
+       "Si el archivo es de texto, en Python el método seek() sólo puede usarse para cambiar el valor del file pointer suponiendo que el reposicionamiento se hace desde el inicio del archivo (segundo parámetro igual a io.SEEK_SET = 0). Se puede usar io.SEEK_END o io. SEEK_CUR, pero entonces el primer parámetro debe valer obligatoriamente 0 (cero).",
+       true
+      ],
+      [
+       "Si el archivo es de texto, en Python el método seek() puede usarse para cambiar el valor del file pointer suponiendo que el reposicionamiento se hace desde el inicio del archivo (segundo parámetro igual a io.SEEK_SET = 0) o desde el final del archivo (segundo parámetro igual a io.SEEK_SET = 2), sin restricciones en ambos casos.",
+       false
+      ],
+      [
+       "Si el archivo es de texto, en Python el método seek() puede usarse para cambiar el valor del file pointer suponiendo que el reposicionamiento se hace desde el inicio del archivo (segundo parámetro igual a io.SEEK_SET = 0) o desde la posición actual del file pointer (segundo parámetro igual a io.SEEK_CUR = 1), sin restricciones en ambos casos.",
+       false
+      ],
+      [
+       "Tanto da que el archivo sea de texto o binario, en Python el método seek() se aplica exactamente en la misma forma, sin restricciones.",
+       false
+      ]
+     ],
+     "ex": "En archivos de texto, seek() solo admite posiciones desde el principio (SEEK_SET) con un valor obtenido de tell(), o seek(0, SEEK_END) para ir al final.",
+     "fuente": "Cuestionario 24 (2023)"
+    }
+   ]
+  },
+  {
+   "titulo": "Ficha 25 · Archivos: aplicaciones",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Para cada función o método de manejo de archivos, seleccione la explicación que mejor describe su uso.<div style=\"margin-top:6px\"><b>Función open()</b></div>",
+     "op": [
+      [
+       "Abrir un archivo en un modo dado entre muchos posibles",
+       true
+      ],
+      [
+       "Consultar el valor del file pointer de un archivo",
+       false
+      ],
+      [
+       "Grabar el contenido de una variable u objeto en un archivo mediante serialización",
+       false
+      ],
+      [
+       "Cerrar un archivo; de ser necesario, volcar primero el buffer de escritura",
+       false
+      ],
+      [
+       "Cambiar el valor del file pointer del archivo",
+       false
+      ],
+      [
+       "Volcar el buffer de escritura de un archivo, sin cerrarlo",
+       false
+      ],
+      [
+       "Recuperar desde un archivo serializado el contenido de una variable u objeto",
+       false
+      ]
+     ],
+     "ex": "open() abre un archivo en un modo; close() lo cierra; pickle.dump() graba un objeto; pickle.load() lo lee; os.path.exists() pregunta si existe; os.path.getsize() da el tamaño.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada función o método de manejo de archivos, seleccione la explicación que mejor describe su uso.<div style=\"margin-top:6px\"><b>Método seek()</b></div>",
+     "op": [
+      [
+       "Cerrar un archivo; de ser necesario, volcar primero el buffer de escritura",
+       false
+      ],
+      [
+       "Consultar el valor del file pointer de un archivo",
+       false
+      ],
+      [
+       "Recuperar desde un archivo serializado el contenido de una variable u objeto",
+       false
+      ],
+      [
+       "Cambiar el valor del file pointer del archivo",
+       true
+      ],
+      [
+       "Grabar el contenido de una variable u objeto en un archivo mediante serialización",
+       false
+      ],
+      [
+       "Volcar el buffer de escritura de un archivo, sin cerrarlo",
+       false
+      ],
+      [
+       "Abrir un archivo en un modo dado entre muchos posibles",
+       false
+      ]
+     ],
+     "ex": "open() abre un archivo en un modo; close() lo cierra; pickle.dump() graba un objeto; pickle.load() lo lee; os.path.exists() pregunta si existe; os.path.getsize() da el tamaño.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada función o método de manejo de archivos, seleccione la explicación que mejor describe su uso.<div style=\"margin-top:6px\"><b>Método tell()</b></div>",
+     "op": [
+      [
+       "Grabar el contenido de una variable u objeto en un archivo mediante serialización",
+       false
+      ],
+      [
+       "Consultar el valor del file pointer de un archivo",
+       true
+      ],
+      [
+       "Recuperar desde un archivo serializado el contenido de una variable u objeto",
+       false
+      ],
+      [
+       "Volcar el buffer de escritura de un archivo, sin cerrarlo",
+       false
+      ],
+      [
+       "Cambiar el valor del file pointer del archivo",
+       false
+      ],
+      [
+       "Abrir un archivo en un modo dado entre muchos posibles",
+       false
+      ],
+      [
+       "Cerrar un archivo; de ser necesario, volcar primero el buffer de escritura",
+       false
+      ]
+     ],
+     "ex": "open() abre un archivo en un modo; close() lo cierra; pickle.dump() graba un objeto; pickle.load() lo lee; os.path.exists() pregunta si existe; os.path.getsize() da el tamaño.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada función o método de manejo de archivos, seleccione la explicación que mejor describe su uso.<div style=\"margin-top:6px\"><b>Método flush()</b></div>",
+     "op": [
+      [
+       "Recuperar desde un archivo serializado el contenido de una variable u objeto",
+       false
+      ],
+      [
+       "Grabar el contenido de una variable u objeto en un archivo mediante serialización",
+       false
+      ],
+      [
+       "Consultar el valor del file pointer de un archivo",
+       false
+      ],
+      [
+       "Cerrar un archivo; de ser necesario, volcar primero el buffer de escritura",
+       false
+      ],
+      [
+       "Abrir un archivo en un modo dado entre muchos posibles",
+       false
+      ],
+      [
+       "Volcar el buffer de escritura de un archivo, sin cerrarlo",
+       true
+      ],
+      [
+       "Cambiar el valor del file pointer del archivo",
+       false
+      ]
+     ],
+     "ex": "open() abre un archivo en un modo; close() lo cierra; pickle.dump() graba un objeto; pickle.load() lo lee; os.path.exists() pregunta si existe; os.path.getsize() da el tamaño.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada función o método de manejo de archivos, seleccione la explicación que mejor describe su uso.<div style=\"margin-top:6px\"><b>Función pickle.dump()</b></div>",
+     "op": [
+      [
+       "Volcar el buffer de escritura de un archivo, sin cerrarlo",
+       false
+      ],
+      [
+       "Cerrar un archivo; de ser necesario, volcar primero el buffer de escritura",
+       false
+      ],
+      [
+       "Grabar el contenido de una variable u objeto en un archivo mediante serialización",
+       true
+      ],
+      [
+       "Recuperar desde un archivo serializado el contenido de una variable u objeto",
+       false
+      ],
+      [
+       "Consultar el valor del file pointer de un archivo",
+       false
+      ],
+      [
+       "Abrir un archivo en un modo dado entre muchos posibles",
+       false
+      ],
+      [
+       "Cambiar el valor del file pointer del archivo",
+       false
+      ]
+     ],
+     "ex": "open() abre un archivo en un modo; close() lo cierra; pickle.dump() graba un objeto; pickle.load() lo lee; os.path.exists() pregunta si existe; os.path.getsize() da el tamaño.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada función o método de manejo de archivos, seleccione la explicación que mejor describe su uso.<div style=\"margin-top:6px\"><b>Función pickle.load()</b></div>",
+     "op": [
+      [
+       "Grabar el contenido de una variable u objeto en un archivo mediante serialización",
+       false
+      ],
+      [
+       "Cambiar el valor del file pointer del archivo",
+       false
+      ],
+      [
+       "Abrir un archivo en un modo dado entre muchos posibles",
+       false
+      ],
+      [
+       "Cerrar un archivo; de ser necesario, volcar primero el buffer de escritura",
+       false
+      ],
+      [
+       "Volcar el buffer de escritura de un archivo, sin cerrarlo",
+       false
+      ],
+      [
+       "Recuperar desde un archivo serializado el contenido de una variable u objeto",
+       true
+      ],
+      [
+       "Consultar el valor del file pointer de un archivo",
+       false
+      ]
+     ],
+     "ex": "open() abre un archivo en un modo; close() lo cierra; pickle.dump() graba un objeto; pickle.load() lo lee; os.path.exists() pregunta si existe; os.path.getsize() da el tamaño.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada función o método de manejo de archivos, seleccione la explicación que mejor describe su uso.<div style=\"margin-top:6px\"><b>Método close()</b></div>",
+     "op": [
+      [
+       "Grabar el contenido de una variable u objeto en un archivo mediante serialización",
+       false
+      ],
+      [
+       "Cambiar el valor del file pointer del archivo",
+       false
+      ],
+      [
+       "Recuperar desde un archivo serializado el contenido de una variable u objeto",
+       false
+      ],
+      [
+       "Volcar el buffer de escritura de un archivo, sin cerrarlo",
+       false
+      ],
+      [
+       "Consultar el valor del file pointer de un archivo",
+       false
+      ],
+      [
+       "Cerrar un archivo; de ser necesario, volcar primero el buffer de escritura",
+       true
+      ],
+      [
+       "Abrir un archivo en un modo dado entre muchos posibles",
+       false
+      ]
+     ],
+     "ex": "open() abre un archivo en un modo; close() lo cierra; pickle.dump() graba un objeto; pickle.load() lo lee; os.path.exists() pregunta si existe; os.path.getsize() da el tamaño.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada descripción de un modo de apertura, seleccione la cadena que se usa en open() para activarlo.<div style=\"margin-top:6px\"><b>Archivo binario. Grabación al final, lectura donde apunte el file pointer. Se crea si no existe y se preserva su contenido si existe.</b></div>",
+     "op": [
+      [
+       "r+t",
+       false
+      ],
+      [
+       "a+b",
+       true
+      ],
+      [
+       "rb",
+       false
+      ],
+      [
+       "wb",
+       false
+      ],
+      [
+       "ab",
+       false
+      ],
+      [
+       "rt",
+       false
+      ]
+     ],
+     "ex": "Cada modo con su cadena: wb graba binario desde cero, ab agrega al final, rb lee, r+b lee y graba sin crear, a+b agrega y lee creando si no existe.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada descripción de un modo de apertura, seleccione la cadena que se usa en open() para activarlo.<div style=\"margin-top:6px\"><b>Archivo binario. Sólo grabación al final. Se crea si no existe y se preserva si existe.</b></div>",
+     "op": [
+      [
+       "ab",
+       true
+      ],
+      [
+       "wb",
+       false
+      ],
+      [
+       "r+t",
+       false
+      ],
+      [
+       "rt",
+       false
+      ],
+      [
+       "rb",
+       false
+      ],
+      [
+       "a+b",
+       false
+      ]
+     ],
+     "ex": "Cada modo con su cadena: wb graba binario desde cero, ab agrega al final, rb lee, r+b lee y graba sin crear, a+b agrega y lee creando si no existe.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada descripción de un modo de apertura, seleccione la cadena que se usa en open() para activarlo.<div style=\"margin-top:6px\"><b>Archivo binario. Sólo lectura. El archivo debe existir.</b></div>",
+     "op": [
+      [
+       "wb",
+       false
+      ],
+      [
+       "a+b",
+       false
+      ],
+      [
+       "r+t",
+       false
+      ],
+      [
+       "rt",
+       false
+      ],
+      [
+       "rb",
+       true
+      ],
+      [
+       "ab",
+       false
+      ]
+     ],
+     "ex": "Cada modo con su cadena: wb graba binario desde cero, ab agrega al final, rb lee, r+b lee y graba sin crear, a+b agrega y lee creando si no existe.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada descripción de un modo de apertura, seleccione la cadena que se usa en open() para activarlo.<div style=\"margin-top:6px\"><b>Archivo de texto. Lectura y grabación, ambas donde apunte el file pointer. El archivo debe existir.</b></div>",
+     "op": [
+      [
+       "wb",
+       false
+      ],
+      [
+       "a+b",
+       false
+      ],
+      [
+       "ab",
+       false
+      ],
+      [
+       "rt",
+       false
+      ],
+      [
+       "rb",
+       false
+      ],
+      [
+       "r+t",
+       true
+      ]
+     ],
+     "ex": "Cada modo con su cadena: wb graba binario desde cero, ab agrega al final, rb lee, r+b lee y graba sin crear, a+b agrega y lee creando si no existe.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada descripción de un modo de apertura, seleccione la cadena que se usa en open() para activarlo.<div style=\"margin-top:6px\"><b>Archivo de texto. Sólo lectura. El archivo debe existir.</b></div>",
+     "op": [
+      [
+       "ab",
+       false
+      ],
+      [
+       "rt",
+       true
+      ],
+      [
+       "rb",
+       false
+      ],
+      [
+       "wb",
+       false
+      ],
+      [
+       "a+b",
+       false
+      ],
+      [
+       "r+t",
+       false
+      ]
+     ],
+     "ex": "Cada modo con su cadena: wb graba binario desde cero, ab agrega al final, rb lee, r+b lee y graba sin crear, a+b agrega y lee creando si no existe.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada descripción de un modo de apertura, seleccione la cadena que se usa en open() para activarlo.<div style=\"margin-top:6px\"><b>Archivo binario. Sólo grabación, donde apunte el file pointer. Se crea si no existe y se pierde su contenido si existe.</b></div>",
+     "op": [
+      [
+       "a+b",
+       false
+      ],
+      [
+       "wb",
+       true
+      ],
+      [
+       "ab",
+       false
+      ],
+      [
+       "r+t",
+       false
+      ],
+      [
+       "rt",
+       false
+      ],
+      [
+       "rb",
+       false
+      ]
+     ],
+     "ex": "Cada modo con su cadena: wb graba binario desde cero, ab agrega al final, rb lee, r+b lee y graba sin crear, a+b agrega y lee creando si no existe.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada constante del módulo io, seleccione su significado cuando se usa como segundo parámetro de seek().<div style=\"margin-top:6px\"><b>io.SEEK_END</b></div>",
+     "op": [
+      [
+       "Suponer que el file pointer está ubicado al final del archivo",
+       true
+      ],
+      [
+       "Suponer que el file pointer está ubicado en su posición actual",
+       false
+      ],
+      [
+       "Suponer que el file pointer está ubicado al inicio del archivo",
+       false
+      ]
+     ],
+     "ex": "io.SEEK_SET mide desde el principio, io.SEEK_CUR desde la posición actual e io.SEEK_END desde el final.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada constante del módulo io, seleccione su significado cuando se usa como segundo parámetro de seek().<div style=\"margin-top:6px\"><b>io.SEEK_CUR</b></div>",
+     "op": [
+      [
+       "Suponer que el file pointer está ubicado al final del archivo",
+       false
+      ],
+      [
+       "Suponer que el file pointer está ubicado al inicio del archivo",
+       false
+      ],
+      [
+       "Suponer que el file pointer está ubicado en su posición actual",
+       true
+      ]
+     ],
+     "ex": "io.SEEK_SET mide desde el principio, io.SEEK_CUR desde la posición actual e io.SEEK_END desde el final.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada constante del módulo io, seleccione su significado cuando se usa como segundo parámetro de seek().<div style=\"margin-top:6px\"><b>io.SEEK_SET</b></div>",
+     "op": [
+      [
+       "Suponer que el file pointer está ubicado en su posición actual",
+       false
+      ],
+      [
+       "Suponer que el file pointer está ubicado al final del archivo",
+       false
+      ],
+      [
+       "Suponer que el file pointer está ubicado al inicio del archivo",
+       true
+      ]
+     ],
+     "ex": "io.SEEK_SET mide desde el principio, io.SEEK_CUR desde la posición actual e io.SEEK_END desde el final.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "m es un file object de un archivo de 20 bytes. ¿A qué posición queda apuntando el file pointer después de cada invocación a seek()?<div style=\"margin-top:6px\"><b><code>m.seek(-5, io.SEEK_END)</code></b></div>",
+     "op": [
+      [
+       "Apuntará al byte número 7.",
+       false
+      ],
+      [
+       "Apuntará al byte número 15.",
+       true
+      ],
+      [
+       "Provocará un error de runtime (file pointer negativo).",
+       false
+      ],
+      [
+       "Apuntará al byte número 5.",
+       false
+      ],
+      [
+       "Apuntará al byte número 25.",
+       false
+      ]
+     ],
+     "ex": "Cada operación deja el file pointer en una posición: al abrir en w o r al principio, en a al final, y seek(desplazamiento, desde) lo mueve.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "m es un file object de un archivo de 20 bytes. ¿A qué posición queda apuntando el file pointer después de cada invocación a seek()?<div style=\"margin-top:6px\"><b><code>m.seek(5, io.SEEK_END)</code></b></div>",
+     "op": [
+      [
+       "Apuntará al byte número 15.",
+       false
+      ],
+      [
+       "Apuntará al byte número 25.",
+       true
+      ],
+      [
+       "Provocará un error de runtime (file pointer negativo).",
+       false
+      ],
+      [
+       "Apuntará al byte número 7.",
+       false
+      ],
+      [
+       "Apuntará al byte número 5.",
+       false
+      ]
+     ],
+     "ex": "Cada operación deja el file pointer en una posición: al abrir en w o r al principio, en a al final, y seek(desplazamiento, desde) lo mueve.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "m es un file object de un archivo de 20 bytes. ¿A qué posición queda apuntando el file pointer después de cada invocación a seek()?<div style=\"margin-top:6px\"><b><code>m.seek(-5, io.SEEK_SET)</code></b></div>",
+     "op": [
+      [
+       "Apuntará al byte número 7.",
+       false
+      ],
+      [
+       "Apuntará al byte número 5.",
+       false
+      ],
+      [
+       "Apuntará al byte número 25.",
+       false
+      ],
+      [
+       "Provocará un error de runtime (file pointer negativo).",
+       true
+      ],
+      [
+       "Apuntará al byte número 15.",
+       false
+      ]
+     ],
+     "ex": "Cada operación deja el file pointer en una posición: al abrir en w o r al principio, en a al final, y seek(desplazamiento, desde) lo mueve.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "m es un file object de un archivo de 20 bytes. ¿A qué posición queda apuntando el file pointer después de cada invocación a seek()?<div style=\"margin-top:6px\"><b><code>m.seek(10, io.SEEK_SET)</code> y después <code>m.seek(-3, io.SEEK_CUR)</code></b></div>",
+     "op": [
+      [
+       "Provocará un error de runtime (file pointer negativo).",
+       false
+      ],
+      [
+       "Apuntará al byte número 7.",
+       true
+      ],
+      [
+       "Apuntará al byte número 5.",
+       false
+      ],
+      [
+       "Apuntará al byte número 15.",
+       false
+      ],
+      [
+       "Apuntará al byte número 25.",
+       false
+      ]
+     ],
+     "ex": "Cada operación deja el file pointer en una posición: al abrir en w o r al principio, en a al final, y seek(desplazamiento, desde) lo mueve.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "m es un file object de un archivo de 20 bytes. ¿A qué posición queda apuntando el file pointer después de cada invocación a seek()?<div style=\"margin-top:6px\"><b><code>m.seek(5, io.SEEK_SET)</code></b></div>",
+     "op": [
+      [
+       "Apuntará al byte número 7.",
+       false
+      ],
+      [
+       "Apuntará al byte número 25.",
+       false
+      ],
+      [
+       "Apuntará al byte número 15.",
+       false
+      ],
+      [
+       "Provocará un error de runtime (file pointer negativo).",
+       false
+      ],
+      [
+       "Apuntará al byte número 5.",
+       true
+      ]
+     ],
+     "ex": "Cada operación deja el file pointer en una posición: al abrir en w o r al principio, en a al final, y seek(desplazamiento, desde) lo mueve.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la Ficha 25, problema número 58, se utilizó una función buscar() (que transcribimos más abajo) cuyo objetivo era determinar si alguno de los registros contenidos en un archivo m (tomado como parámetro), tenía su campo dni igual al valor d tomado también como parámetro. La función retornaba el número del byte en donde comenzaba el registro (si es que un registro con ese dni existía), o bien retornaba -1 (si el registro buscado no existía). ¿Cuáles de las siguientes afirmaciones son ciertas respecto del planteo de esta función? (Aclaración: más de una respuesta puede ser válida, por lo que marque todas las que considere correctas).</p>\n<pre>def buscar(m, d):\n     global FD1\n     t = os.path.getsize(FD1)\n     fp_inicial = m.tell()\n     m.seek(0, io.SEEK_SET)\n     posicion = -1\n     while m.tell() &lt; t:\n        fp = m.tell()\n         vot = pickle.load(m)\n        if vot.dni == d:\n             posicion = fp\n            break\n     m.seek(fp_inicial, io.SEEK_SET)\n     return posicion</pre>",
+     "op": [
+      [
+       "La instrucción fp = m.tell()que se realiza en el ciclo antes de leer un registro con pickle.load(), se hace para recordar en qué posición estaba el registro que se va a leer, de modo de poder retornarla luego si ese era el registro buscado. De otro modo, esa dirección se perdería pues pickle.load() mueve el file pointer al final del registro leído.",
+       true
+      ],
+      [
+       "La función buscar() recibe el archivo <b>m</b>como parámetro pero ni lo abre ni lo cierra: el supuesto es que el archivo <b>m</b>viene ya abierto, y en un modo que permite lecturas. Es responsabilidad del programador que invoca a la función buscar() cumplir con estos supuestos, ya que de lo contrario se producirá un error de runtime y el programa se interrumpira cuando se intente leer el contenido de <b>m</b>.",
+       true
+      ],
+      [
+       "La instrucción m.seek(0, io.SEEK_SET) ubicada antes del ciclo de lectura está allí por razones de claridad, pero no es estrictamente necesaria. Su objetivo es llevar el file pointer al inicio del archivo antes de comenzar a leerlo, pero como se supone que el archivo viene abierto en un modo que permita lecturas entonces está garantizado que el file pointer estará ya ubicado al principio.",
+       false
+      ],
+      [
+       "La instrucción fp_inicial = m.tell()que se realiza antes del ciclo de lectura, se hace para poder recordar en qué posición estaba el file pointer del archivo m cuando buscar() fue invocada, de forma poder volver a posicionarlo allí con la intrucción m.seek(fp_inicial, io.SEEK_SET) antes de finalizar y dejar así el archivo tal como fue recibido.",
+       true
+      ]
+     ],
+     "ex": "buscar() no abre ni cierra el archivo (lo recibe abierto), guarda en fp la posición de cada registro antes de leerlo para poder retornarla, y recuerda la posición inicial para dejar el file pointer como estaba. El seek al principio sí hace falta: sin él la búsqueda arrancaría desde donde esté.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la Ficha 25, problema número 59, se pidió gestionar un arreglo de registros que representaban artículos publicados en una revista científica (es decir, un arreglo con registros de tipo Articulo). Cada registro contenía un campo llamado titulo (para el título del artículo) y otro campo codigo (para el código numérico de identificación del artículo). El arreglo de registros debia cargarse por teclado, pero de forma que al agregar un nuevo artículo el arreglo quedase siempre ordenado de menor a mayor de acuerdo al valor del campo titulo. Entre las opciones a disponer en el menú, debía incluirse una para buscar un registro por su título, y otra para buscar un registro por su código numérico. La búsqueda por título se hacía con una función que aplicaba el algoritmo de búsqueda binaria, y la búsqueda por código se hacía con otra función que aplicaba búsqueda secuencial... ¿Por qué razón el programa propuesto incluyó dos funciones diferentes para las búsquedas pedidas?  ¿Por qué fueron necesarios dos algoritmos diferentes para hacer las dos búsquedas requeridas en el enunciado?</p>",
+     "op": [
+      [
+       "En realidad, debería haberse aplicado el algoritmo de búsqueda secuencial para ambos requerimientos de búsqueda, sin importar si el arreglo está ordenado por algún campo en particular.",
+       false
+      ],
+      [
+       "No hay ninguna razón para preferir un algoritmo sobre el otro, ya que ambos cumplen el objetivo pedido. El programa incluyó los dos por una razón didáctica, para mostrar al estudiante la aplicación de ambos en una misma unidad de análisis.",
+       false
+      ],
+      [
+       "Porque el arreglo de articulos estaba ordenado en todo momento de acuerdo al valor del campo titulo, y no de acuerdo al campo codigo. Si se puede garantizar que el arreglo estará siempre ordenado por un campo en particular (titulo en este caso) y permanecerá así, no hay razón para no aplicar la búsqueda binaria cuando se busque un título. Pero como el arreglo no está ordenado por el campo codigo, y de acuerdo al contexto del enunciado, no queda entonces remedio y debe aplicarse la búsqueda secuencial cuando se pida buscar un código.",
+       true
+      ],
+      [
+       "En realidad, debería haberse aplicado el algoritmo de búsqueda binaria para ambos requerimientos de búsqueda. El arreglo está ordenado, por lo que la búsqueda binaria es aplicable.",
+       false
+      ]
+     ],
+     "ex": "El arreglo estaba ordenado por título: por título sirve la búsqueda binaria, pero por código hay que buscar en forma secuencial.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Suponga que el archivo pacientes.med ya existe y contiene varios registros del tipo registro Paciente grabados uno a uno por serialización en Python, mediante pickle.dump(). Suponga que el tipo Paciente es el mismo que el que se usó en la Ficha 23 con el problema número 49. Suponga ahora que se pide desarrollar un programa que use ese archivo para determinar la cantidad de días promedio que emplean entre todos los pacientes para regresar al consultorio (el promedio de los valores del campo fecha de los registros del archivo) y que una vez calculado ese promedio, se quiere mostrar por pantalla los datos de todos los pacientes que tengan el campo fecha mayor a ese promedio. ¿Es correcto el siguiente programa para cumplir con esa consigna? Si no lo es, ¿cuál es el problema?</p>\n<pre>import pickle\nimport os.path\nclass Paciente:\n    def __init__(self, hc, nom, fec, cod):\n        self.hist_clinica = hc\n        self.nombre = nom\n        self.fecha = fec\n        self.cod_problema = cod\ndef display(pac):\n    print('Historia clínica:', pac.hist_clinica, end=' ')\n    print('Nombre:', pac.nombre, end=' ')\n    print('Dias desde su última visita:', pac.fecha, end=' ')\n    print('Código de enfermedad:', pac.cod_problema)\ndef mostrar_mayores():\n    FD = 'pacientes.med'\n    if not os.path.exists(FD):\n        print('El archivo', FD, 'no existe...')\n        print()\n        return\n    tbm = os.path.getsize(FD)\n    m = open(FD, 'rb')\n    ac, c = 0, 0\n    while m.tell() &lt; tbm:\n        pac = pickle.load(m)\n        ac += pac.fecha\n        c += 1\n    p = ac / c\n    print('Pacientes con dias de re-visita mayor al promedio de días:')\n    while m.tell() &lt; tbm:\n        pac = pickle.load(m)\n        if pac.fecha &gt; p:\n            display(pac)\n    m.close()\n    print()\n# script principal...\nif __name__ == '__main__':\n    mostrar_mayores()</pre>",
+     "op": [
+      [
+       "No. No es correcto: Si se van a emplear dos ciclos para leer dos veces el contenido del archivo, entonces el archivo debería haber sido abierto en modo 'r+b' y no en modo 'rb'. Así como está planteado, el segundo ciclo provocará un error de runtime y se interrumpirá el programa. lugar del operador de división real (/). Así como está planteado, el promedio daría un resultado float, y no se puede comparar valores float con valores int.",
+       false
+      ],
+      [
+       "Sí. El programa es cumple correctamente la consigna.",
+       false
+      ],
+      [
+       "No. No es correcto: Cuando termina de recorrer el archivo la primera vez para calcular el promedio, el file pointer del archivo queda apuntando al final del mismo, por lo que el segundo ciclo no llega a activarse. No se mostrará nada en la pantalla (debería volver a 0 el file pointer antes del segundo ciclo, con m.seek(0)).",
+       true
+      ]
+     ],
+     "ex": "Después del primer recorrido el file pointer queda al final: el segundo ciclo no lee nada. Hay que volver al principio con seek(0) antes.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes instrucciones en Python insertará el valor de la variable x exactamente en la casilla número 4 del arreglo v, moviendo un casillero hacia la derecha a todos los elementos que estaban ya en v a partir de la casilla 4 (incluida) y sin perder a ninguno de ellos? (Suponga que el arreglo v tiene efectivamente al menos cuatro casilleros).</p>",
+     "op": [
+      [
+       "v[4] = [x]",
+       false
+      ],
+      [
+       "v[4:4] = [x]",
+       true
+      ],
+      [
+       "v[4] = x",
+       false
+      ],
+      [
+       "v[4] += x",
+       false
+      ]
+     ],
+     "ex": "v[4:4] = [x] reemplaza el tramo vacío entre las casillas 4 y 4 por [x]: inserta x en la posición 4 y corre el resto. Equivale a v.insert(4, x).",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la Ficha 25 se presentó el problema de agregar un registro a un arreglo en Python, suponiendo que el arreglo estaba ordenado de acuerdo a un campo de los registros que contiene, y con la premisa de que la inserción se haga de forma que el arreglo se mantenga ordenado luego de la inserción. Se presentaron dos versiones para la función add_in_order() que llevaba a cabo esa tarea: una basada en buscar el punto de inserción mediante búsqueda secuencial, y la otra mediante búsqueda binaria. ¿Cuáles de las siguientes afirmaciones son <b>ciertas</b>en relación a estas soluciones? (Aclaración: más de una respuesta puede ser válida. Marque todas las que considere correctas)</p>",
+     "op": [
+      [
+       "En general, debería aplicarse la solución basada en búsqueda secuencial: es claramente más simple desde el punto de vista de la complejidad del código fuente, y las diferencias de velocidad de ejecución respecto del algoritmo de búsqueda binaria son siempre despreciables.",
+       false
+      ],
+      [
+       "La solución basada en búsqueda secuencial es más simple desde el punto de vista de la complejidad del código fuente, y podría admitirse su aplicación si se puede garantizar que el tamaño n del arreglo será realmente pequeño (unas pocas decenas de registros).",
+       true
+      ],
+      [
+       "En general, debería aplicarse la solución basada en búsqueda binaria: es claramente más rápida (veremos que su tiempo de ejecución está en función de log(n) en lugar de n) y el contexto del problema garantiza que es aplicable.",
+       true
+      ],
+      [
+       "No debería aplicarse ninguna de las dos soluciones. Lo que debería hacerse es agregar cada nuevo registro al final del arreglo, y ordenar el arreglo luego de cada una de las inserciones.",
+       false
+      ]
+     ],
+     "ex": "En general conviene la búsqueda binaria del punto de inserción, porque es O(log n) y el arreglo está ordenado; la secuencial es más simple y se puede aceptar si n es chico.",
+     "fuente": "Cuestionario 25 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la Ficha 25 se presentó el problema de agregar un registro a un arreglo en Python, suponiendo que el arreglo estaba ordenado de acuerdo a un campo de los registros que contiene, y con la premisa de que la inserción se haga de forma que el arreglo se mantenga ordenado luego de la inserción. Se presentaron dos funciones para resolver ese problema: una buscaba el punto de inserción en forma secuencial, y la otra lo hacía con búsqueda binaria (y se dejó claro que debe ser aplicada la solución basada en búsqueda binaria). Tanto si se usa una versión como la otra, ¿qué pasa si el arreglo ya contiene un objeto/valor igual al que se quiere insertar?</p>",
+     "op": [
+      [
+       "En ese caso ambas funciones agregan el nuevo valor, pero siempre lo agregan al principio del arreglo.",
+       false
+      ],
+      [
+       "En ese caso ambas funciones agregan el nuevo valor, pero siempre lo agregan al final del arreglo (como si se hubiese hecho directamente un append()).",
+       false
+      ],
+      [
+       "En ese caso, el nuevo objeto/valor será insertado en una casilla adyacente del que ya existía (si el valor que ya existía estaba en la casilla i, entonces el nuevo valor quedará en la i-1 o en la i+1 dependiendo de cómo se implemente el algorimo).",
+       true
+      ],
+      [
+       "En ese caso la inserción no se llevará a cabo y el arreglo permanecerá sin cambios.",
+       false
+      ]
+     ],
+     "ex": "Si ya hay un valor igual, el nuevo se inserta igual, al lado del que estaba (antes o después según cómo se implemente). La inserción ordenada no rechaza repetidos.",
+     "fuente": "Cuestionario 25 (2023)"
+    }
+   ]
+  },
+  {
+   "titulo": "Ficha 26 · Archivos: gestión ABM",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son<b> ciertas</b> en relación a un programa de gestión ABM? (Aclaración: más de una respuesta puede ser válida. Marque <b>todas</b>las que considere correctas)</p>",
+     "op": [
+      [
+       "Un programa de gestión ABM ofrece un menú para que el operador pueda realizar exclusiva y únicamente operaciones de altas, bajas y modificaciones sobre un archivo, y justamente de allí proviene la designación de ABM (iniciales de las palabras altas, bajas, modificaciones).",
+       false
+      ],
+      [
+       "Típicamente, en un programa ABM, la opción del menú para realizar bajas lanza un proceso de baja por marcado lógico, y las verdaderas bajas físicas se hacen con un proceso separado de depuración del archivo (que no suele estar disponible en el menú del usuario final, sino que se activa en forma automática en momentos no críticos del funcionamiento del programa)",
+       true
+      ],
+      [
+       "Un programa de gestión ABM ofrece un menú para que el operador pueda realizar operaciones de altas, bajas y modificaciones sobre un archivo, pero normalmente ofrece además opciones para otras operaciones como listados completos o filtrados, búsqueda de registros por diversos criterios, ordenamiento, etc.",
+       true
+      ],
+      [
+       "Las operaciones básicas que un programa ABM permite realizar son las de altas, bajas y modificaciones de registros sobre un archivo.",
+       true
+      ]
+     ],
+     "ex": "ABM = altas, bajas y modificaciones. Las bajas suelen ser lógicas (un campo activo) y la baja física se hace aparte con una depuración; además se ofrecen listados y consultas.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál es la principal ventaja del borrado físico de un componente en un archivo?</p>",
+     "op": [
+      [
+       "El borrado físico es más rápido que el marcado lógico",
+       false
+      ],
+      [
+       "El borrado físico garantiza que luego sean posibles los recorridos secuenciales en el archivo.",
+       false
+      ],
+      [
+       "El archivo no ocupa más lugar que el necesario, por lo que optimiza el espacio utilizado.",
+       true
+      ],
+      [
+       "El borrado físico evita la necesidad de ordenar el archivo para una búsqueda rápida",
+       false
+      ]
+     ],
+     "ex": "El borrado físico deja el archivo con lo justo: no desperdicia espacio en registros dados de baja.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál es la principal ventaja del borrado por marcado lógico en un archivo?</p>",
+     "op": [
+      [
+       "El borrado por marcado lógico hace innecesario el borrado físico.",
+       false
+      ],
+      [
+       "El borrado por marcado lógico no requiere agregar atributos o campos especiales en los registros que se graban en el archivo.",
+       false
+      ],
+      [
+       "El borrado por marcado lógico hace que el archivo ocupe sólo el espacio que necesita, optimizando el uso de la memoria externa.",
+       false
+      ],
+      [
+       "El borrado por marcado lógico es más rápido que el físico, siempre que la búsqueda del componente a eliminar pueda hacerse velozmente.",
+       true
+      ]
+     ],
+     "ex": "La baja lógica solo cambia un campo y regraba el registro: es más rápida que reescribir el archivo, si el registro se encuentra rápido.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Si se desea implementar una aplicación ABM sobre un archivos de registros, con la intención de poder hacer seeking y ubicar el file pointer en forma directa en el byte donde comienza cada registro, ¿cuál de las siguientes opciones indica los principales problemas que se deben enfrentar?</p>",
+     "op": [
+      [
+       "El manejo de registros de tamaño uniforme grabados en el archivo.",
+       false
+      ],
+      [
+       "El manejo de registros que sólo contengan campos de tipo cadena de caracteres, pero todas con la misma cantidad de caracteres.",
+       false
+      ],
+      [
+       "El manejo de registros con campos de tipo cadena de caracteres de longitud variable, y en general, registros de tamaño no uniforme grabados en el archivo.",
+       true
+      ],
+      [
+       "El manejo de registros que sólo contengan campos numéricos de tipo flotante.",
+       false
+      ]
+     ],
+     "ex": "Para hacer seeking directo hacen falta registros del mismo tamaño; con cadenas de longitud variable cada registro mide distinto y no se puede calcular dónde empieza cada uno.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes expone correctamente la estrategia general que debe llevar a cabo un proceso de alta de registros en un archivo, suponiendo que NO se admiten registros con clave repetida en ese archivo?</p>",
+     "op": [
+      [
+       "1) Abrir el archivo m en modo 'a+b'. 2) Determinar si el archivo ya contiene o no a un registro con la misma clave que el registro r que se quiere agregar. 3) Si ya existe un registro con esa clave, rechazar el alta. Si no existe, asegurarse de marcar el registro como no eliminado (activo = True), y grabar finalmente el registro en el arrchivo.",
+       true
+      ],
+      [
+       "1) Abrir el archivo m en modo 'ab'. 2) Determinar si el archivo ya contiene o no a un registro con la misma clave que el registro r que se quiere agregar. 3) Si ya existe un registro con esa clave, rechazar el alta. Si no existe, asegurarse de marcar el registro como no eliminado (activo = True), y grabar finalmente el registro en el archivo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'a+b'. 2) Asegurarse de marcar el registro como no eliminado (activo = True), y grabar finalmente el registro en el archivo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'a+b'. 2) Determinar si el archivo ya contiene o no a un registro con la misma clave que el registro r que se quiere agregar. 3) Si ya existe un registro con esa clave, rechazar el alta. Si no existe, asegurarse de marcar el registro como eliminado (activo = False), y grabar finalmente el registro en el archivo.",
+       false
+      ]
+     ],
+     "ex": "Alta sin claves repetidas: abrir en a+b (permite leer para buscar y graba al final), buscar la clave, rechazar si existe y, si no, grabar el registro como activo.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes expone correctamente la estrategia general que debe llevar a cabo un proceso de baja lógica de registros en un archivo?</p>",
+     "op": [
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Determinar si el archivo contiene o no a un registro con la misma clave que se quiere eliminar. 3) Si no existe un registro con esa clave, rechazar la baja. Si existe, asegurarse de marcar el registro como eliminado (activo = False), y volver a grabar el registro en la misma posición que tenía en el archivo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'a+b'. 2) Determinar si el archivo contiene o no a un registro con la misma clave que se quiere eliminar. 3) Si no existe un registro con esa clave, rechazar la baja. Si existe, asegurarse de marcar el registro como eliminado (activo = False), y volver a grabar el registro en la misma posición que tenía en el archivo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'r+b'. 2) Determinar si el archivo contiene o no a un registro con la misma clave que se quiere eliminar. 3) Si no existe un registro con esa clave, rechazar la baja. Si existe, asegurarse de marcar el registro como eliminado (activo = False), y volver a grabar el registro en la misma posición que tenía en el arrchivo.",
+       true
+      ],
+      [
+       "1) Abrir el archivo m en modo 'r+b'. 2) Determinar si el archivo contiene o no a un registro con la misma clave que se quiere eliminar. 3) Si no existe un registro con esa clave, rechazar la baja. Si existe, asegurarse de marcar el registro como no eliminado (activo = True), y volver a grabar el registro en la misma posición que tenía en el archivo.",
+       false
+      ]
+     ],
+     "ex": "Baja lógica: abrir en r+b (leer y regrabar en el lugar), buscar el registro, marcarlo activo = False y volver a grabarlo en su misma posición (seek a donde estaba).",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes expone correctamente la estrategia general que debe llevar a cabo un proceso de modificación de registros en un archivo?</p>",
+     "op": [
+      [
+       "1) Abrir el archivo m en modo 'ab'. 2) Determinar si el archivo contiene o no a un registro con la clave que se está buscando. 3) Si no existe un registro con esa clave, rechazar la modificación. Si existe, ofrecer al operador un menú para modificar los campos que desee. 4.) Asegurarse que el registro esté marcado como no eliminado (activo = True), y volver a grabar el registro en la misma posición que tenía en el archivo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'a+b'. 2) Determinar si el archivo contiene o no a un registro con la clave que se está buscando. 3) Si no existe un registro con esa clave, rechazar la modificación. Si existe, ofrecer al operador un menú para modificar los campos que desee. 4.) Asegurarse que el registro esté marcado como eliminado (activo = False), y volver a grabar el registro en la misma posición que tenía en el archivo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'r+b'. 2) Determinar si el archivo contiene o no a un registro con la clave que se está buscando. 3) Si no existe un registro con esa clave, rechazar la modificación. Si existe, ofrecer al operador un menú para modificar los campos que desee. 4.) Asegurarse que el registro esté marcado como no eliminado (activo = True), y volver a grabar el registro en la misma posición que tenía en el archivo.",
+       true
+      ],
+      [
+       "1) Abrir el archivo m en modo 'w+b'. 2) Determinar si el archivo contiene o no a un registro con la clave que se está buscando. 3) Si no existe un registro con esa clave, rechazar la modificación. Si existe, ofrecer al operador un menú para modificar los campos que desee. 4.) Asegurarse que el registro esté marcado como no eliminado (activo = True), y volver a grabar el registro en la misma posición que tenía en el archivo.",
+       false
+      ]
+     ],
+     "ex": "Modificación: abrir en r+b, buscar el registro, cambiar los campos y regrabarlo en su posición. a+b graba siempre al final y w+b borra el archivo.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes expone correctamente la estrategia general que debe llevar a cabo un proceso de depuración física de un archivo, para eliminar efectivamente en ese proceso a todos los registros marcados como eliminados en ese archivo?</p>",
+     "op": [
+      [
+       "1) Abrir el archivo original y el temporal en modo 'wb'.  2) Leer uno a uno los registros del original, y grabar en el temporal sólo aquellos que NO estén marcados como eliminados. 3) Eliminar el archivo original y cambiar el nombre del temporal. 4) Cerrar ambos archivos.",
+       false
+      ],
+      [
+       "1) Abrir el archivo original y el temporal en modo 'wb'.  2) Leer uno a uno los registros del original, y grabar en el temporal sólo aquellos que NO estén marcados como eliminados. 3) Cerrar ambos archivos. 4) Eliminar el archivo original y cambiar el nombre del temporal.",
+       false
+      ],
+      [
+       "1) Abrir el archivo original en modo 'rb' y abrir el archivo temporal en modo 'wb'.  2) Leer uno a uno los registros del original, y grabar en el temporal sólo aquellos que NO estén marcados como eliminados. 3) Cerrar ambos archivos. 4) Eliminar el archivo original y cambiar el nombre del temporal.",
+       true
+      ],
+      [
+       "1) Abrir el archivo original y el temporal en modo 'wb'.  2) Leer uno a uno los registros del original, y grabar en el temporal sólo aquellos que estén marcados como eliminados. 3) Eliminar el archivo original y cambiar el nombre del temporal. 4) Cerrar ambos archivos.",
+       false
+      ]
+     ],
+     "ex": "Depuración: leer el original (rb), grabar en un temporal (wb) solo los activos, cerrar los dos, borrar el original y renombrar el temporal con su nombre.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes expone correctamente la estrategia general que debe llevar a cabo un proceso de listado completo de los registros de un archivo, suponiendo que los registros contienen un campo de marcado lógico para gestionar eventuales bajas lógica?</p>",
+     "op": [
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como válido (activo = True), mostrar su contenido; en caso contrario ignorarlo (no mostrar su contenido).",
+       true
+      ],
+      [
+       "1) Abrir el archivo m en modo 'ab'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como válido (activo = True), mostrar su contenido; en caso contrario ignorarlo (no mostrar su contenido).",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como válido (activo = True), mostrar su contenido; en caso contrario no mostrar su contenido y detener el ciclo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como no válido (activo = False), mostrar su contenido; en caso contrario ignorarlo (no mostrar su contenido).",
+       false
+      ]
+     ],
+     "ex": "Listado completo: abrir en rb, leer registro por registro hasta el final y mostrar solo los activos.",
+     "fuente": "Cuestionario 26 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes expone correctamente la estrategia general que debe llevar a cabo un proceso de listado con filtro de los registros de un archivo, suponiendo que los registros contienen un campo de marcado lógico para gestionar eventuales bajas lógica?</p>",
+     "op": [
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como válido (activo = True) y además cumple la condición de filtro, mostrar su contenido; en caso contrario no mostrar su contenido y detener el ciclo.",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como no válido (activo = False) y además cumple la condición de filtro, mostrar su contenido; en caso contrario ignorarlo (no mostrar su contenido).",
+       false
+      ],
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como válido (activo = True) y además cumple la condición de filtro, mostrar su contenido; en caso contrario ignorarlo (no mostrar su contenido).",
+       true
+      ],
+      [
+       "1) Abrir el archivo m en modo 'rb'. 2) Usar un ciclo para leer uno por uno los registros del archivo. 3) En cada vuelta del ciclo, si el registro leído está marcado como válido (activo = True), mostrar su contenido; en caso contrario ignorarlo (no mostrar su contenido).",
+       false
+      ]
+     ],
+     "ex": "Listado con filtro: igual que el completo, pero muestra los registros activos que además cumplen la condición.",
+     "fuente": "Cuestionario 26 (2023)"
+    }
+   ]
+  },
+  {
+   "titulo": "Ficha 27 · Análisis de algoritmos",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Para cada algoritmo o proceso, seleccione la expresión de orden que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b>Acceder y cambiar el valor del casillero v[k] de un arreglo de n componentes.</b></div>",
+     "op": [
+      [
+       "O(log(n))",
+       false
+      ],
+      [
+       "O(1)",
+       true
+      ],
+      [
+       "O(n²)",
+       false
+      ],
+      [
+       "O(n³)",
+       false
+      ],
+      [
+       "O(n)",
+       false
+      ]
+     ],
+     "ex": "Acceder a v[i] es O(1); recorrer el arreglo, O(n); la búsqueda binaria, O(log n); los ordenamientos directos, O(n²); los rápidos (Quicksort promedio, Heapsort), O(n log n).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada algoritmo o proceso, seleccione la expresión de orden que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b>Buscar un valor x en un arreglo de n componentes con búsqueda secuencial.</b></div>",
+     "op": [
+      [
+       "O(n²)",
+       false
+      ],
+      [
+       "O(1)",
+       false
+      ],
+      [
+       "O(n)",
+       true
+      ],
+      [
+       "O(log(n))",
+       false
+      ],
+      [
+       "O(n³)",
+       false
+      ]
+     ],
+     "ex": "Acceder a v[i] es O(1); recorrer el arreglo, O(n); la búsqueda binaria, O(log n); los ordenamientos directos, O(n²); los rápidos (Quicksort promedio, Heapsort), O(n log n).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada algoritmo o proceso, seleccione la expresión de orden que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b>Obtener el producto de dos matrices de n × n con el método tradicional.</b></div>",
+     "op": [
+      [
+       "O(1)",
+       false
+      ],
+      [
+       "O(n³)",
+       true
+      ],
+      [
+       "O(n)",
+       false
+      ],
+      [
+       "O(n²)",
+       false
+      ],
+      [
+       "O(log(n))",
+       false
+      ]
+     ],
+     "ex": "Acceder a v[i] es O(1); recorrer el arreglo, O(n); la búsqueda binaria, O(log n); los ordenamientos directos, O(n²); los rápidos (Quicksort promedio, Heapsort), O(n log n).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada algoritmo o proceso, seleccione la expresión de orden que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b>Buscar un valor x en un arreglo ordenado de n componentes con búsqueda binaria.</b></div>",
+     "op": [
+      [
+       "O(n)",
+       false
+      ],
+      [
+       "O(n²)",
+       false
+      ],
+      [
+       "O(1)",
+       false
+      ],
+      [
+       "O(n³)",
+       false
+      ],
+      [
+       "O(log(n))",
+       true
+      ]
+     ],
+     "ex": "Acceder a v[i] es O(1); recorrer el arreglo, O(n); la búsqueda binaria, O(log n); los ordenamientos directos, O(n²); los rápidos (Quicksort promedio, Heapsort), O(n log n).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada algoritmo o proceso, seleccione la expresión de orden que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b>Ordenar un arreglo de n componentes por selección directa.</b></div>",
+     "op": [
+      [
+       "O(log(n))",
+       false
+      ],
+      [
+       "O(n)",
+       false
+      ],
+      [
+       "O(n²)",
+       true
+      ],
+      [
+       "O(1)",
+       false
+      ],
+      [
+       "O(n³)",
+       false
+      ]
+     ],
+     "ex": "Acceder a v[i] es O(1); recorrer el arreglo, O(n); la búsqueda binaria, O(log n); los ordenamientos directos, O(n²); los rápidos (Quicksort promedio, Heapsort), O(n log n).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuántas comparaciones en el <b>peor caso</b> obliga a hacer una búsqueda secuencial en una lista ordenada (o en un arreglo ordenado) que contenga n valores?</p>",
+     "op": [
+      [
+       "Peor caso: O(1) comparaciones.",
+       false
+      ],
+      [
+       "Peor caso: O(log(n)) comparaciones.",
+       false
+      ],
+      [
+       "Peor caso: O(n<sup>2</sup>) comparaciones.",
+       false
+      ],
+      [
+       "Peor caso: O(n) comparaciones.",
+       true
+      ]
+     ],
+     "ex": "Aunque la lista esté ordenada, la búsqueda secuencial puede tener que recorrerla entera: O(n).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál es la diferencia entre el peor casoy el caso promedio en el análisis de algoritmos?</p>",
+     "op": [
+      [
+       "El peor caso es la configuración de datos de entrada más favorable para el algoritmo, mientras que el caso promedio describe una configuración aleatoria de datos (no pensada ni para favorecer ni para desfavorecer al algoritmo)",
+       false
+      ],
+      [
+       "El peor caso es la configuración de datos de entrada más desfavorable para el algoritmo, mientras que el caso promedio describe una configuración aleatoria de datos (no pensada ni para favorecer ni para desfavorecer al algoritmo).",
+       true
+      ],
+      [
+       "El peor caso es la configuración de datos de entrada más desfavorable para el algoritmo, mientras que el caso promedio describe una configuración de datos pensada para favorecer al  algoritmo.",
+       false
+      ],
+      [
+       "El peor caso es la configuración de datos de entrada más favorable para el algoritmo, mientras que el caso promedio describe una configuración de datos pensada para desfavorecer al algoritmo.",
+       false
+      ]
+     ],
+     "ex": "El peor caso es la configuración más desfavorable para el algoritmo; el caso promedio, datos al azar.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de los siguientes son factores de eficiencia comunes a considerar en el análisis de algoritmos? (Más de una respuesta puede ser válida... marque todas las que considere correctas).</p>",
+     "op": [
+      [
+       "El tiempo de ejecución.",
+       true
+      ],
+      [
+       "La complejidad aparente del código fuente.",
+       true
+      ],
+      [
+       "La calidad aparente de la interfaz de usuario.",
+       false
+      ],
+      [
+       "El consumo de memoria.",
+       true
+      ]
+     ],
+     "ex": "Se miden el tiempo de ejecución, el consumo de memoria y la complejidad del código; la interfaz no cuenta.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué significa decir que un algoritmo dado tiene un tiempo de ejecución <b>O(1)</b>?</p>",
+     "op": [
+      [
+       "El tiempo de ejecucíón es constante, sin importar la cantidad de datos.",
+       true
+      ],
+      [
+       "El tiempo de ejecución es lineal: si aumenta el número de datos, aumenta el tiempo en la misma proporción.",
+       false
+      ],
+      [
+       "El tiempo de ejecución es logarítmico: a medida que aumenta el número de datos, aumenta el tiempo pero en forma muy suave.",
+       false
+      ],
+      [
+       "El tiempo de ejecución siempre es de un segundo, sin importar la cantidad de datos.",
+       false
+      ]
+     ],
+     "ex": "O(1) es tiempo constante: no depende de la cantidad de datos.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué significa decir que un algoritmo dado tiene un tiempo de ejecución <b>O(n</b><sup>2</sup><b>)</b>?</p>",
+     "op": [
+      [
+       "El tiempo de ejecución es lineal: si aumenta el número de datos, aumenta el tiempo en la misma proporción.",
+       false
+      ],
+      [
+       "El tiempo de ejecucíón es constante, sin importar la cantidad de datos.",
+       false
+      ],
+      [
+       "A medida que aumenta el número de datos, aumenta el tiempo pero en forma muy suave: el conjunto de datos se divide en dos. se procesa una de las mitades, se desecha la otra y se repite el proceso hasta que no pueda volver a dividirse la mitad que haya quedado.",
+       false
+      ],
+      [
+       "El proceso normalmente consiste en dos ciclos (uno dentro del otro) de aproximadamente n iteraciones cada uno, de forma que las operaciones críticas se aplican un número cuadrático de veces.",
+       true
+      ]
+     ],
+     "ex": "O(n²) aparece típicamente con dos ciclos anidados de unas n vueltas cada uno.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué significa decir que un algoritmo dado tiene un tiempo de ejecución <b>O(n)</b>?</p>",
+     "op": [
+      [
+       "A medida que aumenta el número de datos, aumenta el tiempo pero en forma muy suave: el conjunto de datos se divide en dos. se procesa una de las mitades, se desecha la otra y se repite el proceso hasta que no pueda volver a dividirse la mitad que haya quedado.",
+       false
+      ],
+      [
+       "El tiempo de ejecucíón es constante, sin importar la cantidad de datos.",
+       false
+      ],
+      [
+       "El proceso normalmente consiste en dos ciclos (uno dentro del otro) de aproximadamente n iteraciones cada uno, de forma que las operaciones críticas se aplican un número cuadrático de veces.",
+       false
+      ],
+      [
+       "El tiempo de ejecución es lineal: si aumenta el número de datos, aumenta el tiempo en la misma proporción.",
+       true
+      ]
+     ],
+     "ex": "O(n) es lineal: si los datos se duplican, el tiempo se duplica.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué significa decir que un algoritmo dado tiene un tiempo de ejecución <b>O(log(n))</b>?</p>",
+     "op": [
+      [
+       "El tiempo de ejecución es lineal: si aumenta el número de datos, aumenta el tiempo en la misma proporción.",
+       false
+      ],
+      [
+       "El tiempo de ejecucíón es constante, sin importar la cantidad de datos.",
+       false
+      ],
+      [
+       "El proceso normalmente consiste en dos ciclos (uno dentro del otro) de aproximadamente n iteraciones cada uno, de forma que las operaciones críticas se aplican un número cuadrático de veces.",
+       false
+      ],
+      [
+       "A medida que aumenta el número de datos, aumenta el tiempo pero en forma muy suave: el conjunto de datos se divide en dos. se procesa una de las mitades, se desecha la otra y se repite el proceso hasta que no pueda volver a dividirse la mitad que haya quedado.",
+       true
+      ]
+     ],
+     "ex": "O(log n) es el caso de dividir los datos a la mitad y quedarse con una sola parte en cada paso (como la búsqueda binaria): crece muy despacio.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Suponga que dispone de cuatro algoritmos diferentes para resolver el mismo problema, y que se sabe que los tiempos de ejecución (en el peor caso) son, respectivamente: <b>O(n*log(n))</b>, <b>O(n</b><sup>2</sup><b>)</b>, <b>O(n</b><sup>3</sup><b>)</b> y <b>O(n)</b>. ¿Cuál de esos tres algorimos debería elegir, suponiendo que todos hacen el mismo consumo razonable de memoria?</p>",
+     "op": [
+      [
+       "El algoritmo cuyo tiempo de ejecución es O(n*log(n))",
+       false
+      ],
+      [
+       "El algoritmo cuyo tiempo de ejecución es O(n<sup>3</sup>)",
+       false
+      ],
+      [
+       "El algoritmo cuyo tiempo de ejecución es O(n<sup>2</sup>)",
+       false
+      ],
+      [
+       "El algoritmo cuyo tiempo de ejecución es O(n)",
+       true
+      ]
+     ],
+     "ex": "Para n grande, O(n) < O(n log n) < O(n²) < O(n³): conviene el lineal.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Con qué nombre general se conoce en la Teoria de la Complejidad a un problema para el cual sólo se conocen algoritmos cuyo tiempo de ejecución es exponencial (o sea, problemas para los que todas las soluciones conocidas son algoritmos con tiempo O(2<sup>n</sup>)?</p>",
+     "op": [
+      [
+       "Problemas Inmanejables",
+       false
+      ],
+      [
+       "Problemas Irresolubles",
+       false
+      ],
+      [
+       "Problemas Imperdonables",
+       false
+      ],
+      [
+       "Problemas Intratables",
+       true
+      ]
+     ],
+     "ex": "Los problemas para los que solo se conocen soluciones exponenciales se llaman intratables.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada proceso, seleccione la expresión Big O que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b><pre>n = int(input('N: '))\nac = 0\nfor i in range(n):\n    ac += i\nprint(ac)</pre></b></div>",
+     "op": [
+      [
+       "O(n³)",
+       false
+      ],
+      [
+       "O(1)",
+       false
+      ],
+      [
+       "O(n)",
+       true
+      ],
+      [
+       "O(n²)",
+       false
+      ]
+     ],
+     "ex": "Un ciclo de n vueltas es O(n); dos anidados, O(n²); uno que divide a la mitad, O(log n); sin ciclos, O(1).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada proceso, seleccione la expresión Big O que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b><pre>n = int(input('N: '))\nac = 0\nfor i in range(n):\n    for j in range(n):\n        for k in range(n):\n            ac += (i+j+k)\nprint(ac)</pre></b></div>",
+     "op": [
+      [
+       "O(n³)",
+       true
+      ],
+      [
+       "O(n)",
+       false
+      ],
+      [
+       "O(n²)",
+       false
+      ],
+      [
+       "O(1)",
+       false
+      ]
+     ],
+     "ex": "Un ciclo de n vueltas es O(n); dos anidados, O(n²); uno que divide a la mitad, O(log n); sin ciclos, O(1).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada proceso, seleccione la expresión Big O que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b><pre>ac = 0\nfor i in range(10):\n    ac += i\nprint(ac)</pre></b></div>",
+     "op": [
+      [
+       "O(n²)",
+       false
+      ],
+      [
+       "O(n)",
+       false
+      ],
+      [
+       "O(n³)",
+       false
+      ],
+      [
+       "O(1)",
+       true
+      ]
+     ],
+     "ex": "Un ciclo de n vueltas es O(n); dos anidados, O(n²); uno que divide a la mitad, O(log n); sin ciclos, O(1).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "Para cada proceso, seleccione la expresión Big O que mejor describe su tiempo de ejecución en el peor caso.<div style=\"margin-top:6px\"><b><pre>n = int(input('N: '))\nac = 0\nfor i in range(n):\n    for j in range(i+1, n):\n        ac += i*j\nprint(ac)</pre></b></div>",
+     "op": [
+      [
+       "O(n³)",
+       false
+      ],
+      [
+       "O(n)",
+       false
+      ],
+      [
+       "O(n²)",
+       true
+      ],
+      [
+       "O(1)",
+       false
+      ]
+     ],
+     "ex": "Un ciclo de n vueltas es O(n); dos anidados, O(n²); uno que divide a la mitad, O(log n); sin ciclos, O(1).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Analice el siguiente esquema de una función en Python:</p>\n<pre>def procesar(n, m):\n    for i in range(n+1):\n        for j in range(m+1):\n            # ... acciones sencillas a realizar...\n            # ... suponga que no hay otro ciclo aquí...\n            # ... y que sólo aparecen operaciones de tiempo constante...</pre>\n<p>¿Cuál de las siguientes expresiones de orden describe mejor el tiempo de ejecución de esta función en el peor caso?</p>",
+     "op": [
+      [
+       "<code>O(n*m)</code>",
+       true
+      ],
+      [
+       "<code>O(n*n)</code>",
+       false
+      ],
+      [
+       "<code>O(m)</code>",
+       false
+      ],
+      [
+       "<code>O(n)</code>",
+       false
+      ]
+     ],
+     "ex": "El ciclo de afuera da n + 1 vueltas y el de adentro m + 1: O(n · m).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Si se realiza un análisis preciso del ordenamiento por Selección Directa para un arreglo de n componentes, se llega a la conclusión que ese algoritmo hará n-1 pasadas, con n-1 comparaciones en la primera, n-2 en la segunda, y así sucesivamente reduciendo de a 1 la cantidad de comparaciones hasta hacer sólo una comparación en la última pasada. Por lo tanto, el algoritmo hará invariablemente una cantidad total de ½(n<sup>2</sup> − n) comparaciones. Sabiendo esto, ¿cuáles de las siguientes expresiones son correctas para describir la cantidad de comparaciones que hará el algoritmo, usando distintos tipos de notaciones? (Más de una respuesta puede ser correcta. Marque TODAS las que considere correctas)</p>",
+     "op": [
+      [
+       "Cantidad de comparaciones: Θ(n<sup>2</sup>)",
+       true
+      ],
+      [
+       "Cantidad de comparaciones: Ω(n<sup>2</sup>)",
+       true
+      ],
+      [
+       "Cantidad de comparaciones: o(n<sup>2</sup>)",
+       false
+      ],
+      [
+       "Cantidad de comparaciones: O(n<sup>2</sup>)",
+       true
+      ]
+     ],
+     "ex": "Hace exactamente ½(n² − n) comparaciones: es Θ(n²), y por eso también O(n²) y Ω(n²). No es o(n²) (o chica), que exige crecer estrictamente menos que n².",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál es la <b>principal</b> característica de todos los métodos de ordenamiento conocidos como métodos simples o directos?</p>",
+     "op": [
+      [
+       "Tienen un tiempo de ejecución de orden cuadrático en el peor caso.",
+       true
+      ],
+      [
+       "Son muy veloces para cualquier tamaño del arreglo a ordenar.",
+       false
+      ],
+      [
+       "Tienen un tiempo de ejecución de orden lineal en el peor caso.",
+       false
+      ],
+      [
+       "Son muy fáciles de programar.",
+       false
+      ]
+     ],
+     "ex": "Los ordenamientos directos son O(n²) en el peor caso (son fáciles de programar, pero eso no es lo que los define).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son características <b>correctas</b>del algoritmo Shellsort? (Más de una puede ser cierta... marque TODAS las que considere válidas)</p>",
+     "op": [
+      [
+       "En el caso promedio, el algoritmo Shellsort es tan eficiente como el Heapsort o el Quicksort, con tiempo de ejecución O(n*log(n)).",
+       false
+      ],
+      [
+       "El algoritmo Shellsort consiste en una mejora del algoritmo de Selección Directa, consistente en buscar iterativamente el menor (o el mayor) entre los elementos que quedan en el vector, para llevarlo a su posición correcta, pero de forma que la búsqueda del menor en cada vuelta se haga en tiempo logarítmico.",
+       false
+      ],
+      [
+       "El algoritmo Shellsort es complejo de analizar para determinar su rendimientos en forma matemática. Se sabe que para la serie de incrementos decrecientes usada en la implementación vista en las clases de la asignatura, tiene un tiempo de ejecución para el peor caso de O(n<sup>1.5</sup>).",
+       true
+      ],
+      [
+       "El algoritmo Shellsort consiste en una mejora del algoritmo de Inserción Directa (o Inserción Simple), consistente en armar suconjuntos ordenados con elementos a distancia h &gt; 1 en las primeras fases, y terminar con h = 1 en la última.",
+       true
+      ]
+     ],
+     "ex": "Shellsort mejora la inserción con incrementos h decrecientes; es difícil de analizar y, con la serie vista en clase, su peor caso es O(n^1.5). En el promedio no llega a O(n log n).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué diferencia existe entre el conteo exhaustivode operaciones críticasy el análisis asintóticodel comportamiento de una función en el análisis de algoritmos?</p>",
+     "op": [
+      [
+       "Ninguna. Ambas se refieren a la misma técnica básica del análisis de algoritmos",
+       false
+      ],
+      [
+       "El conteo exhaustivo busca determinar una expresión o fórmula que exprese de manera rigurosa la cantidad de operaciones críticas que lleva a cabo un algoritmo, mientras que el análisis asintótico busca determinar el comportamiento general de una función para valores muy grandes del tamaño del problema.",
+       true
+      ],
+      [
+       "El  análisis asintótico busca determinar una expresión o fórmula que exprese de manera rigurosa la cantidad de operaciones críticas que lleva a cabo un algoritmo, mientras que el conteo exhaustivo busca determinar el comportamiento general de una función para valores muy grandes del tamaño del problema.",
+       false
+      ],
+      [
+       "El conteo exhaustivo busca determinar una expresión o fórmula que exprese de manera rigurosa la cantidad de operaciones <b>críticas</b> que lleva a cabo un algoritmo, mientras que el análisis asintótico busca determinar una expresión o fórmula que exprese de manera rigurosa la cantidad de operaciones <b>no críticas</b>que lleva a cabo un algoritmo.",
+       false
+      ]
+     ],
+     "ex": "El conteo exhaustivo busca la fórmula exacta de operaciones; el análisis asintótico, cómo crece esa fórmula cuando n es grande.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué se entiende, en el contexto del Análisis de Algoritmos, por un Orden de Complejidad?</p>",
+     "op": [
+      [
+       "Un conjunto o familia de algoritmos que resuelven el mismo problema.",
+       false
+      ],
+      [
+       "Un conjunto o familia de funciones matemáticas que se comportan asintóticamente de la misma forma.",
+       true
+      ],
+      [
+       "Un conjunto o familia de subrutinas con similares objetivos (equivalente al concepto de módulo).",
+       false
+      ],
+      [
+       "Un conjunto de datos ordenados.",
+       false
+      ]
+     ],
+     "ex": "Un orden de complejidad es la familia de funciones que crecen igual asintóticamente (O(n), O(n²), …).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Si los algoritmos de ordenamiento simples tienen todos un tiempo de ejecución <b>O(n</b><sup>2</sup><b>)</b> en el peor caso, entonces: ¿cómo explica que las mediciones efectivas de los tiempos de ejecución de cada uno sean diferentes frente al mismo arreglo?</p>",
+     "op": [
+      [
+       "La notación Big O no se usa para medir tiempos sino para contar comparaciones u otro elemento de interés. Es un error, entonces, decir que los tiempos tienen \"orden n cuadrado\".",
+       false
+      ],
+      [
+       "La notación Big O no se debe usar para estimar el comportamiento en el peor caso, sino sólo para el caso medio.",
+       false
+      ],
+      [
+       "La notación Big O rescata el término más significativo en la expresión que calcula el rendimiento, descartando constantes y otros términos que podrían no coincidir en los tres algoritmos.",
+       true
+      ],
+      [
+       "Los tiempos deben coincidir. Si hay diferencias, se debe a errores en los intrumentos de medición o a un planteo incorrecto del proceso de medición.",
+       false
+      ]
+     ],
+     "ex": "Big O se queda con el término dominante y descarta constantes: dos algoritmos O(n²) pueden tardar distinto por esas constantes.",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Se tiene un algoritmo que realiza cierta cantidad de procesos sobre un conjunto de <b>n </b>datos y un minucioso análisis matemático ha determinado que la cantidad de procesos que el algoritmo realiza en el peor caso viene descripto por la función f(n) = 3n<sup>3</sup> + 5n<sup>2</sup> + 2n<sup>1.5</sup> ¿Cuál de las siguientes expresiones representa mejor el orden del algoritmo para el peor caso?</p>",
+     "op": [
+      [
+       "O(n<sup>3</sup>)",
+       true
+      ],
+      [
+       "O(n<sup>1.5</sup>)",
+       false
+      ],
+      [
+       "O(n<sup>3</sup> + n<sup>2</sup>)",
+       false
+      ],
+      [
+       "O(3n<sup>3</sup> + 5n<sup>2</sup> + 2n<sup>1.5</sup>)",
+       false
+      ]
+     ],
+     "ex": "f(n) = 3n³ + 5n² + 2n^1.5: manda el término de mayor grado, O(n³).",
+     "fuente": "Cuestionario 27 (2023)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de las siguientes son correctas en cuanto a los tiempos de ejecución de los algoritmos de ordenamiento clásicos? (Más de una puede ser cierta... marque TODAS las que considere válidas)</p>",
+     "op": [
+      [
+       "Algoritmos directos o simples:  O(n<sup>2</sup>) en el peor caso para todos ellos.",
+       true
+      ],
+      [
+       "Algoritmo Heap Sort: O(n*log(n)) tanto para el caso promedio como para el peor caso.",
+       true
+      ],
+      [
+       "Algoritmo Quick Sort:  O(n*log(n)) en el caso promedio, pero O(n<sup>2</sup>) en el peor caso.",
+       true
+      ],
+      [
+       "Algoritmo Shell Sort: O(n<sup>2</sup>) en el peor caso para la serie de incrementos decrecientes vista en clase.",
+       false
+      ]
+     ],
+     "ex": "Heapsort es O(n log n) siempre; Quicksort, O(n log n) en promedio y O(n²) en el peor caso; los directos, O(n²). El Shellsort de clase es O(n^1.5), no O(n²).",
+     "fuente": "Cuestionario 27 (2023)"
+    }
+   ]
+  }
+ ]
+}

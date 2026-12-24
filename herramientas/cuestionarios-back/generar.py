@@ -147,7 +147,8 @@ def correcta_filas(p):
 
 def pregunta(p, n, anio_intento):
     tuyo = p['origen'] == str(anio_intento)
-    if p.get('intento'): chip = f'<span class="chip tuyo">Intento {p["intento"]}</span>'
+    if p.get('chip'): chip = f'<span class="chip tuyo">{e(p["chip"])}</span>'
+    elif p.get('intento'): chip = f'<span class="chip tuyo">Intento {p["intento"]}</span>'
     else: chip = f'<span class="chip tuyo">Tu {"otro " if p.get("otro") else ""}intento {p["origen"]}</span>' if tuyo else f'<span class="chip otro">Cuestionario {p["origen"]}</span>'
     puntua = f'<div>Puntúa {coma(p["puntos"][0])} sobre {coma(p["puntos"][1])}</div>' if p.get('puntos') else ''
     info = (f'<div class="info"><div><div class="num">Pregunta<b>{n}</b></div><div class="est">{p["estado"]}</div>'
@@ -158,22 +159,27 @@ def pregunta(p, n, anio_intento):
     if p.get('codigo'): cuerpo += '<pre>' + e('\n'.join(p['codigo'])) + '</pre>'
     if p.get('filas'):
         cuerpo += filas(p)
-        out = f'<p class="rc">{correcta_filas(p)}</p><p class="pq"><b>Por qué:</b> {tx(p["ex"])}</p>'
+        out = f'<p class="rc">{correcta_filas(p)}</p>' + (f'<p class="pq"><b>Por qué:</b> {tx(p["ex"])}</p>' if p.get('ex') else '')
     else:
         cuerpo += '<div class="sel">' + ('Seleccione una o más de una:' if p['varias'] else 'Seleccione una:') + '</div>'
         cuerpo += ''.join(opcion(p, i, t) for i, t in enumerate(p['op']))
-        out = f'<p class="rc">{correcta(p)}</p><p class="pq"><b>Por qué:</b> {tx(p["ex"])}</p>'
+        out = f'<p class="rc">{correcta(p)}</p>' + (f'<p class="pq"><b>Por qué:</b> {tx(p["ex"])}</p>' if p.get('ex') else '')
     if p.get('corr'): out += f'<p class="corr"><b>Corrección:</b> {tx(p["corr"])}</p>'
     if p.get('ojo'): out += f'<p class="ojo"><b>Ojo:</b> {tx(p["ojo"])}</p>'
     return f'<div class="q">{info}<div class="form">{cuerpo}</div><div class="out">{out}</div></div>'
 
 def documento(c, css_fuentes, materia='Backend de Aplicaciones'):
     ps = c['preguntas']
-    anio = c['intento']['anio'] if c['intento'] else None
+    anio = c['intento']['anio'] if c.get('intento') else None
     # Primero tu intento; después, del otro intento (c['otro'], las preguntas con "otro"), solo las que no estaban
     grupos, filas = [], [('Preguntas', f'{len(ps)}, sin repetir')]
     con_corr = lambda g: sum(1 for p in g if p['estado'] != 'Correcta')
-    if c.get('intentos'):
+    if c.get('secciones'):      # varios cuestionarios en un mismo PDF (AED): cada uno con su título
+        for sec in c['secciones']:
+            g = [p for p in ps if p.get('seccion') == sec['n']]
+            grupos.append((sec['titulo'], g))
+            filas.append((sec['corto'], f"{len(g)} preguntas" + (f" · {sec['nota']}" if sec.get('nota') else '') + f" · {con_corr(g)} con corrección"))
+    elif c.get('intentos'):
         for it in c['intentos']:
             g = [p for p in ps if p.get('intento') == it['n']]
             if not g: continue
@@ -198,7 +204,7 @@ def documento(c, css_fuentes, materia='Backend de Aplicaciones'):
             n_nuevas = '1 pregunta nueva' if len(otras) == 1 else f'{len(otras)} preguntas nuevas'
             nuevas = f"{n_nuevas} (las otras {ya} ya están arriba)" if ya else f"{len(otras)} preguntas, todas nuevas"
             filas.append((f'Tu otro intento {anio}', f"{c['otro']['nota']} · {nuevas} · {con_corr(otras)} con corrección"))
-    for o in sorted({p['origen'] for p in ps if p['origen'] != str(anio)}):
+    for o in ([] if c.get('secciones') else sorted({p['origen'] for p in ps if p['origen'] != str(anio)})):
         g = [p for p in ps if p['origen'] == o]
         grupos.append((f'Preguntas del cuestionario {o}', g))
         filas.append((f'Sumadas de {o}', f'{len(g)} preguntas'))
