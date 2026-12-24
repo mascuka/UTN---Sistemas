@@ -1,0 +1,952 @@
+{
+ "titulo": "LED · 2º parcial",
+ "descripcion": "Relaciones, funciones, estructuras algebraicas, Boole, grafos y árboles: las preguntas del campus, con el porqué.",
+ "secciones": [
+  {
+   "titulo": "Relaciones binarias",
+   "descripcion": "Unidad 5: propiedades, clausuras, composición, rango e imagen.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "En A = {a, b, c, d} está R = {(a,b), (b,c), (a,a), (d,d), (d,b), (c,c)}. ¿Qué par hay que agregar para que R sea <b>reflexiva</b>?",
+     "op": [
+      [
+       "(b, a)",
+       false
+      ],
+      [
+       "(b, b)",
+       true
+      ],
+      [
+       "(b, b) y (c, c)",
+       false
+      ],
+      [
+       "(a, a)",
+       false
+      ]
+     ],
+     "ex": "Reflexiva: todos los (x, x). Ya están (a,a), (c,c) y (d,d); falta (b,b).",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En A = {a, b, c, d} está R = {(a,b), (b,c), (a,a), (d,d), (d,b), (c,c)}. ¿Qué pares hay que agregar para que R sea <b>simétrica</b>?",
+     "op": [
+      [
+       "(b, a), (c, b), (b, d) y (a, c)",
+       false
+      ],
+      [
+       "(a, b), (b, c) y (d, b)",
+       false
+      ],
+      [
+       "(b, a) y (c, b)",
+       false
+      ],
+      [
+       "(b, a), (c, b) y (b, d)",
+       true
+      ]
+     ],
+     "ex": "Por cada (x, y) con x ≠ y tiene que estar (y, x): (a,b) pide (b,a), (b,c) pide (c,b) y (d,b) pide (b,d).",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En A = {a, b, c, d} está R = {(a,b), (b,c), (a,a), (d,d), (d,b), (c,c)}. ¿Qué pares hay que agregar para que R sea <b>transitiva</b>?",
+     "op": [
+      [
+       "(a, c)",
+       false
+      ],
+      [
+       "(a, c) y (d, c)",
+       true
+      ],
+      [
+       "(c, a) y (c, d)",
+       false
+      ],
+      [
+       "(a, d) y (d, c)",
+       false
+      ]
+     ],
+     "ex": "(a,b) y (b,c) piden (a,c); (d,b) y (b,c) piden (d,c). Con esos dos ya no aparece otro par faltante.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Sea A = {a, b, c} y R una relación <b>reflexiva</b> sobre A con |R| = 4. ¿Qué es cierto?",
+     "op": [
+      [
+       "R es una relación de orden parcial",
+       true
+      ],
+      [
+       "R es simétrica",
+       false
+      ],
+      [
+       "R es transitiva",
+       true
+      ],
+      [
+       "R es antisimétrica",
+       true
+      ],
+      [
+       "R es una relación de equivalencia",
+       false
+      ]
+     ],
+     "ex": "Los tres (x, x) ya ocupan 3 lugares: queda un único par (x, y) con x ≠ y. Sin su (y, x) no es simétrica (ni de equivalencia); es antisimétrica, y es transitiva porque ese par solo se combina con los (x, x). Reflexiva, antisimétrica y transitiva: orden parcial.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "En las <b>relaciones simétricas</b>, al representarlas gráficamente o por matriz, ¿qué características se observan?",
+     "op": [
+      [
+       "En una gráfica cartesiana, los puntos de los pares están espejados respecto de la diagonal del primer y tercer cuadrante",
+       true
+      ],
+      [
+       "En una gráfica cartesiana están todos los elementos de la diagonal",
+       false
+      ],
+      [
+       "En la matriz binaria, los unos están espejados respecto de la diagonal de la matriz",
+       true
+      ],
+      [
+       "En el digrafo todos los nodos tienen lazos",
+       false
+      ],
+      [
+       "En el digrafo, si hay un arco de un nodo a otro, hay otro arco de ese último hacia el primero",
+       true
+      ]
+     ],
+     "ex": "Simétrica: si está (x, y), está (y, x). Eso se ve como espejo respecto de la recta y = x, matriz simétrica y arcos de ida y vuelta. Toda la diagonal y los lazos en todos los nodos son de la reflexiva.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Con A = {a, b, c, d}, <b>R = {(a,d), (c,b), (c,a), (b,d), (d,d), (d,c)}</b> y <b>S = {(a,d), (c,a), (b,c), (b,b)}</b>, ¿qué pares forman la composición <b>R ∘ S</b>?",
+     "op": [
+      [
+       "(b, d)",
+       true
+      ],
+      [
+       "(a, c)",
+       true
+      ],
+      [
+       "(b, a)",
+       true
+      ],
+      [
+       "(c, d)",
+       true
+      ],
+      [
+       "(a, b)",
+       false
+      ],
+      [
+       "(a, a)",
+       false
+      ],
+      [
+       "(b, b)",
+       true
+      ],
+      [
+       "(a, d)",
+       true
+      ]
+     ],
+     "ex": "R ∘ S se arma con S primero y R después: (x, z) si x S y e y R z. (a,d) con (d,d) y (d,c) da (a,d) y (a,c); (c,a) con (a,d) da (c,d); (b,c) con (c,b) y (c,a) da (b,b) y (b,a); (b,b) con (b,d) da (b,d).",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "Para una relación R de A en B, con A y B finitos no vacíos, |A| = n y |B| = m, ¿cuántas relaciones distintas se pueden definir de A en B?",
+     "op": [
+      [
+       "2^(n+m)",
+       false
+      ],
+      [
+       "2^(n·m)",
+       true
+      ],
+      [
+       "n·m",
+       false
+      ],
+      [
+       "n^m",
+       false
+      ]
+     ],
+     "ex": "Cada relación es un subconjunto de A × B, que tiene n·m pares: hay 2^(n·m) subconjuntos.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Para una relación R de A en B, con A y B finitos no vacíos, |A| = n y |B| = m, ¿qué es cierto?",
+     "op": [
+      [
+       "La cardinalidad mínima de R es 0",
+       true
+      ],
+      [
+       "La cardinalidad máxima de R es n·m",
+       true
+      ],
+      [
+       "La cardinalidad mínima de R es 1",
+       false
+      ],
+      [
+       "Si R es una relación de equivalencia, m = n",
+       true
+      ]
+     ],
+     "ex": "R puede ser vacía (0 pares) o todo A × B (n·m pares). Una relación de equivalencia se define sobre un conjunto (de A en A), así que m = n.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Con A = {a, b, c}, B = {1, 2, 3, 4} y C = {v, w, x, y, z}, ¿qué <b>rangos</b> son correctos?",
+     "op": [
+      [
+       "S = {(w,3), (v,2), (w,4), (x,1), (z,2)} ⊆ C × B tiene rango {1, 2, 3, 4}",
+       true
+      ],
+      [
+       "T = {(a,b), (b,c), (b,a)} ⊆ A × A tiene rango {a, b, c}",
+       true
+      ],
+      [
+       "R = {(a,2), (b,4), (c,2)} ⊆ A × B tiene rango {1, 2, 3, 4}",
+       true
+      ],
+      [
+       "R = {(a,2), (b,4), (c,2)} ⊆ A × B tiene rango {2, 4}",
+       false
+      ],
+      [
+       "U = {(v,a), (z,b), (x,b), (z,b)} ⊆ C × A tiene rango {v, w, x, y, z}",
+       false
+      ],
+      [
+       "U = {(v,a), (z,b), (x,b), (z,b)} ⊆ C × A tiene rango {a, b, c}",
+       true
+      ]
+     ],
+     "ex": "En la cátedra, el rango es el conjunto de llegada (todas las segundas componentes posibles) y la imagen, las que aparecen de verdad. El rango de R es B = {1, 2, 3, 4} (su imagen, {2, 4}); el de U es A = {a, b, c}. {v, w, x, y, z} es el alcance de U (conjunto de partida).",
+     "fuente": "2º parcial · campus 01/07/2023"
+    }
+   ]
+  },
+  {
+   "titulo": "Funciones y recurrencia",
+   "descripcion": "Unidad 5: inyectiva, suryectiva, biyectiva e inversa; relaciones de recurrencia.",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Sobre A = {1, 2, 3}: f = {(1,3), (2,3), (3,1)}, g = {(1,2), (3,1)}, h = {(1,1), (2,2), (3,3)}, i = {(1,3), (2,1), (1,2), (3,1)} y j = {(1,3), (2,2), (3,3)}. ¿Qué es cierto?",
+     "op": [
+      [
+       "f es función, pero no es inyectiva ni suryectiva",
+       true
+      ],
+      [
+       "g no es función",
+       true
+      ],
+      [
+       "h es función biyectiva",
+       true
+      ],
+      [
+       "i no es función",
+       true
+      ],
+      [
+       "j es inyectiva",
+       false
+      ],
+      [
+       "f es suryectiva",
+       false
+      ]
+     ],
+     "ex": "g no le da imagen al 2 e i le da dos imágenes al 1: no son funciones. f repite el 3 (no inyectiva) y nadie va al 2 (no suryectiva). j repite el 3. h es la identidad.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Dada una función f de A en B, ¿qué afirmaciones son ciertas si f es <b>biyectiva</b>?",
+     "op": [
+      [
+       "La función f puede no tener función inversa",
+       false
+      ],
+      [
+       "La función f debe ser reflexiva",
+       false
+      ],
+      [
+       "Si f tiene una función inversa, ella no es la relación inversa de f",
+       false
+      ],
+      [
+       "La función f tiene una función inversa",
+       true
+      ],
+      [
+       "La función es inyectiva y suprayectiva",
+       true
+      ],
+      [
+       "Si f⁻¹ es la función inversa de f, entonces f⁻¹ es biyectiva",
+       true
+      ]
+     ],
+     "ex": "Biyectiva = inyectiva y suryectiva, y eso es justo lo que hace falta para que la relación inversa sea función. La inversa también es biyectiva. Reflexiva es una propiedad de relaciones sobre un conjunto, no de funciones de A en B.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Para las funciones f, g y h del diagrama, ¿qué es cierto?<img src=\"quiz/img/led/funciones-fgh.png\" alt=\"Diagrama de flechas de f, g y h\" style=\"display:block;max-width:100%;max-height:220px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "f es inyectiva pero no suryectiva",
+       true
+      ],
+      [
+       "g es suryectiva pero no inyectiva",
+       true
+      ],
+      [
+       "h es biyectiva y tiene inversa",
+       true
+      ],
+      [
+       "g tiene inversa",
+       false
+      ],
+      [
+       "f es biyectiva",
+       false
+      ]
+     ],
+     "ex": "f lleva a, b, c, d a elementos distintos, pero a T no llega nadie. g lleva T y U al 2 (no inyectiva) y llega a 1, 2 y 3. h es una biyección de {1, 2, 3} en sí mismo. Solo las biyectivas tienen inversa.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "Dada una sucesión a₀, a₁, …, aₙ, … definida recursivamente: (1) la ecuación que calcula un término con los anteriores; (2) una fórmula no recursiva para calcular cualquier aₙ; (3) los primeros valores conocidos de la sucesión. ¿Cómo se llaman?",
+     "op": [
+      [
+       "(1) condiciones iniciales · (2) relación de recurrencia · (3) casos recursivos",
+       false
+      ],
+      [
+       "(1) relación de recurrencia · (2) condiciones iniciales · (3) solución",
+       false
+      ],
+      [
+       "(1) relación de recurrencia · (2) solución de la relación (fórmula explícita) · (3) condiciones iniciales",
+       true
+      ],
+      [
+       "(1) ecuación homogénea · (2) fórmula de oro · (3) premisas",
+       false
+      ]
+     ],
+     "ex": "La relación (o ecuación) de recurrencia da aₙ en función de los anteriores; su solución da aₙ solo en función de n; las condiciones iniciales (casos base) son los primeros valores.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Sobre la relación de recurrencia <b>aₙ = k₁·aₙ₋₁ + k₂·aₙ₋₂</b>, ¿qué es cierto?",
+     "op": [
+      [
+       "Se denomina ecuación áurea",
+       false
+      ],
+      [
+       "Sin condiciones iniciales no genera una sucesión específica",
+       true
+      ],
+      [
+       "Si los coeficientes y las condiciones iniciales son 1, genera la sucesión de Euler",
+       false
+      ],
+      [
+       "Es de segundo orden",
+       true
+      ],
+      [
+       "Si los coeficientes son 0 y las condiciones iniciales son 1, genera la sucesión de Fibonacci",
+       false
+      ],
+      [
+       "Es una solución de la sucesión homogénea",
+       false
+      ],
+      [
+       "Si los coeficientes y las condiciones iniciales son 1, genera la sucesión de Fibonacci",
+       true
+      ]
+     ],
+     "ex": "Es lineal homogénea de segundo orden (usa los dos anteriores) y necesita dos condiciones iniciales. Con k₁ = k₂ = 1 y a₀ = a₁ = 1 da 1, 1, 2, 3, 5…: Fibonacci. Con coeficientes 0, desde a₂ todo es 0.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    }
+   ]
+  },
+  {
+   "titulo": "Estructuras algebraicas y álgebra de Boole",
+   "descripcion": "Unidad 6: magma, semigrupo, monoide y grupo; funciones booleanas y circuitos.",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Sea (B, 0, 1, +, ×, ′) un álgebra de Boole y con los mismos componentes se arma la estructura <b>(B, ×)</b>. ¿Qué tipos de estructura algebraica puede ser (B, ×)?",
+     "op": [
+      [
+       "Un semigrupo abeliano",
+       true
+      ],
+      [
+       "Un semigrupo",
+       true
+      ],
+      [
+       "Ninguna de las estructuras nombradas",
+       false
+      ],
+      [
+       "Un magma",
+       true
+      ],
+      [
+       "Un monoide",
+       true
+      ],
+      [
+       "Un grupo",
+       false
+      ]
+     ],
+     "ex": "× es cerrada (magma), asociativa (semigrupo), conmutativa (abeliano) y tiene neutro 1 (monoide). No es grupo: 0 no tiene inverso (0 × a = 0 ≠ 1).",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Dada un álgebra de Boole (B, 0, 1, +, *, ′), ¿qué afirmaciones son <b>verdaderas</b>?",
+     "op": [
+      [
+       "La operación ′ (complemento) es distributiva respecto de +",
+       false
+      ],
+      [
+       "La estructura (B, +) es un semigrupo",
+       true
+      ],
+      [
+       "Todo elemento a de B tiene inverso aditivo a′ tal que a + a′ = 0",
+       false
+      ],
+      [
+       "La operación * es conmutativa",
+       true
+      ],
+      [
+       "Cualquier función booleana f: Bⁿ → B tiene como máximo dos expresiones booleanas",
+       false
+      ],
+      [
+       "La operación * es distributiva respecto de la división",
+       false
+      ]
+     ],
+     "ex": "+ es asociativa (semigrupo) y * es conmutativa. El complemento no distribuye: (a + b)′ = a′·b′ (De Morgan). a + a′ = 1, no 0. Una función booleana tiene infinitas expresiones equivalentes, y en un álgebra de Boole no hay división.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la columna de <b>f(a, b, c) = <span style=\"text-decoration:overline\">a·(b + c)</span> + b·(<span style=\"text-decoration:overline\">c</span> + a)</b>, con las filas de 000 a 111?",
+     "op": [
+      [
+       "1 1 1 1 1 0 1 1",
+       true
+      ],
+      [
+       "1 1 1 1 1 1 1 1",
+       false
+      ],
+      [
+       "0 0 0 0 0 1 0 0",
+       false
+      ],
+      [
+       "1 0 1 1 1 0 1 1",
+       false
+      ]
+     ],
+     "ex": "El primer término vale 0 solo cuando a = 1 y b + c = 1 (filas 101, 110 y 111). En 110 y 111 el segundo término es b·1 = 1; en 101, b = 0. Queda 0 solo en la fila 101.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la función lógica de este circuito combinatorio?<img src=\"quiz/img/led/circuito.png\" alt=\"Circuito con dos NAND de entrada, dos OR, un NAND y un AND de salida\" style=\"display:block;max-width:100%;max-height:230px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "f(a,b,c) = (a′·(b + c)′)′ + a·b·c′ + (a + b′)′",
+       false
+      ],
+      [
+       "f(a,b,c) = ((a·b)′·c)′ · ((a′ + c)·(b′ + c′))′",
+       true
+      ],
+      [
+       "Ninguna de las otras opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "(′ es el complemento, la barra de arriba.) Arriba, un NAND da (a·b)′ y otro NAND lo combina con c: ((a·b)′·c)′. Abajo, las OR dan a′ + c y b′ + c′, y el NAND los niega juntos. El AND final multiplica las dos ramas. Simplificada: f = a·b + a·c′ = a·(b + c′); la segunda opción vale a + b + c, que no es lo mismo.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    }
+   ]
+  },
+  {
+   "titulo": "Grafos",
+   "descripcion": "Unidad 7: tipos de grafo, caminos, grados, peso mínimo y subgrafos.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Dado el grafo G de la figura, ¿qué opción describe sus características?<img src=\"quiz/img/led/grafo-inconexo.png\" alt=\"Grafo con dos componentes\" style=\"display:block;max-width:100%;max-height:200px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "No dirigido, inconexo, no trivial, no multigrafo, no completo, plano y no rotulado",
+       true
+      ],
+      [
+       "No dirigido, conexo, no trivial, no multigrafo, no completo, plano y no rotulado",
+       false
+      ],
+      [
+       "Dirigido, inconexo, no trivial, multigrafo, no completo, no plano y no rotulado",
+       false
+      ],
+      [
+       "No dirigido, inconexo, no trivial, multigrafo, no completo, plano y no rotulado",
+       false
+      ],
+      [
+       "No dirigido, inconexo, trivial, no multigrafo, no completo, plano y no rotulado",
+       false
+      ]
+     ],
+     "ex": "Tiene dos partes sin conexión entre sí (inconexo), más de un nodo (no trivial), ninguna arista repetida ni lazos, no todos los pares están unidos, se dibuja sin cruces y las aristas no tienen pesos ni flechas.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Considerando el grafo G de la figura (para la conexidad, tomado como no dirigido), ¿qué es cierto?<img src=\"quiz/img/led/digrafo-g.png\" alt=\"Grafo dirigido de seis nodos\" style=\"display:block;max-width:100%;max-height:150px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "G es conexo",
+       true
+      ],
+      [
+       "G es plano",
+       true
+      ],
+      [
+       "G es un multigrafo",
+       false
+      ],
+      [
+       "G es completo",
+       false
+      ],
+      [
+       "G es rotulado",
+       false
+      ],
+      [
+       "G es un árbol maximal",
+       false
+      ]
+     ],
+     "ex": "Todos los nodos se alcanzan, y se puede redibujar sin cruces. No tiene aristas paralelas ni lazos (no es multigrafo), le faltan pares (no completo), no tiene pesos (no rotulado) y tiene ciclos (no es un árbol).",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué concepto corresponde a cada definición?",
+     "op": [
+      [
+       "Circuito: camino cerrado sin aristas repetidas · Ciclo: camino cerrado · Trayectoria: camino sin aristas repetidas · Sendero: camino sin nodos repetidos",
+       false
+      ],
+      [
+       "Circuito: camino cerrado sin aristas repetidas · Ciclo: camino cerrado sin nodos repetidos salvo el primero y el último · Trayectoria: camino sin nodos repetidos · Sendero: camino sin aristas repetidas",
+       true
+      ],
+      [
+       "Circuito: camino cerrado sin nodos repetidos · Ciclo: camino cerrado sin aristas repetidas · Trayectoria: camino sin aristas repetidas · Sendero: camino sin nodos repetidos",
+       false
+      ],
+      [
+       "Circuito: camino sin aristas repetidas · Ciclo: camino cerrado sin nodos repetidos · Trayectoria: camino cerrado · Sendero: camino sin nodos repetidos",
+       false
+      ]
+     ],
+     "ex": "Sendero: no repite aristas; trayectoria: no repite nodos (y por eso tampoco aristas). Circuito es un sendero cerrado y ciclo, una trayectoria cerrada.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "En el grafo ponderado G, ¿qué es cierto sobre estas sucesiones de nodos?<img src=\"quiz/img/led/grafo-ponderado.png\" alt=\"Grafo ponderado G con nodos a a h\" style=\"display:block;max-width:100%;max-height:220px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "a, b, c, e, g, h es una trayectoria (y por lo tanto un sendero)",
+       true
+      ],
+      [
+       "a, b, d, a, b, g, h es solo un camino abierto (repite la arista a–b)",
+       true
+      ],
+      [
+       "a, d, b, c, e, g, f, a es un ciclo",
+       true
+      ],
+      [
+       "a, g, b, c, e, h no es un camino (no hay arista a–g)",
+       true
+      ],
+      [
+       "a, f, d, g, b, d, a es un ciclo",
+       false
+      ],
+      [
+       "a, d, g, b, c, h es un sendero pero no una trayectoria",
+       false
+      ]
+     ],
+     "ex": "a, b, c, e, g, h no repite nodos: es trayectoria, y toda trayectoria es sendero. a, f, d, g, b, d, a no repite aristas pero pasa dos veces por d: es un circuito, no un ciclo. a, d, g, b, c, h no repite nodos: es trayectoria.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En el mismo grafo ponderado G, ¿cuánto valen gr(a) y gr(g)?",
+     "op": [
+      [
+       "gr(a) = 3 y gr(g) = 5",
+       true
+      ],
+      [
+       "gr(a) = 4 y gr(g) = 5",
+       false
+      ],
+      [
+       "gr(a) = 3 y gr(g) = 4",
+       false
+      ],
+      [
+       "gr(a) = 2 y gr(g) = 5",
+       false
+      ]
+     ],
+     "ex": "a toca b, d y f. g toca f, d, b, e y h.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En el mismo grafo ponderado G, ¿cuál es la trayectoria de peso mínimo entre a y h?",
+     "op": [
+      [
+       "a, b, e, c, h, con peso 9",
+       false
+      ],
+      [
+       "a, b, e, h, con peso 8",
+       true
+      ],
+      [
+       "a, b, c, h, con peso 9",
+       false
+      ],
+      [
+       "a, f, g, h, con peso 16",
+       false
+      ]
+     ],
+     "ex": "a–b (2) + b–e (1) + e–h (5) = 8. Por c sale 2 + 4 + 3 = 9 o 2 + 1 + 3 + 3 = 9.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En cualquier grafo o multigrafo <b>dirigido</b>: «La suma de los (1) de entrada de todos los nodos es igual a la suma de los grados de (2) de todos los nodos, e igual a la cantidad de (3)».",
+     "op": [
+      [
+       "(1) caminos · (2) salida · (3) arcos",
+       false
+      ],
+      [
+       "(1) grados · (2) entrada · (3) nodos",
+       false
+      ],
+      [
+       "(1) arcos · (2) salida · (3) caminos",
+       false
+      ],
+      [
+       "(1) grados · (2) salida · (3) arcos",
+       true
+      ]
+     ],
+     "ex": "Cada arco suma 1 al grado de entrada de un nodo y 1 al de salida de otro: las dos sumas dan la cantidad de arcos.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "En un grafo dirigido, un nodo n con ge(n) no nulo y gs(n) nulo se llama (1), y uno con ge(n) nulo y gs(n) no nulo se llama (2):",
+     "op": [
+      [
+       "(1) fuente · (2) sumidero",
+       false
+      ],
+      [
+       "(1) hoja · (2) raíz",
+       false
+      ],
+      [
+       "(1) aislado · (2) colgante",
+       false
+      ],
+      [
+       "(1) sumidero · (2) fuente",
+       true
+      ]
+     ],
+     "ex": "Al sumidero solo llegan arcos; de la fuente solo salen.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Para todo grafo G = (N, S), se dice que G′ = (N′, S′) es un <b>subgrafo</b> de G si:",
+     "op": [
+      [
+       "Las aristas de S′ son incidentes en los nodos de N",
+       false
+      ],
+      [
+       "Las aristas de S′ son incidentes en los nodos de N′",
+       true
+      ],
+      [
+       "G′ es una parte de G que es un árbol",
+       false
+      ],
+      [
+       "N′ ⊆ N y S′ ⊆ S",
+       true
+      ],
+      [
+       "N′ ⊂ N y S′ ⊂ S",
+       false
+      ]
+     ],
+     "ex": "Un subgrafo toma nodos y aristas de G (pueden ser todos), y cada arista elegida tiene que tener sus dos extremos entre los nodos elegidos. No hace falta que sea un árbol ni que la inclusión sea propia.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    }
+   ]
+  },
+  {
+   "titulo": "Árboles",
+   "descripcion": "Unidad 7: propiedades, árboles de expresión, recorridos y árbol maximal mínimo.",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de las siguientes afirmaciones son verdaderas respecto de los <b>árboles</b>?",
+     "op": [
+      [
+       "Un árbol general con 4 nodos siempre tendrá al menos 2 nodos colgantes",
+       true
+      ],
+      [
+       "Un árbol con raíz con 4 nodos y altura 3 tendrá al menos 2 nodos internos",
+       true
+      ],
+      [
+       "Si a un árbol con raíz con 4 nodos le agregamos una arista tendrá al menos dos nodos colgantes y seguirá siendo un árbol",
+       false
+      ],
+      [
+       "Un árbol con raíz con 4 nodos siempre tendrá 2 nodos internos",
+       false
+      ],
+      [
+       "Un árbol con raíz y solo una arista es un árbol binario completo",
+       false
+      ]
+     ],
+     "ex": "Todo árbol con 2 o más nodos tiene al menos 2 hojas. Con 4 nodos y altura 3 es un camino: raíz, 2 internos y una hoja. Agregar una arista a un árbol arma un ciclo. Con 4 nodos puede ser una estrella (sin internos). En el binario completo cada nodo tiene 0 o 2 hijos, y la raíz con un hijo no cumple.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "Dado el árbol ordenado con raíz (+), ¿cuál es la expresión algebraica?<img src=\"quiz/img/led/arbol-expresion.png\" alt=\"Árbol de expresión con raíz +\" style=\"display:block;max-width:100%;max-height:240px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "7 ^ (2 / Z) + (4 * Y) − 5 + (3 * X)",
+       false
+      ],
+      [
+       "(X + 3) * (4 * Y − 5) + 7 ^ (2 / Z)",
+       false
+      ],
+      [
+       "(3 + X) * (5 − 4 * Y) + 7 ^ (2 * Z)",
+       false
+      ],
+      [
+       "(3 + X) * (5 − 4 * Y) + 7 ^ (2 / Z)",
+       true
+      ],
+      [
+       "(3 + X) * (5 − 4 * Y) * 7 + (2 / Z)",
+       false
+      ]
+     ],
+     "ex": "La raíz + suma sus dos subárboles. A la izquierda, * multiplica (3 + X) por (5 − 4 * Y); a la derecha, ^ eleva 7 a (2 / Z). En un árbol ordenado importa el orden de los hijos: 5 − 4Y no es 4Y − 5.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "Dado el árbol de la figura, ¿cuáles son sus recorridos?<img src=\"quiz/img/led/arbol-recorridos.png\" alt=\"Árbol con raíz a\" style=\"display:block;max-width:100%;max-height:230px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "Profundidad: a b c x y z d e f g h p q s r · Anchura: a b e c d f x g p y z h q r s",
+       true
+      ],
+      [
+       "Profundidad: a b c x y z d e f g h p q s r · Anchura: a b c d e f g p x y z h q r s",
+       false
+      ],
+      [
+       "Profundidad: a b c d x y z e f g p h q r s · Anchura: a b e c d f x g p y z h q r s",
+       false
+      ],
+      [
+       "Profundidad: a b e c d f x g p y z h q r s · Anchura: a b c x y z d e f g h p q s r",
+       false
+      ]
+     ],
+     "ex": "En profundidad (preorden) se baja por cada rama hasta el fondo antes de pasar a la siguiente. En anchura se recorre por niveles, de izquierda a derecha.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "Desde una expresión aritmética se construyó un árbol con raíz que la representa. ¿Qué es cierto?",
+     "op": [
+      [
+       "El árbol con raíz es además un árbol ordenado",
+       true
+      ],
+      [
+       "La raíz se etiqueta con la operación que se debe realizar primero",
+       false
+      ],
+      [
+       "Las hojas contienen operandos y operadores de la expresión",
+       false
+      ],
+      [
+       "Todos los nodos internos corresponden a operaciones de la expresión",
+       true
+      ],
+      [
+       "La raíz se etiqueta con la operación que se realiza en última instancia",
+       true
+      ],
+      [
+       "El árbol con raíz es además un digrafo con al menos un ciclo",
+       false
+      ]
+     ],
+     "ex": "Las hojas son los operandos y los nodos internos, los operadores. La raíz es la última operación (la que junta todo). El orden de los hijos importa (a − b no es b − a) y un árbol nunca tiene ciclos.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "varias",
+     "en": "En el grafo ponderado G, ¿cuáles de los subgrafos A a F son <b>árboles maximales</b> (generadores) de G?<img src=\"quiz/img/led/grafo-ponderado.png\" alt=\"Grafo ponderado G\" style=\"display:block;max-width:100%;max-height:200px;background:#fff;border-radius:6px;margin:8px 0\"><img src=\"quiz/img/led/subgrafos-a-f.png\" alt=\"Subgrafos A a F\" style=\"display:block;max-width:100%;max-height:260px;background:#fff;border-radius:6px;margin:8px 0\">",
+     "op": [
+      [
+       "Opción A",
+       true
+      ],
+      [
+       "Opción B",
+       false
+      ],
+      [
+       "Opción C",
+       true
+      ],
+      [
+       "Opción D",
+       false
+      ],
+      [
+       "Opción E",
+       true
+      ],
+      [
+       "Opción F",
+       false
+      ]
+     ],
+     "ex": "Un árbol maximal toca los 8 nodos con 7 aristas y sin ciclos. B (a–d–f), D (d–b–e–g) y F (a–b–c–e–g–d–f) tienen ciclos.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    },
+    {
+     "tipo": "una",
+     "en": "De los árboles maximales A, C y E del grafo ponderado G, ¿cuál es el <b>mínimo</b> y cuánto pesa?",
+     "op": [
+      [
+       "E, con peso 18",
+       true
+      ],
+      [
+       "C, con peso 28",
+       false
+      ],
+      [
+       "A, con peso 22",
+       false
+      ],
+      [
+       "E, con peso 15",
+       false
+      ]
+     ],
+     "ex": "A pesa 2 + 4 + 5 + 2 + 1 + 3 + 5 = 22; C, 6 + 5 + 4 + 6 + 1 + 3 + 3 = 28; E, 2 + 2 + 1 + 3 + 4 + 3 + 3 = 18. Con Kruskal también sale 18, el mínimo posible.",
+     "fuente": "2º parcial · campus 01/07/2023"
+    }
+   ]
+  }
+ ]
+}
