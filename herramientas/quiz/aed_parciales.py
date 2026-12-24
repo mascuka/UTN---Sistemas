@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Algoritmos y Estructuras de Datos (6): los parciales «en papel».
-  · Parcial 1 (Turno 4, 20/05/2023): se rindió en el aula virtual (un programa y las respuestas en casilleros). Va la
-    hoja pasada en limpio, con las respuestas escritas a mano en cada casillero, y atrás el programa completo.
+  · Parcial 1 (Turno 4, 20/05/2023): se rindió en el aula virtual (un programa y las respuestas en casilleros). Se rehace
+    la página como se ve ahí (el enunciado con sus colores y cada pregunta con su cuadro de respuesta), con la respuesta
+    escrita a mano en cada cuadro, y atrás el programa completo.
   · Parcial 3 (Turno 2, 16/09/2023): la hoja de la cátedra (herramientas/quiz/fuentes/aed/, sin metadatos) en blanco,
     la misma con las marcas a mano (ingles_papel.py + anotar.py) y atrás el proyecto de dos módulos.
 Cada programa está en herramientas/quiz/aed_soluciones/ y se corre acá: los números de la hoja salen de esa corrida.
@@ -56,6 +57,31 @@ def cabecera(titulo, turno, fecha):
 
 
 # ───────── Parcial 1 ─────────
+# Se rindió en el aula virtual: se rehace la página tal como se ve ahí (el bloque «Información» con el enunciado y sus colores,
+# y cada pregunta en su recuadro con «Respuesta:» y el cuadro a completar), sin los datos del intento ni la corrección.
+CSS_AV = """
+.av { font-family: 'Open Sans', 'DejaVu Sans', sans-serif; font-size: 9.6pt; line-height: 1.45; color: #1d2125; }
+.av .miga { font-size: 8.6pt; color: #0f6cbf; margin: 0 0 6pt; } .av .miga span { color: #1d2125; }
+.av h1 { font-size: 15pt; font-weight: 600; margin: 0 0 2pt; } .av .fecha { font-size: 8.8pt; color: #555; margin-bottom: 10pt; }
+.av .r { color: #ff0000; } .av .a { color: #0000ff; }
+.av .que { margin: 0 0 12pt; break-inside: avoid; }
+.av .info { border: .8pt solid #dee2e6; border-radius: 3pt; padding: 4pt 6pt; font-size: 7.2pt; color: #1d2125; margin-bottom: 8pt; }
+.av .info b { font-size: 11pt; } .av .info div { margin-top: 3pt; }
+.av .cont { padding: 0 10pt; }
+.av .cont.inf { padding: 0 10pt; }
+.av p { margin: 0 0 5pt; text-align: justify; } .av ol { margin: 2pt 0 4pt 16pt; padding: 0; } .av ul { margin: 2pt 0 5pt 14pt; padding: 0; } .av li { margin: 2pt 0; text-align: justify; }
+.av .resp { display: flex; align-items: center; gap: 8pt; margin-top: 7pt; }
+.av .caja { width: 150pt; height: 22pt; border: .8pt solid #8f959e; border-radius: 3pt; background: #fff; position: relative; }
+.av .caja .mano { position: absolute; left: 8pt; top: 1pt; margin: 0; font-size: 17pt; line-height: 1; }
+.av .opc { margin: 6pt 0 0; } .av .opc div { display: grid; grid-template-columns: 16pt 14pt 1fr; align-items: start; margin: 3pt 0; }
+.av .radio { width: 9pt; height: 9pt; border: .8pt solid #6a737b; border-radius: 50%; margin-top: 2.5pt; position: relative; }
+.av .radio.si::after { content: ''; position: absolute; left: 1.6pt; top: 1.6pt; width: 5.8pt; height: 5.8pt; border-radius: 50%; background: #1d4ed8; }
+.av .subir { border: 1pt dashed #8f959e; border-radius: 3pt; padding: 8pt 10pt; margin-top: 7pt; background: #fff; }
+.av .subir .mano { margin: 0; font-size: 15pt; }
+.av .mano.it { margin: 6pt 0 0 2pt; font-size: 13.5pt; }
+"""
+
+
 def parcial1(tmp, chromium):
     prog = os.path.join(SOL, 'parcial1.py')
     salida = correr(prog)
@@ -68,47 +94,59 @@ def parcial1(tmp, chromium):
            r['2. Promedio entero de los > 0 divisibles por 7 o por 8'], r['3. Mayor de los negativos divisibles por 4'],
            r['4. Porcentaje entero de los menores que 5000']]
     assert val == ['1074', '14516', '965', '22575', '-20', '16'], val          # lo que dio por correcto el campus
-    m = lambda t: f'<mark>{t}</mark>'
-    enun = ('<div class="enun"><p>Desarrolle un programa completo en Python que permita generar una sucesión de '
-            f'{m("25000 números enteros aleatorios")}, usando como semilla del generador al valor 7658 (es decir, <code>random.seed(7658)</code>). '
-            'Los valores de cada uno de esos 25000 números deben estar entre −2500 y 45000 (incluidos ambos: DEBE usar <code>random.randint(-2500, 45000)</code> para generar cada uno).</p>'
-            '<p>A modo de control, la suma de todos los números generados con ese mecanismo debe ser: <b>529572772</b>.</p>'
+    enun = ('<p>Desarrolle un programa completo en Python que permita generar una sucesión de <span class="r"><i>25000 números enteros aleatorios</i>, '
+            '<i>usando como semilla del generador al <b>valor 7658</b> (es decir, <b>random.seed(7658)</b>)</i></span>. Los valores de cada uno de esos '
+            '25000 números deben estar <span class="a"><i>entre -2500 y 45000 (incluidos ambos - <b>DEBE</b> usar <b>random.randint(-2500, 45000)</b> '
+            'para generar cada uno de estos números)</i></span>.</p>'
+            '<p class="r">A modo de elemento de control, y para que cada estudiante sepa si la secuencia que está generando es la correcta, indicamos aquí '
+            'cuánto debe valer la suma de todos los números generados con el mecanismo indicado:</p>'
+            '<ul><li class="r">Suma de todos los números generados: 529572772</li></ul>'
             '<p>A partir de esa sucesión, el programa debe:</p><ol>'
-            f'<li>Determinar {m("cuántos")} eran menores o iguales que −500; cuántos eran mayores que −500 y menores que 27000, y cuántos eran mayores o iguales que 27000 pero además eran divisibles por 10.</li>'
-            f'<li>Determinar el {m("promedio entero")} entre los números mayores a 0 y divisibles por 7 o por 8. Aclaración: NO se pide el promedio redondeado, sino truncado, sin decimales.</li>'
-            f'<li>Determinar el {m("mayor")} entre todos los números generados que sean negativos divisibles por 4.</li>'
-            f'<li>Determinar el {m("porcentaje entero")} que la cantidad de números menores que 5000 representa sobre la cantidad total de números. '
-            'Aclaración: NO se pide el porcentaje redondeado, sino truncado. Haga primero la multiplicación que corresponda, y luego la división.</li></ol></div>')
+            '<li>Determinar <i class="r">cuántos</i> eran menores o iguales que -500; <i class="r">cuántos</i> eran mayores que -500 y menores que 27000, '
+            'y <i class="r">cuántos</i> eran mayores o iguales que 27000 pero además eran divisibles por 10.</li>'
+            '<li>Determinar el <i class="r">promedio</i> <i>entero</i> entre los números <i class="r">mayores a 0 y divisibles por 7 <b><u>o</u></b> por 8</i>. '
+            'Aclaración: NO se pide el promedio redondeado, sino truncado, sin decimales.</li>'
+            '<li>Determinar el <i class="r">mayor</i> entre todos los números generados que sean <i class="r">negativos divisibles por 4</i>.</li>'
+            '<li>Determinar el <i class="r">porcentaje entero</i> que la cantidad de <i class="r">números menores que 5000</i> representa sobre la cantidad '
+            'total de números. Aclaración: NO se pide el porcentaje redondeado, sino truncado, sin decimales. <i>Observación: en el cálculo de este '
+            'porcentaje, haga primero la multiplicación que corresponda, y luego la división</i>.</li></ol>')
     preguntas = [
-        ('1', '3', 'Informe la cantidad de números menores o iguales que −500 (consigna 1).', val[0]),
-        ('2', '3', 'Informe la cantidad de números mayores que −500 y menores que 27000 (consigna 1).', val[1]),
-        ('3', '3', 'Informe la cantidad de números mayores o iguales que 27000 pero además divisibles por 10 (consigna 1).', val[2]),
-        ('4', '3', 'Informe el promedio entero de los números mayores a 0 y divisibles por 7 o por 8 (consigna 2).', val[3]),
-        ('5', '4', 'Informe el mayor de todos los números generados negativos divisibles por 4 (consigna 3).', val[4]),
-        ('6', '4', 'Informe el porcentaje entero que la cantidad de números menores que 5000 representa en el total (consigna 4).', val[5]),
+        (3, 'Informe aquí la cantidad de números <span class="r">menores o iguales que -500</span> pedida en la primera consigna del enunciado:'),
+        (3, 'Informe aquí la cantidad de números <span class="r">mayores que -500 y menores que 27000</span> pedida en la primera consigna del enunciado:'),
+        (3, 'Informe aquí la cantidad de números <span class="r">mayores o iguales que 27000 pero además divisibles por 10</span> pedida en la primera consigna del enunciado:'),
+        (3, 'Informe aquí <span class="r">el promedio entero de los números <i>mayores a 0 y divisibles por 7 <b><u>o</u></b> por 8</i></span> pedida en la segunda consigna del enunciado:'),
+        (4, 'Informe aquí <span class="r">el mayor de todos los números generados <i>negativos divisibles por 4</i></span> pedido en la tercera consigna del enunciado:'),
+        (4, 'Informe aquí <span class="r">el <u>porcentaje entero</u> que la cantidad de números <i>menores que 5000</i> representa en el total de números</span>, pedido en la cuarta consigna del enunciado:'),
     ]
-    filas = ''.join(f'<tr><td class="n">{n}</td><td class="pt">{pt}</td><td>{E(t)}</td><td class="r"><div class="caja"><div class="mano">{v}</div></div></td></tr>'
-                    for n, pt, t, v in preguntas)
+    info = lambda n, pts: (f'<div class="info">Pregunta <b>{n}</b><div>Sin responder aún</div><div>Puntúa como {pts}</div></div>' if pts is not None else
+                           f'<div class="info">Pregunta <b>{n}</b><div>Sin responder aún</div><div>Sin calificar</div></div>')
+    bloques = [f'<div class="que"><div class="info">Información</div><div class="cont inf">{enun}</div></div>']
+    for k, ((pts, txt), v) in enumerate(zip(preguntas, val), 1):
+        bloques.append(f'<div class="que">{info(k, pts)}<div class="cont"><p>{txt}</p>'
+                       f'<div class="resp">Respuesta: <div class="caja"><div class="mano">{v}</div></div></div></div></div>')
     ops = ['Si bien es muy pero muy poco probable, podría ocurrir que para algún valor de semilla usado en random.seed() no exista el mayor pedido.',
            'El mayor será siempre el número 54999.', 'Si el mayor existe, entonces nunca saldrá repetido.', 'Si el mayor existe, entonces siempre saldrá repetido.']
-    lista = ''.join(f'<div><span class="l">{"<span class=circ>a.</span>" if i == 0 else chr(97 + i) + "."}</span>{E(o)}</div>' for i, o in enumerate(ops))
-    filas += ('<tr><td class="n">7</td><td class="pt">1</td><td colspan="2">Suponga que se le pide un programa que, entre sus consignas, encuentre el '
-              '<mark>mayor de los números impares</mark> de una secuencia de 15000 números generados al azar entre 1 y 55000. '
-              f'¿Cuál de las siguientes es válida en relación a ese resultado?<div class="ops">{lista}</div>'
-              '<div class="mano it">puede que no salga ningún impar → el mayor no existiría (por eso arranca en None)</div></td></tr>')
-    filas += ('<tr><td class="n">8</td><td class="pt">—</td><td colspan="2">Suba a continuación el archivo con extensión .py con el código fuente del programa que ha desarrollado.'
-              '<div class="mano it">parcial1.py <span class="atras">(sigue atrás)</span></div></td></tr>')
-    hoja = (cabecera('Primera Evaluación Parcial', 'EN EL AULA VIRTUAL · TURNO 4', '20/05/2023') + enun +
-            f'<table class="cons">{filas}</table><div class="pie2"><span>↑ La segunda columna indica el puntaje de cada pregunta.</span><span>Ciclo lectivo: 2023</span></div>')
+    lista = ''.join(f'<div><span class="radio{" si" if i == 0 else ""}"></span><span>{"<span class=circ>a.</span>" if i == 0 else chr(97 + i) + "."}</span><span>{E(o)}</span></div>'
+                    for i, o in enumerate(ops))
+    bloques.append(f'<div class="que">{info(7, 1)}<div class="cont"><p>Suponga que se le ha pedido que desarrolle un programa que entre sus consignas solicite '
+                   'encontrar el <i class="a">mayor</i> entre todos los números de una secuencia que <i class="a">sean impares</i>. Suponga también que la secuencia '
+                   'consta de 15000 números y se genera aleatoriamente con valores entre 1 y 55000.</p>'
+                   '<p>¿Cuál de las siguientes <i class="a">es válida</i> en relación a ese resultado, en el contexto de este supuesto?</p>'
+                   f'<div class="opc">{lista}</div>'
+                   '<div class="mano it">puede que no salga ningún impar → el mayor no existiría (por eso arranca en None)</div></div></div>')
+    bloques.append(f'<div class="que">{info(8, None)}<div class="cont"><p>Suba a continuación el archivo con extensión <b class="r">.py</b> con el código fuente '
+                   'del programa que ha desarrollado.</p><div class="subir"><div class="mano">parcial1.py <span class="atras">(sigue atrás)</span></div></div></div></div>')
+    pagina = ('<div class="av"><div class="miga">Página Principal / Mis cursos / AED (2023) / Ficha 09 / <span>Parcial 1 [Turno 4]</span></div>'
+              '<h1>Parcial 1 [Turno 4]</h1><div class="fecha">Aula virtual · sábado 20 de mayo de 2023</div>' + ''.join(bloques) + '</div>')
     cod = open(prog, encoding='utf-8').read()
-    dev = ('<div class="dev" style="break-before:page"><div class="devcab"><b>Desarrollo</b><span>Primera Evaluación Parcial · Turno 4 · 20/05/2023</span></div>'
+    dev = ('<div class="dev" style="break-before:page"><div class="devcab"><b>Desarrollo</b><span>Parcial 1 [Turno 4] · 20/05/2023</span></div>'
            '<div class="filas"><div class="fila"><div class="n">8</div><div class="pt">—</div><div class="c">'
            '<h3 style="margin-top:0">parcial1.py</h3>'
            f'<pre class="cod">{E(cod)}</pre><h3>Lo que muestra al ejecutarlo</h3><pre class="cod salida">{E(salida)}</pre></div></div></div></div>')
     destino = os.path.join(MAT, 'p1', 'parciales', 'parcial-1-2023-turno-4-resuelto.pdf')
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     crudo = os.path.join(tmp, 'p1.pdf')
-    SP.a_pdf(hoja + dev, crudo, chromium, CSS)
+    SP.a_pdf(pagina + dev, crudo, chromium, CSS + CSS_AV)
     guardar(crudo, destino, 'AED · Parcial 1 · 2023 · Turno 4 (resuelto)')
 
 
