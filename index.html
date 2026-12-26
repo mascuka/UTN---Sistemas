@@ -3424,32 +3424,204 @@ const MATERIAS = {
       }
     ]
   },
-  // Álgebra y Geometría Analítica (1º año, anual): 1º Parcial (geometría analítica: vectores, recta y plano, cónicas) y 2º Parcial
-  // (álgebra lineal: matrices y determinantes, sistemas, espacios vectoriales y transformaciones lineales), en el orden de las clases
-  // del teórico. Por ahora, los videos del teórico; el material va cuando llegue.
+  // Álgebra y Geometría Analítica (1º año, anual): 1º Parcial (unidades 1 a 4), 2º Parcial (5 a 8), 3º Parcial (9 y 10) y Final, como divide la
+  // cátedra (FRC, 2023). Archivos en material/algebra-y-geometria-analitica/{p1,p2,p3,final}/, sin metadatos y sin los nombres del plantel. Teórico: el
+  // apunte de la cátedra partido por parcial (con marcadores) y el banco de preguntas; Práctico: la guía de trabajos prácticos, una unidad por archivo.
+  // Quiz y bancos: herramientas/quiz/aga_quiz.py; parciales en papel: aga_parciales.py. Videos: las clases del teórico de un profe, cada una en su parcial.
   2: {
+    condiciones: {
+      directa: 7,
+      regular: 6,
+      aclaracion: "Es anual, con 3 parciales prácticos y 3 teóricos (condiciones 2023 del apunte de la cátedra, régimen anual). Se recupera un parcial práctico y un teórico, por nota o por ausencia.",
+      requisitos: [
+        { titulo: "Parciales prácticos", corto: "Los 3 prácticos ≥ 6 (promoción ≥ 7)", detalle: "Son obligatorios: un grupo de ejercicios de aplicación. Con los 3 en 6 o más, regular: en el final se rinde el práctico y, si se aprueba, el teórico. Con los 3 en 7 o más, promoción práctica: en el final, solo el teórico." },
+        { titulo: "Parciales teóricos", corto: "Los 3 teóricos ≥ 7 (directa)", detalle: "No son obligatorios y duran una hora. Con la promoción práctica y los 3 teóricos en 7 o más, aprobación directa: la nota es el promedio de los teóricos y en el final solo hay que anotarse." },
+        { titulo: "Cuestionarios", corto: "Un cuestionario por unidad", detalle: "Unas 5 preguntas de opción múltiple por unidad en el aula virtual, que se corrigen solas." },
+        { titulo: "Final", corto: "Virtual a la mañana, oral a la tarde", detalle: "A la mañana, por zoom y en el aula virtual: los regulares, 2 ejercicios de opción múltiple (hay que tener 1 bien); los de promoción práctica, 5 preguntas teóricas de opción múltiple (hay que tener 2 bien). Si se aprueba, a la tarde, presencial: un oral práctico y teórico con un tribunal." }
+      ]
+    },
+    comisiones: [
+      { comision: "1K13", profesor: "Griselda Isolina Pinotti", rol: "Práctico", examen: "Prácticos escritos (ejercicios) y teóricos de preguntas a desarrollar", comentario: "Fuera de clase es buena, pero como profe explica mal. El examen te pide todo: con un punto mal, no aprobás." },
+      { comision: "1K13", profesor: "María Pilar Pizarro", rol: "Práctico", comentario: "Explica bien y es buena, pero los exámenes son difíciles." }
+    ],
     parciales: [
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Geometría analítica: vectores en R² y R³, recta y plano, y cónicas.",
-        teorico: { material: [], videos: [
+        descripcion: "Unidades 1 a 4: vectores libres en R², R³ y Rⁿ, matrices, determinantes y sistemas de ecuaciones lineales. Tiene un parcial práctico (ejercicios: ecuaciones matriciales, determinantes por propiedades, un sistema para clasificar y resolver, operaciones con vectores dados en un gráfico) y uno teórico (preguntas a desarrollar).",
+        quiz: "quiz/aga-1er-parcial.json",
+        quizSecciones: [
+          { t: "Vectores", u: "U1", nombre: "Vectores", d: "Vectores libres, expresión cartesiana, dependencia lineal" },
+          { t: "Matrices", u: "U2", nombre: "Matrices", d: "Operaciones, transpuesta, reducida por filas, rango e inversa" },
+          { t: "Determinantes", u: "U3", nombre: "Determinantes", d: "Propiedades y cálculo" },
+          { t: "Sistemas de ecuaciones lineales", u: "U4", nombre: "SEL", d: "Rouché-Frobenius, homogéneos, cuadrados y rectangulares" }
+        ],
+        quizDetalle: "Las preguntas del campus, con el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 1 · Vectores libres en R², R³ y Rⁿ", contenidos: ["Sistemas de coordenadas. Vectores libres: suma y producto por un escalar, paralelismo, expresión cartesiana, versores y ángulos directores.", "Combinación lineal, dependencia e independencia lineal."] },
+            { titulo: "Unidad 2 · Matrices", contenidos: ["Clasificación, suma, producto por un escalar y producto de matrices. Transpuesta.", "Operaciones elementales de fila, matriz reducida por filas y rango. Inversa por el método de la matriz reducida."] },
+            { titulo: "Unidad 3 · Determinantes", contenidos: ["Definición y propiedades. Sarrus, cofactores y triangulación.", "Determinante e inversibilidad; inversa por la matriz adjunta."] },
+            { titulo: "Unidad 4 · Sistemas de ecuaciones lineales", contenidos: ["Notación matricial, sistemas homogéneos y no homogéneos, teorema de Rouché-Frobenius.", "Gauss, Gauss-Jordan, matriz inversa y Cramer."] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Apunte del teórico · unidades 1 a 4", nota: "Empezá por acá", detalle: "El apunte de la cátedra: condiciones, programa, vectores, matrices, determinantes y sistemas de ecuaciones (46 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/teorico/apunte-del-teorico-unidades-1-a-4.pdf" },
+            { n: 2, nombre: "Banco de preguntas del campus", detalle: "Las 25 preguntas del aula virtual de estas unidades, por tema, con la respuesta revisada y el porqué (10 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/teorico/banco-de-preguntas.pdf" }
+        ], videos: [
             { bloque: "Clases del teórico", titulo: "Clase 1 · Vectores en R² y R³", url: "https://www.youtube.com/watch?v=Z7BQPHQixK8" },
-            { bloque: "Clases del teórico", titulo: "Clase 2 · Recta y plano", url: "https://www.youtube.com/watch?v=JsI5MQflFlo" },
-            { bloque: "Clases del teórico", titulo: "Clase 3 · Cónicas", url: "https://www.youtube.com/watch?v=3gZVgTBelbw" },
-            { bloque: "Clases del teórico", titulo: "Clase 4", url: "https://www.youtube.com/watch?v=YkApEffHdgw" }
-        ] }
+            { bloque: "Clases del teórico", titulo: "Clase 5 · Matrices y determinantes", url: "https://www.youtube.com/watch?v=5Oa2P80QJCA" },
+            { bloque: "Clases del teórico", titulo: "Clase 6 · Sistemas de ecuaciones lineales", url: "https://www.youtube.com/watch?v=QWgGa1GHZuPQ" }
+        ] },
+        practico: { material: [
+            {
+              nivel: "esencial",
+              grupo: "Guía de trabajos prácticos",
+              descripcion: "La guía de la cátedra, una unidad por archivo: un resumen de la teoría, ejemplos resueltos y los ejercicios con sus respuestas.",
+              archivos: [
+                { n: 1, nombre: "Unidad 1 · Vectores", detalle: "Vectores libres en R² y R³ (6 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/practico/u1-vectores.pdf" },
+                { n: 2, nombre: "Unidad 2 · Matrices", detalle: "Operaciones, reducida por filas, rango e inversa (21 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/practico/u2-matrices.pdf" },
+                { n: 3, nombre: "Unidad 3 · Determinantes", detalle: "Propiedades, cálculo e inversa por adjunta (22 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/practico/u3-determinantes.pdf" },
+                { n: 4, nombre: "Unidad 4 · Sistemas de ecuaciones lineales", detalle: "Gauss-Jordan, Rouché-Frobenius y Cramer (30 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/practico/u4-sistemas-de-ecuaciones.pdf" }
+              ]
+            }
+        ], videos: [] },
+        parciales: { material: [
+            { n: 1, nombre: "Parcial práctico 2023 resuelto", detalle: "La ecuación matricial A·X + B² = B·X + A², un determinante por propiedades, un sistema compatible indeterminado y operaciones con vectores de un gráfico: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo (1 pág.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/parciales/parcial-practico-2023-resuelto.pdf" },
+            { n: 2, nombre: "Parcial teórico 2023 resuelto", detalle: "Vectores, matrices, determinantes y sistemas: cada pregunta respondida a mano debajo, y lo largo (gráficos, esquemas) en el desarrollo (1 pág.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/parciales/parcial-teorico-2023-resuelto.pdf" },
+            { n: 3, nombre: "Parcial teórico · Tema 1 resuelto", detalle: "Producto vectorial, matrices, determinantes y sistemas (con tres matrices reducidas para clasificar): respondido a mano (1 pág.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p1/parciales/parcial-teorico-tema-1-resuelto.pdf" }
+        ], videos: [] }
       },
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Álgebra lineal: matrices y determinantes, sistemas de ecuaciones lineales, espacios vectoriales y transformaciones lineales.",
-        teorico: { material: [], videos: [
-            { bloque: "Clases del teórico", titulo: "Clase 5 · Matrices y determinantes", url: "https://www.youtube.com/watch?v=5Oa2P80QJCA" },
-            { bloque: "Clases del teórico", titulo: "Clase 6 · Sistemas de ecuaciones lineales", url: "https://www.youtube.com/watch?v=QWgGa1GHZuPQ" },
+        descripcion: "Unidades 5 a 8: espacios vectoriales, transformaciones lineales, valores y vectores propios, y producto escalar, vectorial y mixto.",
+        quiz: "quiz/aga-2do-parcial.json",
+        quizSecciones: [
+          { t: "Espacios vectoriales", u: "U5", nombre: "Espacios vectoriales", d: "Subespacios, generadores, bases, coordenadas y cambio de base" },
+          { t: "Transformaciones lineales", u: "U6", nombre: "Transformaciones", d: "Matriz de la TL, núcleo, imagen y matrices semejantes" },
+          { t: "Valores y vectores propios", u: "U7", nombre: "Autovalores", d: "Ecuación característica y diagonalización" },
+          { t: "Producto escalar, vectorial y mixto", u: "U8", nombre: "Productos", d: "Perpendicularidad, paralelismo, áreas y volúmenes" }
+        ],
+        quizDetalle: "Las preguntas del campus, con el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 5 · Espacios vectoriales", contenidos: ["Espacios y subespacios: definición, axiomas y caracterización. Conjunto generador.", "Dependencia lineal, bases y dimensión. Coordenadas y matriz de cambio de base."] },
+            { titulo: "Unidad 6 · Transformaciones lineales", contenidos: ["Definición, propiedades y transformaciones matriciales. Núcleo, imagen y teorema de la dimensión.", "Matriz estándar, operadores en el plano, composición, matrices en otras bases y semejanza."] },
+            { titulo: "Unidad 7 · Valores y vectores propios", contenidos: ["Valor, vector y subespacio propio. Ecuación y polinomio característico. Diagonalización."] },
+            { titulo: "Unidad 8 · Operaciones con vectores", contenidos: ["Producto escalar: longitud y ángulo. Producto vectorial y producto mixto en R³: propiedades y aplicaciones (áreas y volúmenes)."] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Apunte del teórico · unidades 5 a 8", nota: "Empezá por acá", detalle: "Espacios vectoriales, transformaciones lineales, valores y vectores propios y operaciones con vectores (40 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p2/teorico/apunte-del-teorico-unidades-5-a-8.pdf" },
+            { n: 2, nombre: "Banco de preguntas del campus", detalle: "Las 32 preguntas del aula virtual de estas unidades, por tema, con la respuesta revisada y el porqué (13 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p2/teorico/banco-de-preguntas.pdf" }
+        ], videos: [
             { bloque: "Clases del teórico", titulo: "Clase 7 · Espacios vectoriales", url: "https://www.youtube.com/watch?v=RH2SvGgWpYc" },
             { bloque: "Clases del teórico", titulo: "Clase 8 · Transformaciones lineales", url: "https://www.youtube.com/watch?v=AATv8MIMIiI" }
-        ] }
+        ] },
+        practico: { material: [
+            {
+              nivel: "esencial",
+              grupo: "Guía de trabajos prácticos",
+              descripcion: "La guía de la cátedra, una unidad por archivo, con ejemplos resueltos y respuestas.",
+              archivos: [
+                { n: 1, nombre: "Unidad 5 · Espacios vectoriales", detalle: "Subespacios, generadores, bases y cambio de base (29 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p2/practico/u5-espacios-vectoriales.pdf" },
+                { n: 2, nombre: "Unidad 6 · Transformaciones lineales", detalle: "Núcleo, imagen, matrices y operadores en el plano (34 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p2/practico/u6-transformaciones-lineales.pdf" },
+                { n: 3, nombre: "Unidad 7 · Valores y vectores propios", detalle: "Polinomio característico y diagonalización (27 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p2/practico/u7-valores-y-vectores-propios.pdf" },
+                { n: 4, nombre: "Unidad 8 · Operaciones con vectores", detalle: "Producto escalar, vectorial y mixto (12 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p2/practico/u8-operaciones-con-vectores.pdf" }
+              ]
+            }
+        ], videos: [] },
+        parciales: { material: [
+            { n: 1, nombre: "Parcial teórico 2023 resuelto", detalle: "Espacios vectoriales, transformaciones lineales, valores propios y producto mixto: cada pregunta respondida a mano, y lo largo en el desarrollo (1 pág.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p2/parciales/parcial-teorico-2023-resuelto.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "p3",
+        titulo: "3º Parcial",
+        descripcion: "Unidades 9 y 10: rectas y planos, cónicas y cuádricas.",
+        quiz: "quiz/aga-3er-parcial.json",
+        quizSecciones: [
+          { t: "Rectas", u: "U9", nombre: "Rectas", d: "Ecuaciones de la recta, posiciones y ángulos" },
+          { t: "Planos", u: "U9", nombre: "Planos", d: "Ecuaciones del plano, ángulos y distancias" },
+          { t: "Cónicas y cuádricas", u: "U10", nombre: "Cónicas", d: "Circunferencia, parábola, elipse, hipérbola y cuádricas" }
+        ],
+        quizDetalle: "Las preguntas del campus, con el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 9 · Rectas y planos", contenidos: ["Ecuaciones vectorial, paramétricas y cartesianas de la recta en R² y R³ y del plano en R³.", "Posiciones relativas, paralelismo, intersección, distancias y ángulos. Ecuación normal. Haz de rectas y de planos."] },
+            { titulo: "Unidad 10 · Cónicas y cuádricas", contenidos: ["Circunferencia, parábola, elipse e hipérbola: definición, ecuaciones canónica, ordinaria y general, elementos notables.", "Cuádricas: elipsoide, hiperboloides, paraboloides, conos y cilindros."] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Apunte del teórico · unidades 9 y 10", nota: "Empezá por acá", detalle: "Rectas y planos, cónicas y cuádricas (58 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p3/teorico/apunte-del-teorico-unidades-9-y-10.pdf" },
+            { n: 2, nombre: "Banco de preguntas del campus", detalle: "Las 35 preguntas del aula virtual de estas unidades, por tema, con la respuesta revisada y el porqué (14 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p3/teorico/banco-de-preguntas.pdf" }
+        ], videos: [
+            { bloque: "Clases del teórico", titulo: "Clase 2 · Recta y plano", url: "https://www.youtube.com/watch?v=JsI5MQflFlo" },
+            { bloque: "Clases del teórico", titulo: "Clase 3 · Cónicas", url: "https://www.youtube.com/watch?v=3gZVgTBelbw" },
+            { bloque: "Clases del teórico", titulo: "Clase 4", url: "https://www.youtube.com/watch?v=YkApEffHdgw" }
+        ] },
+        practico: { material: [
+            {
+              nivel: "esencial",
+              grupo: "Guía de trabajos prácticos",
+              descripcion: "La guía de la cátedra, una unidad por archivo, con ejemplos resueltos y respuestas.",
+              archivos: [
+                { n: 1, nombre: "Unidad 9 · Rectas y planos", detalle: "Ecuaciones, posiciones relativas, ángulos y distancias (45 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p3/practico/u9-rectas-y-planos.pdf" },
+                { n: 2, nombre: "Unidad 10 · Cónicas y cuádricas", detalle: "Cónicas con sus gráficos y superficies cuádricas (39 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p3/practico/u10-conicas-y-cuadricas.pdf" }
+              ]
+            }
+        ], videos: [] },
+        parciales: { material: [
+            { n: 1, nombre: "Parcial práctico 2023 resuelto", detalle: "Un plano por la intersección de dos rectas y perpendicular a dos planos, ángulo entre rectas y haz de rectas, y una elipse con sus datos y el gráfico: la hoja resuelta a mano y el desarrollo (1 pág.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/p3/parciales/parcial-practico-2023-resuelto.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "final",
+        titulo: "Final",
+        descripcion: "Entra toda la materia, más números complejos. Es en dos etapas: a la mañana, virtual y de opción múltiple (el práctico para los regulares, el teórico para los de promoción práctica); a la tarde, un oral con un tribunal.",
+        secciones: ["teorico", "practico"],
+        herramientasEn: "teorico",
+        quiz: "quiz/aga-final.json",
+        quizSecciones: [
+          { t: "Vectores", u: "U1", nombre: "Vectores", d: "Vectores libres, expresión cartesiana, dependencia lineal" },
+          { t: "Matrices", u: "U2", nombre: "Matrices", d: "Operaciones, transpuesta, reducida por filas, rango e inversa" },
+          { t: "Determinantes", u: "U3", nombre: "Determinantes", d: "Propiedades y cálculo" },
+          { t: "Sistemas de ecuaciones lineales", u: "U4", nombre: "SEL", d: "Rouché-Frobenius, homogéneos, cuadrados y rectangulares" },
+          { t: "Espacios vectoriales", u: "U5", nombre: "Espacios vectoriales", d: "Subespacios, generadores, bases, coordenadas y cambio de base" },
+          { t: "Transformaciones lineales", u: "U6", nombre: "Transformaciones", d: "Matriz de la TL, núcleo, imagen y matrices semejantes" },
+          { t: "Valores y vectores propios", u: "U7", nombre: "Autovalores", d: "Ecuación característica y diagonalización" },
+          { t: "Producto escalar, vectorial y mixto", u: "U8", nombre: "Productos", d: "Perpendicularidad, paralelismo, áreas y volúmenes" },
+          { t: "Rectas", u: "U9", nombre: "Rectas", d: "Ecuaciones de la recta, posiciones y ángulos" },
+          { t: "Planos", u: "U9", nombre: "Planos", d: "Ecuaciones del plano, ángulos y distancias" },
+          { t: "Cónicas y cuádricas", u: "U10", nombre: "Cónicas", d: "Circunferencia, parábola, elipse, hipérbola y cuádricas" }
+        ],
+        quizDetalle: "El banco del final teórico: las preguntas de los tres parciales juntas",
+        temas: {
+          titulo: "Cómo es y qué se toma",
+          unidades: [
+            { titulo: "Cómo es", contenidos: ["Primera etapa (a la mañana, por zoom y en el aula virtual): los regulares rinden 2 ejercicios prácticos de opción múltiple y tienen que tener 1 bien; los de promoción práctica, 5 preguntas teóricas de opción múltiple (las del banco: el quiz del final) y tienen que tener 2 bien.", "Segunda etapa (a la tarde, presencial): oral práctico y teórico con un tribunal."] },
+            { titulo: "Lo que más se preguntó en los orales (2022-2023)", contenidos: ["Cónicas (17 veces): hipérbola completa, elipse (definición, excentricidad, ecuaciones), parábola, cónica a elección.", "Espacios vectoriales (12) y rectas y planos (12): base y matriz de coordenadas, cambio de base, subespacios; ecuación normal de la recta, ecuaciones del plano, rectas alabeadas.", "Sistemas de ecuaciones (11): clasificación y teorema de Rouché-Frobenius, rango. Vectores (8): producto vectorial y mixto, ángulo entre vectores.", "Transformaciones lineales (7): núcleo, imagen, teorema de la dimensión. Determinantes (6) y matriz inversa. Matrices (4). Valores y vectores propios (3). Números complejos: no apareció."] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Temas de los finales teóricos 2022-2023", nota: "Para saber qué estudiar", detalle: "La lista de las 76 preguntas que se tomaron en los orales, con cuántas veces salió cada unidad (1 pág.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/final/teorico/temas-de-los-finales-teoricos-2022-2023.pdf" },
+            { n: 2, nombre: "Apunte del teórico · unidad 11", detalle: "Números complejos: operaciones y forma binómica (4 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/final/teorico/apunte-del-teorico-unidad-11-numeros-complejos.pdf" }
+        ], videos: [] },
+        practico: { material: [
+            {
+              nivel: "esencial",
+              grupo: "Guía de trabajos prácticos",
+              descripcion: "Las dos unidades de la guía que no entran en los parciales.",
+              archivos: [
+                { n: 1, nombre: "Unidad 11 · Números complejos", detalle: "Operaciones en forma binómica y trigonométrica (15 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/final/practico/u11-numeros-complejos.pdf" },
+                { n: 2, nombre: "Unidad 12 · Ejercicios de aplicación", detalle: "Problemas de ingeniería resueltos con lo de toda la materia (14 págs.)", tipo: "PDF", url: "material/algebra-y-geometria-analitica/final/practico/u12-ejercicios-de-aplicacion.pdf" }
+              ]
+            }
+        ], videos: [] }
       }
     ]
   },
