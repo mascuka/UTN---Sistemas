@@ -216,7 +216,8 @@
   /* Practicá: accesos al quiz y a las herramientas */
   .practica{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
   .pr-t{width:100%;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-  .pr-btn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;cursor:pointer;flex:1 1 230px;max-width:360px}
+  /* Se estiran para ocupar la fila: una sola tarjeta va de lado a lado, dos van mitad y mitad */
+  .pr-btn{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;cursor:pointer;flex:1 1 230px}
   .pr-btn:hover{border-color:var(--accent)}
   .pr-btn > svg{width:24px;height:24px;color:var(--accent);flex-shrink:0}
   .pr-btn b{display:block;font-size:.95rem}
@@ -1078,10 +1079,17 @@
   /* Las que todavía no tienen estado ni datos: los campos aparecen al pasar el mouse por la fila (en el celular, siempre) */
   .p-anio.oculto{display:none} .pfila:hover .p-anio.oculto,.p-anio.oculto:focus-within{display:inline}
   @media (hover:none){ .p-anio.oculto{display:inline} }
+  /* En el encabezado de la materia, igual que en la lista del nivel: «Cursada en 2024 - 2K10» como texto, sin raya cuando
+     están completos (se editan con un clic; la raya aparece solo vacíos, al pasar el mouse o al escribir) */
   .mt-anio{display:inline-flex;align-items:baseline;gap:5px;text-transform:none;letter-spacing:0;font-size:.8rem}
-  .mt-anio .anio-in{width:4em}
   .cur-sep{margin:0 6px;color:var(--muted)}
-  .mt-anio .com-in{width:4.4em}
+  .mt-anio .cur-sep{margin:0 .3em;color:inherit}
+  .mt-anio .anio-in,.mt-anio .com-in{color:inherit;font-weight:600;text-align:left;padding:0;border-bottom-color:transparent;cursor:text}
+  .mt-anio .anio-in{width:2.9em} .mt-anio .com-in{width:3.6em}
+  @supports (field-sizing:content){ .mt-anio .anio-in,.mt-anio .com-in{field-sizing:content;width:auto;min-width:1ch} }
+  .mt-anio .anio-in:placeholder-shown,.mt-anio .com-in:placeholder-shown{border-bottom-color:var(--line2);font-weight:400}
+  .mt-anio .anio-in:hover,.mt-anio .com-in:hover{border-bottom-color:var(--line2)}
+  .mt-anio .anio-in:focus,.mt-anio .com-in:focus{border-bottom-color:var(--muted)}
   .tag.libre{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:600;cursor:help;margin-left:8px}
   .pnom .tag{margin-left:12px}   /* Integradora, Electiva y «Se puede rendir libre»: un poco separadas del nombre */
   .mt-pill.mt-libre{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:600;cursor:help}
@@ -3267,7 +3275,12 @@ const MATERIAS = {
             { lista: "Otro profe", bloque: "Máximos y mínimos", titulo: "Clase 12 · Máximos y mínimos condicionados", url: "https://www.youtube.com/watch?v=ojPlg4c3518" }
         ] },
         parciales: { material: [
-            { nombre: "Parciales prácticos 2022, 2023 y 2024 resueltos", detalle: "Seis temas, cada uno en su página: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo con los dominios graficados, las cuentas y las tablas del hessiano (6 págs.)", tipo: "PDF", url: "material/analisis-matematico-2/p1/parciales/parciales-practicos-resueltos.pdf" }
+            { n: 1, nombre: "Parcial práctico 2022 · Tema 2 resuelto", detalle: "El dominio graficado, hacia dónde caminar para subir más rápido una montaña (gradiente) y los extremos relativos con sus puntos de ensilladura: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo (1 pág.)", tipo: "PDF", url: "material/analisis-matematico-2/p1/parciales/parcial-practico-2022-tema-2-resuelto.pdf" },
+            { n: 2, nombre: "Parcial práctico 2023 A · Tema 1 resuelto", detalle: "Regla de la cadena, derivada implícita en un punto, el área máxima de un rectángulo con Lagrange y hessiano orlado, y los puntos críticos de una función: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo (1 pág.)", tipo: "PDF", url: "material/analisis-matematico-2/p1/parciales/parcial-practico-2023-a-tema-1-resuelto.pdf" },
+            { n: 3, nombre: "Parcial práctico 2023 A · Tema 2 resuelto", detalle: "Los mismos cuatro ejercicios del tema 1, con otras funciones y otro perímetro: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo (1 pág.)", tipo: "PDF", url: "material/analisis-matematico-2/p1/parciales/parcial-practico-2023-a-tema-2-resuelto.pdf" },
+            { n: 4, nombre: "Parcial práctico 2023 B · Tema 1 resuelto", detalle: "El dominio graficado, la pendiente de la tangente a una curva de intersección, una linealización y la derivada direccional máxima con el gradiente graficado: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo (1 pág.)", tipo: "PDF", url: "material/analisis-matematico-2/p1/parciales/parcial-practico-2023-b-tema-1-resuelto.pdf" },
+            { n: 5, nombre: "Parcial práctico 2023 B · Tema 2 resuelto", detalle: "El dominio graficado, la pendiente de la tangente, el error máximo del área con el diferencial y la derivada direccional mínima: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo (1 pág.)", tipo: "PDF", url: "material/analisis-matematico-2/p1/parciales/parcial-practico-2023-b-tema-2-resuelto.pdf" },
+            { n: 6, nombre: "Parcial práctico 2024 · Tema 2 resuelto", detalle: "El dominio graficado, las derivadas de una función implícita en un punto, la regla de la cadena y los extremos condicionados con Lagrange: la hoja pasada en limpio y resuelta a mano, y abajo el desarrollo (1 pág.)", tipo: "PDF", url: "material/analisis-matematico-2/p1/parciales/parcial-practico-2024-tema-2-resuelto.pdf" }
         ], videos: [] }
       },
       {

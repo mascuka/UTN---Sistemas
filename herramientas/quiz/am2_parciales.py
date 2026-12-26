@@ -7,7 +7,7 @@ puntaje y las fórmulas como en la hoja de la cátedra), con la resolución a ma
 y el resaltador en lo que pide la consigna), y abajo, después de la línea punteada, el desarrollo: los dominios
 graficados, las cuentas largas y las tablas. Las fotos de los exámenes no se publican (y en una venía la resolución de otro
 alumno con su nombre): acá va solo la transcripción. Cada resultado se comprueba con sympy al correr el script.
-Salida: material/analisis-matematico-2/p1/parciales/parciales-practicos-resueltos.pdf
+Salida: material/analisis-matematico-2/p1/parciales/parcial-practico-<año>-<tema>-resuelto.pdf (un PDF por examen)
         material/analisis-matematico-2/p2/parciales/parcial-practico-2023-resuelto.pdf
 Necesita Chromium (el de Playwright), pymupdf, numpy y sympy. Desde la raíz:  python3 herramientas/quiz/am2_parciales.py
 """
@@ -486,8 +486,10 @@ def main():
     comprobar()
     chromium = A.chromium()
     with tempfile.TemporaryDirectory() as tmp:
-        guardar([p2022(), p2023_a(1), p2023_a(2), p2023_b(1), p2023_b(2), p2024()], os.path.join(MAT, 'p1', 'parciales', 'parciales-practicos-resueltos.pdf'),
-                'AM2 · 1º parcial práctico · 2022, 2023 y 2024 (resueltos)', chromium, tmp)
+        # un PDF por examen (cada tema es un examen)
+        for pag, nombre, titulo in ((p2022(), '2022-tema-2', '2022 · Tema 2'), (p2023_a(1), '2023-a-tema-1', '2023 A · Tema 1'), (p2023_a(2), '2023-a-tema-2', '2023 A · Tema 2'),
+                                    (p2023_b(1), '2023-b-tema-1', '2023 B · Tema 1'), (p2023_b(2), '2023-b-tema-2', '2023 B · Tema 2'), (p2024(), '2024-tema-2', '2024 · Tema 2')):
+            guardar([pag], os.path.join(MAT, 'p1', 'parciales', f'parcial-practico-{nombre}-resuelto.pdf'), f'AM2 · 1º parcial práctico {titulo} (resuelto)', chromium, tmp)
         guardar([p2_2023()], os.path.join(MAT, 'p2', 'parciales', 'parcial-practico-2023-resuelto.pdf'), 'AM2 · 2º parcial práctico 2023 (resuelto)', chromium, tmp)
 
 
