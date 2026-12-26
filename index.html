@@ -1134,12 +1134,17 @@
   .pt-cab p{color:var(--muted);font-size:.92rem;line-height:1.5;max-width:760px}
   .pt-intro{color:var(--text2);font-size:.92rem;line-height:1.55;max-width:760px;margin:-8px 0 18px}
   .pt-h2{font:400 1.35rem var(--serif);margin:0 0 6px}
-  .pt-fuentes{display:inline-flex;gap:4px;padding:4px;background:var(--hover);border-radius:11px;margin:-6px 0 18px}
-  .pt-fuentes a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:8px;font-size:.86rem;color:var(--text2)}
-  .pt-fuentes a small{font-size:.76rem;color:var(--muted)}
-  .pt-fuentes a.on{background:var(--card);color:var(--text);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-  /* Cuando una sección tiene videos en dos listas (las clases de dos profes), las pestañas de la lista van en su propia fila */
-  .pt-fuentes.pt-listas{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap}
+  /* Pestañas de la página de videos: de qué sección (Teórico | Práctico) y, si la sección tiene dos listas (las clases de
+     dos profes), de qué lista; todo en una fila, con una barra entre los dos grupos (en el celular, una abajo de la otra) */
+  .pt-vfila{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin:-4px 0 20px}
+  .pt-fuentes{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--hover);border:1px solid var(--line);border-radius:12px}
+  .pt-fuentes a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9px;font-size:.92rem;font-weight:500;color:var(--text2);transition:background .15s,color .15s}
+  .pt-fuentes a:hover{color:var(--text);background:var(--sel)}
+  .pt-fuentes a small{min-width:22px;padding:1px 7px;border-radius:999px;background:var(--line);font-size:.74rem;font-weight:600;color:var(--muted);text-align:center}
+  .pt-fuentes a.on{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px var(--line2)}
+  .pt-fuentes a.on small{background:var(--accent-soft);color:var(--accent)}
+  .pt-sep{width:1.5px;height:28px;border-radius:1px;background:var(--line2)}
+  @media (max-width:640px){ .pt-sep{display:none} }
   .tm-lista{border-top:1px solid var(--line)}
   .tm-plano{display:grid;gap:12px}
   .tm-bloque{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -8605,9 +8610,10 @@ function viewSeccion(m, p, k, tab, li = 0){
   const s = seccion(p, k), base = `m${m.n}/${p.id}`;
   if(tab === "videos"){
     const fuentes = seccionesDe(p).filter(x => seccion(p, x).videos.length), ls = listasVideos(s.videos);
+    const secs = fuentes.length > 1 ? `<div class="pt-fuentes" role="tablist" aria-label="Sección">${fuentes.map(x => `<a class="${x === k ? "on" : ""}" role="tab" aria-selected="${x === k}" data-go="${base}/${x}/videos" href="#/${base}/${x}/videos">${esc(nombreSec(p, x))}<small>${seccion(p, x).videos.length}</small></a>`).join("")}</div>` : "";
+    const lists = ls.length > 1 ? `<div class="pt-fuentes pt-listas" role="tablist" aria-label="Lista">${ls.map((l, i) => { const go = `${base}/${k}/videos${i ? "/" + (i + 1) : ""}`; return `<a class="${i === li ? "on" : ""}" role="tab" aria-selected="${i === li}" data-go="${go}" href="#/${go}">${esc(l)}<small>${videosDeLista(s.videos, i).length}</small></a>`; }).join("")}</div>` : "";
     return `${cabParte(p)}
-      ${fuentes.length > 1 ? `<div class="pt-fuentes">${fuentes.map(x => `<a class="${x === k ? "on" : ""}" data-go="${base}/${x}/videos" href="#/${base}/${x}/videos">${esc(nombreSec(p, x))}<small>${seccion(p, x).videos.length}</small></a>`).join("")}</div>` : ""}
-      ${ls.length > 1 ? `<div class="pt-fuentes pt-listas">${ls.map((l, i) => { const go = `${base}/${k}/videos${i ? "/" + (i + 1) : ""}`; return `<a class="${i === li ? "on" : ""}" data-go="${go}" href="#/${go}">${esc(l)}<small>${videosDeLista(s.videos, i).length}</small></a>`; }).join("")}</div>` : ""}
+      ${secs || lists ? `<div class="pt-vfila">${secs}${secs && lists ? `<span class="pt-sep" aria-hidden="true"></span>` : ""}${lists}</div>` : ""}
       <div id="tabBody"></div>`;
   }
   // Arriba de la sección de parciales, las herramientas para practicar (salvo que la Práctica tenga su pestaña: practicaAparte)
