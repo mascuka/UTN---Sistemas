@@ -9,11 +9,12 @@ sympy al correr el script.
 
 Salida (un PDF por examen):
   material/algebra-y-geometria-analitica/p1/parciales/parcial-practico-2023-resuelto.pdf
+  material/algebra-y-geometria-analitica/p1/parciales/parcial-practico-2024-02-tema-1-resuelto.pdf  (02/24, del intensivo)
   material/algebra-y-geometria-analitica/p1/parciales/parcial-teorico-2023-resuelto.pdf
   material/algebra-y-geometria-analitica/p1/parciales/parcial-teorico-tema-1-resuelto.pdf
   material/algebra-y-geometria-analitica/p2/parciales/parcial-teorico-2023-resuelto.pdf
   material/algebra-y-geometria-analitica/p3/parciales/parcial-practico-2023-resuelto.pdf
-Desde la raíz: python3 herramientas/quiz/aga_parciales.py   (necesita Chromium, pymupdf, numpy y sympy)
+Desde la raíz: python3 herramientas/quiz/aga_parciales.py [parte del nombre, para armar solo ese]   (necesita Chromium, pymupdf, numpy y sympy)
 """
 import os, sys, tempfile
 import numpy as np
@@ -75,6 +76,19 @@ def comprobar():
     x, y = sp.symbols('x y')
     assert sp.expand(34 * (x + 2 * y - 17) + 7 * (3 * x - 5 * y + 4)) == sp.expand(11 * (5 * x + 3 * y - 50))
     assert sp.expand(4 * x ** 2 + 9 * y ** 2 - 16 * x + 18 * y - 11) == sp.expand(4 * (x - 2) ** 2 + 9 * (y + 1) ** 2 - 36)
+    # 1º parcial 02/24, tema 1
+    D, B2 = sp.Matrix([[2, 1], [1, 1]]), sp.Matrix([[1, 1], [-1, 0]])
+    C = D * B2 * D.inv()
+    assert D.det() == 1 and D * B2 == sp.Matrix([[1, 2], [0, 1]]) and C == sp.Matrix([[-1, 3], [-1, 2]]) and (D + C) * B2 == C * (D + B2)
+    A3, B3, M3 = sp.Matrix([[2, 2, 1], [0, 1, 1], [1, 0, 1]]), sp.Matrix([[1, 1, 0], [0, 1, 1], [2, 1, 0]]), sp.Matrix([[1, 2, 3], [2, 0, 1], [1, 0, 1]])
+    assert (A3.det(), B3.det(), (A3 + B3).det(), M3.det()) == (3, 1, 12, -2)
+    assert (2 * A3.T * M3 * B3 * (A3 + B3) * M3.inv()).det() == 288
+    H = sp.Matrix([[1, -4, 3, -1], [2, -2, 6, -1]])
+    assert H.rref()[0] == sp.Matrix([[1, 0, 3, sp.Rational(-1, 3)], [0, 1, 0, sp.Rational(1, 6)]])
+    assert all(H * sp.Matrix(v) == sp.zeros(2, 1) for v in ([-3, 0, 1, 0], [2, -1, 0, 6])) and len(H.nullspace()) == 2
+    V = sp.Matrix([[1, 1, 2], [1, 0, 1], [2, 1, 1]])
+    x_, y_, z_ = sp.symbols('x y z')
+    assert V.det() == 2 and V.inv() * sp.Matrix([x_, y_, z_]) == sp.Matrix([(-x_ + y_ + z_) / 2, (x_ - 3 * y_ + z_) / 2, (x_ + y_ - z_) / 2])
     print('cuentas comprobadas')
 
 
@@ -158,6 +172,54 @@ def p1_practico():
                              'v = (3; 2) − (0; 2) = (3; 0) · w = (4; 1) − (2; −3) = (2; 4)',
                              '½v = (3/2; 0) · a − w = (−3; 0) → 3(a − w) = (−9; 0) · ½v − 3(a − w) = (3/2 + 9; 0) = (21/2; 0)',
                              'su módulo: √((21/2)² + 0²) = 21/2 → (21/2)·u = (21/2)·(5; −2) = (105/2; −21) = (52,5; −21)')),
+    ])
+    return hoja + dev
+
+
+# ───────────────────────── 1º parcial práctico 02/24, tema 1 (intensivo) ─────────────────────────
+def p1_practico_2024():
+    D_, B_, Mc = mx([[2, 1], [1, 1]]), mx([[1, 1], ['−1', 0]]), mx([[2, 1], [1, 2]])
+    A3, B3, M3 = mx([[2, 2, 1], [0, 1, 1], [1, 0, 1]]), mx([[1, 1, 0], [0, 1, 1], [2, 1, 0]]), mx([[1, 2, 3], [2, 0, 1], [1, 0, 1]])
+    con = lambda n, t: f'<p class="cons"><b>{n})</b> {t}</p>'
+    hoja = ('<div class="hj tms"><div class="ttl" style="font-weight:400;font-size:12.5pt">1° Parcial de ALGEBRA Y GEOMETRIA ANALITICA 02/24</div>'
+            '<div style="display:grid;grid-template-columns:1.25fr 1fr;row-gap:2pt;margin-bottom:10pt"><span>Apellido y nombres:</span><span>Legajo:</span>'
+            '<span>Curso:</span><span>TEMA N°1</span></div>' +
+            con(1, 'En la siguiente ecuación matricial: (D+C). B = C(D+B). Hallar:') +
+            '<div class="it" style="margin-left:22pt">a) &nbsp; <mark>La matriz C</mark>, mediante la aplicación de propiedades con matrices.</div>' +
+            f'<div style="display:flex;gap:46pt;margin:6pt 0 4pt 12pt"><span>D = {D_}</span> <span>B = {B_}</span> <span>M = {Mc}</span></div>' +
+            mano('D·B + C·B = C·D + C·B → D·B = C·D → C = D·B·D⁻¹ = ' + mx([['−1', 3], ['−1', 2]]) + ATRAS) +
+            con(2, '<mark>Calcular det</mark> (2A<sup>T</sup>.M. B. (A+B).M<sup>-1</sup>) mediante la aplicación de propiedades del determinante.') +
+            f'<div style="display:flex;gap:40pt;margin:6pt 0 4pt 12pt"><span>A = {A3}</span> <span>B = {B3}</span> <span>M = {M3}</span></div>' +
+            mano('= 2³·|A|·|M|·|B|·|A + B|·1/|M| = 8 · 3 · 1 · 12 = <b>288</b>' + ATRAS) +
+            con(3, 'Determine <mark>la dimensión del espacio de soluciones</mark> del siguiente sistema de ecuaciones lineales y <mark>halle una base</mark> para dicho espacio: Aplicar Gauss-Jordan.') +
+            '<div style="margin:2pt 0 4pt 18pt">x −4y + 3z − w = 0<br>2x − 2y +6z − w = 0</div>' +
+            mano('x = −3z + w/3 · y = −w/6 → base {(−3; 0; 1; 0), (2; −1; 0; 6)} · <b>dim = 2</b>' + ATRAS) +
+            con(4, 'Determine si los siguientes vectores v<sub>1</sub> = (1; 1; 2), v<sub>2</sub> = (1; 0; 1) y v<sub>3</sub> = (2; 1; 1) que pertenecen a R<sup>3</sup>, <mark>generan o no a R<sup>3</sup></mark>. Planteamiento completo.') +
+            mano('k₁v₁ + k₂v₂ + k₃v₃ = (x; y; z) · det = 2 ≠ 0 → solución única para todo (x; y; z): <b>sí generan R³</b>' + ATRAS) + '</div>')
+    dev = desarrollo('1º parcial práctico · 02/24 · tema 1', [
+        ('1a', '', dev_mano('(D + C)·B = C·(D + B) → D·B + C·B = C·D + C·B (distributiva, sin cambiar el orden de los factores)',
+                            'C·B está en los dos miembros y se cancela: D·B = C·D → multiplico por D⁻¹ a la derecha: C = D·B·D⁻¹',
+                            '|D| = 2 − 1 = 1 ≠ 0 → D⁻¹ = ' + mx([[1, '−1'], ['−1', 2]]) + ' &nbsp; D·B = ' + D_ + '·' + B_ + ' = ' + mx([[1, 2], [0, 1]]),
+                            'C = ' + mx([[1, 2], [0, 1]]) + '·' + mx([[1, '−1'], ['−1', 2]]) + ' = ' + mx([['−1', 3], ['−1', 2]]),
+                            'Verifico: (D + C)·B = ' + mx([[1, 4], [0, 3]]) + '·B = ' + mx([['−3', 1], ['−3', 0]]) + ' &nbsp; C·(D + B) = ' + mx([['−1', 3], ['−1', 2]]) + '·' + mx([[3, 2], [0, 1]]) + ' = ' + mx([['−3', 1], ['−3', 0]]) + ' ✓')),
+        ('2', '', dev_mano('Propiedades: |k·M| = kⁿ·|M| (n = 3) · |Aᵀ| = |A| · |M·N| = |M|·|N| · |M⁻¹| = 1/|M|',
+                           '|2Aᵀ·M·B·(A + B)·M⁻¹| = 2³·|A|·|M|·|B|·|A + B|·1/|M| = 8·|A|·|B|·|A + B| (|M| = −2 ≠ 0 se simplifica)',
+                           '|A| = 2·(1 − 0) − 2·(0 − 1) + 1·(0 − 1) = 2 + 2 − 1 = 3 (por la 1.ª fila)',
+                           '|B| = 1·(0 − 1) − 1·(0 − 2) + 0 = 1',
+                           'A + B = ' + mx([[3, 3, 1], [0, 2, 2], [3, 1, 1]]) + ' → |A + B| = 3·(2 − 2) − 3·(0 − 6) + 1·(0 − 6) = 12',
+                           'det = 8 · 3 · 1 · 12 = 288')),
+        ('3', '', dev_mano('Es homogéneo: la columna de ceros no cambia, trabajo con los coeficientes.') +
+         '<div class="mano">' + mx([[1, '−4', 3, '−1'], [2, '−2', 6, '−1']]) + ' F₂ − 2F₁ → ' + mx([[1, '−4', 3, '−1'], [0, 6, 0, 1]]) +
+         ' ⅙F₂ → ' + mx([[1, '−4', 3, '−1'], [0, 1, 0, '1/6']]) + ' F₁ + 4F₂ → ' + mx([[1, 0, 3, '−1/3'], [0, 1, 0, '1/6']]) + '</div>' +
+         dev_mano('r = 2 y n = 4 incógnitas → dim = n − r = 2 (libres: z y w)',
+                  'x = −3z + w/3 · y = −w/6 → (x; y; z; w) = z·(−3; 0; 1; 0) + w·(1/3; −1/6; 0; 1)',
+                  'Base: {(−3; 0; 1; 0), (2; −1; 0; 6)} (el segundo, por 6 para sacar las fracciones) · dim S = 2',
+                  'Verifico (2; −1; 0; 6): 2 + 4 + 0 − 6 = 0 ✓ · 4 + 2 + 0 − 6 = 0 ✓')),
+        ('4', '', dev_mano('Generan R³ si todo (x; y; z) es combinación lineal de ellos: k₁(1; 1; 2) + k₂(1; 0; 1) + k₃(2; 1; 1) = (x; y; z)') +
+         '<div class="mano" style="margin-left:14pt">{ k₁ + k₂ + 2k₃ = x<br>&nbsp;&nbsp;k₁ + k₃ = y<br>&nbsp;&nbsp;2k₁ + k₂ + k₃ = z</div>' +
+         dev_mano('|coeficientes| = ' + mx([[1, 1, 2], [1, 0, 1], [2, 1, 1]]) + ' = 1·(0 − 1) − 1·(1 − 2) + 2·(1 − 0) = 2 ≠ 0 → compatible determinado para cualquier (x; y; z)',
+                  'k₃ = (x + y − z)/2 · k₁ = (−x + y + z)/2 · k₂ = (x − 3y + z)/2',
+                  'Sí generan R³, y como son 3 vectores LI, forman una base de R³. Verifico con (1; 1; 2) = v₁: k₁ = 1, k₂ = 0, k₃ = 0 ✓')),
     ])
     return hoja + dev
 
@@ -356,13 +418,16 @@ def main():
     comprobar()
     chromium = A.chromium()
     with tempfile.TemporaryDirectory() as tmp:
-        for pag, rel, titulo in ((p1_practico(), 'p1/parciales/parcial-practico-2023-resuelto.pdf', 'AGA · 1º parcial práctico 2023 (resuelto)'),
-                                 (p1_teorico(), 'p1/parciales/parcial-teorico-2023-resuelto.pdf', 'AGA · 1º parcial teórico 2023 (resuelto)'),
-                                 (p1_teorico_t1(), 'p1/parciales/parcial-teorico-tema-1-resuelto.pdf', 'AGA · 1º parcial teórico, tema 1 (resuelto)'),
-                                 (p2_teorico(), 'p2/parciales/parcial-teorico-2023-resuelto.pdf', 'AGA · 2º parcial teórico 2023 (resuelto)'),
-                                 (p3_practico(), 'p3/parciales/parcial-practico-2023-resuelto.pdf', 'AGA · 3º parcial práctico 2023 (resuelto)')):
+        solo = sys.argv[1] if len(sys.argv) > 1 else ''
+        for f, rel, titulo in ((p1_practico, 'p1/parciales/parcial-practico-2023-resuelto.pdf', 'AGA · 1º parcial práctico 2023 (resuelto)'),
+                                 (p1_practico_2024, 'p1/parciales/parcial-practico-2024-02-tema-1-resuelto.pdf', 'AGA · 1º parcial práctico 02/24, tema 1 (resuelto)'),
+                                 (p1_teorico, 'p1/parciales/parcial-teorico-2023-resuelto.pdf', 'AGA · 1º parcial teórico 2023 (resuelto)'),
+                                 (p1_teorico_t1, 'p1/parciales/parcial-teorico-tema-1-resuelto.pdf', 'AGA · 1º parcial teórico, tema 1 (resuelto)'),
+                                 (p2_teorico, 'p2/parciales/parcial-teorico-2023-resuelto.pdf', 'AGA · 2º parcial teórico 2023 (resuelto)'),
+                                 (p3_practico, 'p3/parciales/parcial-practico-2023-resuelto.pdf', 'AGA · 3º parcial práctico 2023 (resuelto)')):
+            if solo not in rel: continue
             P2.CSS = CSS          # guardar() de AM2 usa su CSS: acá va el de AGA
-            P2.guardar([pag], os.path.join(MAT, rel), titulo, chromium, tmp)
+            P2.guardar([f()], os.path.join(MAT, rel), titulo, chromium, tmp)
 
 
 if __name__ == '__main__':
