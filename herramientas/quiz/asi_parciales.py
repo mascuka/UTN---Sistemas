@@ -130,6 +130,48 @@ table.pp td.n { background: #111; color: #fff; text-align: center; font-weight: 
 table.pp .mi, table.pp td.m { font-family: Mano; color: #1d4ed8; font-size: 13.5pt; line-height: 1.08; font-weight: 500; }
 table.pp td.ln { border-top: .5pt solid #777; border-bottom: .5pt solid #777; }
 .hj h3.pp { font-size: 15pt; margin: 0 0 8pt; }
+/* 2º parcial conceptual 2022 */
+.hj table.af.gr th { background: #d9d9d9; }
+.hj .par { display: flex; gap: 10pt; align-items: center; margin-left: 22pt; }
+.hj .par table.af { margin-left: 0; width: 100%; }
+.hj table.pt { border-collapse: collapse; font-family: Verdana, 'DejaVu Sans', sans-serif; font-size: 9pt; line-height: 1.2; }
+.hj table.pt td, .hj table.pt th { border: .9pt solid #000; padding: 2pt 5pt; font-weight: 400; vertical-align: middle; }
+.hj table.pt td:first-child { width: 205pt; white-space: nowrap; } .hj table.pt td.r { width: 150pt; text-align: center; } .hj table.pt .mi { font-size: 19pt; }
+.hj ul.ers { list-style: none; margin: 2pt 0 2pt 44pt; padding: 0; }
+.hj ul.ers li { margin: 3pt 0; } .hj ul.ers li::before { content: '•'; margin-right: 10pt; }
+.hj ul.ers .ln { display: inline-block; width: 210pt; border-bottom: 1.2pt dotted #000; } .hj ul.ers .mi { font-size: 14.5pt; }
+.hj ul.bul { margin: 2pt 0 2pt 60pt; padding: 0; } .hj ul.bul li { margin: 1pt 0; }
+/* 2º parcial práctico 2022 (nieve) */
+.hj .caso5 h3 { font-family: Arimo, Arial, 'Liberation Sans', sans-serif; font-style: italic; font-size: 13.5pt; margin: 4pt 0 6pt; }
+.hj .caso5 p { margin: 0; text-indent: 26pt; text-align: justify; font-size: 11.8pt; line-height: 1.34; }
+.hj table.nv { border-collapse: collapse; width: 100%; margin: 3pt 0 5pt; font-family: Arimo, Arial, 'Liberation Sans', sans-serif; font-size: 10.6pt; line-height: 1.15; }
+.hj table.nv th, .hj table.nv td { border: .8pt solid #000; padding: 1.5pt 4pt; text-align: left; vertical-align: top; }
+.hj table.nv th { font-weight: 700; }
+.rf { columns: 2; column-gap: 18pt; } .rf > div { break-inside: avoid; margin-bottom: 5pt; }
+.rf b { font-weight: 400; text-decoration: underline; }
+/* 2º parcial 2023 · 2K6 (ALLCELULAR) */
+.hj.ac { font-family: Verdana, 'DejaVu Sans', sans-serif; font-size: 9.4pt; line-height: 1.3; }
+.hj .cab6 { display: grid; grid-template-columns: 27% 46% 27%; align-items: center; border-bottom: .8pt solid #000; padding-bottom: 6pt; margin-bottom: 8pt; }
+.hj .cab6 .uni { text-align: center; font-size: 5.6pt; line-height: 1.25; } .hj .cab6 .uni img { width: 15pt; display: block; margin: 0 auto 2pt; }
+.hj .cab6 .t { text-align: center; font-family: Carlito, Calibri, sans-serif; font-size: 13.5pt; line-height: 1.25; } .hj .cab6 .t b { font-size: 14pt; }
+.hj .cab6 .d { font-size: 7.4pt; line-height: 1.45; }
+.hj .alu6 { display: grid; grid-template-columns: 1fr 120pt; border: .9pt solid #000; margin: 2pt 0 10pt; font-size: 9pt; }
+.hj .alu6 span { padding: 4pt 6pt; } .hj .alu6 span + span { border-left: .9pt solid #000; }
+.hj.ac p { margin: 0 0 7pt; text-align: justify; }
+.hj.ac h3.ce { font-family: 'Liberation Serif', 'Times New Roman', serif; font-size: 11pt; margin: 2pt 0 4pt; }
+.hj.ac ul.pd { margin: 0; padding-left: 10pt; list-style: none; } .hj.ac ul.pd li::before { content: '•'; margin-right: 5pt; }
+.hj.ac .fono { float: left; margin: 2pt 10pt 2pt 0; }
+.hj.ac h4 { font-size: 12pt; text-decoration: underline; margin: 14pt 0 8pt; }
+.hj.ac ol.c6 { margin: 0; padding-left: 26pt; } .hj.ac ol.c6 > li { margin: 0 0 8pt; text-align: justify; }
+.hj.ac ol.c6 ol { list-style: upper-alpha; padding-left: 16pt; margin: 2pt 0; } .hj.ac ol.c6 ol li { margin: 2pt 0; }
+.hj.ac .cx { display: inline-flex; align-items: center; gap: 4pt; font-size: 10pt; letter-spacing: .2pt; }
+.hj.ac .cx i { display: inline-block; width: 11pt; height: 11pt; border: .9pt solid #000; position: relative; font-style: normal; }
+.hj.ac .cx i .mi { position: absolute; left: 1pt; top: -6pt; font-size: 19pt; }
+.hj.ac .rel { display: grid; grid-template-columns: 46% 54%; border: .8pt solid #666; padding: 8pt; margin: 6pt 0; font-size: 10pt; }
+.hj.ac .rel table { border-collapse: collapse; width: 92%; align-self: center; } .hj.ac .rel td, .hj.ac .rel th { border: .8pt solid #000; padding: 2pt 3pt; font-size: 8.4pt; text-align: left; }
+.hj.ac .rel th { font-size: 10pt; text-align: center; } .hj.ac .rel .bx { border: .8pt solid #666; padding: 3pt 8pt; margin: 4pt 0; text-align: center; }
+.hj.ac .pie6 { display: flex; justify-content: space-between; border-top: .7pt solid #000; margin-top: 16pt; padding-top: 2pt; font-size: 8pt; }
+.hj.ac .pie6 small { display: block; font-size: 5pt; }
 /* desarrollo */
 .dev .fila .c .mano { margin: 2pt 0 3pt; font-size: 14pt; }
 .dev table.tm { border-collapse: collapse; margin: 4pt 0; font-family: Mano; color: #1d4ed8; font-size: 13.5pt; line-height: 1.05; }
@@ -668,8 +710,8 @@ def cab_conceptual(t3, curso, fecha, hoja, de, puntaje=False):
     return cab + '</div>'
 
 
-def pie_conceptual(hoja, de):
-    return f'<div class="pie3"><span>Ciclo lectivo 2019</span><span>Turno: Tarde</span><span>Hoja: {hoja} de {de}</span><small>F0025-W-201102</small></div>'
+def pie_conceptual(hoja, de, ciclo='2019', turno='Tarde'):
+    return f'<div class="pie3"><span>Ciclo lectivo {ciclo}</span><span>Turno: {turno}</span><span>Hoja: {hoja} de {de}</span><small>F0025-W-201102</small></div>'
 
 
 def tabla_af(filas, col='V-F'):
@@ -963,6 +1005,504 @@ def fo_paginas():
             ('largo', f'<div class="hj" style="margin-top:4pt">{fo_plantilla()}</div>')]
 
 
+# ═════════════════════════ 2º parcial conceptual 2022 · 2K10 · 19/10/2022 (3 hojas) ═════════════════════════
+def p2c_figura():
+    """el fragmento del diagrama de casos de uso de la consigna 2.3, como viene impreso"""
+    D = Dibujo(250, 236, mano=False)
+    D.casos_de_uso([('s', 196, 112, 'Sistema de Notificación Mail'), ('i', 196, 206, 'Interesado')],
+                   [('c3', 64, 30, '3. Registrar interesado', 52), ('c2', 64, 112, '2. Registrar solicitud de alquiler de stand', 56),
+                    ('cp', 64, 200, 'Registrar pago de alquiler de stand', 52)],
+                   [('c3', 'c2', 'ext'), ('c2', 's', 'asoc>'), ('i', 'c2', 'asoc>'), ('i', 'cp', 'asoc>')], ry=20, tam=7.6)
+    return D.svg(250)
+
+
+def p2c_relacion(actores, casos, rel, w, h):
+    D = Dibujo(w, h)
+    D.casos_de_uso(actores, casos, rel, ry=24, tam=14)
+    return f'<div class="fig" style="margin:2pt 0 6pt">{D.svg(w)}</div>'
+
+
+def p2c_hojas():
+    cab = lambda h, p=False: cab_conceptual('2° Parcial Conceptual', '2K10', '19/10/2022', h, 3, p)
+    pie = lambda h: pie_conceptual(h, 3, '2022', 'Noche')
+    gr = lambda filas, col='V-F': tabla_af(filas, col).replace('<table class="af">', '<table class="af gr">', 1)
+    h1 = (cab(1, True)
+          + '<h2 class="sec">1. &nbsp;Elicitación de Requerimientos <span>(19 pts.)</span></h2>'
+          + sub('1.1.', f'Indicar {mk("V ó F")} (Verdadero o Falso) en cada afirmación.', '10 pts')
+          + gr([('En el proceso de Elicitación debe elegirse una fuente específica de información a la cual recurrir.', 'F'),
+                ('Para una fuente de información puede existir más de una técnica de elicitación a aplicar', 'V'),
+                ('El resultado de la Elicitación es la lista de requerimientos.', 'V'),
+                ('Como resultado de la Elicitación se elabora -entre otras posibilidades- un modelo de casos de uso.', 'F'),
+                ('La Elicitación produce las entradas para el proceso de especificación.', 'V')])
+          + '<div class="sub" style="font-weight:400"><span class="nro">1.2.</span>Marcar con una <b>X</b> la/las respuesta/s según lo solicitado</div>'
+          + f'<div class="preg" style="margin-left:52pt">Indique cuáles de las siguientes constituyen “{mk("Técnicas de Elicitación")}” en la actividad de Elicitación de Requerimientos: <span style="font-weight:400;font-style:normal">(4 Pts.)</span></div>'
+          + gr([('Modelado de la solución actual.', ''), ('Observación del funcionamiento del sistema de software actual.', 'X'),
+                ('Entrevista a usuarios del nivel jerárquico.', 'X'), ('Adquirir el conocimiento sobre el trabajo de la competencia', '')], 'X')
+          + f'<div class="sub" style="font-weight:400;font-style:italic"><span class="nro" style="font-style:normal">1.3.</span>¿Cuál de las siguientes afirmaciones es/son <b><u>{mk("incorrecta/s")}</u></b>? <span style="font-style:normal">(5 Pts.)</span></div>'
+          + gr([('Las entrevistas es una técnica para aplicar de manera grupal', 'X'),
+                ('El cuestionario es una técnica que conviene aplicar cuando las personas sobre las que se aplicará están geográficamente dispersas.', ''),
+                ('El estudio de documentación permite analizar los datos a través de estudio de reportes, documentos y otros formularios', ''),
+                ('La observación es una actividad de indagación y exploración de las actividades y documentos de la organización', 'X'),
+                ('La observación es una técnica que se puede aplicar a software funcionando.', '')], 'X')
+          + '<h2 class="sec">2. &nbsp;Especificación de Requerimientos <span>( 65 pts.)</span></h2>'
+          + sub('2.1.', f'Indicar {mk("V ó F")} (Verdadero o Falso) en cada afirmación.', ' 4 pts.')
+          + gr([('Los requerimientos se deben especificar en un único nivel de detalle.', 'F'),
+                ('El documento de especificación de requerimientos de software es la única entrada al proceso de validación de requerimientos', 'F'),
+                ('El documento de especificación de requerimientos de software contiene la definición detallada y completa de los requerimientos de distinto tipo.', 'V'),
+                ('El documento de especificación de requerimientos de software la descripción detallada del software a construir.', 'V')])
+          + '<div class="sub" style="font-weight:400"><span class="nro">2.2.</span>Marcar con una <b>X</b> la/las respuesta/s según lo solicitado</div>'
+          + f'<div class="preg" style="font-weight:400;font-style:normal">A la hora de {mk("caracterizar los actores")} podemos decir que (seleccione una o más de una): ( 6 pts.)</div>'
+          + gr([('Un actor secundario tiene un objetivo para satisfacer el cual necesita la ayuda del sistema', ''),
+                ('Encontrar los actores ayuda a definir los límites del sistema', 'X'), ('Actor es quién recibe la información del sistema.', 'X')], 'X')
+          + pie(1))
+    h2 = (cab(2)
+          + f'<div class="preg" style="font-style:normal;font-weight:400">Sobre <b>descripciones de casos de Uso</b>, identifique la/s afirmación/es <b>{mk("INCORRECTA/s")}</b>: ( 4 pts.)</div>'
+          + gr([('Describe las acciones que realiza el usuario en relación al sistema.', ''),
+                ('Una descripción de caso de uso describe los pasos que sigue el sistema para conseguir los objetivos de un actor.', ''),
+                ('Un escenario de éxito en descripción de caso de uso es el que concluye con el cumplimiento del objetivo del actor.', ''),
+                ('Los escenarios en los casos de uso pueden ser de fracaso por el curso normal o el alternativo.', 'X')], 'X')
+          + f'<div class="preg" style="font-style:normal;font-weight:400">{mk("Un actor puede ser")}: (seleccione una o más de una): ( 6 pts.)</div>'
+          + gr([('Otro sistema que se relaciona con el sistema en desarrollo.', 'X'),
+                ('Un elemento de hardware utilizado por el sistema para emitir un reporte o documento.', 'X'),
+                ('Un rol desempeñado por un único usuario', 'X')], 'X')
+          + f'<div class="preg" style="font-style:normal;font-weight:400">Cuál de los siguientes <b>{mk("NO")}</b> {mk("compone el modelo de Casos de Uso")}: ( 5 pts.)</div>'
+          + gr([('El diagrama de casos de uso del sistema.', ''), ('La definición de roles que interactuarán con el sistema.', ''),
+                ('Los casos de uso esenciales del sistema.', ''), ('Los prototipos de interfaz asociados a cada caso de uso.', ''),
+                ('La especificación de cada caso de uso de soporte', 'X')], 'X')
+          + f'<div class="preg" style="font-style:normal;font-weight:400">¿Cuál de las siguientes afirmaciones sobre los casos de uso {mk("NO es correcta")}? ( 4 pts.)</div>'
+          + gr([('Los casos de usos describen comportamientos del sistema bajo ciertas condiciones.', ''),
+                ('Los casos de uso representan formas en que los actores usan el sistema.', ''),
+                ('Los casos de uso representan partes fundamentales del proceso de desarrollo de software.', 'X'),
+                ('Los casos de uso cuentan historias sobre los requerimientos del sistema.', '')], 'X')
+          + '<div class="sub" style="font-weight:400"><span class="nro">2.3.</span>Considerando el siguiente fragmento de un diagrama de casos de uso para el sistema Gestión de alquiler de stands para una feria:</div>'
+          + f'<div class="par"><div>{p2c_figura()}</div><div style="flex:1"><div class="preg" style="margin-left:0">Indicar cuál/es de las siguientes afirmaciones es/son {mk("correcta/s")} <span style="font-weight:400;font-style:normal">( 5 pts.)</span></div>'
+          + gr([('El caso de uso Registrar interesado es un caso de uso de extensión.', 'X'),
+                ('El caso de uso Registrar solicitud de alquiler de stand es un caso de uso abstracto.', ''),
+                ('El actor Sistema de Notificación de mail es un actor principal', ''),
+                ('El caso de uso Registrar pago de alquiler de stand es un caso de uso concreto.', 'X'),
+                ('El actor Interesado es actor principal del caso de uso Registrar interesado.', 'X')], 'X') + '</div></div>'
+          + pie(2))
+    pat = [('a) CommonSubBehavior', 'Comportamiento Común Subordinado', 'a'), ('b) VerbPhraseName', 'Nombrar con una frase verbal', 'c'),
+           ('c) Technology Neutral', 'Tecnología neutral', 'b'), ('d) DetectableConditions', 'Condiciones detectables', 'b'),
+           ('e) ExhaustiveAlternatives', 'Alternativas exhaustivas', 'b'), ('f) ClearCastofCharacters', 'Reparto claro de roles', 'd')]
+    t24 = ('<table class="pt"><tr><td style="text-align:center">Nombre Patrón</td><td class="r" style="font-size:8.6pt;text-align:left">Indicar actividad/es del modelado de CU relacionadas con el patrón:</td></tr>'
+           + ''.join(f'<tr><td><b>{a}</b><br>&nbsp; ({b})</td><td class="r">{mi(c)}</td></tr>' for a, b, c in pat) + '</table>')
+    act = ('<div style="font-family:Verdana,\'DejaVu Sans\',sans-serif;font-size:9.6pt;line-height:1.6"><b>(*)</b> Actividades del Modelado de casos de uso:'
+           '<div style="margin:6pt 0 0 16pt">a) Estructurar el modelo de casos de uso<br>b) Describir casos de uso<br>c) Identificar casos de uso<br>d) Identificar actores</div></div>')
+    ers = ['Clientes del sistema', 'Administradores (gerentes)', 'Ingenieros de sistemas', 'Ingenieros de prueba del sistema', 'Ingenieros de mantenimiento']
+    h3 = (cab(3)
+          + sub('2.4.', f'Patrones de Casos de Uso: {mk("Complete las consignas del siguiente cuadro")}:', ' 6 pts.').replace('font-weight:700', 'font-weight:400')
+          + f'<div class="par" style="align-items:flex-start;margin:4pt 0 6pt 30pt;gap:16pt"><div>{t24}</div><div style="padding-top:40pt">{act}</div></div>'
+          + '<div class="sub" style="font-weight:400"><span class="nro">2.5.</span>Diagrama de máquina de estados:</div>'
+          + f'<div class="preg">Indicar cuál/es de las siguientes afirmaciones es/son {mk("correcta/s")} <span style="font-weight:400;font-style:normal">( 3 pts.)</span></div>'
+          + gr([('Cada evento de llamada debe asociarse con una responsabilidad en la clase a la que corresponde la máquina de estados.', 'X'),
+                ('Una transición siempre conduce a un nuevo estado distinto al estado origen de la misma.', ''),
+                ('En una transición siempre debe indicarse al menos una condición', '')], 'X')
+          + '<div class="sub" style="font-weight:400"><span class="nro">2.6.</span>Pregunta de desarrollo: &nbsp;( 10 pts.)</div>'
+          + f'<div style="margin-left:52pt">{mk("Defina cada tipo de relación entre casos de uso y grafique un ejemplo")} para cada una:</div>'
+          + '<ul class="bul"><li>Extensión</li><li>Inclusión</li><li>Generalización</li></ul>'
+          + manoi('Extensión: implícita, solo bajo una condición. Inclusión: explícita, siempre. Generalización: el hijo hereda del padre y lo especializa.' + ATRAS)
+          + f'<div class="sub" style="font-weight:400"><span class="nro">2.7.</span>{mk("Mencione los distintos usuarios del documento de requerimientos (ERS)")}. &nbsp;( 12 pts.)</div>'
+          + '<ul class="ers">' + ''.join(f'<li><span class="ln">{mi(u)}</span>' + (' &nbsp; ← <b>Explique para qué utilizan la ERS dos de ellos.</b> ' + mi('Clientes y probadores' + ATRAS) if i == 4 else '') + '</li>' for i, u in enumerate(ers)) + '</ul>'
+          + '<h2 class="sec">3. &nbsp;Validación de Requerimientos <span>( 16 pts.)</span></h2>'
+          + sub('3.1.', f'Indicar {mk("V ó F")} (Verdadero o Falso) en cada afirmación.', '6 pts')
+          + gr([('Los prototipos deben ser ejecutables para que sean de utilidad y los usuarios puedan experimentar.', 'F'),
+                ('Las comprobaciones de validez buscan determinar que no haya descripciones diferentes de la misma función del sistema.', 'F'),
+                ('Si un caso de prueba es difícil o imposible de diseñar debería reconsiderarse el requerimiento.', 'V'),
+                ('La Validación traduce la información recopilada en la actividad de Elicitación en un documento.', 'F'),
+                ('El proceso de validación certifica la consistencia del modelo de dominio especificado mediante casos de uso con las intenciones de clientes y usuarios.', 'F'),
+                ('Las comprobaciones de consistencia buscan determinar que no haya restricciones contradictorias.', 'V')])
+          + '<div class="sub" style="font-weight:400"><span class="nro">3.2.</span>Pregunta de desarrollo. (10 pts)</div>'
+          + f'<div style="margin-left:22pt">Dados los siguientes tipos de verificación: {mk("explique en qué consisten y dé un ejemplo concreto")} de cada uno.</div>'
+          + '<ul style="margin:2pt 0 0 40pt;padding:0;list-style:\'-    \'"><li>Comprobación de realismo.</li><li>Comprobación de verificabilidad.</li></ul>'
+          + manoi('Realismo: que se pueda construir con la tecnología, el presupuesto y los plazos. Verificabilidad: que se pueda probar.' + ATRAS)
+          + pie(3))
+    return [f'<div class="hj">{h}</div>' for h in (h1, h2, h3)]
+
+
+def p2c_paginas():
+    t = '2º parcial conceptual · 2K10 · 19/10/2022'
+    h = p2c_hojas()
+    ext = p2c_relacion([('v', 40, 62, 'Vendedor')], [('a', 165, 46, 'Registrar venta', 66), ('b', 392, 46, 'Registrar cliente', 68)],
+                       [('v', 'a', 'asoc>'), ('b', 'a', 'ext')], 470, 108)
+    inc = p2c_relacion([('v', 40, 96, 'Vendedor')], [('a', 175, 36, 'Registrar venta', 66), ('d', 175, 138, 'Registrar devolución', 74),
+                                                    ('b', 365, 88, 'Buscar cliente', 64)],
+                       [('v', 'a', 'asoc>'), ('v', 'd', 'asoc>'), ('a', 'b', 'inc'), ('d', 'b', 'inc')], 440, 182)
+    gen = p2c_relacion([('c', 40, 92, 'Cajero')], [('p', 175, 86, 'Registrar pago', 64), ('t', 360, 34, 'Registrar pago con tarjeta', 76),
+                                                  ('e', 360, 142, 'Registrar pago en efectivo', 76)],
+                       [('c', 'p', 'asoc>'), ('t', 'p', 'gen'), ('e', 'p', 'gen')], 440, 182)
+    return [
+        ('largo', h[0]), ('largo', h[1]), ('largo', h[2]),
+        ('largo', desarrollo(t, [
+            ('2.6', '10',
+             mano('Extensión («extend»): el caso de uso base incorpora de manera implícita el comportamiento del caso de uso de extensión, en un punto de extensión y solo si se cumple una condición. '
+                  'El base tiene sentido solo, sin la extensión. La flecha punteada va de la extensión al base. Ejemplo: si el cliente no está registrado, Registrar venta extiende a Registrar cliente.') + ext
+             + mano('Inclusión («include»): el caso de uso base incorpora de manera explícita el comportamiento del incluido, siempre que se ejecuta. '
+                    'Se usa para un comportamiento común a dos o más casos de uso, así no se repite en cada descripción. La flecha punteada va del base al incluido. '
+                    'Ejemplo: Registrar venta y Registrar devolución incluyen Buscar cliente.') + inc
+             + mano('Generalización: el caso de uso hijo hereda el comportamiento y el significado del padre, y puede agregar o especializar pasos. '
+                    'La línea continua con punta de triángulo vacío va del hijo al padre. Ejemplo: Registrar pago con tarjeta y Registrar pago en efectivo especializan a Registrar pago.') + gen),
+            ('2.7', '12', mano('• Clientes del sistema: definen los requerimientos, los leen y verifican que cumplen sus necesidades, y especifican los cambios.',
+                               '• Ingenieros de prueba del sistema: usan los requerimientos para desarrollar las pruebas de validación del sistema.')),
+            ('3.2', '10', mano('Comprobación de realismo: verificar que cada requerimiento se pueda implementar con la tecnología existente, dentro del presupuesto y del calendario del proyecto. '
+                               'Ejemplo: «el sistema reconocerá el rostro de cada expositor al entrar a la feria» no es realista para una feria chica con una sola PC; se reemplaza por el ingreso con el número de stand y el DNI.',
+                               'Comprobación de verificabilidad: escribir los requerimientos de manera que se pueda diseñar un conjunto de pruebas que demuestre que el sistema entregado los cumple. '
+                               'Ejemplo: «el sistema debe ser rápido» no se puede probar; verificable: «el sistema muestra los stands disponibles en menos de 2 segundos».')),
+        ])),
+    ]
+
+
+# ═════════════════════════ 2º parcial práctico 2022 · 2K10 · 28/06/2022 · alquiler de equipos para nieve ═════════════════════════
+NV_CASO = [
+    '<i>Se trata de</i> una organización que se dedica al alquiler de equipos para nieve y esquí ubicada en un centro turístico de la ciudad de Mendoza. Los equipos solo '
+    'existen para alquiler y la modalidad de este servicio puede ser individual o por contingente, variando la tarifa según se trate. Se requiere modelar un sistema de '
+    'información para el proceso “Alquiler de equipos a contingentes”:',
+    'Los contingentes se comunican con la organización a través del Responsable de contingente (RC) quien debe solicitar con una antelación de 72 Hs. como mínimo sus '
+    'necesidades indicando: componentes de los equipos que necesitaran (guantes, antiparras, botas, etc.) talles, cantidad por talle, fecha y horario estimativo en que se '
+    'retirara el material solicitado.',
+    'Las reservas deben realizarse por mail.  Para que las mismas sean efectivas el RC debe efectuar un depósito del 50% del costo total del alquilar a fin de garantizar la '
+    'disponibilidad. Si quien contrata (RC) es la primera vez que opera con la empresa deberá primero ingresar a la página de la empresa y registrarse como cliente a los '
+    'fines de lograr la correcta identificación como nuevo cliente y poder luego la empresa emitir la/s facturas por seña y cancelación correspondientes, según las '
+    'exigencias legales.',
+    'Una vez recibido la transferencia (el RC) debe remitir por wp o mail confirmación de recepción, junto a la factura en concepto de seña, la será entregada al momento de '
+    'retirar los equipos y pagar el saldo restante (momento en que se emitirá una nueva factura por la diferencia a saldar).',
+    'Si vencida la fecha, el interesado no se presenta a retirar el pack reservado se da por cancelada la operación y se coloca como disponible en stock la indumentaria '
+    '(productos) afectados a la operación sin devolución de importe alguno.',
+    'El alquiler puede realizarse por uno o varios días, teniendo en ambos casos precios diferentes. También varían los precios según sean talles: niños (2 a 12), '
+    'adolescentes (14 a 20) o adultos (21 en adelante). Es decir que al momento del alquiler debe considerarse por ejemplo el siguiente grupo de características:']
+NV_CASO2 = [
+    'Los cobros se reciben en todos los casos en efectivo',
+    'En todos los casos en que se verifique que las prendas alquiladas no están en condiciones al momento de su devolución el responsable deberá abonar el costo de la '
+    'misma por lo que se extiende una factura por dicho concepto quedando la prenda en poder del usuario.',
+    'Al finalizar el día, la cajera debe efectuar la rendición de recaudaciones al administrador con el detalle correspondiente en un informe impreso en papel y guardado '
+    'en un archivo .pdf']
+NV_TABLA = [('5', 'Pares de Botas', '2', 'Rojo', '34', '$ 1200 c/u', '$ 800 c/u'), ('', '', '3', 'Negras', '40', '$ 1350 c/u', '$ 1000 c/u'),
+            ('2', 'Enteritos', '2', 'Multicolor', '12', '$ 1000 c/u', '$ 800 c/u'), ('4', 'Antiparras', '2', 'Plateadas', 'Niños', '$ 500 c/u', '$ 350 c/u'),
+            ('', '', '2', 'Negras', 'Adultos', '$700 c/u', '$ 600 c/u')]
+
+
+def nv_hoja():
+    cab = (f'<div class="cab4"><div class="uni"><img src="{SP.escudo_uri()}" alt="">Universidad Tecnológica Nacional<br>Facultad Regional Córdoba<br>'
+           'Ing. en Sistemas de Información</div><div class="t"><div class="t1">SEGUNDO PARCIAL DE APLICACIÓN PRÁCTICA</div><div class="t2">ANÁLISIS DE SISTEMAS</div></div>'
+           '<div class="d">Curso: 2K10<br>Fecha: 28/06/22</div></div>'
+           '<div class="alu3"><span>Apellido y Nombres: …………………………………………………………………</span><span class="r">Legajo: ……………</span></div>')
+    tabla = ('<table class="nv"><tr><th>Cantidad Productos</th><th>Producto (Componentes)</th><th>Cantidad del Ítem</th><th>Color del Ítem</th><th>Talle del Ítem</th>'
+             '<th>Precio Por 1 Día</th><th>Precio Por Varios Días</th></tr>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in f) + '</tr>' for f in NV_TABLA) + '</table>')
+    caso = ('<div class="caso5"><h3>CASO DE ESTUDIO: Alquiler de equipos para nieve</h3>' + ''.join(f'<p>{t}</p>' for t in NV_CASO) + tabla
+            + ''.join(f'<p>{t}</p>' for t in NV_CASO2) + '</div>')
+    return (f'<div class="hj">{cab}{caso}<p style="margin:12pt 0 2pt"><b>Se pide:</b></p><ol class="sp4">'
+            f'<li>Realizar el {mk("listado de requerimientos funcionales (globales y detallados)")}. (Puntaje: 30 pts.)'
+            + mano('7 globales, cada uno con sus detallados.' + ATRAS) + '</li>'
+            f'<li>Realizar el {mk("modelo de objetos del dominio completo")}: Identificar clases con atributos, responsabilidades, sus relaciones y multiplicidad. '
+            f'Recuerde {mk("aplicar los patrones estructurales de dominio")}. (Puntaje: 70 pts).'
+            + mano('17 clases. Reserva → Alquiler (transacción subsiguiente) y Producto → Ejemplar (ítem específico).' + ATRAS) + '</li></ol></div>')
+
+
+NV_RF = [
+    ('Administrar datos de clientes (responsables de contingente)', ['Registrar cliente desde la página web', 'Modificar datos de cliente', 'Registrar baja de cliente', 'Consultar clientes']),
+    ('Administrar productos, ejemplares y precios', ['Registrar producto (componente del equipo)', 'Modificar producto', 'Registrar baja de producto',
+                                                     'Registrar ejemplar (talle y color)', 'Registrar baja de ejemplar',
+                                                     'Registrar precios por 1 día y por varios días según la categoría de talle', 'Consultar stock disponible por producto, talle y color']),
+    ('Gestionar reservas de alquiler a contingentes', ['Consultar disponibilidad de ejemplares para la fecha de retiro', 'Registrar reserva (controla las 72 hs de antelación)',
+                                                       'Modificar reserva', 'Registrar cobro de seña (50 % del total)', 'Generar factura de seña',
+                                                       'Registrar cancelación de reserva no retirada (libera el stock, sin devolución)', 'Consultar reservas y su estado']),
+    ('Gestionar retiro de equipos', ['Registrar retiro del pack reservado (asigna los ejemplares)', 'Registrar cobro del saldo', 'Generar factura por el saldo',
+                                     'Consultar alquileres en curso']),
+    ('Gestionar devolución de equipos', ['Registrar devolución de ejemplares y su estado', 'Registrar cobro de prenda en mal estado',
+                                         'Generar factura por prenda en mal estado', 'Consultar devoluciones pendientes']),
+    ('Gestionar rendición de recaudaciones', ['Consultar cobros del día', 'Generar rendición diaria al administrador (informe impreso y archivo .pdf)', 'Consultar rendiciones']),
+    ('Administrar datos auxiliares', ['Registrar, modificar, dar de baja y consultar tipos de documento', 'Registrar, modificar, dar de baja y consultar categorías de talle',
+                                      'Registrar, modificar, dar de baja y consultar conceptos de cobro', 'Registrar, modificar, dar de baja y consultar empleados']),
+]
+
+
+def nv_rf():
+    h = '<div class="mano">El sistema permitirá:</div><div class="mano rf">'
+    for i, (g, ds) in enumerate(NV_RF, 1):
+        h += f'<div><b>{i}. {g}</b>' + ''.join(f'<div style="padding-left:30pt;text-indent:-20pt">{i}.{j} {d}</div>' for j, d in enumerate(ds, 1)) + '</div>'
+    return h + '</div>'
+
+
+def nv_dominio():
+    D = Dibujo(1015, 1045)
+    D.clases([
+        ('td', 10, 8, 'TipoDocumento', ['nombre', 'descripcion'], ['crear()', 'mostrarTipoDocumento()'], 160),
+        ('pre', 560, 8, 'Precio', ['categoriaTalle: CategoriaTalle', 'precioPorUnDia', 'precioPorVariosDias', 'fechaVigencia'],
+         ['crear()', 'mostrarPrecio()', 'estaVigente()', 'conocerCategoriaTalle()'], 180),
+        ('cat', 800, 8, 'CategoriaTalle', ['nombre', 'talleDesde', 'talleHasta'], ['crear()', 'mostrarCategoria()', 'incluyeTalle()'], 160),
+        ('cli', 10, 150, 'Cliente', ['tipoDocumento: TipoDocumento', 'numeroDocumento', 'apellido', 'nombre', 'cuit', 'mail', 'telefono', 'domicilio: Domicilio',
+                                     'fechaAlta', 'reserva: Reserva'],
+         ['crear()', 'mostrarCliente()', 'conocerTipoDocumento()', 'conocerDomicilio()', 'conocerReserva()', 'mostrarReservasPendientes()'], 235),
+        ('res', 290, 170, 'Reserva', ['numero', 'fechaReserva', 'horaReserva', 'fechaRetiroPrevista', 'horaRetiroPrevista', 'cantidadDias', 'estado: Estado',
+                                      'detalle: DetalleReserva', 'seña: Cobro', 'alquiler: Alquiler', 'fechaCancelacion'],
+         ['crear()', 'mostrarReserva()', 'verificarAntelacion()', 'calcularImporteTotal()', 'calcularSeña()', 'estaVencida()', 'cancelar()', 'conocerEstado()',
+          'conocerDetalle()', 'conocerSeña()', 'conocerAlquiler()'], 215),
+        ('dr', 560, 170, 'DetalleReserva', ['producto: Producto', 'talle', 'color', 'cantidad', 'precioUnitario'],
+         ['crear()', 'mostrarDetalle()', 'calcularSubtotal()', 'conocerProducto()'], 190),
+        ('pro', 800, 170, 'Producto', ['codigo', 'nombre', 'descripcion', 'ejemplar: Ejemplar', 'precio: Precio'],
+         ['crear()', 'mostrarProducto()', 'calcularStockDisponible()', 'buscarPrecio()', 'conocerEjemplar()', 'conocerPrecio()'], 190),
+        ('est', 570, 380, 'Estado', ['nombre', 'ambito', 'descripcion'], ['crear()', 'mostrarEstado()', 'esAmbitoReserva()', 'esAmbitoEjemplar()', 'esDisponible()'], 150),
+        ('eje', 800, 400, 'Ejemplar', ['codigo', 'talle', 'color', 'categoriaTalle: CategoriaTalle', 'estado: Estado'],
+         ['crear()', 'mostrarEjemplar()', 'estaDisponible()', 'reservar()', 'liberar()', 'darDeBaja()', 'conocerCategoriaTalle()', 'conocerEstado()'], 190),
+        ('dom', 10, 430, 'Domicilio', ['calle', 'numero', 'piso', 'departamento', 'barrio', 'localidad'], ['crear()', 'mostrarDomicilio()'], 150),
+        ('alq', 290, 550, 'Alquiler', ['numero', 'fechaRetiro', 'horaRetiro', 'fechaDevolucionPrevista', 'fechaDevolucion', 'detalle: DetalleAlquiler', 'cobro: Cobro'],
+         ['crear()', 'mostrarAlquiler()', 'calcularSaldo()', 'registrarDevolucion()', 'calcularImporteMalEstado()', 'conocerDetalle()', 'conocerCobro()'], 215),
+        ('da', 560, 550, 'DetalleAlquiler', ['ejemplar: Ejemplar', 'enCondiciones', 'observacion'],
+         ['crear()', 'mostrarDetalle()', 'registrarEstadoDevolucion()', 'conocerEjemplar()'], 190),
+        ('cob', 10, 620, 'Cobro', ['numero', 'fecha', 'hora', 'importe', 'concepto: ConceptoCobro', 'factura: Factura'],
+         ['crear()', 'mostrarCobro()', 'esDeFecha()', 'conocerConcepto()', 'conocerFactura()'], 200),
+        ('fac', 10, 840, 'Factura', ['numero', 'tipo', 'fecha', 'importe', 'cae'], ['crear()', 'mostrarFactura()', 'imprimir()'], 150),
+        ('con', 185, 840, 'ConceptoCobro', ['nombre', 'descripcion'], ['crear()', 'mostrarConcepto()'], 150),
+        ('ren', 390, 840, 'RendicionRecaudacion', ['numero', 'fecha', 'hora', 'importeTotal', 'cajera: Empleado', 'cobro: Cobro'],
+         ['crear()', 'mostrarRendicion()', 'calcularImporteTotal()', 'imprimirInforme()', 'generarPdf()', 'conocerCajera()', 'conocerCobro()'], 210),
+        ('emp', 660, 840, 'Empleado', ['legajo', 'apellido', 'nombre', 'cargo'], ['crear()', 'mostrarEmpleado()'], 150),
+    ], [
+        ('cli', 'td', 'asoc', '0..*', '1', [(90, 120)], ''),
+        ('cli', 'dom', 'asoc', '1', '1', [(90, 410)], ''),
+        ('cli', 'res', 'asoc', '1', '0..*', [(268, 270)], '#3'),
+        ('res', 'dr', 'asoc', '1', '1..*', [(532, 250)], '#6'),
+        ('dr', 'pro', 'asoc', '0..*', '1', [(775, 250)], '#9'),
+        ('pro', 'pre', 'asoc', '1', '1..*', [(830, 130)], ''),
+        ('pre', 'cat', 'asoc', '0..*', '1', [(765, 50)], '#12'),
+        ('pro', 'eje', 'asoc', '1', '1..*', [(895, 372)], '#11'),
+        ('eje', 'cat', 'asoc', '0..*', '1', [(1004, 440), (1004, 60)], ''),
+        ('res', 'est', 'asoc', '0..*', '1', [(537, 430)], '#12'),
+        ('eje', 'est', 'asoc', '0..*', '1', [(760, 470)], ''),
+        ('res', 'alq', 'asoc', '1', '0..1', [(400, 517)], '#7'),
+        ('alq', 'da', 'asoc', '1', '1..*', [(532, 600)], '#6'),
+        ('da', 'eje', 'asoc', '0..*', '1', [(775, 585)], '#10'),
+        ('res', 'cob', 'asoc', '1', '0..1', [(250, 470), (250, 640)], 'seña #7'),
+        ('alq', 'cob', 'asoc', '1', '1..*', [(245, 700)], '#7'),
+        ('cob', 'fac', 'asoc', '1', '1', [(80, 818)], '#7'),
+        ('cob', 'con', 'asoc', '0..*', '1', [(195, 818)], ''),
+        ('ren', 'cob', 'asoc', '0..1', '1..*', [(420, 785)], ''),
+        ('ren', 'emp', 'asoc', '0..*', '1', [(630, 900)], ''),
+    ])
+    return D.svg()
+
+
+def nv_paginas():
+    t = '2º parcial práctico · 2K10 · 28/06/2022 · Alquiler de equipos para nieve'
+    pat = mano('#3 Participante – Transacción · #6 Transacción – Detalle · #7 Transacción – Transacción subsiguiente · #9 Ítem – Detalle · '
+               '#10 Ítem específico – Detalle · #11 Ítem – Ítem específico · #12 Asociación – Otra asociación')
+    return [('largo', nv_hoja()),
+            ('largo', desarrollo(t, [('1', '30', nv_rf())])),
+            ('largo:297', desarrollo(t, [('2', '70', f'<div class="fig">{nv_dominio()}</div>' + pat)]))]
+
+
+# ═════════════════════════ 2º parcial 2023 · 2K6 · 04/07/2023 · ALLCELULAR (otra comisión) ═════════════════════════
+def ac_cab(nombre=True):
+    c = (f'<div class="cab6"><div class="uni"><img src="{SP.escudo_uri()}" alt="">Universidad Tecnológica Nacional<br>Facultad Regional Córdoba<br>'
+         'Ing. en Sistemas de Información</div><div class="t"><b>2do. Parcial</b><br>ANÁLISIS DE SISTEMAS DE<br>INFORMACIÓN</div>'
+         '<div class="d"><u>Curso</u>: 2K6<br><u>Fecha</u>: 04/07/2023</div></div>')
+    return c + ('<div class="alu6"><span>Apellido y Nombre:</span><span>Legajo:</span></div>' if nombre else '')
+
+
+def ac_pie(h): return f'<div class="pie6"><span>Ciclo lectivo: 2023 &nbsp;Turno: Tarde<small>F0025-W-201102</small></span><span>Hoja: {h} de 3</span></div>'
+
+
+def ac_fono():
+    """la foto de la funda con el skin de hojas que trae la consigna, dibujada"""
+    hojas = ''.join(f'<path d="M{x},{y} q{9 * d},-14 0,-30 q{-9 * d},14 0,30 z" fill="#9aa39a" stroke="#5d665d" stroke-width=".8" transform="rotate({r} {x} {y})"/>'
+                    for x, y, r, d in [(22, 40, -30, 1), (58, 34, 25, -1), (30, 82, 15, 1), (70, 78, -40, 1), (20, 128, -10, -1), (60, 122, 30, 1),
+                                       (34, 170, -25, 1), (72, 166, 15, -1), (24, 206, 35, 1), (66, 208, -20, 1), (48, 60, 80, 1), (46, 148, -70, 1)])
+    return (f'<svg class="fono" width="96" height="176" viewBox="0 0 96 230"><rect x="3" y="3" width="90" height="224" rx="16" fill="#e6e8e3" stroke="#444" stroke-width="2"/>'
+            f'{hojas}<circle cx="40" cy="36" r="13" fill="#d8dcd4" stroke="#333" stroke-width="2"/><circle cx="40" cy="36" r="6" fill="#555"/>'
+            '<circle cx="40" cy="66" r="7" fill="#333"/></svg>')
+
+
+def ac_hojas():
+    x = '<i><span class="mi">✗</span></i>'
+    o = '<i></i>'
+    h1 = (ac_cab() + '<p>A continuación, se plantea el caso de estudio a considerar, las consignas y preguntas a desarrollar.</p>'
+          '<h3 class="ce">Caso de Estudio: Empresa ALLCELULAR - Skins Adhesivos Personalizados</h3>'
+          '<p>ALLCELULAR es una empresa que se dedica a la elaboración de <b>Skins Adhesivos Personalizados</b> para celular y necesita un sistema que permita a sus clientes '
+          'hacer pedidos OnLine. El funcionamiento solicitado debe considerar lo siguiente:</p>'
+          '<p>El cliente debe estar registrado como usuario de la plataforma para poder realizar un pedido. Para ello debe indicar nombre, apellido, email, celular y domicilio '
+          'a la hora de registrarse. Culminado el proceso de registración tanto el email como el celular deben ser verificados, motivo por el cual al finalizar la registración '
+          'se genera y se envía un email y un SMS, utilizando los servicios de <b>www.clicksend.com</b>, con un código de verificación de 6 dígitos alfanumérico, para que el '
+          'usuario al ingresar por primera vez a la plataforma ingrese dichos códigos para así poder realizar pedidos online.</p>'
+          f'<div>{ac_fono()}<p style="margin-bottom:2pt">Para realizar un pedido deberá indicar para cada skin solicitado lo siguiente:</p><ul class="pd">'
+          '<li>Foto que desea (imagen tipo &nbsp;.jpg o .png),</li><li>Marca y modelo del celular</li>'
+          '<li>Debe indicar domicilio de entrega: puede ingresar un nuevo domicilio, en caso de que el domicilio declarado durante la registración no sea el domicilio previsto para la entrega.</li>'
+          '<li>Por último se debe mostrar el detalle de los skins a imprimir con el costo asociado a cada detalle, el costo del envío y el total a abonar. El precio de cada '
+          'fotografía está determinado por el tamaño del &nbsp;celular según la marca y el modelo ingresados.</li></ul><p style="margin-top:7pt">Si el cliente está conforme, '
+          'confirma la operación realizando el pago respectivo. Luego, se genera la orden de trabajo informando al cliente el número de orden, el monto total y la fecha probable '
+          'de llegada a su domicilio. Los medios de pago aceptados pueden ser tarjetas de débito o crédito de cualquier banco, para ello se solicita: número de tarjeta, apellido '
+          'y nombre del titular, fecha de expiración y cvv, se emite el comprobante de pago respectivo. El Costo de envío está calculado en función de la cantidad de skins '
+          '(entre 1 y 10 $900, más de 10 gratis)</p></div>'
+          '<p>Diariamente el Responsable de Impresiones y Entregas (RIE) consulta los pedidos pendientes y genera los skins utilizando una impresora canon PRO1000. Al finalizar '
+          'cada pedido marca al mismo como realizado para que un cadete se encargue de preparar el sobre, para ello debe generar a través del sistema la etiqueta adhesiva de 15 cm. '
+          'por 5cm. de papel térmico que indica el remitente y el destinatario, y llevar las impresiones a la sucursal de correo argentino más cercana para ser enviado al domicilio del cliente.</p>'
+          '<p>Una vez que el cadete regresa a la empresa el mismo debe entregar el comprobante de guía de ese pedido, otorgado por el correo. El RIE debe escanear el número de '
+          'guía, utilizando la app Barcode Scanner, presente en el comprobante y registrarlo en el sistema.<br>Cuando correo argentino realiza la entrega, lo comunica, para que el '
+          'RIE registre en el sistema la fecha de entrega y una observación con el nombre de quien ha recibido el pedido en caso de tratarse de otra persona diferente al destinatario.</p>'
+          + ac_pie(1))
+    h2 = (ac_cab(False) + '<p style="margin-bottom:2pt">Periódicamente se generan los siguientes reportes:</p>'
+          '<p style="margin-bottom:0">-Cantidad de pedidos realizados, por localidad y por tipo de celular (marca y modelo) en el último trimestre</p>'
+          '<p>-Listado de clientes registrados que aún no han confirmado su email o número de celular</p>'
+          '<p>Durante la etapa de entrevistas los directivos de ALLCELULAR han manifestado que el sistema debe ser WEB, estar instalado en un entorno Cloud de AWS, utilizando '
+          'como repositorio de datos DynamoDB. En cuanto a lenguajes de programación no se ha realizado especificación alguna.</p>'
+          '<p style="margin:12pt 0 0"><b><u>Glosario:</u></b><br><b>CVV:</b> Es un código de seguridad de 3 o 4 números situado en el reverso de la tarjeta de crédito o débito.<br>'
+          '<b>Número de guía:</b> es un nro. generado por correo argentino para poder hacer seguimiento de la entrega de un paquete.<br><b>SKIN:</b> Un Skin es un vinilo adhesivo, '
+          'el cual tiene un diseño específico elegido por una persona. En este caso en particular la empresa realiza esto para fundas de celulares personalizadas.</p>'
+          '<h4>Resuelva las siguientes consignas:</h4><ol class="c6">'
+          f'<li>{mk("Definir objetivo del sistema de información")} a desarrollar. (5 pts.)' + mano('Gestionar los pedidos online de skins, del registro del cliente a la entrega.' + ATRAS) + '</li>'
+          f'<li>Definir los {mk("requerimientos funcionales (globales y detallados)")} que el sistema de información debe cubrir, considerando la situación planteada. (30 pts.)'
+          + mano('7 globales con sus detallados.' + ATRAS) + '</li>'
+          f'<li>Identificar y definir los {mk("requerimientos no funcionales")}. (10 pts.)' + mano('Web en AWS con DynamoDB, clicksend, fotos .jpg o .png…' + ATRAS) + '</li>'
+          '<li>Es necesario realizar un relevamiento y búsqueda de información con el Responsable de Impresiones y entregas (RIE) para indagar y profundizar respecto de lo que '
+          'necesita que contemple el sistema a desarrollar &nbsp;según las tareas que desempeña, los datos a consultar y a registrar y los procesos necesarios. &nbsp;&nbsp;(12 pts.)<ol>'
+          f'<li>¿En función de ello {mk("seleccione que técnica de elicitación")} considera apropiada?<div style="margin:8pt 0 8pt 60pt;display:flex;gap:70pt">'
+          f'<span class="cx">{x} ENTREVISTA</span><span class="cx">{o} CUESTIONARIO/ENCUESTA</span></div></li>'
+          f'<li>{mk("Explique el porqué de su elección")} y justifique su respuesta de manera completa.' + mano('Es una sola persona y hay que profundizar en su trabajo.' + ATRAS) + '</li>'
+          f'<li>Elabore: {mk("2 preguntas abiertas y 1 pregunta cerrada")}, que le realizaría al RIE en función de la información a recopilar.' + mano('Sobre su trabajo diario y los datos de cada pedido.' + ATRAS) + '</li></ol></li>'
+          '<li>El directivo de la empresa ALLCELULAR ha planteado que desea conocer la opinión de los clientes de la empresa respecto del servicio que ofrece y que puedan indicar '
+          'sus quejas y sugerencias en algún espacio. Ud. es el responsable de indagar y buscar dicha informacion. (10 pts.)<ol>'
+          f'<li>¿{mk("Que Técnica de elicitación utilizaría?")} Indique el nombre.' + mano('Cuestionario (encuesta online).') + '</li>'
+          f'<li>{mk("Justifique el porqué de su elección")}, explicando los fundamentos necesarios.' + mano('Son muchos clientes y están dispersos.' + ATRAS) + '</li></ol></li></ol>'
+          + ac_pie(2))
+    h3 = (ac_cab() + '<ol class="c6" start="6">'
+          '<li>En el caso de tener que desarrollar un sistema informático, &nbsp;en referencia a un producto de software, indagando su mercado posible, su audiencia, buscando '
+          'garantizar que se tenga una comprensión completa del alcance y las limitaciones de un sistema informático &nbsp;a desarrollar, ayudando a comprender a los usuarios '
+          'finales, sus necesidades y requisitos: &nbsp;&nbsp;&nbsp;(10 pts.)<ol>'
+          f'<li>¿{mk("Qué técnicas")} de las que se enuncian a continuación utilizaría? Márquelas con una cruz.'
+          '<div style="display:grid;grid-template-columns:repeat(3,auto);gap:9pt 18pt;margin:8pt 0 8pt 10pt">'
+          f'<span class="cx">{o} TORBELLINO DE IDEAS</span><span class="cx">{x} MAPA DE EMPATIA</span><span class="cx">{o} ENTREVISTA</span>'
+          f'<span class="cx">{x} MODELADO PERSONA</span><span class="cx">{o} OBSERVACIÓN</span><span class="cx">{x} MAPA DE IMPACTO</span></div></li>'
+          f'<li>{mk("Considere UNA de las técnicas seleccionadas y comente para que le serviría")} en función de lo planteado. Justifique.'
+          + mano('Mapa de empatía: para ponerse en el lugar del usuario.' + ATRAS) + '</li></ol></li>'
+          '<li>Relaciones entre conceptos (23 pts.)<div style="margin-left:-12pt">A- &nbsp;Relacione los conceptos de la TABLA enumerados del 1 al 5 con el o los conceptos '
+          'presentados con letras (A a la E). Indique para cada relación, el nro. y la/s letras relacionadas.<br>&nbsp;&nbsp;&nbsp;&nbsp;Puede existir entre ellos una, más de una '
+          f'o ninguna relación.<br>B- &nbsp;{mk("Explique el porqué están relacionados")}, en cada caso.</div></li></ol>'
+          '<div class="rel"><table><tr><th>CONCEPTOS TABLA</th></tr>'
+          + ''.join(f'<tr><td><b>{c}</b></td></tr>' for c in ['1. PRODUCT BACKLOG', '2. FUENTES DE INFORMACIÓN', '3. HISTORIA DE USUARIO', '4. VISIÓN DE PRODUCTO',
+                                                            '5. INGENIERÍA DE REQUERIMIENTOS']) + '</table><div>'
+          + ''.join(f'<div class="bx" style="margin-left:{m}pt">{c}</div>' for c, m in [('A. COMO, QUIERO, PARA', 0), ('B. LISTADO VIVO, DINÁMICO – REPRIORIZADO POR SPRINT', 40),
+                                                                                          ('C. ELICITACIÓN, ESPECIFICACIÓN, VALIDACIÓN', 0), ('D. CRITERIOS DE ACEPTACIÓN', 40),
+                                                                                          ('E. PERSONAS, INFORMACIÓN DOCUMENTADA, OTROS SISTEMAS', 6)]) + '</div></div>'
+          + mano('1 → B &nbsp;&nbsp; 2 → E &nbsp;&nbsp; 3 → A y D &nbsp;&nbsp; 4 → ninguna &nbsp;&nbsp; 5 → C' + ATRAS)
+          + ac_pie(3))
+    return [f'<div class="hj ac">{h}</div>' for h in (h1, h2, h3)]
+
+
+AC_RF = [
+    ('Administrar clientes', ['Registrar cliente como usuario de la plataforma', 'Enviar los códigos de verificación por email y SMS', 'Registrar verificación de email y celular',
+                              'Modificar datos de cliente', 'Registrar domicilio de entrega', 'Consultar clientes']),
+    ('Administrar marcas, modelos y precios', ['Registrar marca y modelo de celular con su tamaño', 'Registrar precio del skin por tamaño de celular',
+                                               'Modificar y dar de baja marcas, modelos y precios', 'Consultar marcas, modelos y precios']),
+    ('Gestionar pedidos online', ['Registrar pedido (foto, marca y modelo de cada skin)', 'Calcular costo de cada skin, del envío y total',
+                                  'Registrar pago con tarjeta de débito o crédito', 'Emitir comprobante de pago',
+                                  'Generar orden de trabajo (número, monto total y fecha probable de llegada)', 'Consultar pedidos y su estado']),
+    ('Gestionar impresión y envío de pedidos', ['Consultar pedidos pendientes', 'Registrar pedido como realizado', 'Generar etiqueta adhesiva del sobre',
+                                                'Registrar número de guía del correo']),
+    ('Gestionar entregas', ['Registrar entrega (fecha y quién recibió)', 'Consultar pedidos enviados sin entregar']),
+    ('Brindar información de pedidos y clientes', ['Emitir cantidad de pedidos del último trimestre por localidad y por marca y modelo',
+                                                   'Emitir listado de clientes que no confirmaron su email o celular']),
+    ('Administrar usuarios y permisos', ['Registrar usuario y sus permisos', 'Modificar y dar de baja usuarios', 'Iniciar sesión']),
+]
+
+
+def ac_rf():
+    h = '<div class="mano">El sistema permitirá:</div><div class="mano rf">'
+    for i, (g, ds) in enumerate(AC_RF, 1):
+        h += f'<div><b>{i}. {g}</b>' + ''.join(f'<div style="padding-left:30pt;text-indent:-20pt">{i}.{j} {d}</div>' for j, d in enumerate(ds, 1)) + '</div>'
+    return h + '</div>'
+
+
+def ac_paginas():
+    t = '2º parcial · 2K6 · 04/07/2023 · ALLCELULAR'
+    return ac_hojas_largas(t)
+
+
+def ac_hojas_largas(t):
+    h = ac_hojas()
+    d1 = desarrollo(t, [
+        ('1', '5', mano('Gestionar los pedidos online de skins adhesivos personalizados: la registración y verificación de los clientes, la toma del pedido con su pago y '
+                        'su orden de trabajo, la impresión, el envío por correo y el registro de la entrega, y brindar información de los pedidos realizados y de los clientes sin verificar.')),
+        ('2', '30', ac_rf()),
+        ('3', '10', mano('• El sistema debe ser web.', '• Debe estar instalado en un entorno cloud de AWS.', '• El repositorio de datos debe ser DynamoDB.',
+                         '• El email y el SMS de verificación se envían con los servicios de www.clicksend.com.', '• El código de verificación es alfanumérico de 6 dígitos.',
+                         '• Las fotos se aceptan solo en formato .jpg o .png.', '• Los skins se imprimen con la impresora Canon PRO1000.',
+                         '• La etiqueta del sobre se imprime en papel térmico adhesivo de 15 cm × 5 cm.', '• El número de guía se lee con la app Barcode Scanner.')),
+    ])
+    d2 = desarrollo(t, [
+        ('4 B', '12', mano('Entrevista, porque la información la tiene una sola persona, el RIE, y hay que profundizar en sus tareas, los datos que consulta y registra y los procesos '
+                           'que sigue. En la entrevista se puede repreguntar, aclarar dudas en el momento y pedirle que muestre los comprobantes y etiquetas que usa. El cuestionario '
+                           'sirve para muchas personas dispersas y no deja profundizar.')),
+        ('4 C', '', mano('Abierta: ¿Cómo es su trabajo, paso a paso, desde que consulta los pedidos pendientes hasta que registra el número de guía?',
+                         'Abierta: ¿Qué datos necesita ver de cada pedido para imprimir los skins y armar la etiqueta del sobre?',
+                         'Cerrada: ¿Imprime los pedidos el mismo día en que se confirma el pago? (Sí / No)')),
+        ('5 B', '10', mano('Cuestionario (encuesta online), porque los clientes son muchos y están dispersos en distintas localidades: se les llega por mail o desde la plataforma, '
+                           'cada uno responde cuando puede y sin costo, y las respuestas se pueden tabular. Con preguntas cerradas se mide la opinión sobre el servicio (calidad, '
+                           'precio, tiempo de entrega) y con preguntas abiertas se recogen las quejas y las sugerencias.')),
+        ('6 B', '10', mano('Mapa de empatía: sirve para ponerse en el lugar del cliente ideal y entender qué piensa y siente, qué oye, qué ve, qué dice y hace, sus esfuerzos '
+                           '(miedos, frustraciones) y los resultados que espera. Así se comprenden las necesidades reales de los usuarios finales antes de definir el alcance, '
+                           'y se complementa con el modelado de persona.')),
+        ('7 B', '23', mano('1 → B: el product backlog es la lista viva y dinámica de lo que hay que hacer, que el product owner vuelve a priorizar en cada sprint.',
+                           '2 → E: las fuentes de información de la elicitación son las personas, la información documentada y otros sistemas.',
+                           '3 → A y D: la historia de usuario se escribe «Como [rol], quiero [funcionalidad], para [beneficio]» y lleva sus criterios de aceptación, que dicen cuándo está terminada.',
+                           '4 → ninguna: la visión de producto es la definición, a alto nivel, del objetivo a largo plazo del producto; ninguna de las letras la describe.',
+                           '5 → C: las actividades de la ingeniería de requerimientos son la elicitación, la especificación y la validación.')),
+    ])
+    return [('largo', h[0]), ('largo', h[1]), ('largo', h[2]), ('largo', d1), ('largo', d2)]
+
+
+# ═════════════════════════ 3º parcial 2023, 2ª instancia (teórico) · 01/11/2023 · relación entre modelos ═════════════════════════
+def rm_hoja():
+    cab = (f'<div class="cab3"><div class="uni"><img src="{SP.escudo_uri()}" alt="">Universidad Tecnológica Nacional<br>Facultad Regional Córdoba<br>'
+           'Ing. en Sistemas de Información</div><div class="t"><div class="t1">EVALUACIÓN PARCIAL</div><div class="t3" style="font-size:10.5pt">Análisis de Sistemas de información</div>'
+           '<div class="t3" style="font-size:10.5pt">2º Instancia -3° Parcial</div></div><div class="d" style="font-size:10.5pt;line-height:1.45">Curso: 2K1<br>Fecha: 01/11/2023</div></div>'
+           '<div style="text-align:right;font-size:10.5pt;margin:6pt 0"><b>Total Puntaje:</b> ………………</div>'
+           '<div class="alu3" style="font-size:10.5pt"><span><b>APELLIDO Y NOMBRE:</b> …………………………………………………………</span><span class="r"><b>NRO. LEGAJO:</b> ……………</span></div>')
+    return (f'<div class="hj" style="font-size:10.6pt">{cab}<p style="margin:4pt 0 8pt"><b><i><u>Responda las consignas indicadas a continuación:</u></i></b></p>'
+            '<ol style="padding-left:16pt;margin:0"><li style="margin-bottom:10pt">Relación entre modelos, herramientas y conceptos del modelado de sistemas de información (16 pts.)'
+            '<p style="margin:6pt 0 4pt -16pt">Considere el siguiente listado de modelos y herramientas para el planteo de la propuesta de desarrollo de un sistema de información:</p>'
+            '<ul style="margin:4pt 0 6pt 18pt;padding-left:14pt;list-style:disc"><li>A. Listado de Requerimientos</li><li>B. Diagrama de casos de Uso</li><li>C. Descripciones de Casos de Uso y Prototipos de interfaz</li>'
+            '<li>D. Diagrama de clases (MODP)</li><li>E. Diagrama de Estados</li></ul>'
+            f'<p style="margin:6pt 0 0 -16pt">Desarrolle y explique las {mk("relaciones, correspondencias y control de consistencias")} que existe entre los distintos modelos y herramientas. Describa en forma completa.</p>'
+            + mano('Cada modelo sale del anterior y se controla contra él: A → B → C → D → E, y E vuelve a B y C.' + ATRAS) + '</li>'
+            '<li>Especificación requerimientos (4 pts.)<p style="margin:6pt 0 0 -16pt">Si ud. forma parte de un equipo de desarrollo de sistemas. '
+            f'¿{mk("Realizaría la actividad de especificación de requerimientos")} de la propuesta del sistema o directamente desarrollaría el sistema sin especificar ni modelar la propuesta. '
+            'SI –NO - Porque. Justifique.</p>' + mano('SÍ: para acordar qué se construye y poder validarlo y probarlo.' + ATRAS) + '</li></ol>'
+            '<div style="height:40pt"></div>' + pie_conceptual(1, 1, '2023', 'Mañana') + '</div>')
+
+
+def rm_mapa():
+    D = Dibujo(590, 296)
+    for x, y, t in [(10, 20, 'A. Listado de requerimientos'), (340, 20, 'B. Diagrama de casos de uso'), (340, 140, 'C. Descripciones y prototipos'),
+                    (10, 140, 'D. Diagrama de clases (MODP)'), (10, 250, 'E. Diagrama de estados')]:
+        D.caja(x, y, 220, 34); D.texto(x + 110, y + 17, t, tam=14)
+    D.flecha([(230, 37), (340, 37)]); D.texto(285, 24, 'cada RF → CU', tam=13)
+    D.flecha([(450, 54), (450, 140)]); D.texto(442, 88, 'cada CU → su descripción', tam=13, ancla='end'); D.texto(442, 105, 'y su pantalla', tam=13, ancla='end')
+    D.flecha([(340, 157), (230, 157)]); D.texto(285, 144, 'datos → clases', tam=13)
+    D.flecha([(120, 174), (120, 250)]); D.texto(128, 212, 'clase con estados → su diagrama', tam=13, ancla='start')
+    D.flecha([(230, 267), (450, 267), (450, 174)]); D.texto(458, 212, 'cada evento →', tam=13, ancla='start'); D.texto(458, 229, 'el CU que lo provoca', tam=13, ancla='start')
+    return D.svg()
+
+
+def rm_paginas():
+    t = '3º parcial 2023 · 2ª instancia · 01/11/2023'
+    return [('largo', rm_hoja()), ('largo', desarrollo(t, [
+        ('1', '16', f'<div class="fig">{rm_mapa()}</div>' + mano(
+            '<u>A con B</u>: cada requerimiento funcional detallado se corresponde con uno o más casos de uso, y los requerimientos globales agrupan casos de uso. '
+            'Control: no queda ningún requerimiento sin caso de uso ni ningún caso de uso que no salga de un requerimiento.',
+            '<u>B con C</u>: cada caso de uso del diagrama tiene su descripción, con el mismo nombre, los mismos actores y los «include» y «extend» del diagrama como puntos '
+            'de inclusión o de extensión en los pasos; cada caso de uso tiene su prototipo de interfaz, con los datos que la descripción muestra y pide. '
+            'Control: no hay caso de uso sin descripción ni prototipo, y ningún prototipo muestra un dato que no esté en la descripción.',
+            '<u>C con D</u>: los datos que aparecen en las descripciones y en los prototipos son clases y atributos del modelo de objetos del dominio, y lo que el sistema hace '
+            'en cada paso son responsabilidades (métodos) de esas clases. Control: todo dato que se muestra o se registra está en alguna clase, y cada clase tiene sentido en algún caso de uso.',
+            '<u>D con E</u>: se hace un diagrama de estados por cada clase que pasa por distintos estados (por ejemplo, Pedido). Los estados son los valores de su atributo estado, '
+            'y cada evento de una transición es una responsabilidad (método) de esa clase.',
+            '<u>E con B y C</u>: cada evento que cambia un estado lo provoca algún caso de uso, y la descripción de ese caso de uso registra el cambio de estado; además, '
+            'tiene que haber casos de uso que lleven al objeto por todos sus estados. Control: no hay estados a los que no se llegue ni eventos sin caso de uso y sin método.',
+            'En todos los modelos se usan los mismos nombres para lo mismo.')),
+        ('2', '4', mano('SÍ. Especificar la propuesta permite acordar con el cliente y los usuarios qué se va a construir antes de construirlo, y la especificación es la base '
+                        'del diseño, de las pruebas de validación, de la estimación de tiempos y costos y del mantenimiento. Un error en los requerimientos que se descubre '
+                        'cuando el sistema ya está desarrollado cuesta mucho más corregirlo; sin especificar ni modelar se termina construyendo algo que no es lo que el cliente necesita.')),
+    ]))]
+
+
 # ═════════════════════════ armado ═════════════════════════
 def largo(cuerpo, destino, chromium, ancho_mm=210):
     """una sola página del alto justo (como ssl_papel.a_pdf_largo, pero con el ancho que se pida)"""
@@ -1001,6 +1541,10 @@ EXAMENES = (
     ('p1', 'parcial-2024-estetic-center-resuelto', 'Análisis de Sistemas · 1º parcial 2024 (2K10): Estetic Center (resuelto)', ec_paginas),
     ('p1', 'parcial-conceptual-2022-resuelto', 'Análisis de Sistemas · 1º parcial conceptual 2022 (2K10) (resuelto)', c22_paginas),
     ('p1', 'parcial-practico-2022-fotocopiadoras-resuelto', 'Análisis de Sistemas · 1º parcial práctico 2022 (2K10): alquiler de fotocopiadoras (resuelto)', fo_paginas),
+    ('p2', 'parcial-conceptual-2022-resuelto', 'Análisis de Sistemas · 2º parcial conceptual 2022 (2K10, resuelto)', p2c_paginas),
+    ('p2', 'parcial-practico-2022-equipos-para-nieve-resuelto', 'Análisis de Sistemas · 2º parcial práctico 2022 (2K10): alquiler de equipos para nieve (resuelto)', nv_paginas),
+    ('p2', 'parcial-2023-allcelular-resuelto', 'Análisis de Sistemas · 2º parcial 2023 (2K6): ALLCELULAR, skins para celular (resuelto)', ac_paginas),
+    ('p2', 'parcial-2023-teorico-relacion-entre-modelos-resuelto', 'Análisis de Sistemas · 3º parcial 2023, 2ª instancia (teórico): relación entre modelos (resuelto)', rm_paginas),
     ('p2', 'parcial-2024-venta-de-bicicletas-resuelto', 'Análisis de Sistemas · 2º parcial 2024 (2K7): venta de bicicletas (resuelto)', bi_paginas),
 )
 
@@ -1010,7 +1554,7 @@ def main():
     chromium = AN.chromium()
     with tempfile.TemporaryDirectory() as tmp:
         for parte, nombre, titulo, fn in EXAMENES:
-            if filtro and filtro not in nombre: continue
+            if filtro and filtro not in f'{parte}/{nombre}': continue
             guardar(fn(), os.path.join(MAT, parte, 'parciales', nombre + '.pdf'), titulo, chromium, tmp)
 
 
