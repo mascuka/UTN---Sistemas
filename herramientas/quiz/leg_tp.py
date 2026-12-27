@@ -6,7 +6,7 @@ carátula con los nombres, DNI y legajos del grupo ni el contacto del profesor. 
 con el Código Civil y Comercial: las reglas del prenombre (art. 63), los justos motivos para cambiar el nombre (art. 69), el
 trámite (art. 70) y el apellido en la adopción (arts. 623, 626 y 627).
 
-Salida: material/legislacion/tp/actividad-practica-2024-el-nombre-resuelta.pdf
+Salida: material/legislacion/p2/parciales/actividad-practica-2024-el-nombre-resuelta.pdf
 Desde la raíz: python3 herramientas/quiz/leg_tp.py   (necesita Chromium y pymupdf)
 """
 import os, sys, tempfile
@@ -17,7 +17,7 @@ import ssl_papel as SP   # noqa: E402
 import anotar as AN      # noqa: E402
 
 RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..'))
-DESTINO = os.path.join(RAIZ, 'material', 'legislacion', 'tp', 'actividad-practica-2024-el-nombre-resuelta.pdf')
+DESTINO = os.path.join(RAIZ, 'material', 'legislacion', 'p2', 'parciales', 'actividad-practica-2024-el-nombre-resuelta.pdf')
 
 CSS = """
 @page { size: A4; margin: 14mm 20mm 18mm; }
