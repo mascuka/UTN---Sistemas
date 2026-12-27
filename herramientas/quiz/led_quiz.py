@@ -3,13 +3,14 @@
 
 Arma, desde una sola lista de preguntas:
 - quiz/led-1er-parcial.json   Lógica proposicional, predicados, inducción y divisibilidad, conjuntos (unidades 1 a 4).
-- quiz/led-2do-parcial.json   Relaciones y funciones, estructuras algebraicas y Boole, grafos y árboles (unidades 5 a 7).
+- quiz/led-2do-parcial.json   Combinatoria, relaciones y funciones, estructuras algebraicas y Boole, grafos y árboles (unidad 4
+                              en lo de conteo y unidades 5 a 7).
 - quiz/led-final.json         Las dos cosas juntas.
 - material/logica-y-estructuras-discretas/p1/teorico/banco-de-preguntas.pdf y p2/teorico/banco-de-preguntas.pdf.
 
 De dónde sale: el recuperatorio del 1º parcial y los tres temas del 2º parcial del campus (2023), las capturas de otro
-1º parcial hecho en máquina, los cuestionarios U1 y U2 del campus y las preguntas de opción múltiple de los 1º parciales
-escritos (temas A y B, 13/05/2023). No se publican las capturas ni las revisiones: van transcriptas, sin los datos del
+1º parcial hecho en máquina, los cuestionarios U1, U2, U4 (combinatoria), U5, U6 y U7 (grafos y árboles) del campus y las
+preguntas de opción múltiple de los 1º parciales escritos (temas A y B, 13/05/2023). No se publican las capturas ni las revisiones: van transcriptas, sin los datos del
 intento. Las figuras de la cátedra (grafos, árboles, el circuito) están en quiz/img/led/; los diagramas de Venn se
 dibujan acá. Cada respuesta se revisó con la teoría de los apuntes de la cátedra, y las de tablas y cuentas se
 comprueban al correr el script. Las tablas para completar del campus quedan como preguntas de una o varias respuestas.
@@ -194,6 +195,62 @@ def comprobar():
     assert all(sum(3 * i + 2 for i in range(1, n + 1)) * 2 == n * (3 * n + 7) for n in range(1, 50))
     assert all(sum(4 * i + 1 for i in range(1, n + 1)) == n * (2 * n + 3) for n in range(1, 50))
     assert all(sum(i * i for i in range(1, n + 1)) * 6 == n * (n + 1) * (2 * n + 1) for n in range(1, 50))
+    # Cuestionarios U4 a U7
+    from math import comb, perm
+    assert comb(40, 25) == 40225345056 and 3 * perm(6, 4) == 1080 and perm(26, 3) * 10 ** 2 == 1560000
+
+    def props(R, A):
+        refl = all((x, x) in R for x in A)
+        sim = all((y, x) in R for x, y in R)
+        anti = all(x == y or (y, x) not in R for x, y in R)
+        trans = all((x, w) in R for x, y in R for z, w in R if y == z)
+        return refl, sim, anti, trans
+    A4 = range(1, 5)
+    assert props({(2, 2), (3, 3), (1, 1)}, A4) == (False, True, True, True)
+    assert props({(1, 2), (2, 2), (3, 1), (1, 1), (3, 4), (3, 2), (4, 4), (3, 3)}, A4) == (True, False, True, True)
+    assert props({(x, y) for x in (1, 3, 5, 7, 9) for y in (1, 3, 5, 7, 9) if x >= y}, (1, 3, 5, 7, 9)) == (True, False, True, True)
+    f, g = {1: 1, 2: 3, 3: 4, 4: 2}, {1: 4, 2: 1, 3: 2, 4: 2}
+    assert {x: f[g[x]] for x in A4} == {1: 2, 2: 1, 3: 3, 4: 3} and {x: g[f[x]] for x in A4} == {1: 4, 2: 2, 3: 2, 4: 1}
+    col = lambda h: ''.join(str(int(bool(h(a, b, c)))) for a, b, c in itertools.product((0, 1), repeat=3))
+    assert col(lambda a, b, c: (not a and not b and not c) or (a and not b and c) or (a and b and not c) or (a and b and c)) == '10000111'
+    assert col(lambda a, b, c: (not (a and b or b and c)) and a and not c) == '00001000'
+    fT, gT = '01000011', '11000011'
+    mint = lambda t: {i for i, v in enumerate(t) if v == '1'}
+    assert mint(fT) == {0b001, 0b110, 0b111} and {i for i in range(8) if gT[i] == '0'} == {0b010, 0b011, 0b100, 0b101}
+    # 5 ceros y 4 con x = 0: los 3 unos llevan x
+    for t in ([(1, 0, 1), (1, 1, 0), (1, 1, 1)], [(1, 0, 0), (1, 0, 1), (1, 1, 1)], [(1, 0, 0), (1, 1, 0), (1, 1, 1)]):
+        ceros = [r for r in itertools.product((0, 1), repeat=3) if r not in t]
+        assert len(ceros) == 5 and sum(r[0] == 0 for r in ceros) == 4
+    # salidas en 1 cuando a = 0
+    opciones = [lambda a, b, c: a or (b and not c), lambda a, b, c: a or (not b and not c), lambda a, b, c: (not b and c) or not a,
+                lambda a, b, c: (b and c) or a, lambda a, b, c: (not b and c) or a, lambda a, b, c: (not a) or (b and not c)]
+    assert [all(h(0, b, c) for b, c in itertools.product((0, 1), repeat=2)) for h in opciones] == [False, False, True, False, False, True]
+    # circuito 2: la fórmula que se lee de las compuertas
+    for a, b, c in itertools.product((0, 1), repeat=3):
+        arriba = (not (a and b)) or c
+        abajo = not ((not ((not a) and c)) and ((not b) or (not c)))
+        assert (arriba and abajo) == (((not (a and b)) or c) and not ((not ((not a) and c)) and ((not b) or (not c))))
+    # grafo ponderado A a F: Kruskal da 24 y los pesos de las opciones A, B y D
+    W2 = {('A', 'C'): 7, ('A', 'E'): 4, ('A', 'F'): 7, ('B', 'C'): 8, ('C', 'E'): 6, ('B', 'E'): 7, ('B', 'F'): 5, ('B', 'D'): 3, ('D', 'F'): 4}
+    padre2 = {k: k for k in 'ABCDEF'}
+
+    def raiz2(x):
+        while padre2[x] != x: x = padre2[x]
+        return x
+    total = 0
+    for (u, v), w in sorted(W2.items(), key=lambda t: t[1]):
+        if raiz2(u) != raiz2(v): padre2[raiz2(u)] = raiz2(v); total += w
+    assert total == 24
+    peso = lambda aristas: sum(W2[tuple(sorted(e))] for e in aristas)
+    assert peso(['CA', 'CB', 'BE', 'BF', 'FD']) == 31 and peso(['AE', 'CE', 'EB', 'BD', 'DF']) == 24 and peso(['AC', 'AE', 'AF', 'CB', 'BD']) == 29
+    # árbol con raíz a
+    hijos = {'a': 'be', 'b': 'cd', 'c': 'x', 'x': 'yz', 'e': 'f', 'f': 'gpr', 'p': 'qs'}
+    nodos = set(hijos) | {h for v in hijos.values() for h in v}
+    nivel = {'a': 0}
+    for v in 'abcxefp':
+        for h in hijos[v]: nivel[h] = nivel[v] + 1
+    assert len(hijos) == 7 and len(nodos - set(hijos)) == 7 and max(map(len, hijos.values())) == 3
+    assert nivel['x'] == 3 and max(nivel.values()) == 4 and sum(n == 4 for n in nivel.values()) == 4
 
 
 # ───────────────────────── 1º parcial ─────────────────────────
@@ -588,13 +645,171 @@ T5 = [  # Árboles
         'A pesa 2 + 4 + 5 + 2 + 1 + 3 + 5 = 22; C, 6 + 5 + 4 + 6 + 1 + 3 + 3 = 28; E, 2 + 2 + 1 + 3 + 4 + 3 + 3 = 18. Con Kruskal también sale 18, el mínimo posible.', P2),
 ]
 
+# ───────────────────────── Cuestionarios U4 a U7 del campus (2023) ─────────────────────────
+CU4, CU5, CU6 = 'Cuestionario U4 Combinatoria · campus', 'Cuestionario U5 · campus', 'Cuestionario U6 · campus'
+CU7G, CU7A = 'Cuestionario U7 Grafos · campus', 'Cuestionario U7 Árboles · campus'
+
+T0 = [  # Combinatoria (unidad 4, entra en el 2º parcial)
+    una('¿Cuál es la fórmula general del <b>principio de inclusión y exclusión</b> para tres conjuntos A, B y C?',
+        ['|A ∪ B ∪ C| = |A| + |B| + |C|', '|A ∪ B ∪ C| = |A| + |B| − |A ∩ B| − |A ∩ C| + |A ∩ B ∩ C|', '|A ∪ B ∪ C| = |A| − |B| + |C|',
+         '*|A ∪ B ∪ C| = |A| + |B| + |C| − |A ∩ B| − |A ∩ C| − |B ∩ C| + |A ∩ B ∩ C|', '|A ∪ B ∪ C| = |A| + |B| + |C| + |A ∩ B| + |A ∩ C| + |B ∩ C| − |A ∩ B ∩ C|'],
+        'Se suman los tres, se restan las tres intersecciones de a dos (cada elemento de ahí se contó dos veces) y se vuelve a sumar la intersección de los tres, que con las restas quedó sin contar.', CU4),
+    una('El principio de inclusión y exclusión es un teorema que se utiliza para:',
+        ['contar los elementos de la unión entre el conjunto vacío y el universo de discurso', 'contar los elementos de la unión de conjuntos, pero solo si son disjuntos',
+         'contar los elementos de una intersección de conjuntos', '*contar los elementos de una unión de conjuntos'],
+        'Sirve para contar |A ∪ B ∪ …| cuando los conjuntos se pisan: suma los cardinales y corrige lo contado de más con las intersecciones. Si fueran disjuntos alcanzaría con sumar.', CU4),
+    una('En una organización quedan vacantes <b>cinco puestos jerárquicos</b>. Se postulan <b>7 aspirantes</b>, pero solo <b>3</b> de ellos pueden ocupar el puesto número 1 (y pueden ocupar los demás si no toman el primero). ¿Cuántas formas distintas de ocupar los puestos hay?',
+        ['360', '210', '*1080', '70', '40'],
+        'Primero el puesto 1: 3 opciones. Quedan 6 personas para los otros 4 puestos, y el orden importa (son puestos distintos): 6 · 5 · 4 · 3 = 360. En total, 3 · 360 = 1080.', CU4),
+    escribir('Una biblioteca tiene <b>40 libros distintos</b> y su dueño se queda solo con <b>25</b>. Si no le importa el orden en que los acomoda, ¿de cuántas maneras distintas puede elegirlos?',
+             ['40225345056', '40.225.345.056', '40 225 345 056'],
+             'No importa el orden: es una combinación, C(40, 25) = 40! / (25! · 15!) = C(40, 15) = 40 225 345 056.', CU4, ph='Un número'),
+    escribir('Una clave tiene <b>3 letras</b> (de un alfabeto de 26) y <b>2 dígitos</b>. Las letras no se pueden repetir, pero los dígitos sí. ¿Cuántas claves distintas se pueden armar?',
+             ['1560000', '1.560.000', '1 560 000'],
+             'Letras sin repetir y en orden: 26 · 25 · 24 = 15 600. Dígitos con repetición: 10 · 10 = 100. Por el principio de multiplicación, 15 600 · 100 = 1 560 000.', CU4, ph='Un número'),
+]
+
+T1 += [
+    varias('Sean A y B dos conjuntos no vacíos y R una relación binaria de A en B. ¿Qué afirmaciones son verdaderas?',
+           ['*Si y es la segunda componente de un par de R, y pertenece a la imagen y al rango de R', '*Los elementos del dominio de R forman un conjunto ampliamente incluido en A',
+            'Los elementos del dominio de R forman siempre un conjunto estrictamente incluido en A', '*Los elementos de la imagen de R forman siempre un conjunto ampliamente incluido en B',
+            'Los elementos de la imagen de R forman siempre un conjunto estrictamente incluido en B'],
+           'La imagen son las segundas componentes que aparecen, y está dentro del rango (B, el conjunto de llegada). Dominio ⊆ A e imagen ⊆ B, pero pueden ser iguales: si R = A × B, el dominio es todo A. Por eso la inclusión es amplia y no estricta.', CU5),
+    varias('En A = {1, 3, 5, 7, 9} está la relación <b>R = {(x, y) / x ≥ y}</b>. ¿Qué es correcto?',
+           ['R no es transitiva', 'R no es antisimétrica', 'R es una relación de equivalencia', '*R es una relación de orden parcial', '*R es reflexiva y también transitiva'],
+           'x ≥ x (reflexiva); si x ≥ y e y ≥ x, x = y (antisimétrica); si x ≥ y e y ≥ z, x ≥ z (transitiva): orden parcial. No es simétrica (5 ≥ 3 pero no 3 ≥ 5), así que no es de equivalencia.', CU5),
+    vf('En una relación antisimétrica definida en A, si hay pares cuya primera componente es distinta de la segunda, tienen que estar también todos los pares dados vuelta, y además puede haber pares con las dos componentes iguales.', False,
+       'Eso describe una relación simétrica. En la antisimétrica pasa lo contrario: si (a, b) está con a ≠ b, (b, a) no puede estar.', CU5),
+    varias('En A = {1, 2, 3, 4} está <b>R = {(2,2), (3,3), (1,1)}</b>. ¿Qué propiedades cumple R?',
+           ['*Transitiva', 'De equivalencia', 'Reflexiva', 'De orden parcial', '*Simétrica', '*Antisimétrica'],
+           'Le falta (4,4), así que no es reflexiva (ni de equivalencia, ni de orden). Solo tiene pares (x, x): es simétrica y antisimétrica a la vez, y transitiva (no hay dos pares que encadenar que den uno nuevo).', CU5),
+    varias('En A = {1, 2, 3, 4} está <b>R = {(1,2), (2,2), (3,1), (1,1), (3,4), (3,2), (4,4), (3,3)}</b>. ¿Qué propiedades cumple R?',
+           ['*Transitiva', 'De equivalencia', '*De orden parcial', 'Simétrica', '*Antisimétrica', '*Reflexiva'],
+           'Están los cuatro (x, x): reflexiva. Ningún par aparece dado vuelta (no está (2,1), ni (1,3), ni (4,3), ni (2,3)): antisimétrica. (3,1) y (1,2) dan (3,2), que está; los demás encadenamientos pasan por un (x, x): transitiva. Reflexiva, antisimétrica y transitiva es orden parcial.', CU5),
+    vf('Dada la relación R ⊆ A × B, la relación inversa R⁻¹ ⊆ B × A siempre existe.', True,
+       'R⁻¹ se arma dando vuelta cada par de R, y eso siempre se puede (si R es vacía, R⁻¹ también). Lo que no siempre existe es la función inversa de una función.', CU5),
+    una('¿Cuáles son los elementos de la relación <b>M</b> del diagrama cartesiano?' + fig('relacion-cartesiana-m.png', 'Diagrama cartesiano de M con a, b, c, d en el eje horizontal y 1 a 4 en el vertical', 200),
+        ['M = {(a,1), (a,3), (b,2), (d,4)}', 'M = {(1,a), (2,b), (3,c), (d,3)}', '*M = {(a,1), (c,3), (a,3), (b,2), (d,1)}', 'M = {(a,3), (2,b), (a,1), (c,3)}', 'M = {(1,a), (1,d), (2,b), (3,1), (3,c)}'],
+        'Cada punto es un par (x, y) con x en el eje horizontal: sobre a hay puntos en 1 y en 3, sobre b en 2, sobre c en 3 y sobre d en 1.', CU5),
+]
+
+T2 += [
+    una('Sea f : ℝ → ℝ una función. Pensando en su gráfico cartesiano, ¿cuál es verdadera?',
+        ['Toda recta horizontal corta al gráfico de f en un solo punto', 'Ninguna recta vertical corta al gráfico de f', 'Alguna recta vertical puede cortar al gráfico de f en más de un punto',
+         '*Toda recta vertical corta al gráfico de f en un solo punto', 'Alguna recta vertical puede no cortar al gráfico de f'],
+        'Función: cada x de ℝ tiene una y solo una imagen. La recta vertical por x corta al gráfico justo en (x, f(x)): en un punto, ni más ni menos. Lo de las horizontales tiene que ver con inyectiva y suryectiva.', CU5),
+    vf('Una función f: ℕ → ℝ está definida recursivamente si: 1) se dan los valores de f(0), f(1), …, f(n₀); 2) para todo n < n₀, f(n) se define en función de f(0), f(1), …, f(n − 1).', False,
+       'La condición 2 es para todo n > n₀: los primeros valores se dan como condiciones iniciales y, de ahí en adelante, cada f(n) se calcula con los anteriores.', CU5),
+    una('Con las funciones f y g sobre A del diagrama, ¿cuánto da <b>f ∘ g</b>?' + fig('funciones-f-g.png', 'Diagrama de flechas: f y g sobre A = {1, 2, 3, 4}', 200),
+        ['f ∘ g = {(1,1), (2,3), (3,4), (4,2)}', '*f ∘ g = {(1,2), (2,1), (3,3), (4,3)}', 'f ∘ g = {(1,4), (2,2), (3,2), (4,1)}', 'f ∘ g = {(1,4), (2,1), (3,2), (4,2)}'],
+        'f ∘ g (x) = f(g(x)): primero g y después f. En el diagrama, f = {(1,1), (2,3), (3,4), (4,2)} y g = {(1,4), (2,1), (3,2), (4,2)}. Entonces 1 → g → 4 → f → 2; 2 → 1 → 1; 3 → 2 → 3; 4 → 2 → 3. {(1,4), (2,2), (3,2), (4,1)} es g ∘ f: sigue el orden en que está dibujado.', CU5),
+]
+
+T3 += [
+    varias('Una función booleana f(x, y, z) tiene <b>5 salidas iguales a 0</b>, y <b>4 de ellas se dan cuando x vale 0</b>. ¿Cuáles pueden ser su forma completa como suma de productos?',
+           ['*(x·y′·z) + (x·y·z′) + (x·y·z)', '(x·y′·z′) + (x·y′·z) + (x′·y′·z)', '(x·y′·z′) + (x·y′·z) + (x′·y′·z′)', '(x·y′·z′) + (x·y′·z) + (x′·y·z′)',
+            '*(x·y′·z′) + (x·y′·z) + (x·y·z)', '*(x·y′·z′) + (x·y·z′) + (x·y·z)'],
+           '(′ es el complemento.) Las 4 filas con x = 0 dan 0, así que los 1 están todos con x = 1: son 8 − 5 = 3 minitérminos, cada uno con x sin negar. Sirven las tres opciones que no tienen x′.', CU6),
+    una('¿Cuál de los circuitos corresponde a una función booleana en su <b>forma normal disyuntiva</b> (suma de minitérminos)?' + fig('circuitos-1-a-4.png', 'Cuatro circuitos numerados del 1 al 4', 260),
+        ['El 1', '*El 2', 'El 3', 'El 4'],
+        'La FND es una suma (OR) de productos (AND): compuertas AND con las variables o sus negaciones, y todas a una OR final. El 2 es así. El 3 (OR y después AND) es una productoria, como la FNC; el 1 y el 4 no son ninguna de las dos.', CU6),
+    una('Completá: «Una estructura algebraica con un conjunto no vacío y una operación binaria cerrada se llama <b>(1)</b> si además la operación es <b>(2)</b>, tiene un elemento <b>(3)</b> que cumple la identidad y cada elemento tiene un <b>(4)</b> respecto de la operación».',
+        ['*(1) grupo · (2) asociativa · (3) neutro · (4) inverso', '(1) monoide · (2) asociativa · (3) neutro · (4) inverso', '(1) grupo · (2) conmutativa · (3) inverso · (4) neutro', '(1) semigrupo · (2) asociativa · (3) neutro · (4) simétrico'],
+        'Cerrada es magma; asociativa, semigrupo; con neutro, monoide; y si además todos tienen inverso, grupo. Si encima es conmutativa, es un grupo abeliano.', CU6),
+    una('Con la tabla de f y g, ¿cuál es la <b>FND de f</b>?' + tt(['a', 'b', 'c', 'f(a,b,c)', 'g(a,b,c)'],
+        [['0', '0', '0', '0', '1'], ['0', '0', '1', '1', '1'], ['0', '1', '0', '0', '0'], ['0', '1', '1', '0', '0'], ['1', '0', '0', '0', '0'], ['1', '0', '1', '0', '0'], ['1', '1', '0', '1', '1'], ['1', '1', '1', '1', '1']]),
+        ["*a′·b′·c + a·b·c′ + a·b·c", "a′·b′·c′ + a′·b′·c + a·b·c′ + a·b·c", "a·b·c + a·b′·c′ + a′·b·c + a′·b·c′", "(a + b + c)·(a + b′ + c)·(a + b′ + c′)·(a′ + b + c)·(a′ + b + c′)"],
+        'La FND suma un minitérmino por cada fila donde f vale 1 (001, 110 y 111), con la variable negada si vale 0. La que tiene cuatro minitérminos es la FND de g, y la productoria es la FNC de f (un maxitérmino por cada 0).', CU6),
+    una('Con la misma tabla, ¿cuál es la <b>FNC de g</b>?',
+        ["*(a + b′ + c)·(a + b′ + c′)·(a′ + b + c)·(a′ + b + c′)", "(a′ + b′ + c)·(a′ + b + c′)·(a + b + c′)·(a + b + c)", "a′·b′·c′ + a′·b′·c + a·b·c′ + a·b·c", "(a′ + b′ + c′)·(a′ + b′ + c)·(a + b + c′)"],
+        'La FNC multiplica un maxitérmino por cada fila donde g vale 0 (010, 011, 100 y 101), con la variable negada si vale 1: en la fila 010 queda (a + b′ + c). La suma de productos es la FND de g.', CU6),
+    una('Dadas n variables que toman valores en B = {0, 1}, las funciones f : Bⁿ → B representadas por una expresión booleana asignan <b>___</b>. Se llaman funciones booleanas de n variables.',
+        ['*sólo los elementos 0 y 1', 'cualquier número natural', '2ⁿ valores distintos', 'n valores distintos'],
+        'El conjunto de llegada es B = {0, 1}: la salida de una función booleana siempre es 0 o 1. Lo que vale 2ⁿ es la cantidad de filas de su tabla.', CU6),
+    vf('Una compuerta NOR de dos entradas entrega el complemento de la salida que entregaría una OR con las mismas entradas.', True,
+       'NOR es NOT-OR: (a + b)′. Da 1 solo cuando las dos entradas son 0.', CU6),
+    una('¿Cuál es la columna de <b>f(a, b, c) = a′·b′·c′ + a·b′·c + a·b·c′ + a·b·c</b>, con las filas de 000 a 111?',
+        ['1 1 0 0 0 1 0 1', '1 1 1 0 0 0 0 1', '*1 0 0 0 0 1 1 1', '0 1 1 0 1 1 0 0', '0 1 1 1 1 0 0 0'],
+        'Cada minitérmino pone un 1 en su fila: a′·b′·c′ en la 000, a·b′·c en la 101, a·b·c′ en la 110 y a·b·c en la 111. El resto da 0.', CU6),
+    una('¿Qué función corresponde a este circuito combinatorio?' + fig('circuito-2.png', 'Circuito con una NAND y una OR arriba, una NAND, una OR y una NAND abajo, y una AND de salida', 230),
+        ["*f(a,b,c) = ((a·b)′ + c) · ((a′·c)′ · (b′ + c′))′", "f(a,b,c) = ((a + b)′ · c) · ((a′·c)′ · (b′ + c′))′", "f(a,b,c) = ((a + b)′ · c) + ((a′·c)′ + (b′ + c′))′"],
+        'Arriba, la NAND de a y b da (a·b)′ y la OR le suma c. Abajo, la NAND de a′ y c da (a′·c)′, la OR de b′ y c′ da b′ + c′, y la otra NAND niega el producto de las dos. La AND final multiplica las dos ramas.', CU6),
+    una('¿Cuál es la columna de <b>f(a, b, c) = (a·b + b·c)′ · a·c′</b>, con las filas de 000 a 111?',
+        ['1 1 0 0 1 1 0 0', '*0 0 0 0 1 0 0 0', '1 1 0 1 1 1 0 1', 'Ninguna de las otras es correcta'],
+        'a·c′ vale 1 solo con a = 1 y c = 0 (filas 100 y 110). En la 110, a·b = 1 y la negación da 0. Queda un 1 solo en la fila 100.', CU6),
+    varias('¿Cuáles de estas funciones f(a, b, c) dan <b>1 siempre que a vale 0</b>?',
+           ['f(a, b, c) = a + (b·c′)', 'f(a, b, c) = a + (b′·c′)', '*f(a, b, c) = (b′·c) + a′', 'f(a, b, c) = (b·c) + a', 'f(a, b, c) = (b′·c) + a', '*f(a, b, c) = a′ + (b·c′)'],
+           'Con a = 0, a′ = 1, y cualquier suma que tenga a′ da 1. En las que tienen a sin negar, con a = 0 queda solo el otro término, que no siempre es 1.', CU6),
+]
+
+T4 += [
+    varias('¿Cuáles son definiciones válidas de <b>caminos dirigidos</b> en un digrafo?',
+           ['*Es una sucesión alternada de nodos y arcos v₀, a₁, v₁, …, aₙ, vₙ donde cada arco aᵢ es incidente en vᵢ₋₁ y en vᵢ', '*Un camino cerrado es un camino donde el nodo inicial es igual al nodo final',
+            'Todo camino dirigido es una trayectoria dirigida', '*Es una sucesión de arcos tal que el extremo final de cada uno, salvo el último, coincide con el extremo inicial del siguiente',
+            'Todo camino dirigido es un sendero dirigido', '*Es cerrado si es una sucesión de arcos donde el final de cada uno coincide con el inicial del siguiente y el final del último coincide con el inicial del primero'],
+           'Un camino puede repetir arcos y nodos: por eso no todo camino es un sendero (sin arcos repetidos) ni una trayectoria (sin nodos repetidos). Las otras cuatro son las dos formas de definirlo, abierto o cerrado.', CU7G),
+    varias('En un grafo no dirigido G = (N, S), ¿qué es el <b>grado</b> de un nodo n?',
+           ['*La cantidad de segmentos que inciden en n', '*La cantidad de aristas que inciden en n', 'El conjunto de segmentos no adyacentes que inciden en n', 'Los vértices del grafo que inciden en él', 'La cantidad de segmentos no adyacentes que inciden en él'],
+           'Segmento y arista son lo mismo: gr(n) cuenta las aristas que tocan n (un lazo cuenta dos veces). Es un número, no un conjunto.', CU7G),
+    varias('Con los grafos <b>G</b> y <b>G′</b> de la figura, ¿qué es cierto?' + fig('grafos-g-gprima.png', 'Grafos G y G′', 170),
+           ['G′ es un subgrafo de G', '*G es un multigrafo', 'G′ es un árbol', '*G es conexo', '*G′ tiene una sola componente conexa', 'G′ es un árbol maximal de G'],
+           'G tiene aristas paralelas (las curvas unen nodos que ya estaban unidos): multigrafo, y todos sus nodos se alcanzan. G′ es de una sola pieza, pero tiene un ciclo (no es árbol) y aristas que no están en G (no es subgrafo).', CU7G),
+    una('En el grafo dirigido de la figura, ¿cuál es la trayectoria de <b>a a c de longitud 3</b>?' + fig('digrafo-abcde.png', 'Grafo dirigido con nodos a, b, c, d y e', 220),
+        ['aec', 'adec', '*abdc', 'No hay una trayectoria de longitud 3 entre a y c'],
+        'Hay que seguir las flechas: a → b → d → c (tres arcos, sin repetir nodos). aec no sirve porque el arco va de e a a, y adec tampoco: el arco entre a y d va de d a a.', CU7G),
+    una('En el grafo de la figura se suprimen los nodos a, e y g. ¿Qué es el grafo resultante?' + fig('grafo-abcdefg.png', 'Grafo con nodos a a g', 180) + fig('grafo-sin-a-e-g.png', 'El grafo sin a, e ni g', 170),
+        ['*Un subgrafo del grafo dado', 'Un punto de corte', 'Un grafo disconexo', 'Un grafo completo'],
+        'Al sacar nodos (con sus aristas) se obtiene un subgrafo. Sigue siendo conexo (b–c–f y c–d) y no es completo (b y d no están unidos). Un punto de corte es un nodo, no un grafo.', CU7G),
+    varias('Respecto de grafo completo, grafo plano y mapa, ¿qué es correcto?',
+           ['*Un grafo completo K₅ nunca será un grafo plano', 'Un grafo completo K₅ será un grafo plano dependiendo de cómo se lo dibuje', 'Un grafo completo K₄ será un grafo plano dependiendo de cómo se lo dibuje',
+            '*Un grafo completo K₄ siempre es un grafo plano', '*Un mapa siempre es un grafo plano'],
+           'Un grafo es plano si se puede dibujar sin cruces, aunque un dibujo dado los tenga: no depende del dibujo. K₄ se puede y K₅ no, de ninguna forma. El mapa es justamente el dibujo plano sin cruces, con sus regiones.', CU7G),
+    una('En el grafo de la figura, al suprimir el nodo c el grafo queda partido en dos. ¿Qué es el nodo c?' + fig('grafo-abcdefg.png', 'Grafo con nodos a a g', 180) + fig('grafo-sin-c.png', 'El grafo sin c: dos partes', 170),
+        ['*Un punto de corte', 'Un nodo aislado', 'Un punto de recorte', 'Un bosque'],
+        'Un punto de corte es un nodo que, al sacarlo con sus aristas, deja el grafo inconexo (con más componentes). c une la parte a–b–d con la parte e–f–g.', CU7G),
+    una('¿De qué tipo es el grafo de la figura?' + fig('multigrafo-v123.png', 'Circunferencia con los nodos v1, v2 y v3, y una cuerda entre v1 y v2', 220),
+        ['Digrafo', '*Multigrafo', 'Grafo', 'Árbol'],
+        'Los arcos de la circunferencia unen v1–v3, v3–v2 y v2–v1, y además está la cuerda v1–v2: hay dos aristas entre v1 y v2 (paralelas). No tiene flechas.', CU7G),
+]
+
+T5 += [
+    una('Un árbol que tiene un solo nodo se denomina:', ['*Trivial', 'Vacío', 'Colgante', 'Binario'],
+        'El árbol trivial tiene un nodo y ninguna arista. Sigue cumpliendo que las aristas son los nodos menos 1 (0 = 1 − 1).', CU7A),
+    una('En el grafo dirigido de la figura, ¿cuál es la <b>distancia de A a D</b>?' + fig('digrafo-abcd.png', 'Grafo dirigido con nodos A, B, C y D', 210),
+        ['(A-B-C-D) = 3', '(A-B-D) = 2', '(A-C-D) = 2', '(A-C-B-D) = 3', '*(A-D) = 1'],
+        'La distancia es la longitud de la trayectoria más corta. Hay un arco directo de A a D (la diagonal), así que vale 1.', CU7A),
+    una('Dado el árbol con raíz (−), ¿cuál es la expresión algebraica?' + fig('arbol-expresion-resta.png', 'Árbol de expresión con raíz −', 240),
+        ['*((x + 3) * (y − (x + 2))) − (z * 5)', '((x + 3) * (y − (x²))) − (z * 5)', '((x + 3) + (y − (x + 2))) − (z * 5)', '((x + 3) * (y − (x + 2))) * (z * 5)'],
+        'La raíz − resta sus dos subárboles. A la izquierda, * multiplica (x + 3) por (y − (x + 2)); a la derecha, * multiplica z por 5.', CU7A),
+    vf('En un árbol, un nodo es interno si y solo si tiene grado dos.', False,
+       'Interno es el que no es hoja: grado mayor que 1 (en un árbol con raíz, el que tiene hijos). Puede tener grado 3 o más.', CU7A),
+    varias('En el grafo ponderado G, ¿qué es cierto sobre los subgrafos A a D (con los mismos pesos que en G)?' + fig('grafo-ponderado-af.png', 'Grafo ponderado G con nodos A a F', 200) + fig('subgrafos-a-d.png', 'Subgrafos A a D', 150),
+           ['A es el árbol maximal mínimo de G', '*A es un árbol maximal de G', '*B es el árbol maximal mínimo de G, con peso 24', 'C es un árbol maximal de G', '*C es solo un subgrafo de G', '*D es un árbol maximal de G'],
+           'Un árbol maximal toca los 6 nodos con 5 aristas y sin ciclos: A, B y D. C tiene 6 aristas y el ciclo B–D–F. Pesos: A = 7 + 8 + 7 + 5 + 4 = 31, B = 4 + 6 + 7 + 3 + 4 = 24 y D = 7 + 4 + 7 + 8 + 3 = 29. Con Kruskal también sale 24.', CU7A),
+    una('Si en un árbol con raíz la cantidad de descendientes en cada nivel n es m = 2ⁿ, entonces el árbol es:', ['*Binario completo', 'Binario', 'Trivial', 'Un bosque'],
+        'Con 2ⁿ nodos en cada nivel, cada nodo tiene exactamente 2 hijos hasta el último nivel: binario completo.', CU7A),
+    varias('Dado un <b>árbol</b>, ¿qué se verifica?',
+           ['*Existe una única trayectoria entre cualquier par de nodos', 'Es un grafo conexo con no más de un ciclo', 'No existe un sendero entre cualquier par de nodos', '*Es un grafo plano',
+            '*El número de aristas es igual a la cantidad de nodos menos 1', '*Cada nodo o es colgante o es un punto de corte'],
+           'Un árbol es conexo y sin ciclos (ninguno): por eso entre dos nodos hay una sola trayectoria, tiene n − 1 aristas y se dibuja sin cruces. Si sacás un nodo que no es hoja, el árbol se parte: es punto de corte.', CU7A),
+    varias('En el árbol con raíz de la figura, ¿qué es cierto?' + fig('arbol-m-ario.png', 'Árbol con raíz a', 220),
+           ['Tiene 8 nodos internos y 6 terminales', '*Tiene 7 nodos internos y 7 terminales', '*Es 3-ario (m = 3)', 'Es un árbol binario', '*Los descendientes de f son g, p, q, s y r',
+            '*Los ancestros de f son e y a', 'x está en el nivel 4 y la altura del árbol es 5', '*x está en el nivel 3 y la altura del árbol es 4', '*Desde la raíz hay 4 caminos de longitud 4'],
+           'Internos: a, b, c, e, f, p y x; hojas: d, g, q, r, s, y, z. El que más hijos tiene es f (3): m = 3, así que no es binario. Con a en el nivel 0, x está en el 3, y y, z, q, s en el 4 (la altura): a cada uno llega un camino de longitud 4.', CU7A),
+    varias('Dado un grafo pesado G, ¿qué condiciones tiene que cumplir A para ser un <b>árbol maximal mínimo</b> de G?',
+           ['A debe tener menos nodos que G', '*La suma de los pesos de A es la menor entre todos los subgrafos conexos de G que tienen todos los nodos de G', 'A debe tener menos aristas que G para cualquier G conexo',
+            'La suma de los pesos de A es menor que la de cualquier subgrafo de G', '*A es un subgrafo de G', '*A es un árbol', '*A tiene todos los nodos de G'],
+           'Es un subgrafo, árbol y con todos los nodos (maximal), y de todos esos, el más liviano. La cuarta está mal: un subgrafo con pocas aristas pesa menos aunque no sea generador. Si G ya es un árbol, A = G (no tiene menos aristas).', CU7A),
+]
+
 P1 = [('Proposiciones y lenguaje simbólico', 'Unidad 1: pasar del lenguaje natural a símbolos, recíproca, contraria y contrarrecíproca.', S1),
       ('Tablas de verdad, equivalencia e implicación', 'Unidad 1: tautología, contradicción y contingencia; ≡ y ⟹; tablas para revisar.', S2),
       ('Leyes, principios y razonamientos', 'Unidad 1: leyes lógicas, principios, reglas de inferencia y validez.', S3),
       ('Lógica de predicados', 'Unidad 2: cuantificadores, negación, proposiciones categóricas y reglas de primer orden.', S4),
       ('Divisibilidad e inducción', 'Unidad 3: propiedades de la división en ℤ y demostraciones por inducción.', S5),
       ('Conjuntos, particiones y conteo', 'Unidad 4: operaciones, diagramas de Venn, particiones, inclusión y cardinalidad.', S6)]
-P2_ = [('Relaciones binarias', 'Unidad 5: propiedades, clausuras, composición, rango e imagen.', T1),
+P2_ = [('Combinatoria', 'Unidad 4 (entra en el 2º parcial): principio de inclusión y exclusión, permutaciones y combinaciones.', T0),
+       ('Relaciones binarias', 'Unidad 5: propiedades, clausuras, composición, rango e imagen.', T1),
        ('Funciones y recurrencia', 'Unidad 5: inyectiva, suryectiva, biyectiva e inversa; relaciones de recurrencia.', T2),
        ('Estructuras algebraicas y álgebra de Boole', 'Unidad 6: magma, semigrupo, monoide y grupo; funciones booleanas y circuitos.', T3),
        ('Grafos', 'Unidad 7: tipos de grafo, caminos, grados, peso mínimo y subgrafos.', T4),
@@ -606,7 +821,7 @@ def armar():
     p1, p2 = sec(P1), sec(P2_)
     return {
         'led-1er-parcial': dict(titulo='LED · 1º parcial', descripcion='Lógica proposicional, predicados, inducción y conjuntos: las preguntas del campus y de los parciales, con el porqué.', secciones=p1),
-        'led-2do-parcial': dict(titulo='LED · 2º parcial', descripcion='Relaciones, funciones, estructuras algebraicas, Boole, grafos y árboles: las preguntas del campus, con el porqué.', secciones=p2),
+        'led-2do-parcial': dict(titulo='LED · 2º parcial', descripcion='Combinatoria, relaciones, funciones, estructuras algebraicas, Boole, grafos y árboles: las preguntas del campus, con el porqué.', secciones=p2),
         'led-final': dict(titulo='LED · Final', descripcion='Las preguntas de los dos parciales juntas, para repasar toda la materia.', secciones=p1 + p2),
     }
 
@@ -616,7 +831,7 @@ def documento(q, cual):
     doc, n = aco.documento(q, cual)
     doc = doc.replace('Arquitectura de Computadoras · ', 'Lógica y Estructuras Discretas · ')
     doc = doc.replace('Están transcriptas las preguntas de los cuestionarios de autoevaluación del campus (2023) y de las revisiones de los parciales (2020 y 2023), agrupadas por tema y sin repetir.',
-                      'Están transcriptas las preguntas de los parciales del campus (recuperatorio del 1º y los tres temas del 2º, 2023), de otro 1º parcial hecho en máquina, de los cuestionarios U1 y U2 y las de opción múltiple de los 1º parciales escritos, agrupadas por tema y sin repetir.')
+                      'Están transcriptas las preguntas de los parciales del campus (recuperatorio del 1º y los tres temas del 2º, 2023), de otro 1º parcial hecho en máquina, de los cuestionarios U1, U2 y U4 a U7 y las de opción múltiple de los 1º parciales escritos, agrupadas por tema y sin repetir.')
     doc = doc.replace('Cada respuesta se revisó con la teoría o con la cuenta. Las de «emparejar» del campus van de a un renglón por pregunta. Cuando la clave del campus está mal, va la correcta y un recuadro <b>«Ojo»</b> que lo cuenta.',
                       'Cada respuesta se revisó con los apuntes de la cátedra; las tablas y las cuentas se comprobaron una por una. Las tablas para completar del campus quedaron como preguntas de una o varias respuestas.')
     doc = doc.replace('<span class="chip">0 de práctica</span>', '')

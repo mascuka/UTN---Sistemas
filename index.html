@@ -3704,8 +3704,18 @@ const MATERIAS = {
   // por unidad (dicen lo mismo que los apuntes en menos hojas), el apunte solo en la Unidad 7, y aparte el resumen y las preguntas de
   // repaso de los apuntes. Los ejercicios: la guía «a resolver» y la resuelta juntas por unidad. Los quiz y los bancos en PDF salen de
   // herramientas/quiz/led_quiz.py; el 1º parcial escrito y el simulacro, de led_papel.py; los parciales del aula virtual, de led_campus.py;
-  // el modelo de parcial 2 de la cátedra, de led_modelo.py.
+  // el modelo de parcial 2 de la cátedra, de led_modelo.py. Las condiciones salen de las normas generales 2023 de la cátedra.
   5: {
+    condiciones: {
+      directa: 8,
+      regular: 4,
+      aclaracion: "Es cuatrimestral: 2 parciales y un recuperatorio (normas generales 2023 de la cátedra). La nota sale del porcentaje: 4 desde el 55 %, 6 desde el 60 %, 8 desde el 78 %. Además hace falta el 75 % de asistencia a clases.",
+      requisitos: [
+        { titulo: "Parciales", corto: "Parciales ≥ 4 (directa ≥ 8)", detalle: "Constan de preguntas, ejercicios y problemas. Con los dos en 4 o más, regular; con los dos en 8 o más, aprobación directa: en el final solo hay que anotarse, y la nota es el promedio de los dos parciales." },
+        { titulo: "Recuperatorio", corto: "Un recuperatorio", detalle: "Por nota menor a 4, por ausencia o para subir a 8 y llegar a la directa. La nota del recuperatorio reemplaza a la del parcial, salvo que te deje libre: en ese caso queda un 4." },
+        { titulo: "Final", corto: "Final con el 60 %", detalle: "Preguntas, ejercicios y problemas de todo el programa y, si el tribunal quiere, un coloquio oral. Con 4 finales desaprobados se pierde la regularidad y hay que recursar." }
+      ]
+    },
     parciales: [
       {
         id: "p1",
@@ -3778,9 +3788,10 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 5 a 7: relaciones, funciones y recurrencia; estructuras algebraicas y álgebra de Boole; grafos y árboles. En 2023 se rindió en el aula virtual: 10 preguntas (opciones, desplegables y tablas para completar) y cada uno tuvo un juego de preguntas distinto.",
+        descripcion: "Unidades 5 a 7: relaciones, funciones y recurrencia; estructuras algebraicas y álgebra de Boole; grafos y árboles. En 2023 se rindió en el aula virtual, en los laboratorios de la facultad: unos 45 minutos con papel, lápiz y calculadora, 10 preguntas (opciones, desplegables y tablas para completar) de combinatoria y de las unidades 5, 6 y 7, y cada uno tuvo un juego de preguntas distinto.",
         quiz: "quiz/led-2do-parcial.json",
         quizSecciones: [
+          { t: "Combinatoria", u: "U4", nombre: "Conteo", d: "Inclusión y exclusión, permutaciones y combinaciones" },
           { t: "Relaciones binarias", u: "U5", nombre: "Relaciones", d: "Propiedades, clausuras, composición, rango e imagen" },
           { t: "Funciones y recurrencia", u: "U5", nombre: "Funciones", d: "Inyectiva, suryectiva, biyectiva, inversa y recurrencia" },
           { t: "Estructuras algebraicas y álgebra de Boole", u: "U6", nombre: "Boole", d: "Magma a grupo, funciones booleanas y circuitos" },
@@ -3791,6 +3802,9 @@ const MATERIAS = {
         temas: {
           titulo: "Temas que entran",
           unidades: [
+            { titulo: "Unidad 4 · Combinatoria (en 2023 entró en el 2º)", contenidos: [
+              "Principio de inclusión y exclusión, reglas de la suma y del producto, permutaciones y combinaciones (con y sin repetición). La teoría está en el 1º parcial."
+            ] },
             { titulo: "Unidad 5 · Relaciones y funciones", contenidos: [
               "Relación binaria: alcance y rango (conjuntos de partida y de llegada), dominio e imagen. Representaciones: pares, matriz, digrafo, gráfico cartesiano.",
               "Propiedades (reflexiva, simétrica, antisimétrica, transitiva), clausuras, relación inversa y composición. Equivalencia (clases y partición) y orden.",
@@ -3844,6 +3858,7 @@ const MATERIAS = {
           { t: "Lógica de predicados", u: "U2", nombre: "Predicados", d: "Cuantificadores, negación y proposiciones categóricas" },
           { t: "Divisibilidad e inducción", u: "U3", nombre: "Inducción", d: "Propiedades de la división y demostraciones por inducción" },
           { t: "Conjuntos, particiones y conteo", u: "U4", nombre: "Conjuntos", d: "Operaciones, Venn, particiones, inclusión y cardinalidad" },
+          { t: "Combinatoria", u: "U4", nombre: "Conteo", d: "Inclusión y exclusión, permutaciones y combinaciones" },
           { t: "Relaciones binarias", u: "U5", nombre: "Relaciones", d: "Propiedades, clausuras, composición, rango e imagen" },
           { t: "Funciones y recurrencia", u: "U5", nombre: "Funciones", d: "Inyectiva, suryectiva, biyectiva, inversa y recurrencia" },
           { t: "Estructuras algebraicas y álgebra de Boole", u: "U6", nombre: "Boole", d: "Magma a grupo, funciones booleanas y circuitos" },
@@ -11615,7 +11630,8 @@ function quizEmpezar(lista, cant = qz.cant){
   quizPregunta();
 }
 /* Escribir (tipo "escribir"): se escribe la respuesta y se corrige sola. "resp" son las que valen; se comparan sin
-   mayúsculas, tildes, signos ni el artículo del principio (el, la, the, a…) y se perdona un error de tipeo (dos en las largas) */
+   mayúsculas, tildes, signos ni el artículo del principio (el, la, the, a…) y se perdona un error de tipeo (dos en las largas),
+   salvo en los números, que tienen que dar justo */
 const normEsc = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .replace(/[«»"“”'‘’.,;:!?¿¡()\[\]\-–—\/]/g, " ").replace(/\s+/g, " ").trim()
   .replace(/^(el|la|los|las|un|una|unos|unas|the|a|an) /, "");
@@ -11632,7 +11648,7 @@ function notaEsc(txt, resp){
   if(!v) return null;
   if(resp.some(r => normEsc(r) === v)) return { ok: true };
   for(const r of resp){
-    const n = normEsc(r), tol = n.length >= 12 ? 2 : n.length >= 5 ? 1 : 0;
+    const n = normEsc(r), tol = /^[\d ]+$/.test(n) ? 0 : n.length >= 12 ? 2 : n.length >= 5 ? 1 : 0;  // los números van exactos
     if(tol && distEsc(v, n) <= tol) return { ok: true, casi: r };
   }
   return { ok: false };
