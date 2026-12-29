@@ -11,7 +11,7 @@
 # instructivo y el link a un video de autor desconocido (caso de estudio 2 del 2º parcial).
 # Uso, desde la raíz:  python3 herramientas/quiz/ppr_material.py --origen CARPETA_DEL_ZIP
 # Después: python3 herramientas/miniaturas.py
-import argparse, os, re
+import argparse, glob, os, re
 import pymupdf
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -37,9 +37,9 @@ ENUNCIADOS = {
     'p2-modelo-2018-recuperatorio.pdf': MOD + '2° Parcial/2°Parcial - Modelo 01.pdf',
     'p2-modelo-2021-envios.pdf': MOD + '2° Parcial/2°Parcial - Modelo 02.pdf',      # el Modelo 05 es el mismo
     'p2-modelo-2022-cine.pdf': MOD + '2° Parcial/2°Parcial - Modelo 04.pdf',
-    'tp1-objetos.pdf': 'TP´s/TP1 - (8-Ocho)/TP1 - Enunciado en Word.pdf',
-    'tp2-funcional.pdf': 'TP´s/TP2 - (10-Diez)/TP2 - programación funcional - 2024 - 1C.pdf',
-    'tp3-logico.pdf': 'TP´s/TP3 - (8-Ocho)/Trabajo práctico nro. 3 programación lógica.pdf',
+    'tp1-objetos.pdf': 'TP´s/TP1 - (*)/TP1 - Enunciado en Word.pdf',
+    'tp2-funcional.pdf': 'TP´s/TP2 - (*)/TP2 - programación funcional - 2024 - 1C.pdf',
+    'tp3-logico.pdf': 'TP´s/TP3 - (*)/Trabajo práctico nro. 3 programación lógica.pdf',
 }
 
 # Lo que se tapa, por renglón (sin escribir los nombres acá: el repo es público)
@@ -147,17 +147,25 @@ def guardar(d, ruta, titulo):
     print(f'{os.path.relpath(ruta, RAIZ)}: {len(d)} págs., {os.path.getsize(ruta) // 1024} KB')
 
 
+
+def ruta(origen, f):
+    """algunas carpetas del ZIP llevan la nota en el nombre: acá van con «*» en su lugar y se buscan así"""
+    m = glob.glob(os.path.join(glob.escape(origen), *[p if '*' in p else glob.escape(p) for p in f.split('/')]))
+    assert len(m) == 1, f
+    return m[0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--origen', required=True)
     a = ap.parse_args()
     for dest, (f, titulo) in TEORICO.items():
-        d = pymupdf.open(os.path.join(a.origen, f))
+        d = pymupdf.open(ruta(a.origen, f))
         tapar(d, [AUTOR_EJEMPLO] + ([CITA_AUTORES] if 'Unidad 6' in f else []))
         if 'Pharo' in f: titulos_capturas(d)
         guardar(d, os.path.join(MAT, dest), titulo)
     for dest, f in ENUNCIADOS.items():
-        d = pymupdf.open(os.path.join(a.origen, f))
+        d = pymupdf.open(ruta(a.origen, f))
         tapar(d, [LINK_VIDEO])
         guardar(d, os.path.join(FUENTES, dest), os.path.splitext(dest)[0])
 

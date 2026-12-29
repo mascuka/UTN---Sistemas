@@ -1,0 +1,2536 @@
+{
+ "titulo": "Sistemas Operativos · 3º parcial",
+ "descripcion": "Las preguntas de los parciales 2K4 (2021) y 2K7 (2023), de los simulacros de 2022, 2023 y 2024, del 3º parcial 2024 y del formulario de repaso, sin repetir, con la respuesta revisada y el porqué.",
+ "secciones": [
+  {
+   "titulo": "Entrada/salida, discos y RAID",
+   "descripcion": "Interrupciones, técnicas de E/S y DMA, buffers, tiempos de disco, planificación del brazo y niveles RAID.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de las siguientes afirmaciones es correcta con respecto a la técnica de transferencia sin buffer:</p>",
+     "op": [
+      [
+       "La transferencia de los datos se realiza directamente en el espacio de usuario",
+       true
+      ],
+      [
+       "Permite que las operaciones de E/S se ejecuten a la misma velocidad que el proceso",
+       false
+      ],
+      [
+       "Se mueve el bloque del espacio del Kernel al espacio de usuario",
+       false
+      ],
+      [
+       "Ninguna afirmación es correcta",
+       false
+      ]
+     ],
+     "ex": "Sin buffer, el dispositivo escribe directo en la memoria del proceso (que no puede irse a disco mientras tanto).",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de las siguientes es una desventaja que corresponde a RAID 3:</p>",
+     "op": [
+      [
+       "Requiere el doble de discos para su implementación",
+       false
+      ],
+      [
+       "Bajo rendimiento en sistemas orientados a transacciones",
+       true
+      ],
+      [
+       "Carece de redundancia",
+       false
+      ],
+      [
+       "Alto costo",
+       false
+      ]
+     ],
+     "ex": "Todos los discos participan en cada pedido: atiende uno a la vez y rinde poco con muchos pedidos chicos. Sin redundancia es RAID 0; el doble de discos, RAID 1.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El tiempo de búsqueda utilizado para acceder a un disco es el tiempo:</p>",
+     "op": [
+      [
+       "Que tarda el disco en dar una vuelta completa",
+       false
+      ],
+      [
+       "Que se emplea en llevar los datos desde el buffer del controlador a la RAM",
+       false
+      ],
+      [
+       "Que se tarda en determinar cuáles bloques de disco pertenecen a un archivo",
+       false
+      ],
+      [
+       "Que se tarda en desplazar el cabezal hasta la pista apropiada",
+       true
+      ]
+     ],
+     "ex": "Acceso = búsqueda (mover el brazo a la pista) + retardo rotacional (que llegue el sector) + transferencia.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la Organización del sistema de entrada/salida si el procesador comprueba periódicamente el estado de E/S de cada dispositivo hasta que se completa la operación, corresponde a</p>",
+     "op": [
+      [
+       "Entrada/salida dirigida por interrupciones",
+       false
+      ],
+      [
+       "Acceso directo a memoria (DMA)",
+       false
+      ],
+      [
+       "Entrada/salida programada",
+       true
+      ],
+      [
+       "Ninguna de las anteriores",
+       false
+      ]
+     ],
+     "ex": "En la E/S programada el procesador pregunta una y otra vez (espera activa) si el dispositivo terminó.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de los siguientes algoritmos de programación del brazo del disco tiene como desventaja que el brazo permanece en el centro y no atiende las solicitudes más alejadas del centro</p>",
+     "op": [
+      [
+       "FIFO",
+       false
+      ],
+      [
+       "C-SCAN",
+       false
+      ],
+      [
+       "SCAN",
+       false
+      ],
+      [
+       "FSCAN",
+       false
+      ],
+      [
+       "SSTF",
+       true
+      ],
+      [
+       "SCAN de N pasos",
+       false
+      ]
+     ],
+     "ex": "SSTF va siempre a la pista más cercana: si siguen llegando pedidos cerca de donde está, los de los extremos esperan indefinidamente.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El tiempo para realizar la operación de lectura o escritura corresponde a:</p>",
+     "op": [
+      [
+       "Tiempo de acceso",
+       false
+      ],
+      [
+       "Tiempo de transferencia",
+       true
+      ],
+      [
+       "Retardo de giro o rotacional",
+       false
+      ],
+      [
+       "Tiempo de búsqueda",
+       false
+      ]
+     ],
+     "ex": "El tiempo de transferencia es el de leer o escribir los datos una vez que el sector está bajo el cabezal.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes no es una técnica de comunicación de Entrada/Salida?</p>",
+     "op": [
+      [
+       "Entrada/Salida por frecuencia",
+       true
+      ],
+      [
+       "Entrada/salida dirigida por interrupciones",
+       false
+      ],
+      [
+       "Acceso directo a memoria (DMA)",
+       false
+      ],
+      [
+       "Entrada/salida programada",
+       false
+      ]
+     ],
+     "ex": "Las tres técnicas son E/S programada, por interrupciones y DMA.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Indique los tres algoritmos de planificación de disco correctos.</p>",
+     "op": [
+      [
+       "FIFO, SSTF, SCAN",
+       true
+      ],
+      [
+       "FIFO, DBMS, SCAN",
+       false
+      ],
+      [
+       "LAST, SSTF, FIFO",
+       false
+      ],
+      [
+       "DMA, DBMS, SCAN",
+       false
+      ]
+     ],
+     "ex": "Los algoritmos del brazo: FIFO, prioridad, LIFO, SSTF, SCAN, C-SCAN, SCAN de N pasos y FSCAN. DMA y DBMS no son.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de los siguientes algoritmos de programación del brazo del disco utiliza dos colas. Cuando comienza a procesar las solicitudes de una cola, las nuevas solicitudes se almacenan en la otra cola</p>",
+     "op": [
+      [
+       "FSCAN",
+       true
+      ],
+      [
+       "C-SCAN",
+       false
+      ],
+      [
+       "SCAN de N pasos",
+       false
+      ],
+      [
+       "FIFO",
+       false
+      ],
+      [
+       "SSTF",
+       false
+      ],
+      [
+       "SCAN",
+       false
+      ]
+     ],
+     "ex": "FSCAN congela una cola mientras la atiende con SCAN; lo nuevo va a la otra. SCAN de N pasos usa subcolas de N pedidos.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En RAID 6 cuántos discos más que el total del conjunto de discos de usuario se necesitan:</p>",
+     "op": [
+      [
+       "Cuatro discos",
+       false
+      ],
+      [
+       "Un disco",
+       false
+      ],
+      [
+       "Dos discos",
+       true
+      ],
+      [
+       "Tres discos",
+       false
+      ]
+     ],
+     "ex": "Uno por cada una de las dos paridades.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de los siguientes algoritmos de programación del brazo del disco se mueve en una dirección hasta la última pista o hasta que no haya más peticiones en ese sentido y luego invierte el movimiento en sentido contrario</p>",
+     "op": [
+      [
+       "FIFO",
+       false
+      ],
+      [
+       "SSTF",
+       false
+      ],
+      [
+       "SCAN",
+       true
+      ],
+      [
+       "FSCAN",
+       false
+      ],
+      [
+       "SCAN de N pasos",
+       false
+      ],
+      [
+       "C-SCAN",
+       false
+      ]
+     ],
+     "ex": "SCAN es el ascensor: va hasta el final y vuelve atendiendo. C-SCAN, en cambio, vuelve al principio sin atender.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La memoria intermedia Circular (buffering):</p>",
+     "op": [
+      [
+       "Se asigna a la operación dos buffers intermedios en la memoria del sistema",
+       false
+      ],
+      [
+       "Se asignan tres o más buffers intermedios en la memoria del sistema",
+       true
+      ],
+      [
+       "El proceso debe detener su ejecución hasta que el bloque está cargado en la RAM",
+       false
+      ],
+      [
+       "Permite que las operaciones de E/S se ejecuten a una velocidad más baja",
+       false
+      ]
+     ],
+     "ex": "Buffer doble = dos buffers; circular = más de dos, usados en anillo.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El buffering es</p>",
+     "op": [
+      [
+       "Una técnica que soluciona los picos en la demanda de E/S",
+       true
+      ],
+      [
+       "Convertir el flujo de bits en bytes por medio del buffer.",
+       false
+      ],
+      [
+       "Una técnica que permite a los dispositivos mantener un ritmo constante para los procesos.",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Los buffers amortiguan las ráfagas: absorben los picos de demanda entre el proceso y el dispositivo.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El nivel RAID 0</p>",
+     "op": [
+      [
+       "No incluye redundancia",
+       true
+      ],
+      [
+       "Utiliza el doble de cantidad de discos que los necesarios para datos",
+       false
+      ],
+      [
+       "Utiliza un disco de paridad",
+       false
+      ],
+      [
+       "Permite duplicación de los datos",
+       false
+      ]
+     ],
+     "ex": "RAID 0 solo reparte en bandas para ganar velocidad: si falla un disco, se pierde todo.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de los siguientes algoritmos de programación del brazo del disco selecciona la solicitud de E/S que requiera el menor movimiento del brazo del disco con respecto a la posición actual</p>",
+     "op": [
+      [
+       "C-SCAN",
+       false
+      ],
+      [
+       "FSCAN",
+       false
+      ],
+      [
+       "FIFO",
+       false
+      ],
+      [
+       "SCAN",
+       false
+      ],
+      [
+       "SSTF",
+       true
+      ],
+      [
+       "SCAN de N pasos",
+       false
+      ]
+     ],
+     "ex": "SSTF: Shortest Service Time First, el de menor tiempo de búsqueda desde donde está el brazo.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El módulo de E/S del sistema operativo tiene una estructura jerárquica organizada en capas. El uso de colas (spooling) se encuentra en la capa:</p>",
+     "op": [
+      [
+       "Capa de usuario",
+       true
+      ],
+      [
+       "Software de Sistema Operativo Independiente del Dispositivo",
+       false
+      ],
+      [
+       "Manejador de interrupciones",
+       false
+      ],
+      [
+       "Controlador de dispositivos",
+       false
+      ]
+     ],
+     "ex": "Filmina «Capas del software de E/S»: el spooling (el demonio de impresión y su cola) es software de E/S de la capa de usuario.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuándo se atiende la interrupción en el ciclo de instrucción?</p>",
+     "op": [
+      [
+       "Durante la fase de búsqueda de la instrucción",
+       false
+      ],
+      [
+       "Durante la ejecución de la instrucción, ni bien es aceptada",
+       false
+      ],
+      [
+       "Depende de la prioridad de la interrupción",
+       false
+      ],
+      [
+       "Al final del ciclo de instrucción",
+       true
+      ]
+     ],
+     "ex": "Al terminar cada instrucción, el procesador revisa si hay interrupciones pendientes (ciclo de interrupción) antes de buscar la siguiente.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Las interrupciones… (marque una o más de una)</p>",
+     "op": [
+      [
+       "Son generadas por dispositivos de E/S",
+       true
+      ],
+      [
+       "Son señales recibidas por el procesador de una computadora para indicar que debe interrumpir la ejecución actual y ejecutar un código para tratar dicha situación",
+       true
+      ],
+      [
+       "Constituyen el mecanismo de comunicación de alto nivel entre los dispositivos y el procesador",
+       false
+      ],
+      [
+       "No permiten que el procesador ejecute otras instrucciones mientras se realiza una operación de E/S",
+       false
+      ],
+      [
+       "Constituyen el mecanismo de comunicación de bajo nivel entre los dispositivos y el procesador",
+       true
+      ]
+     ],
+     "ex": "Una interrupción es una señal (de un dispositivo, del reloj, de un error) que hace saltar a la rutina que la atiende. Justamente permiten seguir trabajando durante la E/S.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles son los enfoques a aplicar cuando se reciben interrupciones múltiples?</p>",
+     "op": [
+      [
+       "Se realiza un manejo por prioridades",
+       true
+      ],
+      [
+       "Se las trata en forma aleatoria",
+       false
+      ],
+      [
+       "Se las trata por Round Robin",
+       false
+      ],
+      [
+       "Se las maneja por tipo de dispositivo",
+       false
+      ],
+      [
+       "Se las trata en forma secuencial",
+       true
+      ]
+     ],
+     "ex": "Dos enfoques: inhabilitar las interrupciones mientras se atiende una (secuencial) o definir prioridades, y que una más prioritaria interrumpa a la otra.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la E/S dirigida por interrupciones… (marque una o más de una)</p>",
+     "op": [
+      [
+       "El procesador envía una orden de E/S al módulo correspondiente y realiza otra actividad",
+       true
+      ],
+      [
+       "El módulo de E/S envía una interrupción cuando finaliza la operación",
+       true
+      ],
+      [
+       "El procesador extrae o almacena los datos en la memoria RAM",
+       false
+      ],
+      [
+       "El procesador realiza todo el trabajo relacionado con la E/S",
+       false
+      ],
+      [
+       "El procesador ejecuta la transferencia de los datos",
+       true
+      ]
+     ],
+     "ex": "El procesador no espera: hace otra cosa hasta que el módulo lo interrumpe, y recién ahí transfiere los datos (cada palabra pasa por él).",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la E/S con acceso directo a memoria (DMA)…</p>",
+     "op": [
+      [
+       "El procesador realiza todo el trabajo relacionado con la E/S.",
+       false
+      ],
+      [
+       "El procesador puede ejecutar otro proceso.",
+       true
+      ],
+      [
+       "Cuando el DMA finaliza la transferencia de datos hacia la RAM, envía una interrupción al procesador.",
+       true
+      ],
+      [
+       "El procesador está involucrado solo al inicio y al final de la transferencia.",
+       true
+      ],
+      [
+       "El procesador extrae o almacena los datos en la RAM.",
+       false
+      ]
+     ],
+     "ex": "El controlador DMA mueve el bloque entero entre el dispositivo y la memoria; el procesador lo programa al principio y atiende la interrupción del final.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Un dispositivo de bloque… (elija una o más de una)</p>",
+     "op": [
+      [
+       "Puede leer o escribir un bloque en forma independiente",
+       true
+      ],
+      [
+       "No puede leer o escribir un bloque en forma independiente",
+       false
+      ],
+      [
+       "No es direccionable, no posee operación de búsqueda",
+       false
+      ],
+      [
+       "Permite el acceso aleatorio",
+       true
+      ],
+      [
+       "Almacena información en bloques de tamaño fijo",
+       true
+      ]
+     ],
+     "ex": "Los de bloque (discos) guardan bloques de tamaño fijo con dirección propia: se lee cualquiera. Los de carácter (teclado, red) son flujos sin búsqueda.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Las funciones del controlador de dispositivos son:</p>",
+     "op": [
+      [
+       "Realizar la transferencia de datos de la CPU a la memoria",
+       false
+      ],
+      [
+       "Corregir errores (suma de comprobación)",
+       true
+      ],
+      [
+       "Sincronizar la CPU y la memoria",
+       false
+      ],
+      [
+       "Procesar las interrupciones",
+       false
+      ],
+      [
+       "Convertir un flujo de bits en un bloque de bytes, uniéndolos en su buffer",
+       true
+      ]
+     ],
+     "ex": "El controlador (el hardware del dispositivo) arma el bloque con los bits que llegan, verifica la suma de comprobación y recién ahí lo pasa a memoria.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Indique cuáles son funciones del subsistema de Entrada/Salida:</p>",
+     "op": [
+      [
+       "Implementar un protocolo de comunicación para cada dispositivo de E/S diferente",
+       false
+      ],
+      [
+       "Proporcionar una interfaz independiente del dispositivo",
+       true
+      ],
+      [
+       "Manejar el hardware del dispositivo",
+       false
+      ],
+      [
+       "Manejar errores de E/S",
+       true
+      ]
+     ],
+     "ex": "Es la clave que dio la cátedra: el software independiente del dispositivo da una interfaz uniforme y maneja los errores. El hardware de cada dispositivo lo maneja su controlador.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de las siguientes afirmaciones es correcta con respecto a la técnica de transferencia con buffer único:</p>",
+     "op": [
+      [
+       "Permite que las operaciones de E/S se ejecuten a la misma velocidad que el proceso",
+       false
+      ],
+      [
+       "La transferencia de los datos se realiza directamente en el espacio de usuario",
+       false
+      ],
+      [
+       "Se mueve el bloque del espacio del kernel al espacio de usuario",
+       true
+      ],
+      [
+       "Ninguna afirmación es correcta",
+       false
+      ]
+     ],
+     "ex": "El bloque llega a un buffer del sistema y después se copia al proceso; mientras el proceso lo usa, se puede ir leyendo el siguiente.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de las siguientes afirmaciones es correcta con respecto a la técnica de transferencia con buffer circular:</p>",
+     "op": [
+      [
+       "Se mueve el bloque del espacio del kernel al espacio de usuario",
+       false
+      ],
+      [
+       "Permite que las operaciones de E/S se ejecuten a la misma velocidad que el proceso",
+       true
+      ],
+      [
+       "La transferencia de los datos se realiza directamente en el espacio de usuario",
+       false
+      ],
+      [
+       "Ninguna afirmación es correcta",
+       false
+      ]
+     ],
+     "ex": "Con varios buffers en anillo, la E/S puede ir al ritmo del proceso cuando hay ráfagas.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Marque características de RAID nivel 1:</p>",
+     "op": [
+      [
+       "Cada solicitud de lectura la puede atender cualquiera de los dos discos",
+       true
+      ],
+      [
+       "Los datos se distribuyen entre todos los discos del conjunto",
+       false
+      ],
+      [
+       "Cada disco se divide en bandas (bloques físicos o sectores)",
+       false
+      ],
+      [
+       "Una banda lógica se graba en dos discos físicos independientes",
+       true
+      ],
+      [
+       "Facilidad y rapidez en la recuperación ante fallo de un disco",
+       true
+      ]
+     ],
+     "ex": "RAID 1 es espejo: cada banda está en dos discos, se lee de cualquiera y, si uno falla, el otro tiene todo. Es la clave del campus.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Marque características de RAID nivel 3:</p>",
+     "op": [
+      [
+       "Implementa acceso paralelo para cada solicitud de E/S",
+       true
+      ],
+      [
+       "Los datos se dividen en bandas muy pequeñas (byte o palabra)",
+       true
+      ],
+      [
+       "Los datos se distribuyen entre todos los discos del conjunto",
+       false
+      ],
+      [
+       "Cada disco se divide en bandas (bloques físicos o sectores)",
+       false
+      ],
+      [
+       "Utiliza un solo disco redundante (bit de paridad)",
+       true
+      ]
+     ],
+     "ex": "RAID 3: bandas de un byte o una palabra en todos los discos a la vez (acceso paralelo) y un único disco de paridad.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Marque características de RAID nivel 5:</p>",
+     "op": [
+      [
+       "Para un conjunto de N discos, la banda de paridad está sobre un disco diferente para las N primeras bandas, y así sucesivamente",
+       true
+      ],
+      [
+       "Se realizan dos cálculos diferentes de paridad",
+       false
+      ],
+      [
+       "Utiliza bandas grandes",
+       true
+      ],
+      [
+       "Los datos se dividen en bandas muy pequeñas (byte o palabra)",
+       false
+      ],
+      [
+       "Las bandas de paridad se distribuyen entre todos los discos, eliminando el posible cuello de botella en un único disco de paridad",
+       true
+      ]
+     ],
+     "ex": "RAID 5: bandas grandes y paridad repartida en rotación entre los discos. Los dos cálculos de paridad son de RAID 6.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Marque características de RAID nivel 6:</p>",
+     "op": [
+      [
+       "Los datos se dividen en bandas muy pequeñas (byte o palabra)",
+       false
+      ],
+      [
+       "Requiere 2 discos más que el total del conjunto de discos de usuario",
+       true
+      ],
+      [
+       "Las dos bandas de paridad se distribuyen entre todos los discos",
+       true
+      ],
+      [
+       "Se calcula una paridad entre las bandas de todos los discos",
+       false
+      ],
+      [
+       "Muy alta disponibilidad de datos",
+       true
+      ]
+     ],
+     "ex": "RAID 6 calcula dos paridades distintas, repartidas entre los discos: usa dos discos más y aguanta que fallen dos.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Una empresa tiene 6 discos de 1 TB. ¿Qué capacidad real de almacenamiento tendrá si implementa RAID 5?</p>",
+     "op": [
+      [
+       "5 TB",
+       true
+      ],
+      [
+       "4 TB",
+       false
+      ],
+      [
+       "6 TB",
+       false
+      ],
+      [
+       "3 TB",
+       false
+      ]
+     ],
+     "ex": "La paridad ocupa el equivalente a un disco: 6 − 1 = 5 TB. Con RAID 0 serían 6 TB, con RAID 1 3 TB, con RAID 3 5 TB y con RAID 6 4 TB (filmina «Análisis de la tecnología RAID»).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Con 6 discos de 1 TB en RAID 6, la capacidad real es:</p>",
+     "op": [
+      [
+       "4 TB",
+       true
+      ],
+      [
+       "6 TB",
+       false
+      ],
+      [
+       "5 TB",
+       false
+      ],
+      [
+       "3 TB",
+       false
+      ]
+     ],
+     "ex": "Dos discos se van en las dos paridades: 6 − 2 = 4 TB, y aguanta la falla de dos discos.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Seguridad",
+   "descripcion": "Requisitos y amenazas, intrusos, contraseñas y semilla, auditoría, software malicioso y antivirus.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>Determine si la siguiente afirmación es verdadera o falsa: La confidencialidad asegura que el sistema verifique la identidad de los usuarios.:</p>",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Verificar la identidad es la autenticidad. La confidencialidad (secreto) es que solo lean la información los autorizados.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de los siguientes no es un tipo de ataque activo?</p>",
+     "op": [
+      [
+       "Modificación de mensajes",
+       false
+      ],
+      [
+       "Denegación de Servicios",
+       false
+      ],
+      [
+       "Análisis de tráfico",
+       true
+      ],
+      [
+       "Reenvío",
+       false
+      ],
+      [
+       "Suplantación",
+       false
+      ]
+     ],
+     "ex": "Analizar el tráfico es pasivo: se observan los mensajes sin tocarlos. Los activos son suplantación, reenvío, modificación y denegación de servicio.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La integridad exige que los elementos de un sistema puedan ser modificados por:</p>",
+     "op": [
+      [
+       "Los clientes del sistema",
+       false
+      ],
+      [
+       "Cualquier usuario.",
+       false
+      ],
+      [
+       "Solo por partes autorizadas",
+       true
+      ],
+      [
+       "Cualquier administrador",
+       false
+      ]
+     ],
+     "ex": "Integridad: solo los autorizados modifican, y solo de las formas autorizadas.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes no es una estrategia de selección de contraseña?</p>",
+     "op": [
+      [
+       "Verificación proactiva de las contraseñas",
+       false
+      ],
+      [
+       "Educación de los usuarios",
+       false
+      ],
+      [
+       "Verificación correctiva de las contraseñas",
+       true
+      ],
+      [
+       "Contraseñas generadas por la PC",
+       false
+      ],
+      [
+       "Verificación reactiva de las contraseñas",
+       false
+      ]
+     ],
+     "ex": "Las estrategias son: educar al usuario, contraseñas generadas por la computadora, verificación reactiva y verificación proactiva.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Indique cuál de las siguientes amenazas es activa:</p>",
+     "op": [
+      [
+       "Análisis de tráfico",
+       false
+      ],
+      [
+       "Modificación de mensajes",
+       true
+      ],
+      [
+       "Revelación de contenido de mensajes",
+       false
+      ],
+      [
+       "Lectura del archivo de contraseñas",
+       false
+      ]
+     ],
+     "ex": "Las pasivas solo escuchan (revelar contenido, analizar el tráfico). Las activas cambian algo: suplantación, reenvío, modificación y denegación de servicio.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Las clases de intrusos son</p>",
+     "op": [
+      [
+       "Parásito, oculto y residente.",
+       false
+      ],
+      [
+       "Anfitrión, abusador y encubierto",
+       false
+      ],
+      [
+       "Ilegítimo, desautorizado y abusador",
+       false
+      ],
+      [
+       "Suplantador, clandestino y abusador",
+       true
+      ]
+     ],
+     "ex": "Suplantador (usa una cuenta ajena, viene de afuera), abusador (usuario legítimo que se excede) y clandestino (toma el control como supervisor y borra rastros).",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué tipos de ataques permite prevenir el cifrado de datos...</p>",
+     "op": [
+      [
+       "Disponibilidad",
+       false
+      ],
+      [
+       "Activos",
+       false
+      ],
+      [
+       "Integridad",
+       false
+      ],
+      [
+       "Pasivos",
+       true
+      ]
+     ],
+     "ex": "Los pasivos son difíciles de detectar, así que se previenen: si se cifra, lo que se escucha no se entiende. Los activos se detectan y se recupera.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La integridad garantiza que la información:</p>",
+     "op": [
+      [
+       "Sólo sea leída e interpretada por personas autorizadas",
+       false
+      ],
+      [
+       "No se altere durante su transmisión",
+       true
+      ],
+      [
+       "Llegue cifrada al destinatario",
+       false
+      ],
+      [
+       "Esté disponible en todo momento",
+       false
+      ]
+     ],
+     "ex": "Que no se altere. Leerla solo los autorizados es confidencialidad; que esté siempre, disponibilidad.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Un abusador es una persona no autorizada a utilizar el sistema y se hace pasar por otro usuario legítimo.:</p>",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Eso describe al suplantador. El abusador es un usuario legítimo que accede a lo que no le corresponde o abusa de sus privilegios.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La fabricación como amenaza a la seguridad es un ataque a…</p>",
+     "op": [
+      [
+       "La autenticidad",
+       true
+      ],
+      [
+       "La integridad",
+       false
+      ],
+      [
+       "La disponibilidad",
+       false
+      ],
+      [
+       "La confidencialidad",
+       false
+      ]
+     ],
+     "ex": "Interrupción → disponibilidad · Interceptación → confidencialidad (secreto) · Modificación → integridad · Fabricación → autenticidad.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La interrupción como amenaza a la seguridad es un ataque a…</p>",
+     "op": [
+      [
+       "La confidencialidad",
+       false
+      ],
+      [
+       "La disponibilidad",
+       true
+      ],
+      [
+       "La integridad",
+       false
+      ],
+      [
+       "La autenticidad",
+       false
+      ]
+     ],
+     "ex": "Interrumpir es dejar un recurso fuera de servicio: ataca la disponibilidad.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La modificación como amenaza a la seguridad es un ataque a…</p>",
+     "op": [
+      [
+       "La confidencialidad",
+       false
+      ],
+      [
+       "La integridad",
+       true
+      ],
+      [
+       "La disponibilidad",
+       false
+      ],
+      [
+       "La autenticidad",
+       false
+      ]
+     ],
+     "ex": "Alterar datos o mensajes ataca la integridad. Hacerse pasar por otro (fabricación) es lo que ataca la autenticidad.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la protección de contraseñas, ¿a qué se denomina aderezo o semilla?</p>",
+     "op": [
+      [
+       "Algoritmo Estándar de Cifrado de Datos (DES)",
+       false
+      ],
+      [
+       "Salida resultante del algoritmo de cifrado",
+       false
+      ],
+      [
+       "Esquema utilizado en los SO donde la contraseña se almacena sin cifrar",
+       false
+      ],
+      [
+       "Valor que modifica la contraseña ingresada para la rutina de cifrado.",
+       true
+      ]
+     ],
+     "ex": "La semilla (salt) es un valor (en Unix, ligado a la hora de creación) que se mezcla con la contraseña antes de cifrarla, y se guarda junto al resultado.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la protección de contraseñas, el aderezo o semilla se utiliza para diferentes funciones. ¿Cuál de las siguientes NO es una de sus funciones?</p>",
+     "op": [
+      [
+       "Incrementar la longitud de la contraseña haciéndola más fuerte.",
+       false
+      ],
+      [
+       "Recuperar las contraseñas olvidadas.",
+       true
+      ],
+      [
+       "Permitir y ocultar contraseñas duplicadas de diferentes usuarios",
+       false
+      ],
+      [
+       "Evitar la utilización de implementaciones de hardware de DES (Data Encryption Standard)",
+       false
+      ]
+     ],
+     "ex": "La semilla evita que dos contraseñas iguales se vean iguales, alarga la clave efectiva y complica los ataques con DES por hardware. No sirve para recuperar nada.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La verificación proactiva de las contraseñas implica…</p>",
+     "op": [
+      [
+       "El sistema intenta descubrir contraseñas adivinables, las cancela y le notifica al usuario.",
+       false
+      ],
+      [
+       "Se permite a los usuarios seleccionar su propia contraseña. El sistema la verifica y la acepta o la rechaza",
+       true
+      ],
+      [
+       "Aplicar diferentes algoritmos de hardware para la generación de contraseñas",
+       false
+      ],
+      [
+       "Encontrar un equilibrio en cuanto a la exigencia de una contraseña fuerte y la aceptación por parte del usuario",
+       false
+      ],
+      [
+       "Probar las contraseñas más vulnerables cuando se crean",
+       false
+      ]
+     ],
+     "ex": "Proactiva: se revisa en el momento de elegirla y, si es débil, no se acepta.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Indique características de la verificación «proactiva» de las contraseñas:</p>",
+     "op": [
+      [
+       "El administrador debe encontrar un equilibrio en cuanto a la exigencia de una contraseña fuerte y la aceptación por parte del usuario",
+       true
+      ],
+      [
+       "El sistema intenta descubrir contraseñas adivinables, las cancela y le notifica al usuario",
+       false
+      ],
+      [
+       "Se permite a los usuarios seleccionar su propia contraseña. El sistema la verifica y la acepta o la rechaza",
+       true
+      ],
+      [
+       "Las contraseñas débiles quedan vulnerables hasta que se detectan",
+       false
+      ]
+     ],
+     "ex": "Se verifica al crearla, y el truco es exigir lo suficiente sin que el usuario termine anotándola. Las otras dos describen la reactiva.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La verificación reactiva de las contraseñas implica…</p>",
+     "op": [
+      [
+       "El sistema intenta descubrir contraseñas adivinables, las cancela y le notifica al usuario",
+       true
+      ],
+      [
+       "Aplicar diferentes algoritmos de hardware para la generación de contraseñas",
+       false
+      ],
+      [
+       "Encontrar un equilibrio en cuanto a la exigencia de una contraseña fuerte y la aceptación por parte del usuario",
+       false
+      ],
+      [
+       "Probar las contraseñas más vulnerables cuando se crean",
+       false
+      ],
+      [
+       "Se permite a los usuarios seleccionar su propia contraseña. El sistema la verifica y la acepta o la rechaza",
+       false
+      ]
+     ],
+     "ex": "Reactiva: el sistema corre cada tanto su propio adivinador; las débiles quedan expuestas hasta que las encuentra.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Los registros de auditoría, como herramienta útil para la detección de intrusos, se componen de los siguientes elementos:</p>",
+     "op": [
+      [
+       "Sujeto - Objeto - Recurso - Sello de tiempo - Clave",
+       false
+      ],
+      [
+       "Sujeto - Acción - Objeto - Uso de recursos - Sello de tiempo",
+       true
+      ],
+      [
+       "Sujeto - Acción - Objeto - Programa - Sello de tiempo",
+       false
+      ],
+      [
+       "Sujeto - Acción - Recurso - Sello de tiempo - Destino",
+       false
+      ]
+     ],
+     "ex": "Cada registro dice quién (sujeto), qué hizo (acción), sobre qué (objeto), si hubo excepción, cuántos recursos usó y cuándo (sello de tiempo).",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de los siguientes software maliciosos requieren un programa anfitrión?</p>",
+     "op": [
+      [
+       "Zombies",
+       false
+      ],
+      [
+       "Puerta secreta",
+       true
+      ],
+      [
+       "Gusano",
+       false
+      ],
+      [
+       "Virus",
+       true
+      ],
+      [
+       "Troyanos",
+       true
+      ]
+     ],
+     "ex": "Necesitan anfitrión (son fragmentos de otro programa): puerta secreta, bomba lógica, troyano y virus. Son independientes: gusano y zombi.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles de los siguientes software maliciosos NO requieren un programa anfitrión?</p>",
+     "op": [
+      [
+       "Zombies",
+       true
+      ],
+      [
+       "Gusano",
+       true
+      ],
+      [
+       "Troyanos",
+       false
+      ],
+      [
+       "Virus",
+       false
+      ],
+      [
+       "Puerta secreta",
+       false
+      ]
+     ],
+     "ex": "Gusanos y zombis son programas que se ejecutan solos. El resto vive adentro de otro programa.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles son características de un virus?</p>",
+     "op": [
+      [
+       "Malware que utiliza las conexiones de red para expandirse de un sistema a otro a través de correo electrónico, ejecución remota, conexión remota",
+       false
+      ],
+      [
+       "Malware que toma el control de otra PC conectada a Internet y la utiliza para lanzar ataques que son difíciles de rastrear",
+       false
+      ],
+      [
+       "Malware que puede infectar otros programas agregándoles la copia del software malicioso",
+       true
+      ],
+      [
+       "Son desarrollados específicamente para un determinado sistema operativo aprovechando sus debilidades",
+       true
+      ],
+      [
+       "Programa o fragmento de código diseñado para provocar daños en un dispositivo",
+       true
+      ]
+     ],
+     "ex": "El virus infecta otros programas copiándose en ellos y suele aprovechar debilidades de un SO en particular. Expandirse por la red es del gusano; usar la PC para atacar, del zombi.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Marque cuáles son algunas estrategias de los antivirus para detectar virus:</p>",
+     "op": [
+      [
+       "Registrar las pulsaciones del teclado y guardarlas en un archivo o enviarlas por Internet",
+       false
+      ],
+      [
+       "Escanear los archivos buscando patrones de código similares a los que utilizan los virus",
+       true
+      ],
+      [
+       "Ejecutar el software en máquinas virtuales para detectar instrucciones maliciosas",
+       true
+      ],
+      [
+       "Recopilar información sobre las actividades realizadas por el usuario a través de las cookies de los navegadores",
+       false
+      ],
+      [
+       "El software antivirus posee una base de datos donde almacena la firma de virus conocidos",
+       true
+      ]
+     ],
+     "ex": "Firmas de virus conocidos, búsqueda heurística de código parecido y ejecución en un entorno controlado (descifrado genérico). Registrar teclas es un keylogger y las cookies, spyware.",
+     "fuente": "Repaso del 3º (2024)"
+    }
+   ]
+  },
+  {
+   "titulo": "Procesamiento distribuido",
+   "descripcion": "Cliente/servidor, middleware, paso de mensajes y clústeres.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>Se realiza la comprobación de errores y acuse de recibo en el paso distribuido de mensajes de....</p>",
+     "op": [
+      [
+       "primitivas no bloqueantes",
+       false
+      ],
+      [
+       "Servicio fiable",
+       true
+      ],
+      [
+       "primitivas asíncronas",
+       false
+      ],
+      [
+       "Servicio no fiable",
+       false
+      ]
+     ],
+     "ex": "El servicio fiable garantiza la entrega (con acuse de recibo, retransmisión y control de errores). El no fiable manda y no confirma nada.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes NO es una clasificación de los tipos de aplicaciones cliente/servidor?</p>",
+     "op": [
+      [
+       "Procesamiento basado en el disco",
+       true
+      ],
+      [
+       "Procesamiento basado en el cliente",
+       false
+      ],
+      [
+       "Procesamiento basado en el servidor",
+       false
+      ],
+      [
+       "Procesamiento basado en mainframes (host)",
+       false
+      ]
+     ],
+     "ex": "Las clases son: basado en el host, en el servidor, en el cliente y cooperativo.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La siguiente afirmación: es un conjunto de herramientas que brindan acceso uniforme a los recursos del sistema a través de todas las plataformas, corresponde a...</p>",
+     "op": [
+      [
+       "RPC",
+       false
+      ],
+      [
+       "Middleware",
+       true
+      ],
+      [
+       "APIs",
+       false
+      ],
+      [
+       "Gateway",
+       false
+      ]
+     ],
+     "ex": "Es la definición de middleware. Las RPC son una forma de implementarlo.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de las siguientes es una ventaja de las agrupaciones?</p>",
+     "op": [
+      [
+       "Relación precio/rendimiento",
+       false
+      ],
+      [
+       "Alta disponibilidad",
+       false
+      ],
+      [
+       "Escalabilidad absoluta",
+       false
+      ],
+      [
+       "Escalabilidad incremental",
+       false
+      ],
+      [
+       "Todas las anteriores son ventajas de las agrupaciones",
+       true
+      ]
+     ],
+     "ex": "Stallings: escalabilidad absoluta e incremental, alta disponibilidad y mejor relación precio/rendimiento.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>La tolerancia a fallos en los sistemas distribuidos se implementa con:</p>",
+     "op": [
+      [
+       "La recuperación del software (datos y comunicación).",
+       true
+      ],
+      [
+       "La redundancia de hardware (incluyendo las conexiones).",
+       true
+      ],
+      [
+       "El trabajo concurrente de los nodos",
+       false
+      ],
+      [
+       "El procesamiento independiente que puede realizar cada computadora.",
+       false
+      ],
+      [
+       "El crecimiento incremental que caracteriza a este tipo de sistemas.",
+       false
+      ]
+     ],
+     "ex": "Para aguantar fallas hace falta hardware de repuesto y software que recupere datos y comunicaciones.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En los sistemas distribuidos, una agrupación (clúster) es:</p>",
+     "op": [
+      [
+       "Un conjunto de protocolos de comunicación que permiten que un grupo de discos funcionen como uno solo",
+       false
+      ],
+      [
+       "Un grupo de procesos servidores que se ejecutan en una gran computadora llamada servidor",
+       false
+      ],
+      [
+       "Un grupo de computadores completos interconectados que dan la ilusión de ser una sola máquina",
+       true
+      ],
+      [
+       "Un grupo de terminales interconectadas y conectadas a una computadora central encargada de todo el procesamiento",
+       false
+      ]
+     ],
+     "ex": "Cada nodo es una computadora completa; trabajan juntas como un recurso único.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>La capa de middleware en una agrupación en los sistemas distribuidos permite que el usuario:</p>",
+     "op": [
+      [
+       "Vea una única jerarquía de directorios",
+       true
+      ],
+      [
+       "Se identifique en su computador individual y no en la red",
+       false
+      ],
+      [
+       "Vea e identifique cada subred que componen la agrupación",
+       false
+      ],
+      [
+       "Se identifique en la agrupación y no en un computador individual",
+       true
+      ],
+      [
+       "Vea e identifique distintos sistemas de archivos",
+       false
+      ]
+     ],
+     "ex": "El middleware da la imagen de sistema único: un punto de entrada, una sola jerarquía de archivos, una sola identificación.",
+     "fuente": "Repaso del 3º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>La capa de middleware en una agrupación en los sistemas distribuidos:</p>",
+     "op": [
+      [
+       "Permite que el usuario vea e identifique distintos sistemas de archivos",
+       false
+      ],
+      [
+       "Permite que el usuario vea e identifique cada subred que componen la agrupación",
+       false
+      ],
+      [
+       "Permite construir aplicaciones que utilicen el mismo método para acceder a los datos, independientemente de su ubicación",
+       true
+      ],
+      [
+       "Se identifique en su computador individual y no en la red",
+       false
+      ],
+      [
+       "Facilita la implementación de la aplicación en diferentes tipos de servidores y estaciones de trabajo",
+       true
+      ]
+     ],
+     "ex": "El middleware da interfaces y protocolos estándar: la aplicación accede igual a los datos, estén donde estén, y se puede llevar a otras plataformas.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En el procesamiento basado en el cliente (marque una o más de una):</p>",
+     "op": [
+      [
+       "El servidor realiza la validación de datos y algunas funciones de la lógica de la base de datos",
+       true
+      ],
+      [
+       "Casi todo el procesamiento se realiza en el cliente (cliente pesado)",
+       true
+      ],
+      [
+       "Proporciona mayor productividad a los usuarios y mayor eficiencia de red",
+       false
+      ],
+      [
+       "El cliente proporciona la interfaz gráfica de usuario",
+       false
+      ]
+     ],
+     "ex": "El cliente hace casi todo (cliente pesado); el servidor se queda con la validación y parte de la lógica de la base de datos.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En el procesamiento cooperativo (marque una o más de una):</p>",
+     "op": [
+      [
+       "El cliente proporciona la interfaz gráfica de usuario (cliente liviano)",
+       false
+      ],
+      [
+       "La configuración es compleja de mantener y configurar",
+       true
+      ],
+      [
+       "Proporciona mayor productividad a los usuarios y mayor eficiencia de red",
+       true
+      ],
+      [
+       "Todo el procesamiento se realiza en el servidor",
+       false
+      ]
+     ],
+     "ex": "El trabajo se reparte de forma óptima entre cliente y servidor: rinde más, pero es más complejo de configurar y mantener.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En el procesamiento basado en el servidor (marque una o más de una):</p>",
+     "op": [
+      [
+       "Proporciona mayor productividad a los usuarios y mayor eficiencia de red",
+       false
+      ],
+      [
+       "Todo el procesamiento se realiza en el servidor",
+       true
+      ],
+      [
+       "El cliente proporciona la interfaz gráfica de usuario (cliente liviano)",
+       true
+      ],
+      [
+       "La configuración es compleja de mantener y configurar",
+       false
+      ]
+     ],
+     "ex": "El servidor hace todo; el cliente solo pone la interfaz gráfica (cliente liviano).",
+     "fuente": "3º parcial 2024"
+    }
+   ]
+  },
+  {
+   "titulo": "Usuarios, discos e impresión en Linux (laboratorio)",
+   "descripcion": "useradd, usermod, userdel, grupos, chown, /etc/passwd y login.defs, fdisk, mount y fstab, df y du, impresión y who.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>Para asignar a un grupo \"team1000\" el nuevo nombre \"team1243\" debemos ejecutar:</p>",
+     "op": [
+      [
+       "groupmod -n team1000 team1243",
+       false
+      ],
+      [
+       "groupmod -n team1243 team1000",
+       true
+      ],
+      [
+       "groupmod -l team1000 team1243",
+       false
+      ],
+      [
+       "grename team1000 team1243",
+       false
+      ],
+      [
+       "groupmod -l team1243 team1000",
+       false
+      ]
+     ],
+     "ex": "groupmod -n NUEVO_NOMBRE grupo: el nombre nuevo va después de -n y el grupo que se modifica, al final.",
+     "fuente": "Simulacro de laboratorio del 3º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para asignar a un usuario: legajo200, un nuevo homedirectory (directorio de conexión) llamado /home/tester30, debemos ejecutar:</p>",
+     "op": [
+      [
+       "usermod -d legajo200 /home/tester30",
+       false
+      ],
+      [
+       "usermod -d /home/tester30 legajo200",
+       true
+      ],
+      [
+       "usermod -d /home/tester30 /home/legajo200",
+       false
+      ],
+      [
+       "usermod -d /home/legajo200 /home/tester30",
+       false
+      ],
+      [
+       "newdir -d /home/tester30 legajo200",
+       false
+      ]
+     ],
+     "ex": "usermod -d DIRECTORIO usuario: el directorio de conexión nuevo va después de -d y el usuario al final.",
+     "fuente": "Simulacro de laboratorio del 3º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El punto de montaje es un archivo de tipo:</p>",
+     "op": [
+      [
+       "regular",
+       false
+      ],
+      [
+       "especial de carácter",
+       false
+      ],
+      [
+       "directorio",
+       true
+      ],
+      [
+       "especial de bloque",
+       false
+      ],
+      [
+       "tubería",
+       false
+      ]
+     ],
+     "ex": "Se monta sobre un directorio (por ejemplo /media/pendrive): desde ahí se ve la raíz del sistema de archivos montado.",
+     "fuente": "Simulacro de laboratorio del 3º (2024)"
+    },
+    {
+     "tipo": "escribir",
+     "en": "<p>Escriba el nombre del comando que permite saber los usuarios conectados y qué proceso está ejecutando (comando sin las opciones ni parámetros)</p>",
+     "resp": [
+      "w"
+     ],
+     "ph": "Escribí el comando",
+     "ex": "w muestra quién está conectado y qué está haciendo (el proceso actual). who solo dice quién y en qué terminal.",
+     "fuente": "3º parcial 2K7 (2023)"
+    },
+    {
+     "tipo": "escribir",
+     "en": "<p>Escriba el nombre del comando que visualiza una línea por cada usuario conectado al sistema.</p>",
+     "resp": [
+      "who"
+     ],
+     "ph": "Escribí el comando",
+     "ex": "who: un renglón por sesión (usuario, terminal, hora). users los pone a todos en un renglón.",
+     "fuente": "3º parcial 2K7 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuáles son los pasos para poder utilizar una partición recién creada?</p>",
+     "op": [
+      [
+       "Crear punto de montaje y activar la partición",
+       false
+      ],
+      [
+       "Sincronizar datos y activar partición swap",
+       false
+      ],
+      [
+       "Activar punto de montaje y montar la partición creada.",
+       false
+      ],
+      [
+       "Crear sistema de archivos, crear punto de montaje y montar la partición creada",
+       true
+      ]
+     ],
+     "ex": "mkfs (formato), mkdir (el punto de montaje) y mount.",
+     "fuente": "3º parcial 2K7 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para contar los usuarios que están creados y que pertenecen al grupo 1342 debemos ejecutar:</p>",
+     "op": [
+      [
+       "who | cut -d' ' -f4 | grep 1342 | wc -l",
+       false
+      ],
+      [
+       "grep 1342 cut -d':' -f4 /etc/passwd | wc -l",
+       false
+      ],
+      [
+       "cut -d':' -f4 /etc/passwd | grep 1342 | wc -l",
+       true
+      ],
+      [
+       "cut -d':' -f4 /etc/passwd | wc -l | grep 1342",
+       false
+      ]
+     ],
+     "ex": "El 4º campo de /etc/passwd es el GID primario: se corta, se filtra el 1342 y se cuentan los renglones. Para no contar 13420, mejor <code>grep -x 1342</code>.",
+     "fuente": "3º parcial 2K7 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Los discos duros, pendrives, CD, etc, son dispositivos que se modelan por medio de ...</p>",
+     "op": [
+      [
+       "Archivos especiales de bloque",
+       true
+      ],
+      [
+       "Una estructura abstracta que representa un dispositivo",
+       false
+      ],
+      [
+       "Archivos especiales de carácter",
+       false
+      ],
+      [
+       "Archivos de configuración de discos",
+       false
+      ]
+     ],
+     "ex": "En /dev, los discos son especiales de bloque (b en ls -l); las terminales y el teclado, de carácter (c).",
+     "fuente": "3º parcial 2K7 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Con qué comando se puede configurar la contraseña a un usuario?</p>",
+     "op": [
+      [
+       "pwd",
+       false
+      ],
+      [
+       "passwd",
+       true
+      ],
+      [
+       "/etc/shadow",
+       false
+      ],
+      [
+       "/etc/passwd",
+       false
+      ]
+     ],
+     "ex": "passwd usuario. pwd muestra el directorio actual; los otros dos son archivos.",
+     "fuente": "3º parcial 2K7 (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El comando lpq permite:</p>",
+     "op": [
+      [
+       "Enviar un trabajo a la cola de impresión",
+       false
+      ],
+      [
+       "Modificar el orden de los trabajos en la cola de impresión",
+       false
+      ],
+      [
+       "Visualizar la cola de impresión",
+       true
+      ],
+      [
+       "Imprimir los trabajos que hay en la cola de impresión",
+       false
+      ],
+      [
+       "Borrar un trabajo de la cola de impresión",
+       false
+      ]
+     ],
+     "ex": "lpq muestra la cola; lpr manda a imprimir y lprm saca trabajos.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para imprimir 5 copias del archivo notas.txt, la línea de comandos requerida es:</p>",
+     "op": [
+      [
+       "lpr -#5 notas.txt",
+       true
+      ],
+      [
+       "lpd -#5 notas.txt",
+       false
+      ],
+      [
+       "printer -num5 notas.txt",
+       false
+      ],
+      [
+       "lprm -#5 notas.txt",
+       false
+      ]
+     ],
+     "ex": "lpr imprime y -# indica la cantidad de copias. lpd es el demonio de impresión y lprm borra trabajos.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Al ejecutar <b>useradd -g cómputos -G sistemas -d /opt/desarrollo comp34</b>, el grupo primario del usuario creado es:</p>",
+     "op": [
+      [
+       "desarrollo",
+       false
+      ],
+      [
+       "sistemas",
+       false
+      ],
+      [
+       "comp34",
+       false
+      ],
+      [
+       "cómputos",
+       true
+      ]
+     ],
+     "ex": "-g es el grupo primario, -G los secundarios y -d el directorio de conexión (/opt/desarrollo). El usuario es comp34, el último argumento.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Al ejecutar <b>useradd -g tasadores -G inmuebles -d /opt/inmo32 tas320</b>, el directorio /opt/inmo32 es:</p>",
+     "op": [
+      [
+       "Un directorio compartido por el grupo inmuebles",
+       false
+      ],
+      [
+       "El grupo secundario de tas320",
+       false
+      ],
+      [
+       "El directorio de conexión de tas320",
+       true
+      ],
+      [
+       "El shell de tas320",
+       false
+      ]
+     ],
+     "ex": "-d indica el directorio de conexión (home). El grupo primario es tasadores y el secundario, inmuebles.",
+     "fuente": "3º parcial 2K7 (2023)"
+    },
+    {
+     "tipo": "escribir",
+     "en": "<p>Escriba el comando que sirve para saber qué archivos ocupan más espacio.</p>",
+     "resp": [
+      "du"
+     ],
+     "ph": "Escribí el comando",
+     "ex": "du (disk usage) da lo que ocupa cada archivo y directorio; df, el espacio de cada sistema de archivos montado.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Los sistemas de archivos propios de Linux son del tipo:</p>",
+     "op": [
+      [
+       "proc",
+       false
+      ],
+      [
+       "ext*",
+       true
+      ],
+      [
+       "none",
+       false
+      ],
+      [
+       "vfat",
+       false
+      ],
+      [
+       "iso9660",
+       false
+      ]
+     ],
+     "ex": "ext2, ext3, ext4. vfat es de Windows (FAT), iso9660 de los CD y proc es un sistema de archivos virtual.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La siguiente información se encuentra almacenada en el archivo:</p><pre>/dev/hda2   /                ext4   defaults         1  1\n/dev/hda3   swap             swap   swap             0  0\n/dev/sda1   /media/pendrive  vfat   rw,user,noauto   0  0</pre>",
+     "op": [
+      [
+       "/mnt",
+       false
+      ],
+      [
+       "/etc/mtab",
+       false
+      ],
+      [
+       "/media",
+       false
+      ],
+      [
+       "/media/mount",
+       false
+      ],
+      [
+       "/mountpoint",
+       false
+      ],
+      [
+       "/etc/fstab",
+       true
+      ]
+     ],
+     "ex": "Es /etc/fstab: dispositivo, punto de montaje, tipo, opciones, dump y orden de chequeo. /etc/mtab tiene lo que está montado ahora.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué archivo es procesado secuencialmente por el demonio init para montar las particiones que se especificaron para ser montadas automáticamente en cada arranque del sistema?</p>",
+     "op": [
+      [
+       "/etc/shadow",
+       false
+      ],
+      [
+       "/proc/swaps",
+       false
+      ],
+      [
+       "/etc/fstab",
+       true
+      ],
+      [
+       "/proc/meminfo",
+       false
+      ],
+      [
+       "/etc/gshadow",
+       false
+      ],
+      [
+       "/etc/passwd",
+       false
+      ],
+      [
+       "/dev",
+       false
+      ],
+      [
+       "/etc/group",
+       false
+      ]
+     ],
+     "ex": "Al arrancar se monta lo de /etc/fstab (salvo lo marcado noauto).",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para contar los usuarios que están en sesión de trabajo debemos ejecutar:</p>",
+     "op": [
+      [
+       "wc -l /etc/passwd",
+       false
+      ],
+      [
+       "wc -l /etc/users",
+       false
+      ],
+      [
+       "cat /etc/passwd | wc -l",
+       false
+      ],
+      [
+       "who | wc -l",
+       true
+      ]
+     ],
+     "ex": "who da un renglón por usuario conectado. /etc/passwd tiene todas las cuentas, conectadas o no.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>chown abeas:contaduría librom</b></p>",
+     "op": [
+      [
+       "Le asigna al usuario abeas los archivos contaduría y librom",
+       false
+      ],
+      [
+       "A los usuarios abeas y contaduría les asigna el archivo librom",
+       false
+      ],
+      [
+       "Cambia a los usuarios abeas y contaduría al grupo librom",
+       false
+      ],
+      [
+       "Le asigna el dueño abeas y el grupo contaduría al archivo librom",
+       true
+      ],
+      [
+       "Le asigna al archivo librom como dueños a los usuarios abeas y contaduría",
+       false
+      ]
+     ],
+     "ex": "chown usuario:grupo archivo cambia el dueño y el grupo del archivo.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Linux permite gestionar los usuarios que tendrán acceso al sistema. Para agregar un usuario, modificar sus datos y eliminarlo, se usan:</p>",
+     "op": [
+      [
+       "passwd · usermod · rmuser",
+       false
+      ],
+      [
+       "adduser (o useradd) · usermod · userdel",
+       true
+      ],
+      [
+       "useradd · chuser · deluser -r",
+       false
+      ],
+      [
+       "adduser · chown · userdel",
+       false
+      ]
+     ],
+     "ex": "Alta con useradd (o adduser, que pregunta los datos), cambios con usermod y baja con userdel.",
+     "fuente": "Simulacro del 3º (2023)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El punto de montaje es:</p>",
+     "op": [
+      [
+       "Es un archivo de tipo especial",
+       false
+      ],
+      [
+       "El dispositivo que almacena un sistema de archivos",
+       false
+      ],
+      [
+       "Es un sistema de archivos montado",
+       false
+      ],
+      [
+       "La raíz de un sistema de archivos",
+       true
+      ],
+      [
+       "Un método para montar dispositivos",
+       false
+      ]
+     ],
+     "ex": "Es el directorio donde se engancha el sistema de archivos montado: pasa a ser su raíz.",
+     "fuente": "Simulacro del 3º (2022)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué comando permite manipular o administrar particiones de disco?</p>",
+     "op": [
+      [
+       "fd",
+       false
+      ],
+      [
+       "mount",
+       false
+      ],
+      [
+       "fdisk",
+       true
+      ],
+      [
+       "mtab",
+       false
+      ],
+      [
+       "mkfs",
+       false
+      ]
+     ],
+     "ex": "fdisk crea, borra y cambia particiones; mkfs les da formato y mount las monta.",
+     "fuente": "Simulacro del 3º (2022)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Marque las características que distinguen a una partición activa:</p>",
+     "op": [
+      [
+       "Debe contener los archivos necesarios para iniciar el sistema.",
+       true
+      ],
+      [
+       "Debe contener un Sistema Operativo.",
+       true
+      ],
+      [
+       "Debe permitir la interactividad con el usuario.",
+       false
+      ],
+      [
+       "Debe contener un Sistema de Archivos.",
+       true
+      ],
+      [
+       "Son divisiones lógicas del disco.",
+       false
+      ],
+      [
+       "Puede haber más de una.",
+       false
+      ]
+     ],
+     "ex": "La activa es desde la que se arranca: tiene formato, un SO y sus archivos de inicio. Hay una sola.",
+     "fuente": "Simulacro del 3º (2022)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para averiguar el rango de valores de ID disponibles para asignar a los usuarios, debemos visualizar el contenido del archivo:</p>",
+     "op": [
+      [
+       "/etc/shadow",
+       false
+      ],
+      [
+       "/etc/passwd",
+       false
+      ],
+      [
+       "/etc/loguser",
+       false
+      ],
+      [
+       "/etc/uid",
+       false
+      ],
+      [
+       "/etc/login.defs",
+       true
+      ]
+     ],
+     "ex": "En /etc/login.defs están UID_MIN, UID_MAX, GID_MIN y los valores por defecto de las contraseñas.",
+     "fuente": "Simulacro del 3º (2022)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para contar los usuarios que están creados y que pertenecen al grupo 1357 debemos ejecutar:</p>",
+     "op": [
+      [
+       "cut -d: -f4 /etc/passwd | grep 1357 | wc -l",
+       true
+      ],
+      [
+       "cut -d: -f4 /etc/passwd | wc -l | grep 1357",
+       false
+      ],
+      [
+       "grep 1357 cut -d: -f4 /etc/passwd | wc -l",
+       false
+      ],
+      [
+       "who | cut -d\" \" -f4 | grep 1357 | wc -l",
+       false
+      ]
+     ],
+     "ex": "El 4º campo de /etc/passwd es el GID primario: se corta, se filtra el 1357 y se cuentan los renglones. Para no contar 13570, mejor <code>grep -x 1357</code>.",
+     "fuente": "Simulacro del 3º (2022)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El archivo de configuración /etc/passwd contiene:</p>",
+     "op": [
+      [
+       "Datos de todas las cuentas de usuarios creadas en el sistema.",
+       true
+      ],
+      [
+       "Las rutas, claves y permisos de los directorios de conexión",
+       false
+      ],
+      [
+       "Las claves de acceso para cada usuario.",
+       false
+      ],
+      [
+       "Los grupos y usuarios asignados a un archivo",
+       false
+      ]
+     ],
+     "ex": "usuario:x:UID:GID:comentario:home:shell, uno por cuenta. Las contraseñas cifradas están en /etc/shadow.",
+     "fuente": "Simulacro del 3º (2022)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál es la función del comando chsh?</p>",
+     "op": [
+      [
+       "Variable de entorno para guardar el shell de un usuario.",
+       false
+      ],
+      [
+       "Muestra el shell que pertenece al usuario",
+       false
+      ],
+      [
+       "Cambia el propietario de un archivo",
+       false
+      ],
+      [
+       "Permite cambiar el intérprete de comandos del usuario",
+       true
+      ],
+      [
+       "Define la variable que habilita el uso del shell",
+       false
+      ]
+     ],
+     "ex": "chsh (change shell) cambia el shell de conexión; los válidos están en /etc/shells.",
+     "fuente": "Simulacro del 3º (2022)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dado un usuario llamado estudiante20 y un grupo llamado tp1 (ambos ya existentes en el sistema), para incorporar al usuario estudiante20 al grupo tp1 podemos ejecutar:</p>",
+     "op": [
+      [
+       "gpasswd -a estudiante20 tp1",
+       true
+      ],
+      [
+       "groupmod -n usuario20 tp1",
+       false
+      ],
+      [
+       "gpasswd -d estudiante20 tp1",
+       false
+      ],
+      [
+       "groupadd usuario20 tp1",
+       false
+      ],
+      [
+       "groupmod -n tp1 usuario20",
+       false
+      ],
+      [
+       "groupadd -n tp1",
+       false
+      ],
+      [
+       "groupadd -n usuario20",
+       false
+      ],
+      [
+       "groupadd tp1 usuario20",
+       false
+      ]
+     ],
+     "ex": "gpasswd -a usuario grupo agrega y -d saca. También sirve <code>usermod -aG tp1 estudiante20</code>.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Mostrar únicamente para el dispositivo /dev/ubdc la siguiente información: la cantidad de bloques, los usados, los libres, el porcentaje usado y el punto de montaje.</p>",
+     "op": [
+      [
+       "df /dev/ubdc",
+       true
+      ],
+      [
+       "df -i /dev/ubdc",
+       false
+      ],
+      [
+       "df -a",
+       false
+      ],
+      [
+       "mount",
+       false
+      ],
+      [
+       "du -a /dev/ubdc",
+       false
+      ],
+      [
+       "df",
+       false
+      ],
+      [
+       "du /dev/ubdc",
+       false
+      ],
+      [
+       "df .",
+       false
+      ]
+     ],
+     "ex": "df con el dispositivo muestra solo ese sistema de archivos: bloques, usados, disponibles, uso % y dónde está montado. Con -i serían i-nodos.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para asignar a un usuario ya existente, cuyo nombre es estudiante20, un nuevo directorio de conexión llamado /home/estudiante20, debemos ejecutar:</p>",
+     "op": [
+      [
+       "usermod -s /home/estudiante20 estudiante20",
+       false
+      ],
+      [
+       "usermod -d /home/estudiante20 estudiante20",
+       true
+      ],
+      [
+       "userdel -r /home/estudiante20 estudiante20",
+       false
+      ],
+      [
+       "usermod -s estudiante20 /home/estudiante20",
+       false
+      ],
+      [
+       "useradd -s estudiante20 /home/estudiante20",
+       false
+      ],
+      [
+       "useradd -d /home/estudiante20 estudiante20",
+       false
+      ],
+      [
+       "usermod -d estudiante20 /home/estudiante20",
+       false
+      ],
+      [
+       "useradd -s /home/estudiante20 estudiante20",
+       false
+      ]
+     ],
+     "ex": "Ya existe, así que es usermod; -d es el directorio de conexión (-s sería el shell) y el usuario va al final.",
+     "fuente": "3º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Para eliminar del sistema el registro de un usuario cuyo nombre es estudiante20, pero SIN borrar su directorio de conexión ni su mail spool, debemos ejecutar:</p>",
+     "op": [
+      [
+       "userdel estudiante20",
+       true
+      ],
+      [
+       "usermod estudiante20",
+       false
+      ],
+      [
+       "useradd -s estudiante20",
+       false
+      ],
+      [
+       "usermod -r estudiante20",
+       false
+      ],
+      [
+       "usermod -s estudiante20",
+       false
+      ],
+      [
+       "adduser estudiante20",
+       false
+      ],
+      [
+       "userdel -r estudiante20",
+       false
+      ],
+      [
+       "usermod -p estudiante20",
+       false
+      ]
+     ],
+     "ex": "userdel solo borra la cuenta; con -r borraría también el home y el correo.",
+     "fuente": "3º parcial 2024"
+    }
+   ]
+  }
+ ]
+}

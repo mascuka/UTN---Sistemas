@@ -3732,6 +3732,192 @@ const MATERIAS = {
       }
     ]
   },
+  // Sistemas Operativos (2º nivel, anual, 2K10 en 2024): 3 parciales, cada uno con una parte teórica (opción múltiple) y una práctica
+  // (comandos de Linux y, en el 3º, shell scripts), todo en el aula virtual, más los trabajos prácticos en grupo, en su propia parte.
+  // Archivos en material/sistemas-operativos/{p1,p2,p3,tp}/, sin metadatos ni los nombres de los autores, docentes ni del grupo:
+  // el resumen partido en tres y las guías de repaso de la cátedra salen de sop_material.py; los machetes y los TP, de sop_apuntes.py;
+  // los exámenes en papel, de sop_parciales.py (los scripts, corridos con bash); los quiz y los bancos, de sop_quiz.py.
+  15: {
+    condiciones: {
+      directa: 8,
+      regular: 4,
+      aclaracion: "Cada parcial tiene una nota del teórico y otra del práctico (2K10). Con todos los TP aprobados y los seis parciales con 8 o más, se aprueba directo. Si se tiene 8 o más en los tres prácticos y al menos 4 en los teóricos, es promoción práctica (al final se rinde solo la teoría); al revés, promoción teórica. Con todo al menos en 4 (55 %), se regulariza.",
+      requisitos: [
+        { titulo: "Parciales teóricos", corto: "3 teóricos ≥ 4", detalle: "De opción múltiple en el aula virtual: el 1º de las unidades 1 a 3, el 2º de las unidades 3 y 4, y el 3º de las unidades 5 a 7. Se puede recuperar uno. Sus preguntas están en el quiz de cada parcial." },
+        { titulo: "Parciales prácticos", corto: "3 prácticos ≥ 4", detalle: "En la máquina del laboratorio, en el aula virtual: comandos de Linux en el 1º y el 2º, y shell scripts con comandos de usuarios y discos en el 3º. Se puede recuperar uno." },
+        { titulo: "Trabajos prácticos", corto: "Todos los TP en grupo", detalle: "Integradores y en grupo, se suben al aula virtual: instalar Ubuntu en una máquina virtual y, después, shell scripts de administración de procesos, memoria y usuarios. Se puede recuperar uno." },
+        { titulo: "Asistencia", corto: "Asistencia", detalle: "Se pide asistencia a las clases." }
+      ]
+    },
+    comisiones: [
+      { comision: "2K10", profesor: "Félix Domingo Piozzi", rol: "Teórico", recomendada: true, comentario: "Excelente, explica bien, buena persona.", examen: "En el aula virtual: opción múltiple del teórico y, en el laboratorio, comandos de Linux y shell scripts" },
+      { comision: "2K10", profesor: "Nicolás Leonardo Colacioppo", rol: "Práctico", recomendada: true, comentario: "Excelente, explica bien, buena persona." }
+    ],
+    parciales: [
+      {
+        id: "p1",
+        titulo: "1º Parcial",
+        descripcion: "Unidades 1 a 3: qué es un sistema operativo y cómo está armado, archivos y discos, y procesos. Se rinde en el aula virtual, en el laboratorio: la mitad es teórica (opción múltiple) y la otra mitad, comandos de Linux sobre una jerarquía de directorios o un archivo que da el enunciado (rutas, enlaces, filtros, find, permisos).",
+        secciones: ["teorico", "practico", "parciales"],
+        quiz: "quiz/sop-1er-parcial.json",
+        quizSecciones: [
+          { t: "Introducción y estructura del sistema operativo", u: "U1", nombre: "Introducción", d: "Evolución, funciones y servicios, modo usuario y núcleo, Windows y SO modernos" },
+          { t: "Archivos, directorios y discos", u: "U2", nombre: "Archivos", d: "Operaciones, i-nodos, FAT, NTFS y la MFT, bloques, particiones y cuotas" },
+          { t: "Procesos", u: "U3", nombre: "Procesos", d: "Estados (5 y 7), suspensión, BCP, creación y cambio de proceso" },
+          { t: "Comandos de Linux (laboratorio)", u: "Práctico", nombre: "Comandos", d: "Rutas, enlaces, filtros, find, split y permisos, como en el laboratorio" }
+        ],
+        quizDetalle: "Las preguntas del 1º parcial 2024, del cuestionario de laboratorio y de los cuestionarios del campus, con la respuesta revisada y el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 1 · Introducción a los sistemas operativos", contenidos: [
+              "Qué es un SO: administrador de recursos y máquina extendida; servicios que da; evolución (procesamiento en serie, lotes, multiprogramación, tiempo compartido).",
+              "Modo usuario y modo núcleo; estructuras (monolítica, en capas, micronúcleo, cliente/servidor); la arquitectura de Windows; SO modernos y distribuidos."
+            ] },
+            { titulo: "Unidad 2 · Administración y gestión de archivos", contenidos: [
+              "Archivos y directorios: atributos y operaciones (open, seek, read, link, unlink); tabla de archivos abiertos.",
+              "Implementación: asignación contigua, lista ligada, FAT e i-nodos; NTFS y la MFT; bloques, espacio libre, particiones y cuotas de disco."
+            ] },
+            { titulo: "Unidad 3 · Administración de procesos", contenidos: [
+              "Proceso, imagen y BCP; modelos de 5 y de 7 estados con sus transiciones; suspensión e intercambio (swapping).",
+              "Creación y terminación de procesos; cambio de modo y cambio de proceso; interrupciones."
+            ] },
+            { titulo: "Práctico · Comandos de Linux", contenidos: [
+              "Rutas absolutas y relativas, ls, cd, mkdir, cp, mv, rm; enlaces duros y simbólicos (ln, ls -i).",
+              "Redirecciones y tuberías; filtros (cat, head, tail, cut, sort, uniq, grep, wc, tr); find, split, gzip y tar; permisos con chmod (octal y simbólico)."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { nivel: "esencial", nombre: "Resumen · Unidades 1, 2 y 3", detalle: "Introducción, archivos y discos y procesos, explicados en limpio con los esquemas de Stallings (38 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p1/teorico/resumen-u1-u2-u3-procesos.pdf" },
+            { nivel: "esencial", nombre: "Banco de preguntas del 1º parcial", detalle: "Las 64 preguntas teóricas del parcial 2024, de los cuestionarios del campus y de una autoevaluación, sin repetir, con la respuesta revisada y el porqué (22 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p1/teorico/banco-de-preguntas.pdf" }
+          ], videos: [] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Comandos del 1º parcial", detalle: "Todo lo que se toma en el laboratorio, en tablas con un ejemplo de cada comando: rutas, enlaces, redirecciones, filtros, find, split, gzip, tar y permisos (4 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p1/practico/comandos-del-1er-parcial.pdf" },
+            { nivel: "esencial", nombre: "Guías de repaso resueltas", nota: "De la cátedra", video: { ir: "m15/p1/practico/videos", url: "https://www.youtube.com/watch?v=RfsosFxPiy8" }, detalle: "El repaso integral de las unidades 1 y 2 y el último repaso del 1º parcial, con la resolución de la cátedra (28 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p1/practico/guias-de-repaso-resueltas.pdf" }
+          ], videos: [
+            { titulo: "Repaso práctico del 1º parcial", url: "https://www.youtube.com/watch?v=RfsosFxPiy8" }
+          ] },
+        parciales: { material: [
+            { n: 1, nombre: "1º parcial 2024 · 08/06/2024", nota: "Resuelto", detalle: "Como se vio en el aula virtual: 10 preguntas de teoría y 10 de comandos, con la opción correcta marcada a mano (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p1/parciales/parcial-2024-resuelto.pdf" },
+            { n: 2, nombre: "Cuestionario de laboratorio para el 1º parcial · 2024", nota: "Resuelto", detalle: "El de práctica que dio la cátedra antes del parcial: 10 preguntas de comandos sobre una jerarquía de directorios y un archivo (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p1/parciales/cuestionario-de-laboratorio-2024-resuelto.pdf" }
+          ], videos: [] }
+      },
+      {
+        id: "p2",
+        titulo: "2º Parcial",
+        descripcion: "Unidades 3 y 4: hilos, multiprocesamiento, concurrencia, planificación e interbloqueo, y memoria. Se rinde en el aula virtual, en el laboratorio: la mitad es teórica (opción múltiple) y la otra mitad, comandos de procesos y memoria en Linux (ps, kill, nice y renice, fg y bg, crontab, free, dd y el archivo de intercambio).",
+        secciones: ["teorico", "practico", "parciales"],
+        quiz: "quiz/sop-2do-parcial.json",
+        quizSecciones: [
+          { t: "Hilos, concurrencia, planificación e interbloqueo", u: "U3", nombre: "Hilos y planificación", d: "ULT y KLT, SMP, micronúcleo, mensajes, planificadores y algoritmos, interbloqueo" },
+          { t: "Memoria y espacio libre en disco", u: "U4", nombre: "Memoria", d: "Paginación, segmentación, memoria virtual, TLB, reemplazo y asignación" },
+          { t: "Procesos, prioridades, crontab y memoria en Linux (laboratorio)", u: "Práctico", nombre: "Comandos", d: "ps, señales, nice y renice, líneas de órdenes, crontab, free y dd" }
+        ],
+        quizDetalle: "Las preguntas del 2º parcial 2024, de sus dos simulacros de laboratorio y de un simulacro del teórico, con la respuesta revisada y el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 3 · Hilos, concurrencia y planificación", contenidos: [
+              "Hilos: estados, ULT y KLT con sus ventajas; multiprocesamiento simétrico y maestro/esclavo; micronúcleo; clústeres.",
+              "Concurrencia: procesos disjuntos e interactuantes, exclusión mutua, semáforos y paso de mensajes.",
+              "Interbloqueo: las cuatro condiciones; prevención, evitación, detección y recuperación.",
+              "Planificación a corto, mediano y largo plazo; criterios; FCFS, Round Robin, SPN, SRT, colas múltiples y retroalimentación."
+            ] },
+            { titulo: "Unidad 4 · Administración de memoria", contenidos: [
+              "Particiones fijas y dinámicas, fragmentación interna y externa; paginación y segmentación con sus tablas.",
+              "Memoria virtual: fallos de página, TLB, políticas de recuperación, ubicación, reemplazo (óptimo, LRU, FIFO, reloj), conjunto residente e hiperpaginación."
+            ] },
+            { titulo: "Práctico · Procesos y memoria en Linux", contenidos: [
+              "ps y sus columnas (PID, PPID, PRI, NI, estado); señales con kill; primer y segundo plano (&, fg, bg, jobs); nice y renice.",
+              "Líneas de órdenes (;, &&, ||), at y crontab; free y vmstat; crear y activar un archivo de intercambio con dd, mkswap y swapon; bits SUID, SGID y sticky."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { nivel: "esencial", nombre: "Resumen · Unidades 3 y 4", detalle: "Hilos, SMP, concurrencia, planificación e interbloqueo, y memoria, con los esquemas de Stallings (39 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p2/teorico/resumen-u3-hilos-planificacion-u4-memoria.pdf" },
+            { nivel: "esencial", nombre: "Banco de preguntas del 2º parcial", detalle: "Las 45 preguntas teóricas del parcial 2024 y de un simulacro del teórico, sin repetir, con la respuesta revisada y el porqué (16 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p2/teorico/banco-de-preguntas.pdf" }
+          ], videos: [] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Comandos del 2º parcial", detalle: "Procesos, señales, prioridades, líneas de órdenes, at y crontab, memoria y archivo de intercambio, y bits especiales, con un ejemplo de cada uno (4 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p2/practico/comandos-del-2do-parcial.pdf" },
+            { nivel: "esencial", nombre: "Guías de repaso resueltas", nota: "De la cátedra", detalle: "Los repasos de administración de procesos y de memoria, con la resolución de la cátedra (10 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p2/practico/guias-de-repaso-resueltas.pdf" }
+          ], videos: [] },
+        parciales: { material: [
+            { n: 1, nombre: "2º parcial 2024 · 04/10/2024", nota: "Resuelto", detalle: "Como se vio en el aula virtual: 8 preguntas de teoría y 10 de comandos (con la salida de free y de ps), con la opción correcta marcada a mano (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p2/parciales/parcial-2024-resuelto.pdf" },
+            { n: 2, nombre: "Simulacro de laboratorio del 2º parcial · 30/09/2024", nota: "Resuelto", detalle: "15 preguntas de comandos y un shell script corto, con el código y lo que muestra (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p2/parciales/simulacro-de-laboratorio-2024-resuelto.pdf" },
+            { n: 3, nombre: "Simulacro 2 adicional · 03/10/2024", nota: "Resuelto", detalle: "16 preguntas más de comandos de procesos, crontab y memoria (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p2/parciales/simulacro-2-adicional-2024-resuelto.pdf" }
+          ], videos: [] }
+      },
+      {
+        id: "p3",
+        titulo: "3º Parcial",
+        descripcion: "Unidades 5 a 7: entrada/salida, discos y RAID, seguridad y procesamiento distribuido. Se rinde en el aula virtual, en el laboratorio: la parte teórica es de opción múltiple (a veces con alguna pregunta para desarrollar) y la práctica, un shell script con menú de opciones más comandos de usuarios, grupos, discos e impresión. En 2024 el script valió 25 puntos.",
+        secciones: ["teorico", "practico", "parciales"],
+        quiz: "quiz/sop-3er-parcial.json",
+        quizSecciones: [
+          { t: "Entrada/salida, discos y RAID", u: "U5", nombre: "E/S y RAID", d: "Interrupciones, DMA, buffers, tiempos de disco, planificación del brazo y RAID" },
+          { t: "Seguridad", u: "U6", nombre: "Seguridad", d: "Amenazas, intrusos, contraseñas y semilla, auditoría y software malicioso" },
+          { t: "Procesamiento distribuido", u: "U7", nombre: "Distribuido", d: "Cliente/servidor, middleware, paso de mensajes y clústeres" },
+          { t: "Usuarios, discos e impresión en Linux (laboratorio)", u: "Práctico", nombre: "Comandos", d: "useradd, usermod, grupos, chown, fdisk, mount y fstab, df, du e impresión" }
+        ],
+        quizDetalle: "Las preguntas de los parciales 2K4 (2021) y 2K7 (2023), de los simulacros de 2022 a 2024, del 3º parcial 2024 y del formulario de repaso, con la respuesta revisada y el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Unidad 5 · Entrada y salida", contenidos: [
+              "Dispositivos de bloque y de carácter; E/S programada, por interrupciones y DMA; interrupciones múltiples; capas del software de E/S y spooling.",
+              "Buffers (sin buffer, único, doble y circular); tiempos de búsqueda, rotación y transferencia; planificación del brazo (FIFO, SSTF, SCAN, C-SCAN, SCAN de N pasos, FSCAN).",
+              "RAID 0 a 6: cómo reparte los datos, la paridad, la capacidad útil y cuántas fallas aguanta; caché de disco y su reemplazo (LRU, LFU, por frecuencia)."
+            ] },
+            { titulo: "Unidad 6 · Seguridad", contenidos: [
+              "Requisitos (confidencialidad, integridad, disponibilidad, autenticidad) y amenazas (interrupción, interceptación, modificación, fabricación); ataques pasivos y activos.",
+              "Intrusos y técnicas de intrusión; contraseñas, semilla y estrategias de selección (reactiva y proactiva); registros de auditoría.",
+              "Software malicioso: puerta secreta, bomba lógica, troyano, virus, gusano y zombi; antivirus."
+            ] },
+            { titulo: "Unidad 7 · Procesamiento distribuido", contenidos: [
+              "Cliente/servidor: procesamiento basado en el host, en el servidor, en el cliente y cooperativo; middleware.",
+              "Paso de mensajes distribuido (fiable y no fiable, bloqueante y no bloqueante), RPC y clústeres."
+            ] },
+            { titulo: "Práctico · Shell scripts y administración", contenidos: [
+              "Shell scripts: variables, parámetros posicionales, read, test, if, case, for, while, until y expr; menús de opciones.",
+              "Usuarios y grupos (useradd, usermod, userdel, groupadd, groupmod, gpasswd, passwd, chown; /etc/passwd, /etc/group y /etc/login.defs).",
+              "Discos: fdisk, mkfs, mount, /etc/fstab, df y du; impresión (lpr, lpq, lprm); comunicación (who, w, write, mesg) y el editor vi."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { nivel: "esencial", nombre: "Resumen · Unidades 5, 6 y 7", detalle: "Entrada/salida y RAID, seguridad y procesamiento distribuido, con los esquemas de Stallings (32 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p3/teorico/resumen-u5-es-u6-seguridad-u7-distribuido.pdf" },
+            { nivel: "esencial", nombre: "Banco de preguntas del 3º parcial (teórico)", detalle: "Las 65 preguntas teóricas de los parciales 2K4 y 2K7, del 3º parcial 2024 y del repaso, sin repetir, con la respuesta revisada y el porqué (22 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p3/teorico/banco-de-preguntas.pdf" }
+          ], videos: [] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Shell scripts y comandos del 3º parcial", nota: "Con el parcial 2024", video: { ir: "m15/p3/practico/videos", url: "https://www.youtube.com/watch?v=4JLwMLQTChc" }, detalle: "Cómo se arma un script con menú (test, if, case, los ciclos, expr), los comandos de usuarios, discos, impresión y vi, y al final el script y los comandos que se tomaron en el 3º parcial 2024, resueltos (5 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p3/practico/shell-scripts-y-comandos-del-3er-parcial.pdf" },
+            { nivel: "esencial", nombre: "Guía de repaso general resuelta", nota: "De la cátedra", detalle: "Shell scripts y administración de usuarios y discos para el 3º parcial práctico, con la resolución de la cátedra (15 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p3/practico/guia-de-repaso-resuelta.pdf" },
+            { nombre: "Banco de preguntas del 3º parcial (práctico)", detalle: "Las 31 preguntas de comandos de los simulacros 2022 a 2024, del 2K7 y del 3º parcial 2024, con la respuesta probada en bash (11 págs.)", tipo: "PDF", url: "material/sistemas-operativos/p3/practico/banco-de-preguntas.pdf" }
+          ], videos: [
+            { titulo: "Shell script 01", url: "https://www.youtube.com/watch?v=4JLwMLQTChc" },
+            { titulo: "Shell script 02", url: "https://www.youtube.com/watch?v=zKSBq_3zkbs" }
+          ] },
+        parciales: { material: [
+            { n: 1, nombre: "Simulacro de laboratorio del 3º parcial · 2024", nota: "Resuelto", detalle: "Tres shell scripts con menú (autoevaluación, alta de usuario y alta de grupo) y tres comandos: los scripts completos y un ejemplo de lo que muestran (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p3/parciales/simulacro-de-laboratorio-2024-resuelto.pdf" },
+            { n: 2, nombre: "3º parcial 2K7 · 07/11/2023", nota: "Resuelto", detalle: "Teórico y laboratorio en el aula virtual: comandos para completar y elegir, y tres preguntas para desarrollar (caché de disco, intrusos y software malicioso), respondidas con las filminas (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p3/parciales/parcial-2k7-2023-resuelto.pdf" },
+            { n: 3, nombre: "3º parcial teórico 2K4 · 01/11/2021", nota: "Resuelto", detalle: "Las 30 preguntas de opción múltiple de E/S, RAID, seguridad y distribuidos, con la correcta marcada a mano (una página larga)", tipo: "PDF", url: "material/sistemas-operativos/p3/parciales/parcial-teorico-2k4-2021-resuelto.pdf" }
+          ], videos: [] }
+      },
+      {
+        id: "tp",
+        titulo: "Trabajos prácticos",
+        descripcion: "Los trabajos prácticos integradores de 2024, en grupo: hay que aprobarlos todos para regularizar o promocionar. Están el TP 1 y el TP 3, resueltos y escritos de nuevo, sin los nombres del grupo.",
+        secciones: [],
+        material: [
+            { n: 1, nombre: "TP 1 · Instalación del sistema operativo y de aplicaciones", nota: "Resuelto", video: { ir: "m15/tp/videos", url: "https://www.youtube.com/watch?v=UsjRve3lUYA" }, detalle: "Crear la máquina virtual en VirtualBox, instalar Ubuntu 22.04, los primeros comandos e instalar programas con apt y snap, paso a paso (3 págs.)", tipo: "PDF", url: "material/sistemas-operativos/tp/tp1-instalacion-de-ubuntu-resuelto.pdf" },
+            { n: 2, nombre: "TP 3 · Shell script integrador: reportes de memoria RAM", nota: "Resuelto", detalle: "Un menú que genera un reporte de la RAM por minuto con free, muestra el último paginado y el uso de disco: el enunciado, el script y un ejemplo de lo que muestra (3 págs.)", tipo: "PDF", url: "material/sistemas-operativos/tp/tp3-reportes-de-memoria-ram-resuelto.pdf" }
+        ],
+        videos: [
+          { titulo: "Máquinas virtuales desde cero (TP 1)", url: "https://www.youtube.com/watch?v=UsjRve3lUYA" }
+        ]
+      }
+    ]
+  },
   // Legislación (4º nivel, 2º cuatrimestre, 4K1 en 2024): solo 2 instancias. El 1º parcial, escrito (unidades 1 y 2); el 2º, en 2024, fue un TP en grupo porque no se
   // llegaron a dar todos los temas (el profe toma lo que da). Como el TP fue el 2º parcial, va adentro del 2º Parcial (en Parciales), no en una parte aparte (lo pidió el dueño).
   // Archivos en material/legislacion/{p1,p2}/, sin metadatos ni nombres de alumnos. Teórico: el resumen 2021 (un alumno, sigue el programa) partido en dos,

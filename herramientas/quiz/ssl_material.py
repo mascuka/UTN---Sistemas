@@ -5,17 +5,17 @@
 #  - Arma el cuadro comparativo de las máquinas (cuadro-de-maquinas.pdf) con Chromium.
 # Uso, desde la raíz:  python3 herramientas/quiz/ssl_material.py --origen CARPETA [--fuente CARPETA_OPEN_SANS]
 # Después: python3 herramientas/miniaturas.py
-import argparse, hashlib, os, shutil, subprocess, tempfile
+import argparse, glob, hashlib, os, shutil, subprocess, tempfile
 import pymupdf
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEST = os.path.join(RAIZ, 'material', 'sintaxis-y-semantica-de-los-lenguajes')
 CHROMIUM = next((c for c in (os.environ.get('CHROMIUM'), '/opt/pw-browsers/chromium', shutil.which('chromium')) if c and os.path.exists(c)), None)
 
-P1 = 'ssl_1p/1°Parcial-(7-Siete)/'
+P1 = 'ssl_1p/1°Parcial-(*)/'
 U1, U2, U3, U4 = (P1 + d + '/' for d in ('U1 - Compiladores e Intérpretes', 'U2 - Gramáticas y Lenguajes Formales',
                                          'U3 - Máquinas Secuenciales y Autómatas Finitos Deterministas', 'U4 - Autómatas Finitos No Deterministas'))
-P2 = 'ssl_2p/2°Parcial-(9-Nueve)/'
+P2 = 'ssl_2p/2°Parcial-(*)/'
 U5, U6, U7 = (P2 + d + '/' for d in ('U5 - Autómatas con Pila', 'U6 - Autómata Linealmente Acotado y Máquina de Turing', 'U7 - Semántica de Lenguajes'))
 
 # destino: [(origen, páginas o None)]
@@ -45,7 +45,7 @@ ARCHIVOS = {
     'p2/practico/u6-ala.pdf': [(U6 + 'PRACTICO-U6-01 - SSL-Autómata Linealmente Acotado y Máquina de Turing.pdf', None)],
     'p2/practico/u6-maquina-de-turing.pdf': [(U6 + 'PRACTICO-U6-02 - SSL-MÁQUINA DE TURING-PRÁCTICO.pdf', None)],
     'p2/practico/u6-complejidad.pdf': [(U6 + 'PRACTICO-U6-03 - SSL-Complejidad_MT.pdf', None), (U6 + 'PRACTICO-U6-04 - SSL-ComplejidadEjerciciosResueltos.pdf', None)],
-    'tp/tpi-2024-afnd-jflap-resuelto.pdf': [('ssl_otro/JFLAP/TPI - (9 Nueve)/SSL TPI 2024 - Grupo4 - v2.pdf', None)],
+    'tp/tpi-2024-afnd-jflap-resuelto.pdf': [('ssl_otro/JFLAP/TPI - (*)/SSL TPI 2024 - Grupo4 - v2.pdf', None)],
     'final/resumen-de-toda-la-materia.pdf': [('ssl_otro/SSL - Resumen.pdf', None)],
 }
 
@@ -83,12 +83,18 @@ def limpiar(d, titulo):
     for pg in d:
         try: pg.clean_contents()
         except Exception: pass
+def ruta(origen, f):
+    """algunas carpetas del ZIP llevan la nota en el nombre: acá van con «*» en su lugar y se buscan así"""
+    m = glob.glob(os.path.join(glob.escape(origen), *[p if '*' in p else glob.escape(p) for p in f.split('/')]))
+    assert len(m) == 1, f
+    return m[0]
+
 
 def armar(origen):
     for dest, partes in ARCHIVOS.items():
         out = pymupdf.open()
         for f, pags in partes:
-            src = pymupdf.open(os.path.join(origen, f))
+            src = pymupdf.open(ruta(origen, f))
             if pags is None: out.insert_pdf(src)
             else:
                 for p in pags: out.insert_pdf(src, from_page=p, to_page=p)

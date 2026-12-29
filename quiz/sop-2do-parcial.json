@@ -1,0 +1,2568 @@
+{
+ "titulo": "Sistemas Operativos · 2º parcial",
+ "descripcion": "Las preguntas del 2º parcial 2024 y sus dos simulacros de laboratorio, y de un simulacro del teórico armado por una alumna, sin repetir, con la respuesta revisada y el porqué.",
+ "secciones": [
+  {
+   "titulo": "Hilos, concurrencia, planificación e interbloqueo",
+   "descripcion": "ULT y KLT, SMP, micronúcleo y clústeres, mensajes, planificadores y algoritmos, condiciones y estrategias de interbloqueo.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>En la transferencia de mensajes, qué elemento NO forma parte de la cabecera del mensaje?</p>",
+     "op": [
+      [
+       "CRC (Código de Redundancia Cíclica)",
+       false
+      ],
+      [
+       "Destino",
+       false
+      ],
+      [
+       "Longitud",
+       false
+      ],
+      [
+       "Código de identificación del mensaje",
+       true
+      ],
+      [
+       "Origen",
+       false
+      ]
+     ],
+     "ex": "En el formato de la cátedra la cabecera lleva origen, destino, número de secuencia, CRC y longitud; después vienen los datos.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la implementación de hilos a nivel de usuario, quien se encarga de mantener el contexto de los hilos es:</p>",
+     "op": [
+      [
+       "El administrador de tareas",
+       false
+      ],
+      [
+       "El kernel del sistema operativo",
+       false
+      ],
+      [
+       "La biblioteca de hilos",
+       true
+      ],
+      [
+       "El administrador de memoria",
+       false
+      ]
+     ],
+     "ex": "En los ULT todo el trabajo de los hilos (crearlos, planificarlos, guardar y restaurar su contexto) lo hace una biblioteca en modo usuario; el núcleo no sabe que existen.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En el Procesamiento Paralelo, quienes tienen una Memoria Distribuída Débilmente acoplada?</p>",
+     "op": [
+      [
+       "La arquitectura Maestro / Esclavo",
+       false
+      ],
+      [
+       "El Multiprocesamiento Simétrico SMP",
+       false
+      ],
+      [
+       "",
+       false
+      ],
+      [
+       "Las Agrupaciones o Clústers",
+       true
+      ]
+     ],
+     "ex": "Los clústers son computadoras completas, cada una con su memoria, unidas por una red: memoria distribuida, débilmente acoplados. SMP y maestro/esclavo comparten la memoria.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de las siguientes es una característica del planificador a mediano plazo:</p>",
+     "op": [
+      [
+       "Es el planificador que se ejecuta con menor frecuencia",
+       false
+      ],
+      [
+       "Selecciona un proceso de la cola de listos y les asigna el procesador",
+       false
+      ],
+      [
+       "Es el que se encarga de suspender y activar procesos entre la memoria RAM y el disco",
+       true
+      ],
+      [
+       "Es el que permite controlar el grado de multiprogramación",
+       false
+      ]
+     ],
+     "ex": "El de mediano plazo hace el intercambio (swapping): suspende y reactiva procesos entre RAM y disco. El de largo plazo es el menos frecuente y controla el grado de multiprogramación; el de corto plazo elige de la cola de listos.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la arquitectura Maestro/Esclavo:</p>",
+     "op": [
+      [
+       "Un procesador posee el control de la memoria y dispositivos de Entrada-Salida.",
+       true
+      ],
+      [
+       "El núcleo del sistema operativo se ejecuta en cualquier procesador.",
+       false
+      ],
+      [
+       "El núcleo del sistema operativo se ejecuta siempre en el mismo procesador.",
+       true
+      ],
+      [
+       "Un fallo en el maestro puede producir la caída en todo el sistema.",
+       true
+      ],
+      [
+       "Cualquier procesador puede tener el control de la memoria y dispositivos de entrada-salida.",
+       false
+      ]
+     ],
+     "ex": "El núcleo corre siempre en el maestro, que maneja memoria y E/S; los esclavos solo ejecutan procesos de usuario. Si cae el maestro, cae todo. Que cualquiera ejecute el núcleo es SMP.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la arquitectura micronúcleo:</p>",
+     "op": [
+      [
+       "Sólo las funciones esenciales del núcleo del SO permanecen en el núcleo o kernel.",
+       false
+      ],
+      [
+       "Muchos de los servicios del SO pasan a ejecutarse en modo usuario.",
+       false
+      ],
+      [
+       "Las aplicaciones y servicios se construyen sobre el micronúcleo y se ejecutan en modo usuario.",
+       false
+      ],
+      [
+       "Cada servidor puede comunicarse con el resto de los servidores.",
+       false
+      ],
+      [
+       "Todas las respuestas son correctas.",
+       true
+      ]
+     ],
+     "ex": "En el núcleo queda lo mínimo (memoria básica, IPC, planificación); los servicios corren en modo usuario como servidores que se comunican por mensajes.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles son las características de la implementación de hilos a nivel de núcleo (KLT)?</p>",
+     "op": [
+      [
+       "Todo el trabajo de hilos lo realiza el núcleo.",
+       true
+      ],
+      [
+       "La planificación se realiza en función de los hilos.",
+       true
+      ],
+      [
+       "Todo el trabajo de hilos lo realiza una biblioteca en el espacio de usuario.",
+       false
+      ],
+      [
+       "El núcleo no es consciente de la existencia de los hilos.",
+       false
+      ]
+     ],
+     "ex": "En los KLT el núcleo crea, planifica y administra cada hilo. En los ULT, al revés: lo hace una biblioteca y el núcleo solo ve el proceso.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>ULT – User Level Thread (hilos a nivel de usuario):</p>",
+     "op": [
+      [
+       "Todo el trabajo de hilos lo realiza la aplicación en el espacio de usuario.",
+       true
+      ],
+      [
+       "El núcleo no es consciente de la existencia de los hilos.",
+       true
+      ],
+      [
+       "El núcleo está presente y hace todo el trabajo.",
+       false
+      ],
+      [
+       "Cambia de contexto de los hijos.",
+       false
+      ],
+      [
+       "Todas son correctas.",
+       false
+      ]
+     ],
+     "ex": "Los ULT los maneja una biblioteca dentro del proceso: el núcleo no sabe que existen y planifica el proceso entero.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Indique cuál de las siguientes afirmaciones es una ventaja de la implementación de hilos a nivel de kernel:</p>",
+     "op": [
+      [
+       "El kernel no es consciente de la existencia de los hilos.",
+       false
+      ],
+      [
+       "Cuando se bloquea un hilo, se puede planificar otro hilo del mismo proceso.",
+       true
+      ],
+      [
+       "La planificación de los hilos la realiza una biblioteca de hilos.",
+       false
+      ],
+      [
+       "Para pasar de un hilo a otro, se debe cambiar de modo.",
+       false
+      ]
+     ],
+     "ex": "Como el núcleo ve cada hilo, si uno se bloquea puede ejecutar otro del mismo proceso (y repartirlos en varios procesadores). Cambiar de modo para pasar de hilo es su desventaja.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuáles son los estados de los hilos?</p>",
+     "op": [
+      [
+       "Listo - Suspendido - Bloqueado.",
+       false
+      ],
+      [
+       "Listo - Bloqueado.",
+       false
+      ],
+      [
+       "Listo - Ejecución - Bloqueado.",
+       true
+      ],
+      [
+       "Ninguno es correcto.",
+       false
+      ]
+     ],
+     "ex": "Los hilos tienen listo, ejecución y bloqueado. La suspensión es del proceso (si se va a disco, se van todos sus hilos).",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En un entorno multihilo, ¿cuáles son los elementos de los procesos?</p>",
+     "op": [
+      [
+       "Procesos que tienen 1 o más hilos.",
+       false
+      ],
+      [
+       "Acceso protegido a los procesadores.",
+       false
+      ],
+      [
+       "Espacios direccionales.",
+       false
+      ],
+      [
+       "Todas son correctas.",
+       true
+      ]
+     ],
+     "ex": "El proceso es la unidad de propiedad: tiene el espacio de direcciones, el acceso protegido a procesadores, archivos y E/S, y uno o más hilos.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Un clúster es…</p>",
+     "op": [
+      [
+       "Una arquitectura en donde el núcleo del sistema operativo se ejecuta siempre en el mismo procesador.",
+       false
+      ],
+      [
+       "Una arquitectura donde el sistema está controlado por un sistema operativo integrado, que proporciona la interacción entre los procesadores y sus programas en los niveles de trabajo, tarea, archivo y datos.",
+       false
+      ],
+      [
+       "Un conjunto de computadoras interconectadas (nodos) que trabajan juntas creando la ilusión de ser una única máquina.",
+       true
+      ]
+     ],
+     "ex": "Un clúster son computadoras completas que se ven como una. La primera opción describe un multiprocesador fuertemente acoplado y la última, maestro/esclavo.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de las siguientes características corresponde a los procesos interactuantes:</p>",
+     "op": [
+      [
+       "La ejecución de uno depende del otro.",
+       false
+      ],
+      [
+       "Son procesos dependientes del tiempo.",
+       false
+      ],
+      [
+       "Genera un problema de superposición, cuando ambos quieren escribir en la misma línea.",
+       false
+      ],
+      [
+       "Todas son correctas.",
+       true
+      ]
+     ],
+     "ex": "Los que comparten datos dependen del orden y de la velocidad de cada uno; sin sincronización, se pisan (condición de carrera).",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Cuál de las siguientes características corresponde a los procesos disjuntos o no interactuantes:</p>",
+     "op": [
+      [
+       "Son dependientes del tiempo.",
+       false
+      ],
+      [
+       "Son independientes del tiempo.",
+       true
+      ],
+      [
+       "Son secuenciales.",
+       false
+      ],
+      [
+       "La velocidad de ejecución de un proceso depende de la velocidad de ejecución del otro proceso.",
+       false
+      ]
+     ],
+     "ex": "No comparten nada: el resultado de cada uno no depende de cuándo ni a qué velocidad corre el otro.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Mensajes. ¿Qué son?</p>",
+     "op": [
+      [
+       "Método de comunicación entre procesos utilizado en entornos centralizados y distribuidos.",
+       true
+      ],
+      [
+       "Información que se intercambia entre un proceso emisor y un proceso receptor.",
+       true
+      ],
+      [
+       "Método de comunicación entre procesos y el núcleo",
+       false
+      ],
+      [
+       "Estado de algún proceso cuando este falla.",
+       false
+      ]
+     ],
+     "ex": "El paso de mensajes (send y receive) sirve para comunicar y sincronizar procesos, en una misma máquina o en varias.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Mensajes. Tipo de comunicación:</p>",
+     "op": [
+      [
+       "Asincrónica y paramétrica.",
+       false
+      ],
+      [
+       "Sincrónica y asincrónica.",
+       true
+      ],
+      [
+       "Fija y variable.",
+       false
+      ],
+      [
+       "Difusión.",
+       false
+      ]
+     ],
+     "ex": "Según se bloquee o no el emisor y el receptor, la comunicación es sincrónica (con espera) o asincrónica.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La condición para que se produzca un interbloqueo en la cual «un recurso o está disponible o está asignado a otro proceso» se denomina:</p>",
+     "op": [
+      [
+       "Posesión y espera.",
+       false
+      ],
+      [
+       "Apropiación.",
+       false
+      ],
+      [
+       "Asignación.",
+       false
+      ],
+      [
+       "Exclusión mutua.",
+       true
+      ]
+     ],
+     "ex": "Exclusión mutua: cada recurso lo usa un solo proceso a la vez.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuáles son las condiciones para que se produzca el interbloqueo?</p>",
+     "op": [
+      [
+       "Sólo es exclusión mutua.",
+       false
+      ],
+      [
+       "Asignación - Apropiación - Posesión y espera.",
+       false
+      ],
+      [
+       "Exclusión mutua - Posesión y espera - No apropiación - Espera circular",
+       true
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Las tres primeras lo hacen posible; con la espera circular, se produce.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>¿Cuáles son las estrategias para enfrentar los interbloqueos?</p>",
+     "op": [
+      [
+       "Ignorar el problema → algoritmo del avestruz.",
+       true
+      ],
+      [
+       "Detección – Recuperación → se permite que se produzcan interbloqueos, se detectan y se toman acciones.",
+       true
+      ],
+      [
+       "Evitar los interbloqueos → adecuada asignación de recursos.",
+       true
+      ],
+      [
+       "Prevención de interbloqueos → anulando alguna de las cuatro condiciones.",
+       true
+      ]
+     ],
+     "ex": "Son las cuatro: ignorarlo, detectarlo y recuperarse, evitarlo (banquero) y prevenirlo (romper una condición).",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>El algoritmo de detección:</p>",
+     "op": [
+      [
+       "Evita que se produzca un interbloqueo",
+       false
+      ],
+      [
+       "Permite un interbloqueo y luego trata de solucionarlo",
+       true
+      ],
+      [
+       "Garantiza que nunca se produzca un interbloqueo",
+       false
+      ],
+      [
+       "Impide que se produzca un interbloqueo",
+       false
+      ]
+     ],
+     "ex": "Detectar es dejar que pase, revisar cada tanto si hay un ciclo de espera y recuperarse. Evitar y prevenir son las otras estrategias.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Existen 3 formas de recuperarse frente a un interbloqueo:</p>",
+     "op": [
+      [
+       "Rollback - Depuración - Apropiación.",
+       false
+      ],
+      [
+       "Rollback - Eliminación de procesos - Apropiación.",
+       true
+      ],
+      [
+       "Rollback - Eliminación de procesos - Depuración.",
+       false
+      ],
+      [
+       "Depuración - Eliminación de procesos - Depuración.",
+       false
+      ],
+      [
+       "Rollback - Eliminación de procesos",
+       false
+      ]
+     ],
+     "ex": "Volver a un punto de control (rollback), abortar procesos o quitarles recursos (apropiación) hasta romper el ciclo.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿En qué consiste el algoritmo «Primero en entrar, primero en salir» (FIFO o FCFS)?</p>",
+     "op": [
+      [
+       "Los procesos esperan en fila y se ejecuta el que primero entra, pero el sistema le quita la CPU al agotar su quantum.",
+       false
+      ],
+      [
+       "Los procesos esperan en fila y se ejecuta el que primero entró; cuando se bloquea, se ejecuta el segundo, y al desbloquearse el primero vuelve al final de la fila de listos.",
+       true
+      ],
+      [
+       "Los procesos esperan en fila y se elige al azar, por tamaño.",
+       false
+      ]
+     ],
+     "ex": "FCFS no es apropiativo: atiende por orden de llegada y el proceso usa la CPU hasta terminar o bloquearse.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿En qué consiste el algoritmo «Primero el trabajo más corto» (SPN o SJF)?</p>",
+     "op": [
+      [
+       "No se guía por el orden de entrada de los procesos, sino por el tiempo de ejecución de cada uno: elige primero al que necesita menos tiempo.",
+       true
+      ],
+      [
+       "Se guía por el orden de entrada de los procesos y, a su vez, por el tiempo de ejecución de cada uno.",
+       false
+      ],
+      [
+       "No se guía por el orden de entrada de los procesos, pero tiene en cuenta los quantum para elegir qué proceso ejecuta primero.",
+       false
+      ]
+     ],
+     "ex": "Elige el de menor tiempo de servicio esperado; no es apropiativo y puede dejar esperando siempre a los largos.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿En qué consiste el algoritmo «Menor tiempo restante» (SRT)?</p>",
+     "op": [
+      [
+       "Utiliza los cambios de contexto.",
+       false
+      ],
+      [
+       "Prioriza el que primero entra.",
+       false
+      ],
+      [
+       "Tiene en cuenta el tamaño del quantum: si el proceso agota su quantum, elige otro proceso.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       true
+      ]
+     ],
+     "ex": "SRT es la versión apropiativa de SPN: cuando llega un proceso con menos tiempo restante que el que se ejecuta, lo desaloja. No usa quantum (eso es Round Robin).",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Algunos de los criterios de planificación que debe respetar el SO son:</p>",
+     "op": [
+      [
+       "Mantener ocupados todos los elementos del sistema",
+       true
+      ],
+      [
+       "Maximizar el rendimiento del sistema.",
+       true
+      ],
+      [
+       "Minimizar el tiempo de respuesta, principalmente en procesos interactivos.",
+       true
+      ],
+      [
+       "Cargar en RAM la mayor cantidad de procesos posibles.",
+       false
+      ],
+      [
+       "A procesos pequeños, siempre debe asignárseles la menor cantidad de recursos.",
+       false
+      ]
+     ],
+     "ex": "Criterios: uso de los recursos, rendimiento (procesos por unidad de tiempo), tiempo de respuesta, equidad y previsibilidad.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Indique cuál de los siguientes planificadores se ejecuta en las transiciones Nuevo → Listo y Nuevo → Listo/Suspendido:</p>",
+     "op": [
+      [
+       "Planificador a corto plazo.",
+       false
+      ],
+      [
+       "Planificador a largo plazo.",
+       true
+      ],
+      [
+       "Planificador a mediano plazo.",
+       false
+      ],
+      [
+       "Ninguno.",
+       false
+      ]
+     ],
+     "ex": "El de largo plazo decide qué procesos nuevos se admiten (controla el grado de multiprogramación). El de mediano plazo mueve entre suspendido y memoria.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Indique cuál de los siguientes planificadores se ejecuta entre los estados Listo y Ejecución:</p>",
+     "op": [
+      [
+       "Planificador a mediano plazo.",
+       false
+      ],
+      [
+       "Planificador a largo plazo.",
+       false
+      ],
+      [
+       "Planificador a corto plazo.",
+       true
+      ],
+      [
+       "Planificador de segunda oportunidad.",
+       false
+      ]
+     ],
+     "ex": "El de corto plazo (dispatcher) elige de la cola de listos quién usa la CPU; es el que más seguido se ejecuta. «Segunda oportunidad» es un algoritmo de reemplazo de páginas.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Un proceso requiere 40 quantums para su ejecución. Si se implementa el algoritmo de planificación de colas múltiples (el quantum se duplica en cada cola), dicho proceso alternará entre el estado de ejecución y el estado de listo:</p>",
+     "op": [
+      [
+       "40 veces.",
+       false
+      ],
+      [
+       "6 veces.",
+       true
+      ],
+      [
+       "20 veces.",
+       false
+      ],
+      [
+       "10 veces.",
+       false
+      ]
+     ],
+     "ex": "Con quantums de 1, 2, 4, 8, 16 y 32 se acumulan 1 + 2 + 4 + 8 + 16 = 31 en cinco pasadas y en la sexta (32) termina los 40: 6 veces en ejecución.",
+     "fuente": "Simulacro del 2º (2024)"
+    }
+   ]
+  },
+  {
+   "titulo": "Memoria y espacio libre en disco",
+   "descripcion": "Paginación, segmentación, memoria virtual, fallos de página, TLB, políticas de reemplazo y asignación; mapa de bits y lista de bloques libres.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>La técnica de la memoria virtual...</p>",
+     "op": [
+      [
+       "Permite que se ejecuten concurrentemente más procesos de los que cabrían en memoria física, no obstante ningún proceso puede ocupar más que la memoria física total disponible.",
+       false
+      ],
+      [
+       "Permite la ejecución de procesos que ocupan más que la memoria física disponible de forma totalmente transparente para el programador.",
+       true
+      ],
+      [
+       "Permite que se utilice directamente la memoria secundaria como memoria principal incluso por la U.C.P",
+       false
+      ],
+      [
+       "Permite que los procesos puedan acceder a las páginas de otros procesos, por lo tanto es de uso limitado",
+       false
+      ]
+     ],
+     "ex": "Con memoria virtual solo están en RAM las partes que se usan: un proceso puede ser más grande que la memoria física y el programador no se entera.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de estas operaciones en un sistema de paginación por demanda corre a cargo del hardware?</p>",
+     "op": [
+      [
+       "Colocar el valor adecuado en el bit de validez",
+       false
+      ],
+      [
+       "Confección de la tabla de páginas",
+       false
+      ],
+      [
+       "Aplicación de la política de reemplazo de páginas",
+       false
+      ],
+      [
+       "Traducción de dirección lógica a dirección física",
+       true
+      ]
+     ],
+     "ex": "La traducción la hace la MMU (hardware) en cada acceso a memoria. El reemplazo, la tabla de páginas y el bit de validez los maneja el SO.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuál de estos tamaños de página es más apropiado para los sistemas actuales?</p>",
+     "op": [
+      [
+       "5000 bytes.",
+       false
+      ],
+      [
+       "2048 bytes.",
+       true
+      ],
+      [
+       "1 Byte",
+       false
+      ],
+      [
+       "65536 bytes.",
+       false
+      ]
+     ],
+     "ex": "La página tiene que ser potencia de 2 (5000 no sirve) y chica, para no desperdiciar en fragmentación interna; 1 byte haría la tabla de páginas gigante. De las opciones, 2048.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En un Mapa de Bits:...</p>",
+     "op": [
+      [
+       "Un disco con N bloques, necesita un mapa de bits con N bits",
+       false
+      ],
+      [
+       "Ocupa menos espacio que la lista enlazada",
+       false
+      ],
+      [
+       "Requiere 1 bit por cada bloque de disco",
+       false
+      ],
+      [
+       "Todas son correctas",
+       true
+      ]
+     ],
+     "ex": "Para administrar los bloques libres, el mapa de bits usa un bit por bloque (N bloques → N bits) y en general ocupa menos que la lista enlazada de bloques libres.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la paginación, si la política es global:</p>",
+     "op": [
+      [
+       "Se selecciona una página del mismo proceso que ocasionó el fallo de página",
+       false
+      ],
+      [
+       "Se asigna memoria a cada proceso en forma dinámica.",
+       true
+      ],
+      [
+       "Ninguna de las anteriores.",
+       false
+      ],
+      [
+       "Se selecciona entre todas las páginas de la memoria.",
+       true
+      ],
+      [
+       "Se asigna una cantidad fija de memoria a cada proceso.",
+       false
+      ]
+     ],
+     "ex": "Reemplazo global: la víctima puede ser de cualquier proceso, así que lo que tiene cada uno varía (asignación dinámica). Local: solo del mismo proceso.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la paginación, si la política es local:</p>",
+     "op": [
+      [
+       "Se selecciona entre todas las páginas de la memoria.",
+       false
+      ],
+      [
+       "Se le asigna una cantidad fija de memoria a cada proceso.",
+       false
+      ],
+      [
+       "La asignación de memoria es dinámica.",
+       false
+      ],
+      [
+       "Se selecciona una página del mismo proceso que ocasionó el fallo de página.",
+       true
+      ],
+      [
+       "Todas son correctas.",
+       false
+      ]
+     ],
+     "ex": "Reemplazo local: la víctima sale de las páginas del propio proceso. Puede combinarse con asignación fija o variable, por eso solo la primera vale siempre.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>Se analiza un sistema de paginación por demanda y se obtiene que, con cierta carga de trabajo, la CPU se emplea un 15% y el disco de intercambio está ocupado un 92% del tiempo. ¿Cuál de estas acciones aumentaría más la utilización de la CPU?</p>",
+     "op": [
+      [
+       "Ampliar la memoria principal.",
+       true
+      ],
+      [
+       "Cambiar la CPU por otra más rápida",
+       false
+      ],
+      [
+       "Cambiar el disco de intercambio por otro de más capacidad",
+       false
+      ],
+      [
+       "Aumentar el grado de multiprogramación.",
+       false
+      ]
+     ],
+     "ex": "Es hiperpaginación (thrashing): los procesos pasan el tiempo trayendo páginas. Con más RAM caben sus conjuntos de trabajo; más procesos lo empeorarían.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En un sistema de memoria virtual, el tamaño del espacio lógico de un proceso:</p>",
+     "op": [
+      [
+       "Debe ser menor que la memoria real disponible.",
+       false
+      ],
+      [
+       "Debe ser exactamente igual que la memoria real disponible.",
+       false
+      ],
+      [
+       "Puede ser mayor que la memoria real disponible.",
+       true
+      ],
+      [
+       "Debe ser mayor que la memoria real disponible.",
+       false
+      ]
+     ],
+     "ex": "Con memoria virtual solo está en RAM lo que se usa: el proceso puede ser más grande que la memoria física (o más chico; no está obligado).",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Qué técnica de gestión de memoria padece de fragmentación interna?</p>",
+     "op": [
+      [
+       "Intercambio (swapping)",
+       false
+      ],
+      [
+       "Paginación",
+       true
+      ],
+      [
+       "Carga dinámica",
+       false
+      ],
+      [
+       "Segmentación",
+       false
+      ]
+     ],
+     "ex": "Las páginas son de tamaño fijo: en la última sobra lugar (interna). La segmentación, de tamaño variable, sufre la externa.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuáles son las características de la paginación?</p>",
+     "op": [
+      [
+       "En la RAM, las páginas se almacenan en MARCOS para páginas.",
+       false
+      ],
+      [
+       "Espacio de direcciones virtuales.",
+       false
+      ],
+      [
+       "El programa se divide en trozos del MISMO tamaño llamados PÁGINAS.",
+       false
+      ],
+      [
+       "Cada programa posee su propio espacio de direcciones virtuales.",
+       false
+      ],
+      [
+       "Todas son correctas.",
+       true
+      ]
+     ],
+     "ex": "Cada proceso tiene su espacio virtual dividido en páginas iguales, que se cargan en marcos del mismo tamaño en la RAM.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Ocurre un fallo de página cuando:</p>",
+     "op": [
+      [
+       "Cuando se falla en traer una página desde el disco.",
+       false
+      ],
+      [
+       "Un programa intenta utilizar una página que no está cargada en la memoria principal.",
+       true
+      ],
+      [
+       "Cuando se falla en cargar una página en la memoria RAM.",
+       false
+      ],
+      [
+       "Se accede a una posición de memoria y da una falla o error del hardware.",
+       false
+      ],
+      [
+       "Cuando se falla en leer una página en la memoria RAM por estar dañada la memoria física.",
+       false
+      ]
+     ],
+     "ex": "No es un error: es la interrupción que avisa que la página está en disco (bit de validez en 0); el SO la trae y se reintenta la instrucción.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>¿Cuáles son las funciones del administrador de memoria?</p>",
+     "op": [
+      [
+       "Proteger al sistema operativo.",
+       false
+      ],
+      [
+       "Asignar memoria a los procesos cuando lo requieran.",
+       false
+      ],
+      [
+       "Recuperar la memoria empleada por los procesos cuando finalicen.",
+       false
+      ],
+      [
+       "Evitar los conflictos de uso entre procesos.",
+       false
+      ],
+      [
+       "Gestionar las áreas de memoria usada y libre.",
+       false
+      ],
+      [
+       "Todas son correctas.",
+       true
+      ]
+     ],
+     "ex": "Lleva la cuenta de lo libre y lo usado, asigna y recupera, y protege (al SO y a cada proceso de los demás).",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>En la técnica de la memoria virtual:</p>",
+     "op": [
+      [
+       "El sistema operativo crea para cada proceso un espacio de direcciones virtuales en el disco.",
+       false
+      ],
+      [
+       "El programa se divide en «partes» y se almacenan algunas partes en el disco.",
+       false
+      ],
+      [
+       "Se aumenta considerablemente el grado de multiprogramación.",
+       false
+      ],
+      [
+       "Todas son correctas.",
+       true
+      ]
+     ],
+     "ex": "El proceso se divide en partes; las que no se usan quedan en disco, en su espacio virtual. «Todas» va al final, así que la última también cuenta: al ocupar menos RAM cada uno, entran más procesos.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La compartición de memoria es más sencilla implementarla en la:</p>",
+     "op": [
+      [
+       "Protección de memoria.",
+       false
+      ],
+      [
+       "Segmentación",
+       true
+      ],
+      [
+       "Paginación",
+       false
+      ],
+      [
+       "ninguna de las anteriores",
+       false
+      ]
+     ],
+     "ex": "Cada segmento es una unidad lógica (una rutina, una tabla): para compartirla basta con que dos procesos apunten al mismo segmento. Con páginas, una estructura puede quedar partida entre varias.",
+     "fuente": "3º teórico 2K4 (2021)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la segmentación:</p>",
+     "op": [
+      [
+       "No separa los datos de los programas.",
+       false
+      ],
+      [
+       "Se favorece la protección.",
+       true
+      ],
+      [
+       "No se produce fragmentación externa.",
+       false
+      ],
+      [
+       "El directorio es sencillo.",
+       false
+      ]
+     ],
+     "ex": "Cada segmento es una unidad lógica (código, datos, pila), así que se le pueden dar permisos propios. Sí tiene fragmentación externa.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>La TLB (Translation Lookaside Buffer)…</p>",
+     "op": [
+      [
+       "Disminuye la tasa de los fallos de página.",
+       false
+      ],
+      [
+       "Ha de implementarse como una rutina del núcleo.",
+       false
+      ],
+      [
+       "Acelera el proceso de traducción de direcciones.",
+       true
+      ],
+      [
+       "Todas son correctas.",
+       false
+      ]
+     ],
+     "ex": "Es una caché de hardware de entradas de la tabla de páginas: ahorra un acceso a memoria por traducción. No cambia cuántos fallos de página hay.",
+     "fuente": "Simulacro del 2º (2024)"
+    },
+    {
+     "tipo": "varias",
+     "en": "<p>En la lista enlazada de bloques de disco libres (más de una respuesta correcta):</p>",
+     "op": [
+      [
+       "Ocupa menos espacio que el mapa de bits.",
+       true
+      ],
+      [
+       "Cada bloque apunta al que indica el índice.",
+       false
+      ],
+      [
+       "Cada bloque apunta al siguiente.",
+       true
+      ],
+      [
+       "Son independientes del tiempo.",
+       false
+      ],
+      [
+       "Cada bloque contiene todos los números de los bloques de disco libres que pueda.",
+       true
+      ]
+     ],
+     "ex": "Cada bloque de la lista guarda los números de bloques libres que le entran y apunta al siguiente; como usa bloques que igual están libres, casi no ocupa. Con el disco casi lleno, el mapa de bits es más chico.",
+     "fuente": "Simulacro del 2º (2024)"
+    }
+   ]
+  },
+  {
+   "titulo": "Procesos, prioridades, crontab y memoria en Linux (laboratorio)",
+   "descripcion": "ps, señales y kill, fg y bg, nice y renice, líneas de órdenes, crontab, free, vmstat y archivo de intercambio.",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "<p>Dada la salida que genera el siguiente comando:</p><pre>$ free\n                  total       used       free     shared    buffers     cached\nMem:             961680     942316      19364          0      81268     540548\n-/+ buffers/cache:          320500     641180\nSwap:           1028088          0    1028088</pre><p><b>El valor 1028088 ubicado en la columna \"total\" es:</b></p>",
+     "op": [
+      [
+       "El tamaño total de memoria RAM libre.",
+       false
+      ],
+      [
+       "El total de área swap utilizada incluyendo buffers y caché.",
+       false
+      ],
+      [
+       "El porcentaje de memoria RAM utilizada.",
+       false
+      ],
+      [
+       "El total de área swap utilizada sin incluir buffers y caché.",
+       false
+      ],
+      [
+       "El tamaño total de memoria RAM utilizada.",
+       false
+      ],
+      [
+       "El tamaño total de memoria RAM más el tamaño del área de swap.",
+       false
+      ],
+      [
+       "El tamaño del área swap.",
+       true
+      ],
+      [
+       "El total memoria física más área swap utilizada.",
+       false
+      ]
+     ],
+     "ex": "La fila Swap muestra total (tamaño del área de intercambio), used y free; la fila Mem, lo mismo para la RAM.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Al ejecutarse la siguiente línea de ordenes:</p><p>(ps ; date; pstree) &gt; ~/archivo</p>",
+     "op": [
+      [
+       "Se muestran por pantalla las salidas de los comandos ps y date, y se redirecciona la salida del comando pstree a ~/archivo.",
+       false
+      ],
+      [
+       "No se redirecciona la salida de ningún comando a ~/archivo.",
+       false
+      ],
+      [
+       "Las salidas correspondientes los comandos: ps, date y pstree se redireccionan a ~/archivo.",
+       true
+      ],
+      [
+       "Sólo la salida del comando pstree se redirecciona a ~/archivo.",
+       false
+      ]
+     ],
+     "ex": "Los paréntesis forman un grupo de órdenes: la redirección se aplica a la salida de todo el grupo.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dado un proceso que se encuentra ejecutándose en segundo plano, cuyo PID es 12345, y su número de tarea es 5.</p><p>Seleccionar qué acción se debería ejecutar para poder \"suspenderlo\".</p>",
+     "op": [
+      [
+       "kill -2 12345",
+       false
+      ],
+      [
+       "kill -SIGINT 5",
+       false
+      ],
+      [
+       "kill -9 12345",
+       false
+      ],
+      [
+       "kill -SIGSTOP 12345",
+       true
+      ],
+      [
+       "kill -SIGINT 12345",
+       false
+      ],
+      [
+       "Ctrl z",
+       false
+      ],
+      [
+       "kill -SIGKILL 5",
+       false
+      ],
+      [
+       "Ctrl c",
+       false
+      ]
+     ],
+     "ex": "Suspender es la señal SIGSTOP (19) y se manda con kill al PID (o a %5, la tarea). Ctrl z solo sirve con el proceso en primer plano; SIGINT (2) y SIGKILL (9) lo terminan. kill 5 apuntaría al PID 5, no a la tarea 5.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Escribir la configuración necesaria para planificar mediante el comando crontab, la tarea de borrar todos los archivos regulares que existen en su directorio de conexión, los días viernes, durante la primera quincena del último trimestre del corriente año, a las 20:00 hs.</p>",
+     "op": [
+      [
+       "20 0 1,15 10,12 * find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "0 20 1-15 10-12 5 find ~/ -type f -exec rm {} \\;",
+       true
+      ],
+      [
+       "* 20 1-15 10,12 * find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "* 20 15 3 5 find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "0 20 15 3 5 find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "* 20 1-15 10,12 5 find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "0 20 1,15 10,12 5 find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "0 20 15 3 * find ~/ -type f -exec rm {} \\;",
+       false
+      ]
+     ],
+     "ex": "Campos: minuto (0), hora (20), día del mes (1-15), mes (10-12, octubre a diciembre) y día de la semana (5 = viernes). «1,15» serían solo los días 1 y 15 y «*» en el minuto lo correría cada minuto de las 20.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Genere un archivo llamado file3_swap bajo el directorio /var, para luego ser utilizado como archivo de intercambio. Este archivo deberá manejar 1024 bloques de 32KiB cada uno.</p>",
+     "op": [
+      [
+       "dd if=/var/file3_swap of=/dev/zero bs=32768 count=2048",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=64k count=2048",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=32768k count=1024",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=32 count=1024",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=32K count=1024",
+       true
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=2048 count=32768",
+       false
+      ],
+      [
+       "dd if=/var/file3_swap of=/dev/zero bs=2048 count=1K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=1024 count=32K",
+       false
+      ]
+     ],
+     "ex": "dd copia de if (entrada: /dev/zero, ceros) a of (el archivo nuevo): bs es el tamaño de cada bloque (32K) y count la cantidad de bloques (1024).",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Aumente la prioridad por defecto en 10 puntos del proceso asociado a una temporización de 20 minutos en el momento de lanzar su ejecución en segundo plano. El resultado es que el valor de PRI para el proceso asociado a dicha temporización tome el valor 70.</p>",
+     "op": [
+      [
+       "nice --70 sleep 20m &amp;",
+       false
+      ],
+      [
+       "renice +70 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice -10 sleep 20m",
+       false
+      ],
+      [
+       "renice +10 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice -10 sleep 20m &amp;",
+       false
+      ],
+      [
+       "renice -10 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice -70 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice --10 sleep 20m &amp;",
+       true
+      ]
+     ],
+     "ex": "nice se usa al lanzar el proceso y renice con uno que ya corre (por PID). En nice el número va después de un guion: «nice -10» suma 10 (baja la prioridad) y «nice --10» resta 10 (PRI = 80 + NI = 70, sube la prioridad). &amp; lo manda a segundo plano.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Generar x informes en total, sobre memoria física, de intercambio, compartida y de buffer. La frecuencia entre cada informe debe ser de 2 segundos. El tiempo total en el que se deberán terminar de imprimir por pantalla todos los informes es 12 segundos.</p>",
+     "op": [
+      [
+       "free -s7 -c2",
+       false
+      ],
+      [
+       "free -s2 -c5",
+       false
+      ],
+      [
+       "free -s2 -c12",
+       false
+      ],
+      [
+       "free -s2 -c7",
+       true
+      ],
+      [
+       "free -s6 -c2",
+       false
+      ],
+      [
+       "free -s12 -c2",
+       false
+      ],
+      [
+       "free -s2 -c6",
+       false
+      ],
+      [
+       "free 12 2",
+       false
+      ]
+     ],
+     "ex": "El primer informe sale en el segundo 0 y después uno cada 2 s: 0, 2, 4, 6, 8, 10 y 12 → 7 informes (12 / 2 + 1).",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Disminuya la prioridad por defecto en 10 puntos del proceso cuyo PID es igual a 12345. El resultado es que el valor de PRI para el proceso asociado a dicha temporización tome el valor 90.</p>",
+     "op": [
+      [
+       "renice +10 12345",
+       true
+      ],
+      [
+       "nice +10 12345",
+       false
+      ],
+      [
+       "nice -10 12345",
+       false
+      ],
+      [
+       "nice --10 12345",
+       false
+      ],
+      [
+       "renice -10 12345",
+       false
+      ]
+     ],
+     "ex": "El proceso ya existe (tiene PID): renice. +10 sube el NI, o sea que baja la prioridad: PRI = 80 + 10 = 90.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Generar 5 informes en total sobre procesos, uso de memoria, intercambio, uso de CPU. La frecuencia entre cada uno deberá ser de 1 minuto.</p>",
+     "op": [
+      [
+       "vmstat 5 1",
+       false
+      ],
+      [
+       "free 1 5",
+       false
+      ],
+      [
+       "free 5 60",
+       false
+      ],
+      [
+       "vmstat 5 60",
+       false
+      ],
+      [
+       "vmstat 60 5",
+       true
+      ],
+      [
+       "free 60 5",
+       false
+      ],
+      [
+       "vmstat 1 5",
+       false
+      ],
+      [
+       "free 5 1",
+       false
+      ]
+     ],
+     "ex": "vmstat informa procesos, memoria, swap, E/S y CPU; recibe primero el intervalo en segundos (60) y después la cantidad (5). free solo informa memoria.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Al ejecutar: chmod g=xr,u=w archivo</p>",
+     "op": [
+      [
+       "Se asignan permisos de ejecución y lectura al grupo, y permiso de escritura al dueño. Todos los restantes permisos quedan denegados. automáticamente.",
+       false
+      ],
+      [
+       "Se asignan permisos de ejecución y lectura al grupo, y permiso de escritura al dueño. Los restantes permisos del grupo y el dueño quedan automáticamente denegados, en tanto que los permisos de los otros quedan sin cambios.",
+       true
+      ],
+      [
+       "Se asignan permisos de ejecución y lectura al grupo, y permiso de escritura al dueño. Todos los restantes permisos quedan sin cambios.",
+       false
+      ],
+      [
+       "Se asignan permisos de ejecución y escritura al grupo, y permiso de escritura al dueño. Todos los restantes permisos quedan denegados. automáticamente.",
+       false
+      ],
+      [
+       "Ninguna de las respuestas es correcta.",
+       false
+      ]
+     ],
+     "ex": "«=» deja exactamente esos permisos en la clase nombrada (lo demás de esa clase se quita); las clases que no se nombran (acá, los otros) no cambian. «+» y «−» agregan o quitan sin tocar el resto.",
+     "fuente": "2º parcial 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Genere un archivo llamado file2_swap bajo el directorio /var, para luego ser utilizado como archivo de intercambio. Este archivo deberá manejar 8192 bloques, de manera tal que el tamaño total del archivo sea de 256 MiB.</p>",
+     "op": [
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=8192 count=64",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=8192 count=32",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=8192 count=16K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=8192 count=256M",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=32K count=8192",
+       true
+      ],
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=64K count=8192",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=256M count=8192",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file2_swap bs=16K count=8192",
+       false
+      ]
+     ],
+     "ex": "256 MiB / 8192 bloques = 262144 bytes / 8 = 32 KiB por bloque → bs=32K count=8192.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Genere un archivo llamado file1_swap bajo el directorio /var, para luego ser utilizado como archivo de intercambio. Este archivo deberá manejar x bloques de 256 KiB cada uno, de manera tal que el tamaño total del archivo sea de 512 MiB.</p>",
+     "op": [
+      [
+       "dd if=/dev/zero of=/var/file1_swap bs=256 count=512",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file1_swap bs=256 count=512K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file1_swap bs=1024 count=512K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file1_swap bs=256K count=1024",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file1_swap bs=2048 count=512K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file1_swap bs=256K count=2048",
+       true
+      ],
+      [
+       "cp if=/dev/zero of=/var/file1_swap bs=256K count=1024",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file1_swap bs=256K count=512",
+       false
+      ]
+     ],
+     "ex": "512 MiB = 524288 KiB; 524288 / 256 = 2048 bloques → bs=256K count=2048.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Genere un archivo llamado file3_swap bajo el directorio /var, para luego ser utilizado como archivo de intercambio. Este archivo deberá manejar 4096 bloques de 16KiB cada uno.</p>",
+     "op": [
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=16 count=4096",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=4096 count=16384K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=4096 count=16384",
+       false
+      ],
+      [
+       "dd if=/var/file3_swap of=/dev/zero bs=16384 count=4096",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=16384K count=4096",
+       false
+      ],
+      [
+       "dd if=/var/file3_swap of=/dev/zero bs=4096 count=16K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=4096 count=16K",
+       false
+      ],
+      [
+       "dd if=/dev/zero of=/var/file3_swap bs=16K count=4096",
+       true
+      ]
+     ],
+     "ex": "bs es el tamaño del bloque (16K) y count la cantidad (4096). bs=4096 count=16K da el mismo tamaño total pero con otros bloques; las que tienen if=/var/file3_swap van al revés.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Aumentar la prioridad por defecto en 14 puntos del proceso cuyo PID es igual a 12345. El resultado es que el valor de PRI para el proceso asociado a dicha temporización tome el valor 66.</p>",
+     "op": [
+      [
+       "nice +14 12345",
+       false
+      ],
+      [
+       "renice +14 12345",
+       false
+      ],
+      [
+       "nice -14 12345",
+       false
+      ],
+      [
+       "renice -14 12345",
+       true
+      ],
+      [
+       "nice --14 12345",
+       false
+      ]
+     ],
+     "ex": "Ya está corriendo (tiene PID) → renice. Aumentar la prioridad es bajar el NI: −14 → PRI = 80 − 14 = 66.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Al ejecutar: chmod og=rx archivo</p>",
+     "op": [
+      [
+       "Se asignan permisos de ejecución y lectura al grupo y a los otros. Los restantes permisos de los otros y del grupo quedan denegados automáticamente. Los permisos del dueño quedan sin cambios.",
+       true
+      ],
+      [
+       "Se asignan permisos de ejecución y lectura al grupo y a los otros. Los restantes permisos de los otros y del grupo, y los permisos del dueño quedan denegados automáticamente.",
+       false
+      ],
+      [
+       "Se asignan permisos de ejecución y lectura al grupo y a los otros. Todos los restantes permisos quedan sin cambios.",
+       false
+      ],
+      [
+       "Se asignan permisos de ejecución y escritura al grupo y a los otros. Los restantes permisos de los otros y del grupo quedan denegados automáticamente. Los permisos del dueño quedan sin cambios.",
+       false
+      ],
+      [
+       "Ninguna de las respuestas es correcta.",
+       false
+      ]
+     ],
+     "ex": "«og=rx» deja exactamente r y x al grupo y a los otros (se les quita la w); el dueño no se nombra, así que no cambia.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Al ejecutar: chmod g+xr,u+w archivo</p>",
+     "op": [
+      [
+       "Se asignan permisos de ejecución y lectura al grupo, y permiso de escritura al dueño. Todos los restantes permisos quedan sin cambios.",
+       true
+      ],
+      [
+       "Se asigna permiso de ejecución y lectura al grupo, y permiso de escritura a los otros. Todos los restantes permisos quedan sin cambios.",
+       false
+      ],
+      [
+       "Se asignan permisos de ejecución y lectura al grupo, y permiso de escritura al dueño. Los restantes permisos del grupo y el dueño quedan automáticamente denegados, en tanto que los permisos de los otros quedan sin cambios.",
+       false
+      ],
+      [
+       "Se asignan permisos de ejecución y lectura al grupo, y permiso de escritura al dueño. Todos los restantes permisos quedan denegados automáticamente.",
+       false
+      ]
+     ],
+     "ex": "«+» agrega los permisos nombrados y no toca nada más (u es el dueño, no los otros).",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Escribir la configuración necesaria para planificar mediante el comando crontab, la tarea de borrar todos los archivos regulares que existen en su directorio de conexión, durante la primera semana de los siguientes meses: febrero, agosto y octubre del corriente año, a las 18:15 hs.</p>",
+     "op": [
+      [
+       "15 18 1,7 2,8-10 * find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "18 15 7 2-8 * find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "15 18 * 2,8,10 7 find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "15 18 1-7 2,8,10 * find ~/ -type f -exec rm {} \\;",
+       true
+      ],
+      [
+       "15 18 * 2,8,10 * find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "15 18 2,8-10 1-7 * find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "18 15 */7 2,8-10 * find ~/ -type f -exec rm {} \\;",
+       false
+      ],
+      [
+       "18 15 7 1,2,8,10 * find ~/ -type f -exec rm {} \\;",
+       false
+      ]
+     ],
+     "ex": "Minuto 15, hora 18, días 1 a 7, meses 2, 8 y 10 (separados por coma; 8-10 incluiría septiembre) y cualquier día de la semana.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Disminuya la prioridad por defecto en 8 puntos del proceso cuyo PID es igual a 12345. El resultado es que el valor de PRI para el proceso asociado a dicha temporización tome el valor 88.</p>",
+     "op": [
+      [
+       "renice -8 12345",
+       false
+      ],
+      [
+       "nice -8 12345",
+       false
+      ],
+      [
+       "renice +8 12345",
+       true
+      ],
+      [
+       "nice --8 12345",
+       false
+      ],
+      [
+       "nice +8 12345",
+       false
+      ]
+     ],
+     "ex": "Proceso que ya corre → renice; disminuir la prioridad es subir el NI: +8 → PRI = 88.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Generar x informes en total, sobre memoria física, de intercambio, compartida y de buffer. La frecuencia entre cada informe debe ser de 3 segundos. El tiempo total en el que se deberán terminar de imprimir por pantalla todos los informes es 15 segundos.</p>",
+     "op": [
+      [
+       "free -s3 -c5",
+       false
+      ],
+      [
+       "free -s6 -c3",
+       false
+      ],
+      [
+       "free -s3 -c15",
+       false
+      ],
+      [
+       "free -s15 -c3",
+       false
+      ],
+      [
+       "free -s5 -c3",
+       false
+      ],
+      [
+       "free -s15 -c6",
+       false
+      ],
+      [
+       "free -s15 -c5",
+       false
+      ],
+      [
+       "free -s3 -c6",
+       true
+      ]
+     ],
+     "ex": "Informes en los segundos 0, 3, 6, 9, 12 y 15 → 6 informes (15 / 3 + 1), cada 3 s: free -s3 -c6.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Generar 5 informes en total, sobre memoria física, de intercambio, compartida y de buffer. El tiempo total en el que se deberán terminar de imprimir por pantalla todos los informes es 20 segundos.</p>",
+     "op": [
+      [
+       "vmstat -s5 -c5",
+       false
+      ],
+      [
+       "vmstat -s20 -c5",
+       false
+      ],
+      [
+       "free -s5 -c5",
+       true
+      ],
+      [
+       "free 5 4",
+       false
+      ],
+      [
+       "free -s20 -c5",
+       false
+      ],
+      [
+       "free -s5 -c30",
+       false
+      ],
+      [
+       "free -s4 -c5",
+       false
+      ],
+      [
+       "free 4 5",
+       false
+      ]
+     ],
+     "ex": "5 informes dejan 4 intervalos entre el primero (segundo 0) y el último (segundo 20): 20 / 4 = 5 s.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Generar 10 informes en total, sobre memoria física, de intercambio, compartida y de buffer. La frecuencia entre cada informe a generar deberá ser de 2 segundos.</p>",
+     "op": [
+      [
+       "vmstat 10 2 20",
+       false
+      ],
+      [
+       "free -s6 -c2",
+       false
+      ],
+      [
+       "free -s2 -c10",
+       true
+      ],
+      [
+       "free 6 2",
+       false
+      ],
+      [
+       "free -s10 -c2",
+       false
+      ],
+      [
+       "vmstat -s10 -c2",
+       false
+      ],
+      [
+       "vmstat 10 2",
+       false
+      ],
+      [
+       "free -s2 -c6",
+       false
+      ]
+     ],
+     "ex": "free -s es el intervalo en segundos y -c la cantidad de informes.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>a) Realice una temporización de 3 minutos en segundo plano.</p><p>b) Suponiendo que el PID del proceso asociado a dicha temporización es 12345, y su número de tarea es igual a 1, realizar luego lo siguiente:</p><p>b.1) Relanzar su ejecución en primer plano.</p><p>b.2) Suspender su ejecución.</p><p>b.3) Consultar el listado de los procesos suspendidos y en segundo plano.</p>",
+     "op": [
+      [
+       "a) sleep 3m &amp;<br>b.1) bg 1<br>b.2) kill -9 12345<br>b.3) jobs",
+       false
+      ],
+      [
+       "a) sleep 3m<br>b.1) bg 1<br>b.2) se presionan las teclas Ctrl z<br>b.3) jobs",
+       false
+      ],
+      [
+       "a) sleep 3m &amp;<br>b.1) fg 1<br>b.2) se presionan las teclas Ctrl z<br>b.3) jobs",
+       true
+      ],
+      [
+       "a) sleep 3m<br>b.1) fg 1<br>b.2) se presionan las teclas Ctrl z<br>b.3) ps",
+       false
+      ],
+      [
+       "a) sleep 3m &amp;<br>b.1) fg 1<br>b.2) kill -9 12345<br>b.3) jobs",
+       false
+      ]
+     ],
+     "ex": "&amp; lo lanza en segundo plano, fg lo trae a primer plano, Ctrl z suspende al que está en primer plano y jobs lista las tareas suspendidas y en segundo plano. kill -9 lo terminaría.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Aumente la prioridad por defecto en 12 puntos del proceso asociado a una temporización de 20 minutos en el momento de lanzar su ejecución en segundo plano. El resultado es que el valor de PRI para el proceso asociado a dicha temporización tome el valor 68.</p>",
+     "op": [
+      [
+       "renice -12 sleep 20m &amp;",
+       false
+      ],
+      [
+       "renice +12 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice --12 sleep 20m &amp;",
+       true
+      ],
+      [
+       "nice -12 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice -12 sleep 20m",
+       false
+      ]
+     ],
+     "ex": "Al lanzarlo → nice. NI = −12 → se escribe «nice --12» (el primer guion es el de la opción). PRI = 80 − 12 = 68.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Disminuya la prioridad por defecto en 15 puntos del proceso asociado a una temporización de 20 minutos en el momento de lanzar su ejecución en segundo plano. El resultado es que el valor de PRI para el proceso asociado a dicha temporización tome el valor 95.</p>",
+     "op": [
+      [
+       "renice +15 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice --15 sleep 20m &amp;",
+       false
+      ],
+      [
+       "renice -15 sleep 20m &amp;",
+       false
+      ],
+      [
+       "nice -15 sleep 20m &amp;",
+       true
+      ],
+      [
+       "nice -15 sleep 20m",
+       false
+      ]
+     ],
+     "ex": "«nice -15» suma 15 al NI (baja la prioridad): PRI = 80 + 15 = 95. Sin &amp; no queda en segundo plano.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Listar la siguiente información de los procesos que se estén ejecutando en el sistema: PID, TIME, TTY, COMMAND, UID, PPID, C, STIME.</p>",
+     "op": [
+      [
+       "pstree",
+       false
+      ],
+      [
+       "top",
+       false
+      ],
+      [
+       "cat /proc/meminfo",
+       false
+      ],
+      [
+       "ps -ef",
+       true
+      ]
+     ],
+     "ex": "ps -e muestra todos los procesos y -f el formato completo: UID, PID, PPID, C, STIME, TTY, TIME y CMD.",
+     "fuente": "Simulacro de laboratorio del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dada la salida que genera el siguiente comando:</p><pre>$ free\n                  total       used       free     shared    buffers     cached\nMem:            4098952    1740376    2358576          0      70876     882008\n-/+ buffers/cache:          787492    3311460\nSwap:           4157436          0    4157436</pre><p><b>2358576 es:</b></p>",
+     "op": [
+      [
+       "Memoria de intercambio libre",
+       false
+      ],
+      [
+       "Memoria física libre",
+       true
+      ],
+      [
+       "Memoria virtual libre",
+       false
+      ],
+      [
+       "Buffers y caché libre",
+       false
+      ]
+     ],
+     "ex": "Está en la fila Mem, columna free: memoria física (RAM) libre.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dada la salida que genera el siguiente comando:</p><pre>$ free\n                  total       used       free     shared    buffers     cached\nMem:            4098952    1740376    2358576          0      70876     882008\n-/+ buffers/cache:          787492    3311460\nSwap:           4157436          0    4157436</pre><p><b>1740376 es:</b></p>",
+     "op": [
+      [
+       "El tamaño total de swap utilizada sin incluir buffers y caché",
+       false
+      ],
+      [
+       "El tamaño total del área de swap",
+       false
+      ],
+      [
+       "El total de memoria física utilizada sin incluir buffers y caché",
+       false
+      ],
+      [
+       "El total de memoria virtual utilizada",
+       false
+      ],
+      [
+       "El total de memoria física utilizada incluyendo buffers y caché",
+       true
+      ],
+      [
+       "El tamaño total de la memoria física",
+       false
+      ],
+      [
+       "El tamaño total del área de swap utilizada",
+       false
+      ],
+      [
+       "El total swap utilizada incluyendo buffers y caché",
+       false
+      ]
+     ],
+     "ex": "Fila Mem, columna used: la RAM usada contando buffers y caché. Sin buffers y caché es el valor de la fila «-/+ buffers/cache» (787492).",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dada la siguiente línea de comandos:</p><p><b>comando1 &amp;&amp; comando2</b></p>",
+     "op": [
+      [
+       "Los comandos se ejecutan concurrentemente",
+       false
+      ],
+      [
+       "El segundo comando se ejecuta cualquiera sea el resultado de la ejecución correspondiente al primer comando",
+       false
+      ],
+      [
+       "El primer comando se ejecutaría sólo si se cumple la condición que el segundo comando se ejecute con éxito",
+       false
+      ],
+      [
+       "El segundo comando se ejecuta si la ejecución del primer comando fue exitosa",
+       true
+      ],
+      [
+       "Los comandos se ejecutan secuencialmente",
+       false
+      ],
+      [
+       "El primer comando se ejecutaría únicamente si la ejecución del segundo comando fracasa",
+       false
+      ],
+      [
+       "El segundo comando se ejecuta si la ejecución del primer comando fracasa",
+       false
+      ],
+      [
+       "La salida del primer comando pasa como entrada del segundo comando",
+       false
+      ]
+     ],
+     "ex": "&amp;&amp; es el «y» condicional: el segundo solo corre si el primero terminó bien (código de salida 0).",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dada la siguiente línea de comandos:</p><p><b>comando1 || comando2</b></p>",
+     "op": [
+      [
+       "El segundo comando se ejecuta si el primer comando se ejecuta exitosamente",
+       false
+      ],
+      [
+       "El segundo comando se ejecuta cualquiera sea el resultado de la ejecución correspondiente al primer comando",
+       false
+      ],
+      [
+       "El primer comando se ejecuta sólo si la ejecución del segundo comando es exitosa.",
+       false
+      ],
+      [
+       "Los comandos se ejecutan secuencialmente",
+       false
+      ],
+      [
+       "El segundo comando se ejecuta sólo si la ejecución del primer comando fracasa",
+       true
+      ],
+      [
+       "La salida del primer comando pasa como entrada del segundo comando",
+       false
+      ],
+      [
+       "Ambos comandos se ejecutan siempre en forma concurrente",
+       false
+      ],
+      [
+       "El primer comando se ejecutaría únicamente si el la ejecución del segundo comando fracasa",
+       false
+      ]
+     ],
+     "ex": "|| es el «o» condicional: el segundo corre solo si el primero falló.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dada la siguiente línea de comandos:</p><p><b>comando1; comando2</b></p>",
+     "op": [
+      [
+       "La salida del primer comando es redireccionada a un archivo.",
+       false
+      ],
+      [
+       "El segundo comando se ejecuta si el primer comando se ejecuta exitosamente",
+       false
+      ],
+      [
+       "El segundo comando se ejecuta si la ejecución del primer comando fracasa",
+       false
+      ],
+      [
+       "Los comandos se ejecutan secuencialmente",
+       true
+      ],
+      [
+       "El primer comando se ejecuta sólo si la ejecución del segundo comando es exitosa",
+       false
+      ],
+      [
+       "El primer comando se ejecuta sólo si la ejecución del segundo comando fracasa",
+       false
+      ],
+      [
+       "Ambos comandos se ejecutan en forma concurrente",
+       false
+      ],
+      [
+       "La salida del primer comando pasa como entrada del segundo comando",
+       false
+      ]
+     ],
+     "ex": "El punto y coma separa órdenes secuenciales: corre una y después la otra, sin condición.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Al ejecutarse la siguiente línea de ordenes:</p><p><b>date ; pwd &gt; ~/archivo</b></p>",
+     "op": [
+      [
+       "Las salidas correspondientes tanto al comando date y como al comando pwd se muestran por pantalla. No hay redireccionamiento alguno a ~/archivo.",
+       false
+      ],
+      [
+       "Sólo la salida del comando pwd se muestra por pantalla y la salida del comando date se redirecciona a ~/archivo.",
+       false
+      ],
+      [
+       "No se muestra ninguna salida por pantalla.  Las salidas correspondientes tanto al comando date y como al comando pwd se redireccionan a ~/archivo.",
+       false
+      ],
+      [
+       "Sólo la salida del comando date se muestra por pantalla y la salida del comando pwd se redirecciona a ~/archivo.",
+       true
+      ]
+     ],
+     "ex": "Sin paréntesis, la redirección es solo del último comando (pwd); date sale por pantalla.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Dado un proceso que se encuentra suspendido, cuyo PID es 2222, y su número de tarea es 2.</p><p>Seleccionar la línea de comandos correcta para poder reanudar su ejecución en segundo plano.</b></p>",
+     "op": [
+      [
+       "jobs",
+       false
+      ],
+      [
+       "Ctrl z",
+       false
+      ],
+      [
+       "Ctrl c",
+       false
+      ],
+      [
+       "kill -SIGINT 2",
+       false
+      ],
+      [
+       "bg 2",
+       true
+      ],
+      [
+       "fg 2",
+       false
+      ],
+      [
+       "kill -SIGINT %2",
+       false
+      ],
+      [
+       "kill -SIGINT 2222",
+       false
+      ]
+     ],
+     "ex": "bg reanuda una tarea suspendida en segundo plano y fg, en primer plano. Reciben el número de tarea.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Dado un proceso que se encuentra suspendido, cuyo PID es 4444, y su número de tarea es 4.</p><p>Seleccionar la línea de comandos correcta para poder reanudar su ejecución en primer plano.</b></p>",
+     "op": [
+      [
+       "Ctrl z",
+       false
+      ],
+      [
+       "kill -SIGINT 4444",
+       false
+      ],
+      [
+       "kill -SIGINT 4",
+       false
+      ],
+      [
+       "Ctrl c",
+       false
+      ],
+      [
+       "jobs",
+       false
+      ],
+      [
+       "bg 4",
+       false
+      ],
+      [
+       "kill -SIGINT %4",
+       false
+      ],
+      [
+       "fg 4",
+       true
+      ]
+     ],
+     "ex": "fg trae la tarea a primer plano y la reanuda.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Dado un proceso que se encuentra ejecutándose en segundo plano, cuyo PID es 12345, y su número de tarea es 1.</p><p>Seleccionar qué acción se debería ejecutar para poder \"suspenderlo\".</b></p>",
+     "op": [
+      [
+       "kill -SIGSTOP 1",
+       false
+      ],
+      [
+       "kill -9 12345",
+       false
+      ],
+      [
+       "Ctrl z",
+       false
+      ],
+      [
+       "Ctrl c",
+       false
+      ],
+      [
+       "kill -SIGINT 1",
+       false
+      ],
+      [
+       "kill -2 12345",
+       false
+      ],
+      [
+       "kill -19 12345",
+       true
+      ],
+      [
+       "kill -SIGKILL 1",
+       false
+      ]
+     ],
+     "ex": "La señal 19 es SIGSTOP (suspender). Con kill va el PID, o %1 si se usa el número de tarea: «kill -SIGSTOP 1» apuntaría al PID 1. Ctrl z no llega a un proceso en segundo plano.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Dado un proceso que se encuentra ejecutándose en segundo plano, cuyo PID es 12345, y su número de tarea es 1.</p><p>Seleccionar qué acción se debería ejecutar para poder \"matarlo\" desde la misma terminal en la que se está ejecutando.</b></p>",
+     "op": [
+      [
+       "kill -9 1",
+       false
+      ],
+      [
+       "kill -2 1",
+       false
+      ],
+      [
+       "kill -SIGKILL 12345",
+       true
+      ],
+      [
+       "Ctrl z",
+       false
+      ],
+      [
+       "kill -19 1",
+       false
+      ],
+      [
+       "kill -SIGSTOP 12345",
+       false
+      ],
+      [
+       "Ctrl c",
+       false
+      ],
+      [
+       "kill -SIGINT 12345",
+       false
+      ]
+     ],
+     "ex": "SIGKILL (9) termina el proceso sin que lo pueda ignorar. Ctrl c solo llega al de primer plano, y «kill -9 1» apuntaría al PID 1.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Dado un proceso que se encuentra ejecutándose en primer plano, cuyo PID es 12345.</p><p>Seleccionar qué acción se debería ejecutar para poder \"suspenderlo\" desde la misma terminal en la que se está ejecutando.</b></p>",
+     "op": [
+      [
+       "Ctrl c",
+       false
+      ],
+      [
+       "kill -SIGINT 12345",
+       false
+      ],
+      [
+       "kill -SIGKILL 12345",
+       false
+      ],
+      [
+       "kill -9 12345",
+       false
+      ],
+      [
+       "kill -2 12345",
+       false
+      ],
+      [
+       "Ctrl z",
+       true
+      ],
+      [
+       "kill -SIGSTOP 12345",
+       false
+      ],
+      [
+       "kill -19 12345",
+       false
+      ]
+     ],
+     "ex": "Con el proceso en primer plano la terminal está ocupada: lo único que se puede hacer desde ahí es Ctrl z (suspender) o Ctrl c (interrumpir).",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Dado un proceso que se encuentra ejecutándose en primer plano, cuyo PID es 12345.</p><p>Seleccionar qué acción se debería ejecutar para poder \"matarlo\" desde la misma terminal en la que se está ejecutando.</b></p>",
+     "op": [
+      [
+       "Ctrl z",
+       false
+      ],
+      [
+       "kill -19 12345",
+       false
+      ],
+      [
+       "Ctrl c",
+       true
+      ],
+      [
+       "kill -SIGSTOP 12345",
+       false
+      ],
+      [
+       "kill -9 12345",
+       false
+      ],
+      [
+       "kill -SIGINT 12345",
+       false
+      ],
+      [
+       "kill -2 12345",
+       false
+      ],
+      [
+       "kill -SIGKILL 12345",
+       false
+      ]
+     ],
+     "ex": "Desde la misma terminal, con el proceso en primer plano, no se puede escribir un kill: Ctrl c le manda SIGINT y lo termina.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Dado un proceso que se encuentra ejecutándose en segundo plano, cuyo PID es 3333, y su número de tarea es 3.</p><p>Seleccionar la línea de comandos correcta para poder suspenderlo.</b></p>",
+     "op": [
+      [
+       "kill -SIGKILL %3333",
+       false
+      ],
+      [
+       "kill -19 3",
+       false
+      ],
+      [
+       "kill -19 %3",
+       true
+      ],
+      [
+       "Ctrl c",
+       false
+      ],
+      [
+       "kill -19 %3333",
+       false
+      ],
+      [
+       "kill -SIGINT 3",
+       false
+      ],
+      [
+       "kill -SIGINT %3333",
+       false
+      ],
+      [
+       "Ctrl z",
+       false
+      ]
+     ],
+     "ex": "19 = SIGSTOP y %3 es la tarea 3 (sin % sería el PID 3; %3333 sería la tarea 3333).",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p>Dada la salida que genera el siguiente comando:</p><pre>$ free\n                  total       used       free     shared    buffers     cached\nMem:            4098952    1740376    2358576          0      70876     882008\n-/+ buffers/cache:          787492    3311460\nSwap:           4157436          0    4157436</pre><p><b>4157436 ubicado en la columna \"total\" es:</b></p>",
+     "op": [
+      [
+       "El total de área swap utilizada sin incluir buffers y caché.",
+       false
+      ],
+      [
+       "La cantidad de memoria física utilizada.",
+       false
+      ],
+      [
+       "El tamaño total de memoria física.",
+       false
+      ],
+      [
+       "El total de área swap utilizada incluyendo buffers y caché.",
+       false
+      ],
+      [
+       "La cantidad de memoria física libre.",
+       false
+      ],
+      [
+       "El tamaño del área swap.",
+       true
+      ],
+      [
+       "El total memoria física más área swap utilizada.",
+       false
+      ],
+      [
+       "El porcentaje de RAM utilizada",
+       false
+      ]
+     ],
+     "ex": "Fila Swap, columna total: el tamaño del área de intercambio.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    },
+    {
+     "tipo": "una",
+     "en": "<p><b>Generar tres informes en total sobre procesos, uso de memoria, intercambio, uso de CPU. La frecuencia entre cada uno deberá ser de dos minutos.</b></p>",
+     "op": [
+      [
+       "free 120 3",
+       false
+      ],
+      [
+       "free 3 120",
+       false
+      ],
+      [
+       "vmstat 120 3",
+       true
+      ],
+      [
+       "vmstat 3 120",
+       false
+      ],
+      [
+       "vmstat 3 2",
+       false
+      ],
+      [
+       "vmstat 2 3",
+       false
+      ],
+      [
+       "free 3 2",
+       false
+      ],
+      [
+       "free 2 3",
+       false
+      ]
+     ],
+     "ex": "vmstat intervalo cantidad: 120 segundos, 3 informes. free no informa procesos ni CPU.",
+     "fuente": "Simulacro 2 del 2º (2024)"
+    }
+   ]
+  }
+ ]
+}
