@@ -1503,6 +1503,419 @@ def rm_paginas():
     ]))]
 
 
+# ═════════════════════════ 3º parcial 2023, 3ª instancia · 2K6 · 07/11/2023 · viajes para centros de jubilados ═════════════════════════
+CSS += """
+.hj.ti { font-size: 11.6pt; line-height: 1.34; }
+.hj.ti .cab7 { display: grid; grid-template-columns: 25% 51% 24%; align-items: center; border-bottom: .8pt solid #000; padding-bottom: 5pt; }
+.hj.ti .cab7 .uni { text-align: center; font-size: 6.4pt; line-height: 1.3; } .hj.ti .cab7 .uni img { width: 19pt; display: block; margin: 0 auto 2pt; }
+.hj.ti .cab7 .t { text-align: center; font-size: 16.5pt; line-height: 1.35; }
+.hj.ti .cab7 .d { font-size: 9pt; line-height: 1.5; }
+.hj.ti .alu7 { display: flex; justify-content: space-between; border-bottom: .8pt solid #000; font-size: 14.5pt; padding: 12pt 0 1pt; margin-bottom: 3pt; }
+.hj.ti .alu7 span:last-child { width: 30%; }
+.hj.ti .dom { color: #8f8f8f; font-size: 12pt; margin: 3pt 0 0 30pt; letter-spacing: .3pt; }
+.hj.ti p { margin: 0; text-indent: 28pt; text-align: justify; }
+.hj.ti ul.v { margin: 1pt 0; padding-left: 52pt; list-style: disc; } .hj.ti ul.v li { padding-left: 10pt; text-align: justify; }
+.hj.ti table.vj { border-collapse: collapse; width: 100%; margin: 3pt 0 2pt; font-size: 11.4pt; line-height: 1.3; }
+.hj.ti table.vj th { background: #d9d9d9; border: 1.1pt solid #000; font-weight: 700; padding: 3pt 5pt; }
+.hj.ti table.vj td { border: 1.1pt solid #000; padding: 3pt 5pt; vertical-align: top; }
+.hj.ti .pie7 { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: .8pt solid #000; margin-top: 16pt; padding-top: 3pt; font-size: 11pt; }
+.hj.ti .pie7 span:nth-child(2) { text-align: center; } .hj.ti .pie7 span:nth-child(3) { text-align: right; font-weight: 700; }
+.hj.ti .pie7 small { grid-column: 1 / 4; font-size: 5.6pt; }
+.hj.ti .sp7 { font-weight: 700; margin: 22pt 0 10pt; }
+.hj.ti ol.c7 { margin: 0; padding-left: 50pt; } .hj.ti ol.c7 > li { margin: 0 0 8pt; padding-left: 8pt; text-align: justify; }
+.hj.ti .fig7 { text-align: center; margin: 8pt 0 12pt; }
+.hj.ti ol.c7 .mano { text-align: left; }
+/* 2º parcial 2023 · Automatic House */
+.hj.ah { font-size: 11.6pt; }
+.hj.ah .cab3 .d { font-weight: 600; font-size: 10.6pt; line-height: 1.45; }
+.hj.ah .alu8 { display: flex; justify-content: space-between; font-size: 10pt; margin: 4pt 0 10pt; font-family: 'DejaVu Sans', Verdana, sans-serif; }
+.hj.ah .caso p { font-family: 'DejaVu Sans', Verdana, sans-serif; font-size: 9.3pt; line-height: 1.42; text-align: justify; margin: 0 0 10pt; }
+.hj.ah .caso p.i { text-indent: 44pt; }
+.hj.ah .caso .figd { float: left; margin: 2pt 14pt 2pt 0; }
+.hj.ah .caso::after { content: ''; display: block; clear: both; }
+.hj.ah h4 { font-family: 'DejaVu Sans', Verdana, sans-serif; font-size: 10.4pt; margin: 14pt 0 8pt; }
+.hj.ah ol.c8 { margin: 0; padding-left: 22pt; font-size: 12.2pt; } .hj.ah ol.c8 > li { margin: 0 0 12pt; padding-left: 4pt; }
+.hj.ah ol.c8 ol { list-style: upper-alpha; margin: 3pt 0; padding-left: 22pt; } .hj.ah ol.c8 ol li { margin: 3pt 0; padding-left: 6pt; }
+.hj.ah .cx8 { display: flex; gap: 90pt; margin: 6pt 0 4pt 50pt; font-size: 11.6pt; font-weight: 700; letter-spacing: .2pt; }
+.hj.ah .cx8 span { display: inline-flex; align-items: center; gap: 6pt; }
+.hj.ah .cx8 i { display: inline-block; width: 13pt; height: 13pt; border: 1.4pt solid #000; position: relative; }
+.hj.ah .cx8 i svg { position: absolute; left: -3pt; top: -4pt; width: 20pt; height: 20pt; overflow: visible; }
+.hj.ah .pie8 { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: .8pt solid #000; margin-top: 18pt; padding-top: 3pt; font-size: 11pt; }
+.hj.ah .pie8 span:nth-child(2) { text-align: center; } .hj.ah .pie8 span:nth-child(3) { text-align: right; }
+.hj.ah .pie8 small { grid-column: 1 / 4; font-size: 5.6pt; margin-top: 4pt; }
+"""
+
+TI_VIAJES = [('Hotel Embalse -<br>Río Tercero /<br>Córdoba', 'Incluye albergue, pensión completa y actividades recreativas de caminatas. Charlas sobre características de la zona geográfica.',
+              '2 días - 1<br>Noche', '$40000', '50'),
+             ('Hostal Ansenuza -<br>Mar Chiquita<br>/Córdoba', 'Incluye albergue, pensión completa y actividades recreativas de caminatas, karaoke y baile.',
+              '3 días - 2<br>Noches', '$50000', '40')]
+
+
+def ti_cab(alumno=True):
+    c = (f'<div class="cab7"><div class="uni"><img src="{SP.escudo_uri()}" alt="">Universidad Tecnológica Nacional<br>Facultad Regional Córdoba<br>'
+         'Ing. en Sistemas de Información</div><div class="t">3º Parcial - 3era. Instancia<br>Análisis de Sistemas de Información</div>'
+         '<div class="d">Curso: 2K6<br>Fecha: 07/11/2023</div></div>')
+    return c + ('<div class="alu7"><span>Apellido y nombre:</span><span>Legajo:</span></div>' if alumno else '')
+
+
+def ti_pie(h): return f'<div class="pie7"><span>Ciclo lectivo 2023</span><span>Turno: Tarde</span><span>Hoja: {h} de 2</span><small>F0025-W-201102</small></div>'
+
+
+def ti_cu_catedra():
+    """el diagrama de casos de uso que da la consigna 1 (impreso)"""
+    D = Dibujo(560, 206, mano=False)
+    D.casos_de_uso([('ea', 70, 118, 'Encargada administrativa')],
+                   [('u1', 330, 34, '1. Iniciar sesión', 58), ('u3', 420, 104, '3. Registrar Responsable Centro Jubilados', 118),
+                    ('u2', 300, 178, '2. Registrar solicitud viaje', 80)],
+                   [('ea', 'u1', 'asoc>'), ('ea', 'u2', 'asoc>'), ('u3', 'u2', 'ext')],
+                   sistema=(178, 6, 376, 196, ''), ry=14, tam=8.6)
+    return D.svg()
+
+
+TI_4 = ('SolicitudViaje es una clase porque representa un concepto del dominio del que hay muchos objetos, una solicitud por cada viaje que pide un centro de '
+        'jubilados, y todos tienen los mismos atributos (número, fecha de solicitud, cantidad de jubilados, estado), el mismo comportamiento (registrarse, '
+        'mostrarse, cambiar de estado) y las mismas relaciones (con la fecha de viaje elegida, el centro de jubilados y su estado). Cada objeto tiene identidad '
+        'propia, el número de solicitud, y el sistema tiene que guardar sus datos mientras pasa por los estados recibida, presupuestada, señada, pagada, cancelada y realizada.')
+
+
+def ti_hojas():
+    tabla = ('<table class="vj"><tr><th style="width:19%">Alojamiento</th><th>Descripción</th><th style="width:11.5%">Duración</th>'
+             '<th style="width:11.5%">Costo por<br>jubilado</th><th style="width:13%">Cupo máximo<br>de jubilados</th></tr>'
+             + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in f) + '</tr>' for f in TI_VIAJES) + '</table>')
+    h1 = (ti_cab() + '<div class="dom">DOMINIO</div>'
+          '<p>La Secretaría de la tercera edad de la Agencia Córdoba Turismo se dedica a organizar y realizar viajes para centros de jubilados de la provincia de '
+          'Córdoba. Para ello ha contratado a la Empresa NewSoft a fines de que se desarrolle un sistema informático tendiente a cubrir la siguiente situación en '
+          'cuanto a la realización de viajes para centros de jubilados:</p>'
+          '<p>El Encargado de viajes de la Secretaría (EV) diagrama los viajes, las fechas de los mismos y establece los precios del servicio, manteniendo los costos '
+          'según la distancia a los distintos destinos. Realiza el presupuesto de las solicitudes de viaje y hace el seguimiento de los pagos. Además, se encarga de '
+          'buscar, gestionar y establecer convenios con alojamientos y empresas de transporte que proveerán los servicios necesarios, dentro del país.</p>'
+          '<p>El Encargado de logística (EL) prepara los vouchers que se entregan a cada jubilado el día del viaje y efectúa los pagos de alojamiento y transporte.</p>'
+          '<p>El Encargado de bancos (EB) se encarga de gestionar la apertura, mantenimiento y movimientos de la o las cuentas que se tiene en los distintos bancos con '
+          'los que trabaja la empresa. De cada cuenta se lleva el detalle del Nro. cuenta, CBU, alias y el nombre del Banco.</p>'
+          '<p>El Responsable de animación (RA) es el que realiza el viaje con los jubilados y se encarga de todas las actividades de recreación.</p>'
+          '<p>Cuando un centro de jubilados está interesado en realizar un viaje, la Encargada administrativa (EA), del centro de Jubilados, genera una solicitud de '
+          'viaje por internet ingresando al portal de la Secretaría (Es necesario para poder loguearse contar con un usuario de CIDI nivel 2 y utilizar los web services '
+          'que la plataforma provee para el servicio de login). El sistema pide:</p>'
+          '<ul class="v"><li>Elegir uno de los viajes disponibles. La información mostrada de cada viaje es la siguiente:</li></ul>' + tabla +
+          '<ul class="v"><li>Seleccionar fecha de inicio del viaje entre las fechas existentes programadas para el mismo.</li>'
+          '<li>Ingresar la cantidad de jubilados que van a realizar el viaje.</li>'
+          '<li>El sistema verifica que se tenga cupo suficiente. Si hay cupo el sistema solicita seleccionar el Centro de jubilados e ingresar datos del responsable '
+          'legal del centro si no está registrado en el sistema (apellido, nombre, celular de contacto, email).</li></ul>'
+          '<p style="text-indent:0">A continuación se registra la solicitud de viaje, el sistema muestra el número de solicitud y la registra como recibida.</p>'
+          '<p>El EV elabora un presupuesto calculando el costo total del viaje. El presupuesto se envía por mail al responsable del centro en formato .pdf y la '
+          'solicitud se registra como presupuestada.</p>'
+          '<p>Antes de perder la vigencia el presupuesto, que es de un mes, el responsable del centro de jubilados debe depositar el monto de la seña (la seña es un 30% '
+          'del monto total) en alguna de las cuentas bancarias de la Secretaría y enviar por mail el comprobante de la transferencia.</p>'
+          '<p>Si la seña fue depositada, la solicitud se registra como señada y el EV efectúa las reservas de los servicios de turismo (alojamiento y transporte) '
+          'necesarias. El saldo puede pagarse en uno o dos pagos. De cada pago del centro de jubilados, de seña o saldo, se registra: fecha de pago, monto pago, número '
+          'de depósito y nro. cuenta en la que se realizó el depósito.</p>' + ti_pie(1))
+    h2 = (ti_cab(False) +
+          '<p style="margin-top:4pt">Cinco días antes del viaje, el EV controla si fue depositado el saldo. Si el saldo no ha sido pagado se cancela la solicitud y se '
+          'notifica al centro de jubilados que se cancela el viaje contratado hasta que se pague lo que corresponde y que la reprogramación dependerá de la '
+          'disponibilidad existente en ese momento del pago. Si el saldo ha sido pagado se confirma la solicitud de viaje como pagada.</p>'
+          '<p>El día del viaje, el Responsable de Animación (RA) retira al contingente y entrega los vouchers. Se realiza el traslado al destino convenido y se '
+          'desarrollan las actividades previstas durante el período de día/los días previstos. Al finalizar el mismo, se registran las observaciones sobre su ejecución, '
+          'se adjunta una filmación con un compilado de momentos del viaje, en formato .mp4 y se cierra la solicitud de viaje como realizada.</p>'
+          '<p>Semestralmente el Director de la Agencia solicita un reporte, que debe poseer el logo y la gráfica de los formularios de la empresa, de los viajes '
+          'realizados en donde se detallen el destino, el/los centros de jubilados que participaron y la cantidad de viajeros.</p>'
+          '<div class="sp7">Se pide:</div><ol class="c7">'
+          f'<li>{mk("Describir el caso de uso")} del sistema de información Registrar solicitud viaje.<b>(20 puntos)</b>'
+          f'<div class="fig7">{ti_cu_catedra()}</div>'
+          + mano('La EA elige viaje, fecha y cantidad; el sistema controla el cupo, pide el centro (y su responsable, si no está: CU 3) y registra la solicitud como «Recibida».' + ATRAS) + '</li>'
+          f'<li>{mk("Construir el o los prototipos de pantalla")} asociados al caso de uso descripto. <b>(8 puntos)</b>'
+          + mano('Una pantalla: Registrar solicitud de viaje.' + ATRAS) + '</li>'
+          f'<li>{mk("Construir el Modelo de Objetos del Dominio")} para la situación descripta en el CU del punto 1, Registrar solicitud viaje, utilizando un diagrama de '
+          f'clases. Definir {mk("clases (con sus atributos y métodos), relaciones, navegabilidad y multiplicidad")}.<b>(22 puntos)</b>'
+          + mano('SolicitudViaje, FechaViaje, Viaje, Alojamiento, Localidad, Provincia, CentroJubilados, ResponsableCentro y Estado.' + ATRAS) + '</li>'
+          f'<li>Considere la {mk("clase identificada principal")} referida a la solicitud de viaje y {mk("explique porque es una clase")}. <b>(5 puntos)</b>'
+          + mano(TI_4) + '</li></ol><div style="height:30pt"></div>' + ti_pie(2))
+    return [f'<div class="hj ti">{h}</div>' for h in (h1, h2)]
+
+
+TI_NORMAL = ['1. La EA selecciona la opción «Registrar solicitud de viaje».',
+             '2. El sistema busca y muestra los viajes disponibles con su alojamiento, descripción,',
+             '    duración, costo por jubilado y cupo máximo, y solicita se seleccione uno.',
+             '3. La EA selecciona el viaje.',
+             '4. El sistema busca y muestra las fechas de inicio programadas para el viaje y solicita',
+             '    se seleccione una.',
+             '5. La EA selecciona la fecha de inicio.',
+             '6. El sistema solicita se ingrese la cantidad de jubilados que van a realizar el viaje.',
+             '7. La EA ingresa la cantidad de jubilados.',
+             '8. El sistema verifica que haya cupo suficiente para esa fecha, y lo hay.',
+             '9. El sistema busca y muestra los centros de jubilados y solicita se seleccione uno.',
+             '10. La EA selecciona el centro de jubilados.',
+             '11. El sistema busca y muestra el responsable legal del centro: apellido, nombre,',
+             '    celular de contacto y email.',
+             '12. El sistema solicita confirmación de la solicitud.',
+             '13. La EA confirma.',
+             '14. El sistema genera el número de solicitud, registra la solicitud de viaje con la fecha',
+             '    actual en estado «Recibida» y muestra el número de solicitud.',
+             '15. Fin del CU.']
+TI_ALT = ['A1: Paso 2: no hay viajes disponibles. A1.1 El sistema informa la situación. A1.2 Se cancela el CU.',
+          'A2: Paso 8: no hay cupo suficiente para la cantidad ingresada.',
+          '      A2.1 El sistema informa el cupo disponible. A2.2 La EA elige otra fecha o ingresa',
+          '      otra cantidad: vuelve al paso 4. Si no quiere, se cancela el CU.',
+          'A3: Paso 11: el centro no tiene responsable legal registrado.',
+          '      A3.1 Se llama al CU 3. Registrar Responsable Centro Jubilados (punto de extensión).',
+          '      A3.2 Sigue en el paso 12.',
+          'A4: Paso 13: la EA no confirma la solicitud. A4.1 Se cancela el CU.']
+
+
+def ti_descripcion():
+    def fila(r, v): return f'<tr><td style="width:118pt"><b>{r}</b></td><td>{v}</td></tr>'
+    def lineas(xs): return '<br>'.join(x.replace('    ', '&nbsp;' * 6) for x in xs)
+    return ('<table class="tm" style="width:100%">'
+            + fila('Nombre del CU', 'Registrar solicitud viaje')
+            + fila('Actor principal', 'Encargada administrativa del centro de jubilados (EA)')
+            + fila('Actor secundario', 'No tiene')
+            + fila('Tipo de CU', 'Concreto')
+            + fila('Objetivo', 'Registrar la solicitud de un viaje para un centro de jubilados, con el viaje, la fecha de inicio y la cantidad de jubilados, controlando que haya cupo.')
+            + fila('Precondición', 'La EA inició sesión en el portal con su usuario de CIDI nivel 2 (CU 1. Iniciar sesión).')
+            + f'<tr><th colspan="2">Curso normal</th></tr><tr><td colspan="2">{lineas(TI_NORMAL)}</td></tr>'
+            + f'<tr><th colspan="2">Cursos alternativos</th></tr><tr><td colspan="2">{lineas(TI_ALT)}</td></tr>'
+            + fila('Postcondición de éxito', 'Solicitud de viaje registrada en estado «Recibida», con su número.')
+            + fila('Fracaso: el CU se cancela cuando', '• No hay viajes disponibles.<br>• No hay cupo y la EA no cambia la fecha ni la cantidad.<br>• La EA no confirma la solicitud.')
+            + fila('Puntos de extensión', 'Paso 11: CU 3. Registrar Responsable Centro Jubilados.')
+            + fila('Observaciones', 'La EA puede cancelar el CU en cualquier momento antes de confirmar.')
+            + '</table>')
+
+
+def ti_proto():
+    D = Dibujo(690, 520)
+    D.ventana(8, 6, 674, 508, 'Registrar solicitud de viaje')
+    D.texto(22, 46, 'Viaje', tam=14, ancla='start', peso=700)
+    D.grilla(22, 58, [('', 28), ('Alojamiento', 214), ('Duración', 118), ('Costo por jubilado', 136), ('Cupo máximo', 110)],
+             [['●', 'Hotel Embalse - Río Tercero', '2 días - 1 noche', '$ 40.000', '50'], ['○', 'Hostal Ansenuza - Mar Chiquita', '3 días - 2 noches', '$ 50.000', '40']], alto=22)
+    D.texto(22, 140, 'Descripción: incluye albergue, pensión completa, caminatas y charlas sobre la zona.', tam=12.5, ancla='start')
+    x = D.campo(22, 170, 'Fecha de inicio:', 130, '18/03/2024', combo=True, ancho_rot=104)
+    x = D.campo(x + 24, 170, 'Cantidad de jubilados:', 44, '32', ancho_rot=146)
+    D.boton(x + 16, 170, 92, 'Verificar cupo')
+    D.texto(22, 198, 'Cupo disponible para la fecha: 50 jubilados', tam=12.5, ancla='start')
+    D.linea(18, 214, 672, 214, 1)
+    D.texto(22, 232, 'Centro de jubilados', tam=14, ancla='start', peso=700)
+    D.campo(22, 260, 'Centro:', 330, 'Centro de Jubilados San Martín', combo=True, ancho_rot=58)
+    D.texto(22, 292, 'Responsable legal', tam=14, ancla='start', peso=700)
+    D.boton(520, 292, 146, 'Nuevo responsable')
+    D.campo(22, 322, 'Apellido:', 200, 'Pérez', ancho_rot=66)
+    D.campo(330, 322, 'Nombre:', 200, 'Ana', ancho_rot=62)
+    D.campo(22, 354, 'Celular:', 200, '351 1234567', ancho_rot=66)
+    D.campo(330, 354, 'Email:', 260, 'anaperez@correo.com', ancho_rot=62)
+    D.linea(18, 378, 672, 378, 1)
+    D.texto(22, 400, 'Importe estimado: 32 × $ 40.000 = $ 1.280.000 (lo confirma el presupuesto)', tam=12.5, ancla='start')
+    D.texto(22, 432, 'Solicitud Nº 0153 registrada · Estado: Recibida', tam=13.5, ancla='start', peso=700)
+    D.boton(452, 486, 100, 'Confirmar')
+    D.boton(566, 486, 100, 'Cancelar')
+    return D.svg()
+
+
+def ti_dominio():
+    D = Dibujo(1012, 600)
+    D.clases([
+        ('est', 10, 10, 'Estado', ['nombre', 'ambito', 'descripcion'], ['mostrarEstado()', 'esAmbitoSolicitud()', 'esRecibida()'], 170),
+        ('sol', 260, 10, 'SolicitudViaje', ['numero', 'fechaSolicitud', 'cantidadJubilados', 'fechaViaje: FechaViaje', 'centroJubilados: CentroJubilados', 'estado: Estado'],
+         ['crear()', 'mostrarSolicitud()', 'generarNumero()', 'conocerFechaViaje()', 'conocerCentroJubilados()', 'conocerEstado()', 'asignarEstado()'], 230),
+        ('cen', 570, 10, 'CentroJubilados', ['nombre', 'domicilio', 'telefono', 'responsable: ResponsableCentro'],
+         ['mostrarCentro()', 'tieneResponsable()', 'conocerResponsable()', 'asignarResponsable()'], 210),
+        ('res', 850, 10, 'ResponsableCentro', ['apellido', 'nombre', 'celular', 'email'], ['crear()', 'mostrarResponsable()'], 152),
+        ('fv', 260, 290, 'FechaViaje', ['fechaInicio', 'fechaFin', 'cupoDisponible', 'viaje: Viaje'],
+         ['mostrarFecha()', 'esFutura()', 'hayCupo(cantidad)', 'descontarCupo(cantidad)', 'conocerViaje()'], 230),
+        ('via', 570, 290, 'Viaje', ['nombre', 'descripcion', 'duracionDias', 'duracionNoches', 'costoPorJubilado', 'cupoMaximo', 'alojamiento: Alojamiento',
+                                    'fechaViaje: FechaViaje'],
+         ['mostrarViaje()', 'estaDisponible()', 'buscarFechasProgramadas()', 'conocerAlojamiento()', 'conocerFechaViaje()'], 210),
+        ('alo', 850, 290, 'Alojamiento', ['nombre', 'tipo', 'domicilio', 'localidad: Localidad'], ['mostrarAlojamiento()', 'conocerLocalidad()'], 152),
+        ('loc', 850, 470, 'Localidad', ['nombre', 'distanciaKm', 'provincia: Provincia'], ['mostrarLocalidad()', 'conocerProvincia()'], 152),
+        ('pro', 600, 520, 'Provincia', ['nombre'], ['mostrarProvincia()'], 150),
+    ], [
+        ('sol', 'est', 'asoc', '0..*', '1', [(220, 60)], ''),
+        ('sol', 'cen', 'asoc', '0..*', '1', [(530, 60)], ''),
+        ('cen', 'res', 'asoc', '1', '0..1', [(810, 60)], ''),
+        ('sol', 'fv', 'asoc', '0..*', '1', [(375, 250)], ''),
+        ('fv', 'via', 'asoc-', '1..*', '1', [(530, 340)], ''),
+        ('via', 'alo', 'asoc', '0..*', '1', [(820, 330)], ''),
+        ('alo', 'loc', 'asoc', '0..*', '1', [(926, 440)], ''),
+        ('loc', 'pro', 'asoc', '0..*', '1', [(800, 545)], ''),
+    ])
+    return D.svg()
+
+
+def ti_paginas():
+    t = '3º parcial 2023 · 3ª instancia · 2K6 · 07/11/2023'
+    h = ti_hojas()
+    return [('largo', h[0]), ('largo', h[1]),
+            ('largo', desarrollo(t, [('1', '20', ti_descripcion())])),
+            ('largo:240', desarrollo(t, [('2', '8', f'<div class="fig">{ti_proto()}</div>')])),
+            ('largo:297', desarrollo(t, [('3', '22', f'<div class="fig">{ti_dominio()}</div>'
+                                          + mano('La relación entre FechaViaje y Viaje es navegable en los dos sentidos: el viaje conoce sus fechas programadas '
+                                                 'y cada fecha conoce su viaje. El cupo disponible de cada fecha arranca en el cupo máximo del viaje.'))]))]
+
+
+# ═════════════════════════ 2º parcial 2023 · 2K1 · 07/07/2023 · Automatic House (domótica) ═════════════════════════
+def ah_cab(alumno=True):
+    c = (f'<div class="cab3"><div class="uni"><img src="{SP.escudo_uri()}" alt="">Universidad Tecnológica Nacional<br>Facultad Regional Córdoba<br>'
+         'Ing. en Sistemas de Información</div><div class="t"><div class="t1">EVALUACIÓN PARCIAL</div><div class="t3" style="font-size:10.5pt">Análisis de Sistemas de información</div>'
+         '<div class="t3" style="font-size:12pt;font-weight:700">2º Parcial</div></div><div class="d">Curso: 2K1<br>Fecha: 07/07/2023</div></div>')
+    return c + ('<div class="alu8"><span>Alumno:…………………………………………………………………………………………</span><span>Legajo:………………………</span></div>' if alumno else '')
+
+
+def ah_pie(h): return f'<div class="pie8"><span>Ciclo lectivo 2023</span><span>Turno: Mañana</span><span>Hoja: <b>{h}</b> de 3</span><small>F0025-W-201102</small></div>'
+
+
+def ah_figura():
+    """el dibujo de la hoja: una casa con artefactos conectados y una tablet con wifi"""
+    g = '#444'
+    return (f'<svg class="figd" width="150" height="132" viewBox="0 0 150 132" fill="none" stroke="{g}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M8 62 L75 8 L142 62"/><path d="M20 54 V126 H60"/><path d="M130 54 V80"/>'
+            '<rect x="30" y="34" width="7" height="18" rx="3"/><circle cx="33.5" cy="56" r="5"/>'
+            '<circle cx="58" cy="74" r="9"/><path d="M54 84 h8 M55 88 h6"/>'
+            '<rect x="24" y="70" width="18" height="12"/><path d="M33 82 v4 M28 87 h10"/>'
+            '<rect x="25" y="98" width="14" height="10"/><path d="M28 103 h8"/>'
+            '<rect x="88" y="26" width="16" height="9"/><path d="M104 30 l8 -4 v10 l-8 -4"/>'
+            '<rect x="112" y="46" width="18" height="12"/>'
+            '<rect x="70" y="58" width="58" height="52" rx="5" fill="#d4d4d4"/>'
+            '<path d="M84 84 q15 -15 30 0 M89 90 q10 -9 20 0" stroke-width="3"/><circle cx="99" cy="96" r="3" fill="#444"/>'
+            '<path d="M66 110 q-6 8 2 18 M132 110 q6 8 -2 18"/><path d="M84 122 h30 l6 -4"/></svg>')
+
+
+AH_CASO1 = [
+    ('i', 'La empresa <b>Automatic House</b> se dedica a instalar domótica en inmuebles particulares, desde la ciudad de Córdoba. La domótica integra sensores, '
+          'cerraduras, luminarias, motores, termostatos y otros artefactos del hogar, a través de los dispositivos móviles de sus residentes, estos artefactos se '
+          'comunican entre sí y con los habitantes de la casa para ofrecerte seguridad, confort, ahorro energético y posibilidades ilimitadas para convertir a una casa '
+          'en un hogar inteligente.'),
+    ('', 'Se requiere el desarrollo de un sistema de informático que contemple la comercialización e instalación de un sistema de domótica para un inmueble. El sistema '
+         'debe ser una aplicación web, que pueda ser instalada en una PC de escritorio con sistema operativo Windows 8 o superior y en tablets (sistema operativo '
+         'Android), por ello debe ser web responsive.')]
+AH_CASO2 = [
+    'El vendedor consulta las visitas a realizar, se presenta en el domicilio realiza el relevamiento previo con lo cual confecciona el plano de ubicación del sistema '
+    'de domótica, determina la cantidad de cada pieza a instalar y elabora el presupuesto. Para poder elaborar el presupuesto, cuenta con información sobre el importe '
+    'de las piezas y de los trabajos (mano de obra) a realizar, que han sido determinados previamente por el área de Ventas. Le informa el presupuesto al cliente y '
+    'espera la confirmación. Cuando el cliente confirma el presupuesto al vendedor, se concreta la venta con la forma de pago que podrá ser de contado o con tarjeta de crédito.',
+    'Al regresar a la empresa luego de efectuar las visitas de ese día, el vendedor registra el resultado de la visita. Para el caso de los presupuestos aceptados, '
+    'envía toda la documentación - datos del cliente y domicilio de instalación, presupuesto elaborado y relevamiento previo con el plano de ubicación del sistema de '
+    'domótica - al área Técnica. Si el cliente no aceptó el presupuesto, el vendedor registra esta situación y archiva toda la documentación.',
+    'En el área Técnica, cuando el Encargado Técnico (E.T.) recibe la documentación de los presupuestos aceptados, debe generar la Orden de Instalación para llevar a '
+    'cabo el trabajo de instalación. Para ello el Encargado Técnico consulta cada presupuesto confeccionado por el vendedor en donde figuran: el número de cliente, '
+    'nombre y apellido del cliente, la dirección donde se realizó la visita, las piezas necesarias para el sistema de seguridad y cantidad de las mismas y la forma de '
+    'pago del trabajo. El E.T. se comunica con el cliente para consultarle una fecha probable de instalación, en función de esto verifica si existen instaladores '
+    'disponibles para la fecha informada, y acuerda la hora en que se realizará la instalación del sistema de seguridad. Luego el E.T. consulta en el presupuesto las '
+    'piezas y la cantidad de cada una para incluirlas en la orden de instalación; detalla las observaciones y genera la orden de instalación.',
+    'El Stock de las piezas es administrado por Compras, la cual se ocupa de realizar las adquisiciones necesarias, para que se puedan generar las órdenes de '
+    'instalación por parte del E.T.']
+AH_CASO3 = [
+    'Cabe aclarar que un determinado instalador sólo puede efectuar un trabajo de instalación por día, es decir, no se le puede asignar más de una orden de instalación '
+    'en una determinada fecha. Todos los días el instalador consulta la orden de instalación asignada a él en esa fecha, y procede a imprimirla. El instalador se '
+    'dirige al domicilio indicado y realiza la instalación del sistema de domótica. Una vez que termina la instalación hace firmar la orden de instalación por el '
+    'cliente, como conformidad del trabajo realizado. Cuando el instalador regresa a la empresa, registra la hora de finalización y entrega la orden de instalación '
+    'finalizada al vendedor, quien genera la factura correspondiente, considerando la reglamentación vigente de AFIP, y se presenta en el domicilio del cliente para '
+    'realizar el cobro de la instalación. Si éste se realiza con tarjeta de crédito, el vendedor solicita la autorización de la compra a la entidad crediticia. Cuando '
+    'el vendedor regresa a la empresa rinde los cobros efectuados al encargado de atención al cliente, quien registra los datos del pago que correspondan.',
+    'El gerente general solicita un informe mensual de la cantidad de servicios de domótica que ha vendido cada vendedor. También solicita la cantidad de instalaciones '
+    'que realiza cada técnico en el mes. Todos los documentos generados por el sistema deben llevar arriba a la derecha el logo de la empresa en color azul, deben estar '
+    'paginadas y en formato de hoja A4.',
+    'También se ha establecido que deberán realizarse resguardo de los datos (backups) en forma semanal, deseando que este tiempo sea parametrizable.',
+    'Cada empleado o directivo debe tener su usuario, para acceder al sistema, sólo a las opciones que le corresponden y un usuario administrador con permisos para '
+    'todas las opciones del sistemas.']
+
+AH_OBJ = ('Gestionar la comercialización e instalación de sistemas de domótica: las visitas y los presupuestos, las órdenes de instalación con su instalador, '
+          'la facturación y los cobros, y brindar información de los servicios vendidos por cada vendedor y de las instalaciones de cada técnico.')
+
+
+def ah_hojas():
+    caja = lambda x: f'<i>{CRUZ if x else ""}</i>'
+    h1 = (ah_cab() + '<div class="caso"><p>A continuación, se plantea el caso de estudio a considerar y luego las consignas y preguntas a desarrollar.</p>'
+          + ''.join(f'<p class="{c}">{t}</p>' for c, t in AH_CASO1)
+          + f'{ah_figura()}<p style="margin-bottom:0">El sistema debe considerar lo siguiente:<br>Cuando un cliente solicita información de los distintos servicios y '
+            'productos que brinda la empresa, es el Encargado de Atención al Cliente (E.A.C.) quien se ocupa de atender la consulta. Para el caso en que el cliente esté '
+            'interesado en instalar domótica en un inmueble se pacta una visita al domicilio para efectuar un relevamiento y determinar el presupuesto del trabajo a '
+            'realizar. Para concertar la visita, el EAC procede a verificar los datos personales del cliente interesado, si el cliente no se encuentra registrado se lo '
+            'da de alta como un nuevo cliente con sus datos personales e inmediatamente se acuerda la fecha y hora de la visita al domicilio correspondiente, siendo el '
+            'EAC el responsable de registrar estos datos.</p><div style="clear:both;height:10pt"></div>'
+          + ''.join(f'<p class="i">{t}</p>' for t in AH_CASO2) + '</div>' + ah_pie(1))
+    h2 = (ah_cab(False) + '<div class="caso">' + ''.join(f'<p class="i">{t}</p>' for t in AH_CASO3) + '</div>'
+          '<h4>Resuelva las siguientes consignas:</h4><ol class="c8">'
+          f'<li>{mk("Definir el objetivo del sistema")} de información propuesto a desarrollar (5 pts.)' + mano(AH_OBJ) + '</li>'
+          f'<li>Definir los {mk("Requerimientos funcionales (Globales y detallados)")} (30 pts.)' + mano('8 globales, cada uno con sus detallados.' + ATRAS) + '</li>'
+          f'<li>Identificar los {mk("Requerimientos no funcionales")}. (10 pts.)'
+          + mano('Web responsive (PC con Windows 8 o superior y tablets Android), facturas según AFIP, documentos con logo azul en A4, backups semanales parametrizables…' + ATRAS) + '</li>'
+          '<li>Es necesario realizar un relevamiento y búsqueda de información a todos los vendedores que posee la empresa (en total son 3) para indagar y conocer lo '
+          'que ellos necesitan que contemple el sistema a desarrollar según las tareas que desempeñan, los datos a consultar y a registrar y los procesos necesarios. (12 pts.)<ol>'
+          f'<li>¿En función de ello {mk("seleccione que técnica de elicitación")} considera apropiada?'
+          f'<div class="cx8"><span>{caja(True)} ENTREVISTA</span><span>{caja(False)} CUESTIONARIO/ENCUESTA</span></div></li>'
+          f'<li>{mk("Explique el porqué de su elección")} y justifique su respuesta de manera completa.'
+          + mano('Son solo 3 vendedores y hay que profundizar en sus tareas, datos y procesos.' + ATRAS) + '</li>'
+          f'<li>Elabore: {mk("2 preguntas abiertas y 1 pregunta cerrada")}, que le realizaría a los vendedores en función de la información a recopilar.'
+          + mano('Sobre su trabajo en la visita, el presupuesto y el cobro.' + ATRAS) + '</li></ol></li>'
+          '<li>Respecto de la <b>orden de instalación</b> que se genera en la empresa de domótica Automatic House, es necesario indagar una muestra significativa para '
+          'ver que datos contiene, que datos son realmente necesarios, detectar que otros datos se pueden agregar y analizar en forma completa el mismo. (12 pts.)<ol>'
+          f'<li>¿{mk("Qué Técnica de elicitación utilizaría?")}' + mano('Muestreo e investigación de documentos (las órdenes de instalación).') + '</li>'
+          f'<li>{mk("Justifique el porqué de su elección")}, explicando los fundamentos necesarios.' + mano('Los datos están en las órdenes ya hechas.' + ATRAS) + '</li>'
+          f'<li>{mk("Describa como la aplicaría")} y llevaría a cabo.' + mano('Tamaño de muestra, elección al azar por instalador y mes, tabla de datos.' + ATRAS) + '</li></ol></li></ol>'
+          + ah_pie(2))
+    return [f'<div class="hj ah">{h}</div>' for h in (h1, h2)]
+
+
+AH_RF = [
+    ('Administrar clientes', ['Registrar cliente (datos personales)', 'Modificar datos de cliente', 'Consultar clientes']),
+    ('Gestionar visitas', ['Registrar visita (fecha, hora y domicilio)', 'Consultar visitas a realizar por vendedor', 'Registrar resultado de la visita']),
+    ('Gestionar presupuestos', ['Registrar presupuesto (plano de ubicación, piezas y cantidades, trabajos de mano de obra)', 'Calcular importe del presupuesto',
+                                'Registrar aceptación del presupuesto con la forma de pago (contado o tarjeta de crédito)', 'Registrar rechazo del presupuesto',
+                                'Consultar presupuestos aceptados']),
+    ('Gestionar órdenes de instalación', ['Consultar instaladores disponibles para una fecha', 'Generar orden de instalación (instalador, fecha, hora, piezas y observaciones)',
+                                          'Consultar e imprimir la orden de instalación asignada del día', 'Registrar finalización de la instalación (hora)',
+                                          'Consultar órdenes de instalación y su estado']),
+    ('Gestionar facturación y cobros', ['Generar factura de la instalación', 'Registrar autorización de la entidad crediticia (tarjeta de crédito)',
+                                        'Registrar rendición de cobros del vendedor', 'Registrar pago del cliente']),
+    ('Administrar piezas, precios y stock', ['Registrar, modificar y consultar piezas con su importe', 'Registrar, modificar y consultar trabajos de mano de obra con su importe',
+                                             'Actualizar stock de piezas', 'Consultar stock de piezas']),
+    ('Brindar información a la gerencia', ['Emitir informe mensual de servicios de domótica vendidos por vendedor', 'Emitir informe mensual de instalaciones realizadas por técnico']),
+    ('Administrar usuarios y permisos', ['Registrar usuario y sus permisos', 'Modificar y dar de baja usuarios', 'Iniciar sesión']),
+]
+
+
+def ah_rf():
+    h = '<div class="mano">El sistema permitirá:</div><div class="mano rf">'
+    for i, (g, ds) in enumerate(AH_RF, 1):
+        h += f'<div><b>{i}. {g}</b>' + ''.join(f'<div style="padding-left:30pt;text-indent:-20pt">{i}.{j} {d}</div>' for j, d in enumerate(ds, 1)) + '</div>'
+    return h + '</div>'
+
+
+def ah_paginas():
+    t = '2º parcial · 2K1 · 07/07/2023 · Automatic House'
+    h = ah_hojas()
+    d1 = desarrollo(t, [
+        ('2', '30', ah_rf()),
+        ('3', '10', mano('• El sistema debe ser una aplicación web responsive, para PC de escritorio con Windows 8 o superior y para tablets con Android.',
+                         '• Las facturas se generan según la reglamentación vigente de AFIP.',
+                         '• Interfaz con la entidad crediticia para autorizar los cobros con tarjeta de crédito.',
+                         '• Todos los documentos llevan arriba a la derecha el logo de la empresa en color azul, están paginados y en hoja A4.',
+                         '• Se hacen backups de los datos en forma semanal, con la frecuencia parametrizable.',
+                         '• Cada empleado o directivo accede con su usuario solo a las opciones que le corresponden; un usuario administrador tiene permisos para todas.',
+                         '• Un instalador no puede tener asignada más de una orden de instalación en una misma fecha.')),
+    ])
+    d2 = desarrollo(t, [
+        ('4 B', '12', mano('Entrevista, porque los vendedores son solo 3: se los puede entrevistar a todos, uno por uno, sin que lleve mucho tiempo. Hay que profundizar '
+                           'en cómo hacen su trabajo (las visitas, el relevamiento con el plano, el presupuesto, la entrega de la factura y el cobro, la rendición), qué datos '
+                           'consultan y registran y qué problemas tienen. En la entrevista se puede repreguntar, aclarar dudas en el momento, pedirles que muestren los '
+                           'presupuestos y planos que usan y observar sus reacciones. El cuestionario sirve para muchas personas dispersas y no deja profundizar.')),
+        ('4 C', '', mano('Abierta: ¿Cómo es su trabajo, paso a paso, desde que consulta las visitas del día hasta que rinde los cobros al encargado de atención al cliente?',
+                         'Abierta: ¿Qué datos necesita tener del cliente, de las piezas y de los trabajos para armar el presupuesto en el domicilio?',
+                         'Cerrada: ¿Arma el presupuesto en el momento de la visita, en el domicilio del cliente? (Sí / No)')),
+        ('5 B', '12', mano('Porque lo que hay que analizar es un documento, la orden de instalación, y de esas órdenes hay muchas '
+                           'ya hechas. Revisarlas muestra los datos que de verdad se registran (no los que alguien recuerda), cuáles se dejan en blanco, cuáles se repiten '
+                           'y qué se agrega a mano en las observaciones. Como son muchas, no hace falta revisarlas todas: una muestra significativa, elegida al azar, '
+                           'representa al total con un nivel de confianza conocido, y se hace sin interrumpir al E.T. ni a los instaladores.')),
+        ('5 C', '', mano('1) Pedir al E.T. las órdenes de instalación del último año (la población), las firmadas y las que tienen observaciones.',
+                         '2) Calcular el tamaño de la muestra: n = 0,25 × (factor de confiabilidad / error aceptado)². Con 90 % de confianza (1,645) y 10 % de error: '
+                         'n = 0,25 × (1,645 / 0,10)² = 67,65 → 68 órdenes.',
+                         '3) Elegirlas al azar y en forma estratificada: de todos los instaladores, de todos los meses y de las dos formas de pago.',
+                         '4) Armar una tabla con cada dato de la orden (número, fecha, hora acordada, cliente, dirección, instalador, piezas y cantidades, observaciones, '
+                         'firma del cliente, hora de finalización) y marcar en cuántas órdenes está completo, vacío o mal cargado.',
+                         '5) Concluir qué datos son necesarios, cuáles sobran y cuáles conviene agregar (número de presupuesto, teléfono del cliente, hora de inicio, '
+                         'piezas realmente usadas, estado de la orden).',
+                         '6) Validar las conclusiones con el E.T. y los instaladores, y documentar la nueva orden de instalación.')),
+    ])
+    return [('largo', h[0]), ('largo', h[1]), ('largo', d1), ('largo', d2)]
+
+
 # ═════════════════════════ armado ═════════════════════════
 def largo(cuerpo, destino, chromium, ancho_mm=210):
     """una sola página del alto justo (como ssl_papel.a_pdf_largo, pero con el ancho que se pida)"""
@@ -1544,7 +1957,9 @@ EXAMENES = (
     ('p2', 'parcial-conceptual-2022-resuelto', 'Análisis de Sistemas · 2º parcial conceptual 2022 (2K10, resuelto)', p2c_paginas),
     ('p2', 'parcial-practico-2022-equipos-para-nieve-resuelto', 'Análisis de Sistemas · 2º parcial práctico 2022 (2K10): alquiler de equipos para nieve (resuelto)', nv_paginas),
     ('p2', 'parcial-2023-allcelular-resuelto', 'Análisis de Sistemas · 2º parcial 2023 (2K6): ALLCELULAR, skins para celular (resuelto)', ac_paginas),
+    ('p2', 'parcial-2023-automatic-house-resuelto', 'Análisis de Sistemas · 2º parcial 2023 (2K1): Automatic House, domótica (resuelto)', ah_paginas),
     ('p2', 'parcial-2023-teorico-relacion-entre-modelos-resuelto', 'Análisis de Sistemas · 3º parcial 2023, 2ª instancia (teórico): relación entre modelos (resuelto)', rm_paginas),
+    ('p2', 'parcial-2023-tercera-instancia-viajes-jubilados-resuelto', 'Análisis de Sistemas · 3º parcial 2023, 3ª instancia (2K6): viajes para jubilados (resuelto)', ti_paginas),
     ('p2', 'parcial-2024-venta-de-bicicletas-resuelto', 'Análisis de Sistemas · 2º parcial 2024 (2K7): venta de bicicletas (resuelto)', bi_paginas),
 )
 
