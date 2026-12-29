@@ -1,0 +1,48 @@
+"Playground · Trabajo práctico 1: logística"
+| a1 a2 m1 m2 h1 h2 h3 h4 h5 envio envio2 envio3 empresa |
+a1 := Aereo new.
+a1 matricula: 'LV-ABC'; nombre: 'Carguero 1'; precioBase: 1000; cantidadBultos: 10.
+a2 := Aereo new.
+a2 matricula: 'LV-XYZ'; nombre: 'Carguero 2'; precioBase: 1500; cantidadBultos: 4.
+m1 := Maritimo new.
+m1 matricula: 'BQ-01'; nombre: 'Granos del Sur'; precioBase: 2000; tipoBuque: 1; totalToneladas: 10.
+m2 := Maritimo new.
+m2 matricula: 'BQ-02'; nombre: 'Petrolero'; precioBase: 3000; tipoBuque: 2; totalToneladas: 5.
+
+h1 := HojaRuta new.
+h1 codigo: 1; origen: 'Córdoba'; destino: 'Madrid'; nombreCliente: 'Cliente A'; transporte: a1.
+h2 := HojaRuta new.
+h2 codigo: 2; origen: 'Rosario'; destino: 'Santos'; nombreCliente: 'Cliente B'; transporte: m1.
+h3 := HojaRuta new.
+h3 codigo: 3; origen: 'Córdoba'; destino: 'Madrid'; nombreCliente: 'Cliente C'; transporte: a2.
+h4 := HojaRuta new.
+h4 codigo: 4; origen: 'Buenos Aires'; destino: 'Buenos Aires'; nombreCliente: 'Cliente D'; transporte: m2.
+h5 := HojaRuta new.
+h5 codigo: 5; origen: 'Bahía Blanca'; destino: 'Santos'; nombreCliente: 'Cliente E'; transporte: m2.
+
+envio := Envio new.
+envio mes: 5; anio: 2024.
+"h4 tiene el mismo origen y destino, y el último no es una hoja de ruta: no se agregan"
+envio addHojaRuta: h1; addHojaRuta: h2; addHojaRuta: h3; addHojaRuta: h4; addHojaRuta: h5; addHojaRuta: 'no es una hoja de ruta'.
+
+empresa := Empresa new.
+empresa razonSocial: 'Logística Sur'.
+envio2 := Envio new.
+envio2 mes: 6; anio: 2024.
+envio3 := Envio new.
+envio3 mes: 5; anio: 2024.
+"envio3 repite mayo de 2024: no se agrega"
+empresa addEnvio: envio; addEnvio: envio2; addEnvio: envio3.
+
+Transcript clear.
+Transcript show: h2 asString; cr.
+Transcript show: 'Hojas de ruta en el envío: ', envio hojasRuta size asString; cr.
+Transcript show: 'costoTotalTransportarADestino: Madrid -> ', (envio costoTotalTransportarADestino: 'Madrid') asString; cr.
+Transcript show: 'costoTotalTransportarADestino: Santos -> ', (envio costoTotalTransportarADestino: 'Santos') asString; cr.
+Transcript show: 'cantidadHojasRutaConCantidadBultosEntre: 5 y: 10 -> ', (envio cantidadHojasRutaConCantidadBultosEntre: 5 y: 10) asString; cr.
+Transcript show: 'listadoResumidoOrdenado:'; cr; show: envio listadoResumidoOrdenado.
+Transcript show: 'codigoHojaRutaConMayorCostoTotalCarga -> ', envio codigoHojaRutaConMayorCostoTotalCarga asString; cr.
+Transcript show: 'Envíos de la empresa: ', empresa envios size asString; cr.
+Transcript show: 'existeEnvioParaMes: 6 anio: 2024 -> ', (empresa existeEnvioParaMes: 6 anio: 2024) asString; cr.
+Transcript show: 'existeEnvioParaMes: 7 anio: 2024 -> ', (empresa existeEnvioParaMes: 7 anio: 2024) asString; cr.
+Transcript show: 'cantidadEnviosAnio: 2024 -> ', (empresa cantidadEnviosAnio: 2024) asString; cr.
