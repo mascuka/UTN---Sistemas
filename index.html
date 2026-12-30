@@ -6878,6 +6878,250 @@ const MATERIAS = {
       }
     ]
   },
+  // Análisis Numérico (3º año, 2º cuatrimestre): 1º Parcial (señales, convolución, serie y transformada de Fourier, muestreo y
+  // filtros), 2º Parcial (el cuestionario del aula virtual: Fourier en tiempo discreto, muestreo, FFT y filtros FIR) y 3º Parcial (lo
+  // que la cátedra llama «2º parcial»: mínimos cuadrados, ecuaciones no lineales y ecuaciones diferenciales), más el laboratorio de
+  // Octave y el Final. Archivos en material/analisis-numerico/{p1,p2,p3,tp,final}/, armados con herramientas/quiz/an_material.py
+  // (sin metadatos; las notas de tableta pasadas a imagen para que pesen poco). Los parciales y finales en papel salen de an_p1.py y
+  // an_finales.py (con an_papel.py); el quiz y el banco del cuestionario, de an_quiz.py. Las fotos de los exámenes y las capturas del
+  // campus tienen nombres y notas: no se publican, van transcriptas.
+  // Videos: las clases grabadas de la materia y las del intensivo (dos listas del dueño), repartidas por parcial y por tema.
+  22: {
+    condiciones: {
+      directa: 7,
+      regular: 4,
+      aclaracion: "Tres instancias: el 1º parcial, el cuestionario y el 2º parcial (acá, 1º, 2º y 3º Parcial), más todos los trabajos de laboratorio aprobados (condiciones 2025 de la cátedra).",
+      requisitos: [
+        { titulo: "1º parcial", corto: "1º parcial ≥ 4 (directa ≥ 7)", detalle: "En papel: señales y sistemas, convolución, serie y transformada de Fourier, muestreo y filtros, y una demostración del teórico. En 2025 fue el sábado 27/09." },
+        { titulo: "Cuestionario", corto: "Cuestionario ≥ 4 (directa ≥ 7)", detalle: "En el aula virtual: Fourier en tiempo discreto, muestreo, FFT y filtros FIR. Preguntas de «indicar las afirmaciones verdaderas» que se corrigen todo o nada." },
+        { titulo: "2º parcial", corto: "2º parcial ≥ 4 (directa ≥ 7)", detalle: "En papel: mínimos cuadrados, Newton-Raphson, ecuaciones diferenciales (Euler mejorado o Runge-Kutta) y una demostración. En 2025 fue el sábado 22/11." },
+        { titulo: "Laboratorio", corto: "Laboratorio: todos aprobados", detalle: "Los ejercicios en Octave (convolución, filtro sinc, convolución con FFT y ventana de Hamming), en grupo." },
+        { titulo: "Recuperatorio", corto: "Se recupera una de las tres", detalle: "Se recupera una sola: el 1º parcial, el cuestionario o el 2º parcial (en 2025, el sábado 29/11 o en el primer turno de examen)." },
+        { titulo: "Final", corto: "Final: escrito corto y teoría oral", detalle: "Para los regulares: dos ejercicios (un método numérico y un sistema LTI) y temas de teoría que se explican en forma oral. Con todo ≥ 7 se promociona." }
+      ]
+    },
+    comisiones: [],
+    parciales: [
+      {
+        id: "p1",
+        titulo: "1º Parcial",
+        descripcion: "Señales y sistemas, convolución, serie y transformada de Fourier, muestreo y filtros. En papel, cinco o seis ejercicios casi siempre iguales: graficar una señal transformada (desplazada, escalada o multiplicada por otra), la salida de un sistema LTI con impulsos y una integral de convolución, los coeficientes de la serie de Fourier, la salida con la propiedad de convolución y un filtro sen(Wt)/πt, un muestreo con su espectro, y una demostración (desplazamiento, convolución o el par de transformadas a partir de la serie).",
+        secciones: ["teorico", "practico", "parciales"],
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Señales y sistemas", contenidos: [
+              "Señales continuas y discretas; transformaciones de la variable independiente (desplazamiento, escalamiento, inversión) y cómo graficarlas.",
+              "Señales básicas: escalón u(t), impulso δ(t) y sus propiedades (muestreo y corrimiento), exponenciales y sinusoides.",
+              "Propiedades de los sistemas: memoria, causalidad, estabilidad, invertibilidad, linealidad e invariancia en el tiempo."
+            ] },
+            { titulo: "Convolución", contenidos: [
+              "Sistemas LTI y respuesta al impulso: y(t) = x(t) * h(t). Convolución con impulsos (corre y escala la señal).",
+              "La integral de convolución por intervalos (dónde se superponen x(τ) y h(t − τ)). Propiedades: conmutativa, asociativa, distributiva.",
+              "Las propiedades del sistema leídas en h(t)."
+            ] },
+            { titulo: "Serie y transformada de Fourier", contenidos: [
+              "Exponenciales complejas y armónicas. Serie de Fourier: x(t) = Σ a_k·e^(jkω₀t), cálculo de los a_k (a partir de Euler o con la integral) y condiciones de Dirichlet.",
+              "Transformada de Fourier a partir de la serie (el par de expresiones), tabla y propiedades: linealidad, desplazamiento, modulación y convolución (con sus demostraciones).",
+              "Sistemas LTI descriptos por ecuaciones diferenciales: H(ω) y fracciones simples."
+            ] },
+            { titulo: "Aplicaciones: filtros y muestreo", contenidos: [
+              "Filtro paso bajo ideal: H(ω) y su núcleo sen(Wt)/πt; salida de un sistema con la propiedad de convolución.",
+              "Paso alto, paso banda y rechazo de banda a partir del paso bajo.",
+              "Muestreo periódico: tren de impulsos, espectro de la señal muestreada (copias cada Fm), teorema del muestreo, aliasing y recuperación con un paso bajo."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Resumen teórico del 1º parcial", detalle: "Señales y sistemas, convolución, serie y transformada de Fourier con sus propiedades, filtros y muestreo, en limpio y con gráficos (31 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/teorico/resumen-teorico-1er-parcial.pdf" },
+            { n: 2, nombre: "Demostraciones que se toman", detalle: "Paso a paso, a mano: el par de transformadas a partir de la serie, desplazamiento, convolución, filtro paso bajo con la propiedad de convolución, muestreo por modulación, la integral de convolución y los coeficientes de la serie (14 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/teorico/demostraciones-1er-parcial.pdf" },
+            { n: 3, nombre: "Tablas de Fourier", detalle: "La tabla de pares y la de propiedades de la transformada, y tres hojas a mano con cómo usarlas (tabla directa, propiedades y convolución) con ejemplos (5 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/teorico/tablas-de-fourier.pdf" }
+        ], videos: [
+            { lista: "Clases grabadas", bloque: "Señales y sistemas", titulo: "Introducción a las señales y sistemas", url: "https://www.youtube.com/watch?v=30pu-bnCtEE" },
+            { lista: "Clases grabadas", bloque: "Señales y sistemas", titulo: "01 · Intro señales y sistemas · teórico", url: "https://www.youtube.com/watch?v=L-4lln8Mc9s" },
+            { lista: "Clases grabadas", bloque: "Señales y sistemas", titulo: "02 · Intro señales y sistemas · práctico", url: "https://www.youtube.com/watch?v=q3gXVhth-Bg" },
+            { lista: "Clases grabadas", bloque: "Señales y sistemas", titulo: "03 · Impulso y escalón unitarios · teórico y práctico", url: "https://www.youtube.com/watch?v=_hkSzUo8WtI" },
+            { lista: "Clases grabadas", bloque: "Convolución", titulo: "04 · Intro a la convolución · teórico", url: "https://www.youtube.com/watch?v=dAwilkDWBnU" },
+            { lista: "Clases grabadas", bloque: "Convolución", titulo: "05 · Propiedades de la convolución · teórico", url: "https://www.youtube.com/watch?v=oLwWdAZRLuM" },
+            { lista: "Clases grabadas", bloque: "Convolución", titulo: "06 · Convolución · práctico", url: "https://www.youtube.com/watch?v=QWbnhy7Du2k" },
+            { lista: "Clases grabadas", bloque: "Convolución", titulo: "07 · Convolución · práctico (parte 2)", url: "https://www.youtube.com/watch?v=qjw4uJ5HzJw" },
+            { lista: "Clases grabadas", bloque: "Serie y transformada de Fourier", titulo: "08 · Fourier · teórico", url: "https://www.youtube.com/watch?v=hpotXR7cX0M" },
+            { lista: "Intensivo", bloque: "Señales y sistemas", titulo: "Clase 1 · Señales y sistemas", url: "https://www.youtube.com/watch?v=cQHenLyAlrc" },
+            { lista: "Intensivo", bloque: "Convolución", titulo: "Clase 2 · Sistemas LTI y convolución", url: "https://www.youtube.com/watch?v=wU2KQyLhjmI" },
+            { lista: "Intensivo", bloque: "Convolución", titulo: "Clase 3 · Propiedades y ejercicios de convolución", url: "https://www.youtube.com/watch?v=i2kNMj7cHvg" },
+            { lista: "Intensivo", bloque: "Serie y transformada de Fourier", titulo: "Clase 4 · Exponenciales complejas y series de Fourier", url: "https://www.youtube.com/watch?v=C1LqqVYztEQ" },
+            { lista: "Intensivo", bloque: "Serie y transformada de Fourier", titulo: "Clase 5 · Series de Fourier 2: condiciones de Dirichlet y ejercicios completos", url: "https://www.youtube.com/watch?v=9uKwdDOp6l4" },
+            { lista: "Intensivo", bloque: "Serie y transformada de Fourier", titulo: "Clase 6 · Transformada de Fourier", url: "https://www.youtube.com/watch?v=Zi0ASPQxL9c" },
+            { lista: "Intensivo", bloque: "Serie y transformada de Fourier", titulo: "Clase 7 · Propiedades y ejercicios de transformada de Fourier", url: "https://www.youtube.com/watch?v=cY9YIk9rr_8" },
+            { lista: "Intensivo", bloque: "Serie y transformada de Fourier", titulo: "Clase 8 · SLIT con ecuaciones diferenciales, propiedad de convolución", url: "https://www.youtube.com/watch?v=zucI2i2rdRQ" },
+            { lista: "Intensivo", bloque: "Serie y transformada de Fourier", titulo: "Clase 9 · SLIT con ecuaciones diferenciales, fracciones simples", url: "https://www.youtube.com/watch?v=dnR3UHFkhH8" },
+            { lista: "Intensivo", bloque: "Repaso para el parcial", titulo: "Clase 10 · Correcciones del TP1 y repaso preparcial", url: "https://www.youtube.com/watch?v=tWpbJxVRqZ0" },
+            { lista: "Intensivo", bloque: "Repaso para el parcial", titulo: "Clase 11 · Dudas y repaso preparcial 2", url: "https://www.youtube.com/watch?v=mgmT1jIyHTc" }
+        ] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Repaso de práctico con ejemplos", detalle: "De la cátedra: cada tipo de ejercicio del parcial con ejemplos resueltos (transformar señales, convolución, serie, transformada, filtros y muestreo) (47 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/practico/repaso-practico-con-ejemplos.pdf" },
+            { nivel: "esencial", nombre: "Guías de TP de la cátedra", detalle: "Las consignas de las clases 1 (señales), 2 (convolución), 3 (Fourier) y el repaso para el primer parcial (15 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/practico/guias-de-tp.pdf" },
+            { nivel: "esencial", nombre: "Repaso del 1º parcial resuelto", detalle: "La guía de repaso resuelta a mano: transformar una señal, un LTI con impulsos, serie y transformada de Fourier y un LTI con la propiedad de convolución (10 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/practico/repaso-1er-parcial-resuelto.pdf" },
+            { nombre: "Guía 3 resuelta", detalle: "Serie de Fourier, transformadas y antitransformadas: la guía 3, a mano (7 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/practico/guia-3-resuelta.pdf" },
+            { nombre: "Cómo se resuelve la integral de convolución", detalle: "El método por intervalos explicado con gráficos (6 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/practico/integral-de-convolucion.pdf" },
+            { nombre: "Ejercicio integrador de convolución resuelto", detalle: "Los ejercicios prácticos 1 y 2 de convolución de la cátedra, con la solución por intervalos (4 págs.)", tipo: "PDF", url: "material/analisis-numerico/p1/practico/convolucion-integrador-resuelto.pdf" }
+        ], videos: [] },
+        parciales: { material: [
+            { nombre: "1º parcial 28/09/2024 · Tema 1", nota: "Resuelto", detalle: "x(½t − 2)·z(t), LTI con impulsos y e⁻²ᵗu(t − 4), serie de un tren de pulsos e impulsos, filtro sen(6t)/πt, muestreo con Δt = 1/6 y la demostración de desplazamiento (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2024-09-28-tema-1-resuelto.pdf" },
+            { nombre: "1º parcial 28/09/2024 · Tema 2", nota: "Resuelto", detalle: "x(½t − 2)·z(−3t), LTI con impulsos y e⁻⁴ᵗu(t − 2), serie de un tren de pulsos e impulsos, filtro sen(5t)/πt, muestreo con Δt = 1/5 y la demostración de convolución (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2024-09-28-tema-2-resuelto.pdf" },
+            { nombre: "1º parcial 2025 · Tema 1", nota: "Resuelto", detalle: "Convolución con u(−t + 1) y un impulso, serie de cos(6t + 2) + sen(4t) + 5, transformada por modulación, filtro 2sen(6πt)/πt y el muestreo con Δt = 0,001 s de un espectro dado (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2025-tema-1-resuelto.pdf" },
+            { nombre: "1º parcial 2025 · Tema 1.1", nota: "Resuelto", detalle: "h(t) = z(0,5t) con dos entradas, coeficientes de la serie (y cuándo no hay serie), filtro 5sen(5πt)/πt, muestreo con Δt = 1/15 y 1/8 y el par de transformadas (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2025-tema-1-1-resuelto.pdf" },
+            { nombre: "1º parcial 2025 · Tema 1.2", nota: "Resuelto", detalle: "La otra versión: h(t) = z(2t), serie de 4cos(27πt + 8) − 2sen(63πt) + 8, filtro 5sen(7πt)/πt y el mismo muestreo (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2025-tema-1-2-resuelto.pdf" },
+            { nombre: "Reparcialización 18/02/2026 · versión A", nota: "Resuelto", detalle: "h(t) = z(0,5t + 3), coeficientes pedidos de la serie, filtro 8sen(2πt)/πt y 10πδ(t), el teorema del muestreo con f1 = 180 Hz y la demostración de desplazamiento (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2026-02-18-reparcializacion-a-resuelto.pdf" },
+            { nombre: "Reparcialización 18/02/2026 · versión B", nota: "Resuelto", detalle: "h(t) = z(2t − 3), filtro −5sen(8πt)/πt y 2πδ(t), muestreo con f1 = 150 Hz y la demostración de convolución (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2026-02-18-reparcializacion-b-resuelto.pdf" },
+            { nombre: "1º parcial 04/05/2024 · Tema 2", nota: "Resuelto", detalle: "z(0,5t + 1), LTI con tres impulsos, coeficientes a₀ … a₁₀, filtro 2sen(πt)/πt, el paso bajo de 500 Hz con su núcleo y el par de transformadas (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2024-05-04-tema-2-resuelto.pdf" },
+            { nombre: "1º parcial 21/10/2023", nota: "Resuelto", detalle: "z(−0,5t + 2), la salida para un impulso y para un escalón, coeficientes de la serie, filtro 0,5sen(7πt)/πt, las condiciones de la FFT y la deducción de la serie (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2023-10-21-resuelto.pdf" },
+            { nombre: "1º parcial intensivo 23/02/2023", nota: "Resuelto", detalle: "Del intensivo (cuando era Matemática Superior): convolución de dos exponenciales, un sistema con ecuación diferencial, antitransformada por fracciones simples, propiedades de los LTI y desplazamiento (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p1/parciales/parcial-2023-02-23-intensivo-resuelto.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "p2",
+        titulo: "2º Parcial",
+        descripcion: "El cuestionario del aula virtual: Fourier en tiempo discreto, muestreo, FFT y filtros FIR. Son preguntas de «indicar las afirmaciones verdaderas» con números (frecuencia digital, ceros de relleno, duración y resolución de la FFT, largo de una convolución, altura del sinc) y se corrigen todo o nada: hay que marcar todas las correctas y ninguna incorrecta.",
+        secciones: ["teorico", "practico"],
+        quiz: "quiz/an-2do-parcial.json",
+        quizSecciones: [
+          { t: "Muestreo", u: "U4", d: "Teorema del muestreo, frecuencia digital y aliasing" },
+          { t: "FFT", u: "U4", d: "Relleno con ceros, duración, resolución y convolución con FFT" },
+          { t: "Señales discretas", u: "U4", d: "Periodicidad, frecuencias equivalentes, TF de tiempo discreto y serie discreta" },
+          { t: "Filtros FIR", u: "U4", d: "Sinc, ventanas, combinación de filtros y convolución discreta" }
+        ],
+        quizDetalle: "Las preguntas del cuestionario del aula virtual y de los cuestionarios en papel, con las cuentas y el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Fourier en tiempo discreto", contenidos: [
+              "Señales discretas: periodicidad de una sinusoide discreta (f racional), frecuencias equivalentes (f y f + k dan las mismas muestras) y el rango −½ ≤ f ≤ ½.",
+              "Serie de Fourier discreta (N armónicas distintas, suma exacta) y transformada de tiempo discreto (continua y periódica). DFT y FFT.",
+              "Convolución discreta: largo L1 + L2 − 1 e índice inicial; convolución con FFT."
+            ] },
+            { titulo: "Muestreo y filtros FIR", contenidos: [
+              "Muestreo: Fm = 1/Δt, frecuencia digital f = F·Δt, teorema del muestreo y aliasing. FFT: relleno con ceros, duración T = N·Δt y resolución ΔF = 1/(N·Δt).",
+              "Filtro paso bajo FIR: el sinc h[n] = 2fc·sinc(2fc·n), truncado y desplazado; altura 2fc. Ventanas rectangular y de Hamming (fenómeno de Gibbs).",
+              "Paso alto, paso banda y rechazo de banda: inversión espectral (δ[n] − h[n]), suma y convolución de filtros."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Resumen de Fourier discreto, muestreo y filtros", detalle: "Todo lo del cuestionario en limpio: señales discretas, serie y transformada discreta, FFT, muestreo, convolución y filtros FIR con ventanas (28 págs.)", tipo: "PDF", url: "material/analisis-numerico/p2/teorico/resumen-fourier-discreto-muestreo-filtros.pdf" },
+            { n: 2, nombre: "Banco de preguntas", detalle: "Las 20 preguntas del quiz por tema, con la respuesta y el porqué (8 págs.)", tipo: "PDF", url: "material/analisis-numerico/p2/teorico/banco-de-preguntas.pdf" }
+        ], videos: [
+            { lista: "Clases grabadas", bloque: "Fourier en tiempo discreto", titulo: "Fourier y el sonido (parte 1 de 2)", url: "https://www.youtube.com/watch?v=85tNClOueQs" },
+            { lista: "Clases grabadas", bloque: "Muestreo y filtros FIR", titulo: "Fourier y el sonido (parte 2 de 2): audio en tiempo real", url: "https://www.youtube.com/watch?v=g4ER4qQt6Vw" },
+            { lista: "Clases grabadas", bloque: "Repaso para el cuestionario", titulo: "Repaso antes del cuestionario", url: "https://www.youtube.com/watch?v=9B-RKrWjnFU" }
+        ] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Ejercicios clave del cuestionario", detalle: "Las cuentas que se repiten, a mano: frecuencia digital, ceros, duración y resolución de la FFT, convolución discreta y filtros (4 págs.)", tipo: "PDF", url: "material/analisis-numerico/p2/practico/ejercicios-clave.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "p3",
+        titulo: "3º Parcial",
+        descripcion: "Lo que la cátedra llama «2º parcial»: mínimos cuadrados, ecuaciones no lineales y ecuaciones diferenciales. En papel: un ajuste por mínimos cuadrados con dos funciones (cuál aproxima mejor), un Newton-Raphson con una aplicación (ingresos y egresos, oferta y demanda) con dx ≤ 10⁻³, dos pasos de Euler mejorado o Runge-Kutta, y teoría (punto fijo, la convergencia cuadrática de Newton, la deducción de Euler mejorado o las ecuaciones normales).",
+        secciones: ["teorico", "practico"],
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Mínimos cuadrados", contenidos: [
+              "Sistemas de ecuaciones lineales sobredeterminados. Aproximación por mínimos cuadrados: ecuaciones normales (AᵀA·c = Aᵀy) para una combinación lineal de funciones.",
+              "Comparar dos aproximaciones por la suma de los cuadrados de los residuos; linealización de modelos."
+            ] },
+            { titulo: "Ecuaciones no lineales", contenidos: [
+              "Método de punto fijo (x = g(x)) y su condición de convergencia |g′(x)| &lt; 1.",
+              "Newton-Raphson: interpretación gráfica, fórmula, criterio de parada (dx o dy), convergencia cuadrática; sistemas de ecuaciones no lineales con el jacobiano."
+            ] },
+            { titulo: "Ecuaciones diferenciales", contenidos: [
+              "Clasificación de ecuaciones diferenciales; problema de valor inicial.",
+              "Euler y Euler mejorado (deducción e interpretación gráfica), Runge-Kutta de orden 4.",
+              "Sistemas de ecuaciones diferenciales y ecuaciones de orden superior (se pasan a un sistema de primer orden)."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Resumen teórico del 3º parcial", detalle: "Mínimos cuadrados, ecuaciones no lineales y ecuaciones diferenciales en limpio (14 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/teorico/resumen-teorico-3er-parcial.pdf" },
+            { n: 2, nombre: "Demostraciones que se toman", detalle: "A mano: punto fijo y su condición de convergencia, Newton-Raphson (la fórmula por Taylor y su condición de convergencia), Euler y Euler mejorado con su gráfica (5 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/teorico/demostraciones-3er-parcial.pdf" }
+        ], videos: [
+            { lista: "Clases grabadas", bloque: "Mínimos cuadrados", titulo: "U5 · Mínimos cuadrados", url: "https://www.youtube.com/watch?v=yjNtAo5hvfM" },
+            { lista: "Clases grabadas", bloque: "Ecuaciones no lineales", titulo: "U6 · Ecuaciones no lineales", url: "https://www.youtube.com/watch?v=f5aXHP9dgKk" },
+            { lista: "Clases grabadas", bloque: "Ecuaciones diferenciales", titulo: "U7 · Ecuaciones diferenciales", url: "https://www.youtube.com/watch?v=p-QKWv139Tc" },
+            { lista: "Intensivo", bloque: "Mínimos cuadrados", titulo: "Clase 12 · Sistemas de ecuaciones lineales y mínimos cuadrados", url: "https://www.youtube.com/watch?v=zA5Z4i-hjy8" },
+            { lista: "Intensivo", bloque: "Ecuaciones no lineales", titulo: "Clase 13 · Sistemas de ecuaciones no lineales, Newton-Raphson", url: "https://www.youtube.com/watch?v=2blbxPRIkxU" },
+            { lista: "Intensivo", bloque: "Ecuaciones diferenciales", titulo: "Clase 14 · Ecuaciones diferenciales y Runge-Kutta", url: "https://www.youtube.com/watch?v=0_4v2wNRkuM" },
+            { lista: "Intensivo", bloque: "Ecuaciones diferenciales", titulo: "Clase 15 · Sistemas de ecuaciones diferenciales y EDO de orden superior", url: "https://www.youtube.com/watch?v=wVE0nJCmXT8" },
+            { lista: "Intensivo", bloque: "Repaso para el parcial", titulo: "Clase 16 · Repaso y dudas para el parcial 2", url: "https://www.youtube.com/watch?v=SHFUCLCXLzs" },
+            { lista: "Intensivo", bloque: "Repaso para el parcial", titulo: "Clase 17 · Consulta para los recuperatorios", url: "https://www.youtube.com/watch?v=x8ihyXmy060" }
+        ] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Mínimos cuadrados paso a paso", detalle: "Ejemplos resueltos a mano: armar la matriz, las ecuaciones normales y comparar ajustes (13 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/minimos-cuadrados-paso-a-paso.pdf" },
+            { nivel: "esencial", nombre: "Ecuaciones no lineales paso a paso", detalle: "Newton-Raphson a mano, con la tabla de cada paso: la altura de un objeto, el costo mínimo, ingresos y egresos con un seno, y cómo encontrar el intervalo (7 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/ecuaciones-no-lineales-paso-a-paso.pdf" },
+            { nivel: "esencial", nombre: "Ecuaciones diferenciales paso a paso", detalle: "Euler, Euler mejorado, Runge-Kutta de orden 4 y una ecuación de orden superior, a mano y con sus tablas (5 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/ecuaciones-diferenciales-paso-a-paso.pdf" },
+            { nombre: "Guía de mínimos cuadrados resuelta", detalle: "De la cátedra (7 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/guia-minimos-cuadrados-resuelta.pdf" },
+            { nombre: "Ecuaciones no lineales: clase práctica y guía", detalle: "La clase práctica de la cátedra y la guía de ejercitación (16 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/ecuaciones-no-lineales-clase-practica.pdf" },
+            { nombre: "Guías de ecuaciones diferenciales resueltas", detalle: "Los TP 3 y 4 de la cátedra y las guías de primer orden y de orden superior, resueltos con sus tablas: Euler, Euler mejorado, Runge-Kutta de orden 4 y sistemas (19 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/guias-ecuaciones-diferenciales-resueltas.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "tp",
+        titulo: "Trabajos prácticos",
+        descripcion: "El laboratorio de Octave: hay que tenerlo aprobado para regularizar. Son cuatro ejercicios que se entregan en grupo: la convolución de dos señales, un filtro sinc, la convolución con FFT y un paso bajo con ventana de Hamming. Está la guía de la cátedra, la explicación de cada ejercicio con sus gráficos y los cuatro .m listos para correr.",
+        secciones: [],
+        material: [
+            { n: 1, nombre: "Guía de trabajos de laboratorio", detalle: "Las consignas de la cátedra (3 págs.)", tipo: "PDF", url: "material/analisis-numerico/tp/guia-laboratorio-octave.pdf" },
+            { n: 2, nombre: "Laboratorio explicado", nota: "Resuelto", detalle: "Qué hace cada ejercicio y los gráficos que salen: convolución, filtro sinc discreto, convolución con FFT y Hamming con su espectro (5 págs.)", tipo: "PDF", url: "material/analisis-numerico/tp/laboratorio-octave-explicado.pdf" },
+            { n: 3, nombre: "Código del laboratorio", detalle: "Los cuatro .m (ejercicio1_convolucion, ejercicio2_filtro_sinc, ejercicio3_convolucion_fft, ejercicio4_hamming): se abren y corren en Octave", tipo: "ZIP", url: "material/analisis-numerico/tp/laboratorio-octave.zip" }
+        ],
+        videos: []
+      },
+      {
+        id: "final",
+        titulo: "Final",
+        descripcion: "Para los regulares (con todo ≥ 7 se promociona). Es corto: un ejercicio de métodos numéricos (Newton-Raphson con una aplicación o dos pasos de Euler mejorado) y una convolución o un filtro, y después dos temas de teoría que se explican en forma oral, casi siempre uno de cada parte (Fourier, muestreo o filtros, y un método numérico).",
+        secciones: ["parciales"],
+        temas: {
+          titulo: "Lo que se tomó en el oral",
+          unidades: [
+            { titulo: "Marzo y julio de 2024", contenidos: [
+              "Serie de Fourier discreta y su relación con la continua · método de Euler.",
+              "Muestreo completo · Newton-Raphson.",
+              "Todos los filtros a partir del paso bajo · Euler mejorado.",
+              "Filtro de media móvil · mínimos cuadrados.",
+              "Modulación de la transformada discreta para enventanar filtros · Euler de primer orden.",
+              "Propiedad de convolución de la transformada · Euler para una ecuación de segundo orden.",
+              "Euler completo, con la explicación de la gráfica · la transformada a partir de la serie, condiciones de convergencia y gráfico.",
+              "Las fórmulas del muestreo y sus relaciones · la condición de convergencia de punto fijo."
+            ] },
+            { titulo: "Diciembre de 2024", contenidos: [
+              "Los gráficos de la transformada explicando la modulación · la gráfica de Newton-Raphson.",
+              "Convolución con un paso bajo · la fórmula de Euler a partir de la gráfica.",
+              "Paso bajo con el sinc enventanado, Gibbs y Hamming · Newton-Raphson.",
+              "Propiedades de convolución y desplazamiento · enventanado, ventana rectangular y de Hamming.",
+              "Transformada en tiempo continuo · convolución con FFT.",
+              "Euler mejorado · transformada en tiempo continuo.",
+              "Newton-Raphson · la propiedad de convolución para la respuesta de un LTI y la respuesta en frecuencia de un paso bajo."
+            ] },
+            { titulo: "Febrero de 2025", contenidos: [
+              "Mínimos cuadrados · serie de Fourier.",
+              "Filtro rechazo de banda · Newton-Raphson.",
+              "Integral de convolución · método de Euler.",
+              "Filtro paso bajo ideal · mínimos cuadrados.",
+              "Newton-Raphson · coeficientes a_k de la serie de Fourier."
+            ] }
+          ]
+        },
+        parciales: { material: [
+            { nombre: "Final 19/02/2025", nota: "Resuelto", detalle: "Cuándo el ingreso supera a los costos por un millón (Newton-Raphson con dy ≤ 10⁻³) y la convolución de dos pulsos exponenciales con un impulso (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/final/final-2025-02-19-resuelto.pdf" },
+            { nombre: "Final 18/12/2024", nota: "Resuelto", detalle: "Dos pasos de Euler mejorado para y′ + 2x² − 3x/y = 24 y la salida de un LTI con impulsos y una exponencial (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/final/final-2024-12-18-resuelto.pdf" },
+            { nombre: "Final 07/08/2024", nota: "Resuelto", detalle: "Cuándo la demanda de paquetes turísticos supera a la oferta (Newton-Raphson) y la convolución de dos exponenciales (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/final/final-2024-08-07-resuelto.pdf" },
+            { nombre: "Final 07/03/2024", nota: "Resuelto", detalle: "Cuándo la ganancia supera los 2 millones (Newton-Raphson) y la salida con la propiedad de convolución y un filtro ½sen(πt)/πt (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/final/final-2024-03-07-resuelto.pdf" }
+        ], videos: [] }
+      }
+    ]
+  },
   // Diseño de Sistemas de Información (3º nivel, integradora): 3 parciales, el PPAI, el TP (charla TED) y el final.
   // 1º Parcial: teoría del análisis (PUD, UML, máquina de estados, realizaciones y GRASP) y el práctico (máquina de estados,
   // vista de análisis y secuencia). Lo propio lo arma herramientas/quiz/dsi1.py (quiz, preguntero, guía y parciales resueltos).

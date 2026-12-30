@@ -1,0 +1,497 @@
+{
+ "titulo": "Análisis Numérico · 2º parcial (cuestionario)",
+ "descripcion": "Fourier en tiempo discreto, muestreo, FFT y filtros FIR: las preguntas del cuestionario del aula virtual y de los cuestionarios en papel, con las cuentas y el porqué.",
+ "secciones": [
+  {
+   "titulo": "Muestreo",
+   "descripcion": "Teorema del muestreo, frecuencia digital y aliasing",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "La señal x(t) = 5·sen(2π·2500·t) se muestrea con distintas frecuencias Fm. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Con Fm = 10000 Hz la muestra es representativa: f = 2500/10000 = 0,25 &lt; 0,5",
+       true
+      ],
+      [
+       "Con Fm = 200 Hz hay aliasing: f = 12,5 y x[n] = 5·sen(25πn) = 0 para todo n",
+       true
+      ],
+      [
+       "Con Fm = 7500 Hz la muestra no es representativa, porque f = 1/3",
+       false
+      ],
+      [
+       "Con Fm = 1250 Hz la muestra es representativa, porque f = 2 es un número entero",
+       false
+      ]
+     ],
+     "ex": "Teorema del muestreo: Fm ≥ 2·F<sub>máx</sub> = 5000 Hz, o sea f = F/Fm ≤ 0,5. Con 10000 y 7500 Hz se cumple (f = 0,25 y f = 1/3: las dos representativas). Con 200 y 1250 Hz no: f = 12,5 y f = 2 caen sobre los cruces por cero del seno y las muestras dan todas 0.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "La señal x(t) = 2·cos(2π·4000·t) se muestrea. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Con Fm = 20000 Hz la frecuencia digital es f = 1/5 y la muestra es representativa",
+       true
+      ],
+      [
+       "Fm = 10000 Hz es una frecuencia de muestreo válida (f = 0,4)",
+       true
+      ],
+      [
+       "Con Fm = 6000 Hz la muestra es representativa",
+       false
+      ],
+      [
+       "La mínima frecuencia de muestreo válida es 4000 Hz",
+       false
+      ]
+     ],
+     "ex": "f = F/Fm: 4000/20000 = 0,2 y 4000/10000 = 0,4, los dos ≤ 0,5. Con 6000 Hz, f = 2/3 &gt; 0,5: aliasing (se confunde con f = 2/3 − 1 = −1/3). La mínima es 2·4000 = 8000 Hz.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Una señal analógica tiene F<sub>máx</sub> = 2000 Hz y se muestrea con Δt = 0,0001 s. ¿Cuál es la frecuencia de Nyquist (la máxima que se puede representar)?",
+     "op": [
+      [
+       "2000 Hz",
+       false
+      ],
+      [
+       "4000 Hz",
+       false
+      ],
+      [
+       "10000 Hz",
+       false
+      ],
+      [
+       "5000 Hz",
+       true
+      ]
+     ],
+     "ex": "Fm = 1/Δt = 10000 Hz; la máxima frecuencia representable es Fm/2 = 5000 Hz ≥ 2000 Hz, así que la muestra es representativa.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "varias",
+     "en": "Se muestrea x(t) = 2·cos(2π·1500·t) + 3·sen(2π·50·t) con Fm = 10000 Hz. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Las frecuencias digitales son f₁ = 0,15 y f₂ = 0,005",
+       true
+      ],
+      [
+       "La muestra es representativa",
+       true
+      ],
+      [
+       "Hay aliasing en la componente de 1500 Hz",
+       false
+      ],
+      [
+       "f₁ = 1500 y f₂ = 50, en ciclos por muestra",
+       false
+      ]
+     ],
+     "ex": "f = F·Δt = F/Fm: 1500/10000 = 0,15 y 50/10000 = 0,005. Las dos son menores que 0,5: no hay aliasing.",
+     "fuente": "Cuestionario en papel (reparcialización)"
+    }
+   ]
+  },
+  {
+   "titulo": "FFT",
+   "descripcion": "Relleno con ceros, duración, resolución y convolución con FFT",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Se registran 10 s de una señal con Δt = 0,1 s y se calcula la FFT con N = 512 puntos. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "La duración total que representa la FFT es T = N·Δt = 51,2 s",
+       true
+      ],
+      [
+       "La resolución en frecuencia es ΔF = 1/(N·Δt) = 10/512 Hz",
+       true
+      ],
+      [
+       "Se agregan 512 ceros",
+       false
+      ],
+      [
+       "Se obtienen 100 frecuencias distintas",
+       false
+      ]
+     ],
+     "ex": "Muestras: 10/0,1 + 1 = 101. Ceros de relleno: 512 − 101 = 411. T = 512·0,1 = 51,2 s y ΔF = 1/51,2 = 10/512 ≈ 0,0195 Hz. La FFT da N = 512 valores (la mitad útiles, hasta Fm/2).",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Con los mismos datos (10 s, Δt = 0,1 s, N = 512), indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Se agregan 411 ceros al vector de muestras",
+       true
+      ],
+      [
+       "La frecuencia de máxima oscilación que se puede representar es F = 5 Hz",
+       true
+      ],
+      [
+       "La FFT representa T = 10 s",
+       false
+      ],
+      [
+       "La resolución en frecuencia es ΔF = 0,1 Hz",
+       false
+      ]
+     ],
+     "ex": "101 muestras → 512 − 101 = 411 ceros. Fm = 10 Hz → la máxima es Fm/2 = 5 Hz. T = N·Δt = 51,2 s (no 10 s) y ΔF = 1/51,2 Hz (no 0,1).",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Se registran 100 s de una señal con Δt = 0,5 s y se aplica la FFT con N = 512. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Se agregan 311 ceros",
+       true
+      ],
+      [
+       "La frecuencia máxima representable es 1 Hz",
+       true
+      ],
+      [
+       "La FFT representa T = 100 s",
+       false
+      ],
+      [
+       "La resolución en frecuencia es ΔF = 0,5 Hz",
+       false
+      ]
+     ],
+     "ex": "Muestras: 100/0,5 + 1 = 201 → 512 − 201 = 311 ceros. Fm = 2 Hz → F<sub>máx</sub> = 1 Hz. T = 512·0,5 = 256 s y ΔF = 1/256 Hz.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Se tienen Nx = 10000 muestras con Δt = 0,0001 s. ¿Qué N conviene para la FFT?",
+     "op": [
+      [
+       "16384 (la potencia de 2 siguiente a 10000)",
+       true
+      ],
+      [
+       "8192",
+       false
+      ],
+      [
+       "10000",
+       false
+      ],
+      [
+       "5000",
+       false
+      ]
+     ],
+     "ex": "N ≥ Nx y potencia de 2: 2¹³ = 8192 no alcanza; 2¹⁴ = 16384. Se completan 6384 ceros.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Para calcular la convolución de dos señales con la FFT, los dos vectores se completan con ceros hasta un largo N ≥ L1 + L2 − 1.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Si N es menor, la FFT calcula una convolución circular y las colas se pisan. Con N ≥ L1 + L2 − 1 (y potencia de 2) el resultado coincide con la convolución lineal: y = ifft(fft(x1)·fft(x2)).",
+     "fuente": "Cuestionario del aula virtual"
+    }
+   ]
+  },
+  {
+   "titulo": "Señales discretas",
+   "descripcion": "Periodicidad, frecuencias equivalentes, TF de tiempo discreto y serie discreta",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Sea x[n] = 2·cos(2π·(5/7)·n). Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Es periódica con N = 7",
+       true
+      ],
+      [
+       "Es idéntica a 2·cos(2π·(19/7)·n)",
+       true
+      ],
+      [
+       "Es idéntica a 2·cos(2π·(5/14)·n)",
+       false
+      ],
+      [
+       "No es periódica porque 5/7 no es entero",
+       false
+      ]
+     ],
+     "ex": "Una sinusoide discreta es periódica si f es racional: f = 5/7 = k/N → N = 7. Las frecuencias que difieren en un entero dan las mismas muestras: 19/7 = 5/7 + 2.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Sea x[n] = 2·cos(2π·(7/9)·n). Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Es periódica con N = 9",
+       true
+      ],
+      [
+       "Es idéntica a 2·cos(2π·(25/9)·n)",
+       true
+      ],
+      [
+       "Es periódica con N = 7",
+       false
+      ],
+      [
+       "Es idéntica a 2·cos(2π·(7/18)·n)",
+       false
+      ]
+     ],
+     "ex": "f = 7/9 (fracción irreducible) → N = 9. 25/9 = 7/9 + 2: mismas muestras.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Sea x[n] = 3·sen(2π·(6/9)·n). Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Es periódica con N = 3",
+       true
+      ],
+      [
+       "Da las mismas muestras que 3·sen(2π·(15/9)·n)",
+       true
+      ],
+      [
+       "Es periódica con N = 9",
+       false
+      ],
+      [
+       "Su frecuencia digital está en el rango representable sin ambigüedad (f ≤ 0,5)",
+       false
+      ]
+     ],
+     "ex": "f = 6/9 = 2/3 → N = 3 (se simplifica antes). 15/9 = 6/9 + 1. Como f = 2/3 &gt; 0,5, se confunde con 2/3 − 1 = −1/3: la misma señal se ve como una de frecuencia 1/3.",
+     "fuente": "Cuestionario en papel (reparcialización)"
+    },
+    {
+     "tipo": "varias",
+     "en": "Una señal discreta de duración finita x[n]. Indicar las afirmaciones verdaderas sobre su transformada de Fourier de tiempo discreto X(f):",
+     "op": [
+      [
+       "X(f) es una función continua de f y periódica de período 1",
+       true
+      ],
+      [
+       "Tomando un período de N muestras en f<sub>k</sub> = k/N se obtienen las muestras que calcula la DFT/FFT",
+       true
+      ],
+      [
+       "X(f) es discreta y no periódica",
+       false
+      ],
+      [
+       "X(f) solo existe si x[n] es periódica",
+       false
+      ]
+     ],
+     "ex": "Una señal discreta tiene espectro periódico (período 1 en f, 2π en ω) y, si es de duración finita, continuo. La DFT toma N muestras de un período, en f<sub>k</sub> = k/N.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Una señal discreta periódica de período N = 8 se representa con su serie de Fourier discreta. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Tiene 8 armónicas distintas",
+       true
+      ],
+      [
+       "La serie con 8 términos la representa en forma exacta",
+       true
+      ],
+      [
+       "Hacen falta infinitos términos, como en la serie continua",
+       false
+      ],
+      [
+       "Tiene 4 armónicas distintas",
+       false
+      ]
+     ],
+     "ex": "En tiempo discreto e<sup>j2πkn/N</sup> se repite cada N valores de k: solo hay N armónicas distintas y la suma de N términos es exacta (no hay fenómeno de Gibbs).",
+     "fuente": "Cuestionario del aula virtual"
+    }
+   ]
+  },
+  {
+   "titulo": "Filtros FIR",
+   "descripcion": "Sinc, ventanas, combinación de filtros y convolución discreta",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Se filtra una señal de N = 200 muestras (Δt = 0,001 s) con un paso bajo de corte 300 Hz, con un núcleo de M = 41 coeficientes y ventana de Hamming. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "La ventana de Hamming tiene 41 elementos",
+       true
+      ],
+      [
+       "La salida (convolución) tiene 240 elementos",
+       true
+      ],
+      [
+       "La altura del lóbulo principal del sinc sin normalizar es 0,6",
+       true
+      ],
+      [
+       "La frecuencia de corte digital es fc = 0,3 Hz",
+       false
+      ],
+      [
+       "La salida tiene 200 elementos",
+       false
+      ]
+     ],
+     "ex": "fc = Fc·Δt = 300·0,001 = 0,3 (ciclos por muestra, sin unidad de Hz). El núcleo es h[n] = 2fc·sinc(2fc·n): en n = 0 vale 2fc = 0,6. La ventana tiene tantos elementos como el núcleo (41) y la convolución N + M − 1 = 240.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Se quiere un paso bajo para una señal con F<sub>máx</sub> de interés 20 Hz, muestreada con Δt = 0,01 s (300 muestras), con M = 31 coeficientes. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "La ventana de Hamming tiene 31 elementos",
+       true
+      ],
+      [
+       "La frecuencia de corte digital es fc = 0,2",
+       true
+      ],
+      [
+       "La altura del lóbulo principal es 0,5",
+       false
+      ],
+      [
+       "La salida tiene 300 elementos",
+       false
+      ]
+     ],
+     "ex": "fc = 20·0,01 = 0,2 → altura 2fc = 0,4. Ventana: 31 elementos. Salida: 300 + 31 − 1 = 330.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "h1 es un paso bajo de corte fc1 y h2 un paso alto de corte fc2. Indicar las afirmaciones verdaderas:",
+     "op": [
+      [
+       "Si fc1 &lt; fc2, h1 + h2 es un filtro rechazo de banda",
+       true
+      ],
+      [
+       "Si fc1 &gt; fc2, h1 * h2 es un filtro paso banda",
+       true
+      ],
+      [
+       "Si fc1 &lt; fc2, h1 * h2 es un paso banda",
+       false
+      ],
+      [
+       "Si fc1 &gt; fc2, h1 + h2 es un rechazo de banda",
+       false
+      ]
+     ],
+     "ex": "En paralelo se suman las respuestas en frecuencia: si las bandas no se tocan (fc1 &lt; fc2) queda un hueco entre fc1 y fc2 → rechazo de banda. En cascada se multiplican: solo pasa lo que dejan los dos, entre fc2 y fc1 (si fc1 &gt; fc2) → paso banda.",
+     "fuente": "Cuestionario del aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "El núcleo de un paso alto se obtiene del de un paso bajo con la misma fc como h<sub>PA</sub>[n] = δ[n] − h<sub>PB</sub>[n].",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "H<sub>PA</sub> = 1 − H<sub>PB</sub>, y 1 es la transformada de δ[n] (inversión espectral).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Truncar el sinc con una ventana rectangular produce oscilaciones en la banda de paso y de rechazo (fenómeno de Gibbs); la ventana de Hamming las reduce a cambio de una transición más ancha.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "La ventana rectangular tiene lóbulos laterales altos; Hamming los atenúa (w[n] = 0,54 − 0,46·cos(2πn/(M − 1))).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "x1[n] = [1, 2, 4] para n = 5, 6, 7 y x2[n] = [4, −3] para n = −10, −9. ¿Cuál es y[n] = x1[n] * x2[n]?",
+     "op": [
+      [
+       "y[n] = [4, 5, 10, −12] para n = 5 … 8",
+       false
+      ],
+      [
+       "y[n] = [4, 11, 10, −12] para n = −5 … −2",
+       false
+      ],
+      [
+       "y[n] = [4, 5, 10, −12] para n = −5 … −2",
+       true
+      ],
+      [
+       "y[n] = [4, −3, 8, −6, 16, −12] para n = −5 … 0",
+       false
+      ]
+     ],
+     "ex": "Largo 3 + 2 − 1 = 4 y empieza en 5 + (−10) = −5. y[−5] = 1·4 = 4 ; y[−4] = 1·(−3) + 2·4 = 5 ; y[−3] = 2·(−3) + 4·4 = 10 ; y[−2] = 4·(−3) = −12.",
+     "fuente": "Cuestionario en papel (reparcialización)"
+    }
+   ]
+  }
+ ]
+}
