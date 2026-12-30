@@ -978,7 +978,7 @@ def armar():
 
 
 # ───────────────────────── PDF (formato de los otros bancos) ─────────────────────────
-LETRAS = 'abcdefghij'
+LETRAS = 'abcdefghijklmnop'
 
 
 def sin_html(t):

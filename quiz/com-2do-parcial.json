@@ -1,0 +1,6415 @@
+{
+ "titulo": "Comunicación de Datos · 2º parcial",
+ "descripcion": "PCM y multiplexación, transmisión serie y paralelo, RS-232, IEEE 1284, USB, fibra óptica, cables y cableado, radioenlaces, satélites e inalámbricos: las preguntas de los parciales del aula virtual y de los pregunteros, sin repetir y con el porqué.",
+ "secciones": [
+  {
+   "titulo": "PCM y multiplexación",
+   "descripcion": "Muestreo, cuantificación y codificación PCM, FDM, TDM, WDM y tramas E1 y T1",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Qué significa PCM?",
+     "op": [
+      [
+       "Modulación por pulso identificado",
+       false
+      ],
+      [
+       "Procesamiento complejo de muestras",
+       false
+      ],
+      [
+       "Modulación por pulsos codificados",
+       true
+      ],
+      [
+       "Modulación por pulso detectado",
+       false
+      ]
+     ],
+     "ex": "PCM (Pulse Code Modulation): la señal analógica se muestrea, cada muestra se cuantifica y se codifica en binario.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La modulación por pulsos codificados (PCM) es:",
+     "op": [
+      [
+       "Una técnica para convertir señales analógicas en digitales (y viceversa en el otro extremo)",
+       true
+      ],
+      [
+       "Una técnica para convertir señales digitales en analógicas solamente",
+       false
+      ],
+      [
+       "Una técnica para modular señales digitales sobre una portadora",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "PCM digitaliza: en el transmisor pasa de analógico a digital y en el receptor se reconstruye la señal analógica.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Indique cuáles de las siguientes opciones son verdaderas respecto de la modulación PCM:",
+     "op": [
+      [
+       "Permite convertir una señal analógica en una señal digital",
+       true
+      ],
+      [
+       "Consta de tres pasos básicos: muestreo, cuantificación y codificación",
+       true
+      ],
+      [
+       "Es aplicable a señales limitadas en banda",
+       true
+      ],
+      [
+       "Consiste en tomar la transformada de Fourier de una señal para multiplexar sus espectros",
+       false
+      ],
+      [
+       "Sus siglas significan Procesamiento Complejo de Muestras",
+       false
+      ],
+      [
+       "Prepara las señales digitales para convertirlas en analógicas",
+       false
+      ],
+      [
+       "Degrada la señal porque elimina características que no se pueden reproducir en el receptor",
+       false
+      ]
+     ],
+     "ex": "PCM muestrea (para eso la señal tiene que estar limitada en banda, por Nyquist), cuantifica y codifica. El error de cuantificación se puede hacer tan chico como se quiera agregando bits.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Los pasos para convertir una señal analógica en digital son:",
+     "op": [
+      [
+       "Extraer el sincronismo del reloj y transmitirlo",
+       false
+      ],
+      [
+       "Filtrarla, reconstituirla, amplificarla y reenviarla",
+       false
+      ],
+      [
+       "Corregir la forma de onda y amplificarla",
+       false
+      ],
+      [
+       "Filtrarla (limitarla en banda), muestrearla, cuantificarla y codificarla",
+       true
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Primero un filtro pasa bajos (antialiasing) limita la banda; después se toman muestras, se aproxima cada una al nivel más cercano y se codifica ese nivel en binario.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La técnica PCM se basa en:",
+     "op": [
+      [
+       "El teorema de Fourier solamente",
+       false
+      ],
+      [
+       "La ley de Shannon-Hartley",
+       false
+      ],
+      [
+       "El teorema del muestreo de Nyquist",
+       true
+      ],
+      [
+       "La capacidad del canal",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "El primer paso de PCM es muestrear a f<sub>s</sub> ≥ 2·f<sub>máx</sub>, que es lo que garantiza poder reconstruir la señal.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En PCM, las muestras se toman a una velocidad fija. Cada muestra es un pulso modulado en:",
+     "op": [
+      [
+       "Fase y amplitud",
+       false
+      ],
+      [
+       "Amplitud",
+       true
+      ],
+      [
+       "Amplitud y frecuencia",
+       false
+      ],
+      [
+       "Frecuencia",
+       false
+      ]
+     ],
+     "ex": "Después del muestreo se tiene una señal PAM (pulsos cuya altura es el valor de la señal); luego esa amplitud se cuantifica y se codifica.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué velocidad muestrean las compañías telefónicas un canal de voz?",
+     "op": [
+      [
+       "4000 muestras por segundo",
+       false
+      ],
+      [
+       "8000 muestras por segundo",
+       true
+      ],
+      [
+       "4800 baudios",
+       false
+      ],
+      [
+       "8000 baudios",
+       false
+      ],
+      [
+       "6000 muestras por segundo",
+       false
+      ]
+     ],
+     "ex": "La voz se limita a unos 4 kHz y se muestrea al doble: 8000 muestras/s (una cada 125 µs).",
+     "fuente": "3º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "La ITU-T estableció que para codificar cada muestra de un canal de voz telefónico en PCM se usan:",
+     "op": [
+      [
+       "64 kbits",
+       false
+      ],
+      [
+       "8000 bits",
+       false
+      ],
+      [
+       "2 bits",
+       false
+      ],
+      [
+       "4 bits",
+       false
+      ],
+      [
+       "8 bits",
+       true
+      ]
+     ],
+     "ex": "G.711: 8 bits por muestra (256 niveles) a 8000 muestras/s = 64 kb/s por canal.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La ITU-T estableció que un canal de voz (telefónico) en una trama E1 ocupa:",
+     "op": [
+      [
+       "8 bits",
+       false
+      ],
+      [
+       "64 kb/s",
+       true
+      ],
+      [
+       "8000 bits",
+       false
+      ],
+      [
+       "4 bits",
+       false
+      ],
+      [
+       "2 bits",
+       false
+      ]
+     ],
+     "ex": "Cada canal es un intervalo de tiempo de 8 bits por trama, y hay 8000 tramas por segundo: 8 · 8000 = 64 kb/s.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "En el proceso PCM, si se desea cuantificar 256 niveles distintos de la señal, ¿cuántos bits se necesitan para codificar cada muestra? (solo el número)",
+     "resp": [
+      "8"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "n = log₂ 256 = 8 bits.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si se digitaliza una señal telefónica con 8 bits por muestra y con la menor frecuencia de muestreo que no produce aliasing, se necesita un ancho de banda (Nyquist) aproximado de:",
+     "op": [
+      [
+       "32 kHz",
+       true
+      ],
+      [
+       "64 kHz",
+       false
+      ],
+      [
+       "3 kHz",
+       false
+      ]
+     ],
+     "ex": "8000 muestras/s · 8 bits = 64 kb/s. Por Nyquist, una señal binaria de 64 kb/s necesita como mínimo B = R/2 = 32 kHz: mucho más que los 3,1 kHz de la voz analógica.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Es posible transmitir audio de alta calidad digitalizándolo, a costa de:",
+     "op": [
+      [
+       "Un incremento del ancho de banda respecto de la señal original",
+       true
+      ],
+      [
+       "Un aumento de la relación señal a ruido",
+       false
+      ],
+      [
+       "Todas las opciones",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "La señal digitalizada es mucho más robusta, pero ocupa más ancho de banda que la analógica (la voz pasa de 3,1 kHz a 64 kb/s).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Se sabe que el proceso para digitalizar una señal es muestreo, cuantificación y codificación. La cuantificación produce un error que se debe a:",
+     "op": [
+      [
+       "El error de arrastre del muestreador",
+       false
+      ],
+      [
+       "La presencia de ruido en el cuantificador",
+       false
+      ],
+      [
+       "La falta de precisión del reloj",
+       false
+      ],
+      [
+       "La división en intervalos discretos de los tiempos de la señal muestreada",
+       false
+      ],
+      [
+       "La división en intervalos discretos de la amplitud de la señal muestreada",
+       true
+      ]
+     ],
+     "ex": "Al cuantificar, cada muestra se redondea al nivel más cercano: la diferencia entre el valor real y el nivel es el error (ruido) de cuantificación.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuándo es más exacta la cuantificación?",
+     "op": [
+      [
+       "Cuando más muestras se toman y más niveles se definen",
+       true
+      ],
+      [
+       "Cuando menos muestras se toman y más niveles se definen",
+       false
+      ],
+      [
+       "No influyen ni las muestras ni los niveles",
+       false
+      ],
+      [
+       "Siempre es exacta",
+       false
+      ],
+      [
+       "Cuando más muestras se toman y menos niveles se definen",
+       false
+      ]
+     ],
+     "ex": "Con más niveles el escalón es más chico y el error de redondeo baja; con más muestras se sigue mejor la forma de la señal.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Indique cuál de las siguientes afirmaciones es verdadera en el proceso PCM de una señal de audio:",
+     "op": [
+      [
+       "Si aumento la cantidad de niveles de cuantificación, reproduciré la señal con mejor fidelidad",
+       true
+      ],
+      [
+       "Si aumento la cantidad de niveles de cuantificación, podré usar menos bits para codificar cada uno",
+       false
+      ],
+      [
+       "Si disminuyo la cantidad de niveles de cuantificación, reproduciré la señal con mejor fidelidad",
+       false
+      ]
+     ],
+     "ex": "Más niveles = escalones más chicos = menos error de cuantificación. A cambio, hacen falta más bits por muestra.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "La relación señal a ruido de cuantificación mejora a medida que los niveles de cuantificación están más próximos unos de otros (es decir, cuando hay más niveles).",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "El ruido de cuantificación depende del tamaño del escalón: niveles más juntos dan menos error y mejor SNR de cuantificación.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Se deben disminuir los niveles de cuantificación, separando más la distancia entre cada uno de ellos, para así aumentar la calidad de la señal PCM.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Es al revés: menos niveles más separados aumentan el error de cuantificación y bajan la calidad.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Un incremento de un bit en la cuantificación aumenta la relación señal a ruido de cuantificación en unos 6 dB.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Un bit más duplica los niveles y divide por 2 el escalón: el error cae a la mitad en tensión, o sea 20·log 2 ≈ 6 dB (SQNR ≈ 6,02·n + 1,76 dB).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Una trama PCM dura 125 µs y cada intervalo de tiempo dura 3,9 µs. Si se codifica con 8 bits, cada bit dura:",
+     "op": [
+      [
+       "0,488 µs",
+       true
+      ],
+      [
+       "0,8 µs",
+       false
+      ],
+      [
+       "0,350 µs",
+       false
+      ]
+     ],
+     "ex": "3,9 µs / 8 bits = 0,488 µs por bit. (Con 32 intervalos: 125 / 32 = 3,9 µs.)",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Las portadoras T1 y E1 tienen las siguientes velocidades de transmisión:",
+     "op": [
+      [
+       "T1 = 1,544 Mbps y E1 = 2,048 Mbps",
+       true
+      ],
+      [
+       "T1 = 1 Mbps y E1 = 2 Mbps",
+       false
+      ],
+      [
+       "T1 = 2,048 Mbps y E1 = 1,544 Mbps",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "E1 = 32 intervalos · 64 kb/s = 2,048 Mb/s. T1 = (24 canales · 8 bits + 1 bit de trama) · 8000 = 193 · 8000 = 1,544 Mb/s.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La portadora E1 está conformada por:",
+     "op": [
+      [
+       "24 canales de voz",
+       false
+      ],
+      [
+       "30 canales de voz",
+       true
+      ],
+      [
+       "12 canales de voz",
+       false
+      ],
+      [
+       "40 canales de voz",
+       false
+      ]
+     ],
+     "ex": "E1 tiene 32 intervalos de tiempo: 30 llevan canales de voz o datos, el 0 lleva la sincronización (alineación de trama) y el 16 la señalización.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Una trama E1 tiene 32 intervalos de tiempo. ¿Cuántos no se usan para llevar canales de voz o datos? (solo el número)",
+     "resp": [
+      "2"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "El intervalo 0 es para la alineación de trama y el 16 para la señalización: quedan 30 para los usuarios.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Una trama T1 está formada por 24 canales de 8 bits más 1 bit de alineación, y se mandan 8000 tramas por segundo. ¿Cuántos bits tiene cada trama? (solo el número)",
+     "resp": [
+      "193"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "24 · 8 + 1 = 193 bits por trama; 193 · 8000 = 1,544 Mb/s.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Existen dos modalidades básicas de PCM: la norteamericana (T1), que multiplexa 24 canales con señalización distribuida, y la europea (E1), de 30 canales con señalización y sincronización agrupadas.",
+     "op": [
+      [
+       "Es falso",
+       false
+      ],
+      [
+       "Es exactamente al revés",
+       false
+      ],
+      [
+       "Es correcto",
+       true
+      ]
+     ],
+     "ex": "T1 roba bits de los propios canales para la señalización (distribuida); E1 la junta en el intervalo 16 y la sincronización en el 0 (agrupadas).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La multiplexación por división de frecuencia (FDM):",
+     "op": [
+      [
+       "Permite que dos o más señales compartan el medio simultáneamente, cada una con una portadora distinta",
+       true
+      ],
+      [
+       "Produce atenuación de la potencia de las señales",
+       false
+      ],
+      [
+       "Permite que dos o más señales compartan la misma porción del espectro",
+       false
+      ],
+      [
+       "Permite que dos o más señales compartan la misma portadora en distintos intervalos de tiempo",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "En FDM cada canal ocupa su propia banda de frecuencias y todos transmiten a la vez. Compartir la portadora en distintos tiempos es TDM.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En la multiplexación por división de frecuencia (FDM) se pueden multiplexar tanto canales analógicos como digitales.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "FDM reparte el espectro: cada canal modula su propia portadora, sea la información analógica (radio) o digital (un módem ADSL).",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "En la multiplexación por división de tiempo (TDM) se pueden multiplexar:",
+     "op": [
+      [
+       "Canales digitales",
+       true
+      ],
+      [
+       "Canales de voz a los que previamente se les aplicó PCM",
+       true
+      ],
+      [
+       "Canales analógicos sin digitalizar",
+       false
+      ],
+      [
+       "Canales de ancho de banda variable y con duración de tiempo variable",
+       false
+      ]
+     ],
+     "ex": "TDM intercala bits o bytes de cada canal en intervalos de tiempo: los canales tienen que ser digitales (la voz, digitalizada con PCM primero).",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "La radiodifusión comercial de las emisoras de FM es posible gracias a la multiplexación:",
+     "op": [
+      [
+       "TDM",
+       false
+      ],
+      [
+       "FDM",
+       true
+      ],
+      [
+       "WDM",
+       false
+      ],
+      [
+       "CDM",
+       false
+      ]
+     ],
+     "ex": "Cada emisora tiene su propia frecuencia portadora dentro de la banda de 88 a 108 MHz y todas transmiten a la vez: es división de frecuencia.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si queremos multiplexar en frecuencia 10 canales telefónicos analógicos de 5 kHz de ancho de banda cada uno, ¿cuánto espectro se necesita como mínimo?",
+     "op": [
+      [
+       "150 kHz",
+       false
+      ],
+      [
+       "50 kHz",
+       true
+      ],
+      [
+       "5 kHz",
+       false
+      ],
+      [
+       "180 kHz",
+       false
+      ]
+     ],
+     "ex": "En FDM los canales van uno al lado del otro: 10 · 5 kHz = 50 kHz (en la práctica se dejan bandas de guarda entre ellos).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Las técnicas básicas de multiplexación (multicanalización) son:",
+     "op": [
+      [
+       "FDM y TDM",
+       true
+      ],
+      [
+       "Solo FDM",
+       false
+      ],
+      [
+       "Solo TDM",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Las dos básicas son repartir la frecuencia (FDM) o el tiempo (TDM). WDM es FDM en fibra óptica, y CDM reparte con códigos.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Un multiplexor (multicanalizador):",
+     "op": [
+      [
+       "Provee un medio para que varios canales compartan una línea de comunicaciones",
+       true
+      ],
+      [
+       "Provee un medio para que un canal use varias líneas",
+       false
+      ],
+      [
+       "Provee un medio para compartir varias líneas entre varios canales",
+       false
+      ]
+     ],
+     "ex": "Multiplexar es juntar varias comunicaciones en un solo medio (una línea, una fibra, una portadora de radio).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El acceso a un satélite mediante multiplexación digital puede ser:",
+     "op": [
+      [
+       "TDM (TDMA)",
+       true
+      ],
+      [
+       "WDM",
+       false
+      ],
+      [
+       "FDM",
+       false
+      ],
+      [
+       "Todas correctas",
+       false
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "El acceso digital por tiempo es TDMA: cada estación transmite en su intervalo. FDMA es por frecuencia (más propio de lo analógico) y WDM es para fibra.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué significa TDMA?",
+     "op": [
+      [
+       "Acceso múltiple por división de frecuencia",
+       false
+      ],
+      [
+       "Acceso múltiple por división de código",
+       false
+      ],
+      [
+       "Acceso múltiple por división de fase",
+       false
+      ],
+      [
+       "Acceso múltiple por división de tiempo",
+       true
+      ]
+     ],
+     "ex": "TDMA (Time Division Multiple Access): varios usuarios usan la misma frecuencia en distintos intervalos de tiempo (así funcionaba GSM).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "En PCM se quieren cuantificar 2000 niveles distintos. ¿Cuántos bits por muestra hacen falta? (solo el número)",
+     "resp": [
+      "11"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "Con n bits hay 2ⁿ niveles: 2¹⁰ = 1024 no alcanza y 2¹¹ = 2048 sí. Se redondea siempre para arriba.",
+     "fuente": "1º parcial · aula virtual"
+    }
+   ]
+  },
+  {
+   "titulo": "Transmisión serie y paralelo, sincronismo",
+   "descripcion": "Asíncrona y síncrona, bits de arranque y parada, UART",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Las formas de transmisión de datos, según el control de temporización, se clasifican en:",
+     "op": [
+      [
+       "En serie o en paralelo",
+       false
+      ],
+      [
+       "Todas correctas",
+       false
+      ],
+      [
+       "Analógicas o digitales",
+       false
+      ],
+      [
+       "Síncronas o asíncronas",
+       true
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "Según cómo se sincronizan transmisor y receptor: asíncrona (carácter por carácter, con bits de arranque y parada) o síncrona (bloques con reloj común).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Las formas de transmisión de datos, según el tipo de sistema de transmisión, se clasifican en:",
+     "op": [
+      [
+       "Analógicas o digitales",
+       true
+      ],
+      [
+       "Síncronas o asíncronas",
+       false
+      ],
+      [
+       "En serie o en paralelo",
+       false
+      ],
+      [
+       "Todas correctas",
+       false
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "El tipo de sistema (la señal que usa) la hace analógica o digital. Serie o paralelo es según cuántos bits viajan a la vez y síncrona o asíncrona, según la temporización.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La transmisión en serie por un único cable es menos conveniente en cuanto a costo que la transmisión en paralelo por múltiples cables.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Es al revés: la serie necesita un solo par (o pocos hilos) y por eso es más barata, sobre todo a distancia. La paralela necesita un hilo por bit.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles son tipos de ruido que afectan a las transmisiones en paralelo?",
+     "op": [
+      [
+       "NEXT",
+       true
+      ],
+      [
+       "FEXT",
+       true
+      ],
+      [
+       "Alien crosstalk",
+       true
+      ],
+      [
+       "Menor velocidad de transmisión de bits",
+       false
+      ],
+      [
+       "Pérdida de sincronismo",
+       false
+      ]
+     ],
+     "ex": "Con muchos conductores juntos, las señales de uno se acoplan en los otros: diafonía en el extremo cercano (NEXT), en el lejano (FEXT) y desde otros cables (alien crosstalk). Además, los bits llegan desfasados (skew), lo que limita la distancia.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Un sistema de video tiene una salida por un puerto paralelo síncrono de 10 bits. La señal se envía por fibra convirtiéndola de paralelo a serie, a 270 Mbps con código NRZ. La velocidad del puerto paralelo es de:",
+     "op": [
+      [
+       "270 Mbps",
+       false
+      ],
+      [
+       "2,7 Gbps",
+       false
+      ],
+      [
+       "27 Mbps (27 millones de palabras de 10 bits por segundo)",
+       true
+      ],
+      [
+       "37 kbps",
+       false
+      ],
+      [
+       "2700 kbps",
+       false
+      ]
+     ],
+     "ex": "En serie pasan 270 Mb/s de a un bit; en paralelo pasan 10 bits a la vez, así que cada línea (y el reloj del puerto) va a 270 / 10 = 27 M por segundo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Indique cuáles de las siguientes características corresponden a una transmisión en serie asincrónica:",
+     "op": [
+      [
+       "Cada carácter va precedido del bit de arranque y finaliza con el bit de parada",
+       true
+      ],
+      [
+       "El primer bit que se transmite es el de menor peso (LSB)",
+       true
+      ],
+      [
+       "El receptor necesita recibir el bit de arranque para sincronizar su propio reloj y detectar correctamente el carácter",
+       true
+      ],
+      [
+       "En reposo, el nivel lógico de la línea es «1»",
+       true
+      ],
+      [
+       "Los caracteres se transmiten aisladamente, carácter por carácter",
+       true
+      ],
+      [
+       "El tiempo entre caracteres debe ser fijo",
+       false
+      ],
+      [
+       "El primer bit que se transmite es el de mayor peso (MSB)",
+       false
+      ],
+      [
+       "Los caracteres se juntan en la UART y el bloque va precedido de un bit de arranque y termina con uno de parada",
+       false
+      ]
+     ],
+     "ex": "En la asincrónica cada carácter viaja solo, cuando el transmisor quiere (el tiempo entre caracteres es libre). La línea en reposo está en 1; el bit de arranque (0) la baja y arranca el reloj del receptor; van primero los bits menos significativos y al final el de parada (1).",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "El UART toma ______ de datos y transmite los ______ individuales de forma secuencial. En el destino, un segundo UART reensambla los ______ en ______ completos.",
+     "op": [
+      [
+       "bytes … bits … bits … bytes",
+       true
+      ],
+      [
+       "bits … bytes … bytes … bits",
+       false
+      ],
+      [
+       "tramas … bytes … bytes … tramas",
+       false
+      ],
+      [
+       "bytes … paquetes … paquetes … bytes",
+       false
+      ]
+     ],
+     "ex": "El UART convierte paralelo a serie: recibe bytes del bus de la computadora y los manda bit por bit; el del otro lado junta los bits y vuelve a armar los bytes.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo es el formato de los datos asíncronos?",
+     "op": [
+      [
+       "1 bit de start, 16 de datos y 1 o 2 de stop",
+       false
+      ],
+      [
+       "1 bit de arranque (start), los bits de datos (por ejemplo 8) y 1 o 2 bits de parada (stop)",
+       true
+      ],
+      [
+       "Bits de datos, un bit de arranque y un bit de parada",
+       false
+      ],
+      [
+       "2 bits de start, 8 de datos y 1 o 2 de stop",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "Cada carácter: start (siempre 1 bit, en 0), de 5 a 8 bits de datos, paridad opcional y 1, 1,5 o 2 bits de stop (en 1).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La transmisión asíncrona también es conocida como:",
+     "op": [
+      [
+       "Start/sincronismo/stop",
+       false
+      ],
+      [
+       "Stop/start",
+       false
+      ],
+      [
+       "Start/stop",
+       true
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "Por los bits de arranque y de parada que encierran a cada carácter.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En la transmisión asincrónica, ¿qué avisa al receptor que debe comenzar a analizar la señal de entrada?",
+     "op": [
+      [
+       "Un flag de parada",
+       false
+      ],
+      [
+       "Un bit de arranque",
+       true
+      ],
+      [
+       "Un flag de arranque",
+       false
+      ],
+      [
+       "Un bit de parada",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "La línea está en reposo en 1; cuando el receptor ve la bajada a 0 del bit de arranque, arranca su reloj y muestrea los bits siguientes en el medio de cada uno.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En la transmisión asíncrona, el receptor debe ser capaz de:",
+     "op": [
+      [
+       "Resincronizarse al final de cada carácter",
+       false
+      ],
+      [
+       "Resincronizarse al principio de cada nuevo carácter que recibe",
+       true
+      ],
+      [
+       "No requiere resincronizarse",
+       false
+      ]
+     ],
+     "ex": "Cada carácter trae su propio bit de arranque: el receptor se sincroniza de nuevo con cada uno, así que los relojes solo tienen que coincidir durante unos 10 bits.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La polaridad de los bits de inicio y de parada es distinta, para asegurar que siempre habrá una transición al comenzar cada carácter.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "El stop (y el reposo) es 1 y el start es 0: entre un carácter y el siguiente siempre hay una bajada que marca el comienzo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El empleo de un bit de inicio y uno o más bits de parada por carácter significa que la transmisión asíncrona es:",
+     "op": [
+      [
+       "Eficiente",
+       false
+      ],
+      [
+       "Totalmente ineficiente",
+       false
+      ],
+      [
+       "Relativamente ineficiente",
+       true
+      ]
+     ],
+     "ex": "Con 8 bits de datos, 1 de start y 1 de stop, de cada 10 bits solo 8 son datos: un 80 % de rendimiento (o menos, con paridad y 2 stops).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Se transmiten caracteres de 8 bits en forma asíncrona, con 1 bit de paridad, 1 bit de start y 1 bit de stop. ¿Cuál es el rendimiento, en %? (coma decimal, un decimal)",
+     "resp": [
+      "72,7",
+      "72,73",
+      "73"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "Se mandan 8 + 1 + 1 + 1 = 11 bits por cada 8 de datos: 8 / 11 = 0,727 = 72,7 %.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Con qué comienza y termina un bloque de datos sincrónico (orientado a bit, como HDLC)?",
+     "op": [
+      [
+       "Con un flag de comienzo y un flag de final",
+       true
+      ],
+      [
+       "Con un bit de comienzo y un bit de final",
+       false
+      ],
+      [
+       "Con un flag de comienzo y un bit de final",
+       false
+      ],
+      [
+       "Con un bit de comienzo y un flag de final",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "En la síncrona se manda un bloque grande de una vez, delimitado por banderas (flags) al principio y al final.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el formato del flag de una trama síncrona (HDLC)?",
+     "op": [
+      [
+       "8B",
+       false
+      ],
+      [
+       "7E (01111110)",
+       true
+      ],
+      [
+       "FF",
+       false
+      ],
+      [
+       "FE",
+       false
+      ],
+      [
+       "6E",
+       false
+      ]
+     ],
+     "ex": "El flag de HDLC es 01111110 = 7E. Para que no aparezca dentro de los datos se usa el relleno de bits (después de cinco unos seguidos se mete un 0).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En la transmisión síncrona:",
+     "op": [
+      [
+       "Se antepone a cada trama uno o más bytes de sincronización especiales",
+       false
+      ],
+      [
+       "Se transmiten continuamente caracteres de inactividad síncrona",
+       false
+      ],
+      [
+       "Todas son correctas",
+       true
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "En la síncrona orientada a carácter, cada bloque lleva caracteres SYN adelante, y cuando no hay datos se siguen mandando caracteres de relleno para que el receptor no pierda el reloj.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En las transmisiones síncronas, ¿cómo puede llegar el sincronismo al receptor?",
+     "op": [
+      [
+       "Por una línea especial de reloj (o incluido en la señal con un código autosincronizado)",
+       true
+      ],
+      [
+       "No es necesario transmitir el sincronismo",
+       false
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "En la síncrona transmisor y receptor usan el mismo reloj durante todo el bloque: o se manda por un hilo aparte o se saca de las transiciones de la señal (Manchester, por ejemplo).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Para qué sirve el preámbulo de una trama?",
+     "op": [
+      [
+       "Para el sincronismo",
+       true
+      ],
+      [
+       "Para aplicar un retardo",
+       false
+      ],
+      [
+       "Para identificar al emisor",
+       false
+      ]
+     ],
+     "ex": "El preámbulo (en Ethernet, 7 bytes 10101010) es una secuencia de transiciones que le permite al receptor enganchar su reloj antes de que lleguen los datos.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El «framing error» ocurre cuando llega un nuevo carácter sin que el anterior haya podido ser procesado.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Eso es un error de desborde (overrun). El error de trama (framing error) es cuando el receptor no encuentra el bit de parada donde debería estar.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "RS-232 e IEEE 1284",
+   "descripcion": "DTE y DCE, pines y señales de control, control de flujo y puerto paralelo",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de los siguientes son estándares de transmisión de bits en paralelo?",
+     "op": [
+      [
+       "Centronics",
+       true
+      ],
+      [
+       "LPT",
+       true
+      ],
+      [
+       "USB",
+       false
+      ],
+      [
+       "RS-232-C",
+       false
+      ],
+      [
+       "Cable módem",
+       false
+      ]
+     ],
+     "ex": "Centronics (IEEE 1284) es la interfaz paralelo de impresora y LPT es el nombre del puerto paralelo en la PC. USB y RS-232 son serie.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de los siguientes son estándares de transmisión de bits en serie?",
+     "op": [
+      [
+       "USB",
+       true
+      ],
+      [
+       "RS-232-C",
+       true
+      ],
+      [
+       "Cable módem",
+       true
+      ],
+      [
+       "LPT",
+       false
+      ],
+      [
+       "Centronics",
+       false
+      ]
+     ],
+     "ex": "USB y RS-232 mandan los bits de a uno por el mismo par; el cable módem también transmite en serie sobre el coaxil. LPT y Centronics son paralelo.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "El puerto Centronics admite la transferencia de datos en forma:",
+     "op": [
+      [
+       "Serie y paralela",
+       false
+      ],
+      [
+       "Paralela",
+       true
+      ],
+      [
+       "Solo sirve para señalizar el estado de una impresora",
+       false
+      ],
+      [
+       "Serie",
+       false
+      ]
+     ],
+     "ex": "Centronics manda 8 bits de datos a la vez por 8 líneas, más las líneas de control (Strobe, Ack, Busy…).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Todo conector DB25 es un puerto serie?",
+     "op": [
+      [
+       "No",
+       true
+      ],
+      [
+       "Sí",
+       false
+      ]
+     ],
+     "ex": "El DB25 se usa para RS-232 y también para el puerto paralelo (LPT) de la PC. El conector no define la interfaz.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Centronics es la interfaz de red de una placa de red (NIC).",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Centronics es la interfaz paralelo de impresora. Una NIC usa RJ45 (Ethernet) u otros conectores de red.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La interfaz RS-232-C (o V.24/V.28) define:",
+     "op": [
+      [
+       "Los mecanismos para la transferencia en conectores paralelo y módem nulo",
+       false
+      ],
+      [
+       "Los mecanismos para la transferencia de los bits en conectores DB25 o DB9",
+       true
+      ],
+      [
+       "Los mecanismos para la transferencia en conectores Centronics",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "RS-232 define niveles eléctricos, funciones de las señales y conectores (DB25 y, en la PC, DB9) para la comunicación serie entre un DTE y un DCE.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En RS-232, ¿qué tensiones representan un «0» binario?",
+     "op": [
+      [
+       "De −5 a 0 V",
+       false
+      ],
+      [
+       "De +3 a +25 V",
+       true
+      ],
+      [
+       "De 0 a +5 V",
+       false
+      ],
+      [
+       "De −3 a −25 V",
+       false
+      ]
+     ],
+     "ex": "RS-232 usa lógica negativa: el 1 (marca) va de −3 a −25 V y el 0 (espacio) de +3 a +25 V. Entre −3 y +3 V el nivel no está definido.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Para la norma RS-232-C, indique cuáles de los siguientes dispositivos pueden ser considerados un DTE:",
+     "op": [
+      [
+       "PC",
+       true
+      ],
+      [
+       "Router",
+       true
+      ],
+      [
+       "Caja registradora",
+       true
+      ],
+      [
+       "Módem telefónico",
+       false
+      ],
+      [
+       "Router del ISP (en el papel de equipo de la red)",
+       false
+      ]
+     ],
+     "ex": "El DTE es el equipo terminal que genera o consume los datos (PC, terminal, caja registradora, un router del lado del cliente). El DCE es el que lo conecta a la red (el módem).",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Para la norma RS-232-C, indique cuáles de los siguientes dispositivos pueden ser considerados un DCE:",
+     "op": [
+      [
+       "Módem telefónico",
+       true
+      ],
+      [
+       "Router del ISP (como equipo de la red)",
+       true
+      ],
+      [
+       "Caja registradora",
+       false
+      ],
+      [
+       "PC",
+       false
+      ]
+     ],
+     "ex": "El DCE (equipo de comunicación de datos) adapta la señal del DTE a la red: el ejemplo típico es el módem.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "En la norma RS-232, entre un DTE y un DCE, ¿cuáles son los pines usados para enviar y recibir los datos (en DB25 y en DB9)?",
+     "op": [
+      [
+       "2",
+       true
+      ],
+      [
+       "3",
+       true
+      ],
+      [
+       "1",
+       false
+      ],
+      [
+       "7",
+       false
+      ],
+      [
+       "9",
+       false
+      ]
+     ],
+     "ex": "En DB25 el 2 es TxD (transmite el DTE) y el 3 es RxD (recibe el DTE). En el DB9 son al revés (3 TxD y 2 RxD), pero siguen siendo el 2 y el 3.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "En un conector DB25 de RS-232, el pin 2 transmite datos:",
+     "op": [
+      [
+       "Desde el DTE hacia el DCE",
+       true
+      ],
+      [
+       "Se usa como refuerzo de la señal",
+       false
+      ],
+      [
+       "Desde el DCE hacia el DTE",
+       false
+      ],
+      [
+       "No es de transmisión",
+       false
+      ]
+     ],
+     "ex": "Pin 2 = TxD: los datos salen del DTE hacia el DCE. El pin 3 (RxD) trae los datos del DCE al DTE.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En un conector DB25 de RS-232, el pin 3 es recepción:",
+     "op": [
+      [
+       "Desde el DCE hacia el DTE",
+       true
+      ],
+      [
+       "Desde el DTE hacia el DCE",
+       false
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "Pin 3 = RxD: el DTE recibe lo que le manda el DCE.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Considerando una transmisión de un DTE hacia un DCE, ¿por qué pin le avisa el DTE al DCE que quiere enviarle datos (señal RTS) en un conector DB9? (solo el número)",
+     "resp": [
+      "7"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "En el DB9: 1 DCD, 2 RxD, 3 TxD, 4 DTR, 5 GND, 6 DSR, 7 RTS, 8 CTS, 9 RI. (En el DB25, RTS es el 4.)",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "En el DB25 de RS-232, la línea 20 es:",
+     "op": [
+      [
+       "No se usa",
+       false
+      ],
+      [
+       "RTS",
+       false
+      ],
+      [
+       "DTR (terminal de datos lista)",
+       true
+      ],
+      [
+       "CTS",
+       false
+      ]
+     ],
+     "ex": "En DB25: 2 TxD, 3 RxD, 4 RTS, 5 CTS, 6 DSR, 7 GND, 8 DCD, 20 DTR, 22 RI.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El módem contesta que está en condiciones de recibir datos del DTE por medio de la señal:",
+     "op": [
+      [
+       "DTR",
+       false
+      ],
+      [
+       "CTS (listo para enviar)",
+       true
+      ],
+      [
+       "RTS",
+       false
+      ],
+      [
+       "CD",
+       false
+      ]
+     ],
+     "ex": "El DTE pide con RTS («quiero transmitir») y el DCE contesta con CTS («dale, mandá»): es el control de flujo por hardware.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El control de flujo, por el cual el módem y la computadora gestionan el intercambio de información:",
+     "op": [
+      [
+       "Permite aumentar el flujo de datos si el ancho de banda lo permite",
+       false
+      ],
+      [
+       "Convierte el mensaje en señal para transmitirlo por el cable",
+       false
+      ],
+      [
+       "Permite detener el flujo de datos cuando uno de los equipos no puede procesar más información",
+       true
+      ],
+      [
+       "Sirve para corregir errores en la transmisión",
+       false
+      ],
+      [
+       "Ninguna de las opciones anteriores es correcta",
+       false
+      ]
+     ],
+     "ex": "Si el receptor se llena, frena al transmisor: por hardware (RTS/CTS) o por software (XON/XOFF). No corrige errores.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el conexionado mínimo para comunicar dos DTE (half-duplex) por sus puertos serie DB25 (cable módem nulo)?",
+     "op": [
+      [
+       "2↔2, 3↔3 y 7↔7",
+       false
+      ],
+      [
+       "2↔3, 3↔2 y 7↔7",
+       true
+      ],
+      [
+       "2↔3, 3↔2, 4↔4, 5↔5 y 7↔7",
+       false
+      ],
+      [
+       "2↔2, 3↔3, 4↔4, 5↔5 y 7↔7",
+       false
+      ]
+     ],
+     "ex": "Lo que transmite uno (pin 2) tiene que llegar a lo que recibe el otro (pin 3), y al revés; el 7 es la masa común. Así se arma un módem nulo mínimo, sin control de flujo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El módem se comunica con el procesador de la PC usando RS-232 solo si:",
+     "op": [
+      [
+       "Es interno",
+       false
+      ],
+      [
+       "Es externo",
+       true
+      ],
+      [
+       "Esa comunicación no se produce",
+       false
+      ]
+     ],
+     "ex": "El módem externo se conecta al puerto serie (RS-232). El interno va directamente al bus de la PC.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿RS-232 es plug and play?",
+     "op": [
+      [
+       "Sí",
+       false
+      ],
+      [
+       "No",
+       true
+      ]
+     ],
+     "ex": "RS-232 no identifica al dispositivo conectado: hay que configurar a mano la velocidad, los bits de datos, la paridad y los bits de parada. USB, en cambio, sí es plug and play.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué función tiene el pin 10 en el puerto Centronics?",
+     "op": [
+      [
+       "Busy",
+       false
+      ],
+      [
+       "Datos",
+       false
+      ],
+      [
+       "Ack (reconocimiento)",
+       true
+      ],
+      [
+       "Init",
+       false
+      ],
+      [
+       "Strobe",
+       false
+      ]
+     ],
+     "ex": "En Centronics: pin 1 Strobe, 2 a 9 datos, 10 Ack, 11 Busy, 12 Paper Out. La impresora usa Ack para avisar que recibió el byte.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "USB",
+   "descripcion": "Versiones, velocidades, conectores, topología y tipos de transferencia",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Indique cuáles de los siguientes son tipos de conectores USB:",
+     "op": [
+      [
+       "Mini",
+       true
+      ],
+      [
+       "Micro",
+       true
+      ],
+      [
+       "C",
+       true
+      ],
+      [
+       "Lightning",
+       false
+      ],
+      [
+       "FireWire S400",
+       false
+      ],
+      [
+       "Centronics",
+       false
+      ],
+      [
+       "Thunderbolt",
+       false
+      ],
+      [
+       "Ethernet",
+       false
+      ]
+     ],
+     "ex": "Los conectores USB son tipo A, tipo B, Mini, Micro y C. Lightning es de Apple, FireWire es IEEE 1394 y Centronics es paralelo. Thunderbolt 3 y 4 usan el conector tipo C, pero no es un conector USB.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué código de línea usa USB para transmitir los datos?",
+     "op": [
+      [
+       "AMI",
+       false
+      ],
+      [
+       "NRZI (con relleno de bits)",
+       true
+      ],
+      [
+       "NRZ unipolar",
+       false
+      ],
+      [
+       "Manchester",
+       false
+      ]
+     ],
+     "ex": "USB usa NRZI: un 0 provoca una transición y un 1 deja el nivel igual. Después de seis unos seguidos se mete un 0 (bit stuffing) para no perder el sincronismo.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuántos dispositivos periféricos se pueden conectar como máximo a un controlador USB?",
+     "op": [
+      [
+       "7",
+       false
+      ],
+      [
+       "127",
+       true
+      ],
+      [
+       "256",
+       false
+      ],
+      [
+       "63",
+       false
+      ]
+     ],
+     "ex": "La dirección de un dispositivo USB tiene 7 bits: 2⁷ = 128 direcciones, menos la 0, que se usa mientras el dispositivo se configura.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "En el bus USB usado con hubs, indique cuáles de las siguientes afirmaciones son correctas:",
+     "op": [
+      [
+       "Permite hasta un máximo de 127 dispositivos periféricos conectados a la PC",
+       true
+      ],
+      [
+       "Desde la PC (hub raíz) se pueden tener hasta un máximo de 7 niveles de conexión en cascada",
+       true
+      ],
+      [
+       "Permite hasta un máximo de 256 dispositivos periféricos",
+       false
+      ],
+      [
+       "Permite hasta un máximo de 7 dispositivos periféricos",
+       false
+      ],
+      [
+       "Desde el hub raíz se pueden tener hasta 127 niveles en cascada",
+       false
+      ],
+      [
+       "El hub raíz puede alimentar con 220 V a los hubs secundarios",
+       false
+      ]
+     ],
+     "ex": "USB es una estrella apilada (en niveles): el hub raíz está en la PC y se pueden encadenar hubs hasta 7 niveles, con 127 dispositivos en total. La alimentación del bus es de 5 V (hasta 20 V con Power Delivery), nunca 220 V.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Con qué topología se conectan los dispositivos USB?",
+     "op": [
+      [
+       "Malla",
+       false
+      ],
+      [
+       "Anillo",
+       false
+      ],
+      [
+       "Bus lineal",
+       false
+      ],
+      [
+       "Estrella apilada (estrella en niveles, a partir del hub raíz)",
+       true
+      ]
+     ],
+     "ex": "Cada hub es el centro de una estrella y se pueden colgar hubs de otros hubs: el resultado es un árbol de estrellas que nace en el hub raíz de la PC.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué hace el controlador (host) USB?",
+     "op": [
+      [
+       "Convierte la señal USB en RS-232",
+       false
+      ],
+      [
+       "Solo provee alimentación a los periféricos",
+       false
+      ],
+      [
+       "Transmite datos entre periféricos sin pasar por la PC",
+       false
+      ],
+      [
+       "Asigna direcciones a los periféricos, controla la comunicación y asigna los recursos del sistema",
+       true
+      ]
+     ],
+     "ex": "El host es el que manda: asigna la dirección a cada dispositivo al conectarse, le pregunta a cada uno por turno (no hay comunicación directa entre periféricos) e informa los errores.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la longitud máxima de un cable USB entre un dispositivo y su hub?",
+     "op": [
+      [
+       "100 m",
+       false
+      ],
+      [
+       "15 m",
+       false
+      ],
+      [
+       "5 m",
+       true
+      ],
+      [
+       "1 m",
+       false
+      ]
+     ],
+     "ex": "La norma fija 5 m (en USB 2.0) por los tiempos de respuesta del protocolo. Para más distancia se encadenan hubs o se usan cables activos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Relacione cada versión de USB con su velocidad máxima:",
+     "op": [
+      [
+       "USB 1.1: 480 Mbps · USB 2.0: 5 Gbps · USB 3.0: 10 Gbps · USB 4: 20 Gbps",
+       false
+      ],
+      [
+       "USB 1.1: 12 Mbps · USB 2.0: 480 Mbps · USB 3.0: 5 Gbps · USB 4: 40 Gbps",
+       true
+      ],
+      [
+       "USB 1.1: 1,5 Mbps · USB 2.0: 12 Mbps · USB 3.0: 480 Mbps · USB 4: 5 Gbps",
+       false
+      ],
+      [
+       "USB 1.1: 12 Mbps · USB 2.0: 120 Mbps · USB 3.0: 1 Gbps · USB 4: 10 Gbps",
+       false
+      ]
+     ],
+     "ex": "USB 1.0 low speed 1,5 Mbps; 1.1 full speed 12 Mbps; 2.0 high speed 480 Mbps; 3.0 (3.1 Gen 1) 5 Gbps; 3.1 Gen 2, 10 Gbps; 3.2, 20 Gbps; USB 4, 40 Gbps.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Desde qué versión USB transmite en full-dúplex?",
+     "op": [
+      [
+       "USB 1.1",
+       false
+      ],
+      [
+       "USB 2.0",
+       false
+      ],
+      [
+       "USB 3.0",
+       true
+      ],
+      [
+       "USB 4, solamente",
+       false
+      ]
+     ],
+     "ex": "Hasta USB 2.0 hay un solo par de datos (D+ y D−) y se transmite en semidúplex. USB 3.0 agrega un par para transmitir y otro para recibir (SuperSpeed): full-dúplex.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la tensión de alimentación (Vbus) de un puerto USB 2.0 y cuánta corriente entrega como máximo?",
+     "op": [
+      [
+       "5 V y 500 mA (2,5 W)",
+       true
+      ],
+      [
+       "20 V y 5 A",
+       false
+      ],
+      [
+       "3,3 V y 100 mA",
+       false
+      ],
+      [
+       "12 V y 1 A",
+       false
+      ]
+     ],
+     "ex": "USB 2.0 da 5 V y 0,5 A; USB 3.0, 5 V y 0,9 A. Con USB Power Delivery se puede llegar a 20 V y 5 A (100 W).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "USB es plug and play y además hot plug (se puede conectar y desconectar con la PC encendida).",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Al conectarse, el host detecta el dispositivo, le asigna una dirección y carga el controlador, sin reiniciar. Igual hay que «expulsar» los discos antes de sacarlos para no dañar los datos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En USB, ¿qué tipo de transferencia se usa para audio y video en tiempo real, con un ancho de banda garantizado y sin reintentos?",
+     "op": [
+      [
+       "Isocrónica",
+       true
+      ],
+      [
+       "Bulk (masiva)",
+       false
+      ],
+      [
+       "Control",
+       false
+      ],
+      [
+       "Interrupción",
+       false
+      ]
+     ],
+     "ex": "La isocrónica garantiza ancho de banda y periodicidad (voz, video); si un paquete llega mal no se retransmite. Bulk es para grandes volúmenes sin apuro (impresoras, discos), interrupción para dispositivos lentos (teclado, mouse) y control para configurar.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué mecanismo usa USB para detectar errores en los paquetes?",
+     "op": [
+      [
+       "Suma de verificación de 8 bits",
+       false
+      ],
+      [
+       "Paridad simple",
+       false
+      ],
+      [
+       "No detecta errores",
+       false
+      ],
+      [
+       "CRC (código de redundancia cíclica)",
+       true
+      ]
+     ],
+     "ex": "Cada paquete USB lleva un CRC: el receptor lo recalcula y si no coincide, el paquete se descarta (y salvo en isocrónica, se reintenta).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "El uso del conector tipo C es obligatorio a partir de USB 3.2 (20 Gbps).",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Los 20 Gbps de USB 3.2 usan dos carriles a la vez, y eso solo es posible con el conector tipo C. USB 4 también usa exclusivamente el tipo C.",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "una",
+     "en": "El conector USB tipo C es reversible y puede llevar señalización USB 3.x y USB 4, datos de hasta 40 Gbps y potencia de hasta 100 W.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "El tipo C tiene 24 contactos, simétrico (se enchufa de cualquier lado). Con Power Delivery entrega hasta 100 W (20 V · 5 A).",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Fibra óptica",
+   "descripcion": "Reflexión total, monomodo y multimodo, ventanas, dispersión, atenuación, emisores y detectores",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "En las comunicaciones ópticas, la información se transmite por medio de:",
+     "op": [
+      [
+       "Pulsos luminosos",
+       true
+      ],
+      [
+       "Pulsos eléctricos",
+       false
+      ],
+      [
+       "Pulsos electrostáticos",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "El emisor (LED o láser) convierte los pulsos eléctricos en pulsos de luz que viajan por el núcleo de la fibra; el fotodetector los vuelve a convertir en eléctricos.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Un sistema de transmisión óptico tiene:",
+     "op": [
+      [
+       "La fuente de luz y el detector",
+       false
+      ],
+      [
+       "El medio de transmisión, la fuente de luz y el detector",
+       true
+      ],
+      [
+       "El medio de transmisión y la fuente de luz",
+       false
+      ]
+     ],
+     "ex": "Los tres bloques: emisor (convierte electricidad en luz), la fibra y el fotodetector (convierte luz en electricidad).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La fibra óptica tiene:",
+     "op": [
+      [
+       "5 capas",
+       false
+      ],
+      [
+       "4 capas",
+       false
+      ],
+      [
+       "3 capas (núcleo, revestimiento y recubrimiento)",
+       true
+      ],
+      [
+       "2 capas",
+       false
+      ]
+     ],
+     "ex": "Núcleo (por donde viaja la luz, índice n₁), revestimiento (índice n₂ menor, que produce la reflexión total) y recubrimiento (protección plástica).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El tamaño de una fibra óptica se especifica con el formato:",
+     "op": [
+      [
+       "Núcleo / revestimiento (en µm)",
+       true
+      ],
+      [
+       "Revestimiento / núcleo",
+       false
+      ],
+      [
+       "Núcleo / recubrimiento",
+       false
+      ],
+      [
+       "Recubrimiento / núcleo",
+       false
+      ]
+     ],
+     "ex": "Por ejemplo 62,5/125 o 50/125 (multimodo) y 9/125 u 8/125 (monomodo): diámetro del núcleo / diámetro del revestimiento.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes medidas corresponde a una fibra monomodo?",
+     "op": [
+      [
+       "85/125",
+       false
+      ],
+      [
+       "62,5/125",
+       false
+      ],
+      [
+       "50/125",
+       false
+      ],
+      [
+       "8/125",
+       true
+      ]
+     ],
+     "ex": "La monomodo tiene un núcleo muy fino (8 a 10 µm), del orden de la longitud de onda, por eso solo pasa un modo. 50/125 y 62,5/125 son multimodo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué se denomina «modo» en una fibra óptica?",
+     "op": [
+      [
+       "Al perfil de la fibra",
+       false
+      ],
+      [
+       "A los rayos que se reflejan en el recubrimiento",
+       false
+      ],
+      [
+       "Al seno del ángulo del rayo luminoso",
+       false
+      ],
+      [
+       "A cada una de las ondas luminosas que pueden propagarse por el núcleo",
+       true
+      ]
+     ],
+     "ex": "Un modo es una de las configuraciones posibles en que la luz puede viajar por la fibra (se ve como un camino distinto del rayo).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se llama la fibra óptica en la que solo se propaga el modo fundamental?",
+     "op": [
+      [
+       "Fibra incremental",
+       false
+      ],
+      [
+       "Fibra fundamental",
+       false
+      ],
+      [
+       "Fibra monomodo",
+       true
+      ],
+      [
+       "Fibra multimodo",
+       false
+      ]
+     ],
+     "ex": "Si el diámetro del núcleo es del orden de la longitud de onda, la luz viaja prácticamente en línea recta, sin rebotar: un solo modo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Si el diámetro del núcleo se reduce al orden de la longitud de onda de la luz:",
+     "op": [
+      [
+       "La luz se propaga rebotando y se obtiene una fibra monomodo",
+       false
+      ],
+      [
+       "La luz se propaga en línea recta, sin rebotar, y se obtiene una fibra monomodo",
+       true
+      ],
+      [
+       "La luz no se propaga en línea recta y se obtiene una fibra multimodo",
+       false
+      ]
+     ],
+     "ex": "Con el núcleo tan chico no hay lugar para varios caminos: queda un solo modo, sin dispersión modal.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El número de modos de una fibra depende de:",
+     "op": [
+      [
+       "Solo la longitud de onda",
+       false
+      ],
+      [
+       "El radio del núcleo, la longitud de onda y la diferencia entre los índices de refracción del núcleo y del revestimiento",
+       true
+      ],
+      [
+       "Solo la diferencia de índices de refracción",
+       false
+      ],
+      [
+       "Solo el radio del núcleo",
+       false
+      ]
+     ],
+     "ex": "Todo eso se junta en el parámetro estructural V = (2π·a/λ)·AN: con V < 2,405 la fibra es monomodo; cuanto más grande V, más modos.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué variables definen el número de modos en una fibra óptica?",
+     "op": [
+      [
+       "La cantidad de núcleos",
+       false
+      ],
+      [
+       "La absorción y la dispersión",
+       false
+      ],
+      [
+       "El ancho de banda",
+       false
+      ],
+      [
+       "El perfil de la fibra y el parámetro estructural V",
+       true
+      ]
+     ],
+     "ex": "El número de modos aproximado es V²/2 en índice escalonado y V²/4 en índice gradual: depende de V y del perfil.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué representa el perfil de una fibra óptica?",
+     "op": [
+      [
+       "La variación de la longitud de onda en función del radio",
+       false
+      ],
+      [
+       "El corte transversal de la fibra",
+       false
+      ],
+      [
+       "La variación del índice de refracción del núcleo en función del radio",
+       true
+      ],
+      [
+       "La variación del índice de reflexión del recubrimiento en función del radio",
+       false
+      ]
+     ],
+     "ex": "El perfil puede ser escalonado (índice constante en todo el núcleo y salto en el revestimiento) o gradual (el índice baja de a poco desde el centro).",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "una",
+     "en": "Los perfiles de índice de una fibra óptica se obtienen por:",
+     "op": [
+      [
+       "La longitud de onda de la luz transmitida",
+       false
+      ],
+      [
+       "El número de modos",
+       false
+      ],
+      [
+       "El dopado de la fibra",
+       true
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "Agregando impurezas controladas (germanio, fósforo, boro) al vidrio se sube o se baja el índice de refracción en cada zona.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Los tipos de fibra que presentan dispersión modal son:",
+     "op": [
+      [
+       "La multimodo de índice escalonado y la monomodo",
+       false
+      ],
+      [
+       "La multimodo de índice gradual y la monomodo",
+       false
+      ],
+      [
+       "La multimodo de índice escalonado y la multimodo de índice gradual",
+       true
+      ],
+      [
+       "Solo la monomodo",
+       false
+      ]
+     ],
+     "ex": "La dispersión modal aparece cuando hay varios modos que recorren caminos distintos. El índice gradual la reduce mucho (los rayos largos viajan más rápido), pero no la elimina. La monomodo no la tiene.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se llama la distorsión producida por las diferencias de tiempo en los recorridos de los distintos modos?",
+     "op": [
+      [
+       "Dispersión escalonada",
+       false
+      ],
+      [
+       "Dispersión cromática",
+       false
+      ],
+      [
+       "Dispersión modal",
+       true
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Cada modo recorre un camino de distinta longitud y llega en otro momento: el pulso se ensancha y limita la velocidad y la distancia.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Los efectos de la dispersión modal se pueden eliminar:",
+     "op": [
+      [
+       "Aumentando la potencia del emisor",
+       false
+      ],
+      [
+       "Acortando el enlace",
+       false
+      ],
+      [
+       "Usando fibra monomodo",
+       true
+      ]
+     ],
+     "ex": "Si solo hay un modo, no hay diferencias de recorrido. Acortar el enlace la reduce, pero no la elimina.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En una fibra monomodo, donde solo viaja el modo fundamental, el ensanchamiento del pulso se debe a la:",
+     "op": [
+      [
+       "Dispersión cromática",
+       true
+      ],
+      [
+       "Dispersión modal",
+       false
+      ],
+      [
+       "Dispersión escalonada",
+       false
+      ],
+      [
+       "Absorción",
+       false
+      ]
+     ],
+     "ex": "Ningún emisor es de una sola longitud de onda y cada λ viaja a distinta velocidad por el vidrio: aunque haya un solo modo, el pulso se ensancha. Por eso se prefiere el láser (espectro angosto).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el principal motivo por el que se ensancha el pulso que viaja por una fibra óptica?",
+     "op": [
+      [
+       "El dopado de la fibra",
+       false
+      ],
+      [
+       "El ancho del núcleo",
+       false
+      ],
+      [
+       "El tipo de revestimiento",
+       false
+      ],
+      [
+       "La dispersión (modal y cromática)",
+       true
+      ],
+      [
+       "La atenuación",
+       false
+      ]
+     ],
+     "ex": "La dispersión ensancha los pulsos hasta que se superponen; eso fija el ancho de banda de la fibra. La atenuación solo los achica.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "El ancho de banda de una fibra óptica:",
+     "op": [
+      [
+       "Describe el carácter dispersivo de la fibra",
+       true
+      ],
+      [
+       "Describe la pérdida de luz a lo largo del núcleo",
+       false
+      ],
+      [
+       "Define el diámetro del núcleo",
+       false
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "Cuanto más dispersa la fibra los pulsos, menos pulsos por segundo admite: el ancho de banda (en MHz·km) mide eso. La pérdida de luz es la atenuación.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "La dispersión cromática de una fibra depende de:",
+     "op": [
+      [
+       "La regularidad de las distancias interatómicas en el núcleo",
+       true
+      ],
+      [
+       "Las características isotrópicas (homogeneidad) del núcleo",
+       true
+      ],
+      [
+       "La longitud de la fibra",
+       false
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "Para la cátedra, la dispersión cromática se debe al material (cada λ viaja a distinta velocidad) y a la falta de homogeneidad del vidrio en la fabricación: si el núcleo no es isótropo, el índice varía y la ley de Snell no se cumple igual en todos lados.",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "una",
+     "en": "La atenuación en la fibra óptica se debe a:",
+     "op": [
+      [
+       "El ruido digital",
+       false
+      ],
+      [
+       "La absorción y la dispersión",
+       true
+      ],
+      [
+       "La falta de transparencia",
+       false
+      ],
+      [
+       "El ruido blanco",
+       false
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "Los factores intrínsecos son las bandas de absorción y la dispersión; los extrínsecos, la radiación nuclear y las macro y microdeformaciones.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Los factores intrínsecos que determinan la atenuación en la fibra óptica generan la presencia de:",
+     "op": [
+      [
+       "Bandas de absorción",
+       true
+      ],
+      [
+       "Dispersión cromática",
+       true
+      ],
+      [
+       "Bandas de absorción cromática",
+       false
+      ],
+      [
+       "Bandas de dispersión cromática",
+       false
+      ],
+      [
+       "Variación de la atenuación en función de la frecuencia",
+       false
+      ]
+     ],
+     "ex": "Intrínsecos (del propio vidrio): bandas de absorción (como la del ion OH⁻) y dispersión cromática. Extrínsecos (de afuera): radiación nuclear y macro y microdeformaciones.",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de los siguientes son factores que aumentan la atenuación en una fibra óptica?",
+     "op": [
+      [
+       "Bandas de absorción",
+       true
+      ],
+      [
+       "Dispersión cromática",
+       true
+      ],
+      [
+       "Radiación nuclear",
+       true
+      ],
+      [
+       "Radios de curvatura demasiado pequeños",
+       true
+      ],
+      [
+       "Interferencias electromagnéticas externas",
+       false
+      ],
+      [
+       "Fibras próximas que conducen otras señales",
+       false
+      ],
+      [
+       "Excesiva cantidad de canales multiplexados en WDM",
+       false
+      ],
+      [
+       "Humedad ambiente",
+       false
+      ]
+     ],
+     "ex": "Además de los intrínsecos, la radiación nuclear oscurece el vidrio y las curvas muy cerradas dejan escapar luz. La fibra es inmune a la EMI y a la diafonía.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de las siguientes son causas de atenuación de una señal en una fibra óptica?",
+     "op": [
+      [
+       "Absorción intrínseca",
+       true
+      ],
+      [
+       "Dispersión Rayleigh",
+       true
+      ],
+      [
+       "Microcurvaturas en la instalación",
+       true
+      ],
+      [
+       "Humedad",
+       false
+      ],
+      [
+       "Cantidad de longitudes de onda multiplexadas",
+       false
+      ],
+      [
+       "Tipo de terreno donde se instala",
+       false
+      ],
+      [
+       "Profundidad de enterramiento",
+       false
+      ],
+      [
+       "Material del recubrimiento del cable",
+       false
+      ]
+     ],
+     "ex": "Se pierde luz porque el vidrio la absorbe, porque las irregularidades microscópicas la desvían (Rayleigh) y porque las microcurvas la sacan del núcleo.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Según la ley de Rayleigh, la dispersión (esparcimiento) de la luz en la fibra disminuye cuando:",
+     "op": [
+      [
+       "Aumenta la longitud de onda",
+       true
+      ],
+      [
+       "La longitud de onda se mantiene constante",
+       false
+      ],
+      [
+       "Disminuye la longitud de onda",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "La pérdida por Rayleigh es proporcional a 1/λ⁴: a mayor longitud de onda, mucha menos dispersión. Por eso conviene trabajar en 1310 y 1550 nm.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Las bandas de absorción de la fibra óptica se presentan:",
+     "op": [
+      [
+       "A determinadas longitudes de onda",
+       true
+      ],
+      [
+       "En todas las longitudes de onda",
+       false
+      ],
+      [
+       "Solo en ciertas fibras",
+       false
+      ]
+     ],
+     "ex": "Las impurezas absorben luz en longitudes de onda puntuales; entre esos picos quedan las ventanas de transmisión.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Aproximadamente en qué longitud de onda se produce la atenuación por absorción del ion OH⁻ (oxhidrilo)?",
+     "op": [
+      [
+       "2500 nm",
+       false
+      ],
+      [
+       "150 nm",
+       false
+      ],
+      [
+       "15 000 nm",
+       false
+      ],
+      [
+       "1390 nm",
+       true
+      ]
+     ],
+     "ex": "El agua que queda en el vidrio produce un pico de absorción alrededor de 1390 nm (con picos menores en 950 y 1240 nm). Las fibras modernas «sin pico de agua» lo reducen.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuáles son las longitudes de onda (ventanas) preferidas para transmitir por fibra óptica, donde la atenuación es mínima?",
+     "op": [
+      [
+       "85, 130 y 155 nm",
+       false
+      ],
+      [
+       "850, 1310 y 1550 nm",
+       true
+      ],
+      [
+       "No existen valores preferidos",
+       false
+      ],
+      [
+       "1850, 10 300 y 11 550 nm",
+       false
+      ]
+     ],
+     "ex": "Primera ventana 850 nm (multimodo, LED), segunda 1310 nm y tercera 1550 nm (la de menor atenuación, unos 0,2 dB/km).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué zona del espectro trabajan las fibras ópticas?",
+     "op": [
+      [
+       "Entre 850 µm y 1600 µm",
+       false
+      ],
+      [
+       "Entre 1600 µm y 1850 nm",
+       false
+      ],
+      [
+       "Entre 850 nm y 1600 nm (infrarrojo cercano)",
+       true
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "Las ventanas están en el infrarrojo cercano, justo por encima de la luz visible (que llega a unos 750 nm).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La fibra óptica presenta menor atenuación:",
+     "op": [
+      [
+       "Solo en algunas porciones del espectro (las ventanas)",
+       true
+      ],
+      [
+       "En todo el espectro de luz",
+       false
+      ],
+      [
+       "Ninguna de las anteriores",
+       false
+      ]
+     ],
+     "ex": "La atenuación cae con λ por Rayleigh, pero tiene picos de absorción; los mínimos quedan en 850, 1310 y 1550 nm.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Una fibra óptica multimodo:",
+     "op": [
+      [
+       "Tiene mayor ancho de banda que una monomodo",
+       false
+      ],
+      [
+       "Tiene el mismo índice de refracción en el núcleo y en el revestimiento",
+       false
+      ],
+      [
+       "Tiene mayor atenuación por km que una monomodo",
+       true
+      ],
+      [
+       "Puede conducir un solo modo",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "La multimodo trabaja en 850 nm, donde la atenuación es más alta (unos 3 dB/km contra 0,2 a 0,4 de la monomodo), y tiene dispersión modal.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Las fibras multimodo alcanzan mayores distancias que las monomodo.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Al revés: la monomodo no tiene dispersión modal y atenúa menos; llega a decenas de kilómetros. La multimodo se usa para unos cientos de metros.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué tipo de fibra se usa más a menudo para enlaces a grandes distancias y entre edificios?",
+     "op": [
+      [
+       "Monomodo",
+       true
+      ],
+      [
+       "Intermodo",
+       false
+      ],
+      [
+       "Multimodo",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Menos atenuación y sin dispersión modal: la monomodo es la de los enlaces largos y los troncales.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué fuente de luz usa una fibra monomodo?",
+     "op": [
+      [
+       "Una lámpara halógena",
+       false
+      ],
+      [
+       "Puede ser un LED o un láser",
+       false
+      ],
+      [
+       "Un diodo láser",
+       true
+      ],
+      [
+       "Un LED",
+       false
+      ]
+     ],
+     "ex": "El núcleo de 9 µm necesita un haz muy angosto y de espectro estrecho (poca dispersión cromática): un láser. Las multimodo usan LED (o VCSEL).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué fuente de luz usa una fibra multimodo?",
+     "op": [
+      [
+       "Un LED",
+       true
+      ],
+      [
+       "Un transceptor",
+       false
+      ],
+      [
+       "Un láser exclusivamente",
+       false
+      ],
+      [
+       "Ninguna de las anteriores",
+       false
+      ]
+     ],
+     "ex": "El núcleo ancho (50 o 62,5 µm) acepta la luz más dispersa y barata de un LED.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué se denomina «ondas coherentes»?",
+     "op": [
+      [
+       "A ondas que tienen la misma longitud de onda y una diferencia de fase constante en el tiempo",
+       true
+      ],
+      [
+       "A ondas con la misma longitud de onda y fase variable",
+       false
+      ],
+      [
+       "A ondas de distinta longitud de onda y diferencia de fase constante",
+       false
+      ],
+      [
+       "A ondas con una diferencia de fase variable en el tiempo",
+       false
+      ]
+     ],
+     "ex": "La luz del láser es coherente (una λ y fase ordenada); la del LED no.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Los ángulos de incidencia y de reflexión de un rayo reflejado son:",
+     "op": [
+      [
+       "Distintos",
+       false
+      ],
+      [
+       "Iguales",
+       true
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Ley de la reflexión: el rayo sale con el mismo ángulo con que llegó, medido desde la normal.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La ley de Snell dice que n₁·sen θ₁ = n₂·sen θ₂. Por lo tanto, la relación entre el seno del ángulo de incidencia y el seno del ángulo refractado es:",
+     "op": [
+      [
+       "Directamente proporcional a la relación de índices (n₁ / n₂)",
+       false
+      ],
+      [
+       "Variable con el ángulo",
+       false
+      ],
+      [
+       "Constante, e inversamente proporcional a la relación de índices de refracción (sen θ₁ / sen θ₂ = n₂ / n₁)",
+       true
+      ],
+      [
+       "Igual a 1",
+       false
+      ]
+     ],
+     "ex": "De n₁·sen θ₁ = n₂·sen θ₂ sale sen θ₁ / sen θ₂ = n₂ / n₁: es una constante que depende de los dos medios.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En una fibra óptica, la ley de Snell permite:",
+     "op": [
+      [
+       "Encontrar el número de modos de propagación",
+       false
+      ],
+      [
+       "Definir las ventanas de transmisión",
+       false
+      ],
+      [
+       "Encontrar las razones por las que la luz es absorbida por el núcleo",
+       false
+      ],
+      [
+       "Calcular las condiciones de trabajo para no perder luz por el revestimiento",
+       true
+      ]
+     ],
+     "ex": "Con Snell se obtiene el ángulo crítico (sen θc = n₂/n₁): todo rayo que llegue al revestimiento con un ángulo mayor se refleja totalmente y queda en el núcleo.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se calcula el ángulo crítico (a partir del cual hay reflexión total interna) en la interfaz núcleo-revestimiento?",
+     "op": [
+      [
+       "θc = sen⁻¹(n₂ / n₁)",
+       true
+      ],
+      [
+       "θc = cos⁻¹(n₁ / n₂)",
+       false
+      ],
+      [
+       "θc = sen⁻¹(n₁ / n₂)",
+       false
+      ],
+      [
+       "θc = cos⁻¹(n₂ / n₁)",
+       false
+      ]
+     ],
+     "ex": "Con θ₂ = 90° en la ley de Snell queda sen θc = n₂/n₁ (n₂, el revestimiento, es menor que n₁, el núcleo).",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "una",
+     "en": "Para que la luz se propague por una fibra óptica, se deben cumplir condiciones:",
+     "op": [
+      [
+       "De continuidad",
+       false
+      ],
+      [
+       "Solo ondulatorias",
+       false
+      ],
+      [
+       "Ópticas y ondulatorias",
+       true
+      ],
+      [
+       "Solo ópticas",
+       false
+      ]
+     ],
+     "ex": "Ópticas: el rayo tiene que entrar dentro del cono de aceptación y reflejarse totalmente. Ondulatorias: solo se propagan los modos permitidos por la estructura (parámetro V).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué se llama ángulo de aceptación de una fibra óptica?",
+     "op": [
+      [
+       "Al ángulo de acoplamiento medio",
+       false
+      ],
+      [
+       "Al máximo ángulo con que puede entrar un rayo y seguir propagándose por el núcleo",
+       true
+      ],
+      [
+       "Al mínimo ángulo de acoplamiento del rayo",
+       false
+      ],
+      [
+       "Al ángulo total del rayo",
+       false
+      ]
+     ],
+     "ex": "Los rayos que entran con un ángulo menor que el de aceptación llegan al revestimiento con un ángulo mayor que el crítico y quedan atrapados en el núcleo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué implica no cumplir con el ángulo de aceptación de la fibra óptica?",
+     "op": [
+      [
+       "Posibilitar el acoplamiento con fibras multimodo",
+       false
+      ],
+      [
+       "Aumentar la absorción de luz en el núcleo",
+       false
+      ],
+      [
+       "Ganar luz por el revestimiento",
+       false
+      ],
+      [
+       "Perder luz por el revestimiento",
+       true
+      ]
+     ],
+     "ex": "Si el rayo entra con un ángulo mayor que el de aceptación, no se produce la reflexión total: se refracta hacia el revestimiento y se pierde.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "La apertura numérica (AN) de una fibra óptica es:",
+     "op": [
+      [
+       "El ángulo máximo con que el haz entra y se produce refracción",
+       false
+      ],
+      [
+       "El seno del ángulo de aceptación, que indica el ángulo máximo con que el haz puede entrar y producirse reflexión total interna",
+       true
+      ],
+      [
+       "El seno del ángulo mínimo con que el haz puede entrar a la fibra",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "AN = sen θa = √(n₁² − n₂²). Cuanto mayor es la AN, más luz junta la fibra (las multimodo tienen AN mayor que las monomodo).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Una fibra tiene un núcleo con n₁ = 1,48 y un revestimiento con n₂ = 1,46. ¿Cuál es su apertura numérica? (coma decimal, dos decimales)",
+     "resp": [
+      "0,24",
+      "0,242"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "AN = √(1,48² − 1,46²) = √(2,1904 − 2,1316) = √0,0588 = 0,24. El ángulo de aceptación es sen⁻¹ 0,24 ≈ 14°.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es una de las ventajas de usar fibra óptica en las redes?",
+     "op": [
+      [
+       "Es muy barata",
+       false
+      ],
+      [
+       "Es fácil de instalar",
+       false
+      ],
+      [
+       "Se consigue con o sin blindaje externo",
+       false
+      ],
+      [
+       "No es susceptible a la interferencia electromagnética",
+       true
+      ]
+     ],
+     "ex": "La fibra lleva luz por un vidrio dieléctrico: no le afectan los campos eléctricos ni magnéticos, no irradia y no tiene problemas de tierra.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes es una característica del cable de fibra óptica?",
+     "op": [
+      [
+       "Se basa en la cancelación total interna para guiar la luz",
+       false
+      ],
+      [
+       "Su núcleo está fabricado con Kevlar reflectante",
+       false
+      ],
+      [
+       "Permite velocidades de transmisión mayores que los otros medios",
+       true
+      ],
+      [
+       "Tiene cientos de fibras en revestimientos separados, siempre",
+       false
+      ]
+     ],
+     "ex": "La fibra tiene un ancho de banda enorme (terahertz) y poca atenuación. Guía la luz por reflexión total interna, no por cancelación; el Kevlar es el refuerzo del cable.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Las fibras ópticas son inmunes a la diafonía.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "La luz de una fibra no se acopla a la fibra de al lado: no hay diafonía entre fibras de un mismo cable.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Indique cuáles de los siguientes conectores se usan con fibra óptica:",
+     "op": [
+      [
+       "SC",
+       true
+      ],
+      [
+       "ST",
+       true
+      ],
+      [
+       "LC",
+       true
+      ],
+      [
+       "FC",
+       true
+      ],
+      [
+       "BNC",
+       false
+      ],
+      [
+       "RJ45",
+       false
+      ],
+      [
+       "RJ11",
+       false
+      ]
+     ],
+     "ex": "SC (cuadrado, a presión), ST (bayoneta), LC (chico, el más usado en equipos) y FC (a rosca). BNC es para coaxil y RJ45 para UTP.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si necesito empalmar dos fibras monomodo, deberé usar como herramienta:",
+     "op": [
+      [
+       "Una pinza crimpeadora",
+       false
+      ],
+      [
+       "Un OTDR",
+       false
+      ],
+      [
+       "Una fusionadora (empalmadora por fusión)",
+       true
+      ],
+      [
+       "Un certificador de cableado",
+       false
+      ],
+      [
+       "Una herramienta de impacto",
+       false
+      ]
+     ],
+     "ex": "La fusionadora alinea los núcleos de 9 µm y los suelda con un arco eléctrico (pérdida de unos 0,05 dB). El OTDR se usa para medir el enlace, no para empalmar.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué instrumento se usa para medir un enlace de fibra óptica y ubicar empalmes, conectores y cortes a lo largo del cable?",
+     "op": [
+      [
+       "Pinza crimpeadora",
+       false
+      ],
+      [
+       "Analizador de espectro",
+       false
+      ],
+      [
+       "Multímetro digital",
+       false
+      ],
+      [
+       "OTDR (reflectómetro óptico en el dominio del tiempo)",
+       true
+      ]
+     ],
+     "ex": "El OTDR manda pulsos de luz y mide la retrodispersión que vuelve: según el tiempo de llegada calcula la distancia de cada evento (empalme, conector, rotura) y su pérdida.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Cables y cableado estructurado",
+   "descripcion": "Par trenzado, coaxial, categorías, subsistemas del cableado y armado de cables",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Si necesito implementar un sistema de comunicaciones de gran ancho de banda y con estabilidad en la tasa de bits, preferiré instalar una red con cableado estructurado en lugar de una red inalámbrica.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "El cable da un ancho de banda dedicado y estable; en Wi-Fi el medio se comparte y la velocidad cambia con la distancia, las paredes y las interferencias.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si necesito implementar un sistema de comunicaciones de gran ancho de banda y estabilidad de funcionamiento, preferiré instalar una red Wi-Fi.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Para ancho de banda alto y estable conviene el cableado estructurado (o fibra). Wi-Fi gana en movilidad y rapidez de instalación.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si necesito implementar un sistema de comunicaciones en el menor tiempo posible, preferiré usar como medio:",
+     "op": [
+      [
+       "Fibra óptica",
+       false
+      ],
+      [
+       "Cable coaxil",
+       false
+      ],
+      [
+       "Radiocomunicaciones (inalámbrico)",
+       true
+      ],
+      [
+       "Cable UTP",
+       false
+      ]
+     ],
+     "ex": "Un enlace de radio no necesita tender cables ni hacer obra: se instalan las antenas y funciona.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si tuviera que enviar una señal eléctrica de mucha potencia por un conductor (por ejemplo, para alimentar la antena de un transmisor de radio), elegiría un conductor:",
+     "op": [
+      [
+       "Coaxil",
+       true
+      ],
+      [
+       "Inalámbrico",
+       false
+      ],
+      [
+       "Par telefónico",
+       false
+      ],
+      [
+       "Fibra óptica monomodo",
+       false
+      ],
+      [
+       "UTP",
+       false
+      ]
+     ],
+     "ex": "El coaxil tiene un conductor central grueso, buen aislante y malla: soporta potencias altas con pocas pérdidas y sin irradiar. La fibra no lleva energía eléctrica.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿En qué aplicaciones se prefiere usar cables coaxiles?",
+     "op": [
+      [
+       "Redes de CATV (televisión por cable)",
+       true
+      ],
+      [
+       "Conexión del transmisor a la antena en un sistema inalámbrico",
+       true
+      ],
+      [
+       "Conexión entre servidores en un data center",
+       false
+      ],
+      [
+       "Red telefónica",
+       false
+      ],
+      [
+       "Redes de computadoras (LAN)",
+       false
+      ]
+     ],
+     "ex": "Hoy el coaxil se usa en CATV y cable módem (75 Ω) y para llevar la señal de RF entre el equipo y la antena. En las LAN fue reemplazado por UTP y fibra.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes conductores es el más delgado, tiene mayor atenuación y menor ancho de banda?",
+     "op": [
+      [
+       "Cable coaxil",
+       false
+      ],
+      [
+       "Par telefónico",
+       true
+      ],
+      [
+       "UTP",
+       false
+      ],
+      [
+       "STP",
+       false
+      ],
+      [
+       "FTP",
+       false
+      ]
+     ],
+     "ex": "El par telefónico es de cobre fino, con un trenzado muy largo o nulo: está pensado para voz (3,1 kHz).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes medios es el de mayor atenuación por kilómetro?",
+     "op": [
+      [
+       "Cable coaxil de banda ancha",
+       false
+      ],
+      [
+       "UTP",
+       false
+      ],
+      [
+       "Fibra óptica",
+       false
+      ],
+      [
+       "Par telefónico",
+       true
+      ],
+      [
+       "Cable coaxil de banda angosta",
+       false
+      ]
+     ],
+     "ex": "De mayor a menor atenuación: par telefónico, UTP, coaxil, fibra.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes medios es el de menor atenuación por kilómetro?",
+     "op": [
+      [
+       "Cable coaxil de banda ancha",
+       false
+      ],
+      [
+       "UTP",
+       false
+      ],
+      [
+       "Par telefónico",
+       false
+      ],
+      [
+       "Cable coaxil de banda angosta",
+       false
+      ],
+      [
+       "Fibra óptica",
+       true
+      ]
+     ],
+     "ex": "La fibra monomodo atenúa unos 0,2 dB/km en 1550 nm; un UTP atenúa unos 20 dB cada 100 m a 100 MHz.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "A través del par telefónico se transmiten señales de voz de entre 300 Hz y 3400 Hz. Esta limitación se debe a:",
+     "op": [
+      [
+       "La restricción que imponen los filtros de las centrales telefónicas",
+       true
+      ],
+      [
+       "La mala calidad del par",
+       false
+      ],
+      [
+       "Que el par trenzado no soporta mayor ancho de banda",
+       false
+      ],
+      [
+       "Que esos son los límites de la voz humana",
+       false
+      ]
+     ],
+     "ex": "El par de cobre deja pasar mucho más (ADSL lo usa hasta 1,1 MHz); son los filtros de la central los que recortan el canal de voz a 3,1 kHz.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El ancho de banda de un par trenzado depende de:",
+     "op": [
+      [
+       "Solo el calibre del alambre",
+       false
+      ],
+      [
+       "Solo la distancia recorrida",
+       false
+      ],
+      [
+       "El calibre del alambre y la distancia recorrida",
+       true
+      ]
+     ],
+     "ex": "La atenuación crece con la frecuencia y con la longitud, y baja con un cable más grueso: cuanto más largo y fino, menos ancho de banda útil.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué se logra con el trenzado de los hilos en un cable UTP?",
+     "op": [
+      [
+       "Disminuir la atenuación",
+       false
+      ],
+      [
+       "Que entren más pares en el mismo espacio",
+       false
+      ],
+      [
+       "Disminuir la diafonía (paradiafonía) y el ruido, por cancelación",
+       true
+      ],
+      [
+       "Disminuir la interferencia entre símbolos",
+       false
+      ]
+     ],
+     "ex": "Los campos de los dos hilos de un par, que llevan corrientes opuestas, se cancelan; además, el ruido externo induce lo mismo en los dos hilos y se anula en la resta.",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "una",
+     "en": "Si varios pares trenzados están en el mismo cable, el trenzado de cada par aumentará la diafonía.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Al revés: el trenzado la reduce. Por eso cada par tiene un paso de trenzado distinto, para que no se acoplen entre sí.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué describe la «cancelación» en el cableado de par trenzado?",
+     "op": [
+      [
+       "Los cables del mismo circuito cancelan la corriente de los demás",
+       false
+      ],
+      [
+       "El trenzado de los pares produce un autoblindaje dentro del cable",
+       true
+      ],
+      [
+       "Los campos magnéticos externos cancelan los del cable",
+       false
+      ]
+     ],
+     "ex": "En cada par las corrientes son iguales y opuestas: sus campos magnéticos se cancelan y el par ni irradia ni capta tanto ruido.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la finalidad del blindaje en un cable STP?",
+     "op": [
+      [
+       "Reducir la captación de interferencia electromagnética externa",
+       true
+      ],
+      [
+       "Reducir la atenuación del cable",
+       false
+      ],
+      [
+       "Evitar que un intruso capte la señal",
+       false
+      ],
+      [
+       "Proteger a los cables de cortocircuitos",
+       false
+      ],
+      [
+       "Proteger a los pares de la humedad",
+       false
+      ]
+     ],
+     "ex": "La pantalla (lámina o malla) conectada a tierra frena el ruido de afuera y la radiación del propio cable.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "La manera más económica de construir una LAN en un ambiente con un grado moderado de interferencia electromagnética es:",
+     "op": [
+      [
+       "Usar filtros de ruido en cada placa de red",
+       false
+      ],
+      [
+       "Colocar los cables en zanjas profundas",
+       false
+      ],
+      [
+       "Usar cañería de acero para los cables",
+       false
+      ],
+      [
+       "Usar cable ScTP o STP",
+       true
+      ]
+     ],
+     "ex": "El par trenzado blindado alcanza para interferencias moderadas; la fibra sería la solución para ambientes muy ruidosos, pero es más cara.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El par trenzado blindado (STP):",
+     "op": [
+      [
+       "Debe estar correctamente conectado a tierra",
+       false
+      ],
+      [
+       "Tiene todas las ventajas del par trenzado no blindado",
+       false
+      ],
+      [
+       "Tiene una longitud máxima de 100 metros",
+       false
+      ],
+      [
+       "Todas las opciones son correctas",
+       true
+      ]
+     ],
+     "ex": "El STP es un UTP con pantalla: mismas reglas de longitud (100 m), más inmunidad al ruido, pero si la pantalla no va a tierra funciona como antena y empeora las cosas.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes es una fuente de interferencia para un cable UTP?",
+     "op": [
+      [
+       "El cableado de fibra óptica",
+       false
+      ],
+      [
+       "El cableado coaxial",
+       false
+      ],
+      [
+       "Los puentes",
+       false
+      ],
+      [
+       "Las luces fluorescentes",
+       true
+      ]
+     ],
+     "ex": "Los tubos fluorescentes, los motores y los cables de energía generan campos que se inducen en el cobre. Por eso no se ponen fluorescentes en los armarios ni se pasa UTP junto a cables de energía.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuándo no se debe pasar un cable de datos por una canaleta existente?",
+     "op": [
+      [
+       "Si contiene una línea telefónica",
+       false
+      ],
+      [
+       "Si la canaleta supera los 30 m",
+       false
+      ],
+      [
+       "Si ya contiene un cable de energía eléctrica",
+       true
+      ],
+      [
+       "Si la canaleta es parcialmente metálica",
+       false
+      ]
+     ],
+     "ex": "El cable de energía induce ruido en el UTP; las normas piden canalizaciones separadas (o una distancia mínima).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿De qué manera un cable UTP usado como backbone entre edificios puede facilitar la entrada de un rayo?",
+     "op": [
+      [
+       "El cobre del cable actúa como pararrayos y conduce la descarga al edificio",
+       true
+      ],
+      [
+       "No la facilita si el cable está enterrado a 91 cm",
+       false
+      ],
+      [
+       "No la facilita salvo que el aislante esté dañado",
+       false
+      ]
+     ],
+     "ex": "Por eso entre edificios se usa fibra óptica: es dieléctrica y además evita las diferencias de potencial de tierra entre edificios.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el conductor preferido para implementar el backbone de campus (entre edificios)?",
+     "op": [
+      [
+       "Par telefónico",
+       false
+      ],
+      [
+       "Cable coaxil",
+       false
+      ],
+      [
+       "UTP categoría 6",
+       false
+      ],
+      [
+       "Fibra óptica",
+       true
+      ]
+     ],
+     "ex": "La fibra cubre las distancias largas, tiene gran ancho de banda y aísla eléctricamente los edificios.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "El cable UTP categoría 5 está conformado por:",
+     "op": [
+      [
+       "Cuatro pares de cobre trenzados, cubiertos por un material aislante de PVC",
+       true
+      ],
+      [
+       "Dos pares trenzados",
+       false
+      ],
+      [
+       "Tres pares trenzados",
+       false
+      ],
+      [
+       "Un par trenzado",
+       false
+      ]
+     ],
+     "ex": "El UTP de cableado estructurado tiene 4 pares, cada uno con su color: naranja, verde, azul y marrón.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿El cable UTP categoría 5 lleva malla de protección?",
+     "op": [
+      [
+       "Sí, entre los conductores y la cubierta",
+       false
+      ],
+      [
+       "Sí, entre los pares",
+       false
+      ],
+      [
+       "No lleva malla de protección",
+       true
+      ]
+     ],
+     "ex": "UTP significa Unshielded Twisted Pair: par trenzado sin blindaje. Los que llevan pantalla son FTP, ScTP y STP.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "La forma de indicar el grosor de un conductor es la nomenclatura AWG. ¿Con qué número se expresa el grosor de un cable UTP categoría 5? (solo el número)",
+     "resp": [
+      "24"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "El UTP cat. 5 y 5e es de 24 AWG (unos 0,51 mm de diámetro). En AWG, cuanto mayor el número, más fino el cable.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "escribir",
+     "en": "¿Con qué número AWG se expresa el grosor de un cable de categorías 6A, 7 y 8? (solo el número)",
+     "resp": [
+      "23"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "Las categorías altas usan 23 AWG (unos 0,57 mm): un conductor más grueso atenúa menos a frecuencias altas.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué impedancia característica tiene el cable UTP?",
+     "op": [
+      [
+       "75 Ω",
+       false
+      ],
+      [
+       "150 Ω",
+       false
+      ],
+      [
+       "100 Ω",
+       true
+      ],
+      [
+       "50 Ω",
+       false
+      ]
+     ],
+     "ex": "UTP 100 Ω; STP tipo IBM 150 Ω; coaxil de redes (10Base2) 50 Ω; coaxil de CATV 75 Ω.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La impedancia de un cable STP (de 150 Ω), con respecto a la de un UTP, es:",
+     "op": [
+      [
+       "Igual",
+       false
+      ],
+      [
+       "Menor",
+       false
+      ],
+      [
+       "Mayor",
+       true
+      ]
+     ],
+     "ex": "El STP clásico (IBM tipo 1, Token Ring) tiene 150 Ω y el UTP, 100 Ω.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué impedancia tiene el cable coaxil de CATV (televisión por cable)?",
+     "op": [
+      [
+       "75 Ω",
+       true
+      ],
+      [
+       "50 Ω",
+       false
+      ],
+      [
+       "100 Ω",
+       false
+      ],
+      [
+       "93 Ω",
+       false
+      ]
+     ],
+     "ex": "El coaxil de video y CATV (RG-6, RG-59) es de 75 Ω. El de 50 Ω es el de redes (RG-58) y RF.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué impedancia tiene el cable coaxil de las redes Ethernet 10Base2 (thinnet)?",
+     "op": [
+      [
+       "75 Ω",
+       false
+      ],
+      [
+       "150 Ω",
+       false
+      ],
+      [
+       "50 Ω",
+       true
+      ],
+      [
+       "100 Ω",
+       false
+      ]
+     ],
+     "ex": "10Base2 usa RG-58 de 50 Ω, con conectores BNC y terminadores de 50 Ω en los extremos.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Una red sobre cable coaxil grueso o fino debe terminarse en cada extremo con una resistencia de 50 Ω, para que:",
+     "op": [
+      [
+       "No se filtre ruido por los extremos",
+       false
+      ],
+      [
+       "No se produzcan reflexiones en los extremos de la línea",
+       true
+      ],
+      [
+       "No se dañen las placas de red",
+       false
+      ],
+      [
+       "Disminuya la atenuación del segmento",
+       false
+      ]
+     ],
+     "ex": "Un terminador igual a la impedancia característica absorbe la señal: así no rebota (eco) y no se mezcla con las nuevas.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué conector se usa para conectar un cable thin Ethernet (10Base2)?",
+     "op": [
+      [
+       "Vampiro",
+       false
+      ],
+      [
+       "RJ11",
+       false
+      ],
+      [
+       "BNC",
+       true
+      ],
+      [
+       "AUI",
+       false
+      ]
+     ],
+     "ex": "El thinnet usa conectores BNC con una T en cada equipo. El vampiro es del coaxil grueso (10Base5).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El cable coaxil de banda ancha de 75 Ω se emplea para la transmisión digital en banda base.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "El coaxil de banda ancha (75 Ω) lleva señales moduladas en FDM, como en CATV. El de banda base (50 Ω) es el que transmitía datos digitales directamente.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En los sistemas de coaxil de banda ancha se necesitan:",
+     "op": [
+      [
+       "Amplificadores que refuercen la señal en forma periódica",
+       true
+      ],
+      [
+       "Amplificadores que refuercen la señal en forma no periódica",
+       false
+      ],
+      [
+       "Ningún amplificador",
+       false
+      ]
+     ],
+     "ex": "En CATV la señal se atenúa a lo largo del cable y se colocan amplificadores cada cierta distancia.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es una ventaja del cable coaxil frente al par trenzado?",
+     "op": [
+      [
+       "No requiere conexiones a tierra",
+       false
+      ],
+      [
+       "Se instala más fácil",
+       false
+      ],
+      [
+       "Es más económico",
+       false
+      ],
+      [
+       "Puede funcionar sin repetidores a mayor distancia",
+       true
+      ]
+     ],
+     "ex": "El coaxil atenúa menos y está blindado por construcción: llega más lejos sin regenerar la señal.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El cable coaxil tiene un conductor central formado por ______ (que transporta la información), rodeado por ______. Sobre él hay una malla trenzada, que actúa como masa y pantalla, y todo queda cubierto por ______.",
+     "op": [
+      [
+       "un núcleo sólido de cobre … un aislante (dieléctrico) … una cubierta plástica",
+       true
+      ],
+      [
+       "un par trenzado … un aislante … una malla de aluminio",
+       false
+      ],
+      [
+       "una malla de hilo … un conductor de aluminio … un aislante",
+       false
+      ],
+      [
+       "un aislante … un núcleo de cobre … una malla",
+       false
+      ]
+     ],
+     "ex": "Las cuatro partes del coaxil: conductor central, dieléctrico, malla (pantalla y retorno) y cubierta exterior.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "El cable coaxil tiene:",
+     "op": [
+      [
+       "4 partes",
+       true
+      ],
+      [
+       "5 partes",
+       false
+      ],
+      [
+       "3 partes",
+       false
+      ],
+      [
+       "2 partes",
+       false
+      ]
+     ],
+     "ex": "Conductor central, aislante, malla y cubierta.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En la revisión de las normas EIA/TIA 568 se desaconsejó construir redes LAN usando como medio:",
+     "op": [
+      [
+       "STP",
+       false
+      ],
+      [
+       "ScTP",
+       false
+      ],
+      [
+       "Cable coaxil",
+       true
+      ],
+      [
+       "Fibra óptica",
+       false
+      ]
+     ],
+     "ex": "Desde la 568-B el coaxil ya no se reconoce para cableado horizontal: se usan UTP, ScTP/STP y fibra.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Indique cuáles son subsistemas del cableado estructurado según la norma ANSI/EIA/TIA 568:",
+     "op": [
+      [
+       "Área de trabajo",
+       true
+      ],
+      [
+       "Subsistema horizontal",
+       true
+      ],
+      [
+       "Armario de telecomunicaciones",
+       true
+      ],
+      [
+       "Subsistema troncal (backbone)",
+       true
+      ],
+      [
+       "Cuarto de equipos",
+       true
+      ],
+      [
+       "Toma de telecomunicaciones",
+       false
+      ],
+      [
+       "Switch",
+       false
+      ],
+      [
+       "Canaletas de guiado",
+       false
+      ],
+      [
+       "Equipo terminal de usuario",
+       false
+      ]
+     ],
+     "ex": "Los subsistemas son: facilidad de entrada, cuarto de equipos, backbone, armario de telecomunicaciones, cableado horizontal y área de trabajo (más la administración). La toma es parte del horizontal y los equipos activos no son parte del cableado.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se denomina el subsistema donde se conecta el acceso del proveedor de Internet (o de telefonía)?",
+     "op": [
+      [
+       "Subsistema troncal (backbone)",
+       false
+      ],
+      [
+       "Cruzada telefónica",
+       false
+      ],
+      [
+       "Armario de telecomunicaciones",
+       false
+      ],
+      [
+       "Área de acceso",
+       false
+      ],
+      [
+       "Facilidad de entrada",
+       true
+      ]
+     ],
+     "ex": "La facilidad de entrada es el lugar donde los cables del proveedor entran al edificio y se unen con el cableado interno (con las protecciones eléctricas).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se denomina el subsistema que interconecta los armarios de telecomunicaciones?",
+     "op": [
+      [
+       "Área de acceso",
+       false
+      ],
+      [
+       "Subsistema troncal (backbone)",
+       true
+      ],
+      [
+       "Cruzada telefónica",
+       false
+      ],
+      [
+       "Armario de telecomunicaciones",
+       false
+      ],
+      [
+       "Facilidad de entrada",
+       false
+      ]
+     ],
+     "ex": "El backbone (vertical o troncal) une el cuarto de equipos con los armarios de cada piso y los armarios entre sí.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se llama la estructura de cableado con un armario principal y varios secundarios enlazados al principal?",
+     "op": [
+      [
+       "Estrella extendida (jerárquica)",
+       true
+      ],
+      [
+       "Anillo",
+       false
+      ],
+      [
+       "Estructura primaria",
+       false
+      ],
+      [
+       "Bus",
+       false
+      ]
+     ],
+     "ex": "El cableado estructurado es una estrella jerárquica: del principal salen los backbones a los secundarios y de cada uno, el cableado horizontal a las tomas.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Las normas de cableado estructurado ANSI/EIA/TIA 568 y ______ son compatibles y equivalentes en topología, medios sugeridos y procedimientos de medición.",
+     "op": [
+      [
+       "IEEE 802.3",
+       false
+      ],
+      [
+       "ISO 9001",
+       false
+      ],
+      [
+       "EIA/TIA 569",
+       false
+      ],
+      [
+       "ISO/IEC 11801",
+       true
+      ]
+     ],
+     "ex": "TIA 568 es la norma americana y ISO/IEC 11801 la internacional; TIA habla de categorías y la ISO, de clases (cat. 6A ≈ clase EA).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la máxima distancia del cableado horizontal en UTP categoría 5e?",
+     "op": [
+      [
+       "185 m",
+       false
+      ],
+      [
+       "90 m de cable horizontal fijo, y 100 m de canal contando los cables de conexión",
+       true
+      ],
+      [
+       "60 m",
+       false
+      ],
+      [
+       "1000 m",
+       false
+      ]
+     ],
+     "ex": "La norma reserva 90 m para el cable fijo del armario a la toma y 10 m para los patch cords de las dos puntas: 100 m en total.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el ancho de banda del cable UTP categoría 5?",
+     "op": [
+      [
+       "10 MHz",
+       false
+      ],
+      [
+       "1000 MHz",
+       false
+      ],
+      [
+       "50 MHz",
+       false
+      ],
+      [
+       "100 MHz",
+       true
+      ]
+     ],
+     "ex": "Cat. 5 y 5e: 100 MHz; cat. 6: 250 MHz; cat. 6A: 500 MHz; cat. 8: 2000 MHz.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué categorías de cableado sirven para una red de 1 Gb/s?",
+     "op": [
+      [
+       "Categoría 5e",
+       true
+      ],
+      [
+       "Categoría 6",
+       true
+      ],
+      [
+       "Categoría 6A",
+       true
+      ],
+      [
+       "Categoría 5",
+       false
+      ],
+      [
+       "Categoría 3",
+       false
+      ],
+      [
+       "Categoría 1",
+       false
+      ]
+     ],
+     "ex": "1000Base-T necesita como mínimo categoría 5e; las categorías superiores también sirven.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué categorías o clases de cableado sirven para una red de 10 Gb/s?",
+     "op": [
+      [
+       "Categoría 6A",
+       true
+      ],
+      [
+       "Categoría 8",
+       true
+      ],
+      [
+       "Clase F",
+       true
+      ],
+      [
+       "Categoría 5e",
+       false
+      ],
+      [
+       "Categoría 5",
+       false
+      ],
+      [
+       "Clase E",
+       false
+      ],
+      [
+       "Clase A",
+       false
+      ]
+     ],
+     "ex": "10GBase-T a 100 m requiere categoría 6A (clase EA) o superior: clase F (cat. 7) o categoría 8.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Según la norma EIA/TIA 568, los pares trenzados aptos para datos (al menos 10 Mbps) son los de categoría:",
+     "op": [
+      [
+       "3, 4 y 5 (todas correctas)",
+       true
+      ],
+      [
+       "Solo la 5",
+       false
+      ],
+      [
+       "Solo la 3",
+       false
+      ],
+      [
+       "Solo la 4",
+       false
+      ]
+     ],
+     "ex": "La categoría 3 (16 MHz) ya alcanza para 10Base-T; la 4 y la 5 también.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La categoría de mayor ancho de banda que se usa hoy en las instalaciones de cableado estructurado es la categoría 1.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "La categoría 1 era para voz. Hoy en edificios se instala 6 o 6A (500 MHz) y, en data centers, categoría 8.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "La categoría de mayor ancho de banda que se usa hoy en las instalaciones de cableado estructurado de un edificio es la 6A.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "La 6A (500 MHz, 10 Gb/s a 100 m) es la más alta para el cableado horizontal de un edificio. La categoría 8 (2000 MHz) solo llega a 30 m y se usa dentro de los data centers.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Indique cuál de los siguientes conectores se usa en cableado estructurado para armar la toma de red del área de trabajo:",
+     "op": [
+      [
+       "LC",
+       false
+      ],
+      [
+       "SC",
+       false
+      ],
+      [
+       "Jack RJ45",
+       true
+      ],
+      [
+       "Plug RJ45",
+       false
+      ],
+      [
+       "ST",
+       false
+      ],
+      [
+       "BNC",
+       false
+      ]
+     ],
+     "ex": "En la pared va el jack (hembra) RJ45; el patch cord lleva plugs (machos) RJ45 en las puntas.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué conector se usa para conectar el equipo terminal de usuario con la toma de red?",
+     "op": [
+      [
+       "BNC",
+       false
+      ],
+      [
+       "RJ45",
+       true
+      ],
+      [
+       "RJ11",
+       false
+      ],
+      [
+       "ST",
+       false
+      ],
+      [
+       "SC",
+       false
+      ]
+     ],
+     "ex": "El patch cord del área de trabajo tiene plugs RJ45, que entran en la placa de red y en el jack de la toma.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "El conector usado para terminar pares trenzados recibe la denominación:",
+     "op": [
+      [
+       "Solo RJ11",
+       false
+      ],
+      [
+       "Solo RJ45",
+       false
+      ],
+      [
+       "RJ11 y RJ45",
+       true
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "RJ11 para el par telefónico (4 o 6 contactos) y RJ45 para el UTP de datos (8 contactos).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuántos contactos (pines) tiene cada puerto de un panel de conexión (patch panel)?",
+     "op": [
+      [
+       "8",
+       true
+      ],
+      [
+       "11",
+       false
+      ],
+      [
+       "45",
+       false
+      ],
+      [
+       "4",
+       false
+      ]
+     ],
+     "ex": "Cada puerto es un jack RJ45: 8 contactos, uno por hilo de los 4 pares.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué describe mejor la función de un panel de conexión (patch panel)?",
+     "op": [
+      [
+       "Funciona como router entre redes",
+       false
+      ],
+      [
+       "Es el punto donde termina el cableado horizontal y desde donde se conecta con patch cords a los equipos del armario",
+       true
+      ],
+      [
+       "Sirve como reparación temporaria de la red",
+       false
+      ],
+      [
+       "Permite probar todo el cableado desde un solo lugar",
+       false
+      ]
+     ],
+     "ex": "Atrás se impactan los cables que vienen de las tomas; adelante tiene jacks RJ45 para conectar cada toma al switch con un patch cord.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La herramienta que se usa para fijar un cable UTP a un panel de conexión (o a un jack) es:",
+     "op": [
+      [
+       "Una herramienta de impacto (de punción)",
+       true
+      ],
+      [
+       "Una pinza crimpeadora",
+       false
+      ],
+      [
+       "Un terminador de cable",
+       false
+      ],
+      [
+       "Una fusionadora",
+       false
+      ]
+     ],
+     "ex": "La herramienta de impacto empuja cada hilo en los contactos del panel o del jack y corta el sobrante.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "La herramienta de impacto (punch down) se usa para:",
+     "op": [
+      [
+       "Conectar los cables UTP a un panel de conexión en el armario",
+       true
+      ],
+      [
+       "Impactar un jack RJ45 en la toma de pared (roseta)",
+       true
+      ],
+      [
+       "Crimpear un conector RJ45 a un cable UTP",
+       false
+      ],
+      [
+       "Empalmar dos fibras ópticas",
+       false
+      ]
+     ],
+     "ex": "Se impacta en los dos extremos del cable horizontal: el panel y el jack de la toma. El plug RJ45 de los patch cords, en cambio, se crimpea.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si necesito armar un cable de conexión (patch cord), deberé usar como herramienta:",
+     "op": [
+      [
+       "Una empalmadora por fusión",
+       false
+      ],
+      [
+       "Una herramienta de impacto",
+       false
+      ],
+      [
+       "Un certificador de cableado",
+       false
+      ],
+      [
+       "Una pinza crimpeadora",
+       true
+      ],
+      [
+       "Un probador de cables",
+       false
+      ]
+     ],
+     "ex": "La crimpeadora aprieta el plug RJ45 para que sus contactos perforen el aislante de cada hilo.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Una pinza crimpeadora es uno de los elementos necesarios para fabricar un cable de conexión:",
+     "op": [
+      [
+       "De fibra óptica",
+       false
+      ],
+      [
+       "10Base-T (UTP con RJ45)",
+       true
+      ],
+      [
+       "Coaxial",
+       false
+      ],
+      [
+       "RS-232",
+       false
+      ]
+     ],
+     "ex": "Los patch cords UTP (10Base-T y posteriores) llevan plugs RJ45 crimpeados.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Si debo armar 15 cables de conexión (patch cord) para un laboratorio, ¿cuántos conectores RJ45 necesitaré como mínimo? (solo el número)",
+     "resp": [
+      "30"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "Cada patch cord tiene un plug en cada punta: 15 · 2 = 30.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Si debo armar 30 cables de conexión (patch cord), ¿cuántos conectores RJ45 necesitaré como mínimo? (solo el número)",
+     "resp": [
+      "60"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "Dos plugs por cable: 30 · 2 = 60.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Con qué par comienza la norma T568A?",
+     "op": [
+      [
+       "Con el par 1: blanco/azul – azul",
+       false
+      ],
+      [
+       "Con el par 3: blanco/verde – verde",
+       true
+      ],
+      [
+       "Con el par 4: blanco/marrón – marrón",
+       false
+      ],
+      [
+       "Con el par 2: blanco/naranja – naranja",
+       false
+      ]
+     ],
+     "ex": "T568A: 1 blanco-verde, 2 verde, 3 blanco-naranja, 4 azul, 5 blanco-azul, 6 naranja, 7 blanco-marrón, 8 marrón. T568B intercambia el verde con el naranja.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La interfaz definida por TIA/EIA 568A para Ethernet usa:",
+     "op": [
+      [
+       "El par 3 (verde) para transmitir y el par 2 (naranja) para recibir",
+       true
+      ],
+      [
+       "El par 3 (naranja) para transmitir y el par 2 (verde) para recibir",
+       false
+      ],
+      [
+       "El par 3 (verde) para transmitir y el par 2 (azul) para recibir",
+       false
+      ],
+      [
+       "El par 3 (azul) para transmitir y el par 2 (naranja) para recibir",
+       false
+      ]
+     ],
+     "ex": "En 568A los pines 1 y 2 (transmisión en la PC) son el par verde y los pines 3 y 6 (recepción), el par naranja.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué pines del conector RJ45 se conectan los hilos de transmisión y de recepción en Ethernet 10/100Base-T?",
+     "op": [
+      [
+       "Pines 1-2 y 3-4",
+       false
+      ],
+      [
+       "Pines 1-2 y 7-8",
+       false
+      ],
+      [
+       "Pines 3-6 y 4-5",
+       false
+      ],
+      [
+       "Pines 1-2 y 3-6",
+       true
+      ]
+     ],
+     "ex": "La PC transmite por 1-2 y recibe por 3-6. Gigabit Ethernet usa los cuatro pares.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué se diferencian las normas T568A y T568B?",
+     "op": [
+      [
+       "En que se cruzan los pines 1-2 con los 3-4",
+       false
+      ],
+      [
+       "En que se intercambian los pares 2 y 3: los pines 1-2 con los pines 3-6",
+       true
+      ],
+      [
+       "En que se cruzan los pines 3-4 con los 1-2",
+       false
+      ],
+      [
+       "En que se cruzan los pines 1-2 con los 5-6",
+       false
+      ]
+     ],
+     "ex": "Lo único que cambia es la posición del par verde y del naranja; el azul y el marrón quedan igual.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Si armamos un cable cruzado (crossover), los pines 1 y 2 de una punta se conectan a:",
+     "op": [
+      [
+       "Los pines 4 y 5 de la otra",
+       false
+      ],
+      [
+       "Los pines 3 y 6 de la otra",
+       true
+      ],
+      [
+       "Los pines 1 y 8 de la otra",
+       false
+      ],
+      [
+       "Los pines 2 y 7 de la otra",
+       false
+      ],
+      [
+       "Los pines 7 y 8 de la otra",
+       false
+      ]
+     ],
+     "ex": "Así lo que transmite un equipo (1-2) llega a lo que recibe el otro (3-6).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se arma un cable cruzado (crossover) con las normas T568A y T568B?",
+     "op": [
+      [
+       "Cruzando todos los pares",
+       false
+      ],
+      [
+       "Cruzando el par 4 con el 5",
+       false
+      ],
+      [
+       "En un extremo norma T568A y en el otro T568B",
+       true
+      ],
+      [
+       "En ambos extremos norma T568A",
+       false
+      ]
+     ],
+     "ex": "Como las dos normas solo intercambian el par verde con el naranja, poner una en cada punta cruza transmisión con recepción.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Si deseo conectar una PC a un switch, necesitaré un cable de conexión (patch cord):",
+     "op": [
+      [
+       "Directo",
+       true
+      ],
+      [
+       "De consola",
+       false
+      ],
+      [
+       "Coaxil",
+       false
+      ],
+      [
+       "Cruzado",
+       false
+      ]
+     ],
+     "ex": "La PC transmite por 1-2 y el switch recibe por 1-2 (está cruzado por dentro): el cable va derecho, con la misma norma en las dos puntas.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "Si deseo conectar dos PC directamente entre sí, ¿qué cable de conexión puedo usar?",
+     "op": [
+      [
+       "Cruzado",
+       true
+      ],
+      [
+       "Directo, si las placas de red tienen Auto-MDIX",
+       true
+      ],
+      [
+       "Coaxil",
+       false
+      ],
+      [
+       "De consola",
+       false
+      ]
+     ],
+     "ex": "Entre dos equipos iguales hay que cruzar transmisión con recepción. Las placas actuales (Gigabit) detectan el cable y lo cruzan solas (Auto-MDIX), así que también anda con uno directo.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué tipo de cable se debe usar cuando se tiende cable por espacios donde circula el aire (plenum)?",
+     "op": [
+      [
+       "Con revestimiento doble",
+       false
+      ],
+      [
+       "No blindado",
+       false
+      ],
+      [
+       "A prueba de fuego (tipo plenum)",
+       true
+      ],
+      [
+       "Blindado",
+       false
+      ]
+     ],
+     "ex": "En los cielorrasos y pisos técnicos por donde circula el aire, el cable tiene que ser de baja emisión de humo y no propagar la llama.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Cuando se tiende un cable desde el armario hasta las tomas de pared, ¿dónde se rotula?",
+     "op": [
+      [
+       "En cada extremo",
+       true
+      ],
+      [
+       "En cada atadura",
+       false
+      ],
+      [
+       "Solo en el extremo del panel",
+       false
+      ],
+      [
+       "Solo en el extremo de la toma",
+       false
+      ]
+     ],
+     "ex": "La norma de administración (TIA 606) pide identificar el cable en las dos puntas, en la toma y en el puerto del panel.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué tipo de canalización conviene usar si va a quedar a la vista en una habitación?",
+     "op": [
+      [
+       "Cable canal decorativo",
+       true
+      ],
+      [
+       "Bastidor de escalera",
+       false
+      ],
+      [
+       "Bandeja portacables",
+       false
+      ],
+      [
+       "Canaleta metálica",
+       false
+      ]
+     ],
+     "ex": "El cable canal plástico se fija a la pared y queda prolijo; las bandejas y escaleras se usan en cielorrasos y salas técnicas.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es una ventaja de usar bastidores (racks) para montar los paneles de conexión?",
+     "op": [
+      [
+       "Son más económicos que las consolas",
+       false
+      ],
+      [
+       "Requieren un espacio mínimo en la pared",
+       false
+      ],
+      [
+       "Brindan una tierra neutral",
+       false
+      ],
+      [
+       "Permiten el acceso fácil a la parte frontal y trasera del equipamiento",
+       true
+      ]
+     ],
+     "ex": "En un rack de piso se puede trabajar por adelante (patch cords) y por atrás (cables impactados).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Por qué los pares divididos (split pairs) son un problema en una instalación de red?",
+     "op": [
+      [
+       "Porque son difíciles de detectar con un mapeo",
+       false
+      ],
+      [
+       "Porque producen cortocircuitos",
+       false
+      ],
+      [
+       "Porque los hilos de un mismo circuito quedan en pares distintos, pierden la cancelación y se produce diafonía",
+       true
+      ]
+     ],
+     "ex": "Si se arma mal el orden de colores, la continuidad da bien, pero transmisión y recepción quedan repartidas en dos pares: se pierde el efecto del trenzado. Un probador común no lo detecta; un certificador, sí.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué cable conviene para la parte del cableado que permite la mayor longitud?",
+     "op": [
+      [
+       "Los cables de conexión del área de trabajo",
+       false
+      ],
+      [
+       "El cableado horizontal (hasta 90 m)",
+       true
+      ],
+      [
+       "Los cables de conexión del armario",
+       false
+      ]
+     ],
+     "ex": "El cable horizontal puede tener hasta 90 m; los patch cords, entre los dos extremos, 10 m.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "Radioenlaces, propagación y antenas",
+   "descripcion": "Ondas electromagnéticas, bandas, propagación, zona de Fresnel y antenas",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Las señales de radiocomunicaciones solo se propagan por la atmósfera (donde hay aire); no existe propagación electromagnética en el vacío.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Las ondas electromagnéticas no necesitan un medio material: se propagan en el vacío a la velocidad de la luz (así llegan las señales de los satélites y la luz del Sol).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Una onda es la propagación de un estado (una perturbación) sin que ello implique transportar la masa o la materia del medio.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "La onda transporta energía, no materia: el agua de una ola sube y baja, pero no viaja con ella.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Una onda de radiofrecuencia transporta:",
+     "op": [
+      [
+       "Energía",
+       true
+      ],
+      [
+       "Movimiento",
+       false
+      ],
+      [
+       "Materia",
+       false
+      ]
+     ],
+     "ex": "Una onda electromagnética lleva energía en sus campos eléctrico y magnético; no transporta materia.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué velocidad se propagan las ondas electromagnéticas en el vacío?",
+     "op": [
+      [
+       "Al 50 % de la velocidad de la luz",
+       false
+      ],
+      [
+       "A la velocidad de la luz (unos 300 000 km/s)",
+       true
+      ],
+      [
+       "En el vacío no se propagan",
+       false
+      ],
+      [
+       "Al 70 % de la velocidad de la luz",
+       false
+      ]
+     ],
+     "ex": "c ≈ 3·10⁸ m/s. En un cable o una fibra viajan más lento (del 60 al 80 % de c, según el medio).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué rango de frecuencias está la banda VHF (muy alta frecuencia)?",
+     "op": [
+      [
+       "De 3 a 30 MHz",
+       false
+      ],
+      [
+       "De 300 a 3000 MHz",
+       false
+      ],
+      [
+       "De 30 a 300 MHz",
+       true
+      ]
+     ],
+     "ex": "HF 3–30 MHz, VHF 30–300 MHz, UHF 300 MHz–3 GHz, SHF 3–30 GHz, EHF 30–300 GHz.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué rango de frecuencias está la banda UHF?",
+     "op": [
+      [
+       "De 300 a 3000 MHz",
+       true
+      ],
+      [
+       "De 3000 a 30 000 MHz",
+       false
+      ],
+      [
+       "De 30 000 a 300 000 MHz",
+       false
+      ],
+      [
+       "De 30 a 300 MHz",
+       false
+      ]
+     ],
+     "ex": "UHF va de 300 MHz a 3 GHz: ahí están la telefonía celular, el Wi-Fi de 2,4 GHz y la TV digital.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "¿Con qué siglas se conoce la banda del espectro usada por la telefonía celular y por las redes Wi-Fi de 2,4 GHz? (solo letras mayúsculas, sin espacios)",
+     "resp": [
+      "UHF"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "Celular (700 MHz a 2,6 GHz) y Wi-Fi de 2,4 GHz están en UHF (300 MHz – 3 GHz). El Wi-Fi de 5 GHz ya está en SHF.",
+     "fuente": "1º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "En el espectro se asignan a la televisión (canales 2 a 4) las frecuencias de 54 a 72 MHz.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Los canales bajos de TV de aire están en VHF: el canal 2 va de 54 a 60 MHz, el 3 de 60 a 66 y el 4 de 66 a 72 MHz (6 MHz cada uno).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué bandas de frecuencia de los radioenlaces tienen la propiedad de atravesar la ionósfera?",
+     "op": [
+      [
+       "HF y VHF bajas",
+       false
+      ],
+      [
+       "VLF y MF",
+       false
+      ],
+      [
+       "SHF y EHF (microondas)",
+       true
+      ],
+      [
+       "Ninguna correcta",
+       false
+      ]
+     ],
+     "ex": "Por encima de unos 30 MHz la ionósfera ya no refleja las ondas: las microondas la atraviesan. Por eso los satélites usan SHF y EHF, y la HF sirve para enlaces de larga distancia por rebote ionosférico.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Propagación significa:",
+     "op": [
+      [
+       "Desplazamiento",
+       true
+      ],
+      [
+       "Retardo",
+       false
+      ],
+      [
+       "Una señal que pierde su potencia en el entorno",
+       false
+      ],
+      [
+       "Todas las opciones son correctas",
+       false
+      ]
+     ],
+     "ex": "Propagarse es desplazarse por el espacio o por un medio.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué se denomina velocidad de grupo?",
+     "op": [
+      [
+       "A la velocidad de un conjunto de bits",
+       false
+      ],
+      [
+       "A la velocidad de propagación de una sola onda de corta duración",
+       false
+      ],
+      [
+       "A la velocidad de propagación de un conjunto de ondas de corta duración (la envolvente)",
+       true
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Una señal real es un grupo de ondas de distintas frecuencias; la velocidad con que avanza su envolvente (y con ella la información) es la velocidad de grupo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Cuando el extremo del vector de campo eléctrico de una onda describe una línea recta, se dice que:",
+     "op": [
+      [
+       "La onda está polarizada en el plano",
+       false
+      ],
+      [
+       "La onda está polarizada en el espacio",
+       false
+      ],
+      [
+       "La onda está polarizada linealmente",
+       true
+      ],
+      [
+       "No existe ese tipo de polarización",
+       false
+      ]
+     ],
+     "ex": "La polarización es la orientación del campo eléctrico: lineal (horizontal o vertical), circular o elíptica. Las dos antenas de un enlace tienen que tener la misma polarización.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué fenómeno se produce cuando una onda de radio pasa de un medio a otro de distinta densidad y se desvía?",
+     "op": [
+      [
+       "Refracción",
+       true
+      ],
+      [
+       "Interferencia",
+       false
+      ],
+      [
+       "Difracción",
+       false
+      ],
+      [
+       "Reflexión",
+       false
+      ]
+     ],
+     "ex": "Refracción: cambio de dirección al cambiar de medio. Reflexión: rebote en una superficie. Difracción: la onda rodea un obstáculo. Interferencia: dos ondas que se suman o se anulan.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué fenómeno permite que una onda de radio rodee un obstáculo y llegue a la zona de sombra?",
+     "op": [
+      [
+       "Refracción",
+       false
+      ],
+      [
+       "Absorción",
+       false
+      ],
+      [
+       "Difracción",
+       true
+      ],
+      [
+       "Reflexión",
+       false
+      ]
+     ],
+     "ex": "Por el principio de Huygens, el borde del obstáculo actúa como nueva fuente; el efecto es mayor cuanto más grande es la longitud de onda respecto del obstáculo.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Cuando a la antena receptora llegan la señal directa y otras reflejadas, desfasadas en el tiempo, se producen:",
+     "op": [
+      [
+       "Interferencias por multitrayecto (imágenes fantasma, desvanecimiento)",
+       true
+      ],
+      [
+       "Solo una disminución de la atenuación",
+       false
+      ],
+      [
+       "Una mejora de la señal, siempre",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "Las reflejadas recorren un camino más largo y llegan desfasadas: se suman o se restan con la directa. Se combate con antenas muy directivas bien orientadas.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "El disturbio denominado fading (desvanecimiento) puede dar lugar a:",
+     "op": [
+      [
+       "Corte de la transmisión",
+       false
+      ],
+      [
+       "Retardo de fase",
+       false
+      ],
+      [
+       "Atenuación de la señal",
+       false
+      ],
+      [
+       "Todas las opciones",
+       true
+      ]
+     ],
+     "ex": "El desvanecimiento (por multitrayecto, lluvia o cambios en la atmósfera) baja el nivel de la señal, la desfasa y, si es profundo, corta el enlace.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Un radioenlace de datos de 128 kbps se instalará en una zona con mucha lluvia y niebla durante el año, que provocan desvanecimiento. Usted adoptaría:",
+     "op": [
+      [
+       "Frecuencias lo más bajas posibles para ese ancho de banda",
+       true
+      ],
+      [
+       "Un respaldo por línea telefónica",
+       false
+      ],
+      [
+       "Repetidores intermedios",
+       false
+      ],
+      [
+       "Receptores menos sensibles",
+       false
+      ],
+      [
+       "Antenas más altas",
+       false
+      ]
+     ],
+     "ex": "La atenuación por lluvia y niebla crece mucho con la frecuencia (sobre todo arriba de 10 GHz): conviene bajar la frecuencia todo lo que permita el ancho de banda.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué porcentaje de la primera zona de Fresnel conviene tener libre de obstáculos para que la recepción sea como en el espacio libre?",
+     "op": [
+      [
+       "No importa la zona de Fresnel si hay línea de vista",
+       false
+      ],
+      [
+       "El 100 %, siempre",
+       false
+      ],
+      [
+       "Al menos el 60 %",
+       true
+      ],
+      [
+       "El 10 %",
+       false
+      ]
+     ],
+     "ex": "No alcanza con la línea de vista: si un obstáculo entra en la primera zona de Fresnel, aparecen pérdidas por difracción. En la práctica se pide el 60 % del radio F1 despejado.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el margen de desvanecimiento (margen de ganancia) que pide la cátedra para que un radioenlace sea estable en cualquier condición climática?",
+     "op": [
+      [
+       "6 dB",
+       false
+      ],
+      [
+       "3 dB",
+       false
+      ],
+      [
+       "50 dB",
+       false
+      ],
+      [
+       "20 dB",
+       true
+      ]
+     ],
+     "ex": "La potencia recibida tiene que superar en 20 dB la sensibilidad del receptor: ese colchón absorbe la lluvia, la niebla y el multitrayecto.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la fórmula de la pérdida en el espacio libre, con f en GHz y d en km?",
+     "op": [
+      [
+       "L [dB] = 92,4 + 10·log f + 10·log d",
+       false
+      ],
+      [
+       "L [dB] = 20·log f · d",
+       false
+      ],
+      [
+       "L [dB] = 32,4 + 10·log f + 10·log d",
+       false
+      ],
+      [
+       "L [dB] = 92,4 + 20·log f + 20·log d",
+       true
+      ]
+     ],
+     "ex": "La pérdida crece 6 dB cada vez que se duplica la distancia o la frecuencia. Con f en MHz la constante es 32,4.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "escribir",
+     "en": "Un enlace trabaja a 6 GHz con las antenas separadas 40 km. ¿Cuál es la pérdida en el espacio libre, en dB? (redondeado, solo el número)",
+     "resp": [
+      "140"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "L = 92,4 + 20·log 6 + 20·log 40 = 92,4 + 15,56 + 32,04 = 140 dB.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "escribir",
+     "en": "Un transmisor de 2 W (33 dBm) usa una antena de 20 dBi; el receptor, a 40 km y 6 GHz, tiene una antena de 25 dBi. Sin pérdidas en cables, ¿qué potencia llega al receptor, en dBm? (solo el número, con signo)",
+     "resp": [
+      "-62"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "P<sub>Rx</sub> = 33 + 20 − 140 + 25 = −62 dBm (la pérdida en el espacio libre a 6 GHz y 40 km es de 140 dB).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En el enlace anterior (P<sub>Rx</sub> = −62 dBm), ¿qué sensibilidad debe tener el receptor para operar en cualquier condición climática, y cuál es la PIRE?",
+     "op": [
+      [
+       "Sensibilidad = −82 dBm y PIRE = 53 dBm",
+       true
+      ],
+      [
+       "Sensibilidad = −107 dBm y PIRE = 28 dBi",
+       false
+      ],
+      [
+       "Sensibilidad = −82 dBm y PIRE = 33 dBm",
+       false
+      ],
+      [
+       "Sensibilidad = −42 dBm y PIRE = 53 dBm",
+       false
+      ]
+     ],
+     "ex": "Con un margen de 20 dB, la sensibilidad tiene que ser −62 − 20 = −82 dBm (o mejor). PIRE = potencia del transmisor − pérdidas en cables + ganancia de la antena = 33 + 20 = 53 dBm.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "Un receptor recibe −62 dBm y tiene una sensibilidad de −75 dBm. ¿Cuál es el margen de desvanecimiento y es viable el enlace?",
+     "op": [
+      [
+       "137 dB: es viable",
+       false
+      ],
+      [
+       "13 dB: es viable",
+       false
+      ],
+      [
+       "13 dB: no es viable, porque es menor que los 20 dB necesarios",
+       true
+      ],
+      [
+       "−13 dB: no hay señal",
+       false
+      ]
+     ],
+     "ex": "Margen = P<sub>Rx</sub> − S<sub>Rx</sub> = −62 − (−75) = 13 dB. Con un receptor de −95 dBm el margen sería 33 dB y el enlace sí sería viable.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Se suministra una potencia de 25 dBm a una antena parabólica de 25 dBi. ¿Qué densidad de potencia produce a 1 km, en la dirección de máxima radiación?",
+     "op": [
+      [
+       "100 µW/m²",
+       false
+      ],
+      [
+       "7,96 nW/m²",
+       false
+      ],
+      [
+       "7,96 µW/m²",
+       true
+      ],
+      [
+       "79,6 µW/m²",
+       false
+      ]
+     ],
+     "ex": "PIRE = 25 + 25 = 50 dBm = 100 W. S = PIRE / (4π·r²) = 100 / (4π·10⁶ m²) = 7,96·10⁻⁶ W/m².",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Se suministran 100 W a un radiador isotrópico. ¿Qué densidad de potencia produce a 10 km, en nW/m²? (redondeado, solo el número)",
+     "resp": [
+      "80",
+      "79,6",
+      "79,58"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "S = P / (4π·r²) = 100 / (4π·10⁸) = 7,96·10⁻⁸ W/m² ≈ 80 nW/m². Con un dipolo (1,64 veces) serían unos 130 nW/m².",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "La ganancia de una antena expresada en dBi se mide con respecto a:",
+     "op": [
+      [
+       "Un radiador isotrópico (ideal, que irradia igual en todas las direcciones)",
+       true
+      ],
+      [
+       "Un watt",
+       false
+      ],
+      [
+       "Un dipolo de media onda",
+       false
+      ],
+      [
+       "La antena receptora",
+       false
+      ]
+     ],
+     "ex": "dBi: respecto del isotrópico; dBd: respecto del dipolo. Como el dipolo tiene 2,15 dBi, dBi = dBd + 2,15.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "escribir",
+     "en": "Una antena tiene 10 dBd de ganancia. ¿Cuántos dBi son? (coma decimal, solo el número)",
+     "resp": [
+      "12,15"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "dBi = dBd + 2,15 = 10 + 2,15 = 12,15 dBi.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Según el principio de reciprocidad, los parámetros de una antena (ganancia, diagrama de radiación, impedancia):",
+     "op": [
+      [
+       "Solo valen para transmitir",
+       false
+      ],
+      [
+       "Cambian según la antena transmita o reciba",
+       false
+      ],
+      [
+       "Son los mismos si la antena se usa para transmitir o para recibir",
+       true
+      ]
+     ],
+     "ex": "Por eso se habla de «la» ganancia de una antena, sin aclarar si transmite o recibe.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "La Relación de Onda Estacionaria (ROE) es:",
+     "op": [
+      [
+       "La relación entre la señal que se inyecta en la antena de Tx y la que se recibe en la de Rx",
+       false
+      ],
+      [
+       "La relación entre la señal inyectada en la línea y la sensibilidad del receptor",
+       false
+      ],
+      [
+       "El fenómeno que se produce cuando hay desacople de impedancias entre la antena, la línea de transmisión y la salida del transmisor",
+       true
+      ]
+     ],
+     "ex": "Si las impedancias no coinciden, parte de la potencia vuelve hacia el transmisor; la onda que va y la que vuelve forman una onda estacionaria. ROE = 1 es adaptación perfecta.",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "una",
+     "en": "Una antena dipolo de longitud 0,95·λ/2 tiene una impedancia:",
+     "op": [
+      [
+       "De 300 Ω, capacitiva",
+       false
+      ],
+      [
+       "Puramente resistiva, de unos 70 Ω",
+       true
+      ],
+      [
+       "Infinita",
+       false
+      ],
+      [
+       "Puramente inductiva",
+       false
+      ]
+     ],
+     "ex": "Ajustando la longitud a algo menos de media onda, la reactancia se anula y queda solo la resistencia de radiación (unos 70 Ω), fácil de adaptar a un coaxil de 75 Ω.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se calcula el alcance máximo (horizonte de radio) entre dos antenas de alturas h₁ y h₂ (en m), según la cátedra?",
+     "op": [
+      [
+       "d [km] = 17·(h₁ + h₂)",
+       false
+      ],
+      [
+       "d [km] = √(17·h₁) + √(17·h₂)",
+       true
+      ],
+      [
+       "d [km] = 4π·(h₁ + h₂)",
+       false
+      ],
+      [
+       "d [km] = √(h₁ + h₂)",
+       false
+      ]
+     ],
+     "ex": "La refracción de la atmósfera curva las ondas y lleva el horizonte de radio un tercio más lejos que el óptico (se usa un radio terrestre de 4/3). Cada antena aporta √(17·h).",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "escribir",
+     "en": "Una central de taxis tiene una antena en una torre de 15 m y los taxis llevan la antena a 1,5 m. ¿Cuál es la distancia máxima de comunicación entre la central y un taxi, en km? (redondeado, solo el número)",
+     "resp": [
+      "21"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "d = √(17·15) + √(17·1,5) = 15,97 + 5,05 ≈ 21 km. Entre dos taxis sería 2 · 5,05 ≈ 10 km.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Un radioenlace trabaja a 12 GHz con 100 km entre antenas. El transmisor da 1 W; la antena Tx tiene 28 dBi y la Rx 20 dBi. La línea de Tx mide 10 m y la de Rx 20 m (cable de 0,3 dB/m), y cada línea tiene dos conectores de 0,3 dB. Con un margen de desvanecimiento de 20 dB, ¿cuánto valen el PIRE y la sensibilidad que necesita el receptor?",
+     "op": [
+      [
+       "PIRE ≈ 54,4 dBm y sensibilidad ≈ −106 dBm",
+       true
+      ],
+      [
+       "PIRE ≈ 58 dBm y sensibilidad ≈ −86 dBm",
+       false
+      ],
+      [
+       "PIRE ≈ 30 dBm y sensibilidad ≈ −66 dBm",
+       false
+      ],
+      [
+       "PIRE ≈ 54,4 dBm y sensibilidad ≈ −126 dBm",
+       false
+      ]
+     ],
+     "ex": "PIRE = 30 dBm − 3 dB (cable) − 0,6 dB (conectores) + 28 dBi = 54,4 dBm. Pérdida en el espacio libre = 92,4 + 20·log 12 + 20·log 100 = 154 dB. P<sub>Rx</sub> = 54,4 − 154 + 20 − 6 − 0,6 = −86,2 dBm. Sensibilidad = −86,2 − 20 = −106 dBm.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  },
+  {
+   "titulo": "Satélites, telefonía celular e inalámbricos",
+   "descripcion": "Órbitas, generaciones de telefonía celular, Wi-Fi, Bluetooth y acceso inalámbrico",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Por qué un satélite de comunicaciones permanece en órbita?",
+     "op": [
+      [
+       "Porque está quieto en un punto fijo del espacio",
+       false
+      ],
+      [
+       "Porque se compensa la atracción de la Tierra con la de la Luna",
+       false
+      ],
+      [
+       "Porque recarga sus baterías con celdas solares",
+       false
+      ],
+      [
+       "Porque la atracción gravitatoria de la Tierra se compensa con la fuerza centrífuga de su movimiento en la órbita",
+       true
+      ]
+     ],
+     "ex": "El satélite «cae» todo el tiempo alrededor de la Tierra: su velocidad es justo la necesaria para que la curva de la caída coincida con la curvatura del planeta.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué distancia aproximada de la Tierra está un satélite geoestacionario?",
+     "op": [
+      [
+       "20 000 km",
+       false
+      ],
+      [
+       "36 000 km",
+       true
+      ],
+      [
+       "40 000 km",
+       false
+      ],
+      [
+       "30 000 km",
+       false
+      ]
+     ],
+     "ex": "A unos 35 786 km sobre el ecuador el período orbital es de 24 horas: el satélite acompaña la rotación y se ve siempre en el mismo punto del cielo.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿El período de los satélites GEO es el mismo que el de rotación de la Tierra?",
+     "op": [
+      [
+       "No",
+       false
+      ],
+      [
+       "Sí",
+       true
+      ]
+     ],
+     "ex": "Por eso se ven quietos y las antenas de tierra no necesitan seguirlos. Los LEO (a menos de 2000 km) dan una vuelta en unos 90 minutos.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Una desventaja de los satélites geoestacionarios frente a los de órbita baja (LEO) es:",
+     "op": [
+      [
+       "El retardo de propagación, de unos 250 ms solo de ida (tierra–satélite–tierra)",
+       true
+      ],
+      [
+       "Que cubren un área muy chica",
+       false
+      ],
+      [
+       "Que no se pueden usar para TV",
+       false
+      ],
+      [
+       "Que hay que seguirlos con la antena",
+       false
+      ]
+     ],
+     "ex": "2 · 36 000 km / 300 000 km/s ≈ 0,24 s por tramo: en una conversación telefónica se nota. Los LEO (como Starlink) tienen retardos de decenas de milisegundos.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué factor limita principalmente la vida útil de un satélite de comunicaciones?",
+     "op": [
+      [
+       "La cantidad de baterías",
+       false
+      ],
+      [
+       "La cantidad de combustible que puede llevar",
+       true
+      ],
+      [
+       "La cantidad de transponders",
+       false
+      ],
+      [
+       "La cantidad de canales de radio",
+       false
+      ]
+     ],
+     "ex": "El satélite usa combustible para las pequeñas correcciones que lo mantienen en su posición y orientación; cuando se termina, queda a la deriva.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué rango de frecuencias usa la banda C de los satélites?",
+     "op": [
+      [
+       "De 6 a 12 GHz",
+       false
+      ],
+      [
+       "De 4 a 6 GHz",
+       true
+      ],
+      [
+       "De 20 a 30 GHz",
+       false
+      ],
+      [
+       "De 12 a 14 GHz",
+       false
+      ]
+     ],
+     "ex": "Banda C: bajada en 4 GHz y subida en 6 GHz. La subida siempre usa la frecuencia más alta.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué rango de frecuencias usa la banda Ku de los satélites?",
+     "op": [
+      [
+       "De 12 a 14 GHz",
+       true
+      ],
+      [
+       "De 23 a 24 GHz",
+       false
+      ],
+      [
+       "De 20 a 30 GHz",
+       false
+      ],
+      [
+       "De 4 a 6 GHz",
+       false
+      ]
+     ],
+     "ex": "Ku (bajada 11–12 GHz, subida 14 GHz) es la de la TV satelital: permite antenas chicas, pero sufre más con la lluvia que la banda C.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué rango de frecuencias usa la banda Ka de los satélites?",
+     "op": [
+      [
+       "De 6 a 12 GHz",
+       false
+      ],
+      [
+       "De 4 a 6 GHz",
+       false
+      ],
+      [
+       "De 12 a 14 GHz",
+       false
+      ],
+      [
+       "De 20 a 30 GHz",
+       true
+      ]
+     ],
+     "ex": "Ka (bajada 20 GHz, subida 30 GHz) da mucho ancho de banda (Internet satelital), pero la lluvia la atenúa mucho.",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se llama el equipo del satélite que recibe la señal del enlace ascendente, la amplifica, le cambia la frecuencia y la retransmite hacia la Tierra?",
+     "op": [
+      [
+       "Transponder",
+       true
+      ],
+      [
+       "Sistema de propulsión",
+       false
+      ],
+      [
+       "Sistema de estabilización",
+       false
+      ],
+      [
+       "Paneles solares",
+       false
+      ]
+     ],
+     "ex": "Cada transponder maneja una porción del ancho de banda: recibe en la frecuencia de subida y retransmite en la de bajada (más baja), para que no se interfieran.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "El grado de colimación del haz que retransmite el satélite es fino, para cubrir un área extensa.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Un haz fino (muy colimado) concentra la potencia en una zona chica. Para cubrir un área extensa se usa un haz ancho (global).",
+     "fuente": "Preguntero de bolillas · años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "En la telefonía celular, ¿cuántas celdas forman normalmente un cluster? (solo el número)",
+     "resp": [
+      "7"
+     ],
+     "ph": "Escribí la respuesta",
+     "ex": "Un cluster es el grupo de celdas que se reparten todas las frecuencias disponibles sin repetirlas; el patrón típico es de 7. El cluster se repite para cubrir el área (reúso de frecuencias).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es el reúso de frecuencias en la telefonía celular?",
+     "op": [
+      [
+       "Usar una sola frecuencia para todos los usuarios",
+       false
+      ],
+      [
+       "Cambiar la frecuencia de un móvil durante una llamada",
+       false
+      ],
+      [
+       "Asignar frecuencias distintas a cada usuario del país",
+       false
+      ],
+      [
+       "Usar las mismas frecuencias en celdas suficientemente alejadas, para que no se interfieran",
+       true
+      ]
+     ],
+     "ex": "Con potencias bajas, cada celda cubre una zona chica y sus frecuencias se pueden volver a usar unos cluster más allá: así un espectro limitado atiende a millones de usuarios.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se llama el proceso de transferir una llamada en curso de una celda a otra cuando el móvil se desplaza?",
+     "op": [
+      [
+       "Roaming",
+       false
+      ],
+      [
+       "Clusterización",
+       false
+      ],
+      [
+       "Handover (hand-off)",
+       true
+      ],
+      [
+       "Sectorización",
+       false
+      ]
+     ],
+     "ex": "Cuando la señal de la celda actual baja y la de una vecina sube, la red pasa la llamada a la nueva celda sin cortarla. Roaming es usar la red de otro operador.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué proceso permite aumentar la cantidad de abonados atendidos por un sistema celular en una zona?",
+     "op": [
+      [
+       "La clusterización",
+       false
+      ],
+      [
+       "La subdivisión de las celdas (celdas más chicas)",
+       true
+      ],
+      [
+       "El aumento de la potencia de la estación base",
+       false
+      ],
+      [
+       "La confirmación del haz de la antena",
+       false
+      ]
+     ],
+     "ex": "Dividiendo una celda en varias más chicas (con menos potencia) se reúsan más veces las mismas frecuencias y entran más usuarios por km².",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de los siguientes son estándares de telefonía celular analógica?",
+     "op": [
+      [
+       "AMPS",
+       true
+      ],
+      [
+       "NMT",
+       true
+      ],
+      [
+       "GSM",
+       false
+      ],
+      [
+       "UMTS",
+       false
+      ],
+      [
+       "CDMA 2000",
+       false
+      ]
+     ],
+     "ex": "La 1ª generación (1G) fue analógica, con FDMA: AMPS en América y NMT en los países nórdicos.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de los siguientes son estándares de telefonía celular digital?",
+     "op": [
+      [
+       "GSM",
+       true
+      ],
+      [
+       "UMTS",
+       true
+      ],
+      [
+       "CDMA 2000",
+       true
+      ],
+      [
+       "AMPS",
+       false
+      ],
+      [
+       "NMT",
+       false
+      ]
+     ],
+     "ex": "GSM (2G, TDMA), UMTS y CDMA 2000 (3G, CDMA). AMPS y NMT son analógicos (1G).",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué generación de telefonía móvil permitió el acceso a Internet desde los teléfonos?",
+     "op": [
+      [
+       "1G",
+       false
+      ],
+      [
+       "2G",
+       false
+      ],
+      [
+       "AMPS",
+       false
+      ],
+      [
+       "3G",
+       true
+      ],
+      [
+       "GSM",
+       false
+      ]
+     ],
+     "ex": "3G (UMTS, CDMA 2000) dio datos de banda ancha móvil. 2G con GPRS y EDGE permitía datos muy lentos; 4G (LTE) es toda IP.",
+     "fuente": "2º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el estándar de IEEE para las redes inalámbricas de área local (Wi-Fi)?",
+     "op": [
+      [
+       "IEEE 802.11",
+       true
+      ],
+      [
+       "IEEE 802.4",
+       false
+      ],
+      [
+       "IEEE 802.2",
+       false
+      ],
+      [
+       "IEEE 802.3",
+       false
+      ]
+     ],
+     "ex": "802.11 es Wi-Fi; 802.3 es Ethernet; 802.15 son las redes personales (Bluetooth) y 802.16, WiMAX.",
+     "fuente": "3º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la banda de frecuencias más usada por las redes inalámbricas Wi-Fi?",
+     "op": [
+      [
+       "2,4 GHz",
+       true
+      ],
+      [
+       "De 400 a 600 MHz",
+       false
+      ],
+      [
+       "10 GHz",
+       false
+      ],
+      [
+       "8 GHz",
+       false
+      ]
+     ],
+     "ex": "Wi-Fi usa las bandas libres (ISM) de 2,4 GHz y 5 GHz, y desde Wi-Fi 6E también 6 GHz.",
+     "fuente": "3º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de estos estándares de redes inalámbricas opera solo en 2,4 GHz?",
+     "op": [
+      [
+       "IEEE 802.11ac",
+       false
+      ],
+      [
+       "IEEE 802.11b",
+       true
+      ],
+      [
+       "IEEE 802.11a",
+       false
+      ]
+     ],
+     "ex": "802.11b (11 Mbps) y 802.11g (54 Mbps) usan 2,4 GHz; 802.11a y 802.11ac, 5 GHz; 802.11n y 802.11ax, las dos.",
+     "fuente": "3º parcial · aula virtual"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿En qué bandas puede trabajar un access point 802.11n?",
+     "op": [
+      [
+       "2,4 GHz",
+       true
+      ],
+      [
+       "5 GHz",
+       true
+      ],
+      [
+       "2,4 MHz",
+       false
+      ],
+      [
+       "3 GHz",
+       false
+      ],
+      [
+       "5 MHz",
+       false
+      ]
+     ],
+     "ex": "802.11n (Wi-Fi 4) es de doble banda y usa MIMO, hasta 600 Mbps.",
+     "fuente": "Preguntero de alumnos · 2º parcial"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué variante de 802.11 permite transmitir por varios canales y antenas simultáneamente (MIMO)?",
+     "op": [
+      [
+       "IEEE 802.11n",
+       true
+      ],
+      [
+       "IEEE 802.11b",
+       false
+      ],
+      [
+       "IEEE 802.15",
+       false
+      ],
+      [
+       "IEEE 802.11a",
+       false
+      ],
+      [
+       "IEEE 802.11g",
+       false
+      ]
+     ],
+     "ex": "802.11n introdujo MIMO (varias antenas transmitiendo flujos en paralelo) y la unión de dos canales de 20 MHz.",
+     "fuente": "3º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se llama el protocolo de acceso al medio de las redes LAN inalámbricas?",
+     "op": [
+      [
+       "CSMA/CD",
+       false
+      ],
+      [
+       "Token Ring",
+       false
+      ],
+      [
+       "ADSL",
+       false
+      ],
+      [
+       "CSMA/CA",
+       true
+      ]
+     ],
+     "ex": "CSMA/CA (con prevención de colisiones): en radio una estación no puede escuchar mientras transmite, así que no detecta colisiones como Ethernet (CSMA/CD); espera, usa tiempos aleatorios y confirmaciones.",
+     "fuente": "3º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué estándar usa WiMAX, la tecnología de acceso inalámbrico de última milla de gran alcance?",
+     "op": [
+      [
+       "IEEE 802.3",
+       false
+      ],
+      [
+       "IEEE 802.11ax",
+       false
+      ],
+      [
+       "IEEE 802.2",
+       false
+      ],
+      [
+       "IEEE 802.16",
+       true
+      ]
+     ],
+     "ex": "WiMAX (802.16) da acceso de banda ancha a varios kilómetros; la variante 802.16e admite movilidad. En la práctica fue desplazado por 4G LTE.",
+     "fuente": "3º parcial · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué banda opera Bluetooth?",
+     "op": [
+      [
+       "En 5 GHz exclusivamente",
+       false
+      ],
+      [
+       "En la banda ISM libre de 2,4 GHz (2,402 a 2,480 GHz)",
+       true
+      ],
+      [
+       "En 13,56 MHz",
+       false
+      ],
+      [
+       "En 900 MHz con licencia",
+       false
+      ]
+     ],
+     "ex": "Bluetooth (WPAN, IEEE 802.15.1) usa la banda de 2,4 GHz sin licencia y salta de frecuencia para evitar interferencias.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué tecnología inalámbrica funciona en 13,56 MHz, con un alcance de unos pocos centímetros, y se usa en pagos y tarjetas de transporte?",
+     "op": [
+      [
+       "NFC",
+       true
+      ],
+      [
+       "Bluetooth",
+       false
+      ],
+      [
+       "Zigbee",
+       false
+      ],
+      [
+       "Wi-Fi",
+       false
+      ]
+     ],
+     "ex": "NFC (comunicación de campo cercano) deriva de RFID: alcance de hasta unos 20 cm, sin emparejamiento previo.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "Zigbee es una tecnología inalámbrica pensada para:",
+     "op": [
+      [
+       "Redes en malla de bajo consumo y baja velocidad (domótica, sensores)",
+       true
+      ],
+      [
+       "Telefonía celular",
+       false
+      ],
+      [
+       "Transmitir video en alta definición",
+       false
+      ],
+      [
+       "Enlaces de larga distancia entre edificios",
+       false
+      ]
+     ],
+     "ex": "Zigbee trabaja a 250 kbit/s, con alcance de 10 a 20 m y muy bajo consumo; los dispositivos forman una malla y salen a Internet por un hub.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  }
+ ]
+}
