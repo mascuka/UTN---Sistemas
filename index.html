@@ -8474,6 +8474,112 @@ const MATERIAS = {
       ] }
     ]
   },
+  // Seminario Integrador (3º nivel, solo para el título de Analista, 3K4 en 2025). Dos partes: Teoría (las 4 unidades y el quiz) y el Proyecto integrador
+  // (la guía de documentación de la cátedra y los documentos del proyecto del grupo, sin nombres, legajos, mails ni comentarios de corrección).
+  // Archivos en material/seminario-integrador/{teoria,proyecto}/, sin metadatos ni el pie con el nombre de quien la dicta; la limpieza se hizo una vez (no hay script en el repo).
+  // El quiz sale de herramientas/quiz/sin_quiz.py. No se publican los libros (comerciales), las filminas de Forensia (de otra universidad, largas, y la Unidad 3 cubre
+  // lo que se evalúa), los trabajos de otros grupos, la impresión del cuestionario (está en el quiz) ni el guion personal de la defensa.
+  99: {
+    condiciones: {
+      aclaracion: "Es solo para el título intermedio de Analista. Se aprueba con un proyecto en grupo (con Scrum) que se documenta y se defiende; la teoría de las 4 unidades acompaña al proyecto (3K4, 2025).",
+      requisitos: [
+        { titulo: "Tema del proyecto", corto: "Tema aprobado", detalle: "El grupo presenta un informe para aprobación de propuestas por cada tema: el ámbito o contexto, los problemas y la propuesta de sistema (objetivo y alcances)." },
+        { titulo: "Documentación", corto: "Documentos del proyecto", detalle: "Para regularizar y para el final: estudio inicial, plan de proyecto, seguimiento del proyecto (sprint 0 y cada sprint), los documentos del producto (requerimientos, análisis, diseño, implementación y prueba) y el manual de usuario. Todos con carátula, índice e historial de cambios." },
+        { titulo: "Cierre", corto: "Defensa final", detalle: "La revisión final del sistema funcionando y la defensa final, con todos los documentos en su versión final y un video." },
+        { titulo: "Teoría", corto: "Cuestionario en el aula virtual", detalle: "En 2025, el de Peritaje informático (unidad 3): 10 preguntas de opción múltiple, emparejar, ordenar y completar. Está entero en el quiz de Teoría." }
+      ]
+    },
+    comisiones: [
+      { comision: "3K4", profesor: "Silvina Arenas", examen: "Un proyecto en grupo con Scrum: la documentación por sprints y la defensa final con el sistema funcionando" },
+      { comision: "3K4", profesor: "Francisco Aquino", examen: "Un proyecto en grupo con Scrum: la documentación por sprints y la defensa final con el sistema funcionando" }
+    ],
+    parciales: [
+      {
+        id: "teoria",
+        titulo: "Teoría",
+        descripcion: "Las cuatro unidades: los proyectos y Scrum, la prueba del software, el peritaje informático y el desarrollo del proyecto. Se usan en el proyecto y hubo un cuestionario de la unidad 3 en el aula virtual.",
+        secciones: [],
+        quiz: "quiz/sin-teoria.json",
+        quizNombre: "Quiz de la teoría",
+        quizDetalle: "El cuestionario de Peritaje del aula virtual y preguntas de las cuatro unidades, con la respuesta y por qué",
+        temas: {
+          titulo: "Temas",
+          unidades: [
+            { titulo: "Unidad 1 · Los proyectos", contenidos: [
+              "Proyecto (temporal, único, con recursos limitados) y la triple restricción: alcance, tiempo y costo. Dirección de proyectos, el PMI y el PMBoK: 5 grupos de procesos (inicio, planificación, ejecución, monitoreo y control, cierre) y las áreas de conocimiento.",
+              "Interesados (stakeholders) y ciclos de vida: predictivo, iterativo e incremental y adaptativo (ágil). El equipo: roles, etapas (formación, tormenta, normas y ejecución), equipos efectivos, barreras y resolución de conflictos.",
+              "Tipos de proyectos informáticos y causas de fracaso. Metodologías ágiles: el Manifiesto y sus 12 principios, ágiles contra tradicionales, Scrum (roles, ceremonias y artefactos), XP, DSDM, ASD, Crystal, Lean y Kanban."
+            ] },
+            { titulo: "Unidad 2 · Proceso de prueba del software", contenidos: [
+              "Qué es probar (una prueba exitosa descubre un error), principios, verificación y validación, y quién prueba (el desarrollador y el equipo independiente).",
+              "La estrategia: unidad, integración (descendente, ascendente, regresión y humo), validación (alfa, beta y revisión de la configuración) y sistema (recuperación, seguridad, resistencia y rendimiento). Depuración. Pruebas funcionales y no funcionales.",
+              "Caja blanca (camino básico y complejidad ciclomática, condición, flujo de datos, bucles) y caja negra (partición equivalente, valores límite, grafos, comparación, tabla ortogonal). Caminos de prueba desde el caso de uso, planilla de casos de prueba, plan de pruebas e informe de resultados."
+            ] },
+            { titulo: "Unidad 3 · Peritaje informático", contenidos: [
+              "El perito: funciones, tipos (de oficio, oficial, de parte y consultor técnico), bases de la actuación (conocimiento, experiencia, ética, objetividad y responsabilidad), responsabilidades y honorarios.",
+              "La pericia en tres etapas (investigación y recopilación, análisis e informe, presentación y defensa), el dictamen (estructura y características: claridad, concisión, fundamentación, justificación y objetividad) y los métodos y técnicas.",
+              "Consultoría, auditoría y peritaje. Seguridad informática (integridad, disponibilidad y confidencialidad), protección del software (física, lógica y jurídica), derechos morales y patrimoniales, leyes argentinas (26.388 de delitos informáticos, 25.506 de firma digital, 25.036 de software) y el Convenio de Budapest."
+            ] },
+            { titulo: "Unidad 4 · Desarrollo del proyecto", contenidos: [
+              "Los procesos del proyecto y su documento: inicio (estudio inicial), planificación (plan de proyecto y sprint 0), desarrollo (documento del software y manual de usuario), monitoreo y control (seguimiento de los sprints) y cierre (sistema funcionando, defensa final y documentos finales con video).",
+              "Descubrimiento del producto (qué construir): modelado de persona, mapa de empatía, visión de producto y mapa de impacto. MVP contra release."
+            ] }
+          ]
+        },
+        material: [
+            { nivel: "esencial", grupo: "Filminas de la cátedra", archivos: [
+              { n: 1, nombre: "Unidad 1 · Los proyectos", detalle: "Proyecto y dirección de proyectos, PMBoK, ciclos de vida, el equipo, causas de fracaso y metodologías ágiles: Scrum, XP, Lean y Kanban (34 págs.)", tipo: "PDF", url: "material/seminario-integrador/teoria/u1-los-proyectos.pdf" },
+              { n: 2, nombre: "Unidad 2 · Proceso de prueba del software", detalle: "Estrategia, tipos de prueba, caja blanca y negra, casos de prueba, plan e informe de resultados (33 págs.)", tipo: "PDF", url: "material/seminario-integrador/teoria/u2-prueba-del-software.pdf" },
+              { n: 3, nombre: "Unidad 3 · Peritaje informático", detalle: "El perito y la pericia, el dictamen, consultoría, auditoría y peritaje, seguridad y protección jurídica del software (24 págs.)", tipo: "PDF", url: "material/seminario-integrador/teoria/u3-peritaje-informatico.pdf" },
+              { n: 4, nombre: "Unidad 4 · Desarrollo del proyecto", detalle: "Los procesos y documentos del proyecto, descubrimiento del producto y MVP contra release, en un solo archivo (9 págs.)", tipo: "PDF", url: "material/seminario-integrador/teoria/u4-desarrollo-del-proyecto.pdf" }
+            ] },
+            { grupo: "Para practicar", archivos: [
+              { n: 5, nombre: "Banco de preguntas", detalle: "Las mismas preguntas del quiz (el cuestionario de Peritaje del aula virtual y las de cada unidad) con la respuesta y por qué, para leer (23 págs.)", tipo: "PDF", url: "material/seminario-integrador/teoria/banco-de-preguntas.pdf" }
+            ] }
+        ],
+        videos: []
+      },
+      {
+        id: "proyecto",
+        titulo: "Proyecto integrador",
+        descripcion: "El trabajo de la materia, en grupo y con Scrum: se elige un tema, se desarrolla el sistema por sprints, se documenta según la guía de la cátedra y se defiende al final con el sistema funcionando. Está el nuestro (Metanoia, 2025), sin los nombres del grupo, para usar de base.",
+        secciones: [],
+        temas: {
+          titulo: "Cómo se hace",
+          unidades: [
+            { titulo: "Los documentos", contenidos: [
+              "Para aprobar el tema: el informe para aprobación de propuestas (ámbito, problemas y propuesta de sistema). Después, el estudio inicial (la organización o el mercado, los procesos afectados, la competencia, problemas y oportunidades).",
+              "El plan de proyecto (producto, objetivo, alcances, requerimientos funcionales y no funcionales, metodología y equipo) y el seguimiento (sprint 0 con capacidad, roles, herramientas, tecnologías, product backlog y story map; cada sprint con su planificación, el sprint backlog y el resultado; la retrospectiva del proyecto).",
+              "La definición del producto (product backlog, épicas y US con criterio de aceptación, diseño de interfaz, casos de prueba y resultados; diagrama de clases, DER, diagramas de transición de estados y la arquitectura con el despliegue) y el manual de usuario."
+            ] },
+            { titulo: "Lo que marcó la cátedra al corregir", contenidos: [
+              "El objetivo del sistema es uno solo y tiene que decir lo mismo en el estudio inicial, el plan de proyecto y la definición del producto. Después de cada cambio, revisar que toda la documentación siga siendo consistente.",
+              "Cada historia de usuario lleva su propio ID (no el RF del requerimiento); la trazabilidad con los requerimientos va en una columna aparte. La historia resumida también lleva el ID de cada US.",
+              "El sprint backlog muestra lo que se propuso y, al final del sprint, el resultado. Nombrar la tecnología concreta que se usa.",
+              "No olvidar los prototipos de interfaz ni el diccionario de datos. El diagrama de clases, con la nomenclatura de UML; con una base de datos relacional, además el DER.",
+              "El análisis de la competencia sirve para definir la propuesta (en qué parecerse y en qué diferenciarse), no para comparar el producto terminado. Para la defensa, pensar cómo se garantiza lo que promete la propuesta (en Metanoia, que fuera un espacio validado) y cerrar con cómo se resolvieron los problemas del estudio inicial."
+            ] }
+          ]
+        },
+        material: [
+            { nivel: "esencial", grupo: "La guía de la cátedra", archivos: [
+              { n: 1, nombre: "Guía de documentación", detalle: "Qué lleva cada documento: el informe para aprobar el tema, el estudio inicial, el plan, el seguimiento, la definición del producto y el manual de usuario (3 págs.)", tipo: "PDF", url: "material/seminario-integrador/proyecto/guia-de-documentacion.pdf" }
+            ] },
+            { nivel: "esencial", grupo: "Nuestro proyecto: Metanoia (2025)", archivos: [
+              { n: 2, nombre: "Estudio inicial", detalle: "Una plataforma web de apoyo emocional y espiritual para mayores de 18: el contexto, los procesos afectados, la competencia y la propuesta (10 págs.)", tipo: "PDF", url: "material/seminario-integrador/proyecto/01-estudio-inicial.pdf", destacado: "Así lo entregamos" },
+              { n: 3, nombre: "Plan de proyecto", detalle: "Objetivo, alcances, requerimientos funcionales y no funcionales, la metodología (Scrum) y el equipo (10 págs.)", tipo: "PDF", url: "material/seminario-integrador/proyecto/02-plan-de-proyecto.pdf" },
+              { n: 4, nombre: "Seguimiento del proyecto", detalle: "El sprint 0 (roles, herramientas, tecnologías y product backlog) y los 5 sprints con su backlog, el resultado y la retrospectiva (33 págs.)", tipo: "PDF", url: "material/seminario-integrador/proyecto/03-seguimiento-de-proyecto.pdf" },
+              { n: 5, nombre: "Definición del producto", detalle: "Épicas e historias de usuario con su criterio de aceptación, interfaces, casos de prueba y resultados, diagrama de clases, DER, estados y arquitectura (27 págs.)", tipo: "PDF", url: "material/seminario-integrador/proyecto/04-definicion-del-producto.pdf" },
+              { n: 6, nombre: "Manual de usuario", detalle: "Los módulos de la plataforma y qué puede hacer cada tipo de usuario, con capturas (11 págs.)", tipo: "PDF", url: "material/seminario-integrador/proyecto/05-manual-de-usuario.pdf" },
+              { n: 7, nombre: "Presentación de la defensa final", detalle: "El problema con datos (OMS y un estudio de la UBA), la propuesta, Scrum y las herramientas, la bitácora de los sprints, las tecnologías y el link al sistema (12 diapositivas)", tipo: "PDF", url: "material/seminario-integrador/proyecto/06-presentacion-final.pdf" }
+            ] }
+        ],
+        videos: [
+            { bloque: "Scrum", titulo: "¿Qué es Scrum?", detalle: "Lo vimos para aprender Scrum y poder organizar el proyecto por sprints", url: "https://www.youtube.com/watch?v=WZ8U_NHVdhI" }
+        ]
+      }
+    ]
+  },
   26: {
     // Comisiones: profesor, opinión y si la recomendás (recomendada: true / false)
     comisiones: [
