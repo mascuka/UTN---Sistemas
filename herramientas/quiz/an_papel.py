@@ -24,6 +24,7 @@ CSS = """
 .an .alu { display: grid; grid-template-columns: 26pt 1fr auto auto; column-gap: 12pt; align-items: center; margin: 6pt 0 3pt;
            border-bottom: .8pt solid #555; padding-bottom: 2pt; font-size: 10.8pt; }
 .an .alu img { width: 20pt; }
+.an .alu.se { grid-template-columns: 1fr auto auto; }
 .an .alu span { text-decoration: underline; }
 .an .alu span.l { min-width: 110pt; } .an .alu span.c { min-width: 60pt; }
 .an .temas { font-style: italic; font-size: 10.4pt; margin: 3pt 0 4pt 12pt; }
@@ -74,11 +75,11 @@ NOTA_55 = 'Para aprobar el presente examen se deberá alcanzar, como mínimo, un
 NOTA_68 = NOTA_55 + ' Para alcanzar una nota de 7(siete) se deberá obtener 68%.'
 
 
-def cab(examen, fecha, tema='', temas='', nota=NOTA_55, curso=True, catedra='Cátedra de Análisis Numérico', crit=None):
-    """encabezado de la cátedra: el recuadro, el escudo con nombre, legajo y curso, los temas y la nota"""
+def cab(examen, fecha, tema='', temas='', nota=NOTA_55, curso=True, catedra='Cátedra de Análisis Numérico', crit=None, escudo=True):
+    """encabezado de la cátedra: el recuadro, el escudo (si la hoja lo trae) con nombre, legajo y curso, los temas y la nota"""
     h = (f'<div class="an"><div class="cab"><div>UTN – FRC – Ingeniería en Sistemas de Información<br>{catedra}</div>'
          f'<div class="d">{examen}{" – " + fecha if fecha else ""}</div><div class="d">{tema}</div></div>'
-         f'<div class="alu"><img src="{SP.escudo_uri()}"><div>Nombre y Apellido:</div><div>Legajo:<span class="l">&nbsp;</span></div>'
+         f'<div class="alu{"" if escudo else " se"}">{f"<img src={chr(34)}{SP.escudo_uri()}{chr(34)}>" if escudo else ""}<div>Nombre y Apellido:</div><div>Legajo:<span class="l">&nbsp;</span></div>'
          f'<div>{"Curso:" if curso else ""}<span class="c">&nbsp;</span></div></div>')
     if temas: h += f'<div class="temas"><u>Temas</u>: {temas}</div>'
     if crit: h += f'<div class="crit"><u>Criterios de Evaluación</u>: {crit}</div>'

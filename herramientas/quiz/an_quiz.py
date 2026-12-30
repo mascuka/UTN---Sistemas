@@ -59,7 +59,21 @@ MUES = [  # muestreo y frecuencia digital
         'Fm = 1/Δt = 10000 Hz; la máxima frecuencia representable es Fm/2 = 5000 Hz ≥ 2000 Hz, así que la muestra es representativa.', PRAC),
     varias('Se muestrea x(t) = 2·cos(2π·1500·t) + 3·sen(2π·50·t) con Fm = 10000 Hz. Indicar las afirmaciones verdaderas:',
            ['*Las frecuencias digitales son f₁ = 0,15 y f₂ = 0,005', '*La muestra es representativa', 'Hay aliasing en la componente de 1500 Hz', 'f₁ = 1500 y f₂ = 50, en ciclos por muestra'],
-           'f = F·Δt = F/Fm: 1500/10000 = 0,15 y 50/10000 = 0,005. Las dos son menores que 0,5: no hay aliasing.', CP),
+           'f = F·Δt = F/Fm: 1500/10000 = 0,15 y 50/10000 = 0,005. Las dos son menores que 0,5: no hay aliasing.', CP),    varias('Se muestrea x(t) = 2·cos(2π·2200·t) + 3·sen(2π·700·t), con 0 ≤ t ≤ 5 s y x(t) = 0 para otros t. Indicar las opciones correctas:',
+           ['*Con Δt = 0,002 s la muestra no es representativa y es idéntica a muestras de 2·cos(2π·200·t) + 3·sen(2π·200·t)',
+            '*Con Δt = 0,0001 s la muestra es representativa y su FFT puede obtenerse con 150000 muestras, muchas de ellas nulas',
+            'Con Δt = 0,002 s la muestra no es representativa y es idéntica a muestras de 2·cos(2π·1400·t) + 3·sen(2π·300·t)',
+            'Con Δt = 0,002 s la muestra es representativa y las frecuencias digitales son f₁ = 4,4 y f₂ = 1,4'],
+           'Hace falta Fm ≥ 2·2200 = 4400 Hz. Con Δt = 0,002 s, Fm = 500 Hz: no es representativa. Las frecuencias digitales se ven por su parte fraccionaria: '
+           '2200·0,002 = 4,4 → 0,4 y 700·0,002 = 1,4 → 0,4, lo mismo que 200·0,002 = 0,4. En cambio 1400·0,002 = 2,8 → 0,2: no coincide. '
+           'Con Δt = 0,0001 s, Fm = 10000 Hz y hay 5/0,0001 = 50000 muestras: la FFT se obtiene con cualquier N ≥ 50000 completando con ceros.', CP),
+    varias('Se muestrea x(t) = 2·cos(2π·200·t) + 3·sen(2π·15·t), con 0 ≤ t ≤ 10 s y x(t) = 0 para otros t. Indicar las opciones correctas:',
+           ['*Con Δt = 0,0005 s la muestra es representativa y su FFT puede obtenerse con 30000 muestras',
+            '*Con Δt = 0,005 s la muestra no es representativa y las frecuencias digitales son f₁ = 1,0 y f₂ = 0,075',
+            'Con Δt = 0,0002 s la muestra es representativa y su FFT puede obtenerse con 10000 muestras',
+            'Con Δt = 0,004 s la muestra es representativa y las frecuencias digitales son f₁ = 0,80 y f₂ = 0,06'],
+           'Hace falta Fm ≥ 400 Hz. Δt = 0,0005 → Fm = 2000 Hz y 20000 muestras ≤ 30000. Δt = 0,005 → Fm = 200 Hz: no representativa; f = F·Δt = 1,0 y 0,075. '
+           'Δt = 0,0002 da 50000 muestras: con 10000 no alcanza. Δt = 0,004 → Fm = 250 Hz &lt; 400: no es representativa.', CP),
 ]
 
 FFT = [  # FFT, relleno con ceros, duración y resolución
@@ -94,6 +108,13 @@ DISC = [  # señales discretas, TF de tiempo discreto y serie discreta
            ['*X(f) es una función continua de f y periódica de período 1', '*Tomando un período de N muestras en f<sub>k</sub> = k/N se obtienen las muestras que calcula la DFT/FFT',
             'X(f) es discreta y no periódica', 'X(f) solo existe si x[n] es periódica'],
            'Una señal discreta tiene espectro periódico (período 1 en f, 2π en ω) y, si es de duración finita, continuo. La DFT toma N muestras de un período, en f<sub>k</sub> = k/N.', CV),
+    varias('Una señal discreta está almacenada en un vector de 100 elementos no nulos. Indicar las opciones correctas sobre su transformada discreta de Fourier:',
+           ['*Se puede obtener adoptando un período N = 500, en las frecuencias f<sub>k</sub> = k·0,002, con k = 0 a 499',
+            '*Se puede obtener con la FFT, guardando la señal en un vector de 200 elementos con 100 de ellos nulos',
+            'Se puede obtener adoptando N = 500, en las frecuencias f<sub>k</sub> = k·0,01, con k = 0 a 100',
+            'Es una función discreta y no periódica de la frecuencia'],
+           'Con N ≥ 100 (completando con ceros) la DFT da N valores en f<sub>k</sub> = k/N, k = 0 … N − 1: con N = 500, f<sub>k</sub> = k/500 = k·0,002. '
+           'La FFT sirve con cualquier N ≥ 100. La DFT es discreta y periódica (se repite cada N valores).', CP),
     varias('Una señal discreta periódica de período N = 8 se representa con su serie de Fourier discreta. Indicar las afirmaciones verdaderas:',
            ['*Tiene 8 armónicas distintas', '*La serie con 8 términos la representa en forma exacta', 'Hacen falta infinitos términos, como en la serie continua', 'Tiene 4 armónicas distintas'],
            'En tiempo discreto e<sup>j2πkn/N</sup> se repite cada N valores de k: solo hay N armónicas distintas y la suma de N términos es exacta (no hay fenómeno de Gibbs).', CV),
@@ -119,6 +140,16 @@ FIR = [  # filtros FIR: sinc, ventanas y convolución
 ]
 _y = conv([1, 2, 4], [4, -3])
 assert _y == [4, 5, 10, -12]
+FIR += [
+    varias('De una señal no nula para 0 ≤ t &lt; 3 s, con F<sub>máx</sub> = 5000 Hz, se obtiene x[n] de N = 200000 elementos con Fm = 40000 Hz. Para eliminar lo que pasa de 1200 Hz se usa un FIR sinc enventanado. Indicar las opciones correctas:',
+           ['*La DFT tiene valores en las frecuencias de 0 a 40000 Hz, cada ΔF = 0,2 Hz', '*La frecuencia de corte digital es fc = 0,03',
+            'x[n] se obtiene con Δt = 3/200000 s', 'La ventana de Hamming debe tener 200000 elementos, como x[n]'],
+           'ΔF = Fm/N = 40000/200000 = 0,2 Hz y k = 0 … N − 1 recorre un período, de 0 a Fm. fc = 1200/40000 = 0,03. Δt = 1/Fm = 1/40000 s '
+           '(hay 3·40000 = 120000 muestras no nulas y el resto son ceros). La ventana tiene tantos elementos como el núcleo, no como la señal.', CP),
+    varias('De una señal no nula para 0 ≤ t &lt; 0,5 s, con F<sub>máx</sub> = 500 Hz, se obtiene x[n] de N = 2000 elementos con Δt = 0,0005 s. Para eliminar lo que pasa de 100 Hz se usa un FIR sinc enventanado. Indicar las opciones correctas:',
+           ['*x[n] tiene 1000 elementos nulos', '*La DFT tiene 2000 muestras separadas ΔF = 1 Hz', 'La frecuencia de corte digital es fc = 0,1', 'El núcleo del filtro debe tener 1000 elementos como mínimo'],
+           'No nulas: 0,5/0,0005 = 1000; nulas: 2000 − 1000 = 1000. Fm = 2000 Hz → ΔF = 2000/2000 = 1 Hz y fc = 100/2000 = 0,05. El largo del núcleo se elige; no depende de la señal.', CP),
+]
 FIR.append(una('x1[n] = [1, 2, 4] para n = 5, 6, 7 y x2[n] = [4, −3] para n = −10, −9. ¿Cuál es y[n] = x1[n] * x2[n]?',
                ['*y[n] = [4, 5, 10, −12] para n = −5 … −2', 'y[n] = [4, 5, 10, −12] para n = 5 … 8', 'y[n] = [4, −3, 8, −6, 16, −12] para n = −5 … 0', 'y[n] = [4, 11, 10, −12] para n = −5 … −2'],
                'Largo 3 + 2 − 1 = 4 y empieza en 5 + (−10) = −5. y[−5] = 1·4 = 4 ; y[−4] = 1·(−3) + 2·4 = 5 ; y[−3] = 2·(−3) + 4·4 = 10 ; y[−2] = 4·(−3) = −12.', CP))

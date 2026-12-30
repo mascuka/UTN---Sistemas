@@ -6882,8 +6882,8 @@ const MATERIAS = {
   // filtros), 2º Parcial (el cuestionario del aula virtual: Fourier en tiempo discreto, muestreo, FFT y filtros FIR) y 3º Parcial (lo
   // que la cátedra llama «2º parcial»: mínimos cuadrados, ecuaciones no lineales y ecuaciones diferenciales), más el laboratorio de
   // Octave y el Final. Archivos en material/analisis-numerico/{p1,p2,p3,tp,final}/, armados con herramientas/quiz/an_material.py
-  // (sin metadatos; las notas de tableta pasadas a imagen para que pesen poco). Los parciales y finales en papel salen de an_p1.py y
-  // an_finales.py (con an_papel.py); el quiz y el banco del cuestionario, de an_quiz.py. Las fotos de los exámenes y las capturas del
+  // (sin metadatos; las notas de tableta pasadas a imagen para que pesen poco). Los parciales y finales en papel salen de an_p1.py,
+  // an_p2.py, an_p3.py y an_finales.py (con an_papel.py); el quiz y el banco del cuestionario, de an_quiz.py. Las fotos de los exámenes y las capturas del
   // campus tienen nombres y notas: no se publican, van transcriptas.
   // Videos: las clases grabadas de la materia y las del intensivo (dos listas del dueño), repartidas por parcial y por tema.
   22: {
@@ -6982,8 +6982,8 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "El cuestionario del aula virtual: Fourier en tiempo discreto, muestreo, FFT y filtros FIR. Son preguntas de «indicar las afirmaciones verdaderas» con números (frecuencia digital, ceros de relleno, duración y resolución de la FFT, largo de una convolución, altura del sinc) y se corrigen todo o nada: hay que marcar todas las correctas y ninguna incorrecta.",
-        secciones: ["teorico", "practico"],
+        descripcion: "El cuestionario del aula virtual: Fourier en tiempo discreto, muestreo, FFT y filtros FIR. Son preguntas de «indicar las afirmaciones verdaderas» con números (frecuencia digital, ceros de relleno, duración y resolución de la FFT, largo de una convolución, altura del sinc) y se corrigen todo o nada: hay que marcar todas las correctas y ninguna incorrecta. En la reparcialización se toma en papel: cuatro cuestiones de «seleccionar la o las opciones correctas», donde cada opción mal elegida resta.",
+        secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/an-2do-parcial.json",
         quizSecciones: [
           { t: "Muestreo", u: "U4", d: "Teorema del muestreo, frecuencia digital y aliasing" },
@@ -7009,7 +7009,7 @@ const MATERIAS = {
         },
         teorico: { material: [
             { n: 1, nombre: "Resumen de Fourier discreto, muestreo y filtros", detalle: "Todo lo del cuestionario en limpio: señales discretas, serie y transformada discreta, FFT, muestreo, convolución y filtros FIR con ventanas (28 págs.)", tipo: "PDF", url: "material/analisis-numerico/p2/teorico/resumen-fourier-discreto-muestreo-filtros.pdf" },
-            { n: 2, nombre: "Banco de preguntas", detalle: "Las 20 preguntas del quiz por tema, con la respuesta y el porqué (8 págs.)", tipo: "PDF", url: "material/analisis-numerico/p2/teorico/banco-de-preguntas.pdf" }
+            { n: 2, nombre: "Banco de preguntas", detalle: "Las 25 preguntas del quiz por tema, con la respuesta y el porqué (10 págs.)", tipo: "PDF", url: "material/analisis-numerico/p2/teorico/banco-de-preguntas.pdf" }
         ], videos: [
             { lista: "Clases grabadas", bloque: "Fourier en tiempo discreto", titulo: "Fourier y el sonido (parte 1 de 2)", url: "https://www.youtube.com/watch?v=85tNClOueQs" },
             { lista: "Clases grabadas", bloque: "Muestreo y filtros FIR", titulo: "Fourier y el sonido (parte 2 de 2): audio en tiempo real", url: "https://www.youtube.com/watch?v=g4ER4qQt6Vw" },
@@ -7017,13 +7017,18 @@ const MATERIAS = {
         ] },
         practico: { material: [
             { nivel: "esencial", nombre: "Ejercicios clave del cuestionario", detalle: "Las cuentas que se repiten, a mano: frecuencia digital, ceros, duración y resolución de la FFT, convolución discreta y filtros (4 págs.)", tipo: "PDF", url: "material/analisis-numerico/p2/practico/ejercicios-clave.pdf" }
-        ], videos: [] }
+        ], videos: [] },
+        parciales: { material: [
+            { nombre: "Reparcialización 28/02/2025 · (1)", nota: "Resuelto", detalle: "Periodicidad de 3sen(2π·6/9·n), muestreo de 2cos(2π1500t) + 3sen(2π50t) opción por opción, FFT y filtro con N = 10000 y la convolución [1,2,4] * [4,−3] (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p2/parciales/parcial-2025-02-28-reparcializacion-1-resuelto.pdf" },
+            { nombre: "Reparcialización · (2)", nota: "Resuelto", detalle: "La DFT de una señal con N1 elementos no nulos, muestreo de 2cos(2π200t) + 3sen(2π15t), filtro con N = 2000 y la misma convolución (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p2/parciales/parcial-reparcializacion-2-resuelto.pdf" },
+            { nombre: "Cuestionario en papel", nota: "Resuelto", detalle: "La DFT de 100 elementos con N = 500, aliasing de 2cos(2π2200t) + 3sen(2π700t) con Δt = 0,002, filtro con N = 200000 y la convolución [2,0,2] * [1,1] (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p2/parciales/cuestionario-100-elementos-resuelto.pdf" }
+        ] }
       },
       {
         id: "p3",
         titulo: "3º Parcial",
         descripcion: "Lo que la cátedra llama «2º parcial»: mínimos cuadrados, ecuaciones no lineales y ecuaciones diferenciales. En papel: un ajuste por mínimos cuadrados con dos funciones (cuál aproxima mejor), un Newton-Raphson con una aplicación (ingresos y egresos, oferta y demanda) con dx ≤ 10⁻³, dos pasos de Euler mejorado o Runge-Kutta, y teoría (punto fijo, la convergencia cuadrática de Newton, la deducción de Euler mejorado o las ecuaciones normales).",
-        secciones: ["teorico", "practico"],
+        secciones: ["teorico", "practico", "parciales"],
         temas: {
           titulo: "Temas que entran",
           unidades: [
@@ -7063,7 +7068,18 @@ const MATERIAS = {
             { nombre: "Guía de mínimos cuadrados resuelta", detalle: "De la cátedra (7 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/guia-minimos-cuadrados-resuelta.pdf" },
             { nombre: "Ecuaciones no lineales: clase práctica y guía", detalle: "La clase práctica de la cátedra y la guía de ejercitación (16 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/ecuaciones-no-lineales-clase-practica.pdf" },
             { nombre: "Guías de ecuaciones diferenciales resueltas", detalle: "Los TP 3 y 4 de la cátedra y las guías de primer orden y de orden superior, resueltos con sus tablas: Euler, Euler mejorado, Runge-Kutta de orden 4 y sistemas (19 págs.)", tipo: "PDF", url: "material/analisis-numerico/p3/practico/guias-ecuaciones-diferenciales-resueltas.pdf" }
-        ], videos: [] }
+        ], videos: [] },
+        parciales: { material: [
+            { nombre: "3º parcial 25/06/2022 · T.2", nota: "Resuelto", detalle: "Accidentes según controles (c₁e⁻⁰·⁵ˣ + c₂x contra 8e⁻⁰·⁵ˣ), sueldo bruto menos neto con Newton-Raphson, una ecuación de tercer orden con Euler, teoría de mínimos cuadrados y el gráfico de dos pasos de Euler (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2022-06-25-resuelto.pdf" },
+            { nombre: "3º parcial 08/11/2022 · 3K6 T.2", nota: "Resuelto", detalle: "Impuesto según la edad con tres coeficientes y Gauss, dos aviones a la misma altura con Newton-Raphson, la temperatura de un líquido (orden 2) con Euler mejorado, la fórmula de Newton-Raphson con 3 pasos y Euler mejorado (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2022-11-08-resuelto.pdf" },
+            { nombre: "3º parcial 25/11/2023 · Tema 1", nota: "Resuelto", detalle: "c₁ln(x+2) + c₂x contra −2x² + 13,6x, el máximo del beneficio de una moto con Newton-Raphson, y′(6,5) de una ecuación de orden 2 con Euler mejorado, marco teórico de mínimos cuadrados y Euler mejorado (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2023-11-25-tema-1-resuelto.pdf" },
+            { nombre: "3º parcial 25/11/2023 · Tema 2", nota: "Resuelto", detalle: "La otra versión: −0,7x² + 8x, beneficio 0,08x³ − 4x − 7sen x, y′(5,5) con Euler mejorado y la misma teoría (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2023-11-25-tema-2-resuelto.pdf" },
+            { nombre: "3º parcial 27/11/2024 · Tema 2", nota: "Resuelto", detalle: "Graduados según el promedio (c₁x² + c₂x contra 0,4x + 4), el x más cercano a 0 con f(x) = 1,5, dos pasos de Euler mejorado, teoría de mínimos cuadrados y punto fijo con su convergencia (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2024-11-27-resuelto.pdf" },
+            { nombre: "3º parcial 26/06/2025 · T.1.1", nota: "Resuelto", detalle: "Ventas según compras con tarjeta (c₁x + c₂ln(0,3x)), cuándo el costo iguala a las ventas, Euler mejorado, el funcional S y la convergencia cuadrática de Newton-Raphson (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2025-06-26-resuelto.pdf" },
+            { nombre: "3º parcial 22/11/2025 · T.2", nota: "Resuelto", detalle: "Viscosidad (0,1x² + 0,2ln x contra c₁x + c₂e⁰·⁰³ˣ), el máximo de la ganancia de chips con Newton-Raphson, Runge-Kutta de orden 4, la convergencia de punto fijo y teoría de mínimos cuadrados (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2025-11-22-resuelto.pdf" },
+            { nombre: "3º parcial 25/11/2025 · T.2", nota: "Resuelto", detalle: "−0,28x² + 3,47x − 0,26 contra C₁x² + C₂ln x, cuándo la ganancia supera 65 millones (en años, meses y días), Euler mejorado, la convergencia cuadrática de Newton-Raphson y el gráfico de Euler mejorado (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-2025-11-25-resuelto.pdf" },
+            { nombre: "3º parcial sin fecha", nota: "Resuelto", detalle: "c₁x + c₂e⁰·⁰⁴ˣ y si conviene 0,17x² + 7, la mayor raíz positiva justificando el intervalo, Euler mejorado, la fórmula de Newton-Raphson (¿punto fijo es un caso de Newton?) y Euler mejorado (1 pág.)", tipo: "PDF", url: "material/analisis-numerico/p3/parciales/parcial-sin-fecha-resuelto.pdf" }
+        ] }
       },
       {
         id: "tp",
