@@ -6445,3 +6445,927 @@ f: AV1
 - PIRE ≈ 54,4 dBm y sensibilidad ≈ −126 dBm
 ex: PIRE = 30 dBm − 3 dB (cable) − 0,6 dB (conectores) + 28 dBi = 54,4 dBm. Pérdida en el espacio libre = 92,4 + 20·log 12 + 20·log 100 = 154 dB. P<sub>Rx</sub> = 54,4 − 154 + 20 − 6 − 0,6 = −86,2 dBm. Sensibilidad = −86,2 − 20 = −106 dBm.
 f: PRAC
+
+// ───────── Preguntas con figura (recortadas del aula virtual por com_figuras.py y com_campus.py) ─────────
+
+# P1 | Señales, Fourier y ancho de banda
+
+? Indique qué representa la figura (señales y espectros, figura 1):
+img: p1-espectro-1.png
++ La representación en el tiempo de una señal periódica (tren de pulsos cuadrados)
+- El espectro de una señal de información digital (aperiódica)
+- El espectro de un tren de pulsos cuadrados periódicos
+- El espectro de una señal senoidal pura
+ex: El eje horizontal es <b>t</b> (marcado en −2T, −T, T, 2T) y los pulsos se repiten cada T: es la señal en el tiempo, no un espectro.
+f: AV1
+
+? Indique qué representa la figura (señales y espectros, figura 2):
+img: p1-espectro-2.png
+- La representación en el tiempo de una señal periódica (tren de pulsos cuadrados)
++ El espectro de una señal de información digital (aperiódica)
+- El espectro de un tren de pulsos cuadrados periódicos
+- El espectro de una señal senoidal pura
+ex: Es F(ω): una curva continua con forma de sinc. Un pulso que no se repite (señal aperiódica) tiene espectro <b>continuo</b>; si se repitiera, el espectro serían rayas.
+f: AV1
+
+? Indique qué representa la figura (señales y espectros, figura 3):
+img: p1-espectro-3.png
+- La representación en el tiempo de una señal periódica (tren de pulsos cuadrados)
+- El espectro de una señal de información digital (aperiódica)
++ El espectro de un tren de pulsos cuadrados periódicos
+- El espectro de una señal senoidal pura
+ex: Son rayas (los coeficientes C<sub>n</sub>, un armónico en cada múltiplo de la fundamental) con envolvente sinc: el espectro <b>discreto</b> de una señal periódica.
+f: AV1
+
+? Indique cuál de los siguientes gráficos corresponde al espectro de una señal portadora:
++ [[p1-portadora-b.png]]
+- [[p1-portadora-a.png]]
+- [[p1-portadora-c.png]]
+- [[p1-portadora-d.png]]
+- [[p1-portadora-e.png]]
+ex: La portadora es una senoidal pura de frecuencia f<sub>c</sub>: su espectro son dos rayas (impulsos) en ±f<sub>c</sub>. Las dos bandas alrededor de ±f<sub>c</sub> son una señal ya modulada (AM), la de −W a W es la información en banda base, y las otras dos opciones son señales en el tiempo, no espectros.
+f: AV1
+
+? Indique cuál de las siguientes figuras corresponde al espectro de una señal digital constituida por un tren de pulsos rectangulares periódicos:
++ [[p1-tren-b.png]]
+- [[p1-tren-a.png]]
+- [[p1-tren-c.png]]
+- [[p1-tren-d.png]]
+- [[p1-tren-e.png]]
+ex: Por ser periódica, su espectro es de rayas (discreto) con envolvente sinc. La curva continua (la sinc sola) es el espectro de un pulso que no se repite; los pulsos sobre el eje t, la onda cuadrada armada con pocos armónicos y el dibujo del pulso que viaja son señales en el tiempo, no espectros.
+f: AV1
+
+? Seleccione las afirmaciones correctas sobre la señal de la figura:
+img: p1-gibbs.png
++ Es la representación en el tiempo de un tren de pulsos cuadrados periódicos
++ Su espectro posee una cantidad finita de armónicos
++ Las oscilaciones en los extremos de los pulsos se mantienen dentro del 9% del valor de pico (sobrepico conocido como fenómeno de Gibbs)
+- Las oscilaciones en los extremos de los pulsos se achican a medida que se toman más armónicos, hasta desaparecer
+- Su espectro posee infinitos armónicos
+ex: Es una onda cuadrada armada con una suma <b>finita</b> de armónicos (por eso las oscilaciones en los flancos). Al sumar más armónicos las oscilaciones se angostan, pero el sobrepico sigue cerca del 9%: es el fenómeno de Gibbs. Una cuadrada perfecta necesitaría infinitos.
+f: AV1
+
+# P1 | Códigos de línea
+
+? Indique si la siguiente secuencia de bits codificada en HDB3 es correcta o tiene algún error; en tal caso, seleccione la opción correcta (bits 10000011000001):
+img: p1-hdb3.png
++ Está incorrecta: falta un bit positivo en el lugar 9
+- Está incorrecta: hay un bit negativo de más en el lugar 1
+- Está incorrecta: hay un bit positivo de más en el lugar 7
+- Está incorrecta: hay un bit positivo de más en el lugar 12
+- Está correcta
+ex: Los ceros 2 a 5 van como 000V (un pulso desde la última violación, impar) con V = −. Después vienen + y − (lugares 7 y 8): dos pulsos, par, así que los ceros 9 a 12 van como <b>B00V</b> con B = + y V = +. En la figura el lugar 12 tiene la V positiva, pero el 9 quedó en cero: falta el pulso B positivo.
+f: AV1
+
+? Indique si la siguiente secuencia de bits codificada en HDB3 es correcta o tiene algún error; en tal caso, seleccione la opción correcta (bits 0000011100001):
+img: p1-hdb3-2.png
++ Está incorrecta: falta un bit positivo en el lugar 8
+- Está correcta
+- Está incorrecta: hay un bit negativo de más en el lugar 7
+- Está incorrecta: hay un bit positivo de más en el lugar 12
+- Está incorrecta: falta un bit negativo en el lugar 1
+ex: Los ceros 1 a 4 van como 000V con V = −. Los unos 6, 7 y 8 alternan desde ese −: <b>+ − +</b>. Desde la V hubo tres pulsos (impar), así que los ceros 9 a 12 van como 000V con V = + (repite el último pulso), y el 13 vuelve a alternar (−). En la figura el lugar 8 quedó en cero: falta el pulso positivo.
+f: AV1
+
+? Teniendo en cuenta la secuencia de bits y la estrategia para construir el código B8ZS, indique cuál de las opciones está correcta:
+img: p1-b8zs-estrategia.png
++ [[p1-b8zs-e.png]]
+- [[p1-b8zs-a.png]]
+- [[p1-b8zs-b.png]]
+- [[p1-b8zs-c.png]]
+- [[p1-b8zs-d.png]]
+ex: Bits 1100000000110000010, empezando con +: los dos unos van + −. Los 8 ceros siguen a un pulso −, así que van como <b>000−+0+−</b>. Los unos 11 y 12 vuelven a alternar (+ −), los 5 ceros quedan en 0 porque no llegan a 8, y el último uno es +.
+f: AV1
+
+? Indique de qué código de línea se trata (figura 1):
+img: p1-linea-1.png
++ Bipolar-AMI
+- B8ZS
+- HDB3
+- NRZ-L
+- Manchester
+ex: Los unos alternan + y − y los ceros quedan en cero, aun la racha de 8 ceros seguidos: es AMI sin sustituciones. En B8ZS esos 8 ceros llevarían el patrón 000VB0VB.
+f: AV1
+
+? Indique de qué código de línea se trata (figura 2):
+img: p1-linea-2.png
+- Bipolar-AMI
++ B8ZS
+- HDB3
+- NRZ-L
+- Manchester
+ex: Es AMI, pero los 8 ceros seguidos van reemplazados por <b>000VB0VB</b> (dos violaciones y dos pulsos bipolares): eso es B8ZS. HDB3 sustituye de a 4 ceros (000V o B00V).
+f: AV1
+
+? ¿A qué secuencia binaria corresponde la gráfica del código de línea AMI de la figura?
+img: p1-ami.png
++ 01001110
+- 11010010
+- 01001100
+- 11001010
+ex: En AMI los ceros van en cero y cada uno es un pulso que alterna + y −. Por intervalo: 0, +, 0, 0, −, +, −, 0 → <b>01001110</b>.
+f: PRE1
+
+? La señal de la figura transmite los bits 1101001. ¿Qué código de línea es? (gráfico 1)
+img: p1-codigo-1.png
++ RZ unipolar
+- RZ polar
+- NRZ polar (NRZ-L)
+- NRZ unipolar
+- Manchester
+ex: Cada uno es un pulso positivo que vuelve a cero a la mitad del bit, y los ceros quedan en cero: retorno a cero (RZ) con un solo nivel distinto de cero (unipolar).
+f: AV1
+
+? La señal de la figura transmite los bits 1101001. ¿Qué código de línea es? (gráfico 2)
+img: p1-codigo-2.png
+- RZ unipolar
++ RZ polar
+- NRZ polar (NRZ-L)
+- Bipolar-AMI
+- Manchester
+ex: Los unos son medio bit en +V y los ceros medio bit en −V, y siempre vuelve a cero a la mitad: RZ polar. No es AMI porque los unos no alternan y los ceros sí tienen pulso.
+f: AV1
+
+? La señal de la figura transmite los bits 1101001. ¿Qué código de línea es? (gráfico 3)
+img: p1-codigo-3.png
+- RZ polar
++ NRZ polar (NRZ-L)
+- NRZ unipolar
+- Manchester
+- Manchester diferencial
+ex: Los unos ocupan todo el bit en +V y los ceros todo el bit en −V, sin volver a cero: NRZ polar (NRZ-L).
+f: AV1
+
+? La señal de la figura transmite los bits 1101001. ¿Qué código de línea es? (gráfico 4)
+img: p1-codigo-4.png
+- RZ polar
+- NRZ polar (NRZ-L)
++ Manchester
+- Manchester diferencial
+- NRZ unipolar
+ex: Hay una transición en la mitad de cada bit, y en el borde entre bits solo cuando los dos bits son iguales (entre el 1º y el 2º, 1 y 1, y entre el 5º y el 6º, 0 y 0): cada bit tiene siempre la misma transición, que es Manchester. En el diferencial lo que manda es si hay o no transición al empezar cada bit.
+f: AV1
+
+? La señal de la figura transmite los bits 1101001. ¿Qué código de línea es? (gráfico 5)
+img: p1-codigo-5.png
+- RZ unipolar
+- NRZ polar (NRZ-L)
++ NRZ unipolar
+- Bipolar-AMI
+- Manchester
+ex: Los unos ocupan todo el bit en +V y los ceros quedan en 0 V: NRZ unipolar (tiene componente continua).
+f: AV1
+
+# P1 | Modulación
+
+? ¿A qué tipo de modulación corresponde la siguiente constelación? (constelación 1; solo la sigla)
+img: p1-constelacion.png
+= 16PSK | 16-PSK | 16 PSK
+ph: por ejemplo QPSK
+ex: Son 16 puntos sobre una misma circunferencia: todos tienen la misma amplitud y solo cambia la fase → 16PSK (4 bits por símbolo).
+f: AV1
+
+? ¿A qué tipo de modulación corresponde la siguiente constelación? (constelación 2; solo la sigla)
+img: p1-constelacion-2.png
+= 16QAM | 16-QAM | 16 QAM
+ph: por ejemplo QPSK
+ex: Son 16 puntos en una grilla de 4 × 4, sobre tres circunferencias distintas: cambian la amplitud y la fase → 16QAM (4 bits por símbolo).
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 1):
+img: p1-mod-1.png
++ BPSK
+- QPSK
+- 8PSK
+- ASK
+- FSK
+ex: Amplitud y frecuencia constantes; la fase salta 180° en algunos lugares. Con dos fases posibles es BPSK (1 bit por símbolo).
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 2):
+img: p1-mod-2.png
+- BPSK
+- QPSK
++ 8PSK
+- 16QAM
+- FSK
+ex: Amplitud y frecuencia constantes y la fase de cada símbolo anotada arriba (157,5°, 247,5°…, de a 45°): ocho fases posibles → 8PSK (3 bits por símbolo).
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 3):
+img: p1-mod-3.png
+- BPSK
++ QPSK
+- 8PSK
+- ASK
+- FSK
+ex: Amplitud y frecuencia constantes y saltos de fase de 90°: cuatro fases posibles → QPSK (2 bits por símbolo).
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 4):
+img: p1-mod-4.png
+- BPSK
+- ASK
++ 4ASK
+- FSK
+- 16QAM
+ex: La frecuencia y la fase no cambian; la amplitud baja de a escalones, cuatro niveles distintos → 4ASK (2 bits por símbolo).
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 5):
+img: p1-mod-5.png
+- BPSK
+- 4ASK
++ FSK
+- QPSK
+- AM
+ex: La amplitud es constante y lo que cambia es la frecuencia: hay tramos de ondas más apretadas y otros más abiertas → FSK.
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 6):
+img: p1-mod-6.png
++ FSK
+- ASK
+- PSK
+- AM
+- FM
+ex: Arriba están los datos (digitales) y abajo la portadora: con los unos va una frecuencia y con los ceros otra, con la misma amplitud → FSK.
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 7):
+img: p1-mod-7.png
+- FSK
+- PSK
++ AM
+- FM
+- ASK
+ex: La frecuencia es fija y la amplitud de la portadora sigue a una señal analógica (la envolvente punteada) → AM.
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 8):
+img: p1-mod-8.png
+- FSK
+- PSK
+- AM
++ FM
+- ASK
+ex: La amplitud es constante y la frecuencia varía de forma continua (se aprieta y se abre de a poco): una señal analógica modulando en frecuencia → FM.
+f: AV1
+
+? Indique a qué tipo de modulación corresponde el gráfico (modulación 9):
+img: p1-mod-9.png
+- FSK
++ PSK
+- AM
+- FM
+- ASK
+ex: Arriba están los datos y abajo la portadora, con amplitud y frecuencia constantes: en cada cambio de bit la onda se da vuelta (salto de fase de 180°) → PSK.
+f: AV1
+
+# P2 | PCM y multiplexación
+
+? Identifique el tipo de multiplexación de la figura (multiplexación 1):
+img: p1-mux-1.png
++ TDM
+- FDM
+- CDM
+- WDM
+ex: Las muestras de cada canal (cada color) salen una detrás de otra por la misma línea, cada una en su ranura de tiempo: multiplexación por división de tiempo.
+f: AV1
+
+? Identifique el tipo de multiplexación de la figura (multiplexación 2):
+img: p1-mux-2.png
+- TDM
+- FDM
++ CDM
+- WDM
+ex: Todos los canales ocupan toda la frecuencia y todo el tiempo a la vez (las capas apiladas): se separan por el código de cada uno → CDM.
+f: AV1
+
+? Identifique el tipo de multiplexación de la figura (multiplexación 3):
+img: p1-mux-3.png
+- TDM
++ FDM
+- CDM
+- WDM
+ex: Cada canal queda en su banda de frecuencias (f<sub>1</sub> a f<sub>5</sub>), separadas por bandas de guarda, y se suman en una banda base multicanal: multiplexación por división de frecuencia.
+f: AV1
+
+? Identifique el tipo de multiplexación de la figura (multiplexación 4):
+img: p1-mux-4.png
+- TDM
+- FDM
+- CDM
++ WDM
+ex: Cada señal va en una longitud de onda distinta (λ<sub>1</sub> a λ<sub>4</sub>) por una sola fibra: multiplexación por división de longitud de onda, la FDM de la fibra óptica.
+f: AV1
+
+? ¿Qué etapa de la conversión PCM muestra la figura? (PCM 1)
+img: p1-pcm-3.png
++ La señal original (analógica)
+- El muestreo
+- La cuantificación
+- La codificación
+ex: Es una curva continua en amplitud y en tiempo: la señal analógica antes de convertirla.
+f: AV1
+
+? ¿Qué etapa de la conversión PCM muestra la figura? (PCM 2)
+img: p1-pcm-2.png
+- La señal original (analógica)
++ El muestreo
+- La cuantificación
+- La codificación
+ex: Se toman valores de la señal a intervalos regulares (los pulsos sobre la curva): es el muestreo, que da una señal PAM. Las amplitudes todavía son las de la señal.
+f: AV1
+
+? ¿Qué etapa de la conversión PCM muestra la figura? (PCM 3)
+img: p1-pcm-4.png
+- La señal original (analógica)
+- El muestreo
++ La cuantificación
+- La codificación
+ex: Cada muestra se lleva al nivel más cercano de una escala fija (los escalones de la izquierda, con su código de 4 bits a la derecha): es la cuantificación.
+f: AV1
+
+? ¿Qué etapa de la conversión PCM muestra la figura? (PCM 4)
+img: p1-pcm-1.png
+- La señal original (analógica)
+- El muestreo
+- La cuantificación
++ La codificación
+ex: Cada nivel cuantificado se pasó a su código binario y se transmite como una secuencia de bits: es la codificación, el último paso de PCM.
+f: AV1
+
+# P2 | Cables y cableado estructurado
+
+? La herramienta de la figura se usa para (seleccione todas las que correspondan):
+img: p2-herramienta.png
++ Conectar los cables UTP a un panel de conexión (patch panel) en el armario
++ Impactar un jack RJ45 en la toma de pared (roseta)
+- Empalmar dos fibras ópticas multimodo
+- Empalmar dos fibras ópticas monomodo
+- Crimpear un conector RJ45 a un cable UTP
+ex: Es una herramienta de impacto (punch down): empuja cada hilo en el contacto de inserción (IDC) del patch panel o del jack de la roseta y corta el sobrante. El plug RJ45 se arma con la pinza crimpeadora y las fibras se empalman por fusión o con conectores.
+f: AV2
+
+? ¿Para qué se usa la herramienta de la figura?
+img: p2-herramienta-2.png
++ Crimpear un conector RJ45 a un cable UTP
+- Impactar un jack RJ45 en la toma de pared (roseta)
+- Armar un panel de conexión (patch panel) en el armario
+- Empalmar dos fibras ópticas multimodo
+- Empalmar dos fibras ópticas monomodo
+ex: Es la pinza crimpeadora: aprieta los contactos del plug RJ45 sobre los hilos del cable (para armar patch cords). El jack y el patch panel se arman con la herramienta de impacto.
+f: AV2
+
+? Indicar a qué tipo de perturbación hace referencia la siguiente figura:
+img: p2-anext.png
++ ANEXT
+- Mapa de cableado incorrecto
+- Interferencias electromagnéticas externas (EMI)
+- PSNEXT
+- PSFEXT
+ex: La que perturba es la señal de un cable vecino sobre otro del mismo mazo: diafonía entre cables distintos (Alien NEXT). PSNEXT y PSFEXT son la suma de lo que inducen los otros pares del mismo cable.
+f: AV2
+
+? Si tengo un cable armado como el de la figura, lo usaré para conectar:
+img: p2-t568a.png
++ Una PC a un Switch
++ Un Switch a un Router
++ Un Access Point a un Router
+- Dos Switch entre sí
+- Dos DTE entre sí
+- Dos PC entre sí
+- Dos Módems entre sí
+ex: Las dos puntas con T568A dan un cable <b>directo</b> (cada pin con el mismo pin): sirve entre equipos de distinto tipo, como la PC y el switch, el switch y el router, o el access point y el router (en sus puertos LAN). Entre equipos iguales (dos PC, dos switch, dos DTE, dos módems) va el cable cruzado, T568A en una punta y T568B en la otra.
+f: AV2
+
+? Identifique el tipo de cable de la figura (cable 1):
+img: p2-cable-1.png
++ UTP
+- FTP
+- STP
+- Coaxil
+- Multipar telefónico
+ex: Los cuatro pares trenzados van sueltos bajo la cubierta, sin ninguna pantalla: par trenzado sin blindaje (UTP).
+f: AV2
+
+? Identifique el tipo de cable de la figura (cable 2):
+img: p2-cable-2.png
+- UTP
++ FTP
+- STP
+- Coaxil
+- Multipar telefónico
+ex: Los cuatro pares van juntos dentro de una sola lámina metálica (foil) que los envuelve a todos: FTP.
+f: AV2
+
+? Identifique el tipo de cable de la figura (cable 3):
+img: p2-cable-3.png
+- UTP
+- FTP
++ STP
+- Coaxil
+- Multipar telefónico
+ex: Cada par tiene su propia pantalla metálica alrededor: par trenzado blindado (STP).
+f: AV2
+
+? Identifique el tipo de conductor de la figura (conductor 1):
+img: p2-conductor-1.png
++ UTP
+- FTP
+- STP
+- S-FTP
+ex: Los pares trenzados salen directo de la cubierta, sin lámina ni malla: UTP.
+f: AV2
+
+? Identifique el tipo de conductor de la figura (conductor 2):
+img: p2-conductor-2.png
+- UTP
++ FTP
+- STP
+- S-FTP
+ex: Bajo la cubierta hay una lámina metálica (foil) que envuelve a todos los pares juntos: FTP.
+f: AV2
+
+? Identifique el tipo de conductor de la figura (conductor 3):
+img: p2-conductor-3.png
+- UTP
+- FTP
++ STP
+- S-FTP
+ex: Tiene una malla trenzada (blindaje) que envuelve a los pares: STP.
+f: AV2
+
+? Identifique el tipo de conductor de la figura (conductor 4):
+img: p2-conductor-4.png
+- UTP
+- FTP
+- STP
++ S-FTP
+ex: Tiene las dos protecciones: una malla exterior (S) y lámina metálica (FTP) sobre los pares: S-FTP, el de mayor protección contra interferencias.
+f: AV2
+
+# P2 | Fibra óptica
+
+? ¿Qué tipo de fibra óptica corresponde a la fila 1 de la figura?
+img: p2-fibras.png
++ Monomodo (SM)
+- Multimodo de salto de índice (MM)
+- Multimodo de índice gradual (MM)
+- Multimodo de índice positivo
+ex: Núcleo muy fino (el punto blanco chico), la luz va en línea recta por un solo camino y el pulso de salida casi no se ensancha: monomodo.
+f: AV2
+
+? ¿Qué tipo de fibra óptica corresponde a la fila 2 de la figura?
+img: p2-fibras.png
+- Monomodo (SM)
++ Multimodo de salto de índice (MM)
+- Multimodo de índice gradual (MM)
+- Multimodo de índice único
+ex: Núcleo grande con el índice en escalón: los rayos rebotan en zigzag por caminos de distinto largo y el pulso de salida sale muy ensanchado (dispersión modal): multimodo de salto de índice.
+f: AV2
+
+? ¿Qué tipo de fibra óptica corresponde a la fila 3 de la figura?
+img: p2-fibras.png
+- Monomodo (SM)
+- Multimodo de salto de índice (MM)
++ Multimodo de índice gradual (MM)
+- Multimodo de índice positivo
+ex: El índice baja de a poco del centro hacia afuera, así que los rayos se curvan en vez de rebotar y llegan casi juntos: el pulso se ensancha menos que en salto de índice. Es multimodo de índice gradual.
+f: AV2
+
+# P2 | Satélites, telefonía celular e inalámbricos
+
+? En la arquitectura del satélite de comunicaciones de la figura, ¿qué son los elementos 1 y 5?
+img: p2-satelite.png
++ Paneles solares
+- Antenas
+- Sistema de propulsión
+- Transponder
+- Sistema de estabilización
+ex: Son las dos alas a los costados del cuerpo del satélite: los paneles solares, que dan la energía (y cargan las baterías para cuando pasa por la sombra de la Tierra).
+f: AV2
+
+? En la arquitectura del satélite de comunicaciones de la figura, ¿qué es el elemento 2?
+img: p2-satelite.png
++ Sistema de propulsión
+- Paneles solares
+- Cámaras fotográficas
+- Transponder
+- Combustible
+ex: Es el sistema de propulsión: los motores que mantienen al satélite en su posición orbital (con el combustible que lleva, el que limita su vida útil).
+f: AV2
+
+? En la arquitectura del satélite de comunicaciones de la figura, ¿qué son los elementos 3 y 6?
+img: p2-satelite.png
++ Transponder
+- Paneles solares
+- Sistema de control y telemando
+- Antenas
+- Sistema de estabilización
+ex: Son las dos partes del transponder: la que recibe el enlace ascendente (filtro, preamplificador y convertidor de bajada, el 3) y la que amplifica la señal y la manda de vuelta a la Tierra (amplificador de potencia y filtro, el 6).
+f: AV2
+
+? En la arquitectura del satélite de comunicaciones de la figura, ¿qué es el elemento 4?
+img: p2-satelite.png
++ Sistema de control y telemando
+- Transponder
+- Sistema de propulsión
+- Cámaras fotográficas
+- Paneles solares
+ex: Es el bloque de telemetría, rastreo y control, con las baterías, el combustible y el control térmico: el sistema de control y telemando, con el que la estación terrena maneja el satélite.
+f: AV2
+
+? Indique qué tipo de técnica de acceso múltiple corresponde al gráfico (acceso 1):
+img: p2-acceso-1.png
++ FDMA
+- TDMA
+- CDMA
+- OFDMA
+ex: Cada usuario tiene su propia banda de frecuencia (de 30 kHz) todo el tiempo: acceso múltiple por división de frecuencia.
+f: AV2
+
+? Indique qué tipo de técnica de acceso múltiple corresponde al gráfico (acceso 2):
+img: p2-acceso-2.png
+- FDMA
+- TDMA
++ CDMA
+- OFDMA
+ex: Todos los usuarios ocupan toda la banda todo el tiempo, uno encima del otro: se separan por el código de cada uno → CDMA.
+f: AV2
+
+? Indique qué tipo de técnica de acceso múltiple corresponde al gráfico (acceso 3):
+img: p2-acceso-3.png
+- FDMA
++ TDMA
+- CDMA
+- OFDMA
+ex: Los usuarios (1, 2, 3) se turnan en la misma frecuencia, cada uno en su ranura de tiempo: acceso múltiple por división de tiempo.
+f: AV2
+
+# P3 | Ruido y perturbaciones
+
+? Al observar el siguiente diagrama de ojos, ¿cuántos niveles de tensión podemos asegurar que posee el código de banda base de la señal recibida?
+img: p3-ojo.png
++ El código transmitido posee 8 niveles de tensión
+- El código transmitido posee 7 niveles de tensión
+- El código transmitido posee 6 niveles de tensión
+- No se pueden determinar los niveles de tensión con la información gráfica
+ex: En el instante de muestreo (t = 0,15 s) se ven 7 ojos apilados. Cada ojo queda entre dos niveles, así que M = ojos + 1 = 7 + 1 = <b>8</b> niveles.
+f: AV2
+
+? Determine cuál de las siguientes capturas de pantalla de un osciloscopio muestra una señal con ISI:
+img: p3-ojos.png
++ Los gráficos A y C
+- El gráfico A
+- El gráfico B
+- El gráfico C
+ex: Sin ISI todas las trazas pasan por los mismos puntos en el instante de muestreo (t/T = 0, 1, 2), como en el B. En el A y en el C, en ese instante cada nivel se abre en dos (las trazas dependen de los símbolos vecinos): eso es interferencia entre símbolos.
+f: AV2
+
+# P3 | Modelo OSI y conmutación
+
+? Indique a qué tipo de conmutación corresponde la red de la figura (conmutación 1):
+img: p3-conmutacion-1.png
++ Conmutación por paquetes en modo datagrama
+- Conmutación de mensajes
+- Conmutación de circuitos
+- Conmutación por paquetes en modo circuito virtual
+ex: Los paquetes de A a C van por caminos distintos (las líneas punteadas), cada uno decidido en cada nodo: datagrama, sin conexión previa.
+f: AV2
+
+? Indique a qué tipo de conmutación corresponde la red de la figura (conmutación 2):
+img: p3-conmutacion-2.png
+- Conmutación por paquetes en modo datagrama
++ Conmutación de mensajes
+- Conmutación de circuitos
+- Conmutación por paquetes en modo circuito virtual
+ex: Cada nodo guarda el mensaje entero (M1, M2, M3) y lo reenvía cuando puede (store and forward), sin partirlo en paquetes: conmutación de mensajes.
+f: AV2
+
+? Indique a qué tipo de conmutación corresponde la red de la figura (conmutación 3):
+img: p3-conmutacion-3.png
+- Conmutación por paquetes en modo datagrama
+- Conmutación de mensajes
++ Conmutación de circuitos
+- Conmutación por paquetes en modo circuito virtual
+ex: Antes de hablar A marca a B y la red reserva un camino entero entre los dos («Marcando B…», «Llamando…»): conmutación de circuitos, como la telefonía.
+f: AV2
+
+? Indique a qué tipo de conmutación corresponde la red de la figura (conmutación 4):
+img: p3-conmutacion-4.png
+- Conmutación por paquetes en modo datagrama
+- Conmutación de mensajes
+- Conmutación de circuitos
++ Conmutación por paquetes en modo circuito virtual
+ex: Se arman caminos lógicos fijos (VC #1 y VC #2) y todos los paquetes de cada conexión siguen el suyo, pero los enlaces se comparten: circuito virtual.
+f: AV2
+
+? Indique la unidad de datos del recuadro 5 en el modelo TCP/IP de la figura:
+img: p3-tcpip.png
++ Mensaje (datos)
+- Segmentos
+- Paquetes
+- Tramas
+- Señales (bits)
+ex: Es lo que arma la aplicación (los datos del correo electrónico), sin ningún encabezado: el mensaje de la capa de aplicación.
+f: AV3
+
+? Indique la unidad de datos del recuadro 4 en el modelo TCP/IP de la figura:
+img: p3-tcpip.png
+- Mensaje (datos)
++ Segmentos
+- Paquetes
+- Tramas
+- Señales (bits)
+ex: La capa de transporte parte los datos y le pone a cada parte el encabezado de transporte: son los segmentos.
+f: AV3
+
+? Indique la unidad de datos del recuadro 3 en el modelo TCP/IP de la figura:
+img: p3-tcpip.png
+- Mensaje (datos)
+- Segmentos
++ Paquetes
+- Tramas
+- Señales (bits)
+ex: Al segmento se le agrega el encabezado de la red (con las direcciones IP): es el paquete de la capa de red (Internet).
+f: AV3
+
+? Indique la unidad de datos del recuadro 2 en el modelo TCP/IP de la figura:
+img: p3-tcpip.png
+- Mensaje (datos)
+- Segmentos
+- Paquetes
++ Tramas
+- Señales (bits)
+ex: Al paquete se le agrega el encabezado de trama adelante y el tráiler atrás: es la trama de la capa de enlace (acceso a la red).
+f: AV3
+
+? Indique la unidad de datos del recuadro 1 en el modelo TCP/IP de la figura:
+img: p3-tcpip.png
+- Mensaje (datos)
+- Segmentos
+- Paquetes
+- Tramas
++ Señales (bits)
+ex: La capa física manda la trama como bits, convertidos en señales (eléctricas, de luz o de radio) en el medio.
+f: AV3
+
+# P3 | Última milla
+
+? Seleccione el dispositivo que muestra la figura (equipo 1):
+img: p3-equipo-1.png
++ Cable módem
+- Módem ADSL
+- Router Wi-Fi
+- Cable módem con router Wi-Fi
+- Splitter
+ex: Tiene la entrada para el cable coaxil de la red de CATV (el conector F que se está enroscando) y una salida Ethernet o USB: es el cable módem.
+f: AV2
+
+? Seleccione el dispositivo que muestra la figura (equipo 2):
+img: p3-equipo-2.png
+- Cable módem
++ Módem ADSL
+- Router Wi-Fi
+- Cable módem con router Wi-Fi
+- Splitter
+ex: Los indicadores dicen DSL Link y DSL Act, y atrás tiene la ficha telefónica (RJ11) y una Ethernet (RJ45): es un módem ADSL, que va sobre el par telefónico.
+f: AV2
+
+? Seleccione el dispositivo que muestra la figura (equipo 3):
+img: p3-equipo-3.png
+- Cable módem
+- Módem ADSL
+- Router Wi-Fi
++ Cable módem con router Wi-Fi
+- Splitter
+ex: Atrás tiene la entrada de cable (coaxil), además de Ethernet y USB, y tiene antenas y un indicador «Wireless»: es un cable módem que también es router Wi-Fi.
+f: AV2
+
+? Seleccione el dispositivo que muestra la figura (equipo 4):
+img: p3-equipo-4.png
+- Cable módem
+- Módem ADSL
++ Router Wi-Fi
+- Cable módem con router Wi-Fi
+- Splitter
+ex: Tiene antena y puertos Ethernet, pero ninguna entrada de línea telefónica ni de coaxil: es un router Wi-Fi, que se conecta al módem del proveedor.
+f: AV2
+
+? De acuerdo a la figura del acceso ADSL, ¿qué es el elemento 1?
+img: p3-adsl.png
++ DSLAM (ATU-C)
+- Splitter (lado central)
+- Central telefónica
+- Módem ADSL (ATU-R)
+- Bucle de abonado
+ex: Es el equipo de la central que junta las líneas ADSL de los abonados y las conecta a la red de datos (ATM): el DSLAM, con un ATU-C por línea.
+f: AV2
+
+? De acuerdo a la figura del acceso ADSL, ¿qué es el elemento 2?
+img: p3-adsl.png
+- DSLAM (ATU-C)
++ Splitter (lado central)
+- Central telefónica
+- Splitter (lado abonado)
+- Bucle de abonado
+ex: Está en la central, entre el par del abonado, la central telefónica y el DSLAM: es el splitter que separa la voz (baja frecuencia) de los datos.
+f: AV2
+
+? De acuerdo a la figura del acceso ADSL, ¿qué es el elemento 3?
+img: p3-adsl.png
+- DSLAM (ATU-C)
+- Splitter (lado central)
++ Central telefónica
+- Instalaciones de abonado
+- Bucle de abonado
+ex: Es la conmutación de voz (POTS switch): la central telefónica, a la que el splitter le pasa la parte de voz.
+f: AV2
+
+? De acuerdo a la figura del acceso ADSL, ¿qué es el elemento 4?
+img: p3-adsl.png
+- Splitter (lado central)
+- Central telefónica
+- Instalaciones de abonado
++ Bucle de abonado
+- Módem ADSL (ATU-R)
+ex: Es el tramo entre las dos líneas punteadas, con la caja de distribución (cross box): el par de cobre del plantel exterior que llega a la casa, el bucle de abonado.
+f: AV2
+
+? De acuerdo a la figura del acceso ADSL, ¿qué es el elemento 5?
+img: p3-adsl.png
+- Central telefónica
++ Instalaciones de abonado
+- Bucle de abonado
+- DSLAM (ATU-C)
+- Splitter (lado abonado)
+ex: Es todo lo que queda del lado derecho de la segunda línea punteada, con el teléfono y la computadora: las instalaciones del abonado.
+f: AV2
+
+? De acuerdo a la figura del acceso ADSL, ¿qué es el elemento 6?
+img: p3-adsl.png
+- Splitter (lado central)
++ Splitter (lado abonado)
+- Módem ADSL (ATU-R)
+- Bucle de abonado
+- DSLAM (ATU-C)
+ex: Está en la entrada de la casa y de ahí salen el teléfono y el módem: es el splitter (o microfiltro) del lado del abonado.
+f: AV2
+
+? De acuerdo a la figura del acceso ADSL, ¿qué es el elemento 7?
+img: p3-adsl.png
+- DSLAM (ATU-C)
+- Splitter (lado abonado)
++ Módem ADSL (ATU-R)
+- Central telefónica
+- Instalaciones de abonado
+ex: Es el equipo que conecta la computadora a la línea: el módem ADSL del abonado (ATU-R).
+f: AV2
+
+? De acuerdo a la figura de la red de CATV, seleccione el elemento que corresponde al número 1:
+img: p3-catv.png
++ Instalaciones de abonado
+- Cable módem
+- Cabecera de CATV
+- CMTS
+- ISP
+ex: Es la casa, con la computadora y el televisor: las instalaciones del abonado.
+f: AV2
+
+? De acuerdo a la figura de la red de CATV, seleccione el elemento que corresponde al número 2:
+img: p3-catv.png
+- Instalaciones de abonado
++ Cable módem
+- Splitter de coaxil
+- CMTS
+- Cable de distribución (coaxil)
+ex: Es el equipo de la casa que conecta la computadora al coaxil: el cable módem.
+f: AV2
+
+? De acuerdo a la figura de la red de CATV, seleccione el elemento que corresponde al número 3:
+img: p3-catv.png
+- Cable módem
++ Splitter de coaxil
+- Cable de distribución (coaxil)
+- CMTS
+- ISP
+ex: Es donde el coaxil que entra a la casa se divide para el televisor y el cable módem: el splitter de coaxil.
+f: AV2
+
+? De acuerdo a la figura de la red de CATV, seleccione el elemento que corresponde al número 4:
+img: p3-catv.png
+- Splitter de coaxil
++ Cable de distribución (coaxil)
+- Cabecera de CATV
+- Cable módem
+- ISP
+ex: Es el coaxil que baja del punto de distribución a cada casa (drop cable): el cable de distribución.
+f: AV2
+
+? De acuerdo a la figura de la red de CATV, seleccione el elemento que corresponde al número 5:
+img: p3-catv.png
+- Instalaciones de abonado
+- CMTS
++ Cabecera de CATV
+- ISP
+- Splitter de coaxil
+ex: Es donde llegan los canales de TV por satélite y por aire y de donde sale la red troncal de fibra: la cabecera (headend) de CATV.
+f: AV2
+
+? De acuerdo a la figura de la red de CATV, seleccione el elemento que corresponde al número 6:
+img: p3-catv.png
+- Cabecera de CATV
++ CMTS
+- ISP
+- Cable módem
+- Splitter de coaxil
+ex: Es el equipo de la cabecera que se comunica con todos los cable módems y los conecta al router de Internet: el CMTS (Cable Modem Termination System).
+f: AV2
+
+? De acuerdo a la figura de la red de CATV, seleccione el elemento que corresponde al número 7:
+img: p3-catv.png
+- Cabecera de CATV
+- CMTS
++ ISP
+- Instalaciones de abonado
+- Cable de distribución (coaxil)
+ex: Es la salida hacia Internet: el proveedor de servicio de Internet (ISP).
+f: AV2
+
+? Indique las siglas de la tecnología de acceso sobre la red óptica pasiva de la figura (acceso 1):
+img: p3-pon.png
++ FTTCab
+- FTTC
+- FTTB
+- FTTH
+- FTTN
+ex: La fibra llega hasta la ONU del gabinete (cabinet) de la calle y de ahí sigue en cobre: FTTCab.
+f: AV2
+
+? Indique las siglas de la tecnología de acceso sobre la red óptica pasiva de la figura (acceso 2):
+img: p3-pon.png
+- FTTCab
++ FTTC
+- FTTB
+- FTTH
+- FTTN
+ex: La ONU queda en la vereda (curb), al lado del edificio, y el último tramo es de cobre: FTTC.
+f: AV2
+
+? Indique las siglas de la tecnología de acceso sobre la red óptica pasiva de la figura (acceso 3):
+img: p3-pon.png
+- FTTCab
+- FTTC
++ FTTB
+- FTTH
+- FTTN
+ex: La ONU está dentro del edificio (building) y adentro se distribuye en cobre: FTTB.
+f: AV2
+
+? Indique las siglas de la tecnología de acceso sobre la red óptica pasiva de la figura (acceso 4):
+img: p3-pon.png
+- FTTCab
+- FTTC
+- FTTB
++ FTTH
+- FTTN
+ex: Cada casa tiene su propia ONU: la fibra llega hasta el hogar (FTTH).
+f: AV2
+
+? Seleccione las siglas que identifican cada tipo de red de acceso de banda ancha con cableado mixto (fibra y cobre) de la figura (recuadro 1):
+img: p3-fttx.png
++ FTTC
+- FTTB
+- FTTN
+- FTTH
+ex: La fibra llega hasta un gabinete en la vereda (curb), al lado del edificio, y de ahí entra en cobre (la línea naranja): FTTC.
+f: AV2
+
+? Seleccione las siglas que identifican cada tipo de red de acceso de banda ancha con cableado mixto (fibra y cobre) de la figura (recuadro 2):
+img: p3-fttx.png
+- FTTC
++ FTTB
+- FTTN
+- FTTH
+ex: La fibra (azul) entra directo al edificio: FTTB.
+f: AV2
+
+? Seleccione las siglas que identifican cada tipo de red de acceso de banda ancha con cableado mixto (fibra y cobre) de la figura (recuadro 3):
+img: p3-fttx.png
+- FTTC
+- FTTB
++ FTTN
+- FTTH
+ex: La fibra termina en un nodo del barrio que atiende a varios edificios, y desde ahí todo es cobre (naranja): FTTN, la que deja más cobre.
+f: AV2
+
+? Seleccione las siglas que identifican cada tipo de red de acceso de banda ancha con cableado mixto (fibra y cobre) de la figura (recuadro 4):
+img: p3-fttx.png
+- FTTC
+- FTTB
+- FTTN
++ FTTH
+ex: La fibra (azul) llega hasta adentro de cada casa: FTTH.
+f: AV2

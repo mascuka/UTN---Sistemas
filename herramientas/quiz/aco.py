@@ -989,6 +989,7 @@ def pregunta_html(p, n):
     if p.get('vf'): tipo = 'Verdadero o falso'
     else: tipo = {'varias': 'Varias respuestas', 'escribir': 'Completar'}.get(p['tipo'], 'Una respuesta')
     cuerpo = f'<div class="en">{p["en"]}</div>'
+    if p.get('img'): cuerpo += f'<img class="fig" src="{p["img"]}" alt="">'
     if p['tipo'] == 'escribir':
         rc = 'La respuesta correcta es: ' + html.escape(p['resp'][0])
     else:
@@ -998,7 +999,7 @@ def pregunta_html(p, n):
             marca = ('☑' if v else '☐') if varias_ else ('◉' if v else '○')
             letra = '' if p.get('vf') else f'{LETRAS[i]}. '
             cuerpo += f'<div class="op{" ok" if v else ""}"><span class="m">{marca}</span><span>{letra}{o}{" <span class=v>✓</span>" if v else ""}</span></div>'
-        ok = [sin_html(o).rstrip('.') for o, v in p['op'] if v]
+        ok = [sin_html(o).strip().rstrip('.') or f'la opción {LETRAS[i]} (la figura marcada)' for i, (o, v) in enumerate(p['op']) if v]   # una opción que es solo una figura
         rc = html.escape(f'La respuesta correcta es: {ok[0]}' if len(ok) == 1 else 'Las respuestas correctas son: ' + '; '.join(ok))
     fuente = f'<div class="fte">{html.escape(p["fuente"])}</div>'
     return (f'<div class="q"><div class="lado"><b>Pregunta {n}</b><div class="tipo">{tipo}</div>{fuente}</div>'
@@ -1015,6 +1016,7 @@ def documento(q, cual):
     .qz-tabla th, .qz-tabla td { border: 1px solid #94a3b8; padding: 1.5pt 5pt; text-align: center; }
     .qz-tabla th { background: #e2e8f0; }
     code { font-size: 8.6pt; }
+    .op img, .en img:not(.fig) { display: block; max-width: 78%; max-height: 34mm; margin: 2pt 0 3pt; background: #fff; border: 1px solid #e2e8f0; border-radius: 4pt; }
     """
     todas = [p for s in q['secciones'] for p in s['preguntas']]
     campus = sum(1 for p in todas if p['fuente'] != PRAC)
@@ -1048,6 +1050,8 @@ def chromium():
 def html_a_pdf(doc, destino, pie, titulo):
     import pymupdf
     with tempfile.TemporaryDirectory() as tmp:
+        # las figuras del quiz (quiz/img/...) se ven en el PDF con su ruta completa
+        doc = doc.replace('src="quiz/', f'src="file://{RAIZ}/quiz/')
         h = os.path.join(tmp, 'doc.html'); open(h, 'w', encoding='utf-8').write(doc)
         crudo = os.path.join(tmp, 'doc.pdf')
         subprocess.run([chromium(), '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--disable-background-networking',

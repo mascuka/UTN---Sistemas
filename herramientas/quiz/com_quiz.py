@@ -10,7 +10,8 @@ Las preguntas están en com_preguntas.txt (un archivo de texto fácil de corregi
 De dónde sale: las revisiones de los parciales del aula virtual (2020 a 2022), el preguntero de «bolillas» de años
 anteriores y los pregunteros que juntaron alumnos (2021 a 2024), con las capturas pasadas a texto. Cada pregunta va una
 sola vez y con la respuesta revisada con la teoría o con la cuenta; cuando la clave del campus o la marcada por un alumno
-estaba mal, va la correcta. Las que dependen de una imagen que no se puede pasar a texto no se incluyen.
+estaba mal, va la correcta. Las que dependen de una figura la llevan (recortada del aula virtual, en quiz/img/com/), en el
+enunciado o en las opciones.
 
 Formato de com_preguntas.txt:
   # P1 | Título de la sección | Descripción          empieza una sección del parcial 1, 2 o 3 (si el título se repite, sigue la misma)
@@ -21,6 +22,8 @@ Formato de com_preguntas.txt:
   ph: texto de ayuda del cuadro para escribir
   ex: por qué                                        (obligatorio)
   f: AV1                                             de dónde sale (ver FUENTES)
+  img: archivo.png                                   la figura del enunciado (en quiz/img/com/)
+  [[archivo.png]]                                    una figura adentro del enunciado o de una opción (las opciones que eran imágenes)
 Las líneas que empiezan con «//» son comentarios.
 
 Desde la raíz:
@@ -70,7 +73,10 @@ def leer(ruta=os.path.join(AQUI, 'com_preguntas.txt')):
     def cerrar(n):
         nonlocal cur
         if cur is None: return
-        en, ops, v, resp, ex, f, ph = cur['en'], cur['ops'], cur['v'], cur['resp'], cur['ex'], cur['f'], cur['ph']
+        fig = lambda t: re.sub(r'\[\[([\w.-]+)\]\]', lambda m: f'<img src="quiz/img/com/{m.group(1)}" alt="">', t)
+        for x in [cur.get('img')] + re.findall(r'\[\[([\w.-]+)\]\]', cur['en'] + ' '.join(cur['ops'])):
+            if x: assert os.path.exists(os.path.join(RAIZ, 'quiz', 'img', 'com', x)), f'{ruta}:{n} falta la figura {x}'
+        en, ops, v, resp, ex, f, ph = fig(cur['en']), [fig(o) for o in cur['ops']], cur['v'], cur['resp'], cur['ex'], cur['f'], cur['ph']
         donde = f'{ruta}:{n} «{en[:50]}»'
         assert ex, 'falta ex: ' + donde
         assert f in FUENTES, 'fuente desconocida: ' + donde
@@ -86,6 +92,7 @@ def leer(ruta=os.path.join(AQUI, 'com_preguntas.txt')):
             nok = sum(o.startswith('*') for o in ops)
             assert nok >= 1 and len(ops) >= 2, 'sin correcta u opciones: ' + donde
             q = una(en, ops, ex, fu) if nok == 1 else varias(en, ops, ex, fu)
+        if cur.get('img'): q['img'] = 'quiz/img/com/' + cur['img']
         sec[2].append(q)
         cur = None
 
@@ -109,6 +116,7 @@ def leer(ruta=os.path.join(AQUI, 'com_preguntas.txt')):
             elif l.startswith('ph: '): cur['ph'] = l[4:].strip()
             elif l.startswith('ex: '): cur['ex'] = l[4:].strip()
             elif l.startswith('f: '): cur['f'] = l[3:].strip()
+            elif l.startswith('img: '): cur['img'] = l[5:].strip()
             elif l.startswith('  ') and cur['ex']: cur['ex'] += ' ' + l.strip()
             elif l.startswith('  '): cur['en'] += ' ' + l.strip()
             else: raise SystemExit(f'{ruta}:{n} no entiendo la línea: {l[:60]}')
