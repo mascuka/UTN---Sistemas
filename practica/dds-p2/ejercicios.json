@@ -1,0 +1,1151 @@
+{
+ "grupo": "2º parcial · Frontend (React)",
+ "partes": [
+  {
+   "id": "jsx",
+   "titulo": "Componentes y JSX",
+   "corto": "Componentes",
+   "pestana": "JSX",
+   "explicacion": "Un componente es una función que devuelve JSX (HTML con `{expresiones}`). Recibe datos por **props**; las listas se dibujan con `lista.map(x => <Fila key={x.id} … />)`. El enunciado pide el listado en **dos componentes**: la tabla y la fila.",
+   "leccion": {
+    "que": "Un **componente** es una función con nombre en mayúscula que devuelve lo que se ve, escrito en **JSX**. Entre llaves va cualquier expresión de JavaScript: `{ciudad.nombre}`.\nEn los dos temas del parcial el listado va en dos componentes: el que aparece una vez (título y tabla) y el de cada fila, que recibe su dato por props.",
+    "consta": [
+     [
+      "La función",
+      "`function CiudadFila({ ciudad, onEliminar }) { return (…); }`: las props llegan en un objeto y se desarman en los parámetros."
+     ],
+     [
+      "El JSX",
+      "Parece HTML, pero `class` es `className`, toda etiqueta se cierra (`<input />`) y hay **una sola** raíz (o `<>…</>`)."
+     ],
+     [
+      "Las expresiones",
+      "`{ciudad.id}`, `{pintura.anio}`, `{error && <div>…</div>}` (se muestra solo si hay error)."
+     ],
+     [
+      "Los eventos",
+      "`onClick={() => onEliminar(ciudad)}`: se pasa una **función**, no se la llama."
+     ],
+     [
+      "La lista",
+      "`{ciudades.map(c => <CiudadFila key={c.id} ciudad={c} onEliminar={eliminar} />)}`: un componente por elemento, cada uno con su `key`."
+     ],
+     [
+      "La exportación",
+      "`export default CiudadFila;` y en el padre `import CiudadFila from './CiudadFila';`."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "src/components/CiudadFila.jsx",
+     "origen": "2º parcial · T1 Ciudades",
+     "codigo": "function CiudadFila({ ciudad, onEliminar }) {\n  return (\n    <tr>\n      <td>{ciudad.id}</td>\n      <td>{ciudad.nombre}</td>\n      <td>{ciudad.provincia}</td>\n      <td className=\"text-center\">\n        <button className=\"btn btn-danger btn-sm\" onClick={() => onEliminar(ciudad)}>Eliminar</button>\n      </td>\n    </tr>\n  );\n}\n\nexport default CiudadFila;",
+     "marcas": [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       2,
+       3,
+       3
+      ],
+      [
+       3,
+       4,
+       6
+      ],
+      [
+       2,
+       7,
+       7
+      ],
+      [
+       4,
+       8,
+       8
+      ],
+      [
+       6,
+       14,
+       14
+      ]
+     ]
+    },
+    "ojo": [
+     "`onClick={onEliminar(ciudad)}` (sin la flecha) llama a la función **al dibujar** cada fila: borraría todo apenas carga.",
+     "Sin `key` en el `map`, React avisa en la consola y puede mezclar filas al actualizar.",
+     "`class=` en vez de `className=` y `style=\"…\"` en vez de `style={{ … }}` son los errores de JSX más comunes.",
+     "El nombre del componente va en mayúscula: `<ciudadFila />` React lo toma como una etiqueta HTML desconocida."
+    ],
+    "parcial": "T1: `Ciudades` (filtros y tabla) y `CiudadFila`. T2: `Pinturas` (tabla con `thead` y `tbody`) y `PinturaFila` con el botón Modificar. Los dos piden «el listado en dos componentes» y «una tabla html con encabezado y cuerpo»."
+   },
+   "ejercicios": [
+    {
+     "id": "r1.1",
+     "tema": "T1 · Ciudades",
+     "titulo": "la fila de una ciudad",
+     "tipo": "codigo",
+     "donde": "`src/components/CiudadFila.jsx` → el `return`",
+     "consigna": "Escribí lo que devuelve `CiudadFila`: una fila `<tr>` con id, nombre, provincia y población de la ciudad, y un botón **Eliminar** que llame a `onEliminar(ciudad)`.",
+     "pasos": [
+      "`return ( <tr> … </tr> );`",
+      "Una celda por dato: `<td>{ciudad.id}</td>`, `<td>{ciudad.nombre}</td>`…",
+      "La población, con separador de miles: `{ciudad.poblacion?.toLocaleString('es-AR')}`.",
+      "`<button className=\"btn btn-danger btn-sm\" onClick={() => onEliminar(ciudad)}>Eliminar</button>` en la última celda."
+     ],
+     "pistas": [
+      "En JSX es `className`, no `class`.",
+      "`onClick` recibe una función: `() => onEliminar(ciudad)`."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/components/CiudadFila.jsx",
+       "inicial": "// Una fila de la tabla de ciudades: id, nombre, provincia, población y un botón Eliminar\n// que avisa al componente padre con onEliminar(ciudad)\nfunction CiudadFila({ ciudad, onEliminar }) {\n\n}\n\nexport default CiudadFila;\n",
+       "solucion": "// Una fila de la tabla de ciudades: id, nombre, provincia, población y un botón Eliminar\n// que avisa al componente padre con onEliminar(ciudad)\nfunction CiudadFila({ ciudad, onEliminar }) {\n  return (\n    <tr>\n      <td>{ciudad.id}</td>\n      <td>{ciudad.nombre}</td>\n      <td>{ciudad.provincia}</td>\n      <td className=\"text-end\">{ciudad.poblacion?.toLocaleString('es-AR')}</td>\n      <td className=\"text-center\">\n        <button className=\"btn btn-danger btn-sm\" onClick={() => onEliminar(ciudad)}>Eliminar</button>\n      </td>\n    </tr>\n  );\n}\n\nexport default CiudadFila;\n"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "return\\s*\\(?\\s*<tr>",
+       "ok": "Devuelve un `<tr>`",
+       "error": "El componente devuelve una fila: `return ( <tr> … </tr> );`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\{\\s*ciudad\\.nombre\\s*\\}",
+       "ok": "Muestra el nombre",
+       "error": "Falta `{ciudad.nombre}` en una celda"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\{\\s*ciudad\\.provincia\\s*\\}",
+       "ok": "Muestra la provincia",
+       "error": "Falta `{ciudad.provincia}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "ciudad\\.poblacion",
+       "ok": "Muestra la población",
+       "error": "Falta la población (`ciudad.poblacion`)"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "onClick\\s*=\\s*\\{\\s*\\(\\s*\\)\\s*=>\\s*onEliminar\\s*\\(\\s*ciudad",
+       "ok": "El botón avisa al padre",
+       "error": "El botón: `onClick={() => onEliminar(ciudad)}`"
+      },
+      {
+       "tipo": "noContiene",
+       "regex": "\\bclass\\s*=",
+       "ok": "Sin `class=`",
+       "error": "En JSX es `className=`, no `class=`"
+      }
+     ],
+     "parte": 1
+    },
+    {
+     "id": "r1.2",
+     "tema": "T2 · Pinacoteca",
+     "titulo": "la tabla con encabezado y cuerpo",
+     "tipo": "codigo",
+     "donde": "`src/components/Pinturas.jsx` → el estado, el efecto y la tabla",
+     "consigna": "Completá el listado de pinturas:\n1. Un estado `pinturas` que arranca vacío.\n2. Al montarse, pedir las pinturas al servicio y guardarlas.\n3. La tabla: `<thead>` con Id, Nombre, Artista, Técnica y Año, y `<tbody>` con una `PinturaFila` por pintura.",
+     "pasos": [
+      "`const [pinturas, setPinturas] = useState([]);`",
+      "`useEffect(() => { pinturasService.getAll().then(setPinturas); }, []);`",
+      "`<table className=\"table\"> <thead> <tr> <th>Id</th> … </tr> </thead>`",
+      "`<tbody> {pinturas.map(p => <PinturaFila key={p.id} pintura={p} />)} </tbody> </table>`"
+     ],
+     "pistas": [
+      "El `[]` al final del `useEffect` hace que corra una sola vez, al montarse.",
+      "«Encabezado y cuerpo» en HTML son `<thead>` y `<tbody>`: el enunciado lo pide así."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/components/Pinturas.jsx",
+       "inicial": "import { useEffect, useState } from 'react';\nimport pinturasService from '../services/pinturas.service';\nimport PinturaFila from './PinturaFila';\n\n// El listado: lo que aparece una sola vez (título y tabla con encabezado y cuerpo).\n// Cada fila la dibuja PinturaFila\nfunction Pinturas() {\n  // 1. El estado con la lista de pinturas (vacía al principio)\n\n  // 2. Al entrar, pedir las pinturas al servicio y guardarlas en el estado\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Pinturas</h2>\n      {/* 3. La tabla: encabezado (Id, Nombre, Artista, Técnica, Año) y cuerpo con una PinturaFila por pintura */}\n\n    </div>\n  );\n}\n\nexport default Pinturas;\n",
+       "solucion": "import { useEffect, useState } from 'react';\nimport pinturasService from '../services/pinturas.service';\nimport PinturaFila from './PinturaFila';\n\n// El listado: lo que aparece una sola vez (título y tabla con encabezado y cuerpo).\n// Cada fila la dibuja PinturaFila\nfunction Pinturas() {\n  // 1. El estado con la lista de pinturas (vacía al principio)\n  const [pinturas, setPinturas] = useState([]);\n\n  // 2. Al entrar, pedir las pinturas al servicio y guardarlas en el estado\n  useEffect(() => {\n    pinturasService.getAll().then(setPinturas);\n  }, []);\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Pinturas</h2>\n      {/* 3. La tabla: encabezado (Id, Nombre, Artista, Técnica, Año) y cuerpo con una PinturaFila por pintura */}\n      <table className=\"table table-striped table-hover\">\n        <thead className=\"table-dark\">\n          <tr>\n            <th>Id</th><th>Nombre</th><th>Artista</th><th>Técnica</th><th>Año</th><th></th>\n          </tr>\n        </thead>\n        <tbody>\n          {pinturas.map(p => <PinturaFila key={p.id} pintura={p} />)}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport default Pinturas;\n"
+      },
+      {
+       "nombre": "src/components/PinturaFila.jsx",
+       "inicial": "import { useNavigate } from 'react-router-dom';\n\n// Una fila: id, nombre, artista, técnica, año y un botón Modificar que lleva a /pinturas/:id\nfunction PinturaFila({ pintura }) {\n  const navigate = useNavigate();\n\n  return (\n    <tr>\n      <td>{pintura.id}</td>\n      <td>{pintura.nombre}</td>\n      <td>{pintura.artista}</td>\n      <td>{pintura.tecnica}</td>\n      <td>{pintura.anio}</td>\n      <td className=\"text-center\">\n        <button className=\"btn btn-warning btn-sm\" onClick={() => navigate(`/pinturas/${pintura.id}`)}>Modificar</button>\n      </td>\n    </tr>\n  );\n}\n\nexport default PinturaFila;\n",
+       "soloLectura": true
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "useState\\s*\\(\\s*\\[\\s*\\]\\s*\\)",
+       "ok": "Estado que arranca vacío",
+       "error": "`const [pinturas, setPinturas] = useState([]);`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "useEffect\\s*\\(",
+       "ok": "Con `useEffect`",
+       "error": "Los datos se piden en un `useEffect`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "getAll\\s*\\(",
+       "ok": "Llama al servicio",
+       "error": "Pedí las pinturas con `pinturasService.getAll()`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "<thead",
+       "ok": "Encabezado",
+       "error": "Falta el encabezado: `<thead>`"
+      },
+      {
+       "tipo": "cuenta",
+       "regex": "<th>",
+       "ok": "Las columnas",
+       "error": "El encabezado lleva una `<th>` por columna",
+       "veces": 6
+      },
+      {
+       "tipo": "contiene",
+       "regex": "<tbody",
+       "ok": "Cuerpo",
+       "error": "Falta el cuerpo: `<tbody>`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\.map\\s*\\(\\s*\\(?\\s*\\w+\\s*\\)?\\s*=>\\s*<PinturaFila",
+       "ok": "Una fila por pintura",
+       "error": "En el cuerpo: `pinturas.map(p => <PinturaFila … />)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "<PinturaFila[^>]*key\\s*=",
+       "ok": "Con `key`",
+       "error": "Cada `PinturaFila` lleva `key={p.id}`"
+      }
+     ],
+     "parte": 1
+    },
+    {
+     "id": "r1.3",
+     "tema": "JSX",
+     "titulo": "¿está bien escrito?",
+     "tipo": "clasificacion",
+     "pregunta": "¿Anda bien o tiene un error?",
+     "consigna": "Para cada pedazo de JSX, decidí si está bien o tiene un error.",
+     "opciones": [
+      "Bien",
+      "Error"
+     ],
+     "resumen": "Lo de siempre: `className`, etiquetas cerradas, una sola raíz y funciones (no llamadas) en los eventos.",
+     "items": [
+      {
+       "texto": "<div class=\"mt-4\">…</div>",
+       "respuesta": "Error",
+       "motivo": "Es `className`"
+      },
+      {
+       "texto": "{ciudades.map(c => <CiudadFila key={c.id} ciudad={c} />)}",
+       "respuesta": "Bien",
+       "motivo": "Con su `key`"
+      },
+      {
+       "texto": "<input className=\"form-control\">",
+       "respuesta": "Error",
+       "motivo": "En JSX se cierra: `<input … />`"
+      },
+      {
+       "texto": "<button onClick={eliminar(ciudad)}>",
+       "respuesta": "Error",
+       "motivo": "Llama a `eliminar` al dibujar; va `() => eliminar(ciudad)`"
+      },
+      {
+       "texto": "<button onClick={() => navigate('/pinturas')}>",
+       "respuesta": "Bien",
+       "motivo": "Una función que navega al hacer clic"
+      },
+      {
+       "texto": "return ( <h2>Pinturas</h2> <table>…</table> );",
+       "respuesta": "Error",
+       "motivo": "Dos raíces: envolvelas en un `<div>` o en `<>…</>`"
+      },
+      {
+       "texto": "{error && <div className=\"alert alert-danger\">{error}</div>}",
+       "respuesta": "Bien",
+       "motivo": "Se muestra solo si `error` tiene texto"
+      },
+      {
+       "texto": "<td style=\"text-align: right\">",
+       "respuesta": "Error",
+       "motivo": "`style` es un objeto: `style={{ textAlign: 'right' }}`"
+      }
+     ],
+     "parte": 1
+    }
+   ],
+   "n": 1
+  },
+  {
+   "id": "estado",
+   "titulo": "Estado y efectos: useState y useEffect",
+   "corto": "useState y useEffect",
+   "pestana": "Estado",
+   "explicacion": "`useState` guarda lo que cambia (la lista, los filtros); cambiarlo con su `set…` vuelve a dibujar el componente. `useEffect` pide los datos al montarse y cada vez que cambia lo que va en su lista de dependencias.",
+   "leccion": {
+    "que": "La pantalla se dibuja a partir del **estado**. Para mostrar el listado: un estado con la lista (vacía al principio) y un **efecto** que pide los datos al servidor y la guarda. Cuando el estado cambia, React vuelve a dibujar solo.",
+    "consta": [
+     [
+      "useState",
+      "`const [ciudades, setCiudades] = useState([]);`: el valor y la función para cambiarlo. Nunca se modifica directo (`ciudades.push`)."
+     ],
+     [
+      "useEffect",
+      "`useEffect(() => { cargar(); }, [filtros]);`: corre al montarse y otra vez cada vez que cambia `filtros`."
+     ],
+     [
+      "Las dependencias",
+      "`[]`: solo al montarse. `[filtros]`: también cuando cambian los filtros. Sin la lista: después de **cada** dibujo (y con un `set…` adentro, se vuelve un bucle)."
+     ],
+     [
+      "Cargar",
+      "`const cargar = async () => setCiudades(await ciudadesService.getAll(filtros));` (con `try / catch` para mostrar un error)."
+     ],
+     [
+      "Después de borrar",
+      "`await ciudadesService.remove(id); await cargar();`: el listado se actualiza sin que el usuario haga nada, como pide el enunciado."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "src/components/Ciudades.jsx",
+     "origen": "2º parcial · T1 Ciudades",
+     "codigo": "const [ciudades, setCiudades] = useState([]);\nconst [filtros, setFiltros] = useState({ nombre: '', provincia: '', orden: 'nombre' });\n\nconst cargar = async () => {\n  setCiudades(await ciudadesService.getAll(filtros));\n};\n\nuseEffect(() => { cargar(); }, [filtros]);\n\nconst eliminar = async (ciudad) => {\n  if (!confirm(`¿Eliminar ${ciudad.nombre}?`)) return;\n  await ciudadesService.remove(ciudad.id);\n  await cargar();\n};",
+     "marcas": [
+      [
+       1,
+       1,
+       2
+      ],
+      [
+       4,
+       4,
+       6
+      ],
+      [
+       2,
+       8,
+       8
+      ],
+      [
+       5,
+       12,
+       13
+      ]
+     ]
+    },
+    "ojo": [
+     "La función del `useEffect` no puede ser `async`: se llama adentro a una que sí lo es (`useEffect(() => { cargar(); }, [])`).",
+     "Si al volver de la edición el listado no muestra el cambio, es porque no se volvió a pedir: el `useEffect` del listado tiene que correr al montarse (`[]`).",
+     "Los hooks van arriba del componente, nunca adentro de un `if` o de un bucle."
+    ],
+    "parcial": "T1: el listado se vuelve a pedir cuando cambian los filtros y después de eliminar. T2: «cuando se navega al listado desde la edición, los datos ya se deben visualizar con su valor actual sin interacción extra del usuario» (lo resuelve el `useEffect` con `[]`)."
+   },
+   "ejercicios": [
+    {
+     "id": "r2.1",
+     "tema": "T1 · Ciudades",
+     "titulo": "cargar con filtros y recargar al eliminar",
+     "tipo": "codigo",
+     "donde": "`src/components/Ciudades.jsx` → el estado, `cargar`, el efecto y `eliminar`",
+     "consigna": "Completá la lógica del listado de ciudades (el formulario y la tabla ya están):\n1. Los estados `ciudades` (lista vacía), `filtros` (`{ nombre: '', provincia: '', orden: 'nombre' }`) y `error` (texto vacío).\n2. `cargar`: pide al servicio con los filtros y guarda la lista; si falla, guarda un mensaje en `error`.\n3. Que se cargue al montarse y cada vez que cambian los filtros.\n4. `eliminar(ciudad)`: confirma, borra con el servicio y vuelve a cargar.",
+     "pasos": [
+      "`const [ciudades, setCiudades] = useState([]);` y los otros dos estados.",
+      "`const cargar = async () => { try { setCiudades(await ciudadesService.getAll(filtros)); setError(''); } catch { setError('No se pudo conectar con el servidor.'); } };`",
+      "`useEffect(() => { cargar(); }, [filtros]);`",
+      "`const eliminar = async (ciudad) => { if (!confirm(...)) return; await ciudadesService.remove(ciudad.id); await cargar(); };`"
+     ],
+     "pistas": [
+      "El `useForm` usa `filtros` como valores iniciales: el estado tiene que estar declarado antes.",
+      "Con `[filtros]`, cambiar los filtros (`setFiltros`) ya dispara la carga: `buscar` no necesita llamar a `cargar`."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/components/Ciudades.jsx",
+       "inicial": "import { useEffect, useState } from 'react';\nimport { useForm } from 'react-hook-form';\nimport ciudadesService from '../services/ciudades.service';\nimport CiudadFila from './CiudadFila';\n\nfunction Ciudades() {\n  // 1. Los estados: ciudades, filtros y error\n\n  const { register, handleSubmit, reset } = useForm({ defaultValues: filtros });\n\n  // 2. cargar: pide las ciudades con los filtros (o guarda el error)\n\n  // 3. Cargar al montarse y cada vez que cambian los filtros\n\n\n  // Los dos filtros actúan juntos; si están vacíos, no filtran\n  const buscar = (datos) => setFiltros({\n    nombre: datos.nombre.trim(),\n    provincia: datos.provincia.trim(),\n    orden: datos.orden\n  });\n\n  const limpiar = () => {\n    const vacios = { nombre: '', provincia: '', orden: 'nombre' };\n    reset(vacios);\n    setFiltros(vacios);\n  };\n\n  // 4. eliminar: confirma, borra y vuelve a cargar\n\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Ciudades</h2>\n\n      <form className=\"row g-2 mb-3\" onSubmit={handleSubmit(buscar)}>\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Nombre\" {...register('nombre')} />\n        </div>\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Provincia\" {...register('provincia')} />\n        </div>\n        <div className=\"col-md-2\">\n          <select className=\"form-select\" {...register('orden')}>\n            <option value=\"nombre\">Nombre</option>\n            <option value=\"provincia\">Provincia</option>\n            <option value=\"poblacion\">Población</option>\n          </select>\n        </div>\n        <div className=\"col-md-2 d-flex gap-1\">\n          <button type=\"submit\" className=\"btn btn-primary\">Buscar</button>\n          <button type=\"button\" className=\"btn btn-outline-secondary\" onClick={limpiar}>Limpiar</button>\n        </div>\n      </form>\n\n      {error && <div className=\"alert alert-danger\">{error}</div>}\n\n      <table className=\"table table-striped table-hover\">\n        <thead className=\"table-dark\">\n          <tr>\n            <th>Id</th><th>Nombre</th><th>Provincia</th><th className=\"text-end\">Población</th><th></th>\n          </tr>\n        </thead>\n        <tbody>\n          {ciudades.map(c => <CiudadFila key={c.id} ciudad={c} onEliminar={eliminar} />)}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport default Ciudades;\n",
+       "solucion": "import { useEffect, useState } from 'react';\nimport { useForm } from 'react-hook-form';\nimport ciudadesService from '../services/ciudades.service';\nimport CiudadFila from './CiudadFila';\n\nfunction Ciudades() {\n  const [ciudades, setCiudades] = useState([]);\n  const [filtros, setFiltros] = useState({ nombre: '', provincia: '', orden: 'nombre' });\n  const [error, setError] = useState('');\n  const { register, handleSubmit, reset } = useForm({ defaultValues: filtros });\n\n  const cargar = async () => {\n    try {\n      setCiudades(await ciudadesService.getAll(filtros));\n      setError('');\n    } catch {\n      setError('No se pudo conectar con el servidor.');\n    }\n  };\n\n  // Se vuelve a pedir el listado cada vez que cambian los filtros\n  useEffect(() => { cargar(); }, [filtros]);\n\n  // Los dos filtros actúan juntos; si están vacíos, no filtran\n  const buscar = (datos) => setFiltros({\n    nombre: datos.nombre.trim(),\n    provincia: datos.provincia.trim(),\n    orden: datos.orden\n  });\n\n  const limpiar = () => {\n    const vacios = { nombre: '', provincia: '', orden: 'nombre' };\n    reset(vacios);\n    setFiltros(vacios);\n  };\n\n  const eliminar = async (ciudad) => {\n    if (!confirm(`¿Eliminar ${ciudad.nombre}?`)) return;\n    try {\n      await ciudadesService.remove(ciudad.id);\n      await cargar();   // el listado se actualiza sin que el usuario haga nada\n    } catch {\n      setError('No se pudo eliminar la ciudad.');\n    }\n  };\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Ciudades</h2>\n\n      <form className=\"row g-2 mb-3\" onSubmit={handleSubmit(buscar)}>\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Nombre\" {...register('nombre')} />\n        </div>\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Provincia\" {...register('provincia')} />\n        </div>\n        <div className=\"col-md-2\">\n          <select className=\"form-select\" {...register('orden')}>\n            <option value=\"nombre\">Nombre</option>\n            <option value=\"provincia\">Provincia</option>\n            <option value=\"poblacion\">Población</option>\n          </select>\n        </div>\n        <div className=\"col-md-2 d-flex gap-1\">\n          <button type=\"submit\" className=\"btn btn-primary\">Buscar</button>\n          <button type=\"button\" className=\"btn btn-outline-secondary\" onClick={limpiar}>Limpiar</button>\n        </div>\n      </form>\n\n      {error && <div className=\"alert alert-danger\">{error}</div>}\n\n      <table className=\"table table-striped table-hover\">\n        <thead className=\"table-dark\">\n          <tr>\n            <th>Id</th><th>Nombre</th><th>Provincia</th><th className=\"text-end\">Población</th><th></th>\n          </tr>\n        </thead>\n        <tbody>\n          {ciudades.map(c => <CiudadFila key={c.id} ciudad={c} onEliminar={eliminar} />)}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport default Ciudades;\n"
+      },
+      {
+       "nombre": "src/services/ciudades.service.js",
+       "inicial": "import axios from 'axios';\n\n// Backend provisto (npm run dev) -> puerto 3200\nconst URL = 'http://localhost:3200/api/ciudades';\n\n// 1. GET /api/ciudades con los filtros que vengan (nombre, provincia, orden) como parámetros de la query.\n//    El backend responde { status: \"OK\", data: [...] }: devolvé solo la lista\nconst getAll = async (filtros = {}) => {\n    const params = {};\n    if (filtros.nombre) params.nombre = filtros.nombre;\n    if (filtros.provincia) params.provincia = filtros.provincia;\n    if (filtros.orden) params.orden = filtros.orden;\n    const res = await axios.get(URL, { params });\n    return res.data.data;\n};\n\n// 2. DELETE /api/ciudades/:id\nconst remove = async (id) => {\n    await axios.delete(`${URL}/${id}`);\n};\n\nexport default { getAll, remove };\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "src/components/CiudadFila.jsx",
+       "inicial": "// Una fila de la tabla de ciudades: id, nombre, provincia, población y un botón Eliminar\n// que avisa al componente padre con onEliminar(ciudad)\nfunction CiudadFila({ ciudad, onEliminar }) {\n  return (\n    <tr>\n      <td>{ciudad.id}</td>\n      <td>{ciudad.nombre}</td>\n      <td>{ciudad.provincia}</td>\n      <td className=\"text-end\">{ciudad.poblacion?.toLocaleString('es-AR')}</td>\n      <td className=\"text-center\">\n        <button className=\"btn btn-danger btn-sm\" onClick={() => onEliminar(ciudad)}>Eliminar</button>\n      </td>\n    </tr>\n  );\n}\n\nexport default CiudadFila;\n",
+       "soloLectura": true
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "useState\\s*\\(\\s*\\[\\s*\\]\\s*\\)",
+       "ok": "Lista vacía al principio",
+       "error": "`const [ciudades, setCiudades] = useState([]);`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\[\\s*filtros\\s*,\\s*setFiltros\\s*\\]\\s*=\\s*useState",
+       "ok": "Estado de los filtros",
+       "error": "Falta `const [filtros, setFiltros] = useState({...})`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "getAll\\s*\\(\\s*filtros\\s*\\)",
+       "ok": "Pide con los filtros",
+       "error": "`cargar` llama a `ciudadesService.getAll(filtros)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "setCiudades\\s*\\(",
+       "ok": "Guarda la lista",
+       "error": "Guardá lo que llegó con `setCiudades(...)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "useEffect\\s*\\([\\s\\S]*?\\[\\s*filtros\\s*\\]\\s*\\)",
+       "ok": "Recarga al cambiar los filtros",
+       "error": "El `useEffect` va con `[filtros]` al final"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "confirm\\s*\\(",
+       "ok": "Pide confirmación",
+       "error": "Antes de borrar, `confirm(...)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "remove\\s*\\(\\s*ciudad\\.id\\s*\\)",
+       "ok": "Borra con el servicio",
+       "error": "`await ciudadesService.remove(ciudad.id)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "remove\\s*\\([^)]*\\)\\s*;?\\s*\\n?\\s*await\\s+cargar\\s*\\(\\s*\\)",
+       "ok": "Recarga después de borrar",
+       "error": "Después del `remove`, `await cargar()`"
+      }
+     ],
+     "parte": 2
+    },
+    {
+     "id": "r2.2",
+     "tema": "Hooks",
+     "titulo": "¿cuándo corre el efecto?",
+     "tipo": "clasificacion",
+     "pregunta": "¿Cuándo se ejecuta?",
+     "consigna": "Según la lista de dependencias del `useEffect`, ¿cuándo corre?",
+     "opciones": [
+      "Solo al montarse",
+      "Al montarse y al cambiar eso",
+      "Después de cada dibujo"
+     ],
+     "resumen": "`[]` → una vez; `[x]` → al montarse y cada vez que cambia `x`; sin lista → siempre.",
+     "items": [
+      {
+       "texto": "useEffect(() => { cargar(); }, [])",
+       "respuesta": "Solo al montarse",
+       "motivo": "Lista vacía: no depende de nada"
+      },
+      {
+       "texto": "useEffect(() => { cargar(); }, [filtros])",
+       "respuesta": "Al montarse y al cambiar eso",
+       "motivo": "Cada vez que `setFiltros` pone filtros nuevos"
+      },
+      {
+       "texto": "useEffect(() => { cargar(); })",
+       "respuesta": "Después de cada dibujo",
+       "motivo": "Sin lista; si `cargar` hace un `set…`, es un bucle infinito"
+      },
+      {
+       "texto": "useEffect(() => { traer(id); }, [id])",
+       "respuesta": "Al montarse y al cambiar eso",
+       "motivo": "Si se pasa de `/pinturas/2` a `/pinturas/3`, vuelve a traer"
+      },
+      {
+       "texto": "El listado de pinturas, al volver de la edición",
+       "respuesta": "Solo al montarse",
+       "motivo": "Al navegar, el componente se monta de nuevo: con `[]` alcanza para ver los datos actuales"
+      }
+     ],
+     "parte": 2
+    }
+   ],
+   "n": 2
+  },
+  {
+   "id": "axios",
+   "titulo": "El servicio con Axios",
+   "corto": "Axios",
+   "pestana": "Axios",
+   "explicacion": "Los pedidos al backend van en un archivo aparte (`services/…service.js`) con una función por endpoint. `axios.get(URL, { params })`, `axios.delete`, `axios.put(URL, datos)`. El backend del parcial responde `{ status, data }`: se devuelve `res.data.data`.",
+   "leccion": {
+    "que": "**Axios** hace los pedidos HTTP (como `fetch`, pero ya convierte el JSON y tira error con 4xx y 5xx). Los componentes no llaman a Axios directo: llaman al **servicio**, que tiene la URL y sabe qué devolver.",
+    "consta": [
+     [
+      "La URL",
+      "`const URL = 'http://localhost:3200/api/ciudades';`: el backend provisto corre en el 3200 (`npm run dev`)."
+     ],
+     [
+      "GET con filtros",
+      "`axios.get(URL, { params: { nombre, provincia, orden } })` arma `?nombre=…&provincia=…`. Lo vacío conviene no mandarlo."
+     ],
+     [
+      "La respuesta",
+      "`res.data` es el cuerpo. El backend del parcial responde `{ status: 'OK', data: [...] }`: lo útil es `res.data.data`."
+     ],
+     [
+      "Uno, modificar y borrar",
+      "`axios.get(`${URL}/${id}`)`, `axios.put(`${URL}/${id}`, datos)`, `axios.delete(`${URL}/${id}`)`."
+     ],
+     [
+      "La exportación",
+      "`export default { getAll, remove };` y en el componente `ciudadesService.getAll(filtros)`."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "src/services/ciudades.service.js",
+     "origen": "2º parcial · T1 Ciudades",
+     "codigo": "import axios from 'axios';\n\nconst URL = 'http://localhost:3200/api/ciudades';\n\nconst getAll = async (filtros = {}) => {\n    const params = {};\n    if (filtros.nombre) params.nombre = filtros.nombre;\n    if (filtros.provincia) params.provincia = filtros.provincia;\n    const res = await axios.get(URL, { params });\n    return res.data.data;\n};\n\nconst remove = async (id) => {\n    await axios.delete(`${URL}/${id}`);\n};\n\nexport default { getAll, remove };",
+     "marcas": [
+      [
+       1,
+       3,
+       3
+      ],
+      [
+       2,
+       6,
+       9
+      ],
+      [
+       3,
+       10,
+       10
+      ],
+      [
+       4,
+       14,
+       14
+      ],
+      [
+       5,
+       17,
+       17
+      ]
+     ]
+    },
+    "ojo": [
+     "Devolver `res.data` en vez de `res.data.data` le pasa al componente el objeto `{ status, data }`: el `map` falla con «map is not a function».",
+     "Si el backend no está corriendo (o es otro puerto), Axios tira «Network Error»: mirá la URL y que esté `npm run dev`.",
+     "Con `params`, Axios ya codifica los espacios y los acentos; armando la URL a mano hay que usar `encodeURIComponent`."
+    ],
+    "parcial": "Los dos temas traen el backend hecho (puerto 3200) y piden la interacción con Axios. T1 usa `getAll` con filtros y `remove`; T2, `getAll`, `getById` y `update`."
+   },
+   "ejercicios": [
+    {
+     "id": "r3.1",
+     "tema": "T1 · Ciudades",
+     "titulo": "el servicio de ciudades",
+     "tipo": "codigo",
+     "donde": "`src/services/ciudades.service.js` → `getAll` y `remove`",
+     "consigna": "Escribí el servicio:\n1. `getAll(filtros)`: `GET /api/ciudades` con `nombre`, `provincia` y `orden` como parámetros (solo los que tengan valor). Devuelve la lista (`data` de la respuesta).\n2. `remove(id)`: `DELETE /api/ciudades/:id`.",
+     "pasos": [
+      "`const params = {};` y un `if` por filtro: `if (filtros.nombre) params.nombre = filtros.nombre;`",
+      "`const res = await axios.get(URL, { params });`",
+      "`return res.data.data;`",
+      "`await axios.delete(`${URL}/${id}`);`"
+     ],
+     "pistas": [
+      "`res.data` es `{ status: 'OK', data: [...] }`.",
+      "La URL del delete lleva el id al final: `${URL}/${id}`."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/services/ciudades.service.js",
+       "inicial": "import axios from 'axios';\n\n// Backend provisto (npm run dev) -> puerto 3200\nconst URL = 'http://localhost:3200/api/ciudades';\n\n// 1. GET /api/ciudades con los filtros que vengan (nombre, provincia, orden) como parámetros de la query.\n//    El backend responde { status: \"OK\", data: [...] }: devolvé solo la lista\nconst getAll = async (filtros = {}) => {\n\n};\n\n// 2. DELETE /api/ciudades/:id\nconst remove = async (id) => {\n\n};\n\nexport default { getAll, remove };\n",
+       "solucion": "import axios from 'axios';\n\n// Backend provisto (npm run dev) -> puerto 3200\nconst URL = 'http://localhost:3200/api/ciudades';\n\n// 1. GET /api/ciudades con los filtros que vengan (nombre, provincia, orden) como parámetros de la query.\n//    El backend responde { status: \"OK\", data: [...] }: devolvé solo la lista\nconst getAll = async (filtros = {}) => {\n    const params = {};\n    if (filtros.nombre) params.nombre = filtros.nombre;\n    if (filtros.provincia) params.provincia = filtros.provincia;\n    if (filtros.orden) params.orden = filtros.orden;\n    const res = await axios.get(URL, { params });\n    return res.data.data;\n};\n\n// 2. DELETE /api/ciudades/:id\nconst remove = async (id) => {\n    await axios.delete(`${URL}/${id}`);\n};\n\nexport default { getAll, remove };\n"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "axios\\.get\\s*\\(\\s*URL\\s*,\\s*\\{\\s*params",
+       "ok": "GET con `params`",
+       "error": "Los filtros van como `axios.get(URL, { params })`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "params\\.nombre",
+       "ok": "Filtro por nombre",
+       "error": "Falta el filtro `nombre` en `params`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "params\\.provincia",
+       "ok": "Filtro por provincia",
+       "error": "Falta el filtro `provincia`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "params\\.orden",
+       "ok": "El orden",
+       "error": "Falta `orden` en `params`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\.data\\.data",
+       "ok": "Devuelve `data`",
+       "error": "El backend responde `{ status, data }`: devolvé `res.data.data`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "axios\\.delete\\s*\\(\\s*`\\$\\{\\s*URL\\s*\\}/\\$\\{\\s*id\\s*\\}`",
+       "ok": "DELETE a `/:id`",
+       "error": "`axios.delete(`${URL}/${id}`)`"
+      }
+     ],
+     "parte": 3
+    },
+    {
+     "id": "r3.2",
+     "tema": "T2 · Pinacoteca",
+     "titulo": "el servicio de pinturas",
+     "tipo": "codigo",
+     "donde": "`src/services/pinturas.service.js` → `getAll`, `getById` y `update`",
+     "consigna": "Escribí las tres funciones del servicio; cada una devuelve el `data` de la respuesta:\n1. `getAll()`: `GET /api/pinturas`.\n2. `getById(id)`: `GET /api/pinturas/:id`.\n3. `update(id, datos)`: `PUT /api/pinturas/:id` con los datos.",
+     "pasos": [
+      "`const res = await axios.get(URL); return res.data.data;`",
+      "`axios.get(`${URL}/${id}`)`",
+      "`axios.put(`${URL}/${id}`, datos)`"
+     ],
+     "pistas": [
+      "El segundo dato de `axios.put` es el cuerpo: Axios lo manda como JSON."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/services/pinturas.service.js",
+       "inicial": "import axios from 'axios';\n\n// Backend provisto (npm run dev) -> puerto 3200\nconst URL = 'http://localhost:3200/api/pinturas';\n\n// El backend responde { status: \"OK\", data: ... }: cada función devuelve solo data\n// 1. GET /api/pinturas\nconst getAll = async () => {\n\n};\n\n// 2. GET /api/pinturas/:id\nconst getById = async (id) => {\n\n};\n\n// 3. PUT /api/pinturas/:id con los datos nuevos\nconst update = async (id, datos) => {\n\n};\n\nexport default { getAll, getById, update };\n",
+       "solucion": "import axios from 'axios';\n\n// Backend provisto (npm run dev) -> puerto 3200\nconst URL = 'http://localhost:3200/api/pinturas';\n\n// El backend responde { status: \"OK\", data: ... }: cada función devuelve solo data\n// 1. GET /api/pinturas\nconst getAll = async () => {\n    const res = await axios.get(URL);\n    return res.data.data;\n};\n\n// 2. GET /api/pinturas/:id\nconst getById = async (id) => {\n    const res = await axios.get(`${URL}/${id}`);\n    return res.data.data;\n};\n\n// 3. PUT /api/pinturas/:id con los datos nuevos\nconst update = async (id, datos) => {\n    const res = await axios.put(`${URL}/${id}`, datos);\n    return res.data.data;\n};\n\nexport default { getAll, getById, update };\n"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "axios\\.get\\s*\\(\\s*URL\\s*\\)",
+       "ok": "GET de todas",
+       "error": "`getAll` hace `axios.get(URL)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "axios\\.get\\s*\\(\\s*`\\$\\{\\s*URL\\s*\\}/\\$\\{\\s*id\\s*\\}`",
+       "ok": "GET de una",
+       "error": "`getById` hace `axios.get(`${URL}/${id}`)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "axios\\.put\\s*\\(\\s*`\\$\\{\\s*URL\\s*\\}/\\$\\{\\s*id\\s*\\}`\\s*,\\s*datos\\s*\\)",
+       "ok": "PUT con los datos",
+       "error": "`update` hace `axios.put(`${URL}/${id}`, datos)`"
+      },
+      {
+       "tipo": "cuenta",
+       "regex": "\\.data\\.data",
+       "ok": "Devuelve `data`",
+       "error": "Cada función devuelve `res.data.data`",
+       "veces": 3
+      }
+     ],
+     "parte": 3
+    }
+   ],
+   "n": 3
+  },
+  {
+   "id": "form",
+   "titulo": "Formularios con react-hook-form",
+   "corto": "Formularios",
+   "pestana": "Formularios",
+   "explicacion": "`const { register, handleSubmit, reset, formState: { errors } } = useForm()`. Cada campo con `{...register('nombre', reglas)}`; el form con `onSubmit={handleSubmit(guardar)}`; `reset` carga o limpia los valores; `errors.campo?.message` muestra el error.",
+   "leccion": {
+    "que": "**react-hook-form** maneja los campos del formulario: los lee, los valida y llama a tu función con los datos solo si todo está bien. Se usa para los filtros (T1) y para la edición con validaciones (T2).",
+    "consta": [
+     [
+      "useForm",
+      "`const { register, handleSubmit, reset, formState: { errors } } = useForm();`"
+     ],
+     [
+      "register",
+      "`<input {...register('tecnica', { required: 'La técnica es obligatoria' })} />`: conecta el campo y le pone reglas."
+     ],
+     [
+      "Las reglas",
+      "`required`, `min` / `max` (`{ value: 1200, message: '…' }`), `validate` (una función), y `valueAsNumber: true` para que el año llegue como número."
+     ],
+     [
+      "handleSubmit",
+      "`<form onSubmit={handleSubmit(guardar)}>`: valida y, si está todo bien, llama a `guardar(datos)`."
+     ],
+     [
+      "Los errores",
+      "`{errors.anio?.message}`: el mensaje de la regla que no se cumplió."
+     ],
+     [
+      "reset",
+      "`reset({ tecnica: p.tecnica, anio: p.anio })` carga los valores al editar; `reset(vacios)` limpia."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "src/components/PinturaEditar.jsx",
+     "origen": "2º parcial · T2 Pinacoteca",
+     "codigo": "const { register, handleSubmit, reset, formState: { errors } } = useForm();\n\n<form onSubmit={handleSubmit(guardar)} noValidate>\n  <input type=\"number\" className=\"form-control\"\n    {...register('anio', {\n      required: 'El año es obligatorio',\n      valueAsNumber: true,\n      min: { value: 1200, message: 'El año tiene que estar entre 1200 y 2025' },\n      max: { value: 2025, message: 'El año tiene que estar entre 1200 y 2025' }\n    })} />\n  <div className=\"invalid-feedback\">{errors.anio?.message}</div>\n</form>",
+     "marcas": [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       4,
+       3,
+       3
+      ],
+      [
+       2,
+       5,
+       5
+      ],
+      [
+       3,
+       6,
+       9
+      ],
+      [
+       5,
+       11,
+       11
+      ]
+     ]
+    },
+    "ojo": [
+     "`register('anio')` sin los `...` adelante no conecta nada: va `{...register('anio')}`.",
+     "Sin `valueAsNumber: true`, el año llega como texto (`'1889'`) y `min` / `max` comparan mal.",
+     "`required` no se queja de un texto con solo espacios: para eso, `validate: v => v.trim() !== '' || 'mensaje'`.",
+     "`errors.anio.message` sin el `?` explota cuando no hay error (`errors.anio` es `undefined`)."
+    ],
+    "parcial": "T1: el formulario de filtros (nombre y provincia juntos, más el orden) con un botón Limpiar. T2: técnica y año obligatorios y el año entre 1200 y 2025."
+   },
+   "ejercicios": [
+    {
+     "id": "r4.1",
+     "tema": "T2 · Pinacoteca",
+     "titulo": "editar con validaciones",
+     "tipo": "codigo",
+     "donde": "`src/components/PinturaEditar.jsx` → los dos campos del formulario",
+     "consigna": "Conectá los campos con react-hook-form y validalos:\n- `tecnica`: obligatoria (y que no sea solo espacios).\n- `anio`: obligatorio, número, entre **1200 y 2025**.\n\nDebajo de cada campo, el mensaje de error.",
+     "pasos": [
+      "En el input de técnica: `{...register('tecnica', { required: 'La técnica es obligatoria', validate: v => v.trim() !== '' || 'La técnica es obligatoria' })}`",
+      "Debajo: `<div className=\"invalid-feedback\">{errors.tecnica?.message}</div>`",
+      "En el del año: `{...register('anio', { required: '…', valueAsNumber: true, min: { value: 1200, message: '…' }, max: { value: 2025, message: '…' } })}`",
+      "Y su mensaje con `{errors.anio?.message}`.",
+      "Para que Bootstrap muestre el error: `className={`form-control ${errors.anio ? 'is-invalid' : ''}`}`."
+     ],
+     "pistas": [
+      "`useForm`, `reset` y `guardar` ya están arriba.",
+      "`invalid-feedback` de Bootstrap solo se ve si el input tiene `is-invalid`."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/components/PinturaEditar.jsx",
+       "inicial": "import { useEffect, useState } from 'react';\nimport { useNavigate, useParams } from 'react-router-dom';\nimport { useForm } from 'react-hook-form';\nimport pinturasService from '../services/pinturas.service';\n\n// Edición de tecnica y anio (muestra también el id y el nombre)\nfunction PinturaEditar() {\n  const { id } = useParams();\n  const navigate = useNavigate();\n  const [pintura, setPintura] = useState(null);\n  const { register, handleSubmit, reset, formState: { errors } } = useForm();\n\n  // Trae la pintura y carga sus valores en el formulario\n  useEffect(() => {\n    pinturasService.getById(id).then(p => {\n      setPintura(p);\n      reset({ tecnica: p.tecnica, anio: p.anio });\n    });\n  }, [id, reset]);\n\n  // Guarda y vuelve al listado (que, al montarse, pide los datos actualizados)\n  const guardar = async (datos) => {\n    await pinturasService.update(id, { tecnica: datos.tecnica.trim(), anio: datos.anio });\n    navigate('/pinturas');\n  };\n\n  if (!pintura) return <p className=\"mt-4\">Cargando...</p>;\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Modificar pintura</h2>\n      <p><strong>Id:</strong> {pintura.id} &nbsp; <strong>Nombre:</strong> {pintura.nombre}</p>\n\n      {/* Técnica y año obligatorios; el año, entre 1200 y 2025. Cada campo muestra su mensaje de error */}\n      <form onSubmit={handleSubmit(guardar)} noValidate>\n        <div className=\"mb-3\">\n          <label className=\"form-label\" htmlFor=\"tecnica\">Técnica</label>\n          <input id=\"tecnica\" className=\"form-control\" />\n\n        </div>\n        <div className=\"mb-3\">\n          <label className=\"form-label\" htmlFor=\"anio\">Año</label>\n          <input id=\"anio\" type=\"number\" className=\"form-control\" />\n\n        </div>\n        <button type=\"submit\" className=\"btn btn-primary me-2\">Guardar</button>\n        <button type=\"button\" className=\"btn btn-secondary\" onClick={() => navigate('/pinturas')}>Cancelar</button>\n      </form>\n    </div>\n  );\n}\n\nexport default PinturaEditar;\n",
+       "solucion": "import { useEffect, useState } from 'react';\nimport { useNavigate, useParams } from 'react-router-dom';\nimport { useForm } from 'react-hook-form';\nimport pinturasService from '../services/pinturas.service';\n\n// Edición de tecnica y anio (muestra también el id y el nombre)\nfunction PinturaEditar() {\n  const { id } = useParams();\n  const navigate = useNavigate();\n  const [pintura, setPintura] = useState(null);\n  const { register, handleSubmit, reset, formState: { errors } } = useForm();\n\n  // Trae la pintura y carga sus valores en el formulario\n  useEffect(() => {\n    pinturasService.getById(id).then(p => {\n      setPintura(p);\n      reset({ tecnica: p.tecnica, anio: p.anio });\n    });\n  }, [id, reset]);\n\n  // Guarda y vuelve al listado (que, al montarse, pide los datos actualizados)\n  const guardar = async (datos) => {\n    await pinturasService.update(id, { tecnica: datos.tecnica.trim(), anio: datos.anio });\n    navigate('/pinturas');\n  };\n\n  if (!pintura) return <p className=\"mt-4\">Cargando...</p>;\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Modificar pintura</h2>\n      <p><strong>Id:</strong> {pintura.id} &nbsp; <strong>Nombre:</strong> {pintura.nombre}</p>\n\n      {/* Técnica y año obligatorios; el año, entre 1200 y 2025. Cada campo muestra su mensaje de error */}\n      <form onSubmit={handleSubmit(guardar)} noValidate>\n        <div className=\"mb-3\">\n          <label className=\"form-label\" htmlFor=\"tecnica\">Técnica</label>\n          <input id=\"tecnica\" className={`form-control ${errors.tecnica ? 'is-invalid' : ''}`}\n            {...register('tecnica', {\n              required: 'La técnica es obligatoria',\n              validate: v => v.trim() !== '' || 'La técnica es obligatoria'\n            })} />\n          <div className=\"invalid-feedback\">{errors.tecnica?.message}</div>\n        </div>\n        <div className=\"mb-3\">\n          <label className=\"form-label\" htmlFor=\"anio\">Año</label>\n          <input id=\"anio\" type=\"number\" className={`form-control ${errors.anio ? 'is-invalid' : ''}`}\n            {...register('anio', {\n              required: 'El año es obligatorio',\n              valueAsNumber: true,\n              min: { value: 1200, message: 'El año tiene que estar entre 1200 y 2025' },\n              max: { value: 2025, message: 'El año tiene que estar entre 1200 y 2025' }\n            })} />\n          <div className=\"invalid-feedback\">{errors.anio?.message}</div>\n        </div>\n        <button type=\"submit\" className=\"btn btn-primary me-2\">Guardar</button>\n        <button type=\"button\" className=\"btn btn-secondary\" onClick={() => navigate('/pinturas')}>Cancelar</button>\n      </form>\n    </div>\n  );\n}\n\nexport default PinturaEditar;\n"
+      },
+      {
+       "nombre": "src/services/pinturas.service.js",
+       "inicial": "import axios from 'axios';\n\n// Backend provisto (npm run dev) -> puerto 3200\nconst URL = 'http://localhost:3200/api/pinturas';\n\n// El backend responde { status: \"OK\", data: ... }: cada función devuelve solo data\n// 1. GET /api/pinturas\nconst getAll = async () => {\n    const res = await axios.get(URL);\n    return res.data.data;\n};\n\n// 2. GET /api/pinturas/:id\nconst getById = async (id) => {\n    const res = await axios.get(`${URL}/${id}`);\n    return res.data.data;\n};\n\n// 3. PUT /api/pinturas/:id con los datos nuevos\nconst update = async (id, datos) => {\n    const res = await axios.put(`${URL}/${id}`, datos);\n    return res.data.data;\n};\n\nexport default { getAll, getById, update };\n",
+       "soloLectura": true
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "\\{\\s*\\.\\.\\.\\s*register\\s*\\(\\s*['\\\"]tecnica['\\\"]",
+       "ok": "Campo técnica conectado",
+       "error": "El input de técnica lleva `{...register('tecnica', {...})}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\{\\s*\\.\\.\\.\\s*register\\s*\\(\\s*['\\\"]anio['\\\"]",
+       "ok": "Campo año conectado",
+       "error": "El input del año lleva `{...register('anio', {...})}`"
+      },
+      {
+       "tipo": "cuenta",
+       "regex": "required\\s*:",
+       "ok": "Obligatorios",
+       "error": "Los dos campos llevan `required`",
+       "veces": 2
+      },
+      {
+       "tipo": "contiene",
+       "regex": "valueAsNumber\\s*:\\s*true",
+       "ok": "El año como número",
+       "error": "Falta `valueAsNumber: true` en el año"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "min\\s*:\\s*\\{\\s*value\\s*:\\s*1200",
+       "ok": "Mínimo 1200",
+       "error": "Falta `min: { value: 1200, message: '…' }`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "max\\s*:\\s*\\{\\s*value\\s*:\\s*2025",
+       "ok": "Máximo 2025",
+       "error": "Falta `max: { value: 2025, message: '…' }`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "errors\\.tecnica\\?\\.message",
+       "ok": "Error de la técnica",
+       "error": "Mostrá `{errors.tecnica?.message}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "errors\\.anio\\?\\.message",
+       "ok": "Error del año",
+       "error": "Mostrá `{errors.anio?.message}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "trim\\s*\\(\\s*\\)\\s*!==?\\s*['\\\"]['\\\"]",
+       "ok": "Sin solo espacios",
+       "error": "Con `validate: v => v.trim() !== '' || 'mensaje'`, la técnica no puede ser solo espacios"
+      }
+     ],
+     "parte": 4
+    },
+    {
+     "id": "r4.2",
+     "tema": "T1 · Ciudades",
+     "titulo": "el formulario de filtros",
+     "tipo": "codigo",
+     "donde": "`src/components/Ciudades.jsx` → `useForm`, `buscar`, `limpiar` y el `<form>`",
+     "consigna": "Armá los filtros del listado de ciudades:\n1. `useForm` con los filtros actuales como valores iniciales.\n2. `buscar(datos)`: guarda en `filtros` el nombre y la provincia (sin espacios de más) y el orden.\n3. `limpiar()`: vuelve el formulario y los filtros a vacío (orden por nombre).\n4. En el `<form>`: `onSubmit` con `handleSubmit(buscar)`, y cada campo conectado con `register`.",
+     "pasos": [
+      "`const { register, handleSubmit, reset } = useForm({ defaultValues: filtros });`",
+      "`const buscar = (datos) => setFiltros({ nombre: datos.nombre.trim(), provincia: datos.provincia.trim(), orden: datos.orden });`",
+      "`const limpiar = () => { const vacios = { nombre: '', provincia: '', orden: 'nombre' }; reset(vacios); setFiltros(vacios); };`",
+      "`<form onSubmit={handleSubmit(buscar)}>`",
+      "`{...register('nombre')}`, `{...register('provincia')}` y `{...register('orden')}` en el select."
+     ],
+     "pistas": [
+      "El efecto con `[filtros]` ya recarga cuando cambian: `buscar` solo cambia el estado.",
+      "`reset` limpia los campos; `setFiltros` hace que se vuelva a pedir el listado completo."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/components/Ciudades.jsx",
+       "inicial": "import { useEffect, useState } from 'react';\nimport { useForm } from 'react-hook-form';\nimport ciudadesService from '../services/ciudades.service';\nimport CiudadFila from './CiudadFila';\n\nfunction Ciudades() {\n  const [ciudades, setCiudades] = useState([]);\n  const [filtros, setFiltros] = useState({ nombre: '', provincia: '', orden: 'nombre' });\n  const [error, setError] = useState('');\n  // 1. useForm con los filtros como valores iniciales\n\n\n  const cargar = async () => {\n    try {\n      setCiudades(await ciudadesService.getAll(filtros));\n      setError('');\n    } catch {\n      setError('No se pudo conectar con el servidor.');\n    }\n  };\n\n  // Se vuelve a pedir el listado cada vez que cambian los filtros\n  useEffect(() => { cargar(); }, [filtros]);\n\n  // 2. buscar(datos): guarda los filtros (nombre y provincia sin espacios de más, y el orden)\n\n  // 3. limpiar(): formulario y filtros a vacío (orden por nombre)\n\n\n  const eliminar = async (ciudad) => {\n    if (!confirm(`¿Eliminar ${ciudad.nombre}?`)) return;\n    try {\n      await ciudadesService.remove(ciudad.id);\n      await cargar();   // el listado se actualiza sin que el usuario haga nada\n    } catch {\n      setError('No se pudo eliminar la ciudad.');\n    }\n  };\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Ciudades</h2>\n\n      {/* 4. El formulario: onSubmit con handleSubmit(buscar) y cada campo con register */}\n      <form className=\"row g-2 mb-3\">\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Nombre\" />\n        </div>\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Provincia\" />\n        </div>\n        <div className=\"col-md-2\">\n          <select className=\"form-select\">\n            <option value=\"nombre\">Nombre</option>\n            <option value=\"provincia\">Provincia</option>\n            <option value=\"poblacion\">Población</option>\n          </select>\n        </div>\n        <div className=\"col-md-2 d-flex gap-1\">\n          <button type=\"submit\" className=\"btn btn-primary\">Buscar</button>\n          <button type=\"button\" className=\"btn btn-outline-secondary\" onClick={limpiar}>Limpiar</button>\n        </div>\n      </form>\n\n      {error && <div className=\"alert alert-danger\">{error}</div>}\n\n      <table className=\"table table-striped table-hover\">\n        <thead className=\"table-dark\">\n          <tr>\n            <th>Id</th><th>Nombre</th><th>Provincia</th><th className=\"text-end\">Población</th><th></th>\n          </tr>\n        </thead>\n        <tbody>\n          {ciudades.map(c => <CiudadFila key={c.id} ciudad={c} onEliminar={eliminar} />)}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport default Ciudades;\n",
+       "solucion": "import { useEffect, useState } from 'react';\nimport { useForm } from 'react-hook-form';\nimport ciudadesService from '../services/ciudades.service';\nimport CiudadFila from './CiudadFila';\n\nfunction Ciudades() {\n  const [ciudades, setCiudades] = useState([]);\n  const [filtros, setFiltros] = useState({ nombre: '', provincia: '', orden: 'nombre' });\n  const [error, setError] = useState('');\n  const { register, handleSubmit, reset } = useForm({ defaultValues: filtros });\n\n  const cargar = async () => {\n    try {\n      setCiudades(await ciudadesService.getAll(filtros));\n      setError('');\n    } catch {\n      setError('No se pudo conectar con el servidor.');\n    }\n  };\n\n  // Se vuelve a pedir el listado cada vez que cambian los filtros\n  useEffect(() => { cargar(); }, [filtros]);\n\n  // Los dos filtros actúan juntos; si están vacíos, no filtran\n  const buscar = (datos) => setFiltros({\n    nombre: datos.nombre.trim(),\n    provincia: datos.provincia.trim(),\n    orden: datos.orden\n  });\n\n  const limpiar = () => {\n    const vacios = { nombre: '', provincia: '', orden: 'nombre' };\n    reset(vacios);\n    setFiltros(vacios);\n  };\n\n  const eliminar = async (ciudad) => {\n    if (!confirm(`¿Eliminar ${ciudad.nombre}?`)) return;\n    try {\n      await ciudadesService.remove(ciudad.id);\n      await cargar();   // el listado se actualiza sin que el usuario haga nada\n    } catch {\n      setError('No se pudo eliminar la ciudad.');\n    }\n  };\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Ciudades</h2>\n\n      <form className=\"row g-2 mb-3\" onSubmit={handleSubmit(buscar)}>\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Nombre\" {...register('nombre')} />\n        </div>\n        <div className=\"col-md-4\">\n          <input className=\"form-control\" placeholder=\"Provincia\" {...register('provincia')} />\n        </div>\n        <div className=\"col-md-2\">\n          <select className=\"form-select\" {...register('orden')}>\n            <option value=\"nombre\">Nombre</option>\n            <option value=\"provincia\">Provincia</option>\n            <option value=\"poblacion\">Población</option>\n          </select>\n        </div>\n        <div className=\"col-md-2 d-flex gap-1\">\n          <button type=\"submit\" className=\"btn btn-primary\">Buscar</button>\n          <button type=\"button\" className=\"btn btn-outline-secondary\" onClick={limpiar}>Limpiar</button>\n        </div>\n      </form>\n\n      {error && <div className=\"alert alert-danger\">{error}</div>}\n\n      <table className=\"table table-striped table-hover\">\n        <thead className=\"table-dark\">\n          <tr>\n            <th>Id</th><th>Nombre</th><th>Provincia</th><th className=\"text-end\">Población</th><th></th>\n          </tr>\n        </thead>\n        <tbody>\n          {ciudades.map(c => <CiudadFila key={c.id} ciudad={c} onEliminar={eliminar} />)}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n\nexport default Ciudades;\n"
+      },
+      {
+       "nombre": "src/services/ciudades.service.js",
+       "inicial": "import axios from 'axios';\n\n// Backend provisto (npm run dev) -> puerto 3200\nconst URL = 'http://localhost:3200/api/ciudades';\n\n// 1. GET /api/ciudades con los filtros que vengan (nombre, provincia, orden) como parámetros de la query.\n//    El backend responde { status: \"OK\", data: [...] }: devolvé solo la lista\nconst getAll = async (filtros = {}) => {\n    const params = {};\n    if (filtros.nombre) params.nombre = filtros.nombre;\n    if (filtros.provincia) params.provincia = filtros.provincia;\n    if (filtros.orden) params.orden = filtros.orden;\n    const res = await axios.get(URL, { params });\n    return res.data.data;\n};\n\n// 2. DELETE /api/ciudades/:id\nconst remove = async (id) => {\n    await axios.delete(`${URL}/${id}`);\n};\n\nexport default { getAll, remove };\n",
+       "soloLectura": true
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "useForm\\s*\\(\\s*\\{\\s*defaultValues",
+       "ok": "`useForm` con valores iniciales",
+       "error": "`useForm({ defaultValues: filtros })`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "onSubmit\\s*=\\s*\\{\\s*handleSubmit\\s*\\(\\s*buscar\\s*\\)\\s*\\}",
+       "ok": "El submit valida y llama a `buscar`",
+       "error": "En el `<form>`: `onSubmit={handleSubmit(buscar)}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\{\\s*\\.\\.\\.\\s*register\\s*\\(\\s*['\\\"]nombre['\\\"]",
+       "ok": "Campo nombre",
+       "error": "El input del nombre lleva `{...register('nombre')}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\{\\s*\\.\\.\\.\\s*register\\s*\\(\\s*['\\\"]provincia['\\\"]",
+       "ok": "Campo provincia",
+       "error": "El de la provincia, `{...register('provincia')}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\{\\s*\\.\\.\\.\\s*register\\s*\\(\\s*['\\\"]orden['\\\"]",
+       "ok": "El orden",
+       "error": "El `select` lleva `{...register('orden')}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "setFiltros\\s*\\(\\s*\\{[\\s\\S]*?trim\\s*\\(",
+       "ok": "`buscar` guarda los filtros",
+       "error": "`buscar` hace `setFiltros({ nombre: datos.nombre.trim(), … })`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "reset\\s*\\(",
+       "ok": "Limpiar el formulario",
+       "error": "`limpiar` llama a `reset(vacios)`"
+      }
+     ],
+     "parte": 4
+    }
+   ],
+   "n": 4
+  },
+  {
+   "id": "rutas",
+   "titulo": "Navegación con react-router-dom",
+   "corto": "Rutas",
+   "pestana": "Rutas",
+   "explicacion": "En `App.jsx`: un `NavLink` en la barra y una `<Route path=… element={…} />` por pantalla. Para ir a otra pantalla desde código, `useNavigate()`; el `:id` de la ruta se lee con `useParams()`.",
+   "leccion": {
+    "que": "Cada pantalla tiene su **ruta**. La barra de navegación usa `NavLink` (marca la opción activa) y `Routes` elige qué componente mostrar según la dirección. El parcial siempre empieza por ahí: «una nueva opción en la barra de navegación».",
+    "consta": [
+     [
+      "NavLink",
+      "`<NavLink to='/ciudades' className={clase}>Ciudades</NavLink>`: la opción de la barra."
+     ],
+     [
+      "Route",
+      "`<Route path=\"/ciudades\" element={<Ciudades />} />` adentro de `<Routes>`; el componente se importa arriba."
+     ],
+     [
+      "Ruta con parámetro",
+      "`<Route path=\"/pinturas/:id\" element={<PinturaEditar />} />`: `/pinturas/3` muestra la edición de la 3."
+     ],
+     [
+      "useParams",
+      "En el componente: `const { id } = useParams();` (texto: `'3'`)."
+     ],
+     [
+      "useNavigate",
+      "`const navigate = useNavigate();` y `navigate(`/pinturas/${id}`)` o `navigate('/pinturas')` para volver."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "src/App.jsx y src/components/PinturaFila.jsx",
+     "origen": "2º parcial · T2 Pinacoteca",
+     "codigo": "<NavLink to='/pinturas' className={clase}>Pinturas</NavLink>\n\n<Routes>\n  <Route path=\"/pinturas\" element={<Pinturas />} />\n  <Route path=\"/pinturas/:id\" element={<PinturaEditar />} />\n</Routes>\n\n// En PinturaFila\nconst navigate = useNavigate();\n<button onClick={() => navigate(`/pinturas/${pintura.id}`)}>Modificar</button>\n\n// En PinturaEditar\nconst { id } = useParams();",
+     "marcas": [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       2,
+       4,
+       4
+      ],
+      [
+       3,
+       5,
+       5
+      ],
+      [
+       5,
+       9,
+       10
+      ],
+      [
+       4,
+       13,
+       13
+      ]
+     ]
+    },
+    "ojo": [
+     "Un `<a href=\"/pinturas\">` recarga la página entera; con `NavLink` o `navigate` no.",
+     "El nombre del parámetro tiene que coincidir: `path=\"/pinturas/:id\"` → `const { id } = useParams()`.",
+     "`useNavigate` y `useParams` solo andan adentro del `<BrowserRouter>` (que en el proyecto inicial está en `App.jsx`)."
+    ],
+    "parcial": "T1: opción *Ciudades* y su ruta. T2: opción *Pinturas*, la ruta de la edición con el id, el botón Modificar en cada fila y volver al listado al guardar o cancelar."
+   },
+   "ejercicios": [
+    {
+     "id": "r5.1",
+     "tema": "T1 · Ciudades",
+     "titulo": "la opción Ciudades",
+     "tipo": "codigo",
+     "donde": "`src/App.jsx` → el import, el `NavLink` y la `Route`",
+     "consigna": "Agregá la opción **Ciudades** a la barra de navegación, que lleve al componente `Ciudades` en la ruta `/ciudades`.",
+     "pasos": [
+      "`import Ciudades from './components/Ciudades'`",
+      "En la barra: `<li className=\"nav-item\"><NavLink to='/ciudades' className={clase}>Ciudades</NavLink></li>`",
+      "En `Routes`: `<Route path=\"/ciudades\" element={<Ciudades />} />`"
+     ],
+     "pistas": [
+      "Copiá cómo están Inicio y Acerca."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/App.jsx",
+       "inicial": "import './App.css'\nimport { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'\nimport Inicio from './components/Inicio'\nimport Acerca from './components/Acerca'\n\n// (la barra de navegación, resumida)\nfunction App() {\n  const clase = ({ isActive }) => isActive ? \"nav-link active\" : \"nav-link\";\n  return (\n    <BrowserRouter>\n      <nav className=\"navbar navbar-expand-lg bg-body-tertiary\" data-bs-theme=\"dark\">\n        <ul className=\"navbar-nav me-auto\">\n          <li className=\"nav-item\"><NavLink to='/inicio' className={clase}>Inicio</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/acerca' className={clase}>Acerca</NavLink></li>\n        </ul>\n      </nav>\n      <div className=\"container\">\n        <Routes>\n          <Route path=\"/\" element={<Inicio />} />\n          <Route path=\"/inicio\" element={<Inicio />} />\n          <Route path=\"/acerca\" element={<Acerca />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  )\n}\n\nexport default App\n",
+       "solucion": "import './App.css'\nimport { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'\nimport Inicio from './components/Inicio'\nimport Acerca from './components/Acerca'\nimport Ciudades from './components/Ciudades'\n\n// (la barra de navegación, resumida)\nfunction App() {\n  const clase = ({ isActive }) => isActive ? \"nav-link active\" : \"nav-link\";\n  return (\n    <BrowserRouter>\n      <nav className=\"navbar navbar-expand-lg bg-body-tertiary\" data-bs-theme=\"dark\">\n        <ul className=\"navbar-nav me-auto\">\n          <li className=\"nav-item\"><NavLink to='/inicio' className={clase}>Inicio</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/ciudades' className={clase}>Ciudades</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/acerca' className={clase}>Acerca</NavLink></li>\n        </ul>\n      </nav>\n      <div className=\"container\">\n        <Routes>\n          <Route path=\"/\" element={<Inicio />} />\n          <Route path=\"/inicio\" element={<Inicio />} />\n          <Route path=\"/ciudades\" element={<Ciudades />} />\n          <Route path=\"/acerca\" element={<Acerca />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  )\n}\n\nexport default App\n"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "import\\s+Ciudades\\s+from\\s+['\\\"]\\./components/Ciudades['\\\"]",
+       "ok": "Importa `Ciudades`",
+       "error": "Falta `import Ciudades from './components/Ciudades'`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "<NavLink\\s+to\\s*=\\s*['\\\"]/ciudades['\\\"]",
+       "ok": "La opción en la barra",
+       "error": "Falta `<NavLink to='/ciudades' …>Ciudades</NavLink>`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "<Route\\s+path\\s*=\\s*['\\\"]/ciudades['\\\"]\\s+element\\s*=\\s*\\{\\s*<Ciudades\\s*/>\\s*\\}",
+       "ok": "La ruta",
+       "error": "Falta `<Route path=\"/ciudades\" element={<Ciudades />} />`"
+      }
+     ],
+     "parte": 5
+    },
+    {
+     "id": "r5.2",
+     "tema": "T2 · Pinacoteca",
+     "titulo": "ir a editar y volver",
+     "tipo": "codigo",
+     "donde": "`src/App.jsx` → la ruta con `:id`; `src/components/PinturaFila.jsx` → el botón Modificar",
+     "consigna": "1. En `App.jsx`, la ruta de la edición: `/pinturas/:id` muestra `PinturaEditar`.\n2. En `PinturaFila`, que el botón **Modificar** navegue a `/pinturas/` y el id de esa pintura.",
+     "pasos": [
+      "`<Route path=\"/pinturas/:id\" element={<PinturaEditar />} />`",
+      "En `PinturaFila`: `const navigate = useNavigate();`",
+      "`onClick={() => navigate(`/pinturas/${pintura.id}`)}` en el botón."
+     ],
+     "pistas": [
+      "`PinturaEditar` lee el id con `useParams()`: el nombre en la ruta tiene que ser `:id`.",
+      "El hook va al principio de la función del componente, antes del `return`."
+     ],
+     "archivos": [
+      {
+       "nombre": "src/App.jsx",
+       "inicial": "import './App.css'\nimport { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'\nimport Inicio from './components/Inicio'\nimport Galeria from './components/Galeria'\nimport Acerca from './components/Acerca'\nimport Pinturas from './components/Pinturas'\nimport PinturaEditar from './components/PinturaEditar'\n\n// (la barra de navegación, resumida)\nfunction App() {\n  const clase = ({ isActive }) => isActive ? \"nav-link active\" : \"nav-link\";\n  return (\n    <BrowserRouter>\n      <nav className=\"navbar navbar-expand-lg bg-body-tertiary\" data-bs-theme=\"dark\">\n        <ul className=\"navbar-nav me-auto\">\n          <li className=\"nav-item\"><NavLink to='/inicio' className={clase}>Inicio</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/galeria' className={clase}>Galería</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/pinturas' className={clase}>Pinturas</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/acerca' className={clase}>Acerca</NavLink></li>\n        </ul>\n      </nav>\n      <div className=\"container\">\n        <Routes>\n          <Route path=\"/\" element={<Inicio />} />\n          <Route path=\"/inicio\" element={<Inicio />} />\n          <Route path=\"/galeria\" element={<Galeria />} />\n          <Route path=\"/pinturas\" element={<Pinturas />} />\n          {/* La ruta de la edición: /pinturas/ y el id de la pintura */}\n\n          <Route path=\"/acerca\" element={<Acerca />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  )\n}\n\nexport default App\n",
+       "solucion": "import './App.css'\nimport { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'\nimport Inicio from './components/Inicio'\nimport Galeria from './components/Galeria'\nimport Acerca from './components/Acerca'\nimport Pinturas from './components/Pinturas'\nimport PinturaEditar from './components/PinturaEditar'\n\n// (la barra de navegación, resumida)\nfunction App() {\n  const clase = ({ isActive }) => isActive ? \"nav-link active\" : \"nav-link\";\n  return (\n    <BrowserRouter>\n      <nav className=\"navbar navbar-expand-lg bg-body-tertiary\" data-bs-theme=\"dark\">\n        <ul className=\"navbar-nav me-auto\">\n          <li className=\"nav-item\"><NavLink to='/inicio' className={clase}>Inicio</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/galeria' className={clase}>Galería</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/pinturas' className={clase}>Pinturas</NavLink></li>\n          <li className=\"nav-item\"><NavLink to='/acerca' className={clase}>Acerca</NavLink></li>\n        </ul>\n      </nav>\n      <div className=\"container\">\n        <Routes>\n          <Route path=\"/\" element={<Inicio />} />\n          <Route path=\"/inicio\" element={<Inicio />} />\n          <Route path=\"/galeria\" element={<Galeria />} />\n          <Route path=\"/pinturas\" element={<Pinturas />} />\n          {/* La ruta de la edición: /pinturas/ y el id de la pintura */}\n          <Route path=\"/pinturas/:id\" element={<PinturaEditar />} />\n          <Route path=\"/acerca\" element={<Acerca />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  )\n}\n\nexport default App\n"
+      },
+      {
+       "nombre": "src/components/PinturaFila.jsx",
+       "inicial": "import { useNavigate } from 'react-router-dom';\n\n// Una fila: id, nombre, artista, técnica, año y un botón Modificar que lleva a /pinturas/:id\nfunction PinturaFila({ pintura }) {\n\n  return (\n    <tr>\n      <td>{pintura.id}</td>\n      <td>{pintura.nombre}</td>\n      <td>{pintura.artista}</td>\n      <td>{pintura.tecnica}</td>\n      <td>{pintura.anio}</td>\n      <td className=\"text-center\">\n        <button className=\"btn btn-warning btn-sm\">Modificar</button>\n      </td>\n    </tr>\n  );\n}\n\nexport default PinturaFila;\n",
+       "solucion": "import { useNavigate } from 'react-router-dom';\n\n// Una fila: id, nombre, artista, técnica, año y un botón Modificar que lleva a /pinturas/:id\nfunction PinturaFila({ pintura }) {\n  const navigate = useNavigate();\n\n  return (\n    <tr>\n      <td>{pintura.id}</td>\n      <td>{pintura.nombre}</td>\n      <td>{pintura.artista}</td>\n      <td>{pintura.tecnica}</td>\n      <td>{pintura.anio}</td>\n      <td className=\"text-center\">\n        <button className=\"btn btn-warning btn-sm\" onClick={() => navigate(`/pinturas/${pintura.id}`)}>Modificar</button>\n      </td>\n    </tr>\n  );\n}\n\nexport default PinturaFila;\n"
+      },
+      {
+       "nombre": "src/components/PinturaEditar.jsx",
+       "inicial": "import { useEffect, useState } from 'react';\nimport { useNavigate, useParams } from 'react-router-dom';\nimport { useForm } from 'react-hook-form';\nimport pinturasService from '../services/pinturas.service';\n\n// Edición de tecnica y anio (muestra también el id y el nombre)\nfunction PinturaEditar() {\n  const { id } = useParams();\n  const navigate = useNavigate();\n  const [pintura, setPintura] = useState(null);\n  const { register, handleSubmit, reset, formState: { errors } } = useForm();\n\n  // Trae la pintura y carga sus valores en el formulario\n  useEffect(() => {\n    pinturasService.getById(id).then(p => {\n      setPintura(p);\n      reset({ tecnica: p.tecnica, anio: p.anio });\n    });\n  }, [id, reset]);\n\n  // Guarda y vuelve al listado (que, al montarse, pide los datos actualizados)\n  const guardar = async (datos) => {\n    await pinturasService.update(id, { tecnica: datos.tecnica.trim(), anio: datos.anio });\n    navigate('/pinturas');\n  };\n\n  if (!pintura) return <p className=\"mt-4\">Cargando...</p>;\n\n  return (\n    <div className=\"mt-4\">\n      <h2 className=\"mb-3\">Modificar pintura</h2>\n      <p><strong>Id:</strong> {pintura.id} &nbsp; <strong>Nombre:</strong> {pintura.nombre}</p>\n\n      {/* Técnica y año obligatorios; el año, entre 1200 y 2025. Cada campo muestra su mensaje de error */}\n      <form onSubmit={handleSubmit(guardar)} noValidate>\n        <div className=\"mb-3\">\n          <label className=\"form-label\" htmlFor=\"tecnica\">Técnica</label>\n          <input id=\"tecnica\" className={`form-control ${errors.tecnica ? 'is-invalid' : ''}`}\n            {...register('tecnica', {\n              required: 'La técnica es obligatoria',\n              validate: v => v.trim() !== '' || 'La técnica es obligatoria'\n            })} />\n          <div className=\"invalid-feedback\">{errors.tecnica?.message}</div>\n        </div>\n        <div className=\"mb-3\">\n          <label className=\"form-label\" htmlFor=\"anio\">Año</label>\n          <input id=\"anio\" type=\"number\" className={`form-control ${errors.anio ? 'is-invalid' : ''}`}\n            {...register('anio', {\n              required: 'El año es obligatorio',\n              valueAsNumber: true,\n              min: { value: 1200, message: 'El año tiene que estar entre 1200 y 2025' },\n              max: { value: 2025, message: 'El año tiene que estar entre 1200 y 2025' }\n            })} />\n          <div className=\"invalid-feedback\">{errors.anio?.message}</div>\n        </div>\n        <button type=\"submit\" className=\"btn btn-primary me-2\">Guardar</button>\n        <button type=\"button\" className=\"btn btn-secondary\" onClick={() => navigate('/pinturas')}>Cancelar</button>\n      </form>\n    </div>\n  );\n}\n\nexport default PinturaEditar;\n",
+       "soloLectura": true
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "<Route\\s+path\\s*=\\s*['\\\"]/pinturas/:id['\\\"]\\s+element\\s*=\\s*\\{\\s*<PinturaEditar\\s*/>\\s*\\}",
+       "ok": "La ruta con `:id`",
+       "error": "Falta `<Route path=\"/pinturas/:id\" element={<PinturaEditar />} />`",
+       "archivo": "src/App.jsx"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "const\\s+navigate\\s*=\\s*useNavigate\\s*\\(\\s*\\)",
+       "ok": "`useNavigate` en la fila",
+       "error": "En `PinturaFila`: `const navigate = useNavigate();`",
+       "archivo": "src/components/PinturaFila.jsx"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "onClick\\s*=\\s*\\{\\s*\\(\\s*\\)\\s*=>\\s*navigate\\s*\\(\\s*`/pinturas/\\$\\{\\s*pintura\\.id\\s*\\}`\\s*\\)",
+       "ok": "El botón navega a la edición",
+       "error": "El botón: `onClick={() => navigate(`/pinturas/${pintura.id}`)}`",
+       "archivo": "src/components/PinturaFila.jsx"
+      }
+     ],
+     "parte": 5
+    },
+    {
+     "id": "r5.3",
+     "tema": "Hooks",
+     "titulo": "¿qué hook uso?",
+     "tipo": "clasificacion",
+     "pregunta": "¿Qué hook resuelve eso?",
+     "consigna": "Para cada necesidad del parcial, el hook que se usa.",
+     "opciones": [
+      "useState",
+      "useEffect",
+      "useParams",
+      "useNavigate",
+      "useForm"
+     ],
+     "resumen": "Estado → **useState**; pedir datos al entrar → **useEffect**; el `:id` → **useParams**; ir a otra pantalla → **useNavigate**; el formulario → **useForm**.",
+     "items": [
+      {
+       "texto": "Guardar la lista de ciudades que llegó del servidor",
+       "respuesta": "useState",
+       "motivo": "`const [ciudades, setCiudades] = useState([])`"
+      },
+      {
+       "texto": "Pedir las pinturas apenas se abre el listado",
+       "respuesta": "useEffect",
+       "motivo": "Con `[]`, corre al montarse"
+      },
+      {
+       "texto": "Saber qué pintura editar en /pinturas/3",
+       "respuesta": "useParams",
+       "motivo": "`const { id } = useParams()`"
+      },
+      {
+       "texto": "Volver al listado después de guardar",
+       "respuesta": "useNavigate",
+       "motivo": "`navigate('/pinturas')`"
+      },
+      {
+       "texto": "Validar que el año esté entre 1200 y 2025",
+       "respuesta": "useForm",
+       "motivo": "`register('anio', { min, max })`"
+      },
+      {
+       "texto": "Volver a pedir las ciudades cuando cambian los filtros",
+       "respuesta": "useEffect",
+       "motivo": "Con `[filtros]`"
+      },
+      {
+       "texto": "Recordar los filtros que se aplicaron",
+       "respuesta": "useState",
+       "motivo": "`const [filtros, setFiltros] = useState({...})`"
+      },
+      {
+       "texto": "Cargar en el formulario la técnica y el año actuales",
+       "respuesta": "useForm",
+       "motivo": "Con su `reset({ tecnica, anio })`"
+      }
+     ],
+     "parte": 5
+    }
+   ],
+   "n": 5
+  }
+ ]
+}

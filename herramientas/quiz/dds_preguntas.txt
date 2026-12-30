@@ -1,0 +1,2496 @@
+// Desarrollo de Software · preguntas de los quiz (las lee dds_quiz.py; el formato está explicado ahí).
+// Fuentes: C1 a C12 = cuestionarios semanales del aula virtual (2023 a 2025); BD = cuestionario de base de datos.
+
+# P1 | Desarrollo en capas y full stack | Capas de una aplicación, cliente y servidor, front-end, back-end y persistencia
+# P1 | Git y control de versiones | Repositorio, commit, staging, push, pull, clone y conflictos
+# P1 | HTML y CSS | Etiquetas, formularios, atributos, selectores y reglas de estilo
+# P1 | Bootstrap y maquetación | Contenedores, grilla, componentes y clases de utilidad
+# P1 | Base de datos con SQLite | CREATE TABLE, INSERT, SELECT, UPDATE y DELETE
+# P1 | JavaScript | Variables, tipos, operadores, arreglos, objetos, clases y JSON
+# P1 | Node.js, npm y asincronía | Node, npm, callbacks, promesas, async/await y fetch
+# P1 | APIs y arquitecturas | API REST, HTTP, microservicios, monolito, arquitectura de referencia y documentación
+# P1 | Sequelize | ORM, modelos, validaciones, sync, authenticate y consultas
+# P1 | Express: rutas, req y res | express(), métodos HTTP, req.params, req.query, res.json y res.status
+# P1 | Router, middleware y CORS | express.Router, app.use, next(), archivos estáticos y CORS
+# P1 | Testing | Tipos de pruebas, Jest y Supertest
+# P1 | Seguridad, autenticación y autorización | XSS, CSRF, inyección SQL, DoS, HTTPS, JWT y métodos de autenticación
+# P2 | Componentes y JSX | Qué es React, componentes funcionales, renderizado y Virtual DOM
+# P2 | Props, estado y hooks | props, useState, useEffect y useContext
+# P2 | Eventos y renderizado | onClick, onChange, parámetros en eventos, renderizado condicional y listas con key
+# P2 | Axios y APIs REST | axios.get, post, put y delete, encabezados y verbos HTTP
+# P2 | React Hook Form | register, handleSubmit, reglas de validación, errores, formState y reset
+
+# P1 | Desarrollo en capas y full stack
+
+? ¿Qué es la técnica de desarrollo de software en capas?
++ Un enfoque de programación que utiliza diferentes capas para dividir las responsabilidades lógicas y físicas de los diferentes componentes que forman un producto de software.
+- Una técnica de programación que consiste en utilizar varios lenguajes de programación en el mismo proyecto.
+- Una técnica de programación que se enfoca en la creación de interfaces de usuario atractivas y fáciles de usar.
+- Una técnica de programación que consiste en dividir el código en pequeñas funciones reutilizables.
+ex: Cada capa (presentación, lógica, datos) tiene una responsabilidad y se comunica con la de al lado: eso es lo que se separa, no los lenguajes ni las funciones.
+f: C1
+
+? ¿Cuáles son las capas más comunes del desarrollo de software en capas?
++ Capa de Presentación, capa de Aplicación y capa de Base de Datos.
+- Capa de diseño, capa de desarrollo y capa de prueba.
+- Capa de Seguridad, capa de Administración y capa de Marketing.
+- Capa de Programación, capa de Mantenimiento y capa de Marketing.
+ex: Presentación (lo que ve el usuario), aplicación o negocio (las reglas) y datos (la persistencia). Las otras son etapas o áreas de una empresa, no capas de software.
+f: C1
+
+? ¿Qué ventajas tiene desarrollar las aplicaciones en capas?
++ Facilitar el mantenimiento y la actualización de software.
+- Mejorar la eficiencia del código.
+- Crear interfaces de usuario más atractivas.
+- Simplificar el proceso de programación.
+ex: Como cada capa tiene su responsabilidad, se puede cambiar una (otra base de datos, otro front-end) sin tocar las demás. También suma escalabilidad y robustez.
+f: C1
+
+? ¿A qué denominamos cliente en el desarrollo de software en capas?
++ Al dispositivo o interfaz que ejecuta la porción de la aplicación que servirá de interfaz con el usuario o con otro sistema que se conecte a nuestra aplicación.
+- A la capa encargada de procesar la información de la aplicación.
+- A la persona que encarga el producto de software a desarrollar.
+- A la capa donde se programa la lógica de presentación de la información.
+ex: En la arquitectura cliente-servidor, el cliente es el que pide y muestra (el navegador, una app o incluso otro sistema que consume la API); no es la persona que paga el software.
+f: C1
+
+? ¿Cuál es una de las funciones del cliente de una aplicación de software en capas?
++ Presentar la información al usuario final.
+- Procesar la información de la aplicación.
+- Almacenar y acceder a la información de la aplicación.
+- Administrar la seguridad de la aplicación.
+ex: El cliente muestra los datos y captura lo que carga el usuario; procesar y guardar le toca al back-end y a la persistencia.
+f: C1
+
+? ¿Cuáles son los tipos de clientes con interfaz de usuario más comunes que podemos encontrar para las aplicaciones de software actuales?
++ Cliente liviano, que se ejecuta en el navegador web del dispositivo, y cliente pesado, que generalmente se desarrolla como un aplicativo instalable que se conecta con el back-end de la aplicación.
+- Cliente que consume la API de servicios que provee nuestra aplicación de software.
+- Cliente que ejecuta tareas repetitivas de acuerdo a la configuración de un intervalo de tiempo.
+- Cliente corporativo y cliente personal.
+ex: Liviano (una SPA en el navegador) y pesado (una app de escritorio o móvil instalada). Los otros dos primeros son clientes sin interfaz de usuario.
+f: C1
+
+? ¿Cuál es la función principal de la capa de front-end en el desarrollo de un producto de software?
++ Presentar la información al usuario final y capturar de este nuevos datos.
+- Procesar la información de la aplicación.
+- Administrar la seguridad de la aplicación.
+- Almacenar y acceder a la información de la aplicación.
+ex: El front-end es la cara de la aplicación: muestra y recibe datos. Procesarlos y guardarlos es del back-end.
+f: C1
+
+? Si pensamos en el desarrollo del front-end de una aplicación que se va a ejecutar como una SPA (Single Page Application) en el navegador del dispositivo cliente, ¿cuáles de las siguientes son las tecnologías generalmente utilizadas en la actualidad?
++ HTML, CSS y JavaScript.
+- Python y Django.
+- PHP y archivos de imágenes.
+- MySQL y MongoDB.
+ex: El navegador entiende HTML (estructura), CSS (estilo) y JavaScript (comportamiento); con eso, solo o con React, se arma la SPA. Las demás son tecnologías de servidor o de base de datos.
+f: C1
+
+? ¿Cuáles de las siguientes son las funciones principales de la capa de back-end de una aplicación?
++ Procesar los datos de la aplicación, recuperar y organizar la información y asegurar el cumplimiento de las reglas de negocio.
+- Presentar la información al usuario, determinar la lógica de las validaciones e interactuar con otras capas.
+- Administrar la seguridad de la aplicación.
+- Almacenar y acceder a la información de la aplicación.
+ex: El back-end tiene la lógica de negocio. Presentar es del front-end y almacenar, de la persistencia.
+f: C1
+
+? ¿Qué tecnologías se utilizan en la programación del back-end de una aplicación en DDS?
++ JavaScript, Node.js y Express.
+- HTML, CSS y JavaScript.
+- Linux y Apache.
+- PHP y MySQL.
+ex: En la materia el back-end se programa con JavaScript sobre Node.js, con Express para la API y Sequelize con SQLite para los datos.
+f: C1
+
+? ¿Cuáles son las principales tecnologías asociadas a la capa de persistencia?
++ Bases de datos, herramientas de ORM (mapeo objeto-relacional), acceso al sistema de archivos y conexión con otras aplicaciones.
+- Interfaces de usuario y lógica de negocios.
+- Lenguajes de programación y frameworks de desarrollo.
+- Interactuar con otras aplicaciones externas.
+ex: Persistir es guardar y recuperar datos, vengan de donde vengan: una base de datos (con un ORM como Sequelize), archivos u otra aplicación.
+f: C1
+
+? ¿Cuál es el principal objetivo de la capa de persistencia?
++ Almacenar y recuperar los datos de la aplicación independientemente del origen donde estos se encuentren.
+- Validar los datos ingresados por el usuario.
+- Interoperar con otros sistemas.
+- Procesar la entrada del usuario.
+ex: La persistencia guarda y trae los datos; al resto de la aplicación no le importa si están en SQLite, en un archivo o en otro sistema.
+f: C1
+
+? ¿Por qué es importante separar la capa de persistencia y asignarle responsabilidades claras?
++ Ayuda a proteger la seguridad de los datos almacenados y permite el acceso concurrente y distribuido a los mismos.
+- Facilita la implementación de la lógica de negocio.
+- Permite que los datos de la aplicación se manipulen de forma correcta desde el usuario hasta su almacenamiento.
+- Permite mejorar la experiencia del usuario con la aplicación.
+ex: Si solo una capa toca los datos, se controla quién accede y se pueden atender muchos pedidos a la vez sin que se pisen.
+f: C1
+
+? De acuerdo con lo debatido en clase, ¿qué habilidades son esperables en un desarrollador full stack?
++ Habilidades en programación del front-end y del back-end, además de habilidades en bases de datos y operaciones de servidores.
+- Habilidades de documentación y diseño funcional y de interfaces de usuario.
+- Solo habilidades en programación del front-end.
+- Solo habilidades en programación de back-end.
+ex: El full stack no se especializa en una sola capa: conoce todas, desde la pantalla hasta la base de datos y el servidor.
+f: C1
+
+? ¿Cuál de las siguientes es la ventaja para el equipo de contar con un desarrollador full stack?
++ Tener un integrante del equipo que es capaz de tener una visión completa del proyecto y que tiene conocimientos de las tecnologías utilizadas en cada capa.
+- Tener el súper héroe del equipo que va a resolver todos los problemas en cualquier aspecto del desarrollo.
+- Tener un solo desarrollador que lleva a cabo el trabajo de todo un equipo.
+- Tener una persona que es experta absoluta en cualquier aspecto asociado al proyecto.
+ex: La ventaja es la visión de conjunto, no que una persona reemplace al equipo ni que sea experta en todo.
+f: C1
+
+? ¿Qué es Postman?
++ Un cliente HTTP para pruebas de API.
+- Un framework de desarrollo web.
+- Un lenguaje de programación.
+- Una herramienta de documentación de API.
+ex: Con Postman se arman pedidos HTTP (GET, POST, PUT, DELETE) para probar la API sin tener el front-end.
+f: C1
+
+? ¿Qué es Swagger?
++ Una herramienta de documentación de API open source y basada en un estándar abierto.
+- Un sistema de gestión de APIs de código propietario y esquema cerrado.
+- Un lenguaje de programación.
+- Un framework de desarrollo web.
+ex: Swagger documenta la API con el estándar OpenAPI y genera una página para probar cada endpoint.
+f: C1
+
+? ¿Qué es el desarrollo web?
++ Construir y mantener sitios web para distintos fines.
+- Crear aplicaciones móviles.
+- Diseñar software empresarial.
+- Desarrollar videojuegos.
+ex: Es todo lo que hace falta para que un sitio o aplicación web funcione: el front-end, el back-end y su mantenimiento.
+f: C2
+
+? ¿Qué lenguajes se utilizan comúnmente en el desarrollo web del lado del cliente?
++ HTML, CSS y JavaScript.
+- SQL, TypeScript y Perl.
+- Python, Ruby y Swift.
+- PHP, Java y C++.
+ex: Son los tres que entiende el navegador. Los otros se usan en el servidor, en bases de datos o en apps nativas.
+f: C2
+
+? ¿Qué significa la sigla «SPA» en el contexto de desarrollo web?
++ Single Page Application
+- System Performance Analyzer
+- Simple Programming Algorithm
+- Secure Personal Access
+ex: Una aplicación de una sola página: se carga una vez y JavaScript va cambiando lo que se ve sin recargar.
+f: C2
+
+? ¿Cuál es una ventaja de las aplicaciones web dinámicas?
++ Todas las respuestas anteriores son correctas.
+- No es necesario descargarlas o instalarlas en el dispositivo.
+- Pueden ser visitadas desde cualquier dispositivo con conexión a internet.
+- Son más fáciles de actualizar que una página web estática.
+ex: Corren en el navegador (no se instalan), se usan desde cualquier dispositivo y se actualizan en el servidor para todos a la vez.
+f: C2
+
+? ¿Cuál de los siguientes frameworks JS no se utiliza comúnmente en el desarrollo de SPA?
++ jQuery
+- React
+- Angular
+- Vue.js
+ex: jQuery es una librería para manipular el DOM; React, Angular y Vue son los que se usan para armar SPA.
+f: C2
+
+# P1 | Git y control de versiones
+
+? ¿Qué es el versionado de código?
++ Un proceso para controlar los cambios en el código.
+- Un proceso para crear copias de seguridad del código.
+- Un proceso para compilar el código.
+- Un proceso para corregir errores en el código.
+ex: Un sistema como Git registra cada cambio (quién, cuándo y qué): se puede volver atrás y trabajar en equipo sin pisarse.
+f: C1
+
+? ¿Cuál es el propósito del sistema de control de versiones?
++ Permitir a varios desarrolladores trabajar en el mismo archivo de código.
+- Asegurar que el código está libre de errores.
+- Controlar la calidad del código producido por los desarrolladores.
+- Ninguna de las anteriores.
+ex: Git junta los cambios de cada uno y avisa cuando dos tocaron lo mismo; no revisa errores ni la calidad.
+f: C1
+
+? ¿Qué es un repositorio en Git?
++ Un sistema que controla el flujo de cambios de código.
+- Un directorio que contiene todos los archivos de código.
+- Un archivo que contiene una copia del código completo.
+- Un registro de los cambios realizados en el código.
+ex: El repositorio guarda todo el historial del proyecto y por él pasan los cambios de cada desarrollador (commit, push y pull). No es solo la carpeta con los archivos.
+f: C1
+
+? ¿Qué es un commit en Git?
++ Un registro de cambios realizados en el código.
+- Una copia de seguridad del código en su estado actual.
+- Un archivo que contiene cambios en el código.
+- Un comando para agregar cambios al repositorio.
+ex: Un commit (o parche) es el detalle de un cambio en uno o más archivos, con su autor, su fecha y un comentario que lo describe.
+f: C1
+
+? ¿Qué comando se utiliza para agregar un archivo al área de preparación (staging area) en Git?
++ git add
+- git commit
+- git push
+- git pull
+ex: git add pasa el archivo a «staged»: va a entrar en el próximo commit. Lo que no se agrega no se incluye.
+f: C1
+
+? ¿Qué comando se utiliza para confirmar los cambios en Git?
++ git commit
+- git add
+- git push
+- git pull
+ex: git commit confirma lo que está en staging y lo guarda en el historial local con un mensaje.
+f: C1
+
+? ¿Cuál es el propósito del comando «git commit»?
++ Confirmar los cambios realizados en Git.
+- Enviar cambios a un repositorio remoto.
+- Descargar cambios desde un repositorio remoto.
+- Agregar cambios al área de preparación.
+ex: commit confirma en el repositorio local; enviar es push, descargar es pull y preparar es add.
+f: C1
+
+? ¿Qué comando se utiliza para subir los cambios al repositorio remoto en Git?
++ git push
+- git commit
+- git add
+- git pull
+ex: push «empuja» los commits locales al remoto (por ejemplo, GitHub).
+f: C1
+
+? ¿Qué hace el comando git push?
++ Empuja los cambios locales al repositorio remoto.
+- Actualiza el repositorio local con los cambios remotos.
+- Fusiona dos ramas en el repositorio.
+- Crea una nueva rama en el repositorio.
+ex: push manda los commits al remoto; traerlos es pull, fusionar es merge y crear una rama es branch.
+f: C1
+
+? ¿Cuál es el comando para actualizar el repositorio local con los cambios del repositorio remoto en Git?
++ git pull
+- git fetch
+- git clone
+- git push
+ex: pull trae los cambios del remoto y los mezcla con lo local. fetch solo los descarga, sin mezclarlos.
+f: C1
+
+? ¿Qué hace el comando git pull?
++ Actualiza el repositorio local con los cambios remotos.
+- Empuja los cambios locales al repositorio remoto.
+- Fusiona dos ramas en el repositorio.
+- Crea una nueva rama en el repositorio.
+ex: pull = fetch (descargar) + merge (mezclar con la rama local).
+f: C1
+
+? ¿Qué comando se utiliza para clonar un repositorio remoto en Git?
++ git clone
+- git pull
+- git init
+- git push
+ex: git clone baja una copia completa del repositorio remoto, con todo su historial. git init crea uno nuevo vacío.
+f: C1
+
+? ¿Qué comando se utiliza para verificar el estado de Git?
++ git status
+- git log
+- git diff
+- git commit
+ex: git status muestra qué archivos están modificados, cuáles en staging y cuáles sin seguimiento.
+f: C1
+
+? ¿Qué información se puede obtener utilizando el comando «git status»?
++ Todas las anteriores.
+- Archivos modificados.
+- Archivos nuevos creados.
+- Archivos eliminados.
+ex: git status lista los archivos modificados, los nuevos (sin seguimiento) y los eliminados, y si están o no en staging.
+f: C1
+
+? ¿Qué comando se usa para ver los cambios en un archivo en Git?
++ git diff
+- git status
+- git add
+- git commit
+ex: git diff muestra línea por línea qué se agregó y qué se borró. git status solo dice qué archivos cambiaron.
+f: C1
+
+? ¿Qué son los conflictos de Git?
++ Errores al fusionar cambios en Git.
+- Errores al confirmar cambios en Git.
+- Errores al clonar un repositorio remoto.
+- Errores al descargar un repositorio remoto.
+ex: Pasan cuando dos personas cambiaron las mismas líneas: Git no sabe con cuál quedarse y hay que resolverlo a mano.
+f: C1
+
+# P1 | HTML y CSS
+
+? ¿Cuál es la función del lenguaje HTML en el desarrollo web?
++ Define la estructura y el significado del contenido web.
+- Permite interactuar con bases de datos y foros.
+- Proporciona estilos y diseños para la página web.
+- Controla la lógica y la interactividad de una aplicación web.
+ex: HTML estructura el contenido (títulos, párrafos, formularios). Los estilos son de CSS y la lógica, de JavaScript.
+f: C2
+
+? ¿Cuál es la función principal de CSS?
++ Estilizar elementos HTML.
+- Procesar lenguaje de marcado como HTML para generar efectos visuales.
+- Crear interactividad en una página web y mejorar la experiencia de usuario.
+- Definir la estructura y la semántica de una página web.
+ex: CSS define cómo se ven los elementos: colores, tamaños, márgenes y ubicación.
+f: C2
+
+? ¿Cuál es la diferencia entre un sitio web con CSS y uno sin CSS?
++ La separación entre contenido y estilo visual.
+- La organización del código HTML.
+- La presencia de efectos visuales.
+- La capacidad de mostrar imágenes.
+ex: Con CSS, el HTML queda para el contenido y el aspecto va aparte: se puede cambiar el diseño sin tocar el contenido.
+f: C2
+
+? ¿Dónde se pueden escribir reglas CSS?
++ En un archivo externo, en un bloque <code>&lt;style&gt;</code> o en línea.
+- Solo en un archivo externo con extensión .css.
+- Únicamente en el bloque <code>&lt;head&gt;</code> del documento HTML.
+- Exclusivamente en un archivo externo y en línea.
+ex: Archivo externo con <code>&lt;link&gt;</code>, bloque <code>&lt;style&gt;</code> en el documento o atributo <code>style</code> en el elemento.
+f: C2
+
+? ¿Cuál de las siguientes opciones es una forma correcta de vincular una hoja de estilos CSS a un documento HTML?
++ <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>
+- <code>&lt;script type="text/css" src="styles.css"&gt;</code>
+- <code>&lt;head style="styles.css"&gt;</code>
+- <code>&lt;style src="styles.css"&gt;</code>
+ex: Las hojas externas se vinculan con <code>&lt;link rel="stylesheet"&gt;</code> dentro del head. <code>&lt;style&gt;</code> no tiene atributo src.
+f: C2
+
+? ¿Cuál es la etiqueta correcta para insertar una imagen en un documento HTML?
++ <code>&lt;img&gt;</code>
+- <code>&lt;photo&gt;</code>
+- <code>&lt;picture&gt;</code>
+- <code>&lt;image&gt;</code>
+ex: <code>&lt;img src="foto.jpg" alt="..."&gt;</code>. <code>&lt;picture&gt;</code> existe, pero agrupa varias fuentes para una misma imagen.
+f: C2
+
+? ¿Qué etiqueta se utiliza para crear un enlace en HTML?
++ <code>&lt;a&gt;</code>
+- <code>&lt;link&gt;</code>
+- <code>&lt;img&gt;</code>
+- <code>&lt;div&gt;</code>
+ex: <code>&lt;a href="..."&gt;</code> es el enlace que se toca. <code>&lt;link&gt;</code> vincula recursos (como el CSS) y no se ve.
+f: C2
+
+? ¿Cuál es la etiqueta correcta para definir el encabezado principal (el título más importante) de un documento HTML?
++ <code>&lt;h1&gt;</code>
+- <code>&lt;head&gt;</code>
+- <code>&lt;header&gt;</code>
+- <code>&lt;title&gt;</code>
+ex: <code>&lt;h1&gt;</code> es el título de mayor nivel del contenido. <code>&lt;head&gt;</code> guarda metadatos, <code>&lt;header&gt;</code> es una zona de encabezado y <code>&lt;title&gt;</code>, el título de la pestaña.
+f: C2
+
+? ¿Cuál de las siguientes etiquetas se utiliza para definir la estructura básica (el elemento raíz) de una página web HTML?
++ <code>&lt;html&gt;</code>
+- <code>&lt;head&gt;</code>
+- <code>&lt;title&gt;</code>
+- <code>&lt;body&gt;</code>
+ex: Todo el documento va dentro de <code>&lt;html&gt;</code>, que tiene adentro <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code>.
+f: C3
+
+? ¿Cuál de las siguientes etiquetas HTML5 define una sección genérica de un documento?
++ <code>&lt;section&gt;</code>
+- <code>&lt;footer&gt;</code>
+- <code>&lt;aside&gt;</code>
+- <code>&lt;header&gt;</code>
+ex: <code>&lt;section&gt;</code> agrupa contenido de un mismo tema. <code>&lt;footer&gt;</code> es el pie, <code>&lt;aside&gt;</code> el contenido lateral y <code>&lt;header&gt;</code> el encabezado.
+f: C2
+
+? ¿Cuál es el elemento principal utilizado para crear un formulario HTML según la especificación de HTML5?
++ <code>&lt;form&gt;</code>
+- <code>&lt;form5&gt;</code>
+- <code>&lt;from&gt;</code>
+- <code>&lt;input&gt;</code>
+ex: El formulario es <code>&lt;form&gt;</code>; los <code>&lt;input&gt;</code> son los campos que van adentro.
+f: C2
+
+? ¿Qué atributo de <code>&lt;form&gt;</code> especifica la URL a la que se enviarán los datos del formulario?
++ action
+- enctype
+- method
+- target
+ex: action es el destino; method dice cómo se mandan (GET o POST).
+f: C2
+
+? ¿Qué atributo especifica cómo se codificarán los datos del formulario antes de enviarlos?
++ enctype
+- method
+- action
+- target
+ex: enctype elige la codificación; por ejemplo, multipart/form-data para subir archivos.
+f: C2
+
+? ¿Qué atributo se utiliza para especificar que el formulario no debe ser validado cuando se envíe?
++ novalidate
+- id
+- autocomplete
+- class
+ex: Con novalidate el navegador no controla required, min, max ni pattern al enviar.
+f: C2
+
+? ¿Cuál es el atributo que especifica si el navegador debe completar automáticamente los campos del formulario?
++ autocomplete
+- novalidate
+- requiredfields
+- complete=true
+ex: autocomplete="on" u "off" deja o no que el navegador sugiera lo que se cargó antes.
+f: C2
+
+? Dada la etiqueta <code>&lt;input type="text" name="nombre" required&gt;</code>, ¿cuál es el propósito del atributo «required»?
++ Especifica que el campo de entrada es obligatorio y no se puede dejar en blanco.
+- Especifica que el campo es obligatorio, pero la sintaxis es incorrecta: debería indicar required = true.
+- Hace que el campo de entrada sea solo de lectura y no se pueda editar.
+- Establece el tamaño máximo de caracteres permitidos en el campo de entrada.
+ex: required es un atributo booleano: alcanza con escribirlo. Solo lectura es readonly y el máximo de caracteres, maxlength.
+f: C2
+
+? Indique qué afirmación es <b>incorrecta</b> en relación al método que se utiliza para enviar datos al servidor mediante un formulario HTML:
++ Los valores de los campos del formulario se envían como parte de la URL cuando el atributo method es POST.
+- POST se utiliza para enviar datos al servidor para ser procesados.
+- Los valores de los campos del formulario se envían en el cuerpo de la solicitud HTTP cuando el método es POST.
+- El método GET se utiliza para solicitar datos de un recurso específico.
+ex: Con POST los datos van en el cuerpo del pedido; en la URL van con GET (?nombre=valor).
+f: C2
+
+? Dado el elemento <code>&lt;a href="#"&gt;Arriba&lt;/a&gt;</code>, indique qué afirmación <b>no</b> es correcta:
++ La sintaxis del elemento no responde con el estándar HTML.
+- Los atributos de un elemento HTML solo se pueden especificar dentro de la etiqueta de apertura del elemento.
+- href="#" genera un enlace a la propia página.
+- Genera un link a la parte superior del documento.
+ex: Es un enlace válido: href="#" apunta a la misma página y la lleva arriba. Los atributos siempre van en la etiqueta de apertura.
+f: C2
+
+? Dado <code>&lt;a href="https://www.ejemplo.com" target="_blank"&gt;</code>, ¿cuál es el propósito del atributo target?
++ Indica que el enlace se abrirá en una nueva ventana o pestaña.
+- Define un valor predeterminado para el elemento de enlace.
+- Establece un título para el enlace que se muestra como información sobre herramientas.
+- Especifica la URL de destino a la que se enlaza el elemento.
+ex: target="_blank" abre otra pestaña. La URL de destino la da href y el texto de ayuda, title.
+f: C2
+
+? Dado <code>&lt;div contenteditable="true"&gt;Texto de prueba&lt;/div&gt;</code>, ¿qué efecto tiene el atributo contenteditable?
++ Habilita la edición directa del texto dentro del DIV en el navegador.
+- Hace que el texto dentro del DIV sea solo de lectura y no se pueda editar.
+- Define una relación con un recurso externo, como una hoja de estilo o un script.
+- Especifica el color de fondo del DIV.
+ex: Con contenteditable el usuario puede escribir directamente adentro del elemento, como si fuera un cuadro de texto.
+f: C2
+
+? ¿Cuál es la propiedad CSS que se utiliza para cambiar el tamaño de fuente de un elemento?
++ font-size
+- font-family
+- font-weight
+- font-color
+ex: font-size es el tamaño; font-family la tipografía y font-weight el grosor (negrita). font-color no existe: el color es color.
+f: C2
+
+? ¿Cuál es la propiedad CSS que se utiliza para cambiar el color de fondo de un elemento?
++ background-color
+- text-color
+- color
+- bgcolor
+ex: color cambia el color del texto. bgcolor es un atributo viejo de HTML, no CSS.
+f: C2
+
+? Dada la regla CSS <code>* { margin: 0; padding: 0; }</code>, ¿cuál es su efecto?
++ Aplica un margen y un relleno de 0 píxeles a todos los elementos HTML.
+- Establece el tamaño de fuente de todos los elementos HTML en 0 píxeles.
+- Oculta todos los elementos HTML en la página.
+- Define un borde de tamaño 0 píxeles para todos los elementos HTML.
+ex: * es el selector universal; se usa al principio para sacar los márgenes que pone el navegador.
+f: C2
+
+? Dada la regla CSS <code>.destacado { font-weight: bold; }</code>, ¿qué efecto tendrá en los elementos con la clase «destacado»?
++ Aplica negrita al texto dentro de los elementos con la clase «destacado».
+- Establece el tamaño de fuente de los elementos con la clase «destacado».
+- Cambia el color de fondo de los elementos con la clase «destacado».
+- Subraya el texto dentro de los elementos con la clase «destacado».
+ex: font-weight es el grosor de la letra; bold es negrita. Subrayar es text-decoration.
+f: C2
+
+? ¿Qué regla aplica estilos a los elementos con la clase acme?
++ <code>.acme { font-weight: bold; }</code>
+- <code>#acme { color: red; }</code>
+- <code>* { margin: 0; padding: 0; }</code>
+- <code>div#acme { border: 1px solid black; }</code>
+ex: El punto selecciona por clase (class="acme"); el numeral, por id (id="acme").
+f: C2
+
+? ¿Qué regla CSS aplica estilos a todos los elementos de tipo <code>&lt;p&gt;</code>?
++ <code>p { font-size: 16px; }</code>
+- <code>.parrafo { font-size: 16px; }</code>
+- <code>#p { font-size: 16px; }</code>
+- <code>[p] { font-size: 16px; }</code>
+ex: El selector de elemento es el nombre de la etiqueta sin nada adelante. .parrafo elige por clase, #p por id y [p] por atributo.
+f: C2
+
+? ¿Qué regla CSS usa un selector de atributo para aplicar estilos a los elementos que tienen el atributo src?
++ <code>[src] { display: block; }</code>
+- <code>.imagen { width: 100px; height: auto; }</code>
+- <code>#contenedor { border: 1px solid black; }</code>
+- <code>* { margin: 0; padding: 0; }</code>
+ex: Los corchetes seleccionan por atributo: [src] elige todo lo que tenga src, como las imágenes.
+f: C2
+
+? ¿Cuál es el tipo de selector utilizado para aplicar estilos al elemento con el ID especificado?
++ De identificación
+- De elemento
+- De atributo
+- De clase
+ex: #menu es un selector de identificación (id): elige un solo elemento, porque el id no se repite.
+f: C2
+
+? ¿Cuál es el tipo de selector utilizado para aplicar estilos a elementos especificados, pero solo cuando estén en un estado determinado?
++ De pseudo-clase
+- De clase
+- De atributo
+- De identificación
+ex: Las pseudo-clases van con dos puntos: a:hover, input:focus, li:first-child.
+f: C2
+
+? ¿Qué tipos de selectores principales existen en CSS?
++ De elemento, de identificación, de clase, de atributo y de pseudo-clase.
+- De identificación, de clase, de atributo y de pseudo-elemento.
+- De elemento, de clase, de atributo y de seudónimo.
+- De elemento, de identificación, de clase y de pseudo-elemento.
+ex: Son los cinco del apunte: p, #id, .clase, [atributo] y :pseudo-clase.
+f: C2
+
+? ¿Cuál de las siguientes opciones describe correctamente el propósito de la pseudo-clase :hover en CSS?
++ Aplica estilos al elemento cuando el cursor está sobre él.
+- Aplica estilos al elemento cuando está activo.
+- Aplica estilos al elemento cuando está deshabilitado.
+- Aplica estilos al elemento cuando está enfocado.
+ex: :hover es «pasar por arriba» con el mouse. Activo es :active, deshabilitado :disabled y enfocado :focus.
+f: C2
+
+? ¿Cuál es el combinador CSS que selecciona a los hermanos que siguen a un elemento?
++ <code>~</code>
+- <code>&gt;</code>
+- <code>,</code>
+- <code>.</code>
+ex: h2 ~ p elige los p hermanos que vienen después del h2 (+ elige solo el inmediato). &gt; elige hijos directos y la coma agrupa selectores.
+f: C2
+
+# P1 | Bootstrap y maquetación
+
+? ¿Qué propiedad de CSS se utiliza para definir el espacio entre el contenido de un elemento y su borde?
++ padding
+- margin
+- border
+- display
+ex: En el modelo de cajas, padding es el relleno de adentro (entre contenido y borde) y margin, el espacio de afuera.
+f: C3
+
+? ¿Cuál es el propósito principal del modelo de cajas en CSS?
++ Controlar la presentación visual de los elementos HTML.
+- Establecer la relación entre diferentes elementos de una página web.
+- Definir la estructura básica de una página web.
+- Gestionar las conexiones entre la base de datos y la interfaz de usuario.
+ex: Cada elemento es una caja con contenido, padding, borde y margin: con eso se controla su tamaño y su lugar.
+f: C3
+
+? ¿Cuál de las siguientes clases de Bootstrap se utiliza para crear un contenedor con márgenes laterales automáticos y centrado horizontalmente?
++ .container
+- .row
+- .col
+- .container-fluid
+ex: .container tiene un ancho máximo según la pantalla y queda centrado. .container-fluid ocupa todo el ancho.
+f: C3
+
+? ¿Cuál es el propósito de la clase .container-fluid en Bootstrap?
++ Crear un contenedor con ancho completo que ocupa toda la pantalla.
+- Crear un contenedor con un diseño responsivo para dispositivos móviles.
+- Crear un contenedor con ancho fijo.
+- Crear un contenedor con márgenes laterales automáticos y centrado horizontalmente.
+ex: fluid = siempre al 100 % del ancho. El centrado con ancho máximo es .container.
+f: C3
+
+? ¿Cuál es la función principal de las clases de utilidades en Bootstrap?
++ Estilizar elementos HTML con diseños predefinidos.
+- Definir el contenido de una página web.
+- Proporcionar herramientas para el desarrollo backend.
+- Organizar la estructura de la base de datos de una aplicación.
+ex: Son clases chicas que hacen una sola cosa: mt-3 (margen arriba), text-center, d-flex, bg-primary.
+f: C3
+
+? ¿Qué clase de Bootstrap se utiliza para crear una barra de navegación fija en la parte superior de la página, que se mantiene visible al desplazarse?
++ .navbar-fixed-top
+- .navbar-fixed
+- .navbar-sticky
+- .navbar-static-top
+ex: Es la clave del cuestionario (de Bootstrap 3). En Bootstrap 5 se escribe <code>fixed-top</code> en el &lt;nav&gt;.
+f: C3
+
+? ¿Qué clase de Bootstrap se utiliza para mostrar un mensaje de advertencia?
++ .alert-warning
+- .alert-primary
+- .alert-success
+- .alert-danger
+ex: warning es amarillo (advertencia), success verde (éxito), danger rojo (error) y primary azul.
+f: C3
+
+? ¿Qué clase de Bootstrap se utiliza para crear un botón de color primario?
++ .btn-primary
+- .btn-danger
+- .btn-warning
+- .btn-success
+ex: Siempre con btn: <code>&lt;button class="btn btn-primary"&gt;</code>.
+f: C3
+
+? ¿Cuál es el componente de Bootstrap utilizado para agrupar y alinear botones en una fila horizontal?
++ Button group
+- Dropdown
+- Card
+- Navbar
+ex: .btn-group pone varios botones pegados en una fila.
+f: C3
+
+# P1 | Base de datos con SQLite
+
+? ¿Cuál es el comando que se utiliza en SQLite para crear una tabla?
++ CREATE TABLE
+- CREATE
+- SELECT
+- INSERT
+ex: CREATE TABLE nombre (columna tipo, ...). Solo CREATE no alcanza: hay que decir qué se crea.
+f: BD
+
+? ¿Cuál es la sintaxis básica para crear una tabla en SQLite?
++ CREATE TABLE nombre_tabla (columna1 tipo1, columna2 tipo2, ...)
+- CREATE TABLE nombre_tabla (columna1, columna2, ...)
+- CREATE nombre_tabla (columna1 tipo1, columna2 tipo2, ...)
+- CREATE COLUMN nombre_tabla (columna1 tipo1, columna2 tipo2, ...)
+ex: Cada columna va con su tipo (INTEGER, TEXT, REAL…) y, si hace falta, sus restricciones (PRIMARY KEY, NOT NULL).
+f: BD
+
+? ¿Qué restricciones y especificaciones se pueden agregar al definir una columna en SQLite?
++ Todas las anteriores.
+- Longitud máxima de caracteres para una columna de texto.
+- Restricción de no nulo para una columna.
+- Tipo de datos para una columna numérica.
+ex: Al definir la columna va su tipo, su largo (VARCHAR(50)) y restricciones como NOT NULL, UNIQUE o PRIMARY KEY.
+f: BD
+
+? ¿Cuál es el propósito del comando «INSERT» en SQLite?
++ Insertar una nueva fila o registro en una tabla.
+- Eliminar una fila existente en una tabla.
+- Seleccionar datos de una o más tablas.
+- Modificar una fila existente en una tabla.
+ex: INSERT agrega; DELETE borra, SELECT consulta y UPDATE modifica.
+f: BD
+
+? ¿Cuál es la sintaxis básica del comando «INSERT» en SQLite?
++ INSERT INTO nombre_tabla (columna1, columna2, ...) VALUES (valor1, valor2, ...)
+- INSERT INTO nombre_tabla (columna1, columna2, ...) FROM valores (valor1, valor2, ...)
+- INSERT valores INTO nombre_tabla (columna1, columna2, ...)
+- VALUES INTO nombre_tabla (columna1, columna2, ...) INSERT (valor1, valor2, ...)
+ex: Primero la tabla y las columnas, después VALUES con los valores en el mismo orden.
+f: BD
+
+? En el comando «INSERT», ¿qué indica «nombre_tabla»?
++ El nombre de la tabla en la que se desea insertar una nueva fila o registro.
+- El nombre de la columna en la que se desean insertar los valores.
+- La condición utilizada para filtrar los resultados de una consulta.
+- El valor que se desea insertar en una columna.
+ex: INSERT INTO <b>nombre_tabla</b> (...): es dónde va la fila nueva.
+f: BD
+
+? En el comando «INSERT», ¿qué hace la parte «VALUES (valor1, valor2, ...)»?
++ Especifica los valores que se desean insertar en las columnas especificadas.
+- Especifica el nombre de la tabla en la que se desea insertar una nueva fila o registro.
+- Especifica una condición opcional para filtrar los resultados.
+- Especifica los nombres de las columnas en las que se desean insertar los valores.
+ex: Los valores van en el mismo orden que las columnas listadas antes.
+f: BD
+
+? Cuando se construye una sentencia SELECT, ¿es obligatoria la cláusula WHERE en SQLite?
++ No es obligatoria.
+- Sí es obligatoria, porque se debe restringir siempre.
+- Sí es obligatoria, porque en el WHERE están las columnas que se mostrarán.
+- Ninguna respuesta es correcta.
+ex: WHERE es opcional: sin ella, el SELECT trae todas las filas. Las columnas a mostrar van después de SELECT, no en el WHERE.
+f: BD
+
+? Si una tabla tiene 15 registros y se ejecuta <code>SELECT *</code> sin cláusula WHERE, ¿qué se obtiene?
++ Se muestran todos los registros y todas las columnas de la tabla.
+- Se muestran todos los registros, pero ninguna columna.
+- Se muestran el primer registro y todas las columnas.
+- Se muestran el registro actual y todas las columnas.
+ex: * pide todas las columnas y sin WHERE no se filtra nada: salen los 15.
+f: BD
+
+? Si a una sentencia UPDATE no se le declara la cláusula WHERE, ¿qué ocurre?
++ Se modifican los valores de las columnas declaradas en SET en toda la tabla.
+- No se modifica ninguna columna.
+- Se modifica el primer registro.
+- Se modifica el registro actual.
+ex: Sin WHERE el UPDATE aplica a todas las filas: por eso siempre va con su condición.
+f: BD
+
+? ¿Cuántas tablas se pueden modificar en una sentencia UPDATE de SQLite?
++ Solo una tabla.
+- Hasta dos tablas.
+- Todas las tablas que se declaren.
+- Ninguna, porque es un comando inexistente.
+ex: UPDATE tabla SET ... WHERE ...: cada UPDATE trabaja sobre una sola tabla.
+f: BD
+
+? ¿Qué sucede si se usa DELETE sin cláusula WHERE?
++ Se borran todos los registros de la tabla.
+- Se borra el primer registro que encuentra.
+- Se borra el registro actual.
+- No se borra ningún registro, porque no sabe qué hacer al faltar el WHERE.
+ex: DELETE FROM tabla, sin condición, vacía la tabla entera (la tabla sigue existiendo).
+f: BD
+
+? ¿En qué sentencias puede causar un efecto no deseado no declarar la cláusula WHERE?
++ UPDATE y DELETE.
+- Solo UPDATE.
+- Solo DELETE.
+- En ninguna, porque no es una cláusula imprescindible.
+ex: En las dos, sin WHERE se afectan todas las filas. En un SELECT solo se traen todas, sin cambiar nada.
+f: BD
+
+# P1 | JavaScript
+
+? ¿Qué tipo de lenguaje es JavaScript?
++ Un lenguaje de programación interpretado.
+- Un lenguaje de programación compilado.
+- Un lenguaje de programación de bajo nivel.
+- Un lenguaje de marcado.
+ex: Lo ejecuta un intérprete (el del navegador o Node.js) sin compilarlo antes a un ejecutable. HTML sí es de marcado.
+f: C1
+
+? ¿Cuál de las siguientes opciones declara una variable en JavaScript?
++ <code>let miVariable = 10;</code>
+- <code>declare miVariable = 10;</code>
+- <code>CONST miVariable = 10;</code>
+- Todas las opciones son correctas.
+ex: Se declara con let, const o var, en minúscula: JavaScript distingue mayúsculas, así que CONST no existe.
+f: C4
+
+? ¿Cuál es el resultado de la expresión <code>"5" + 2</code> en JavaScript?
++ "52"
+- 7
+- "7"
+- Error
+ex: Si uno de los dos es texto, + concatena: el 2 se convierte en "2" y queda "52".
+f: C1
+
+? ¿Qué operador se utiliza para concatenar cadenas en JavaScript?
++ <code>+</code>
+- <code>.</code>
+- <code>:</code>
+- <code>''</code>
+ex: "Hola " + nombre. También se pueden usar los template strings: `Hola ${nombre}`.
+f: C1
+
+? ¿Cuál es el operador de igualdad estricta en JavaScript?
++ <code>===</code>
+- <code>=</code>
+- <code>==</code>
+- <code>!=</code>
+ex: === compara valor y tipo sin convertir; == convierte antes de comparar y = asigna.
+f: C4
+
+? ¿Cuál es el resultado de la expresión <code>5 == "5"</code> en JavaScript?
++ true
+- false
+- Error
+- NaN
+ex: == convierte el texto a número antes de comparar. Con === daría false, porque los tipos son distintos.
+f: C4
+
+? ¿Cuál de las siguientes opciones representa un valor falso (falsy) en JavaScript?
++ Todas las opciones son correctas.
+- 0
+- null
+- "" (cadena vacía)
+ex: Son falsy false, 0, "", null, undefined y NaN: en un if se comportan como false.
+f: C1
+
+? ¿Cuál es el valor final de las variables, en ese orden, después de <code>let numero = 5; let resultado = numero++;</code>?
++ numero vale 6 y resultado vale 5.
+- numero vale 6 y resultado vale 6.
+- numero vale 5 y resultado vale 6.
+- Da error.
+ex: numero++ (posincremento) devuelve el valor de antes y después suma 1. Con ++numero, los dos valdrían 6.
+f: C4
+
+? ¿Qué método se utiliza para convertir una cadena a minúsculas en JavaScript?
++ <code>toLowerCase()</code>
+- <code>toUpperCase()</code>
+- <code>caseLower()</code>
+- <code>caseUpper()</code>
+ex: "HOLA".toLowerCase() da "hola". Sirve para buscar sin importar mayúsculas.
+f: C1
+
+? ¿Qué método se utiliza para convertir una cadena en un número en JavaScript?
++ <code>parseFloat()</code>
+- <code>toNumber()</code>
+- <code>valueOf()</code>
+- <code>toString()</code>
+ex: parseFloat("3.5") da 3.5 y parseInt("42") da 42. También sirve Number("42"). toString hace lo contrario.
+f: C4
+
+? ¿Qué tipo de estructura de datos se utiliza para almacenar múltiples valores en una sola variable en JavaScript?
++ Arreglos
+- Funciones
+- JSON
+- Variables definidas mediante const
+ex: Un arreglo guarda una lista: const notas = [7, 8, 10].
+f: C4
+
+? ¿Cómo se accede a la primera posición de un arreglo en JavaScript?
++ <code>arr[0]</code>
+- <code>arr[1]</code>
+- <code>arr.first</code>
+- <code>arr(0)</code>
+ex: Los índices empiezan en 0; el último es arr[arr.length - 1].
+f: C4
+
+? ¿Qué método se utiliza para agregar un elemento al final de un arreglo en JavaScript?
++ <code>push()</code>
+- <code>pop()</code>
+- <code>shift()</code>
+- <code>unshift()</code>
+ex: push agrega al final y pop saca el último; unshift agrega al principio y shift saca el primero.
+f: C4
+
+? ¿Qué método se utiliza para unir dos arreglos en JavaScript?
++ <code>arreglo.concat(arreglo2)</code>
+- <code>arreglo.join(arreglo2)</code>
+- <code>arreglo.merge(arreglo2)</code>
+- <code>arreglo.append(arreglo2)</code>
+ex: concat devuelve un arreglo nuevo con los dos. join junta los elementos en un texto y merge y append no existen. También: [...a, ...b].
+f: C4
+
+? ¿Cuál es el objetivo de la función map() en JavaScript?
++ Modificar los elementos de un arreglo y crear un nuevo arreglo con los valores modificados.
+- Convertir un objeto en un arreglo.
+- Filtrar los elementos de un arreglo que cumplen con una condición.
+- Iterar sobre los elementos de un objeto.
+ex: map aplica una función a cada elemento y devuelve un arreglo nuevo del mismo largo, sin tocar el original. Filtrar es filter.
+f: C4
+
+? ¿Qué devuelve el método map de un arreglo en JavaScript?
++ Un arreglo.
+- Una Promise.
+- Un objeto Request.
+- Un objeto Response.
+ex: [1, 2, 3].map(x => x * 2) devuelve [2, 4, 6]. En React se usa para pasar una lista a filas de una tabla.
+f: C5
+
+? ¿Cuál de las siguientes es una estructura iterativa que se ejecuta al menos una vez?
++ <code>do ... while</code>
+- <code>while</code>
+- <code>for</code>
+- <code>if</code>
+ex: do...while pregunta la condición al final: el cuerpo corre una vez antes de preguntar. if no es iterativa.
+f: C4
+
+? ¿Cuál es la sintaxis correcta para crear un objeto en JavaScript?
++ <code>var obj = { prop1: 'valor1', prop2: 'valor2' };</code>
+- <code>var obj = [prop1: 'valor1', prop2: 'valor2'];</code>
+- <code>var obj = (valor1, valor2);</code>
+- <code>var obj = (prop1: 'valor1', prop2: 'valor2');</code>
+ex: El objeto literal va entre llaves, con pares clave: valor separados por comas. Los corchetes son para arreglos.
+f: C4
+
+? ¿Qué es un método de un objeto en JavaScript?
++ Una propiedad de un objeto que es una función.
+- Una función que devuelve un valor cuando se la llama.
+- Un objeto que representa la eventual finalización o falla de una operación asincrónica.
+- Una estructura de datos que representa una lista ordenada de elementos.
+ex: const auto = { marca: 'Fiat', describir() { return this.marca; } }: describir es un método.
+f: C4
+
+? ¿Cuál es la sintaxis para definir una clase en JavaScript?
++ <code>class NombreClase {}</code>
+- <code>function NombreClase {}</code>
+- <code>let NombreClase {}</code>
+- <code>var NombreClase {}</code>
+ex: Desde ES6 se usa class, con un constructor() adentro y sus métodos.
+f: C4
+
+? ¿Qué significa el término «JSON»?
++ JavaScript Object Notation
+- JavaScript Online Navigator
+- JavaScript Original Notation
+- JavaScript Only Numbers
+ex: Es el formato de texto con el que viajan los datos entre el front-end y la API: {"id": 1, "nombre": "Ana"}.
+f: C4
+
+? ¿Cuál es la extensión de archivo para los archivos JSON?
++ .json
+- .txt
+- .html
+- .js
+ex: Por ejemplo, personas.json o package.json.
+f: C4
+
+# P1 | Node.js, npm y asincronía
+
+? ¿Qué es Node.js?
++ Un entorno de ejecución de JavaScript.
+- Un lenguaje de programación.
+- Un sistema operativo.
+- Un navegador web.
+ex: Node.js corre JavaScript fuera del navegador, con el motor V8. El lenguaje sigue siendo JavaScript.
+f: C5
+
+? ¿Qué permite Node.js?
++ Ejecutar código JavaScript en el sistema operativo anfitrión, sin la necesidad de un navegador.
+- Crear páginas web estáticas.
+- Crear bases de datos.
+- Crear aplicaciones de escritorio.
+ex: Con node archivo.js el código corre directo en la computadora (o en el servidor), con acceso a archivos y a la red.
+f: C5
+
+? ¿Qué se puede hacer con Node.js?
++ Programar el backend de las aplicaciones.
+- Crear páginas web estáticas.
+- Crear aplicaciones de escritorio.
+- Crear bases de datos.
+ex: En DDS, Node.js con Express es el back-end: la API que atiende al front-end.
+f: C5
+
+? ¿Qué se necesita para ejecutar el código JavaScript en el backend?
++ Un intérprete
+- Un navegador
+- Un compilador
+- Un sistema operativo
+ex: Node.js es el intérprete que ejecuta el JavaScript del lado del servidor.
+f: C5
+
+? ¿Qué permite JavaScript hoy en día?
++ Usarse en muchos contextos.
+- Usarse solo en navegadores.
+- Usarse solo en servidores.
+- Usarse solo en bases de datos.
+ex: Navegador, servidor (Node.js), apps móviles y de escritorio: el mismo lenguaje en todas las capas.
+f: C5
+
+? ¿Qué se puede alcanzar con JavaScript?
++ Todo lo que se puede alcanzar con cualquier otro lenguaje de programación.
+- Solo la creación de aplicaciones de escritorio.
+- Solo la creación de bases de datos.
+- Solo la creación de páginas web estáticas.
+ex: Es un lenguaje de propósito general: con Node.js dejó de estar limitado al navegador.
+f: C5
+
+? ¿Qué es npm en el contexto de Node.js?
++ Un administrador de proyectos y dependencias de paquetes de Node.
+- Un navegador web.
+- Un lenguaje de programación.
+- Un sistema operativo.
+ex: npm init crea el package.json y npm install agrega las librerías (express, sequelize…) a node_modules.
+f: C5
+
+? ¿Qué permite la herramienta npm?
++ Crear proyectos e instalar librerías.
+- Crear aplicaciones de escritorio.
+- Crear páginas web estáticas.
+- Crear bases de datos.
+ex: npm init (proyecto), npm install paquete (librería) y npm run (scripts del package.json).
+f: C5
+
+? ¿Qué se puede hacer con npm?
++ Ejecutar proyectos.
+- Crear bases de datos.
+- Crear páginas web estáticas.
+- Crear aplicaciones de escritorio.
+ex: npm start o npm run dev ejecutan los scripts definidos en el package.json (por ejemplo, node app.js o vite).
+f: C5
+
+? ¿Qué es un callback en JavaScript?
++ Una función que se pasa como argumento a otra función para ser ejecutada en un momento posterior.
+- Una función que se ejecuta después de un tiempo específico.
+- Una función que no se ejecuta en absoluto.
+- Una función que se ejecuta al inicio del programa.
+ex: En app.get('/api/autos', (req, res) => {...}) la flecha es un callback: Express la llama cuando llega el pedido.
+f: C5
+
+? ¿Qué es un callback en JavaScript, en el contexto de las tareas asíncronas?
++ Una función que se ejecuta después de que se completa una tarea asíncrona.
+- Una función que se ejecuta después de que se completa una tarea síncrona.
+- Una función que no se ejecuta en absoluto.
+- Una función que se ejecuta en lugar de otra función.
+ex: setTimeout(() => console.log('listo'), 1000): la función se ejecuta cuando termina la espera.
+f: C5
+
+? ¿Qué función se utiliza para ejecutar una tarea después de un tiempo específico en JavaScript?
++ <code>setTimeout()</code>
+- <code>setInterval()</code>
+- <code>clearTimeout()</code>
+- <code>clearInterval()</code>
+ex: setTimeout la ejecuta una vez; setInterval, cada tanto tiempo. Los clear cancelan.
+f: C5
+
+? ¿Qué es una promesa (Promise) en JavaScript?
++ Un objeto que representa la eventual finalización o falla de una operación asincrónica.
+- Una función que devuelve un valor cuando se la llama.
+- Una estructura de datos que almacena un conjunto de pares clave-valor.
+- Una propiedad de un objeto que es una función.
+ex: Una promesa está pendiente y después se cumple (resolve, con un valor) o falla (reject, con un error).
+f: C5
+
+? ¿Cuál es la diferencia entre una función normal y una función asincrónica en JavaScript?
++ Una función normal se ejecuta de forma secuencial, mientras que una función asincrónica se ejecuta de forma asíncrona.
+- Una función normal puede manejar promesas, mientras que una función asincrónica no puede hacerlo.
+- Una función normal no puede hacer llamadas a API externas, mientras que una función asincrónica sí puede hacerlo.
+- Una función normal siempre devuelve un valor, mientras que una función asincrónica no necesariamente lo hace.
+ex: La asincrónica puede quedar esperando (await) sin bloquear el resto del programa, y siempre devuelve una promesa.
+f: C5
+
+? ¿Qué es async/await en JavaScript?
++ Palabras clave que se utilizan para definir una función asincrónica y esperar el resultado de una promesa.
+- Una forma de ejecutar múltiples tareas en paralelo.
+- Un método para manejar errores en funciones asincrónicas.
+- Una función que espera a que se resuelva una promesa.
+ex: async marca la función; adentro, await espera la promesa y da su valor. Los errores se atrapan con try/catch.
+f: C5
+
+? ¿Qué hace la palabra clave async en JavaScript? (marcá todas las correctas)
++ Permite el uso de la palabra clave await dentro de la función.
++ Hace que la función devuelva una Promise.
+- Hace que la función se ejecute de forma síncrona.
+- Bloquea el programa hasta que la función termine.
+ex: async no vuelve síncrona a la función ni bloquea nada: hace que devuelva una promesa y deja usar await adentro.
+f: C5
+
+? ¿Qué tipo de valor devuelve una función async en JavaScript?
++ Una Promise.
+- Un objeto Response.
+- Un objeto Request.
+- Un objeto JSON.
+ex: Aunque adentro haga return 5, por afuera devuelve una promesa que se resuelve con 5.
+f: C5
+
+? ¿Qué tipo de valor se obtiene con la palabra clave await en JavaScript?
++ El valor resuelto de la Promise.
+- Una Promise.
+- Un objeto Request.
+- Un objeto JSON.
+ex: const autos = await Autos.findAll(): autos ya es el arreglo, no la promesa.
+f: C5
+
+? ¿Cuál es el método más utilizado para hacer una solicitud HTTP en JavaScript según ES6?
++ <code>fetch()</code>
+- <code>get()</code>
+- <code>send()</code>
+- <code>post()</code>
+ex: fetch(url) viene en el navegador (y en Node 18+). En el front-end de React la cátedra usa Axios, que hace lo mismo.
+f: C5
+
+? ¿Qué tipo de valor devuelve la función fetch en JavaScript?
++ Una Promise.
+- Un objeto Response.
+- Un objeto Request.
+- Un objeto JSON.
+ex: fetch devuelve una promesa que se resuelve con un Response: por eso va con await o .then().
+f: C5
+
+? ¿Qué hace el método json() de un objeto Response en JavaScript?
++ Convierte el cuerpo de la respuesta en un objeto JSON.
+- Convierte el objeto Response en un objeto JSON.
+- Convierte el objeto Response en una cadena JSON.
+- Convierte el cuerpo de la respuesta en una cadena JSON.
+ex: const datos = await respuesta.json(): lee el cuerpo y lo pasa a objetos de JavaScript.
+f: C5
+
+? ¿Qué tipo de valor devuelve el método json() de un objeto Response?
++ Una Promise.
+- Un objeto Response.
+- Un objeto Request.
+- Un objeto JSON.
+ex: Leer el cuerpo lleva tiempo, así que json() también devuelve una promesa: hace falta otro await.
+f: C5
+
+? ¿Qué devuelven los métodos <code>finally</code>, <code>Promise.resolve</code>, <code>Promise.reject</code> y <code>Promise.all</code>?
++ Una Promise.
+- El valor resuelto de la Promise.
+- Un objeto Request.
+- Un objeto JSON.
+ex: Todos devuelven una promesa: así se pueden encadenar. Promise.all espera varias y se resuelve con un arreglo de resultados.
+f: C5
+
+? ¿Qué devuelve la función console.log en JavaScript?
++ undefined
+- Una Promise.
+- Un objeto Request.
+- Un objeto JSON.
+ex: console.log muestra en la consola y no devuelve nada, o sea, undefined.
+f: C5
+
+? ¿Qué devuelve la función prompt en JavaScript?
++ La cadena ingresada por el usuario.
+- Una Promise.
+- Un objeto Request.
+- Un objeto JSON.
+ex: prompt('Nombre?') devuelve el texto escrito (o null si se cancela). Es del navegador: en Node no existe.
+f: C5
+
+? ¿Cuál es la sentencia correcta para importar un archivo JSON en ES6?
++ <code>import variable from './nombre_archivo.json' assert { type: 'json' };</code>
+- <code>import variable from './nombre_archivo.json'</code>
+- <code>import variable './nombre_archivo.json' assert { type: 'json' };</code>
+- <code>const variable = import('./nombre_archivo.json');</code>
+ex: Con módulos ES, Node pide aclarar que es JSON (assert, o with en las versiones nuevas). Con CommonJS alcanza con require('./archivo.json').
+f: C5
+
+# P1 | APIs y arquitecturas
+
+? ¿Cuál es el propósito principal de una API?
++ Intercambiar datos entre sistemas.
+- Interactuar con sistemas operativos.
+- Crear interfaces de usuario.
+- Optimizar el rendimiento del servidor.
+ex: La API es el contrato con el que el front-end (u otro sistema) pide y manda datos al back-end.
+f: C6
+
+? ¿Qué es una API REST?
++ Una API que utiliza el estilo REST.
+- Una API que solo funciona en dispositivos móviles.
+- Una API que no utiliza el estilo REST.
+- Ninguna de las anteriores.
+ex: REST organiza la API en recursos con URL (/api/autos) y usa los métodos HTTP para cada acción: GET, POST, PUT y DELETE.
+f: C6
+
+? ¿Qué es una API REST, en el contexto de un front-end con React?
++ Una interfaz de programación de aplicaciones para servicios web.
+- Un formato de archivo.
+- Una base de datos.
+- Una librería de programación exclusiva de React.
+ex: Es el back-end que expone recursos por HTTP; React la consume con Axios o fetch.
+f: C12
+
+? ¿Qué es una API en el contexto de arquitecturas de microservicios?
++ Una interfaz de comunicación entre componentes de software.
+- Una base de datos relacional.
+- Una interfaz gráfica para usuarios finales.
+- Un conjunto de herramientas de desarrollo.
+ex: Cada microservicio expone su API y los demás se comunican con él solo a través de ella.
+f: C6
+
+? ¿Qué protocolo se utiliza comúnmente para implementar APIs RESTful?
++ HTTP
+- SSH
+- SMTP
+- FTP
+ex: Los pedidos son HTTP: un método (GET, POST…), una URL, encabezados y un cuerpo en JSON.
+f: C6
+
+? ¿Qué tipo de parámetro se utiliza para obtener un recurso específico en una API RESTful?
++ Parámetro de ruta
+- Parámetro de consulta
+- Parámetro de encabezado
+- Parámetro de cuerpo
+ex: GET /api/autos/7: el 7 es un parámetro de ruta (req.params.id). Los de consulta (?modelo=taco) sirven para filtrar.
+f: C6
+
+? ¿Por qué se recomienda utilizar nombres en plural en las URL de las APIs?
++ Porque evita confusiones sobre si se está solicitando un solo recurso o una colección de recursos.
+- Porque los nombres en plural suenan mejor que los nombres en singular.
+- Ninguna de las anteriores.
+ex: /api/autos es la colección y /api/autos/7, uno de ellos: la misma palabra para las dos cosas.
+f: C6
+
+? ¿Qué método HTTP se utiliza para actualizar recursos?
++ PUT
+- GET
+- POST
+- DELETE
+ex: GET consulta, POST crea, PUT actualiza y DELETE borra.
+f: C6
+
+? ¿Cuál es la función principal del método HTTP DELETE?
++ Eliminar recursos existentes.
+- Crear nuevos recursos.
+- Actualizar recursos existentes.
+- Obtener información sobre recursos.
+ex: DELETE /api/autos/7 borra el auto 7. En Express: router.delete('/:id', ...).
+f: C6
+
+? ¿Qué es un microservicio?
++ Un componente de software independiente que se encarga de realizar una tarea específica.
+- Un patrón arquetípico que engloba tareas de un mismo tipo.
+- Un conjunto de cimientos probados para la construcción de un edificio.
+- Una estructura e integración de productos y servicios de TI para crear una solución.
+ex: Cada microservicio hace una sola cosa, se despliega por su cuenta y se comunica con los demás por su API.
+f: C6
+
+? ¿Cómo funcionan los microservicios?
++ Cada microservicio tiene su propia base de datos y puede comunicarse con los demás a través de una API.
+- Los microservicios se comunican directamente entre ellos, sin necesidad de API.
+- Ninguna de las anteriores.
+ex: No comparten la base: si uno necesita datos de otro, se los pide por su API.
+f: C6
+
+? ¿Por qué puede resultar beneficioso trabajar con microservicios?
++ Todas las anteriores.
+- Hace que el software sea más fácil de mantener y actualizar.
+- Permite una mayor escalabilidad y flexibilidad en el desarrollo de software.
+- Facilita la comunicación entre los distintos componentes de software.
+ex: Cada uno se cambia, se despliega y se escala por separado, y se hablan por APIs bien definidas.
+f: C6
+
+? ¿Qué es una arquitectura monolítica?
++ Una arquitectura donde todo está acoplado y unido en un solo elemento.
+- Una estructura e integración recomendada de productos y servicios de TI para crear una solución.
+- Un patrón arquetípico.
+- Ninguna de las anteriores.
+ex: Toda la aplicación es un solo programa que se despliega junto. Es lo contrario de los microservicios.
+f: C6
+
+? ¿Qué es una arquitectura de referencia?
++ Una estructura e integración recomendada de productos y servicios de TI para crear una solución.
+- Una herramienta de diseño de software.
+- Una técnica de prueba de software.
+- Ninguna de las anteriores.
+ex: Es un modelo probado para un tipo de sistema, que sirve de punto de partida: cómo se organizan las capas, qué tecnologías van y cómo se conectan.
+f: C6
+
+? ¿Por qué es importante seleccionar una arquitectura de referencia adecuada?
++ Porque ayuda a los equipos a evitar errores y retrasos.
+- Porque es un requisito legal.
+- Porque es más barato que crear una arquitectura personalizada.
+- Todas las anteriores.
+ex: Al partir de algo probado se evitan errores de diseño. No es obligatoria por ley ni siempre más barata.
+f: C6
+
+? ¿Cuál es un desafío común en el diseño de APIs?
++ Mantener la documentación actualizada.
+- Exponer toda la lógica de negocio a través de la API.
+- Implementar múltiples capas de autenticación.
+- Ignorar los estándares y convenciones de la industria.
+ex: La API cambia y la documentación queda vieja; por eso se generan con herramientas como Swagger.
+f: C6
+
+? ¿Cuál es una práctica recomendada para mejorar la seguridad de una API?
++ Implementar cifrado SSL/TLS.
+- Permitir el acceso público a todas las rutas.
+- Almacenar tokens de acceso en texto sin formato.
+- Utilizar únicamente autenticación básica.
+ex: Con HTTPS (SSL/TLS) los datos y los tokens viajan cifrados.
+f: C6
+
+? ¿Quiénes son las audiencias potenciales de la documentación de APIs?
++ Tomadores de decisiones y usuarios finales.
+- Desarrolladores y administradores de bases de datos.
+- Ingenieros de software y diseñadores gráficos.
+- Líderes de proyectos y ejecutivos de negocios.
+ex: La documentación la leen los que deciden si conviene usar la API y los que la usan después para integrarla.
+f: C6
+
+? ¿Cuál es una ventaja de utilizar Postman en el desarrollo de APIs?
++ Automatización de pruebas.
+- Generación automática de código.
+- Soporte para múltiples lenguajes de programación.
+- Edición de documentos Swagger.
+ex: Además de mandar pedidos a mano, en Postman se arman colecciones con tests que se corren de una vez.
+f: C6
+
+? ¿Cuál es la función de las extensiones en Visual Studio Code?
++ Nos permiten personalizar y agregar funcionalidad adicional de forma modular y aislada.
+- Nos permiten crear solicitudes HTTP personalizadas.
+- Nos permiten consumir APIs.
+- Nos permiten trabajar con servidores.
+ex: Por ejemplo, REST Client (para los .http de los parciales) o SQLite Viewer. Cada extensión agrega una función.
+f: C6
+
+# P1 | Sequelize
+
+? ¿Qué es Sequelize?
++ Un ORM para TypeScript y Node.js basado en promesas.
+- Un lenguaje de programación.
+- Un modelo de bases de datos relacionales.
+- Una biblioteca de funciones para crear y manejar bases de datos.
+ex: Mapea tablas a modelos de JavaScript: en vez de escribir SQL se llama a findAll, create o destroy, que devuelven promesas.
+f: C6
+
+? ¿Cuál de las siguientes afirmaciones describe mejor la función de Sequelize?
++ Es un ORM para Node.js y TypeScript.
+- Es un motor de base de datos relacional.
+- Es un sistema operativo basado en la nube.
+ex: El motor es SQLite (o PostgreSQL, MySQL…); Sequelize es el ORM que habla con él.
+f: C6
+
+? ¿Cuál es la ventaja de utilizar un ORM en el desarrollo de software?
++ Mejorar la legibilidad y mantenibilidad del código.
+- Reducir la flexibilidad en la elección del motor de base de datos.
+- Aumentar la complejidad del código.
+- Limitar las operaciones posibles sobre la base de datos.
+ex: Se trabaja con objetos en vez de SQL a mano, y cambiar de motor es casi solo cambiar la configuración.
+f: C6
+
+? ¿Qué factores deben considerarse a la hora de decidir si usar o no un ORM?
++ La curva de aprendizaje y la configuración inicial.
+- La cantidad de memoria RAM disponible en el equipo.
+- El sistema operativo en el que se está trabajando.
+- La velocidad de la conexión a internet.
+ex: El ORM simplifica el código, pero hay que aprenderlo y configurarlo; para algo muy chico o muy específico puede no convenir.
+f: C6
+
+? ¿Qué es un modelo en Sequelize?
++ Una clase que representa una tabla en una base de datos relacional.
+- Un objeto que contiene datos de configuración para Sequelize.
+- Una librería que proporciona acceso a la base de datos relacional.
+- Una función que realiza una operación en la base de datos.
+ex: sequelize.define('auto', {...}) devuelve el modelo: cada instancia es una fila de la tabla.
+f: C6
+
+? ¿Qué sintaxis se usa para crear un modelo en Sequelize?
++ <code>sequelize.define()</code>
+- <code>sequelize.create()</code>
+- <code>sequelize.sync()</code>
+- <code>sequelize.connect()</code>
+ex: define(nombre, atributos, opciones). En las opciones van tableName y timestamps: false, como en los parciales.
+f: C6
+
+? ¿Cuál es la función de la propiedad allowNull en la definición de un modelo en Sequelize?
++ Indicar si una columna puede tener valores nulos.
+- Establecer una restricción de unicidad en una columna.
+- Especificar la clave primaria de una tabla.
+ex: allowNull: false hace la columna obligatoria. Unicidad es unique y clave primaria, primaryKey.
+f: C6
+
+? ¿Qué tipo de validación se puede aplicar a una columna en Sequelize para permitir solo valores específicos?
++ Validación de inclusión.
+- Validación de unicidad.
+- Validación de formato.
+- Validación de longitud.
+ex: validate: { isIn: [['SUV', 'Sedan', 'Pickup']] } deja pasar solo esos valores.
+f: C6
+
+? ¿Cuál es la diferencia entre las validaciones y las restricciones en Sequelize?
++ Las validaciones se establecen a nivel del ORM y se implementan en JavaScript; las restricciones se implementan en la base de datos.
+- Las validaciones se implementan en la base de datos y las restricciones en JavaScript.
+- Las restricciones se establecen a nivel del ORM y se implementan en JavaScript, y las validaciones se implementan en la base de datos.
+ex: validate (isIn, len, min) lo revisa Sequelize antes del INSERT; allowNull, unique o primaryKey quedan como restricciones de la tabla.
+f: C1
+
+? Para conectar Sequelize con una base de datos SQLite, ¿qué hay que indicar?
++ El path al archivo de la base de datos física.
+- La consulta SQL correspondiente.
+- Solamente instalar las dependencias y llamar a la función sequelize().
+- Llamar a la función connect() con el nombre de la base de datos.
+ex: new Sequelize({ dialect: 'sqlite', storage: './datos/autos.db' }): con SQLite toda la base es ese archivo.
+f: C1
+
+? ¿Cuál es la función principal del método authenticate() en Sequelize?
++ Realizar (probar) la conexión con la base de datos.
+- Ejecutar una transacción.
+- Ejecutar una consulta SQL.
+- Crear una instancia de modelo.
+ex: await sequelize.authenticate() falla si no se puede conectar: se usa para comprobar la conexión al arrancar.
+f: C6
+
+? ¿Qué función se usa para sincronizar la base de datos con los modelos definidos?
++ <code>sequelize.sync()</code>
+- <code>sequelize.connect()</code>
+- <code>sequelize.authenticate()</code>
+- <code>sequelize.define()</code>
+ex: sync() crea las tablas que faltan según los modelos; con { force: true } las borra y las vuelve a crear.
+f: C6
+
+? ¿Qué método de Sequelize se utiliza para realizar una consulta SQL personalizada?
++ <code>query()</code>
+- <code>customQuery()</code>
+- <code>execute()</code>
+- <code>runQuery()</code>
+ex: await sequelize.query('SELECT ...') ejecuta SQL directo cuando el modelo no alcanza.
+f: C6
+
+? ¿Cómo se crea (y se guarda) una instancia de una entidad en Sequelize?
++ <code>Modelo.create()</code>
+- <code>Modelo.createInstance()</code>
+- <code>Modelo.insertEntity()</code>
+- <code>new Entity()</code>
+ex: await Autos.create({ fabricante: 'Renault', modelo: '12' }) hace el INSERT y devuelve el objeto con su id.
+f: C6
+
+? ¿Qué función se utiliza para actualizar registros de la tabla Usuario?
++ <code>Usuario.update()</code>
+- <code>Usuario.find()</code>
+- <code>Usuario.destroy()</code>
+- <code>Usuario.create()</code>
+ex: await Usuario.update({ activo: false }, { where: { id: 3 } }): primero los valores nuevos, después el where.
+f: C6
+
+? ¿Qué opción de Sequelize se utiliza para saltear registros al paginar una consulta?
++ offset
+- page
+- paginate
+- skip
+ex: findAll({ limit: 10, offset: 20 }) trae la tercera página de a 10: limit es cuántos y offset, cuántos saltear.
+f: C6
+
+? ¿Qué es una consulta en una base de datos relacional?
++ Una solicitud para recuperar datos de una o más tablas de la base de datos.
+- Una solicitud para agregar nuevos datos a una o más tablas de la base de datos.
+- Una solicitud para eliminar datos de una o más tablas de la base de datos.
+- Una solicitud para actualizar los datos de una o más tablas de la base de datos.
+ex: La consulta es el SELECT (en Sequelize, findAll o findOne). Agregar, borrar y modificar son INSERT, DELETE y UPDATE.
+f: C6
+
+# P1 | Express: rutas, req y res
+
+? ¿Qué comando se utiliza para instalar Express?
++ npm install express
+- npm init express
+- npmx install express
+- npm install express -fase1
+ex: npm install (o npm i) lo baja a node_modules y lo anota en las dependencias del package.json.
+f: C6
+
+? ¿Cuál es el método para crear una aplicación Express?
++ <code>express()</code>
+- <code>app()</code>
+- <code>createExpress()</code>
+- Ninguno de los anteriores
+ex: const express = require('express'); const app = express();
+f: C6
+
+? ¿Cuáles son las principales características de Express?
++ Todo lo anterior.
+- Su rendimiento es adecuado gracias a la capa delgada que agrega sobre Node.js.
+- Se utiliza para organizar las aplicaciones web en la arquitectura MVC.
+- Puede administrar todo, desde las rutas hasta la representación de vistas y la realización de solicitudes HTTP.
+ex: Express es liviano (una capa fina sobre el módulo http de Node), resuelve las rutas y los middleware, y se usa para armar APIs y aplicaciones MVC.
+f: C6
+
+? ¿Qué características principales ofrece Express?
++ Enrutamiento, manejo de middleware, renderizado de vistas, acceso a la base de datos e integración con otras librerías de Node.js.
+- Lo mismo, y además una gran cantidad de funciones de inteligencia artificial.
+- Lo mismo, y además emulación de software de base.
+- Lo mismo, y además un estilo dogmático.
+ex: Las otras agregan algo que Express no tiene: no trae IA, no emula nada y es «no dogmático» (deja organizar el proyecto como uno quiera).
+f: C6
+
+? ¿Cuál es el método para manejar una solicitud HTTP POST en Express?
++ <code>app.post()</code>
+- <code>app.put()</code>
+- <code>app.delete()</code>
+- <code>app.get()</code>
+ex: Hay uno por método HTTP: app.get, app.post, app.put y app.delete (o router.get, etc.).
+f: C6
+
+? ¿Qué objeto representa la solicitud (request) HTTP en Express?
++ req
+- res
+- app
+- http
+ex: En (req, res) => {...}, req trae lo que mandó el cliente (params, query, body) y res es lo que se le contesta.
+f: C6
+
+? ¿Qué es el objeto req en Express?
++ El objeto de solicitud HTTP.
+- El objeto de respuesta HTTP.
+- El objeto de sesión.
+- Ninguna de las anteriores.
+ex: req.params, req.query, req.body y req.headers son los datos del pedido.
+f: C6
+
+? ¿Qué es el objeto res en Express?
++ El objeto de respuesta HTTP.
+- El objeto de solicitud HTTP.
+- El objeto de sesión.
+- Ninguna de las anteriores.
+ex: Con res se contesta: res.json(datos), res.status(404).json({...}) o res.sendStatus(204).
+f: C6
+
+? ¿Cuáles de estos parámetros reciben las funciones que atienden una solicitud en Express?
++ Todos los anteriores.
+- req
+- res
+- next
+ex: (req, res, next): el pedido, la respuesta y la función para pasar al siguiente middleware.
+f: C6
+
+? ¿Qué propiedad del objeto req contiene los parámetros de la cadena de consulta (lo que va después de «?»)?
++ <code>req.query</code>
+- <code>req.params</code>
+- <code>req.headers</code>
+- <code>req.body</code>
+ex: En /api/autos/Pickup?fabricante=toyo, req.query.fabricante vale 'toyo'.
+f: C6
+
+? ¿Cuál es el propósito de la propiedad req.query en Express?
++ Contiene los parámetros de la cadena de consulta de la URL.
+- Define la lógica de las rutas del servidor.
+- Representa la solicitud HTTP enviada por el servidor.
+- Representa la respuesta HTTP enviada por el servidor.
+ex: Se usa para los filtros opcionales: GET /api/libros?search=quijote.
+f: C6
+
+? ¿Qué propiedad del objeto req se utiliza para obtener los parámetros de la ruta?
++ <code>params</code>
+- <code>query</code>
+- <code>body</code>
+- <code>headers</code>
+ex: Con router.get('/:id', ...), en /api/autos/7 queda req.params.id === '7' (siempre texto).
+f: C6
+
+? ¿Cuál es la función de la propiedad req.params en Express?
++ Contiene los parámetros de ruta definidos en la URL (por ejemplo, el :id).
+- Contiene los parámetros de la cadena de consulta (lo que va después de «?»).
+- Representa la respuesta HTTP enviada por el servidor.
+- Define la lógica de las rutas del servidor.
+ex: params son las partes variables del camino (/:id, /:categoria); lo que va después del «?» está en req.query.
+f: C6
+
+? ¿Cuál es el método para enviar una respuesta HTTP en Express?
++ Todas las anteriores.
+- <code>res.send()</code>
+- <code>res.json()</code>
+- <code>res.sendStatus()</code>
+ex: Las tres contestan: send manda texto o lo que sea, json manda JSON y sendStatus solo el código.
+f: C6
+
+? ¿Para qué se utiliza la función res.json() en Express?
++ Para enviar una respuesta JSON.
+- Para enviar una respuesta HTTP cualquiera.
+- Para establecer el estado HTTP de la respuesta.
+- Para establecer el código de estado y enviar su mensaje como cuerpo.
+ex: res.json(autos) pasa el arreglo a JSON y pone el encabezado Content-Type: application/json.
+f: C6
+
+? ¿Cuál es el propósito de la función res.status() en Express?
++ Establecer el estado HTTP de la respuesta.
+- Enviar una respuesta JSON.
+- Redirigir una solicitud HTTP.
+- Enviar una respuesta con el mensaje de estado registrado.
+ex: res.status solo pone el código y hay que seguir con algo que envíe: res.status(201).json(nuevo).
+f: C6
+
+? ¿Para qué se utiliza la función res.sendStatus() en Express?
++ Para establecer el código de estado HTTP de la respuesta y enviar el mensaje de ese estado como cuerpo.
+- Para establecer el estado HTTP, sin enviar la respuesta.
+- Para enviar una respuesta HTTP con un JSON.
+- Para enviar una respuesta JSON.
+ex: res.sendStatus(404) pone el código y manda «Not Found» de una vez. res.status(404) solo pone el código.
+f: C6
+
+? ¿Cuál es el propósito de la función res.redirect() en Express?
++ Redirigir una solicitud HTTP.
+- Enviar una respuesta con el mensaje de estado registrado.
+- Enviar una respuesta JSON.
+- Establecer el estado HTTP de la respuesta.
+ex: res.redirect('/login') le dice al navegador que vaya a otra URL (código 302).
+f: C6
+
+# P1 | Router, middleware y CORS
+
+? ¿Qué son las rutas en una aplicación web?
++ Las URL que definen la estructura y navegación de la aplicación.
+- Los códigos de estado HTTP que se pueden devolver.
+- Los métodos HTTP que se pueden utilizar.
+- Los parámetros que se pueden pasar en una URL.
+ex: Cada ruta es un método más una URL (un endpoint): GET /api/autos, DELETE /api/autos/:id.
+f: C7
+
+? ¿Qué es un sistema de direccionamiento (routing) en el contexto de Express?
++ Un sistema que determina cómo se deben manejar las solicitudes basándose en la URL.
+- Un sistema que determina cómo se deben manejar las respuestas basándose en el método HTTP.
+- Un sistema que determina cómo se deben manejar las solicitudes basándose en el método HTTP.
+- Un sistema que determina cómo se deben manejar las respuestas basándose en la URL.
+ex: El routing elige qué función atiende cada pedido según la URL (y el método).
+f: C7
+
+? ¿Qué es una función de callback en el contexto de una ruta en Express?
++ Una función que se ejecuta cuando se recibe una solicitud a la URL de la ruta.
+- Una función que se ejecuta cuando se define la URL de la ruta.
+- Una función que se ejecuta cuando se envía una respuesta a la URL de la ruta.
+- Una función que se ejecuta cuando se elimina la URL de la ruta.
+ex: router.get('/', async (req, res) => {...}): la función corre cada vez que llega un GET a esa URL.
+f: C7
+
+? ¿Qué es un parámetro en una URL?
++ Una parte de la URL que puede cambiar y que se utiliza para pasar datos al servidor.
+- Una parte de la URL que no puede cambiar y que se utiliza para pasar datos a la página.
+- Una parte de la URL que no puede cambiar y que se utiliza para pasar datos al servidor.
+- Una parte de la URL que puede cambiar y que se utiliza para pasar datos a la página.
+ex: En /api/autos/7 o en ?modelo=taco, lo que cambia lo lee el servidor para saber qué devolver.
+f: C7
+
+? ¿Qué es express.Router en Express?
++ Un módulo para manejar rutas.
+- Un módulo para manejar respuestas HTTP.
+- Un módulo para manejar parámetros de URL.
+- Un módulo para manejar solicitudes HTTP.
+ex: const router = express.Router(): se le definen las rutas de un recurso y se exporta para montarlo en app.js.
+f: C7
+
+? ¿Qué es un enrutador modular en el contexto de Express?
++ Un enrutador que se puede combinar con otros enrutadores.
+- Un enrutador que se puede copiar de una aplicación a otra.
+- Un enrutador que se puede mover de una parte de la aplicación a otra.
+- Un enrutador que se puede dividir en múltiples partes.
+ex: Cada recurso tiene su router (autos, categorías) y la aplicación los junta con app.use.
+f: C7
+
+? ¿Qué es un enrutador montable en el contexto de Express?
++ Un enrutador que se puede añadir a una aplicación Express.
+- Un enrutador que se puede detener en una aplicación Express.
+- Un enrutador que se puede eliminar de una aplicación Express.
+ex: Se monta con app.use('/api/autos', autosRouter): todas sus rutas quedan debajo de ese prefijo.
+f: C7
+
+? ¿Qué es una miniaplicación en el contexto de Express?
++ Una aplicación que se ejecuta dentro de otra aplicación.
+- Una aplicación que se ejecuta después de otra aplicación.
+- Una aplicación que se ejecuta en paralelo a otra aplicación.
+- Una aplicación que se ejecuta antes de otra aplicación.
+ex: Así describe Express a un Router: una «mini app» con sus propias rutas y middleware, que vive adentro de la principal.
+f: C7
+
+? ¿Qué hace <code>app.use(articulosRouter)</code> en Express?
++ Añade todas las rutas definidas en el enrutador de artículos a la aplicación Express.
+- Crea un nuevo enrutador de artículos.
+- Importa el módulo de artículos.
+- Ejecuta todas las rutas definidas en el enrutador de artículos.
+ex: Lo monta: desde ese momento la aplicación atiende sus rutas. Importarlo es el require y crearlo, express.Router().
+f: C7
+
+? ¿Cuál es el método para usar un middleware en una aplicación Express?
++ <code>app.use()</code>
+- <code>app.get()</code>
+- <code>app.post()</code>
+- Ninguna de las anteriores
+ex: app.use(express.json()), app.use(cors()) o un middleware propio.
+f: C7
+
+? ¿Qué es un middleware en Express?
++ Una función que conecta dos piezas de la aplicación, como un puente por el que fluye la información.
+- Una función que recibe una petición y retorna una respuesta.
+- Un objeto que contiene información sobre la aplicación.
+- Una función que maneja errores en la aplicación.
+ex: Está en el medio entre el pedido y la respuesta: puede leer o cambiar req y res, cortar o pasar al siguiente con next().
+f: C7
+
+? ¿Qué es un sistema de middleware en el contexto de Express?
++ Un sistema que se ejecuta entre la solicitud y la respuesta.
+- Un sistema que se ejecuta después de la respuesta.
+- Un sistema que se ejecuta antes de la solicitud.
+- Un sistema que se ejecuta en paralelo a la solicitud y la respuesta.
+ex: Los middleware corren en orden, uno detrás del otro, desde que llega el pedido hasta que alguien responde.
+f: C7
+
+? ¿Cuál es la firma de un middleware en Express?
++ <code>function (req, res, next) { ... }</code>
+- <code>function (req, res) { ... }</code>
+- <code>function (next) { ... }</code>
+- <code>function () { ... }</code>
+ex: Recibe el pedido, la respuesta y next. El de errores recibe cuatro: (err, req, res, next).
+f: C7
+
+? ¿Para qué se utiliza la función next() en un middleware de Express?
++ Para llamar al siguiente middleware o función que se va a ejecutar después de que la actual termine.
+- Para enviar una respuesta al cliente.
+- Para conectarse con la base de datos.
+- Para manejar errores en la aplicación.
+ex: Si el middleware no responde ni llama a next(), el pedido queda colgado.
+f: C7
+
+? ¿Qué es el método next() en Express?
++ El siguiente middleware o manejador de ruta en la pila de middleware.
+- El siguiente middleware en la pila de middleware.
+- El siguiente manejador de ruta en la pila de middleware.
+- Ninguna de las anteriores.
+ex: next pasa el control a lo que sigue, sea otro middleware o la función de la ruta.
+f: C7
+
+? ¿Qué es el middleware en Express?
++ Una función que se ejecuta antes de que se responda una solicitud HTTP.
+- Una función que se ejecuta después de una solicitud HTTP.
+- Ninguna de las anteriores.
+ex: Se ejecuta cuando llega el pedido, antes de la función que responde: por ejemplo, express.json() arma req.body.
+f: C7
+
+? ¿Qué son los archivos estáticos en el contexto de un servidor web?
++ Archivos que se pueden entregar al cliente tal como son, sin necesidad de ser generados, manipulados o procesados por el servidor.
+- Archivos que se almacenan en la base de datos.
+- Archivos que se almacenan en el servidor.
+- Archivos que se generan dinámicamente en respuesta a una solicitud.
+ex: HTML, CSS, imágenes y el JavaScript del front-end: el servidor los manda tal cual.
+f: C7
+
+? ¿Qué middleware proporciona Express para servir archivos estáticos?
++ <code>express.static</code>
+- <code>express.statics</code>
+- <code>express.file</code>
+- <code>express.assets</code>
+ex: Viene incluido en Express: app.use(express.static('public')).
+f: C7
+
+? ¿Qué hace <code>app.use(express.static('public'))</code> en Express?
++ Sirve archivos estáticos desde un directorio llamado «public».
+- Sube archivos al directorio «public».
+- Descarga archivos del directorio «public».
+- Crea un nuevo directorio llamado «public».
+ex: Un pedido a /index.html devuelve public/index.html: así el mismo servidor entrega el front-end.
+f: C7
+
+? ¿Cuál es el método para especificar una carpeta de archivos estáticos en Express?
++ <code>app.use()</code>
+- <code>app.static()</code>
+- <code>app.get()</code>
+- Ninguna de las anteriores
+ex: Se monta como cualquier middleware: app.use(express.static(path.join(__dirname, 'public'))).
+f: C7
+
+? ¿Qué es __dirname en Node.js?
++ Una variable que contiene la ruta del directorio del archivo de script de Node.js que se está ejecutando.
+- Una variable global que contiene la ruta del directorio de trabajo actual.
+- Una variable global que contiene la ruta del directorio de la aplicación Node.js.
+- Una variable global que contiene la ruta del directorio de la base de datos.
+ex: Es la carpeta del archivo .js, no la carpeta desde donde se corrió node (esa es process.cwd()).
+f: C7
+
+? ¿Qué es el módulo «path» en Node.js?
++ Un módulo para trabajar con rutas de archivos y directorios.
+- Un módulo para trabajar con rutas HTTP.
+- Un módulo para trabajar con rutas de URL.
+- Un módulo para trabajar con rutas de base de datos.
+ex: path.join(__dirname, 'datos', 'autos.db') arma la ruta bien en Windows y en Linux.
+f: C7
+
+? ¿Qué es el paquete inquirer?
++ Un paquete que nos permite construir interfaces de usuario de línea de comandos interactivas.
+- Un paquete que nos permite generar gráficos y visualizaciones de datos.
+- Un paquete que nos permite conectarnos a bases de datos de manera segura.
+- Un paquete que nos permite construir interfaces gráficas de usuario.
+ex: Hace preguntas en la consola (listas, confirmaciones) para programas de terminal en Node.
+f: C7
+
+? ¿Qué es una solicitud AJAX?
++ Una solicitud que se envía desde el cliente al servidor sin necesidad de recargar la página.
+- Una solicitud que se envía desde el cliente al servidor y que requiere que la página se recargue.
+- Una solicitud que se envía desde el servidor al cliente sin necesidad de recargar la página.
+- Una solicitud que se envía desde el servidor al cliente y que requiere que la página se recargue.
+ex: Es lo que hace fetch o Axios: pedir datos en segundo plano y actualizar solo una parte de la página.
+f: C7
+
+? ¿Qué significa CORS?
++ Cross-Origin Resource Sharing
+- Cross-Origin Response Sharing
+- Cross-Origin Request Sharing
+- Cross-Origin Request Syntax
+ex: Intercambio de recursos entre orígenes: el permiso para que una página de un dominio (o puerto) use la API de otro.
+f: C7
+
+? ¿Cómo se puede permitir que un dominio acceda a recursos de otro dominio en Express?
++ Usando el módulo cors.
+- Usando el módulo http.
+- Usando el módulo express.
+- Usando el módulo url.
+ex: npm install cors y app.use(cors()). Sin esto, el front-end en el puerto 5173 no puede llamar a la API del 3000.
+f: C7
+
+? ¿Cómo se configura la librería CORS en Express para permitir que cualquier dominio acceda a los recursos?
++ <code>app.use(cors())</code>
+- <code>app.use(cors({ allow: '*' }))</code>
+- <code>app.use(cors({ origin: 'all' }))</code>
+- <code>app.use(cors({ origin: false }))</code>
+ex: Sin opciones, cors() responde con Access-Control-Allow-Origin: * (cualquier origen).
+f: C7
+
+? ¿Qué hace <code>app.use(cors())</code> en Express?
++ Permite a todos los dominios acceder a los recursos del servidor.
+- Previene que todos los dominios accedan a los recursos del servidor.
+- Previene que todos los dominios envíen solicitudes al servidor.
+- Permite a todos los dominios enviar solicitudes al servidor.
+ex: CORS no impide enviar pedidos: decide si el navegador deja que la página lea la respuesta. Con cors() se deja a todos.
+f: C7
+
+? ¿Qué es una lista blanca en el contexto de CORS?
++ Una lista de dominios que pueden acceder a los recursos del servidor.
+- Una lista de dominios que pueden enviar solicitudes al servidor.
+- Una lista de dominios que no pueden enviar solicitudes al servidor.
+- Una lista de dominios que no pueden acceder a los recursos del servidor.
+ex: cors({ origin: ['http://localhost:5173'] }): solo esos orígenes pueden usar las respuestas.
+f: C7
+
+? ¿Cómo se puede restringir el acceso a los recursos de un servidor Express a una lista blanca de dominios?
++ Definiendo una función middleware que se ejecuta antes de la función de respuesta.
+- Usando la función allow() de la librería CORS.
+- Usando la función restrict() de la librería CORS.
+- Definiendo una función middleware que valida el dominio en cada solicitud a una ruta específica.
+ex: Un middleware con la lista (o cors con la opción origin) que corre antes de las rutas. allow() y restrict() no existen.
+f: C7
+
+# P1 | Testing
+
+? ¿Qué es el testing o prueba de software?
++ Un proceso para evaluar y verificar que un producto o aplicación de software cumple con los requisitos.
+- Un proceso para mejorar el rendimiento de un producto o aplicación de software.
+- Un proceso para aumentar los costos de desarrollo de un producto o aplicación de software.
+- Un proceso para diseñar y desarrollar un producto o aplicación de software.
+ex: Probar es comprobar que hace lo que tiene que hacer (y encontrar errores antes que el usuario).
+f: C8
+
+? ¿Qué son las pruebas manuales?
++ Pruebas que son llevadas a cabo manualmente por personas reales.
+- Pruebas que son llevadas a cabo automáticamente por herramientas y scripts de automatización.
+- Pruebas que se ocupan del rendimiento de la aplicación.
+- Pruebas que se ocupan de la compatibilidad de la aplicación con diferentes sistemas operativos.
+ex: Una persona usa la aplicación (o manda pedidos con Postman) y mira el resultado. Las automáticas las corre Jest.
+f: C8
+
+? ¿Cuál es la técnica de prueba de caja blanca más elemental que se puede realizar?
++ Pruebas unitarias.
+- Pruebas de aceptación.
+- Pruebas de integración.
+- Pruebas de humo.
+ex: La unitaria prueba una función sola, conociendo su código por dentro (caja blanca).
+f: C8
+
+? ¿Qué son las pruebas no funcionales?
++ Se ocupan del rendimiento de la aplicación.
+- Se ocupan de verificar si un sistema satisface sus requerimientos de negocio.
+- Se ocupan de las especificaciones funcionales o los requisitos comerciales.
+- Se ocupan de la usabilidad del sistema desde la perspectiva del usuario.
+ex: No miran qué hace, sino cómo: rendimiento, carga, estrés, seguridad. Las otras opciones son funcionales o de usabilidad.
+f: C8
+
+? ¿Qué son las pruebas de estrés?
++ Pruebas que verifican cómo funciona el sistema en condiciones de estrés.
+- Pruebas que se ocupan de la usabilidad del sistema desde la perspectiva del usuario.
+- Pruebas que verifican la funcionalidad básica de una aplicación.
+- Pruebas que verifican el rendimiento del sistema cuando la base de datos maneja una gran cantidad de datos.
+ex: Se lo lleva más allá de la carga normal para ver dónde y cómo falla. Lo de la base con muchos datos es una prueba de volumen.
+f: C8
+
+? ¿Qué son las pruebas de regresión?
++ Pruebas que verifican un conjunto de escenarios que funcionaron correctamente en el pasado, para asegurar que continúen haciéndolo.
+- Pruebas que verifican la seguridad de la aplicación desde el punto de vista de la red, los datos, el sistema y la aplicación.
+- Pruebas que verifican la funcionalidad básica de una aplicación.
+- Pruebas que verifican el rendimiento de la aplicación en condiciones reales.
+ex: Después de un cambio se vuelven a correr los tests viejos: lo que andaba tiene que seguir andando.
+f: C8
+
+? ¿Qué son las pruebas de usabilidad?
++ Pruebas que se ocupan de la usabilidad del sistema desde la perspectiva del usuario.
+- Pruebas que se ocupan de la compatibilidad de la aplicación con diferentes sistemas operativos.
+- Pruebas que se ocupan del rendimiento de la aplicación.
+- Pruebas que se ocupan de la escalabilidad de la aplicación.
+ex: Si es fácil de entender y de usar para quien la va a usar.
+f: C8
+
+? ¿Qué son las pruebas de mantenibilidad?
++ Pruebas que evalúan la capacidad de la aplicación para adaptarse a los cambios y actualizaciones realizados en el código.
+- Pruebas que se centran en la seguridad de la aplicación.
+- Pruebas que se ocupan de la usabilidad del sistema desde la perspectiva del usuario.
+- Pruebas que se ocupan del rendimiento de la aplicación.
+ex: Miden qué tan fácil es cambiar el código sin romperlo.
+f: C8
+
+? ¿Cuál es el método que se utiliza en Jest para definir una prueba?
++ <code>test()</code> (o su alias <code>it()</code>)
+- <code>describe()</code>
+- <code>expect()</code>
+- <code>repeat()</code>
+ex: test('GET /api/autos devuelve 200', async () => {...}). describe agrupa varias y expect comprueba.
+f: C8
+
+? ¿Qué método de Jest se utiliza para definir una aserción?
++ <code>expect()</code>
+- <code>test()</code>
+- <code>describe()</code>
+- <code>assert()</code>
+ex: expect(res.statusCode).toEqual(200): la aserción dice qué se espera.
+f: C8
+
+? ¿Cuál es el propósito del método toEqual en Jest?
++ Verificar si dos objetos son iguales.
+- Verificar si un objeto es de un cierto tipo de datos.
+- Verificar si un objeto está incluido en un arreglo.
+- Verificar si un objeto es un arreglo.
+ex: toEqual compara el contenido (propiedad por propiedad). toBe compara si es el mismo objeto.
+f: C8
+
+? ¿Cuál es el propósito de expect.any en Jest?
++ Verificar si un objeto es de un cierto tipo de datos.
+- Verificar si un objeto está incluido en un arreglo.
+- Verificar si dos objetos son iguales.
+- Verificar si un objeto es un arreglo.
+ex: expect(res.body).toEqual({ id: expect.any(Number), nombre: 'Ana' }): el id puede ser cualquier número.
+f: C8
+
+? ¿Cuál es el propósito de expect.arrayContaining en Jest?
++ Verificar si un arreglo contiene ciertos elementos.
+- Verificar si un objeto está incluido en un arreglo.
+- Verificar si dos objetos son iguales.
+- Verificar si un objeto es un arreglo.
+ex: Pasa si el arreglo tiene al menos esos elementos, en cualquier orden y aunque tenga otros.
+f: C8
+
+? ¿Qué es Supertest?
++ Una biblioteca de Node.js para probar APIs HTTP.
+- Una herramienta de análisis de código para JavaScript.
+- Una biblioteca de Node.js para crear servidores web.
+- Una biblioteca de Node.js para generar datos de prueba aleatorios.
+ex: request(app).get('/api/autos') le pega a la aplicación Express sin levantar el servidor en un puerto.
+f: C8
+
+? ¿Qué biblioteca se puede usar junto con Supertest para escribir pruebas en JavaScript?
++ Mocha o Jest
+- Vue.js
+- React
+- Angular
+ex: Supertest hace los pedidos y Jest (o Mocha) organiza las pruebas y comprueba los resultados.
+f: C8
+
+? ¿Qué ventaja tiene Supertest?
++ Se integra fácilmente con otros marcos de prueba de JavaScript, como Mocha o Jest.
+- Proporciona herramientas de depuración integradas para facilitar la identificación de errores.
+- Ofrece una sintaxis única que facilita la escritura de pruebas.
+- Todas las anteriores.
+ex: Su fuerte es que se usa dentro de los tests de Jest o Mocha, con su misma forma de escribir.
+f: C8
+
+? ¿Cuál es el propósito del método send en Supertest?
++ Enviar datos en una solicitud HTTP POST o PUT.
+- Enviar datos en una solicitud HTTP GET o DELETE.
+- Enviar una respuesta HTTP a un cliente.
+- Enviar una solicitud HTTP a un servidor.
+ex: request(app).post('/api/autos').send({ modelo: '12' }): send es el cuerpo del pedido.
+f: C8
+
+? ¿Por qué es importante verificar los cuerpos de respuesta en las pruebas de API?
++ Porque ayuda a detectar errores en la implementación de la API.
+- Porque ayuda a establecer las expectativas mínimas de que la API esté activa y responda.
+- Porque ayuda a verificar la identidad del cliente.
+- Porque ayuda a optimizar el rendimiento de la API.
+ex: Un 200 solo dice que respondió; mirar el cuerpo dice si respondió lo correcto.
+f: C8
+
+? ¿Por qué es importante probar puntos finales que no existen o enviar datos no válidos en las pruebas de API?
++ Para verificar que la API cumpla con su contrato.
+- Para detectar errores en la implementación de la API.
+- Para mejorar el rendimiento de la API.
+ex: Ante un id que no existe o un dato mal, la API tiene que contestar lo que promete (404, 400), no romperse.
+f: C8
+
+# P1 | Seguridad, autenticación y autorización
+
+? ¿Cuál es el propósito de la seguridad web?
++ Proteger los sitios web de ataques malintencionados.
+- Permitir el acceso no autorizado a sitios web.
+- Interferir con el funcionamiento de los sitios web.
+- Modificar la información en los sitios web.
+ex: Las otras tres son justamente lo que hacen los ataques.
+f: C8
+
+? ¿Qué es Cross-Site Scripting (XSS)?
++ Un ataque que permite a un usuario malintencionado inyectar scripts de lado cliente, a través del sitio web, hasta los navegadores de otros usuarios.
+- Un ataque que permite a un usuario malintencionado ejecutar código SQL arbitrario en una base de datos.
+- Un ataque que permite a un usuario malintencionado secuestrar las pulsaciones de ratón dirigidas a un sitio visible por encima.
+- Un ataque que permite a un usuario malintencionado ejecutar acciones usando las credenciales de otro usuario sin su conocimiento.
+ex: Si el sitio muestra sin limpiar lo que alguien cargó (un comentario con &lt;script&gt;), ese código corre en el navegador de los demás.
+f: C8
+
+? ¿Cuál es la mejor defensa contra las vulnerabilidades XSS?
++ Eliminar o deshabilitar cualquier etiqueta que pueda contener instrucciones para ejecutar código.
+- Eludir («escape») todos los caracteres de la entrada que tengan un significado especial en SQL.
+- Configurar el servidor web para usar HTTPS y HTTP Strict Transport Security (HSTS).
+- Usar una gestión de contraseñas más efectiva.
+ex: Hay que limpiar (o escapar) lo que se va a mostrar como HTML. Escapar para SQL defiende de la inyección SQL, no de XSS.
+f: C8
+
+? ¿Qué es Cross-Site Request Forgery (CSRF)?
++ Un ataque que permite a un usuario malintencionado ejecutar acciones usando las credenciales de otro usuario sin su conocimiento o consentimiento.
+- Un ataque que permite a un usuario malintencionado secuestrar las pulsaciones de ratón dirigidas a un sitio visible por encima.
+- Un ataque que permite a un usuario malintencionado inyectar scripts de lado cliente hasta los navegadores de otros usuarios.
+- Un ataque que permite a un usuario malintencionado ejecutar código SQL arbitrario en una base de datos.
+ex: Otra página hace que el navegador de la víctima, que ya inició sesión, mande un pedido al sitio real. Lo del ratón es clickjacking.
+f: C8
+
+? ¿Qué son las vulnerabilidades de inyección SQL?
++ Vulnerabilidades que permiten que usuarios maliciosos ejecuten código SQL arbitrario en una base de datos.
+- Vulnerabilidades que permiten que usuarios maliciosos envíen solicitudes POST con las credenciales de otro usuario.
+- Vulnerabilidades que permiten que usuarios maliciosos accedan a partes del sistema de archivos del servidor.
+- Vulnerabilidades que permiten que usuarios maliciosos ejecuten comandos del sistema operativo.
+ex: Pasan al armar el SQL pegando lo que escribió el usuario. Con Sequelize y su where (consultas parametrizadas) no pasa.
+f: C8
+
+? ¿Cuál es el propósito de la desinfección de entradas («input sanitization»)?
++ Todas las anteriores son ciertas.
+- Evitar que los usuarios introduzcan datos que puedan cambiar el significado de una sentencia SQL.
+- Proteger los datos de los usuarios de la ejecución de código malicioso.
+- Eliminar todos los datos de entrada que puedan contener instrucciones para ejecutar código.
+ex: Limpiar la entrada defiende a la vez de la inyección SQL y del XSS.
+f: C8
+
+? ¿Qué es la Denegación de Servicio (DoS)?
++ Un ataque que interrumpe el acceso de los usuarios legítimos inundando el sitio objetivo con peticiones espurias.
+- Un ataque que permite ejecutar acciones usando las credenciales de otro usuario sin su conocimiento.
+- Un ataque que permite inyectar scripts de lado cliente hasta los navegadores de otros usuarios.
+- Un ataque que permite ejecutar código SQL arbitrario en una base de datos.
+ex: El servidor se satura de pedidos falsos y deja de atender a los verdaderos.
+f: C8
+
+? ¿Qué es el HTTPS y por qué es importante?
++ Es un protocolo que cifra los datos enviados entre el cliente y el servidor, lo que asegura que las credenciales y otros datos no se puedan leer en el camino.
+- Es un mecanismo de defensa robusto contra los ataques más comunes.
+- Es un conjunto de herramientas de escaneo de vulnerabilidades para sitios web.
+- Es una técnica de desinfección de entradas.
+ex: HTTPS es HTTP con TLS: cifra la comunicación. No frena por sí solo XSS ni la inyección SQL.
+f: C8
+
+? ¿Qué es la autenticación?
++ El proceso de identificar a los usuarios y validar su identidad.
+- El proceso de conceder permisos a los usuarios autenticados.
+- Un sistema que almacena las credenciales de los usuarios.
+ex: Autenticar es saber quién sos (usuario y contraseña, huella, código). Qué podés hacer es la autorización.
+f: C8
+
+? ¿Qué es la autorización?
++ El proceso de conceder permisos a los usuarios autenticados.
+- El proceso de identificar a los usuarios y validar su identidad.
+- Un método de seguridad para evitar la entrada de intrusos.
+- Un sistema que almacena las credenciales de los usuarios.
+ex: Primero se autentica y después se autoriza: por ejemplo, solo el rol admin puede borrar.
+f: C8
+
+? ¿Cuál es un método de autenticación sin contraseña?
++ Passwordless
+- Autenticación API
+- Autenticación biométrica
+- Autorización HTTP
+ex: «Passwordless» es justamente el nombre del método: un enlace mágico o un código de un solo uso en lugar de la contraseña.
+f: C8
+
+? ¿Qué método de autenticación utiliza un enlace mágico que se envía por correo electrónico cada vez que se desea iniciar sesión?
++ Autenticación sin contraseña
+- Autenticación biométrica
+- Autenticación con redes sociales
+- Autenticación API
+ex: No hay contraseña: tener acceso al correo demuestra quién sos.
+f: C8
+
+? ¿Qué método de autenticación se vale de las huellas dactilares para validar la identidad del usuario?
++ Autenticación biométrica
+- Autenticación API
+- Autenticación sin contraseña
+- Autenticación con redes sociales
+ex: Biométrica: algo que el usuario es (huella, cara, voz).
+f: C8
+
+? ¿Qué es el OTP?
++ Una serie alfanumérica que llega por mensaje de texto, correo electrónico, etc. para autenticarse.
+- Un sistema de autenticación API.
+- Un método de autenticación biométrica.
+- Una red interna de seguridad para autorización.
+ex: One-Time Password: un código que sirve una sola vez y por poco tiempo.
+f: C8
+
+? ¿Qué método es un estándar abierto de token de seguridad que se utiliza para la autenticación y autorización en aplicaciones web y móviles?
++ Autorización JWT
+- Autorización API
+- Autorización HTTP
+- OAuth 2.0
+ex: JWT (JSON Web Token) es el token firmado que manda el cliente en cada pedido; es lo que usa el back-end de los parciales. OAuth 2.0 es un protocolo para delegar el acceso, no un formato de token.
+f: C8
+
+? ¿Qué paquete se utiliza en Node.js para generar tokens de autenticación JWT?
++ jsonwebtoken
+- jsonparser
+- expressjson
+- expressjwt
+ex: jwt.sign(datos, clave, { expiresIn: '1h' }) genera el token y jwt.verify lo comprueba.
+f: C8
+
+# P2 | Componentes y JSX
+
+? ¿Cuál de las siguientes opciones es una característica clave de React?
++ Utiliza un enfoque basado en componentes para construir interfaces de usuario.
+- Utiliza el modelo de programación orientado a objetos.
+- Proporciona un lenguaje de programación propio exclusivo de React.
+- Permite el desarrollo de aplicaciones nativas para dispositivos móviles.
+ex: En React todo es un componente: piezas chicas que se combinan para armar la pantalla. El lenguaje sigue siendo JavaScript (con JSX).
+f: C9
+
+? ¿Cuál es el propósito principal de los componentes en React?
++ Establecer la estructura y el diseño de la interfaz de usuario.
+- Manejar las solicitudes HTTP y las APIs externas.
+- Manipular el estado interno de la aplicación.
+- Controlar el flujo de datos en la aplicación.
+ex: Cada componente es una parte de la pantalla (la barra de navegación, la tabla, una fila) con su aspecto y su comportamiento.
+f: C9
+
+? ¿Qué es un componente funcional en React?
++ Un componente que recibe datos por props y devuelve elementos de la interfaz de usuario.
+- Un componente que se encarga de la lógica de negocio de la aplicación.
+- Un componente que utiliza la sintaxis de clase en lugar de la sintaxis de funciones para su definición.
+- Un componente que se utiliza para definir la estructura de la aplicación.
+ex: Es una función: recibe props y devuelve JSX. function Fila({ ciudad }) { return &lt;tr&gt;...&lt;/tr&gt;; }
+f: C9
+
+? ¿Qué se entiende por renderización en React?
++ La generación y actualización de la interfaz de usuario en un componente.
+- La transformación de componentes funcionales en componentes de clase.
+- La acción de agregar estilos y CSS a un componente.
+- La creación y manipulación de elementos HTML en un componente.
+- El proceso de actualizar el estado de un componente.
+ex: Renderizar es dibujar lo que devuelve el componente; cada vez que cambia su estado o sus props, React lo vuelve a renderizar.
+f: C9
+
+? ¿Qué es el Virtual DOM en React?
++ Una representación en memoria de la estructura de la interfaz de usuario.
+- Una técnica para renderizar componentes de forma síncrona.
+- Una función que permite manejar eventos de usuario.
+- Un componente de React utilizado para crear elementos HTML.
+ex: React arma la pantalla en memoria, compara con la anterior y cambia en el DOM real solo lo que hace falta.
+f: C9
+
+? ¿Qué método se utiliza para renderizar un componente de clase en React?
++ <code>render()</code>
+- <code>constructor()</code>
+- <code>componentDidMount()</code>
+- <code>shouldComponentUpdate()</code>
+ex: En los componentes de clase, render() devuelve el JSX. En los funcionales, lo que devuelve la función.
+f: C9
+
+? ¿Cuál es el archivo que, de manera predeterminada, renderiza el componente principal de una aplicación React?
++ index.js (main.jsx en un proyecto de Vite)
+- index.html
+- App.js
+- package.json
+ex: Ahí está createRoot(document.getElementById('root')).render(&lt;App /&gt;). App.jsx es el componente que se renderiza, no el que renderiza.
+f: C9
+
+# P2 | Props, estado y hooks
+
+? ¿Qué es una prop en React?
++ Una propiedad que se pasa a un componente.
+- Una variable global.
+- Un método de un objeto.
+- Una función que se llama en un componente.
+ex: &lt;Fila ciudad={c} onEliminar={eliminar} /&gt;: ciudad y onEliminar son props.
+f: C9
+
+? ¿Cuál es el propósito principal de las props en un componente funcional de React?
++ Proporcionar datos y configuraciones al componente.
+- Establecer el estado del componente.
+- Controlar el ciclo de vida del componente.
+- Definir métodos y funciones en el componente.
+ex: Las props bajan del padre al hijo y el hijo no las cambia; lo que cambia adentro es el estado.
+f: C9
+
+? ¿Cuál es la ventaja de utilizar parámetros (props) en los componentes funcionales de React?
++ Proporcionan una forma de comunicación entre componentes.
+- Simplifican la estructura y el mantenimiento de los componentes.
+- Mejoran el rendimiento de la aplicación.
+- Permiten manipular el estado interno del componente.
+ex: El padre le pasa datos (y funciones) al hijo: así se hablan la lista y cada fila.
+f: C9
+
+? ¿Cuál es la forma correcta de pasar una prop de un componente padre a un componente hijo en React?
++ Usando la sintaxis de atributos HTML en el componente hijo.
+- Definiendo una propiedad en el objeto de opciones del componente hijo.
+- Pasando la prop como un argumento en la llamada del componente hijo.
+- Creando una variable global en el componente padre y accediendo a ella desde el componente hijo.
+ex: Como un atributo en el JSX: &lt;Lista pinturas={pinturas} /&gt;.
+f: C9
+
+? ¿Cuál es la forma correcta de pasar propiedades (props) a un componente funcional en React?
++ Especificar las props directamente en el elemento JSX que representa el componente.
+- Definir las props como variables globales y acceder a ellas dentro del componente.
+- Pasar las props como argumentos en la declaración de la función del componente.
+- Utilizar el método this.props dentro del componente funcional para acceder a las props.
+ex: Se pasan en el JSX (&lt;Fila ciudad={c} /&gt;) y el componente las recibe en su parámetro. this.props es de los componentes de clase.
+f: C10
+
+? ¿Cómo se accede a las props pasadas a un componente funcional en React?
++ A través de la variable props (el parámetro de la función).
+- Utilizando el hook useParams de React.
+- Utilizando la palabra clave this dentro del componente funcional.
+- Leyéndolas de una variable global.
+ex: function Fila(props) { props.ciudad }, o desestructurando: function Fila({ ciudad }). useParams es de React Router y lee la URL.
+f: C9
+
+? ¿Cuál es la forma correcta de utilizar una prop recibida en un componente funcional en React?
++ Accediendo directamente a la prop en el código del componente.
+- Almacenando la prop en una variable global y usándola en el componente.
+- Pasando la prop como argumento a otras funciones.
+- Usando la función useState para guardar la prop en el estado del componente.
+ex: Se usa tal cual: {props.nombre} o {nombre}. Copiarla al estado no hace falta y la deja desactualizada si el padre la cambia.
+f: C9
+
+? ¿Qué función define un componente en React que recibe propiedades?
++ <code>function Componente(props)</code>
+- <code>function Componente()</code>
+- <code>React.createClass(Componente)</code>
+- <code>React.Component(Componente)</code>
+ex: El componente recibe las props en su primer parámetro. Las otras son de versiones viejas o no existen.
+f: C9
+
+? ¿Cuál de las siguientes opciones describe correctamente el concepto de «estado» en React?
++ Es una estructura de datos que se utiliza para almacenar y actualizar datos en un componente.
+- Es una propiedad inmutable que se utiliza para pasar datos entre componentes.
+- Es una representación en memoria de cómo debería lucir y comportarse un componente.
+- Representa la estructura jerárquica de los componentes en una aplicación.
+ex: El estado son los datos propios del componente que cambian (la lista traída de la API, lo que se escribe en un filtro). Lo inmutable que se pasa son las props.
+f: C9
+
+? ¿Qué es useState en React?
++ Una función (hook) que permite guardar y actualizar el estado de un componente.
+- Una propiedad que define el estado de un componente.
+- Una función que define una prop.
+- Una propiedad que define una prop.
+ex: const [ciudades, setCiudades] = useState([]): el valor y la función para cambiarlo.
+f: C9
+
+? ¿Cuál es la función de useState en un componente funcional de React?
++ Agregar estado al componente y permitir actualizarlo.
+- Crear eventos de click en un componente funcional.
+- Cambiar el valor de una prop.
+- Renderizar elementos HTML en el DOM.
+ex: Al llamar a setCiudades(nuevas), React vuelve a renderizar el componente con el valor nuevo.
+f: C9
+
+? ¿Cuál es la forma recomendada de definir el estado en un componente funcional en React?
++ Utilizar el hook useState para agregar estado local al componente funcional.
+- Utilizar el hook useEffect para definir el estado inicial del componente.
+- Utilizar una variable global para almacenar el estado del componente funcional.
+- Utilizar el método setState() dentro del componente funcional para actualizar el estado.
+ex: setState es de los componentes de clase. En los funcionales, useState.
+f: C10
+
+? ¿Qué hook de React se utiliza para ejecutar código cuando un componente se inicializa o se actualiza?
++ <code>useEffect</code>
+- <code>useState</code>
+- <code>useRef</code>
+- <code>useContext</code>
+- <code>useMemo</code>
+ex: useEffect(() => { buscar(); }, []): con el arreglo vacío corre una sola vez, al mostrarse el componente (ahí se llama a la API).
+f: C9
+
+? ¿Para qué se usa principalmente useContext en React?
++ Para enviar datos directamente a un componente hijo, sin tener que pasar por cada componente intermedio.
+- Para hacer solicitudes HTTP.
+- Para crear componentes funcionales.
+- Para manejar eventos de usuario.
+- Para renderizar componentes en el DOM.
+ex: Evita pasar la misma prop por muchos niveles: por ejemplo, el usuario logueado.
+f: C9
+
+? ¿Cómo se utiliza el hook useContext en un componente funcional de React?
++ Se crea un contexto (createContext) y luego se usa useContext para acceder a él.
+- Se usa para renderizar un componente en el DOM.
+- Se usa para manejar eventos de usuario en el componente.
+- Se usa para actualizar el estado del componente.
+- Se usa dentro de un useEffect para acceder a las props del componente.
+ex: const Ctx = createContext(); un Provider de arriba le da el valor y abajo: const valor = useContext(Ctx).
+f: C9
+
+? ¿Cuál de los siguientes códigos utiliza correctamente el hook useContext en React?
++ <code>const value = useContext(MyContext)</code>
+- <code>const value = useEffect(MyContext)</code>
+- <code>const value = useRef(MyContext)</code>
+- <code>const value = useContext()</code>
+- <code>const value = useState(MyContext)</code>
+ex: useContext recibe el contexto que se quiere leer.
+f: C9
+
+# P2 | Eventos y renderizado
+
+? ¿Qué evento se utiliza para manejar la pulsación de un botón en React?
++ onClick
+- onFocus
+- onDrag
+- onSubmit
+- onChange
+ex: &lt;button onClick={() => eliminar(c.id)}&gt;Eliminar&lt;/button&gt;. En React los eventos van en camelCase.
+f: C9
+
+? ¿Cómo se define un evento onClick en un elemento dentro de un componente funcional de React?
++ Usando la propiedad «onClick» en el elemento.
+- Usando la propiedad «handleClick» en el elemento.
+- Usando la propiedad «mouseClick» en el elemento.
+- Usando la propiedad «click» en el elemento.
+ex: Se le pasa una función, no una llamada: onClick={buscar}, no onClick={buscar()}.
+f: C9
+
+? ¿Qué evento se utiliza para detectar cambios en un campo de texto (input) dentro de un componente funcional de React?
++ onChange
+- onBlur
+- onSubmit
+- onFocus
+ex: &lt;input value={nombre} onChange={e => setNombre(e.target.value)} /&gt;: se dispara con cada tecla.
+f: C9
+
+? ¿Cuál es la forma correcta de pasar parámetros a través de un evento en un componente funcional de React?
++ Utilizar una función de flecha (arrow function) en el evento para tener acceso a los parámetros.
+- Pasar los parámetros directamente en la función de evento.
+- Enviar los parámetros como parte de un objeto de evento.
+- Utilizar el método bind para pasar los parámetros.
+ex: onClick={() => modificar(p.id)}. Escribir onClick={modificar(p.id)} la ejecuta al renderizar, no al tocar.
+f: C9
+
+? ¿Cuál es una forma común de realizar el renderizado condicional en React utilizando un operador ternario?
++ Evaluando una expresión lógica dentro del operador ternario para decidir qué componente o JSX renderizar.
+- Utilizando el operador ternario para controlar la visibilidad de un único componente.
+- Utilizando el operador ternario para definir diferentes estilos CSS basados en una condición.
+- Usando múltiples operadores ternarios anidados para lidiar con casos complejos.
+ex: {libros.length ? &lt;Tabla libros={libros} /&gt; : &lt;p&gt;No se encontraron libros&lt;/p&gt;}
+f: C9
+
+? ¿Cuál de las siguientes opciones es necesaria para que el renderizado de listas funcione correctamente en React?
++ Usar un atributo key en cada elemento de la lista.
+- Usar un método forEach() para iterar sobre los elementos de la lista.
+- Usar una función render() para cada elemento de la lista.
+- Usar una lista con valores únicos.
+ex: {ciudades.map(c => &lt;Fila key={c.id} ciudad={c} /&gt;)}: la key (única, como el id) le dice a React qué fila es cuál.
+f: C9
+
+# P2 | Axios y APIs REST
+
+? ¿Cuál de los siguientes métodos se utiliza comúnmente en Axios para realizar una solicitud GET?
++ <code>axios.get()</code>
+- <code>axios.post()</code>
+- <code>axios.put()</code>
+- <code>axios.delete()</code>
+- <code>axios.fetch()</code>
+ex: const res = await axios.get(URL, { params: { nombre } }); los datos vienen en res.data.
+f: C11
+
+? ¿Cuál de los siguientes métodos de Axios se utiliza para realizar una solicitud POST?
++ <code>axios.post()</code>
+- <code>axios.put()</code>
+- <code>axios.get()</code>
+- <code>axios.delete()</code>
+- <code>axios.fetch()</code>
+ex: axios.post(URL, datos): el segundo parámetro es el cuerpo, que Axios manda como JSON.
+f: C11
+
+? ¿Qué método de Axios se utiliza para enviar datos en una solicitud POST a una API REST en React?
++ <code>axios.post(url, datos)</code>
+- <code>axios.put(url)</code>
+- <code>axios.request("POST", url)</code>
+- <code>axios.get(url)</code>
+- <code>axios.send("POST", url)</code>
+ex: Para modificar se usa axios.put(`${URL}/${id}`, datos).
+f: C12
+
+? ¿Cuál de los siguientes métodos de Axios se utiliza para realizar una solicitud DELETE?
++ <code>axios.delete()</code>
+- <code>axios.patch()</code>
+- <code>axios.remove()</code>
+- <code>axios.post()</code>
+- <code>axios.put()</code>
+ex: await axios.delete(`${URL}/${id}`) y después se vuelve a buscar la lista.
+f: C12
+
+? ¿Qué opción se utiliza para configurar encabezados personalizados en una solicitud HTTP con Axios?
++ <code>headers</code>
+- <code>options</code>
+- <code>config</code>
+- <code>params</code>
+- <code>parameters</code>
+ex: axios.get(url, { headers: { Authorization: `Bearer ${token}` } }). params es para la cadena de consulta (?nombre=...).
+f: C11
+
+? ¿Qué verbo de HTTP se utiliza para actualizar un recurso en una API REST?
++ PUT
+- POST
+- GET
+- DELETE
+- TRACE
+ex: PUT /api/pinturas/3 con los datos nuevos. POST crea uno nuevo.
+f: C11
+
+# P2 | React Hook Form
+
+? ¿Cuál de las siguientes opciones describe mejor las reglas de validación en react-hook-form?
++ Expresiones regulares (y otras reglas) utilizadas para verificar la validez de los datos de un formulario.
+- Reglas que definen cómo se deben enviar los datos de un formulario.
+- Configuraciones de React que definen el comportamiento de un formulario.
+- Funciones que se ejecutan antes de validar los datos de un formulario.
+ex: Las reglas van en register: required, min, max, minLength, pattern (una expresión regular) o validate.
+f: C11
+
+? ¿Cuál de las siguientes opciones describe mejor las expresiones regulares?
++ Secuencias de caracteres utilizadas para definir reglas de validación (por ejemplo, en react-hook-form).
+- Sintaxis especial utilizada para escribir comentarios en el código de React.
+- Patrones de diseño utilizados para estructurar componentes de React.
+- Funciones de JavaScript utilizadas para realizar operaciones matemáticas en React.
+ex: pattern: { value: /^[A-Za-z ]+$/, message: 'Solo letras' }.
+f: C11
+
+? En react-hook-form, ¿cuál de estas reglas define una validación propia, escrita como una función?
++ <code>validate</code>
+- <code>rules</code>
+- <code>exception</code>
+- <code>check</code>
+ex: register('anio', { validate: v => v >= 1200 || 'Año inválido' }). Las otras reglas son required, min, max, pattern…
+f: C12
+
+? ¿Qué regla de react-hook-form se utiliza para validar que un campo es obligatorio?
++ <code>required</code>
+- <code>mandatory</code>
+- <code>max</code>
+- <code>min</code>
+- <code>pattern</code>
+ex: register('nombre', { required: 'El nombre es obligatorio' }): el texto es el mensaje que queda en errors.
+f: C12
+
+? ¿Qué se usa en react-hook-form para cargar a mano un error con un mensaje personalizado en un campo?
++ <code>setError()</code>
+- <code>setErrorMessage()</code>
+- <code>setErrorMessages()</code>
+- <code>setSpecificMessage()</code>
+- <code>error()</code>
+ex: setError('nombre', { message: 'Ya existe' }). El mensaje de cada regla también se puede poner en register.
+f: C11
+
+? ¿Cuál de los siguientes métodos de react-hook-form se utiliza para resetear los valores y errores de un formulario?
++ <code>reset()</code>
+- <code>clearErrors()</code>
+- <code>clearForm()</code>
+- <code>resetForm()</code>
+- <code>clearAll()</code>
+ex: reset(pintura) también sirve para cargar el formulario con los datos traídos de la API al editar.
+f: C11
+
+? ¿Cuál de los siguientes se utiliza para enviar un formulario validado en react-hook-form?
++ <code>handleSubmit()</code>, en el onSubmit del formulario
+- <code>sendData()</code>
+- <code>sendForm()</code>
+- <code>handleFormSubmit()</code>
+ex: &lt;form onSubmit={handleSubmit(guardar)}&gt;: valida y, si todo está bien, llama a guardar con los datos.
+f: C12
+
+? ¿Cuál de las siguientes opciones se utiliza para obtener el estado de un formulario en react-hook-form?
++ Todas las anteriores
+- <code>formState.errors</code>
+- <code>formState.isDirty</code>
+- <code>formState.isSubmitting</code>
+- <code>formState.isValid</code>
+ex: Todo sale de formState: errors (los errores por campo), isDirty (si se cambió algo), isSubmitting y isValid.
+f: C11
+
+? ¿Cuál de las siguientes opciones describe mejor el propósito de la propiedad «dirty» del formState de react-hook-form?
++ Indicar si un campo ha sido modificado o no.
+- Indicar si un campo cumple con su respectiva validación.
+- Indicar si un campo ha sido visitado o no.
+- Indicar si un campo es requerido o no.
+ex: isDirty / dirtyFields: si el valor cambió respecto del inicial. «Visitado» es touched.
+f: C11

@@ -1,0 +1,2834 @@
+{
+ "grupo": "1º parcial · Backend",
+ "partes": [
+  {
+   "id": "modelo",
+   "titulo": "El modelo con Sequelize",
+   "corto": "El modelo",
+   "pestana": "Modelo",
+   "explicacion": "Cada tabla de la base es un modelo: `sequelize.define` con una columna por campo (`DataTypes.INTEGER`, `STRING`…), `allowNull: false` en lo obligatorio, y las opciones `tableName` y `timestamps: false`.",
+   "leccion": {
+    "que": "Un **modelo** de Sequelize describe una tabla: su nombre, cada columna con su tipo y las opciones. Con el modelo ya no se escribe SQL: `Autos.findAll()` hace el `SELECT` y `Autos.create({...})` el `INSERT`.\nEn el parcial, el proyecto inicial trae el modelo a medio hacer (solo el `id`) y el enunciado dice qué columnas faltan. Vale 10 puntos.",
+    "consta": [
+     [
+      "sequelize.define",
+      "`sequelize.define('auto', { columnas }, { opciones })`. El proyecto inicial lo envuelve en una función que recibe `sequelize`; `setup.js` la llama: `const Autos = AutoModel(sequelize)`."
+     ],
+     [
+      "La clave primaria",
+      "`id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true }`."
+     ],
+     [
+      "Las columnas",
+      "Una por campo de la tabla. int → `INTEGER`; varchar → `STRING`; decimal → `DECIMAL` o `FLOAT`; fecha → `DATE` (o `DATEONLY`); sí/no → `BOOLEAN`."
+     ],
+     [
+      "allowNull: false",
+      "El dato es obligatorio: si falta, `create` tira `SequelizeValidationError` y la ruta responde 400."
+     ],
+     [
+      "Las opciones",
+      "`tableName: 'autos'`: la tabla que ya está en la base. `timestamps: false`: sin `createdAt` ni `updatedAt`, que esa tabla no tiene."
+     ],
+     [
+      "La exportación",
+      "`module.exports = AutoModel;` (o `export default` si el proyecto usa `import`)."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "app/models/auto.model.js",
+     "origen": "Recuperatorio 3K5",
+     "codigo": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;",
+     "marcas": [
+      [
+       1,
+       3,
+       5
+      ],
+      [
+       2,
+       7,
+       7
+      ],
+      [
+       3,
+       8,
+       8
+      ],
+      [
+       4,
+       9,
+       9
+      ],
+      [
+       3,
+       10,
+       11
+      ],
+      [
+       5,
+       14,
+       15
+      ],
+      [
+       6,
+       20,
+       20
+      ]
+     ]
+    },
+    "ojo": [
+     "Sin `timestamps: false`, Sequelize pide `createdAt` y `updatedAt` en cada consulta, y con la base del parcial (que no los tiene) falla con «no such column».",
+     "Sin `tableName`, Sequelize arma el nombre de la tabla pluralizando en inglés el del modelo; con nombres en castellano puede no coincidir con la tabla que ya está. Ponelo siempre.",
+     "`DataTypes` se importa de `sequelize`: `const { DataTypes } = require('sequelize');`.",
+     "El nombre de cada columna tiene que ser **igual** al de la tabla (mayúsculas incluidas): `fabricante` no es `Fabricante`. Si querés otro nombre en el código, `field: 'NOMBRE_COLUMNA'` (como en Starbucks)."
+    ],
+    "parcial": "Recuperatorio 3K5: `auto` (id, anio, fabricante, modelo, categoria) y `categoria` (id, descripcion), 10 puntos. Simulacro Starbucks: `StarbucksStore` con `field:` para cada columna en mayúsculas. En el 3K4 (libros) y la veterinaria el modelo ya viene hecho en `index.js`."
+   },
+   "ejercicios": [
+    {
+     "id": "d1.1",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "el modelo `auto`",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`app/models/auto.model.js` → las columnas que faltan",
+     "consigna": "Completá el modelo `auto` con las columnas de la tabla `autos` del enunciado:\n- `id`: entero, clave primaria autoincremental (ya está).\n- `anio`: int.\n- `fabricante`, `modelo` y `categoria`: varchar.\n\nTodas obligatorias. Las demás pestañas (el `server.js` y las rutas ya resueltas) son para probarlo: tocá **Ejecutar** y mirá lo que devuelve cada pedido.",
+     "datos": "La base arranca con 6 autos, por ejemplo `{ anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' }`.",
+     "pasos": [
+      "Una línea por columna, adentro del primer objeto y después del `id`.",
+      "`anio: { type: DataTypes.INTEGER, allowNull: false }`",
+      "`fabricante`, `modelo` y `categoria` igual, con `DataTypes.STRING`.",
+      "Comas entre columnas (la última puede no llevar)."
+     ],
+     "pistas": [
+      "varchar → `DataTypes.STRING`; int → `DataTypes.INTEGER`.",
+      "Sin `allowNull: false`, el `POST` sin fabricante crea igual el auto (con `null`) en vez de responder 400."
+     ],
+     "archivos": [
+      {
+       "nombre": "app/models/auto.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            // Completá con las columnas de la tabla autos (ver el enunciado):\n            // anio (int), fabricante (varchar), modelo (varchar), categoria (varchar)\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n",
+       "solucion": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n"
+      },
+      {
+       "nombre": "app/routes/autos.routes.js",
+       "inicial": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.4 PUT /api/autos/:id -> actualiza un auto\nrouter.put('/:id', async (req, res) => {\n    const auto = await Autos.findByPk(req.params.id);\n    if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });\n    try {\n        await auto.update(req.body);\n        res.json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.5 DELETE /api/autos/:id -> elimina un auto\nrouter.delete('/:id', async (req, res) => {\n    const borrados = await Autos.destroy({ where: { id: req.params.id } });\n    if (!borrados) return res.status(404).json({ error: 'Auto no encontrado' });\n    res.sendStatus(204);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "server.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Cada router atiende lo que empieza con su prefijo\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/categoria.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            descripcion: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/routes/categorias.routes.js",
+       "inicial": "const express = require('express');\nconst { Categorias } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.6 GET /api/categorias -> todas las categorías\nrouter.get('/', async (req, res) => {\n    const categorias = await Categorias.findAll();\n    res.json(categorias);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/db/setup.js",
+       "inicial": "// La base del parcial (datos/autos.db) ya trae los datos. Acá se arma con algunos autos para probar.\nconst { Sequelize } = require('sequelize');\nconst AutoModel = require('../models/auto.model');\nconst CategoriaModel = require('../models/categoria.model');\n\nconst sequelize = new Sequelize({\n    dialect: 'sqlite',\n    storage: './datos/autos.db',\n    logging: false\n});\n\nconst Autos = AutoModel(sequelize);\nconst Categorias = CategoriaModel(sequelize);\n\nconst iniciar = async () => {\n    await sequelize.sync({ force: true });\n    await Categorias.bulkCreate(['SUV', 'Sedan', 'Coupe', 'Pickup', 'Van/Minivan', 'Convertible', 'Hatchback', 'Wagon']\n        .map(descripcion => ({ descripcion })));\n    await Autos.bulkCreate([\n        { anio: 2020, fabricante: 'Audi', modelo: 'Q3', categoria: 'SUV' },\n        { anio: 2021, fabricante: 'Toyota', modelo: 'Tacoma Access Cab', categoria: 'Pickup' },\n        { anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' },\n        { anio: 2018, fabricante: 'Ford', modelo: 'Ranger', categoria: 'Pickup' },\n        { anio: 2022, fabricante: 'Honda', modelo: 'Civic', categoria: 'Sedan' },\n        { anio: 2017, fabricante: 'Volkswagen', modelo: 'Golf', categoria: 'Hatchback' }\n    ]);\n};\n\nmodule.exports = { iniciar, Autos, Categorias };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/autos",
+       "espera": {
+        "status": 200,
+        "cantidad": 6,
+        "incluye": {
+         "fabricante": "Toyota",
+         "modelo": "Tundra",
+         "anio": 2019,
+         "categoria": "Pickup"
+        }
+       },
+       "ok": "`GET /api/autos` devuelve los 6 autos con todos sus datos"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/autos",
+       "body": {
+        "anio": 2023,
+        "fabricante": "Fiat",
+        "modelo": "Cronos",
+        "categoria": "Sedan"
+       },
+       "espera": {
+        "status": 201,
+        "igual": {
+         "fabricante": "Fiat",
+         "modelo": "Cronos",
+         "anio": 2023
+        }
+       },
+       "ok": "Un auto con todos los datos se crea (201)"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/autos",
+       "body": {
+        "anio": 2023,
+        "modelo": "Pulse",
+        "categoria": "SUV"
+       },
+       "espera": {
+        "status": 400
+       },
+       "ok": "Sin fabricante no se crea (400)",
+       "error": "Sin fabricante el auto no se tiene que crear: falta `allowNull: false`"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/autos",
+       "body": {
+        "fabricante": "Fiat",
+        "modelo": "Pulse",
+        "categoria": "SUV"
+       },
+       "espera": {
+        "status": 400
+       },
+       "ok": "Sin año tampoco (400)",
+       "error": "Sin anio el auto no se tiene que crear: falta `allowNull: false`"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "anio\\s*:\\s*\\{[^}]*DataTypes\\.INTEGER",
+       "ok": "`anio` es INTEGER",
+       "error": "`anio` tiene que ser `DataTypes.INTEGER`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "timestamps\\s*:\\s*false",
+       "ok": "Sin timestamps",
+       "error": "Falta `timestamps: false` en las opciones"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "tableName\\s*:\\s*['\\\"]autos['\\\"]",
+       "ok": "Tabla `autos`",
+       "error": "Falta `tableName: 'autos'`"
+      }
+     ],
+     "parte": 1
+    },
+    {
+     "id": "d1.2",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "el modelo `categoria`",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`app/models/categoria.model.js` → la columna que falta",
+     "consigna": "Completá el modelo `categoria` con la columna que falta de la tabla `categorias`: `descripcion`, obligatoria.\n\nEl enunciado dice que `descripcion` es «int», pero en la base es texto (`'SUV'`, `'Pickup'`…): va como varchar.",
+     "pasos": [
+      "Después del `id`: `descripcion: { type: DataTypes.STRING, allowNull: false }`."
+     ],
+     "pistas": [
+      "Los datos mandan: `'SUV'` es un texto, así que es `STRING` aunque la tabla del enunciado diga int."
+     ],
+     "archivos": [
+      {
+       "nombre": "app/models/categoria.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            // Completá con la columna que falta de la tabla categorias\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n",
+       "solucion": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            descripcion: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n"
+      },
+      {
+       "nombre": "app/routes/autos.routes.js",
+       "inicial": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.4 PUT /api/autos/:id -> actualiza un auto\nrouter.put('/:id', async (req, res) => {\n    const auto = await Autos.findByPk(req.params.id);\n    if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });\n    try {\n        await auto.update(req.body);\n        res.json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.5 DELETE /api/autos/:id -> elimina un auto\nrouter.delete('/:id', async (req, res) => {\n    const borrados = await Autos.destroy({ where: { id: req.params.id } });\n    if (!borrados) return res.status(404).json({ error: 'Auto no encontrado' });\n    res.sendStatus(204);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "server.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Cada router atiende lo que empieza con su prefijo\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/auto.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/routes/categorias.routes.js",
+       "inicial": "const express = require('express');\nconst { Categorias } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.6 GET /api/categorias -> todas las categorías\nrouter.get('/', async (req, res) => {\n    const categorias = await Categorias.findAll();\n    res.json(categorias);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/db/setup.js",
+       "inicial": "// La base del parcial (datos/autos.db) ya trae los datos. Acá se arma con algunos autos para probar.\nconst { Sequelize } = require('sequelize');\nconst AutoModel = require('../models/auto.model');\nconst CategoriaModel = require('../models/categoria.model');\n\nconst sequelize = new Sequelize({\n    dialect: 'sqlite',\n    storage: './datos/autos.db',\n    logging: false\n});\n\nconst Autos = AutoModel(sequelize);\nconst Categorias = CategoriaModel(sequelize);\n\nconst iniciar = async () => {\n    await sequelize.sync({ force: true });\n    await Categorias.bulkCreate(['SUV', 'Sedan', 'Coupe', 'Pickup', 'Van/Minivan', 'Convertible', 'Hatchback', 'Wagon']\n        .map(descripcion => ({ descripcion })));\n    await Autos.bulkCreate([\n        { anio: 2020, fabricante: 'Audi', modelo: 'Q3', categoria: 'SUV' },\n        { anio: 2021, fabricante: 'Toyota', modelo: 'Tacoma Access Cab', categoria: 'Pickup' },\n        { anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' },\n        { anio: 2018, fabricante: 'Ford', modelo: 'Ranger', categoria: 'Pickup' },\n        { anio: 2022, fabricante: 'Honda', modelo: 'Civic', categoria: 'Sedan' },\n        { anio: 2017, fabricante: 'Volkswagen', modelo: 'Golf', categoria: 'Hatchback' }\n    ]);\n};\n\nmodule.exports = { iniciar, Autos, Categorias };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/categorias",
+       "espera": {
+        "status": 200,
+        "cantidad": 8,
+        "incluye": {
+         "descripcion": "SUV"
+        }
+       },
+       "ok": "`GET /api/categorias` devuelve las 8 categorías con su descripción"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "descripcion\\s*:\\s*\\{[^}]*DataTypes\\.STRING",
+       "ok": "`descripcion` es STRING",
+       "error": "`descripcion` tiene que ser `DataTypes.STRING` (los datos son textos)"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "descripcion\\s*:\\s*\\{[^}]*allowNull\\s*:\\s*false",
+       "ok": "`descripcion` obligatoria",
+       "error": "Falta `allowNull: false` en `descripcion`"
+      }
+     ],
+     "parte": 1
+    },
+    {
+     "id": "d1.3",
+     "tema": "Simulacro · Veterinaria",
+     "titulo": "el modelo `Paciente`",
+     "tipo": "codigo",
+     "principal": "index.js",
+     "donde": "`models/paciente.js` → las columnas",
+     "consigna": "Escribí el modelo `Paciente` (en el proyecto inicial está en `index.js`; acá, en su archivo):\n- `IdPaciente`: entero, clave primaria autoincremental.\n- `NombreMascota` y `Propietario`: texto, obligatorios.\n- `Telefono`: texto, **opcional**.\n\nEste lleva `createdAt` y `updatedAt` (la tabla se crea con `sync`), así que no hace falta ninguna opción.",
+     "pasos": [
+      "`IdPaciente: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false }`",
+      "`NombreMascota` y `Propietario` con `DataTypes.STRING` y `allowNull: false`.",
+      "`Telefono: { type: DataTypes.STRING }`: sin `allowNull`, se puede dejar vacío."
+     ],
+     "pistas": [
+      "Si la clave no se llama `id`, hay que declararla: si no, Sequelize agrega una columna `id` aparte.",
+      "Opcional = sin `allowNull: false` (por defecto acepta `null`)."
+     ],
+     "archivos": [
+      {
+       "nombre": "models/paciente.js",
+       "inicial": "const { DataTypes } = require('sequelize');\nconst sequelize = require('../db');\n\n// El modelo Paciente: IdPaciente (clave autoincremental), NombreMascota y Propietario (obligatorios)\n// y Telefono (opcional)\nconst Paciente = sequelize.define('Paciente', {\n\n});\n\nmodule.exports = Paciente;\n",
+       "solucion": "const { DataTypes } = require('sequelize');\nconst sequelize = require('../db');\n\n// El modelo Paciente: IdPaciente (clave autoincremental), NombreMascota y Propietario (obligatorios)\n// y Telefono (opcional)\nconst Paciente = sequelize.define('Paciente', {\n    IdPaciente: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },\n    NombreMascota: { type: DataTypes.STRING, allowNull: false },\n    Propietario: { type: DataTypes.STRING, allowNull: false },\n    Telefono: { type: DataTypes.STRING }\n});\n\nmodule.exports = Paciente;\n"
+      },
+      {
+       "nombre": "index.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');\nconst Paciente = require('./models/paciente');\nconst iniciar = require('./datos');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\n// GET /api/pacientes                 -> todos\n// GET /api/pacientes?propietario=... -> los que tienen ese texto en Propietario\napp.get('/api/pacientes', async (req, res) => {\n    try {\n        const { propietario } = req.query;\n        const where = propietario ? { Propietario: { [Op.like]: `%${propietario}%` } } : {};\n        const pacientes = await Paciente.findAll({ where, order: [['IdPaciente', 'ASC']] });\n        res.json(pacientes);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los pacientes' });\n    }\n});\n\n// GET /api/pacientes/:id -> uno solo (404 si no existe)\napp.get('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        res.json(paciente);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener el paciente' });\n    }\n});\n\n// POST /api/pacientes -> alta (201; 400 si faltan datos obligatorios)\napp.post('/api/pacientes', async (req, res) => {\n    try {\n        const { NombreMascota, Propietario, Telefono } = req.body;\n        const nuevo = await Paciente.create({ NombreMascota, Propietario, Telefono });\n        res.status(201).json(nuevo);\n    } catch (error) {\n        res.status(400).json({ error: 'Datos inválidos: NombreMascota y Propietario son obligatorios' });\n    }\n});\n\n// PUT /api/pacientes/:id -> modifica con los datos del body (404 si no existe)\napp.put('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        const { NombreMascota, Propietario, Telefono } = req.body;\n        await paciente.update({ NombreMascota, Propietario, Telefono });\n        res.json(paciente);\n    } catch (error) {\n        res.status(400).json({ error: 'Datos inválidos' });\n    }\n});\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de la veterinaria en http://localhost:${port}`));\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "datos.js",
+       "inicial": "// Crea la tabla y carga los pacientes de ejemplo (como seedDatabase en el proyecto inicial)\nconst sequelize = require('./db');\nconst Paciente = require('./models/paciente');\n\nasync function iniciar() {\n    await sequelize.sync({ force: true });\n    await Paciente.bulkCreate([\n        { NombreMascota: 'Firulais', Propietario: 'Ana Gómez', Telefono: '3511234567' },\n        { NombreMascota: 'Michi', Propietario: 'Carlos Pérez', Telefono: '3517654321' },\n        { NombreMascota: 'Luna', Propietario: 'Mariana López' },\n        { NombreMascota: 'Rocky', Propietario: 'Jorge Díaz', Telefono: '3415550000' }\n    ]);\n}\n\nmodule.exports = iniciar;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "db.js",
+       "inicial": "const { Sequelize } = require('sequelize');\n\n// Configuración de Sequelize con SQLite\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: './veterinaria.sqlite', logging: false });\n\nmodule.exports = sequelize;\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes",
+       "espera": {
+        "status": 200,
+        "cantidad": 4,
+        "incluye": {
+         "IdPaciente": 2,
+         "NombreMascota": "Michi",
+         "Propietario": "Carlos Pérez"
+        }
+       },
+       "ok": "Devuelve los 4 pacientes con sus datos"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/pacientes",
+       "body": {
+        "NombreMascota": "Toby"
+       },
+       "espera": {
+        "status": 400
+       },
+       "ok": "Sin propietario no se crea (400)",
+       "error": "Sin Propietario el paciente no se tiene que crear: falta `allowNull: false`"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/pacientes",
+       "body": {
+        "NombreMascota": "Toby",
+        "Propietario": "Laura Ruiz"
+       },
+       "espera": {
+        "status": 201,
+        "igual": {
+         "IdPaciente": 5,
+         "NombreMascota": "Toby"
+        }
+       },
+       "ok": "Sin teléfono sí se crea (201)",
+       "error": "Sin Telefono el paciente se tiene que crear: el teléfono es opcional"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "IdPaciente\\s*:\\s*\\{[^}]*primaryKey\\s*:\\s*true",
+       "ok": "`IdPaciente` es la clave",
+       "error": "`IdPaciente` tiene que tener `primaryKey: true`"
+      },
+      {
+       "tipo": "noContiene",
+       "regex": "Telefono\\s*:\\s*\\{[^}]*allowNull\\s*:\\s*false",
+       "ok": "`Telefono` opcional",
+       "error": "`Telefono` es opcional: sacale `allowNull: false`"
+      }
+     ],
+     "parte": 1
+    },
+    {
+     "id": "d1.4",
+     "tema": "Simulacro · Canchas",
+     "titulo": "el modelo `Reserva`, con más tipos",
+     "tipo": "codigo",
+     "principal": "app.js",
+     "donde": "`models/reserva.js` → las columnas y las opciones",
+     "consigna": "Escribí el modelo `Reserva` del simulacro de canchas con la tabla del comentario: fecha y hora, un texto de hasta 30 caracteres, enteros, un sí/no y un decimal (10, 2). La tabla se llama `Reservas` y no tiene `createdAt` ni `updatedAt`.\n\nEste proyecto usa `import` / `export` (ES modules).",
+     "pasos": [
+      "`idReserva`: `INTEGER`, `autoIncrement` y `primaryKey`.",
+      "`fechaReserva`: `DataTypes.DATE`, obligatoria.",
+      "`nombreJugador`: `DataTypes.STRING(30)`, obligatorio, y `validate: { len: [1, 30] }`.",
+      "`numeroCancha` y `cantidadHoras`: `INTEGER`; `pagada`: `BOOLEAN`; los tres obligatorios.",
+      "`importe`: `DataTypes.DECIMAL(10, 2)`, opcional.",
+      "Opciones: `{ tableName: 'Reservas', timestamps: false }`."
+     ],
+     "pistas": [
+      "`STRING(30)` limita el largo en la base; `validate: { len: [1, 30] }` lo controla antes de guardar.",
+      "Las opciones van en un **tercer** dato de `define`, después del objeto de columnas."
+     ],
+     "archivos": [
+      {
+       "nombre": "models/reserva.js",
+       "inicial": "import { DataTypes } from 'sequelize';\nimport sequelize from '../db/db.js';\n\n// Tabla Reservas (sin createdAt ni updatedAt):\n//   idReserva      entero, clave primaria autoincremental\n//   fechaReserva   fecha y hora, obligatoria\n//   nombreJugador  texto de hasta 30 caracteres, obligatorio\n//   numeroCancha   entero, obligatorio\n//   cantidadHoras  entero, obligatorio\n//   pagada         sí / no, obligatorio\n//   importe        decimal (10, 2), opcional\nconst Reserva = sequelize.define('Reserva', {\n\n});\n\nexport default Reserva;\n",
+       "solucion": "import { DataTypes } from 'sequelize';\nimport sequelize from '../db/db.js';\n\nconst Reserva = sequelize.define('Reserva', {\n    idReserva: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n    fechaReserva: { type: DataTypes.DATE, allowNull: false },\n    nombreJugador: { type: DataTypes.STRING(30), allowNull: false, validate: { len: [1, 30] } },\n    numeroCancha: { type: DataTypes.INTEGER, allowNull: false },\n    cantidadHoras: { type: DataTypes.INTEGER, allowNull: false },\n    pagada: { type: DataTypes.BOOLEAN, allowNull: false },\n    importe: { type: DataTypes.DECIMAL(10, 2) }\n}, {\n    tableName: 'Reservas',\n    timestamps: false\n});\n\nexport default Reserva;\n"
+      },
+      {
+       "nombre": "services/reservas.service.js",
+       "inicial": "import { Op } from 'sequelize';\nimport Reserva from '../models/reserva.js';\n\n// Todas las reservas, por fecha y cancha\nasync function getAll() {\n    return await Reserva.findAll({ order: [['fechaReserva', 'ASC'], ['numeroCancha', 'ASC']] });\n}\n\n// Solo las de jugadores cuyo nombre COMIENZA con el valor recibido (mismo orden)\nasync function getAllByJugador(jugador) {\n    return await Reserva.findAll({\n        where: { nombreJugador: { [Op.startsWith]: jugador } },\n        order: [['fechaReserva', 'ASC'], ['numeroCancha', 'ASC']]\n    });\n}\n\nexport default { getAll, getAllByJugador };\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "routes/reservas.routes.js",
+       "inicial": "import express from 'express';\nimport reservasService from '../services/reservas.service.js';\n\nconst router = express.Router();\n\n// GET /api/reservas            -> todas\n// GET /api/reservas?jugador=.. -> las de jugadores que empiezan con ese texto\nrouter.get('/', async (req, res) => {\n    try {\n        const { jugador } = req.query;\n        const reservas = jugador\n            ? await reservasService.getAllByJugador(jugador)\n            : await reservasService.getAll();\n        res.json(reservas);\n    } catch (error) {\n        res.status(500).json({ error: error.message });\n    }\n});\n\nexport default router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app.js",
+       "inicial": "import express from 'express';\nimport cors from 'cors';\nimport sequelize from './db/db.js';\nimport Reserva from './models/reserva.js';\nimport reservasRouter from './routes/reservas.routes.js';\n\nconst app = express();\nconst PORT = 3000;\n\napp.use(cors());\napp.use(express.json());\napp.use('/api/reservas', reservasRouter);\n\n// La base es en memoria: hay que crear la tabla y cargar los datos al arrancar\nasync function iniciarBase() {\n    await sequelize.sync({ force: true });\n    await Reserva.bulkCreate([\n        { fechaReserva: '2025-04-28 13:00', nombreJugador: 'Lucía Torres', numeroCancha: 1, cantidadHoras: 1, pagada: false },\n        { fechaReserva: '2025-04-28 14:00', nombreJugador: 'Marcos Díaz', numeroCancha: 2, cantidadHoras: 1, pagada: false },\n        { fechaReserva: '2025-04-28 15:00', nombreJugador: 'Martina Sosa', numeroCancha: 1, cantidadHoras: 1, pagada: false },\n        { fechaReserva: '2025-04-28 16:00', nombreJugador: 'Pablo Ríos', numeroCancha: 2, cantidadHoras: 2, pagada: false },\n        { fechaReserva: '2025-04-28 17:00', nombreJugador: 'Mateo Vega', numeroCancha: 1, cantidadHoras: 1, pagada: true, importe: 18000 },\n        { fechaReserva: '2025-04-28 18:00', nombreJugador: 'Sofía Luna', numeroCancha: 2, cantidadHoras: 1, pagada: true, importe: 18000 },\n        { fechaReserva: '2025-04-28 19:00', nombreJugador: 'Andrés Paz', numeroCancha: 1, cantidadHoras: 2, pagada: true, importe: 35000 },\n        { fechaReserva: '2025-04-28 20:00', nombreJugador: 'Olga Ortiz', numeroCancha: 2, cantidadHoras: 3, pagada: false }\n    ]);\n}\n\niniciarBase().then(() => {\n    app.listen(PORT, () => console.log(`Servidor escuchando en http://localhost:${PORT}`));\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "db/db.js",
+       "inicial": "import { Sequelize } from 'sequelize';\n\n// Base de datos en memoria: se crea vacía cada vez que arranca el servidor\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: ':memory:', logging: false });\n\nexport default sequelize;\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/reservas",
+       "espera": {
+        "status": 200,
+        "cantidad": 8,
+        "incluye": {
+         "nombreJugador": "Mateo Vega",
+         "numeroCancha": 1,
+         "cantidadHoras": 1,
+         "pagada": true
+        }
+       },
+       "ok": "Devuelve las 8 reservas con todos sus datos"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "fechaReserva\\s*:\\s*\\{[^}]*DataTypes\\.DATE\\b",
+       "ok": "`fechaReserva` es DATE",
+       "error": "`fechaReserva` tiene que ser `DataTypes.DATE` (fecha y hora)"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "STRING\\s*\\(\\s*30\\s*\\)",
+       "ok": "Texto de hasta 30",
+       "error": "`nombreJugador` es `DataTypes.STRING(30)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "pagada\\s*:\\s*\\{[^}]*DataTypes\\.BOOLEAN",
+       "ok": "`pagada` es BOOLEAN",
+       "error": "`pagada` tiene que ser `DataTypes.BOOLEAN`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "DECIMAL\\s*\\(\\s*10\\s*,\\s*2\\s*\\)",
+       "ok": "Importe DECIMAL(10, 2)",
+       "error": "`importe` es `DataTypes.DECIMAL(10, 2)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "tableName\\s*:\\s*['\\\"]Reservas['\\\"]",
+       "ok": "Tabla `Reservas`",
+       "error": "Falta `tableName: 'Reservas'`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "timestamps\\s*:\\s*false",
+       "ok": "Sin timestamps",
+       "error": "Falta `timestamps: false`"
+      }
+     ],
+     "parte": 1
+    },
+    {
+     "id": "d1.5",
+     "tema": "Los tipos de datos",
+     "titulo": "¿qué `DataTypes` va?",
+     "tipo": "clasificacion",
+     "pregunta": "¿Qué tipo de Sequelize le corresponde?",
+     "consigna": "Para cada columna de una tabla, elegí el `DataTypes` que va en el modelo.",
+     "opciones": [
+      "INTEGER",
+      "STRING",
+      "DECIMAL",
+      "DATE",
+      "BOOLEAN"
+     ],
+     "resumen": "int → **INTEGER**, varchar → **STRING**, decimal → **DECIMAL**, fecha → **DATE**, sí/no → **BOOLEAN**.",
+     "items": [
+      {
+       "texto": "anio (int)",
+       "respuesta": "INTEGER",
+       "motivo": "Un número entero"
+      },
+      {
+       "texto": "fabricante (varchar)",
+       "respuesta": "STRING",
+       "motivo": "varchar es texto"
+      },
+      {
+       "texto": "importe (decimal 10, 2)",
+       "respuesta": "DECIMAL",
+       "motivo": "Con decimales fijos: `DECIMAL(10, 2)`"
+      },
+      {
+       "texto": "fechaReserva (fecha y hora)",
+       "respuesta": "DATE",
+       "motivo": "`DATE` guarda fecha y hora; `DATEONLY`, solo la fecha"
+      },
+      {
+       "texto": "pagada (sí / no)",
+       "respuesta": "BOOLEAN",
+       "motivo": "true o false"
+      },
+      {
+       "texto": "IdLibro (clave autoincremental)",
+       "respuesta": "INTEGER",
+       "motivo": "Con `primaryKey: true` y `autoIncrement: true`"
+      },
+      {
+       "texto": "Telefono ('3511234567')",
+       "respuesta": "STRING",
+       "motivo": "Aunque tenga números, no se hacen cuentas con él (y puede empezar con 0)"
+      },
+      {
+       "texto": "descripcion de categoría ('SUV')",
+       "respuesta": "STRING",
+       "motivo": "Es texto, aunque el enunciado diga int"
+      }
+     ],
+     "parte": 1
+    }
+   ],
+   "n": 1
+  },
+  {
+   "id": "express",
+   "titulo": "El servidor con Express",
+   "corto": "Express",
+   "pestana": "Express",
+   "explicacion": "`const app = express()`, los middlewares (`express.json()`, `cors()`), las rutas con `app.get(ruta, (req, res) => …)` y `app.listen(PUERTO)`. Las rutas de cada recurso van en un `express.Router()` que se monta con `app.use('/api/autos', router)`.",
+   "leccion": {
+    "que": "**Express** arma el servidor: recibe cada pedido HTTP (método + ruta), busca la función que lo atiende y esa función responde. Cada función recibe `req` (lo que llegó) y `res` (para responder).\nEn el parcial el `server.js` ya viene con lo básico; lo que falta es **montar las rutas**, y el enunciado pide que sea con **Express Router**.",
+    "consta": [
+     [
+      "La app",
+      "`const app = express();` crea el servidor."
+     ],
+     [
+      "Los middlewares",
+      "`app.use(express.json())`: sin esto, `req.body` llega `undefined` en los POST y PUT. `app.use(cors())`: deja que el frontend (otro puerto) le pida datos."
+     ],
+     [
+      "Una ruta",
+      "`app.get('/api/estado', (req, res) => { … })`: método, ruta y la función que responde."
+     ],
+     [
+      "La respuesta",
+      "`res.json(datos)` (200 por defecto), `res.status(201).json(datos)`, `res.sendStatus(204)` (sin cuerpo)."
+     ],
+     [
+      "Los routers",
+      "`app.use('/api/autos', autosRouter)`: todo lo que empieza con `/api/autos` lo atiende ese router; adentro, `router.get('/')` es `/api/autos`."
+     ],
+     [
+      "listen",
+      "`app.listen(PORT, () => …)` deja el servidor escuchando. Va al final."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "server.js",
+     "origen": "Recuperatorio 3K5",
+     "codigo": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});",
+     "marcas": [
+      [
+       5,
+       3,
+       4
+      ],
+      [
+       1,
+       8,
+       8
+      ],
+      [
+       2,
+       9,
+       10
+      ],
+      [
+       5,
+       15,
+       16
+      ],
+      [
+       6,
+       18,
+       20
+      ]
+     ]
+    },
+    "ojo": [
+     "Sin `app.use(express.json())` (o puesto **después** de las rutas), `req.body` es `undefined` y el `POST` explota con «Cannot destructure property…».",
+     "Responder dos veces en el mismo pedido da «Cannot set headers after they are sent»: después de `res.status(404).json(...)` va un `return`.",
+     "`router.get('/:categoria')` atrapa **cualquier** cosa después de `/api/autos/`: una ruta fija como `router.get('/buscar')` tiene que ir **antes**.",
+     "El router se exporta (`module.exports = router;`) y en `server.js` se importa con la ruta relativa: `require('./app/routes/autos.routes')`."
+    ],
+    "parcial": "Recuperatorio 3K5: pide Express Router (`/api/autos` y `/api/categorias`) y suma 15 puntos de estructura. En el 3K4 y la veterinaria todo está en `index.js` y las rutas van con `app.get`, `app.post`…"
+   },
+   "ejercicios": [
+    {
+     "id": "d2.1",
+     "tema": "Para arrancar",
+     "titulo": "un servidor desde cero",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`server.js` → el archivo entero",
+     "consigna": "Escribí un servidor con Express que:\n- Lea JSON en el cuerpo de los pedidos y acepte CORS.\n- `GET /api/estado` responda `{ \"status\": \"OK\" }`.\n- `POST /api/eco` devuelva lo mismo que le mandaron en el cuerpo.\n- Quede escuchando en el puerto 3000.",
+     "pasos": [
+      "`const express = require('express');` y `const cors = require('cors');`",
+      "`const app = express();`",
+      "`app.use(express.json());` y `app.use(cors());`",
+      "`app.get('/api/estado', (req, res) => res.json({ status: 'OK' }));`",
+      "`app.post('/api/eco', (req, res) => res.json(req.body));`",
+      "`app.listen(3000, () => console.log('Escuchando en el 3000'));`"
+     ],
+     "pistas": [
+      "Si `POST /api/eco` responde vacío, falta `express.json()`.",
+      "La función de cada ruta recibe `(req, res)`, en ese orden."
+     ],
+     "archivos": [
+      {
+       "nombre": "server.js",
+       "inicial": "// Un servidor con Express: GET /api/estado y POST /api/eco, en el puerto 3000\n\n",
+       "solucion": "const express = require('express');\nconst cors = require('cors');\n\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\napp.get('/api/estado', (req, res) => {\n    res.json({ status: 'OK' });\n});\n\napp.post('/api/eco', (req, res) => {\n    res.json(req.body);\n});\n\napp.listen(3000, () => {\n    console.log('Servidor escuchando en el puerto 3000');\n});\n"
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/estado",
+       "espera": {
+        "status": 200,
+        "igual": {
+         "status": "OK"
+        }
+       },
+       "ok": "`GET /api/estado` responde `{ status: 'OK' }`"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/eco",
+       "body": {
+        "nombre": "Ana",
+        "edad": 30
+       },
+       "espera": {
+        "status": 200,
+        "igual": {
+         "nombre": "Ana",
+         "edad": 30
+        }
+       },
+       "ok": "`POST /api/eco` devuelve lo que le mandaron",
+       "error": "`POST /api/eco` no devolvió lo que se le mandó: ¿falta `app.use(express.json())`?"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/otra",
+       "espera": {
+        "status": 404
+       },
+       "ok": "Una ruta que no existe da 404"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "\\.listen\\s*\\(\\s*3000",
+       "ok": "Escucha en el 3000",
+       "error": "Falta `app.listen(3000, ...)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "app\\.use\\s*\\(\\s*cors\\s*\\(\\s*\\)\\s*\\)",
+       "ok": "Con CORS",
+       "error": "Falta `app.use(cors())`"
+      }
+     ],
+     "parte": 2
+    },
+    {
+     "id": "d2.2",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "montar los routers",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`server.js` → importar y montar las rutas",
+     "consigna": "Las rutas de autos y de categorías ya están escritas, cada una en su router (mirá las otras pestañas). Montalas en `server.js`:\n- Lo que empieza con `/api/autos`, al router de `app/routes/autos.routes.js`.\n- Lo que empieza con `/api/categorias`, al de `app/routes/categorias.routes.js`.",
+     "pasos": [
+      "Arriba: `const autosRouter = require('./app/routes/autos.routes');`",
+      "Igual para `categoriasRouter`.",
+      "Antes del `listen`: `app.use('/api/autos', autosRouter);`",
+      "`app.use('/api/categorias', categoriasRouter);`"
+     ],
+     "pistas": [
+      "En `require` va la ruta relativa desde `server.js` (`./app/...`), sin el `.js`.",
+      "Dentro del router, `router.get('/')` ya es `/api/autos`: el prefijo lo pone `app.use`."
+     ],
+     "archivos": [
+      {
+       "nombre": "server.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Acá van las rutas: /api/autos y /api/categorias (con Express Router)\n\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n",
+       "solucion": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Cada router atiende lo que empieza con su prefijo\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n"
+      },
+      {
+       "nombre": "app/routes/autos.routes.js",
+       "inicial": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.4 PUT /api/autos/:id -> actualiza un auto\nrouter.put('/:id', async (req, res) => {\n    const auto = await Autos.findByPk(req.params.id);\n    if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });\n    try {\n        await auto.update(req.body);\n        res.json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.5 DELETE /api/autos/:id -> elimina un auto\nrouter.delete('/:id', async (req, res) => {\n    const borrados = await Autos.destroy({ where: { id: req.params.id } });\n    if (!borrados) return res.status(404).json({ error: 'Auto no encontrado' });\n    res.sendStatus(204);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/auto.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/categoria.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            descripcion: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/routes/categorias.routes.js",
+       "inicial": "const express = require('express');\nconst { Categorias } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.6 GET /api/categorias -> todas las categorías\nrouter.get('/', async (req, res) => {\n    const categorias = await Categorias.findAll();\n    res.json(categorias);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/db/setup.js",
+       "inicial": "// La base del parcial (datos/autos.db) ya trae los datos. Acá se arma con algunos autos para probar.\nconst { Sequelize } = require('sequelize');\nconst AutoModel = require('../models/auto.model');\nconst CategoriaModel = require('../models/categoria.model');\n\nconst sequelize = new Sequelize({\n    dialect: 'sqlite',\n    storage: './datos/autos.db',\n    logging: false\n});\n\nconst Autos = AutoModel(sequelize);\nconst Categorias = CategoriaModel(sequelize);\n\nconst iniciar = async () => {\n    await sequelize.sync({ force: true });\n    await Categorias.bulkCreate(['SUV', 'Sedan', 'Coupe', 'Pickup', 'Van/Minivan', 'Convertible', 'Hatchback', 'Wagon']\n        .map(descripcion => ({ descripcion })));\n    await Autos.bulkCreate([\n        { anio: 2020, fabricante: 'Audi', modelo: 'Q3', categoria: 'SUV' },\n        { anio: 2021, fabricante: 'Toyota', modelo: 'Tacoma Access Cab', categoria: 'Pickup' },\n        { anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' },\n        { anio: 2018, fabricante: 'Ford', modelo: 'Ranger', categoria: 'Pickup' },\n        { anio: 2022, fabricante: 'Honda', modelo: 'Civic', categoria: 'Sedan' },\n        { anio: 2017, fabricante: 'Volkswagen', modelo: 'Golf', categoria: 'Hatchback' }\n    ]);\n};\n\nmodule.exports = { iniciar, Autos, Categorias };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/autos",
+       "espera": {
+        "status": 200,
+        "cantidad": 6
+       },
+       "ok": "`GET /api/autos` llega al router de autos",
+       "error": "`GET /api/autos` no llegó al router de autos: falta `app.use('/api/autos', autosRouter)`"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/categorias",
+       "espera": {
+        "status": 200,
+        "cantidad": 8
+       },
+       "ok": "`GET /api/categorias` llega al de categorías",
+       "error": "`GET /api/categorias` no llegó al router de categorías"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Pickup",
+       "espera": {
+        "status": 200,
+        "cantidad": 3
+       },
+       "ok": "`GET /api/autos/Pickup` también: el router atiende todo lo que empieza con `/api/autos`"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "require\\s*\\(\\s*['\\\"]\\./app/routes/autos\\.routes(\\.js)?['\\\"]\\s*\\)",
+       "ok": "Importa el router de autos",
+       "error": "Falta `require('./app/routes/autos.routes')`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "app\\.use\\s*\\(\\s*['\\\"]/api/autos['\\\"]",
+       "ok": "Monta `/api/autos`",
+       "error": "Falta `app.use('/api/autos', ...)`"
+      }
+     ],
+     "parte": 2
+    },
+    {
+     "id": "d2.3",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "¿qué ruta atiende cada pedido?",
+     "tipo": "clasificacion",
+     "pregunta": "¿Qué función del router de autos lo atiende?",
+     "consigna": "Con `app.use('/api/autos', router)` y, en el router, en este orden: `get('/')`, `get('/:categoria')`, `post('/')`, `put('/:id')` y `delete('/:id')`. ¿Qué función atiende cada pedido?",
+     "opciones": [
+      "get('/')",
+      "get('/:categoria')",
+      "post('/')",
+      "put('/:id')",
+      "delete('/:id')",
+      "Ninguna: 404"
+     ],
+     "resumen": "Express compara **método y ruta**, en el orden en que se definieron; lo que va después de `?` no cuenta para elegir la ruta.",
+     "items": [
+      {
+       "texto": "GET /api/autos",
+       "respuesta": "get('/')",
+       "motivo": "El prefijo `/api/autos` lo saca `app.use`; queda `/`"
+      },
+      {
+       "texto": "GET /api/autos/SUV",
+       "respuesta": "get('/:categoria')",
+       "motivo": "`req.params.categoria` vale `'SUV'`"
+      },
+      {
+       "texto": "GET /api/autos/Pickup?fabricante=toyo",
+       "respuesta": "get('/:categoria')",
+       "motivo": "La parte del `?` va a `req.query`, no cambia la ruta"
+      },
+      {
+       "texto": "GET /api/autos/3",
+       "respuesta": "get('/:categoria')",
+       "motivo": "Para un GET, el 3 es una categoría (que no tiene autos)"
+      },
+      {
+       "texto": "POST /api/autos",
+       "respuesta": "post('/')",
+       "motivo": "Mismo camino que el GET, otro método"
+      },
+      {
+       "texto": "PUT /api/autos/3",
+       "respuesta": "put('/:id')",
+       "motivo": "`req.params.id` vale `'3'` (texto)"
+      },
+      {
+       "texto": "DELETE /api/autos",
+       "respuesta": "Ninguna: 404",
+       "motivo": "El delete necesita el `/:id`"
+      },
+      {
+       "texto": "POST /api/autos/3",
+       "respuesta": "Ninguna: 404",
+       "motivo": "No hay `post('/:id')`"
+      }
+     ],
+     "parte": 2
+    }
+   ],
+   "n": 2
+  },
+  {
+   "id": "filtros",
+   "titulo": "Listar con filtros: req.query y Op",
+   "corto": "GET con filtros",
+   "pestana": "Filtros",
+   "explicacion": "Lo que va después de `?` llega en `req.query`; lo de la ruta (`/:categoria`), en `req.params`. Con eso se arma el `where`: igual, `Op.like` con `%texto%` (contiene) u `Op.startsWith` (empieza con). Y `order`, `limit`.",
+   "leccion": {
+    "que": "El endpoint que más puntos vale es siempre un **listado con filtros**: `GET /api/autos/Pickup?fabricante=toyo&modelo=taco`. Se arma un objeto `where` con una condición por filtro, y solo si el filtro vino.\nEl recuperatorio le da 30 de 100 puntos.",
+    "consta": [
+     [
+      "req.params",
+      "Lo que va en la ruta: con `router.get('/:categoria')`, `GET /api/autos/SUV` trae `req.params.categoria === 'SUV'`."
+     ],
+     [
+      "req.query",
+      "Lo que va después de `?`: `?fabricante=toyo` trae `req.query.fabricante === 'toyo'`. Si no vino, es `undefined`."
+     ],
+     [
+      "El where",
+      "`const where = { categoria: req.params.categoria };` y después, **si vino** cada filtro, se le agrega su condición."
+     ],
+     [
+      "Op.like",
+      "«Contiene»: `{ [Op.like]: `%${texto}%` }`. En SQLite no distingue mayúsculas (toyo encuentra Toyota). «Empieza con»: `Op.startsWith` (o `Op.like` con `${texto}%`)."
+     ],
+     [
+      "La consulta",
+      "`await Autos.findAll({ where })`; se le puede sumar `order: [['IdLibro', 'ASC']]` y `limit: 15`."
+     ],
+     [
+      "La respuesta",
+      "`res.json(autos)`: una lista, vacía si no hay ninguno (sigue siendo 200)."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "app/routes/autos.routes.js",
+     "origen": "Recuperatorio 3K5 · endpoint 4.2",
+     "codigo": "const { Op } = require('sequelize');\n\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});",
+     "marcas": [
+      [
+       1,
+       4,
+       4
+      ],
+      [
+       4,
+       5,
+       6
+      ],
+      [
+       5,
+       7,
+       7
+      ],
+      [
+       6,
+       8,
+       8
+      ]
+     ]
+    },
+    "ojo": [
+     "`Op` se importa de `sequelize`: `const { Op } = require('sequelize');`. Sin eso, «Op is not defined».",
+     "`{ [Op.like]: ... }` lleva corchetes: la clave es el símbolo `Op.like`, no el texto «Op.like».",
+     "Sin los `%`, `Op.like` busca el texto **exacto**: `toyo` no encuentra `Toyota`.",
+     "Un filtro que no vino no se pone en el `where`: `{ fabricante: { [Op.like]: '%undefined%' } }` no encuentra nada.",
+     "«Contiene» es `%texto%`; «empieza con» es `texto%` u `Op.startsWith`. Leé bien cuál pide el enunciado (en canchas era «comienza con»)."
+    ],
+    "parcial": "Recuperatorio 3K5: autos por categoría con `fabricante` y `modelo` que contengan (30 puntos). 3K4: libros con `?search=` en el título. Canchas: reservas de jugadores que **empiezan** con. Starbucks: texto en nombre **o** ciudad (`Op.or`), hemisferio por el signo de latitud y longitud, y los primeros 15."
+   },
+   "ejercicios": [
+    {
+     "id": "d3.1",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "autos por categoría, fabricante y modelo",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`app/routes/autos.routes.js` → el endpoint 4.2",
+     "consigna": "Escribí `GET /api/autos/:categoria`: los autos de esa categoría. Si además vienen `fabricante` y/o `modelo` en la query, solo los que **contienen** ese texto.\n\n`GET /api/autos/Pickup?fabricante=toyo&modelo=taco` → los Pickup cuyo fabricante contiene «toyo» y el modelo contiene «taco».",
+     "datos": "Hay 3 Pickup: Toyota Tacoma Access Cab, Toyota Tundra y Ford Ranger.",
+     "pasos": [
+      "`router.get('/:categoria', async (req, res) => { ... })`",
+      "`const where = { categoria: req.params.categoria };`",
+      "`if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };`",
+      "Lo mismo para `modelo`.",
+      "`const autos = await Autos.findAll({ where });` y `res.json(autos);`"
+     ],
+     "pistas": [
+      "`Op` ya está importado arriba.",
+      "toyo tiene que encontrar Toyota: `%` adelante y atrás.",
+      "Sin el `if`, cuando no viene el filtro el `where` busca «%undefined%»."
+     ],
+     "archivos": [
+      {
+       "nombre": "app/routes/autos.routes.js",
+       "inicial": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria -> los autos de esa categoría.\n//     Con ?fabricante=... y/o ?modelo=..., además los que CONTIENEN ese texto\n\nmodule.exports = router;\n",
+       "solucion": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\nmodule.exports = router;\n"
+      },
+      {
+       "nombre": "server.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Cada router atiende lo que empieza con su prefijo\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/auto.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/categoria.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            descripcion: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/routes/categorias.routes.js",
+       "inicial": "const express = require('express');\nconst { Categorias } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.6 GET /api/categorias -> todas las categorías\nrouter.get('/', async (req, res) => {\n    const categorias = await Categorias.findAll();\n    res.json(categorias);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/db/setup.js",
+       "inicial": "// La base del parcial (datos/autos.db) ya trae los datos. Acá se arma con algunos autos para probar.\nconst { Sequelize } = require('sequelize');\nconst AutoModel = require('../models/auto.model');\nconst CategoriaModel = require('../models/categoria.model');\n\nconst sequelize = new Sequelize({\n    dialect: 'sqlite',\n    storage: './datos/autos.db',\n    logging: false\n});\n\nconst Autos = AutoModel(sequelize);\nconst Categorias = CategoriaModel(sequelize);\n\nconst iniciar = async () => {\n    await sequelize.sync({ force: true });\n    await Categorias.bulkCreate(['SUV', 'Sedan', 'Coupe', 'Pickup', 'Van/Minivan', 'Convertible', 'Hatchback', 'Wagon']\n        .map(descripcion => ({ descripcion })));\n    await Autos.bulkCreate([\n        { anio: 2020, fabricante: 'Audi', modelo: 'Q3', categoria: 'SUV' },\n        { anio: 2021, fabricante: 'Toyota', modelo: 'Tacoma Access Cab', categoria: 'Pickup' },\n        { anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' },\n        { anio: 2018, fabricante: 'Ford', modelo: 'Ranger', categoria: 'Pickup' },\n        { anio: 2022, fabricante: 'Honda', modelo: 'Civic', categoria: 'Sedan' },\n        { anio: 2017, fabricante: 'Volkswagen', modelo: 'Golf', categoria: 'Hatchback' }\n    ]);\n};\n\nmodule.exports = { iniciar, Autos, Categorias };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Pickup",
+       "espera": {
+        "status": 200,
+        "cantidad": 3,
+        "todos": {
+         "categoria": "Pickup"
+        }
+       },
+       "ok": "`/api/autos/Pickup` → los 3 Pickup"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/SUV",
+       "espera": {
+        "status": 200,
+        "cantidad": 1,
+        "todos": {
+         "categoria": "SUV"
+        }
+       },
+       "ok": "`/api/autos/SUV` → solo el Audi"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Pickup?fabricante=toyo",
+       "espera": {
+        "status": 200,
+        "cantidad": 2,
+        "todos": {
+         "fabricante": "~toyo",
+         "categoria": "Pickup"
+        }
+       },
+       "ok": "`?fabricante=toyo` → los 2 Toyota"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Pickup?fabricante=toyo&modelo=taco",
+       "espera": {
+        "status": 200,
+        "cantidad": 1,
+        "todos": {
+         "modelo": "~taco"
+        }
+       },
+       "ok": "`?fabricante=toyo&modelo=taco` → solo la Tacoma"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Pickup?modelo=r",
+       "espera": {
+        "status": 200,
+        "cantidad": 2
+       },
+       "ok": "`?modelo=r` solo → Tundra y Ranger"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Wagon",
+       "espera": {
+        "status": 200,
+        "cantidad": 0
+       },
+       "ok": "Una categoría sin autos → lista vacía"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "\\.get\\s*\\(\\s*['\\\"]/:categoria['\\\"]",
+       "ok": "Ruta `/:categoria`",
+       "error": "Falta `router.get('/:categoria', ...)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "Op\\.like",
+       "ok": "Usa `Op.like`",
+       "error": "«Contiene» se hace con `Op.like` y `%texto%`"
+      }
+     ],
+     "parte": 3
+    },
+    {
+     "id": "d3.2",
+     "tema": "Parcial 3K4 · Libros",
+     "titulo": "buscar libros por título",
+     "tipo": "codigo",
+     "principal": "index.js",
+     "donde": "`index.js` → `GET /api/libros`",
+     "consigna": "Escribí `GET /api/libros`:\n- Sin nada, todos los libros ordenados por `IdLibro`.\n- Con `?search=texto`, solo los que tienen ese texto en el `Titulo`.\n- Si algo falla, 500 con `{ error: 'Error al obtener los libros' }`.\n\nEl modelo y los datos están en `db.js`.",
+     "pasos": [
+      "`app.get('/api/libros', async (req, res) => { try { ... } catch (error) { ... } })`",
+      "`const { search } = req.query;`",
+      "`const where = search ? { Titulo: { [Op.like]: `%${search}%` } } : {};`",
+      "`const libros = await Libro.findAll({ where, order: [['IdLibro', 'ASC']] });`",
+      "`res.json(libros);` y en el `catch`, `res.status(500).json({ error: '...' })`."
+     ],
+     "pistas": [
+      "Con `where: {}` trae todos.",
+      "`order` es una lista de pares: `[['IdLibro', 'ASC']]`."
+     ],
+     "archivos": [
+      {
+       "nombre": "index.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');   // para la búsqueda\nconst { Libro, iniciar } = require('./db');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\napp.get('/', (req, res) => {\n    res.send('¡Backend de libros funcionando!');\n});\n\n// GET /api/libros            -> todos los libros, ordenados por IdLibro\n// GET /api/libros?search=... -> los que tienen ese texto en el Titulo\n\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de libros en http://localhost:${port}`));\n});\n",
+       "solucion": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');   // para la búsqueda\nconst { Libro, iniciar } = require('./db');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\napp.get('/', (req, res) => {\n    res.send('¡Backend de libros funcionando!');\n});\n\n// GET /api/libros            -> todos los libros, ordenados por IdLibro\n// GET /api/libros?search=... -> los que tienen ese texto en el Titulo\napp.get('/api/libros', async (req, res) => {\n    try {\n        const { search } = req.query;\n        const where = search ? { Titulo: { [Op.like]: `%${search}%` } } : {};\n        const libros = await Libro.findAll({ where, order: [['IdLibro', 'ASC']] });\n        res.json(libros);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los libros' });\n    }\n});\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de libros en http://localhost:${port}`));\n});\n"
+      },
+      {
+       "nombre": "db.js",
+       "inicial": "// El modelo y los datos iniciales, como en el index.js del proyecto inicial (acá aparte, para que index.js quede corto)\nconst { Sequelize, DataTypes } = require('sequelize');\n\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: './libros.sqlite', logging: false });\n\nconst Libro = sequelize.define('Libro', {\n    IdLibro: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },\n    Titulo: { type: DataTypes.STRING, allowNull: false },\n    Autor: { type: DataTypes.STRING, allowNull: false },\n    AnioPublicacion: { type: DataTypes.INTEGER }\n});\n\nasync function iniciar() {\n    await sequelize.sync({ force: true });\n    await Libro.bulkCreate([\n        { Titulo: 'Cien años de soledad', Autor: 'Gabriel García Márquez', AnioPublicacion: 1967 },\n        { Titulo: 'Don Quijote de la Mancha', Autor: 'Miguel de Cervantes', AnioPublicacion: 1605 },\n        { Titulo: '1984', Autor: 'George Orwell', AnioPublicacion: 1949 },\n        { Titulo: 'Orgullo y prejuicio', Autor: 'Jane Austen', AnioPublicacion: 1813 },\n        { Titulo: 'El gran Gatsby', Autor: 'F. Scott Fitzgerald', AnioPublicacion: 1925 },\n        { Titulo: 'El principito', Autor: 'Antoine de Saint-Exupéry', AnioPublicacion: 1943 },\n        { Titulo: 'El hobbit', Autor: 'J.R.R. Tolkien', AnioPublicacion: 1937 },\n        { Titulo: 'Rayuela', Autor: 'Julio Cortázar', AnioPublicacion: 1963 }\n    ]);\n}\n\nmodule.exports = { Libro, iniciar };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/libros",
+       "espera": {
+        "status": 200,
+        "cantidad": 8,
+        "orden": "IdLibro"
+       },
+       "ok": "Sin filtro, los 8 libros por IdLibro"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/libros?search=el",
+       "espera": {
+        "status": 200,
+        "cantidad": 4,
+        "todos": {
+         "Titulo": "~el"
+        }
+       },
+       "ok": "`?search=el` → los 4 que tienen «el»"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/libros?search=EL",
+       "espera": {
+        "status": 200,
+        "cantidad": 4
+       },
+       "ok": "Con mayúsculas, los mismos 4"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/libros?search=zzz",
+       "espera": {
+        "status": 200,
+        "cantidad": 0
+       },
+       "ok": "`?search=zzz` → lista vacía"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "req\\.query",
+       "ok": "Lee `req.query`",
+       "error": "El texto de búsqueda llega en `req.query.search`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "order\\s*:\\s*\\[\\s*\\[\\s*['\\\"]IdLibro['\\\"]",
+       "ok": "Ordena por IdLibro",
+       "error": "Falta `order: [['IdLibro', 'ASC']]`"
+      }
+     ],
+     "parte": 3
+    },
+    {
+     "id": "d3.3",
+     "tema": "Simulacro · Canchas",
+     "titulo": "reservas de jugadores que empiezan con…",
+     "tipo": "codigo",
+     "principal": "app.js",
+     "donde": "`services/reservas.service.js` → `getAllByJugador`",
+     "consigna": "Completá `getAllByJugador(jugador)` en el service: las reservas de los jugadores cuyo nombre **comienza** con el valor recibido, ordenadas por fecha y cancha (como `getAll`).\n\nLa ruta (`routes/reservas.routes.js`) ya llama al service cuando viene `?jugador=`.",
+     "datos": "Jugadores: Lucía Torres, Marcos Díaz, Martina Sosa, Pablo Ríos, Mateo Vega, Sofía Luna, Andrés Paz y Olga Ortiz.",
+     "pasos": [
+      "`return await Reserva.findAll({ where: { ... }, order: [...] });`",
+      "`where: { nombreJugador: { [Op.startsWith]: jugador } }`",
+      "El mismo `order` que `getAll`."
+     ],
+     "pistas": [
+      "«Comienza con» no es «contiene»: `%Ortiz%` encontraría a Olga Ortiz buscando «Ortiz».",
+      "`Op.startsWith` equivale a `LIKE 'texto%'`."
+     ],
+     "archivos": [
+      {
+       "nombre": "services/reservas.service.js",
+       "inicial": "import { Op } from 'sequelize';\nimport Reserva from '../models/reserva.js';\n\n// Todas las reservas, por fecha y cancha\nasync function getAll() {\n    return await Reserva.findAll({ order: [['fechaReserva', 'ASC'], ['numeroCancha', 'ASC']] });\n}\n\n// Solo las de jugadores cuyo nombre COMIENZA con el valor recibido (mismo orden)\nasync function getAllByJugador(jugador) {\n\n}\n\nexport default { getAll, getAllByJugador };\n",
+       "solucion": "import { Op } from 'sequelize';\nimport Reserva from '../models/reserva.js';\n\n// Todas las reservas, por fecha y cancha\nasync function getAll() {\n    return await Reserva.findAll({ order: [['fechaReserva', 'ASC'], ['numeroCancha', 'ASC']] });\n}\n\n// Solo las de jugadores cuyo nombre COMIENZA con el valor recibido (mismo orden)\nasync function getAllByJugador(jugador) {\n    return await Reserva.findAll({\n        where: { nombreJugador: { [Op.startsWith]: jugador } },\n        order: [['fechaReserva', 'ASC'], ['numeroCancha', 'ASC']]\n    });\n}\n\nexport default { getAll, getAllByJugador };\n"
+      },
+      {
+       "nombre": "models/reserva.js",
+       "inicial": "import { DataTypes } from 'sequelize';\nimport sequelize from '../db/db.js';\n\nconst Reserva = sequelize.define('Reserva', {\n    idReserva: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n    fechaReserva: { type: DataTypes.DATE, allowNull: false },\n    nombreJugador: { type: DataTypes.STRING(30), allowNull: false, validate: { len: [1, 30] } },\n    numeroCancha: { type: DataTypes.INTEGER, allowNull: false },\n    cantidadHoras: { type: DataTypes.INTEGER, allowNull: false },\n    pagada: { type: DataTypes.BOOLEAN, allowNull: false },\n    importe: { type: DataTypes.DECIMAL(10, 2) }\n}, {\n    tableName: 'Reservas',\n    timestamps: false\n});\n\nexport default Reserva;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "routes/reservas.routes.js",
+       "inicial": "import express from 'express';\nimport reservasService from '../services/reservas.service.js';\n\nconst router = express.Router();\n\n// GET /api/reservas            -> todas\n// GET /api/reservas?jugador=.. -> las de jugadores que empiezan con ese texto\nrouter.get('/', async (req, res) => {\n    try {\n        const { jugador } = req.query;\n        const reservas = jugador\n            ? await reservasService.getAllByJugador(jugador)\n            : await reservasService.getAll();\n        res.json(reservas);\n    } catch (error) {\n        res.status(500).json({ error: error.message });\n    }\n});\n\nexport default router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app.js",
+       "inicial": "import express from 'express';\nimport cors from 'cors';\nimport sequelize from './db/db.js';\nimport Reserva from './models/reserva.js';\nimport reservasRouter from './routes/reservas.routes.js';\n\nconst app = express();\nconst PORT = 3000;\n\napp.use(cors());\napp.use(express.json());\napp.use('/api/reservas', reservasRouter);\n\n// La base es en memoria: hay que crear la tabla y cargar los datos al arrancar\nasync function iniciarBase() {\n    await sequelize.sync({ force: true });\n    await Reserva.bulkCreate([\n        { fechaReserva: '2025-04-28 13:00', nombreJugador: 'Lucía Torres', numeroCancha: 1, cantidadHoras: 1, pagada: false },\n        { fechaReserva: '2025-04-28 14:00', nombreJugador: 'Marcos Díaz', numeroCancha: 2, cantidadHoras: 1, pagada: false },\n        { fechaReserva: '2025-04-28 15:00', nombreJugador: 'Martina Sosa', numeroCancha: 1, cantidadHoras: 1, pagada: false },\n        { fechaReserva: '2025-04-28 16:00', nombreJugador: 'Pablo Ríos', numeroCancha: 2, cantidadHoras: 2, pagada: false },\n        { fechaReserva: '2025-04-28 17:00', nombreJugador: 'Mateo Vega', numeroCancha: 1, cantidadHoras: 1, pagada: true, importe: 18000 },\n        { fechaReserva: '2025-04-28 18:00', nombreJugador: 'Sofía Luna', numeroCancha: 2, cantidadHoras: 1, pagada: true, importe: 18000 },\n        { fechaReserva: '2025-04-28 19:00', nombreJugador: 'Andrés Paz', numeroCancha: 1, cantidadHoras: 2, pagada: true, importe: 35000 },\n        { fechaReserva: '2025-04-28 20:00', nombreJugador: 'Olga Ortiz', numeroCancha: 2, cantidadHoras: 3, pagada: false }\n    ]);\n}\n\niniciarBase().then(() => {\n    app.listen(PORT, () => console.log(`Servidor escuchando en http://localhost:${PORT}`));\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "db/db.js",
+       "inicial": "import { Sequelize } from 'sequelize';\n\n// Base de datos en memoria: se crea vacía cada vez que arranca el servidor\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: ':memory:', logging: false });\n\nexport default sequelize;\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/reservas",
+       "espera": {
+        "status": 200,
+        "cantidad": 8,
+        "orden": "fechaReserva"
+       },
+       "ok": "Sin filtro, las 8 reservas por fecha"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/reservas?jugador=Ma",
+       "espera": {
+        "status": 200,
+        "cantidad": 3,
+        "todos": {
+         "nombreJugador": "^Ma"
+        }
+       },
+       "ok": "`?jugador=Ma` → Marcos, Martina y Mateo"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/reservas?jugador=ma",
+       "espera": {
+        "status": 200,
+        "cantidad": 3
+       },
+       "ok": "Con minúscula, los mismos 3"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/reservas?jugador=Ortiz",
+       "espera": {
+        "status": 200,
+        "cantidad": 0
+       },
+       "ok": "`?jugador=Ortiz` → ninguna (Olga Ortiz no **empieza** con «Ortiz»)",
+       "error": "`?jugador=Ortiz` no tiene que traer nada: es «comienza con», no «contiene»"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "nombreJugador",
+       "ok": "Filtra por `nombreJugador`",
+       "error": "El filtro va sobre `nombreJugador`"
+      }
+     ],
+     "parte": 3
+    },
+    {
+     "id": "d3.4",
+     "tema": "Simulacro · Starbucks",
+     "titulo": "locales con texto y semihemisferio",
+     "tipo": "codigo",
+     "principal": "app.js",
+     "donde": "`routes/locales.routes.js` → `semiHemisferio` y `GET /api/locales`",
+     "consigna": "Del simulacro Starbucks:\n1. `semiHemisferio(lat, lon)`: latitud ≥ 0 es Norte (N), si no Sur (S); longitud ≥ 0 es Este (E), si no Oeste (O). Devuelve, por ejemplo, `'Sudoeste (SO)'`.\n2. `GET /api/locales`: los primeros **15** locales. Con `?texto=`, los que lo tienen en el nombre **o** en la ciudad; con `?hemisferio=NE|NO|SE|SO`, los de ese semihemisferio (por el signo de latitud y longitud).\n3. Cada local va como `{ nombre, direccion, ciudad, pais, semiHemisferio }`, con el nombre completo del país (`countries`).",
+     "datos": "19 locales: 4 en Córdoba (AR), 1 en Córdoba (México), 3 en Buenos Aires, Santiago, Seattle, New York, Madrid, Barcelona, Alicante, Tokyo (2), Sydney, Melbourne y Shanghai.",
+     "pasos": [
+      "`const sigla = (lat >= 0 ? 'N' : 'S') + (lon >= 0 ? 'E' : 'O');` y `return `${NOMBRES[sigla]} (${sigla})`;`",
+      "`const where = {};` y si vino `texto`: `where[Op.or] = [{ storeName: { [Op.like]: `%${texto}%` } }, { city: { [Op.like]: `%${texto}%` } }];`",
+      "Si vino `hemisferio`: `where.latitude = hemisferio[0] === 'N' ? { [Op.gte]: 0 } : { [Op.lt]: 0 };` y lo mismo con `longitude` y `hemisferio[1] === 'E'`.",
+      "`const locales = await StarbucksStore.findAll({ where, limit: 15 });`",
+      "`res.json(locales.map(l => ({ nombre: l.storeName, direccion: l.streetAddress, ciudad: l.city, pais: countries[l.country] ?? l.country, semiHemisferio: semiHemisferio(l.latitude, l.longitude) })));`"
+     ],
+     "pistas": [
+      "«Nombre **o** ciudad»: `Op.or` con una lista de condiciones, puesto como clave del `where`: `where[Op.or] = [...]`.",
+      "Córdoba de México está en el Norte y el Oeste: con `?texto=cordoba&hemisferio=SO` no tiene que aparecer.",
+      "El país viene como código (`AR`): `countries['AR']` es `'Argentina'`."
+     ],
+     "archivos": [
+      {
+       "nombre": "routes/locales.routes.js",
+       "inicial": "import express from 'express';\nimport { Op } from 'sequelize';\nimport StarbucksStore from '../models/starbucksStore.js';\nimport countries from '../data/countries.js';\n\nconst router = express.Router();\n\nconst NOMBRES = { NE: 'Noreste', NO: 'Noroeste', SE: 'Sudeste', SO: 'Sudoeste' };\n\n// Latitud positiva = Norte, negativa = Sur; longitud positiva = Este, negativa = Oeste.\n// Devuelve el texto del semihemisferio, por ejemplo 'Sudoeste (SO)'\nfunction semiHemisferio(lat, lon) {\n\n}\n\n// GET /api/locales                              -> los primeros 15 locales\n// GET /api/locales?texto=...&hemisferio=NE|NO|SE|SO -> los primeros 15 que cumplan los filtros\n//   texto: que el nombre (storeName) o la ciudad (city) lo contengan\n// Cada local se devuelve como { nombre, direccion, ciudad, pais (nombre completo), semiHemisferio }\nrouter.get('/', async (req, res) => {\n\n});\n\nexport default router;\n",
+       "solucion": "import express from 'express';\nimport { Op } from 'sequelize';\nimport StarbucksStore from '../models/starbucksStore.js';\nimport countries from '../data/countries.js';\n\nconst router = express.Router();\n\nconst NOMBRES = { NE: 'Noreste', NO: 'Noroeste', SE: 'Sudeste', SO: 'Sudoeste' };\n\n// Latitud positiva = Norte, negativa = Sur; longitud positiva = Este, negativa = Oeste.\n// Devuelve el texto del semihemisferio, por ejemplo 'Sudoeste (SO)'\nfunction semiHemisferio(lat, lon) {\n    const sigla = (lat >= 0 ? 'N' : 'S') + (lon >= 0 ? 'E' : 'O');\n    return `${NOMBRES[sigla]} (${sigla})`;\n}\n\n// GET /api/locales                              -> los primeros 15 locales\n// GET /api/locales?texto=...&hemisferio=NE|NO|SE|SO -> los primeros 15 que cumplan los filtros\n//   texto: que el nombre (storeName) o la ciudad (city) lo contengan\n// Cada local se devuelve como { nombre, direccion, ciudad, pais (nombre completo), semiHemisferio }\nrouter.get('/', async (req, res) => {\n    try {\n        const { texto, hemisferio } = req.query;\n        const where = {};\n        if (texto) {\n            where[Op.or] = [\n                { storeName: { [Op.like]: `%${texto}%` } },\n                { city: { [Op.like]: `%${texto}%` } }\n            ];\n        }\n        if (hemisferio && NOMBRES[hemisferio]) {\n            where.latitude = hemisferio[0] === 'N' ? { [Op.gte]: 0 } : { [Op.lt]: 0 };\n            where.longitude = hemisferio[1] === 'E' ? { [Op.gte]: 0 } : { [Op.lt]: 0 };\n        }\n        const locales = await StarbucksStore.findAll({ where, limit: 15 });\n        res.json(locales.map(l => ({\n            nombre: l.storeName,\n            direccion: l.streetAddress,\n            ciudad: l.city,\n            pais: countries[l.country] ?? l.country,\n            semiHemisferio: semiHemisferio(l.latitude, l.longitude)\n        })));\n    } catch (error) {\n        res.status(500).json({ error: error.message });\n    }\n});\n\nexport default router;\n"
+      },
+      {
+       "nombre": "app.js",
+       "inicial": "import express from 'express';\nimport sequelize from './data/database.js';\nimport StarbucksStore from './models/starbucksStore.js';\nimport localesRouter from './routes/locales.routes.js';\n\nconst app = express();\napp.use(express.json());\napp.use(express.static('public'));\napp.use('/api/locales', localesRouter);\n\n// La base del simulacro tiene más de 25.000 locales; para probar alcanza con estos\nconst L = (n, nombre, dir, ciudad, pais, lat, lon) => ({ storeNumber: String(n), storeName: nombre, streetAddress: dir, city: ciudad, country: pais, latitude: lat, longitude: lon });\nasync function iniciar() {\n    await sequelize.sync({ force: true });\n    await StarbucksStore.bulkCreate([\n        L(1, 'Patio Olmos', 'Vélez Sarsfield 361', 'Cordoba', 'AR', -31.42, -64.19),\n        L(2, 'Nuevocentro', 'Duarte Quirós 1400', 'Cordoba', 'AR', -31.41, -64.21),\n        L(3, 'Dino Mall', 'Rancagua 2250', 'Cordoba', 'AR', -31.36, -64.15),\n        L(4, 'Alto Palermo', 'Santa Fe 3253', 'Buenos Aires', 'AR', -34.59, -58.41),\n        L(5, 'Plaza de Mayo', 'Bolívar 1', 'Buenos Aires', 'AR', -34.61, -58.37),\n        L(6, 'Costanera Center', 'Andrés Bello 2425', 'Santiago', 'CL', -33.42, -70.61),\n        L(7, 'Plaza Cordoba', 'Av. 1 y Calle 5', 'Cordoba', 'MX', 18.89, -96.93),\n        L(8, 'Pike Place', '1912 Pike Pl', 'Seattle', 'US', 47.61, -122.34),\n        L(9, 'Times Square', '1585 Broadway', 'New York', 'US', 40.76, -73.98),\n        L(10, 'Gran Vía', 'Gran Vía 28', 'Madrid', 'ES', 40.42, -3.70),\n        L(11, 'Plaza Catalunya', 'Plaça de Catalunya 3', 'Barcelona', 'ES', 41.39, 2.17),\n        L(12, 'Rambla Alicante', 'Rambla de Méndez Núñez 5', 'Alicante', 'ES', 38.35, -0.48),\n        L(13, 'Shibuya Tsutaya', '21-6 Udagawacho', 'Tokyo', 'JP', 35.66, 139.70),\n        L(14, 'Ginza', '6-10-1 Ginza', 'Tokyo', 'JP', 35.67, 139.76),\n        L(15, 'Pitt Street', '200 Pitt St', 'Sydney', 'AU', -33.87, 151.21),\n        L(16, 'Melbourne Central', '211 La Trobe St', 'Melbourne', 'AU', -37.81, 144.96),\n        L(17, 'Shanghai Roastery', '789 Nanjing Rd', 'Shanghai', 'CN', 31.23, 121.47),\n        L(18, 'Obelisco', 'Corrientes 1000', 'Buenos Aires', 'AR', -34.60, -58.38),\n        L(19, 'Buen Pastor', 'Hipólito Yrigoyen 325', 'Cordoba', 'AR', -31.42, -64.18)\n    ]);\n}\n\niniciar().then(() => app.listen(3000, () => console.log('Servidor en http://localhost:3000')));\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "models/starbucksStore.js",
+       "inicial": "import { DataTypes } from 'sequelize';\nimport sequelize from '../data/database.js';\n\n// El modelo StarbucksStore mapeado a la tabla STARBUCKS_DIRECTORY (field: el nombre de la columna)\nconst StarbucksStore = sequelize.define('StarbucksStore', {\n    storeNumber: { type: DataTypes.TEXT, primaryKey: true, field: 'STORE_NUMBER' },\n    storeName: { type: DataTypes.TEXT, field: 'STORE_NAME' },\n    streetAddress: { type: DataTypes.TEXT, field: 'STREET_ADDRESS' },\n    city: { type: DataTypes.TEXT, field: 'CITY' },\n    province: { type: DataTypes.TEXT, field: 'PROVINCE' },\n    country: { type: DataTypes.TEXT, field: 'COUNTRY' },\n    postcode: { type: DataTypes.TEXT, field: 'POSTCODE' },\n    longitude: { type: DataTypes.REAL, field: 'LONGITUDE' },\n    latitude: { type: DataTypes.REAL, field: 'LATITUDE' }\n}, {\n    tableName: 'STARBUCKS_DIRECTORY',\n    timestamps: false\n});\n\nexport default StarbucksStore;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "data/countries.js",
+       "inicial": "// El diccionario de la cátedra tiene todos los países; acá, los de los datos de prueba\nconst countries = { AR: 'Argentina', CL: 'Chile', ES: 'España', US: 'Estados Unidos', MX: 'México', JP: 'Japón', AU: 'Australia', CN: 'China' };\n\nexport default countries;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "data/database.js",
+       "inicial": "import { Sequelize } from 'sequelize';\n\n// En el simulacro: storage: './data/db.sqlite' (la base ya trae la tabla STARBUCKS_DIRECTORY)\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: './data/db.sqlite', logging: false });\n\nexport default sequelize;\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/locales",
+       "espera": {
+        "status": 200,
+        "cantidad": 15,
+        "incluye": {
+         "nombre": "Patio Olmos",
+         "ciudad": "Cordoba",
+         "pais": "Argentina",
+         "semiHemisferio": "Sudoeste (SO)"
+        }
+       },
+       "ok": "Sin filtros, los primeros 15"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/locales?texto=cordoba",
+       "espera": {
+        "status": 200,
+        "cantidad": 5
+       },
+       "ok": "`?texto=cordoba` → los 5 de Córdoba (4 de Argentina y 1 de México)"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/locales?texto=cordoba&hemisferio=SO",
+       "espera": {
+        "status": 200,
+        "cantidad": 4,
+        "todos": {
+         "semiHemisferio": "Sudoeste (SO)",
+         "pais": "Argentina"
+        }
+       },
+       "ok": "Con `hemisferio=SO`, sin el de México"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/locales?hemisferio=NE",
+       "espera": {
+        "status": 200,
+        "cantidad": 4,
+        "todos": {
+         "semiHemisferio": "Noreste (NE)"
+        }
+       },
+       "ok": "`?hemisferio=NE` → Barcelona, Tokyo y Shanghai"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/locales?texto=plaza",
+       "espera": {
+        "status": 200,
+        "cantidad": 3,
+        "todos": {
+         "nombre": "~plaza"
+        }
+       },
+       "ok": "`?texto=plaza` busca en el nombre: Plaza de Mayo, Plaza Cordoba y Plaza Catalunya"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "limit\\s*:\\s*15",
+       "ok": "Los primeros 15",
+       "error": "Falta `limit: 15`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "Op\\.or",
+       "ok": "Nombre o ciudad con `Op.or`",
+       "error": "«En el nombre o en la ciudad» se hace con `Op.or`"
+      }
+     ],
+     "parte": 3
+    }
+   ],
+   "n": 3
+  },
+  {
+   "id": "porid",
+   "titulo": "Uno por id y los códigos de estado",
+   "corto": "GET /:id y 404",
+   "pestana": "Por id",
+   "explicacion": "`GET /api/pacientes/:id` busca con `findByPk(req.params.id)`; si no está, `return res.status(404).json(...)`. Y qué código va en cada caso: 200, 201, 204, 400, 404 y 500.",
+   "leccion": {
+    "que": "Para traer **uno**, el id va en la ruta (`/api/pacientes/3`) y se busca por clave primaria con `findByPk`. Si no existe, `findByPk` devuelve `null`: hay que responder **404**, no un 200 vacío.\nEl código de estado es parte de la respuesta: los `.http` del parcial y el frontend lo miran.",
+    "consta": [
+     [
+      "La ruta con :id",
+      "`app.get('/api/pacientes/:id', ...)`: el número llega en `req.params.id` (como texto, `'3'`; `findByPk` lo acepta igual)."
+     ],
+     [
+      "findByPk",
+      "`await Paciente.findByPk(req.params.id)`: el objeto, o `null` si no está."
+     ],
+     [
+      "El 404",
+      "`if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });` El `return` corta la función."
+     ],
+     [
+      "El 200",
+      "`res.json(paciente)`: si no se dice otra cosa, es 200."
+     ],
+     [
+      "El try / catch",
+      "Un error de la base (o de validación) cae en el `catch`: ahí va el 500 (o el 400 si son datos mal mandados)."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "index.js",
+     "origen": "Simulacro Veterinaria",
+     "codigo": "app.get('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        res.json(paciente);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener el paciente' });\n    }\n});",
+     "marcas": [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       5,
+       2,
+       2
+      ],
+      [
+       2,
+       3,
+       3
+      ],
+      [
+       3,
+       4,
+       4
+      ],
+      [
+       4,
+       5,
+       5
+      ],
+      [
+       5,
+       6,
+       8
+      ]
+     ]
+    },
+    "ojo": [
+     "Sin el `return` antes del 404, sigue y hace `res.json(null)`: «Cannot set headers after they are sent».",
+     "`findAll({ where: { IdPaciente: id } })` devuelve una **lista** (`[{…}]`), no el objeto: para uno solo, `findByPk` o `findOne`.",
+     "Sin `await`, `paciente` es una promesa (nunca `null`) y `res.json` manda `{}`."
+    ],
+    "parcial": "Veterinaria: `GET /api/pacientes/:id` para cargar el formulario de edición. Recuperatorio: el `PUT` y el `DELETE` buscan por id y responden 404 si no está."
+   },
+   "ejercicios": [
+    {
+     "id": "d4.1",
+     "tema": "Simulacro · Veterinaria",
+     "titulo": "un paciente por id",
+     "tipo": "codigo",
+     "principal": "index.js",
+     "donde": "`index.js` → `GET /api/pacientes/:id`",
+     "consigna": "Escribí `GET /api/pacientes/:id`: el paciente con ese `IdPaciente`, o **404** con `{ error: 'Paciente no encontrado' }` si no existe. Si falla la base, 500.",
+     "pasos": [
+      "`app.get('/api/pacientes/:id', async (req, res) => { try { ... } catch (error) { ... } });`",
+      "`const paciente = await Paciente.findByPk(req.params.id);`",
+      "`if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });`",
+      "`res.json(paciente);`"
+     ],
+     "pistas": [
+      "`findByPk` busca por la clave primaria, se llame como se llame (`IdPaciente`).",
+      "El `return` del 404 es lo que evita responder dos veces."
+     ],
+     "archivos": [
+      {
+       "nombre": "index.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');\nconst Paciente = require('./models/paciente');\nconst iniciar = require('./datos');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\n// GET /api/pacientes                 -> todos\n// GET /api/pacientes?propietario=... -> los que tienen ese texto en Propietario\napp.get('/api/pacientes', async (req, res) => {\n    try {\n        const { propietario } = req.query;\n        const where = propietario ? { Propietario: { [Op.like]: `%${propietario}%` } } : {};\n        const pacientes = await Paciente.findAll({ where, order: [['IdPaciente', 'ASC']] });\n        res.json(pacientes);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los pacientes' });\n    }\n});\n\n// GET /api/pacientes/:id -> un paciente por su IdPaciente (404 si no existe)\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de la veterinaria en http://localhost:${port}`));\n});\n",
+       "solucion": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');\nconst Paciente = require('./models/paciente');\nconst iniciar = require('./datos');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\n// GET /api/pacientes                 -> todos\n// GET /api/pacientes?propietario=... -> los que tienen ese texto en Propietario\napp.get('/api/pacientes', async (req, res) => {\n    try {\n        const { propietario } = req.query;\n        const where = propietario ? { Propietario: { [Op.like]: `%${propietario}%` } } : {};\n        const pacientes = await Paciente.findAll({ where, order: [['IdPaciente', 'ASC']] });\n        res.json(pacientes);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los pacientes' });\n    }\n});\n\n// GET /api/pacientes/:id -> uno solo (404 si no existe)\napp.get('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        res.json(paciente);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener el paciente' });\n    }\n});\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de la veterinaria en http://localhost:${port}`));\n});\n"
+      },
+      {
+       "nombre": "models/paciente.js",
+       "inicial": "const { DataTypes } = require('sequelize');\nconst sequelize = require('../db');\n\n// El modelo Paciente: IdPaciente (clave autoincremental), NombreMascota y Propietario (obligatorios)\n// y Telefono (opcional)\nconst Paciente = sequelize.define('Paciente', {\n    IdPaciente: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },\n    NombreMascota: { type: DataTypes.STRING, allowNull: false },\n    Propietario: { type: DataTypes.STRING, allowNull: false },\n    Telefono: { type: DataTypes.STRING }\n});\n\nmodule.exports = Paciente;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "datos.js",
+       "inicial": "// Crea la tabla y carga los pacientes de ejemplo (como seedDatabase en el proyecto inicial)\nconst sequelize = require('./db');\nconst Paciente = require('./models/paciente');\n\nasync function iniciar() {\n    await sequelize.sync({ force: true });\n    await Paciente.bulkCreate([\n        { NombreMascota: 'Firulais', Propietario: 'Ana Gómez', Telefono: '3511234567' },\n        { NombreMascota: 'Michi', Propietario: 'Carlos Pérez', Telefono: '3517654321' },\n        { NombreMascota: 'Luna', Propietario: 'Mariana López' },\n        { NombreMascota: 'Rocky', Propietario: 'Jorge Díaz', Telefono: '3415550000' }\n    ]);\n}\n\nmodule.exports = iniciar;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "db.js",
+       "inicial": "const { Sequelize } = require('sequelize');\n\n// Configuración de Sequelize con SQLite\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: './veterinaria.sqlite', logging: false });\n\nmodule.exports = sequelize;\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes/2",
+       "espera": {
+        "status": 200,
+        "igual": {
+         "IdPaciente": 2,
+         "NombreMascota": "Michi"
+        }
+       },
+       "ok": "`/api/pacientes/2` → Michi"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes/4",
+       "espera": {
+        "status": 200,
+        "igual": {
+         "IdPaciente": 4,
+         "NombreMascota": "Rocky"
+        }
+       },
+       "ok": "`/api/pacientes/4` → Rocky"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes/99",
+       "espera": {
+        "status": 404,
+        "igual": {
+         "error": "Paciente no encontrado"
+        }
+       },
+       "ok": "`/api/pacientes/99` → 404",
+       "error": "Un id que no existe tiene que dar 404"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes?propietario=ana",
+       "espera": {
+        "status": 200,
+        "cantidad": 2
+       },
+       "ok": "El listado sigue andando: `?propietario=ana` → 2"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "findByPk\\s*\\(\\s*req\\.params\\.id\\s*\\)",
+       "ok": "`findByPk(req.params.id)`",
+       "error": "Buscá con `Paciente.findByPk(req.params.id)`"
+      }
+     ],
+     "parte": 4
+    },
+    {
+     "id": "d4.2",
+     "tema": "Los códigos de estado",
+     "titulo": "¿qué código responde?",
+     "tipo": "clasificacion",
+     "pregunta": "¿Qué código de estado tiene que responder?",
+     "consigna": "Para cada caso, el código HTTP que corresponde.",
+     "opciones": [
+      "200",
+      "201",
+      "204",
+      "400",
+      "404",
+      "500"
+     ],
+     "resumen": "**2xx** salió bien (200 con datos, 201 creado, 204 sin cuerpo); **4xx** el pedido está mal (400 datos, 404 no existe); **5xx** falló el servidor.",
+     "items": [
+      {
+       "texto": "GET /api/autos/Wagon, sin autos de esa categoría",
+       "respuesta": "200",
+       "motivo": "Una lista vacía es una respuesta válida"
+      },
+      {
+       "texto": "POST /api/autos con todos los datos",
+       "respuesta": "201",
+       "motivo": "Created: `res.status(201).json(auto)`"
+      },
+      {
+       "texto": "DELETE /api/autos/2 que lo borró (sin cuerpo)",
+       "respuesta": "204",
+       "motivo": "No Content: `res.sendStatus(204)`"
+      },
+      {
+       "texto": "POST /api/autos sin fabricante",
+       "respuesta": "400",
+       "motivo": "Bad Request: el `create` falla por `allowNull: false`"
+      },
+      {
+       "texto": "PUT /api/autos/99 (no existe)",
+       "respuesta": "404",
+       "motivo": "`findByPk` devolvió `null`"
+      },
+      {
+       "texto": "GET /api/autoss (ruta mal escrita)",
+       "respuesta": "404",
+       "motivo": "Ninguna ruta coincide: Express responde «Cannot GET»"
+      },
+      {
+       "texto": "La base no se pudo abrir y salta el catch del GET",
+       "respuesta": "500",
+       "motivo": "Internal Server Error: el problema es del servidor"
+      },
+      {
+       "texto": "PUT /api/pacientes/2 que lo modificó y devuelve el paciente",
+       "respuesta": "200",
+       "motivo": "OK con el dato actualizado"
+      }
+     ],
+     "parte": 4
+    },
+    {
+     "id": "d4.3",
+     "tema": "Lo que llega en el pedido",
+     "titulo": "¿params, query o body?",
+     "tipo": "clasificacion",
+     "pregunta": "¿Dónde llega ese dato?",
+     "consigna": "Con rutas como `router.get('/:categoria')` y `router.put('/:id')`, ¿en qué parte de `req` llega cada dato?",
+     "opciones": [
+      "req.params",
+      "req.query",
+      "req.body"
+     ],
+     "resumen": "**params**: lo de la ruta (`/:id`); **query**: lo de después de `?`; **body**: el JSON de un POST o PUT (con `express.json()`).",
+     "items": [
+      {
+       "texto": "El 3 de PUT /api/autos/3",
+       "respuesta": "req.params",
+       "motivo": "`req.params.id`"
+      },
+      {
+       "texto": "SUV de GET /api/autos/SUV",
+       "respuesta": "req.params",
+       "motivo": "`req.params.categoria`"
+      },
+      {
+       "texto": "toyo de GET /api/autos/Pickup?fabricante=toyo",
+       "respuesta": "req.query",
+       "motivo": "`req.query.fabricante`"
+      },
+      {
+       "texto": "el de GET /api/libros?search=el",
+       "respuesta": "req.query",
+       "motivo": "`req.query.search`"
+      },
+      {
+       "texto": "{ \"anio\": 2023, \"fabricante\": \"Fiat\", … } de un POST",
+       "respuesta": "req.body",
+       "motivo": "Lo lee `express.json()`"
+      },
+      {
+       "texto": "Los datos nuevos de PUT /api/pacientes/2",
+       "respuesta": "req.body",
+       "motivo": "El id va en params; los datos, en el body"
+      },
+      {
+       "texto": "SO de GET /api/locales?hemisferio=SO",
+       "respuesta": "req.query",
+       "motivo": "`req.query.hemisferio`"
+      }
+     ],
+     "parte": 4
+    }
+   ],
+   "n": 4
+  },
+  {
+   "id": "post",
+   "titulo": "Crear: POST",
+   "corto": "POST",
+   "pestana": "POST",
+   "explicacion": "Los datos llegan en `req.body`; `Modelo.create({...})` los guarda y devuelve el objeto con su id. Se responde **201**; si el modelo los rechaza (falta uno obligatorio), el `catch` responde **400**.",
+   "leccion": {
+    "que": "El alta recibe el objeto en el cuerpo del pedido (JSON) y lo guarda con `create`. Las validaciones las hace el **modelo** (`allowNull: false`, `validate`): si algo no cumple, `create` tira un error y se responde 400.",
+    "consta": [
+     [
+      "La ruta",
+      "`router.post('/', async (req, res) => …)` (en el router de `/api/autos`)."
+     ],
+     [
+      "Los datos",
+      "`const { anio, fabricante, modelo, categoria } = req.body;`: tomar solo los campos del modelo (así nadie manda un `id`)."
+     ],
+     [
+      "create",
+      "`const auto = await Autos.create({ anio, fabricante, modelo, categoria });` devuelve el auto con su `id` nuevo."
+     ],
+     [
+      "El 201",
+      "`res.status(201).json(auto)`: «creado», con el objeto."
+     ],
+     [
+      "El 400",
+      "En el `catch`: `res.status(400).json({ error: err.message })`. El mensaje dice qué faltó («auto.fabricante cannot be null»)."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "app/routes/autos.routes.js",
+     "origen": "Recuperatorio 3K5 · endpoint 4.3",
+     "codigo": "router.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});",
+     "marcas": [
+      [
+       1,
+       1,
+       1
+      ],
+      [
+       2,
+       3,
+       3
+      ],
+      [
+       3,
+       4,
+       4
+      ],
+      [
+       4,
+       5,
+       5
+      ],
+      [
+       5,
+       6,
+       8
+      ]
+     ]
+    },
+    "ojo": [
+     "Sin `try / catch`, un `create` que falla deja el pedido sin respuesta (o en un 500 de Express) en vez del 400.",
+     "Sin `await`, se responde antes de guardar y el error de validación se pierde.",
+     "`Autos.create(req.body)` también anda, pero guarda lo que manden (por ejemplo, un `id` elegido por quien hace el pedido)."
+    ],
+    "parcial": "Recuperatorio 3K5: `POST /api/autos` (15 puntos). Veterinaria: el alta de pacientes, que el frontend llama desde el formulario."
+   },
+   "ejercicios": [
+    {
+     "id": "d5.1",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "crear un auto",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`app/routes/autos.routes.js` → el endpoint 4.3",
+     "consigna": "Escribí `POST /api/autos`: crea un auto con `anio`, `fabricante`, `modelo` y `categoria` del cuerpo y responde **201** con el auto creado. Si el modelo lo rechaza, **400** con `{ error: mensaje }`.",
+     "pasos": [
+      "`router.post('/', async (req, res) => { try { ... } catch (err) { ... } });`",
+      "`const { anio, fabricante, modelo, categoria } = req.body;`",
+      "`const auto = await Autos.create({ anio, fabricante, modelo, categoria });`",
+      "`res.status(201).json(auto);`",
+      "En el `catch`: `res.status(400).json({ error: err.message });`"
+     ],
+     "pistas": [
+      "El modelo ya tiene `allowNull: false` en todo: si falta un dato, `create` tira error solo.",
+      "`router.post('/')` es `/api/autos` (el prefijo lo pone `server.js`)."
+     ],
+     "archivos": [
+      {
+       "nombre": "app/routes/autos.routes.js",
+       "inicial": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body (201; si faltan datos, 400)\n\nmodule.exports = router;\n",
+       "solucion": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\nmodule.exports = router;\n"
+      },
+      {
+       "nombre": "server.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Cada router atiende lo que empieza con su prefijo\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/auto.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/categoria.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            descripcion: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/routes/categorias.routes.js",
+       "inicial": "const express = require('express');\nconst { Categorias } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.6 GET /api/categorias -> todas las categorías\nrouter.get('/', async (req, res) => {\n    const categorias = await Categorias.findAll();\n    res.json(categorias);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/db/setup.js",
+       "inicial": "// La base del parcial (datos/autos.db) ya trae los datos. Acá se arma con algunos autos para probar.\nconst { Sequelize } = require('sequelize');\nconst AutoModel = require('../models/auto.model');\nconst CategoriaModel = require('../models/categoria.model');\n\nconst sequelize = new Sequelize({\n    dialect: 'sqlite',\n    storage: './datos/autos.db',\n    logging: false\n});\n\nconst Autos = AutoModel(sequelize);\nconst Categorias = CategoriaModel(sequelize);\n\nconst iniciar = async () => {\n    await sequelize.sync({ force: true });\n    await Categorias.bulkCreate(['SUV', 'Sedan', 'Coupe', 'Pickup', 'Van/Minivan', 'Convertible', 'Hatchback', 'Wagon']\n        .map(descripcion => ({ descripcion })));\n    await Autos.bulkCreate([\n        { anio: 2020, fabricante: 'Audi', modelo: 'Q3', categoria: 'SUV' },\n        { anio: 2021, fabricante: 'Toyota', modelo: 'Tacoma Access Cab', categoria: 'Pickup' },\n        { anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' },\n        { anio: 2018, fabricante: 'Ford', modelo: 'Ranger', categoria: 'Pickup' },\n        { anio: 2022, fabricante: 'Honda', modelo: 'Civic', categoria: 'Sedan' },\n        { anio: 2017, fabricante: 'Volkswagen', modelo: 'Golf', categoria: 'Hatchback' }\n    ]);\n};\n\nmodule.exports = { iniciar, Autos, Categorias };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "POST",
+       "url": "/api/autos",
+       "body": {
+        "anio": 2023,
+        "fabricante": "Fiat",
+        "modelo": "Cronos",
+        "categoria": "Sedan"
+       },
+       "espera": {
+        "status": 201,
+        "igual": {
+         "id": 7,
+         "fabricante": "Fiat",
+         "modelo": "Cronos"
+        }
+       },
+       "ok": "Crea el auto: 201 con su id nuevo"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos",
+       "espera": {
+        "status": 200,
+        "cantidad": 7
+       },
+       "ok": "Ahora hay 7"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Sedan",
+       "espera": {
+        "status": 200,
+        "cantidad": 2,
+        "incluye": {
+         "modelo": "Cronos"
+        }
+       },
+       "ok": "Y aparece en su categoría"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/autos",
+       "body": {
+        "anio": 2024,
+        "fabricante": "Fiat",
+        "categoria": "SUV"
+       },
+       "espera": {
+        "status": 400
+       },
+       "ok": "Sin modelo → 400",
+       "error": "Sin modelo tiene que responder 400 (¿falta el `try / catch`?)"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos",
+       "espera": {
+        "status": 200,
+        "cantidad": 7
+       },
+       "ok": "El que falló no se guardó: siguen 7"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "status\\s*\\(\\s*201\\s*\\)",
+       "ok": "Responde 201",
+       "error": "Al crear se responde `res.status(201)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "catch",
+       "ok": "Con `try / catch`",
+       "error": "Falta el `try / catch` para el 400"
+      }
+     ],
+     "parte": 5
+    },
+    {
+     "id": "d5.2",
+     "tema": "Simulacro · Veterinaria",
+     "titulo": "alta de un paciente",
+     "tipo": "codigo",
+     "principal": "index.js",
+     "donde": "`index.js` → `POST /api/pacientes`",
+     "consigna": "Escribí `POST /api/pacientes`: crea el paciente con `NombreMascota`, `Propietario` y `Telefono` del cuerpo y responde 201. Si faltan datos obligatorios, 400 con `{ error: 'Datos inválidos: NombreMascota y Propietario son obligatorios' }`.",
+     "pasos": [
+      "`app.post('/api/pacientes', async (req, res) => { try { ... } catch (error) { ... } });`",
+      "`const { NombreMascota, Propietario, Telefono } = req.body;`",
+      "`const nuevo = await Paciente.create({ NombreMascota, Propietario, Telefono });`",
+      "`res.status(201).json(nuevo);` y el 400 en el `catch`."
+     ],
+     "pistas": [
+      "El teléfono es opcional: si no viene, `Telefono` es `undefined` y se guarda `null`."
+     ],
+     "archivos": [
+      {
+       "nombre": "index.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');\nconst Paciente = require('./models/paciente');\nconst iniciar = require('./datos');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\n// GET /api/pacientes                 -> todos\n// GET /api/pacientes?propietario=... -> los que tienen ese texto en Propietario\napp.get('/api/pacientes', async (req, res) => {\n    try {\n        const { propietario } = req.query;\n        const where = propietario ? { Propietario: { [Op.like]: `%${propietario}%` } } : {};\n        const pacientes = await Paciente.findAll({ where, order: [['IdPaciente', 'ASC']] });\n        res.json(pacientes);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los pacientes' });\n    }\n});\n\n// GET /api/pacientes/:id -> uno solo (404 si no existe)\napp.get('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        res.json(paciente);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener el paciente' });\n    }\n});\n\n// POST /api/pacientes -> da de alta un paciente con los datos del body (201; 400 si faltan datos)\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de la veterinaria en http://localhost:${port}`));\n});\n",
+       "solucion": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');\nconst Paciente = require('./models/paciente');\nconst iniciar = require('./datos');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\n// GET /api/pacientes                 -> todos\n// GET /api/pacientes?propietario=... -> los que tienen ese texto en Propietario\napp.get('/api/pacientes', async (req, res) => {\n    try {\n        const { propietario } = req.query;\n        const where = propietario ? { Propietario: { [Op.like]: `%${propietario}%` } } : {};\n        const pacientes = await Paciente.findAll({ where, order: [['IdPaciente', 'ASC']] });\n        res.json(pacientes);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los pacientes' });\n    }\n});\n\n// GET /api/pacientes/:id -> uno solo (404 si no existe)\napp.get('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        res.json(paciente);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener el paciente' });\n    }\n});\n\n// POST /api/pacientes -> alta (201; 400 si faltan datos obligatorios)\napp.post('/api/pacientes', async (req, res) => {\n    try {\n        const { NombreMascota, Propietario, Telefono } = req.body;\n        const nuevo = await Paciente.create({ NombreMascota, Propietario, Telefono });\n        res.status(201).json(nuevo);\n    } catch (error) {\n        res.status(400).json({ error: 'Datos inválidos: NombreMascota y Propietario son obligatorios' });\n    }\n});\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de la veterinaria en http://localhost:${port}`));\n});\n"
+      },
+      {
+       "nombre": "models/paciente.js",
+       "inicial": "const { DataTypes } = require('sequelize');\nconst sequelize = require('../db');\n\n// El modelo Paciente: IdPaciente (clave autoincremental), NombreMascota y Propietario (obligatorios)\n// y Telefono (opcional)\nconst Paciente = sequelize.define('Paciente', {\n    IdPaciente: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },\n    NombreMascota: { type: DataTypes.STRING, allowNull: false },\n    Propietario: { type: DataTypes.STRING, allowNull: false },\n    Telefono: { type: DataTypes.STRING }\n});\n\nmodule.exports = Paciente;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "datos.js",
+       "inicial": "// Crea la tabla y carga los pacientes de ejemplo (como seedDatabase en el proyecto inicial)\nconst sequelize = require('./db');\nconst Paciente = require('./models/paciente');\n\nasync function iniciar() {\n    await sequelize.sync({ force: true });\n    await Paciente.bulkCreate([\n        { NombreMascota: 'Firulais', Propietario: 'Ana Gómez', Telefono: '3511234567' },\n        { NombreMascota: 'Michi', Propietario: 'Carlos Pérez', Telefono: '3517654321' },\n        { NombreMascota: 'Luna', Propietario: 'Mariana López' },\n        { NombreMascota: 'Rocky', Propietario: 'Jorge Díaz', Telefono: '3415550000' }\n    ]);\n}\n\nmodule.exports = iniciar;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "db.js",
+       "inicial": "const { Sequelize } = require('sequelize');\n\n// Configuración de Sequelize con SQLite\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: './veterinaria.sqlite', logging: false });\n\nmodule.exports = sequelize;\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "POST",
+       "url": "/api/pacientes",
+       "body": {
+        "NombreMascota": "Toby",
+        "Propietario": "Laura Ruiz",
+        "Telefono": "3516667777"
+       },
+       "espera": {
+        "status": 201,
+        "igual": {
+         "IdPaciente": 5,
+         "NombreMascota": "Toby",
+         "Telefono": "3516667777"
+        }
+       },
+       "ok": "Crea a Toby (201)"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes/5",
+       "espera": {
+        "status": 200,
+        "igual": {
+         "Propietario": "Laura Ruiz"
+        }
+       },
+       "ok": "Y se puede traer por id"
+      },
+      {
+       "metodo": "POST",
+       "url": "/api/pacientes",
+       "body": {
+        "Propietario": "Laura Ruiz"
+       },
+       "espera": {
+        "status": 400,
+        "igual": {
+         "error": "Datos inválidos: NombreMascota y Propietario son obligatorios"
+        }
+       },
+       "ok": "Sin nombre de la mascota → 400"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes",
+       "espera": {
+        "status": 200,
+        "cantidad": 5
+       },
+       "ok": "Quedan 5"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "status\\s*\\(\\s*201\\s*\\)",
+       "ok": "Responde 201",
+       "error": "Al crear se responde `res.status(201)`"
+      }
+     ],
+     "parte": 5
+    }
+   ],
+   "n": 5
+  },
+  {
+   "id": "putdelete",
+   "titulo": "Modificar y borrar: PUT y DELETE",
+   "corto": "PUT y DELETE",
+   "pestana": "PUT / DELETE",
+   "explicacion": "`PUT /:id`: `findByPk`, 404 si no está, `await objeto.update(req.body)` y se devuelve. `DELETE /:id`: `destroy({ where: { id } })` devuelve cuántos borró; 0 es 404.",
+   "leccion": {
+    "que": "Los dos necesitan el id en la ruta. El **PUT** busca el objeto, le aplica los datos nuevos y lo devuelve actualizado. El **DELETE** borra con `destroy` y responde sin datos (204) o con un mensaje.",
+    "consta": [
+     [
+      "Buscar",
+      "`const auto = await Autos.findByPk(req.params.id);` y `if (!auto) return res.status(404).json(...)`."
+     ],
+     [
+      "update",
+      "`await auto.update(req.body);` cambia solo lo que vino en el cuerpo y lo guarda."
+     ],
+     [
+      "Devolver",
+      "`res.json(auto)`: el objeto ya actualizado."
+     ],
+     [
+      "destroy",
+      "`const borrados = await Autos.destroy({ where: { id: req.params.id } });` devuelve la **cantidad** borrada."
+     ],
+     [
+      "0 es 404",
+      "`if (!borrados) return res.status(404).json(...)`; si borró, `res.sendStatus(204)` (sin cuerpo) o `res.json({ mensaje: '...' })`."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "app/routes/autos.routes.js",
+     "origen": "Recuperatorio 3K5 · endpoints 4.4 y 4.5",
+     "codigo": "router.put('/:id', async (req, res) => {\n    const auto = await Autos.findByPk(req.params.id);\n    if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });\n    await auto.update(req.body);\n    res.json(auto);\n});\n\nrouter.delete('/:id', async (req, res) => {\n    const borrados = await Autos.destroy({ where: { id: req.params.id } });\n    if (!borrados) return res.status(404).json({ error: 'Auto no encontrado' });\n    res.sendStatus(204);\n});",
+     "marcas": [
+      [
+       1,
+       2,
+       3
+      ],
+      [
+       2,
+       4,
+       4
+      ],
+      [
+       3,
+       5,
+       5
+      ],
+      [
+       4,
+       9,
+       9
+      ],
+      [
+       5,
+       10,
+       11
+      ]
+     ]
+    },
+    "ojo": [
+     "`destroy()` **sin `where`** borra la tabla entera (Sequelize lo frena y pide `truncate: true`). Siempre con `where`.",
+     "`Autos.update(datos, { where })` (el del modelo) devuelve `[cantidad]`, no el objeto: para devolver el auto, el `update` del objeto encontrado.",
+     "`res.sendStatus(204)` ya responde: no se le agrega `.json(...)`."
+    ],
+    "parcial": "Recuperatorio 3K5: `PUT` y `DELETE` (10 puntos cada uno). 3K4: eliminar un libro (el frontend lo llama desde el botón de cada fila). Veterinaria: modificar desde el formulario."
+   },
+   "ejercicios": [
+    {
+     "id": "d6.1",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "actualizar un auto",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`app/routes/autos.routes.js` → el endpoint 4.4",
+     "consigna": "Escribí `PUT /api/autos/:id`: busca el auto, le aplica los datos del cuerpo y lo devuelve actualizado. Si no existe, 404 con `{ error: 'Auto no encontrado' }`; si los datos no son válidos, 400.",
+     "pasos": [
+      "`router.put('/:id', async (req, res) => { ... });`",
+      "`const auto = await Autos.findByPk(req.params.id);`",
+      "`if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });`",
+      "En un `try`: `await auto.update(req.body);` y `res.json(auto);`; en el `catch`, el 400."
+     ],
+     "pistas": [
+      "Con `{ modelo: 'Q5' }` en el cuerpo, solo cambia el modelo: lo demás queda igual."
+     ],
+     "archivos": [
+      {
+       "nombre": "app/routes/autos.routes.js",
+       "inicial": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.4 PUT /api/autos/:id -> actualiza el auto (404 si no existe)\n\nmodule.exports = router;\n",
+       "solucion": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.4 PUT /api/autos/:id -> actualiza un auto\nrouter.put('/:id', async (req, res) => {\n    const auto = await Autos.findByPk(req.params.id);\n    if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });\n    try {\n        await auto.update(req.body);\n        res.json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\nmodule.exports = router;\n"
+      },
+      {
+       "nombre": "server.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Cada router atiende lo que empieza con su prefijo\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/auto.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/categoria.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            descripcion: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/routes/categorias.routes.js",
+       "inicial": "const express = require('express');\nconst { Categorias } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.6 GET /api/categorias -> todas las categorías\nrouter.get('/', async (req, res) => {\n    const categorias = await Categorias.findAll();\n    res.json(categorias);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/db/setup.js",
+       "inicial": "// La base del parcial (datos/autos.db) ya trae los datos. Acá se arma con algunos autos para probar.\nconst { Sequelize } = require('sequelize');\nconst AutoModel = require('../models/auto.model');\nconst CategoriaModel = require('../models/categoria.model');\n\nconst sequelize = new Sequelize({\n    dialect: 'sqlite',\n    storage: './datos/autos.db',\n    logging: false\n});\n\nconst Autos = AutoModel(sequelize);\nconst Categorias = CategoriaModel(sequelize);\n\nconst iniciar = async () => {\n    await sequelize.sync({ force: true });\n    await Categorias.bulkCreate(['SUV', 'Sedan', 'Coupe', 'Pickup', 'Van/Minivan', 'Convertible', 'Hatchback', 'Wagon']\n        .map(descripcion => ({ descripcion })));\n    await Autos.bulkCreate([\n        { anio: 2020, fabricante: 'Audi', modelo: 'Q3', categoria: 'SUV' },\n        { anio: 2021, fabricante: 'Toyota', modelo: 'Tacoma Access Cab', categoria: 'Pickup' },\n        { anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' },\n        { anio: 2018, fabricante: 'Ford', modelo: 'Ranger', categoria: 'Pickup' },\n        { anio: 2022, fabricante: 'Honda', modelo: 'Civic', categoria: 'Sedan' },\n        { anio: 2017, fabricante: 'Volkswagen', modelo: 'Golf', categoria: 'Hatchback' }\n    ]);\n};\n\nmodule.exports = { iniciar, Autos, Categorias };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "PUT",
+       "url": "/api/autos/1",
+       "body": {
+        "modelo": "Q5"
+       },
+       "espera": {
+        "status": 200,
+        "igual": {
+         "id": 1,
+         "modelo": "Q5",
+         "fabricante": "Audi"
+        }
+       },
+       "ok": "`PUT /api/autos/1` cambia el modelo y devuelve el auto"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/SUV",
+       "espera": {
+        "status": 200,
+        "incluye": {
+         "modelo": "Q5"
+        }
+       },
+       "ok": "El cambio quedó guardado"
+      },
+      {
+       "metodo": "PUT",
+       "url": "/api/autos/1",
+       "body": {
+        "anio": 2024,
+        "categoria": "Coupe"
+       },
+       "espera": {
+        "status": 200,
+        "igual": {
+         "anio": 2024,
+         "categoria": "Coupe",
+         "modelo": "Q5"
+        }
+       },
+       "ok": "Otro cambio, de dos campos"
+      },
+      {
+       "metodo": "PUT",
+       "url": "/api/autos/99",
+       "body": {
+        "modelo": "X"
+       },
+       "espera": {
+        "status": 404
+       },
+       "ok": "Un id que no existe → 404"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "\\.put\\s*\\(\\s*['\\\"]/:id['\\\"]",
+       "ok": "Ruta `put('/:id')`",
+       "error": "Falta `router.put('/:id', ...)`"
+      }
+     ],
+     "parte": 6
+    },
+    {
+     "id": "d6.2",
+     "tema": "Recuperatorio 3K5 · Autos",
+     "titulo": "eliminar un auto",
+     "tipo": "codigo",
+     "principal": "server.js",
+     "donde": "`app/routes/autos.routes.js` → el endpoint 4.5",
+     "consigna": "Escribí `DELETE /api/autos/:id`: borra el auto y responde **204** sin cuerpo; si no existía, 404 con `{ error: 'Auto no encontrado' }`.",
+     "pasos": [
+      "`router.delete('/:id', async (req, res) => { ... });`",
+      "`const borrados = await Autos.destroy({ where: { id: req.params.id } });`",
+      "`if (!borrados) return res.status(404).json({ error: 'Auto no encontrado' });`",
+      "`res.sendStatus(204);`"
+     ],
+     "pistas": [
+      "`destroy` devuelve un número: 1 si lo borró, 0 si no estaba."
+     ],
+     "archivos": [
+      {
+       "nombre": "app/routes/autos.routes.js",
+       "inicial": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.4 PUT /api/autos/:id -> actualiza un auto\nrouter.put('/:id', async (req, res) => {\n    const auto = await Autos.findByPk(req.params.id);\n    if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });\n    try {\n        await auto.update(req.body);\n        res.json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.5 DELETE /api/autos/:id -> elimina el auto (204; 404 si no existe)\n\nmodule.exports = router;\n",
+       "solucion": "const express = require('express');\nconst { Op } = require('sequelize');\nconst { Autos } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.1 GET /api/autos -> todos los autos\nrouter.get('/', async (req, res) => {\n    const autos = await Autos.findAll();\n    res.json(autos);\n});\n\n// 4.2 GET /api/autos/:categoria?fabricante=...&modelo=...  (\"contiene\": LIKE %texto%)\nrouter.get('/:categoria', async (req, res) => {\n    const where = { categoria: req.params.categoria };\n    if (req.query.fabricante) where.fabricante = { [Op.like]: `%${req.query.fabricante}%` };\n    if (req.query.modelo) where.modelo = { [Op.like]: `%${req.query.modelo}%` };\n    const autos = await Autos.findAll({ where });\n    res.json(autos);\n});\n\n// 4.3 POST /api/autos -> crea un auto con los datos del body\nrouter.post('/', async (req, res) => {\n    try {\n        const { anio, fabricante, modelo, categoria } = req.body;\n        const auto = await Autos.create({ anio, fabricante, modelo, categoria });\n        res.status(201).json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.4 PUT /api/autos/:id -> actualiza un auto\nrouter.put('/:id', async (req, res) => {\n    const auto = await Autos.findByPk(req.params.id);\n    if (!auto) return res.status(404).json({ error: 'Auto no encontrado' });\n    try {\n        await auto.update(req.body);\n        res.json(auto);\n    } catch (err) {\n        res.status(400).json({ error: err.message });\n    }\n});\n\n// 4.5 DELETE /api/autos/:id -> elimina un auto\nrouter.delete('/:id', async (req, res) => {\n    const borrados = await Autos.destroy({ where: { id: req.params.id } });\n    if (!borrados) return res.status(404).json({ error: 'Auto no encontrado' });\n    res.sendStatus(204);\n});\n\nmodule.exports = router;\n"
+      },
+      {
+       "nombre": "server.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst autosRouter = require('./app/routes/autos.routes');\nconst categoriasRouter = require('./app/routes/categorias.routes');\n\nconst PORT = 3001;\n\n// Middlewares de Express.js\nconst app = express();\napp.use(express.json());\napp.use(cors());\n\nconst db = require('./app/db/setup');\ndb.iniciar();\n\n// Cada router atiende lo que empieza con su prefijo\napp.use('/api/autos', autosRouter);\napp.use('/api/categorias', categoriasRouter);\n\napp.listen(PORT, () => {\n    console.log(`El servidor está corriendo en el puerto ${PORT}`);\n});\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/auto.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst AutoModel = (sequelize) => {\n    return sequelize.define(\n        'auto',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            anio: { type: DataTypes.INTEGER, allowNull: false },\n            fabricante: { type: DataTypes.STRING, allowNull: false },\n            modelo: { type: DataTypes.STRING, allowNull: false },\n            categoria: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'autos'\n        }\n    );\n};\n\nmodule.exports = AutoModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/models/categoria.model.js",
+       "inicial": "const { DataTypes } = require('sequelize');\n\nconst CategoriaModel = (sequelize) => {\n    return sequelize.define(\n        'categoria',\n        {\n            id: { type: DataTypes.INTEGER, autoIncrement: true, primaryKey: true },\n            descripcion: { type: DataTypes.STRING, allowNull: false }\n        },\n        {\n            timestamps: false,\n            tableName: 'categorias'\n        }\n    );\n};\n\nmodule.exports = CategoriaModel;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/routes/categorias.routes.js",
+       "inicial": "const express = require('express');\nconst { Categorias } = require('../db/setup');\n\nconst router = express.Router();\n\n// 4.6 GET /api/categorias -> todas las categorías\nrouter.get('/', async (req, res) => {\n    const categorias = await Categorias.findAll();\n    res.json(categorias);\n});\n\nmodule.exports = router;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "app/db/setup.js",
+       "inicial": "// La base del parcial (datos/autos.db) ya trae los datos. Acá se arma con algunos autos para probar.\nconst { Sequelize } = require('sequelize');\nconst AutoModel = require('../models/auto.model');\nconst CategoriaModel = require('../models/categoria.model');\n\nconst sequelize = new Sequelize({\n    dialect: 'sqlite',\n    storage: './datos/autos.db',\n    logging: false\n});\n\nconst Autos = AutoModel(sequelize);\nconst Categorias = CategoriaModel(sequelize);\n\nconst iniciar = async () => {\n    await sequelize.sync({ force: true });\n    await Categorias.bulkCreate(['SUV', 'Sedan', 'Coupe', 'Pickup', 'Van/Minivan', 'Convertible', 'Hatchback', 'Wagon']\n        .map(descripcion => ({ descripcion })));\n    await Autos.bulkCreate([\n        { anio: 2020, fabricante: 'Audi', modelo: 'Q3', categoria: 'SUV' },\n        { anio: 2021, fabricante: 'Toyota', modelo: 'Tacoma Access Cab', categoria: 'Pickup' },\n        { anio: 2019, fabricante: 'Toyota', modelo: 'Tundra', categoria: 'Pickup' },\n        { anio: 2018, fabricante: 'Ford', modelo: 'Ranger', categoria: 'Pickup' },\n        { anio: 2022, fabricante: 'Honda', modelo: 'Civic', categoria: 'Sedan' },\n        { anio: 2017, fabricante: 'Volkswagen', modelo: 'Golf', categoria: 'Hatchback' }\n    ]);\n};\n\nmodule.exports = { iniciar, Autos, Categorias };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "DELETE",
+       "url": "/api/autos/2",
+       "espera": {
+        "status": 204,
+        "vacio": true
+       },
+       "ok": "`DELETE /api/autos/2` → 204"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos",
+       "espera": {
+        "status": 200,
+        "cantidad": 5,
+        "ninguno": {
+         "id": 2
+        }
+       },
+       "ok": "Quedan 5 y el 2 ya no está"
+      },
+      {
+       "metodo": "DELETE",
+       "url": "/api/autos/2",
+       "espera": {
+        "status": 404
+       },
+       "ok": "Borrarlo de nuevo → 404",
+       "error": "Un auto que ya no existe tiene que dar 404"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/autos/Pickup",
+       "espera": {
+        "status": 200,
+        "cantidad": 2
+       },
+       "ok": "Los otros Pickup siguen"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "destroy\\s*\\(\\s*\\{\\s*where",
+       "ok": "`destroy` con `where`",
+       "error": "`destroy` va siempre con `where: { id: ... }`"
+      }
+     ],
+     "parte": 6
+    },
+    {
+     "id": "d6.3",
+     "tema": "Parcial 3K4 · Libros",
+     "titulo": "eliminar un libro",
+     "tipo": "codigo",
+     "principal": "index.js",
+     "donde": "`index.js` → `DELETE /api/libros/:id`",
+     "consigna": "Escribí `DELETE /api/libros/:id`: borra el libro con ese `IdLibro` y responde `{ mensaje: 'Libro eliminado' }`; si no existe, 404 con `{ error: 'Libro no encontrado' }`. Si falla la base, 500.",
+     "pasos": [
+      "`app.delete('/api/libros/:id', async (req, res) => { try { ... } catch (error) { ... } });`",
+      "`const borrados = await Libro.destroy({ where: { IdLibro: req.params.id } });`",
+      "`if (borrados === 0) return res.status(404).json({ error: 'Libro no encontrado' });`",
+      "`res.json({ mensaje: 'Libro eliminado' });`"
+     ],
+     "pistas": [
+      "La clave se llama `IdLibro`, no `id`: el `where` va con ese nombre."
+     ],
+     "archivos": [
+      {
+       "nombre": "index.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');   // para la búsqueda\nconst { Libro, iniciar } = require('./db');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\napp.get('/', (req, res) => {\n    res.send('¡Backend de libros funcionando!');\n});\n\n// GET /api/libros            -> todos los libros, ordenados por IdLibro\n// GET /api/libros?search=... -> los que tienen ese texto en el Titulo\napp.get('/api/libros', async (req, res) => {\n    try {\n        const { search } = req.query;\n        const where = search ? { Titulo: { [Op.like]: `%${search}%` } } : {};\n        const libros = await Libro.findAll({ where, order: [['IdLibro', 'ASC']] });\n        res.json(libros);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los libros' });\n    }\n});\n\n// DELETE /api/libros/:id -> elimina un libro por su IdLibro\n\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de libros en http://localhost:${port}`));\n});\n",
+       "solucion": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');   // para la búsqueda\nconst { Libro, iniciar } = require('./db');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\napp.get('/', (req, res) => {\n    res.send('¡Backend de libros funcionando!');\n});\n\n// GET /api/libros            -> todos los libros, ordenados por IdLibro\n// GET /api/libros?search=... -> los que tienen ese texto en el Titulo\napp.get('/api/libros', async (req, res) => {\n    try {\n        const { search } = req.query;\n        const where = search ? { Titulo: { [Op.like]: `%${search}%` } } : {};\n        const libros = await Libro.findAll({ where, order: [['IdLibro', 'ASC']] });\n        res.json(libros);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los libros' });\n    }\n});\n\n// DELETE /api/libros/:id -> elimina un libro por su IdLibro\napp.delete('/api/libros/:id', async (req, res) => {\n    try {\n        const borrados = await Libro.destroy({ where: { IdLibro: req.params.id } });\n        if (borrados === 0) {\n            return res.status(404).json({ error: 'Libro no encontrado' });\n        }\n        res.json({ mensaje: 'Libro eliminado' });\n    } catch (error) {\n        res.status(500).json({ error: 'Error al eliminar el libro' });\n    }\n});\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de libros en http://localhost:${port}`));\n});\n"
+      },
+      {
+       "nombre": "db.js",
+       "inicial": "// El modelo y los datos iniciales, como en el index.js del proyecto inicial (acá aparte, para que index.js quede corto)\nconst { Sequelize, DataTypes } = require('sequelize');\n\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: './libros.sqlite', logging: false });\n\nconst Libro = sequelize.define('Libro', {\n    IdLibro: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },\n    Titulo: { type: DataTypes.STRING, allowNull: false },\n    Autor: { type: DataTypes.STRING, allowNull: false },\n    AnioPublicacion: { type: DataTypes.INTEGER }\n});\n\nasync function iniciar() {\n    await sequelize.sync({ force: true });\n    await Libro.bulkCreate([\n        { Titulo: 'Cien años de soledad', Autor: 'Gabriel García Márquez', AnioPublicacion: 1967 },\n        { Titulo: 'Don Quijote de la Mancha', Autor: 'Miguel de Cervantes', AnioPublicacion: 1605 },\n        { Titulo: '1984', Autor: 'George Orwell', AnioPublicacion: 1949 },\n        { Titulo: 'Orgullo y prejuicio', Autor: 'Jane Austen', AnioPublicacion: 1813 },\n        { Titulo: 'El gran Gatsby', Autor: 'F. Scott Fitzgerald', AnioPublicacion: 1925 },\n        { Titulo: 'El principito', Autor: 'Antoine de Saint-Exupéry', AnioPublicacion: 1943 },\n        { Titulo: 'El hobbit', Autor: 'J.R.R. Tolkien', AnioPublicacion: 1937 },\n        { Titulo: 'Rayuela', Autor: 'Julio Cortázar', AnioPublicacion: 1963 }\n    ]);\n}\n\nmodule.exports = { Libro, iniciar };\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "DELETE",
+       "url": "/api/libros/3",
+       "espera": {
+        "status": 200,
+        "igual": {
+         "mensaje": "Libro eliminado"
+        }
+       },
+       "ok": "Borra el libro 3"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/libros",
+       "espera": {
+        "status": 200,
+        "cantidad": 7,
+        "ninguno": {
+         "IdLibro": 3
+        }
+       },
+       "ok": "Quedan 7, sin el 3"
+      },
+      {
+       "metodo": "DELETE",
+       "url": "/api/libros/3",
+       "espera": {
+        "status": 404,
+        "igual": {
+         "error": "Libro no encontrado"
+        }
+       },
+       "ok": "De nuevo → 404"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "IdLibro\\s*:\\s*req\\.params\\.id",
+       "ok": "Borra por `IdLibro`",
+       "error": "El `where` es `{ IdLibro: req.params.id }`"
+      }
+     ],
+     "parte": 6
+    },
+    {
+     "id": "d6.4",
+     "tema": "Simulacro · Veterinaria",
+     "titulo": "modificar un paciente",
+     "tipo": "codigo",
+     "principal": "index.js",
+     "donde": "`index.js` → `PUT /api/pacientes/:id`",
+     "consigna": "Escribí `PUT /api/pacientes/:id`: modifica `NombreMascota`, `Propietario` y `Telefono` con lo que llega en el cuerpo y devuelve el paciente. 404 si no existe; 400 si los datos no son válidos.",
+     "pasos": [
+      "`findByPk(req.params.id)` y el 404.",
+      "`const { NombreMascota, Propietario, Telefono } = req.body;`",
+      "`await paciente.update({ NombreMascota, Propietario, Telefono });`",
+      "`res.json(paciente);`"
+     ],
+     "pistas": [
+      "Si el formulario manda el nombre vacío (`null`), `update` falla por `allowNull: false`: eso es el 400."
+     ],
+     "archivos": [
+      {
+       "nombre": "index.js",
+       "inicial": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');\nconst Paciente = require('./models/paciente');\nconst iniciar = require('./datos');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\n// GET /api/pacientes                 -> todos\n// GET /api/pacientes?propietario=... -> los que tienen ese texto en Propietario\napp.get('/api/pacientes', async (req, res) => {\n    try {\n        const { propietario } = req.query;\n        const where = propietario ? { Propietario: { [Op.like]: `%${propietario}%` } } : {};\n        const pacientes = await Paciente.findAll({ where, order: [['IdPaciente', 'ASC']] });\n        res.json(pacientes);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los pacientes' });\n    }\n});\n\n// GET /api/pacientes/:id -> uno solo (404 si no existe)\napp.get('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        res.json(paciente);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener el paciente' });\n    }\n});\n\n// POST /api/pacientes -> alta (201; 400 si faltan datos obligatorios)\napp.post('/api/pacientes', async (req, res) => {\n    try {\n        const { NombreMascota, Propietario, Telefono } = req.body;\n        const nuevo = await Paciente.create({ NombreMascota, Propietario, Telefono });\n        res.status(201).json(nuevo);\n    } catch (error) {\n        res.status(400).json({ error: 'Datos inválidos: NombreMascota y Propietario son obligatorios' });\n    }\n});\n\n// PUT /api/pacientes/:id -> modifica el paciente con los datos del body (404 si no existe)\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de la veterinaria en http://localhost:${port}`));\n});\n",
+       "solucion": "const express = require('express');\nconst cors = require('cors');\nconst { Op } = require('sequelize');\nconst Paciente = require('./models/paciente');\nconst iniciar = require('./datos');\n\nconst app = express();\nconst port = 3000;\n\napp.use(cors());\napp.use(express.json());\n\n// GET /api/pacientes                 -> todos\n// GET /api/pacientes?propietario=... -> los que tienen ese texto en Propietario\napp.get('/api/pacientes', async (req, res) => {\n    try {\n        const { propietario } = req.query;\n        const where = propietario ? { Propietario: { [Op.like]: `%${propietario}%` } } : {};\n        const pacientes = await Paciente.findAll({ where, order: [['IdPaciente', 'ASC']] });\n        res.json(pacientes);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener los pacientes' });\n    }\n});\n\n// GET /api/pacientes/:id -> uno solo (404 si no existe)\napp.get('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        res.json(paciente);\n    } catch (error) {\n        res.status(500).json({ error: 'Error al obtener el paciente' });\n    }\n});\n\n// POST /api/pacientes -> alta (201; 400 si faltan datos obligatorios)\napp.post('/api/pacientes', async (req, res) => {\n    try {\n        const { NombreMascota, Propietario, Telefono } = req.body;\n        const nuevo = await Paciente.create({ NombreMascota, Propietario, Telefono });\n        res.status(201).json(nuevo);\n    } catch (error) {\n        res.status(400).json({ error: 'Datos inválidos: NombreMascota y Propietario son obligatorios' });\n    }\n});\n\n// PUT /api/pacientes/:id -> modifica con los datos del body (404 si no existe)\napp.put('/api/pacientes/:id', async (req, res) => {\n    try {\n        const paciente = await Paciente.findByPk(req.params.id);\n        if (!paciente) return res.status(404).json({ error: 'Paciente no encontrado' });\n        const { NombreMascota, Propietario, Telefono } = req.body;\n        await paciente.update({ NombreMascota, Propietario, Telefono });\n        res.json(paciente);\n    } catch (error) {\n        res.status(400).json({ error: 'Datos inválidos' });\n    }\n});\n\niniciar().then(() => {\n    app.listen(port, () => console.log(`Backend de la veterinaria en http://localhost:${port}`));\n});\n"
+      },
+      {
+       "nombre": "models/paciente.js",
+       "inicial": "const { DataTypes } = require('sequelize');\nconst sequelize = require('../db');\n\n// El modelo Paciente: IdPaciente (clave autoincremental), NombreMascota y Propietario (obligatorios)\n// y Telefono (opcional)\nconst Paciente = sequelize.define('Paciente', {\n    IdPaciente: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true, allowNull: false },\n    NombreMascota: { type: DataTypes.STRING, allowNull: false },\n    Propietario: { type: DataTypes.STRING, allowNull: false },\n    Telefono: { type: DataTypes.STRING }\n});\n\nmodule.exports = Paciente;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "datos.js",
+       "inicial": "// Crea la tabla y carga los pacientes de ejemplo (como seedDatabase en el proyecto inicial)\nconst sequelize = require('./db');\nconst Paciente = require('./models/paciente');\n\nasync function iniciar() {\n    await sequelize.sync({ force: true });\n    await Paciente.bulkCreate([\n        { NombreMascota: 'Firulais', Propietario: 'Ana Gómez', Telefono: '3511234567' },\n        { NombreMascota: 'Michi', Propietario: 'Carlos Pérez', Telefono: '3517654321' },\n        { NombreMascota: 'Luna', Propietario: 'Mariana López' },\n        { NombreMascota: 'Rocky', Propietario: 'Jorge Díaz', Telefono: '3415550000' }\n    ]);\n}\n\nmodule.exports = iniciar;\n",
+       "soloLectura": true
+      },
+      {
+       "nombre": "db.js",
+       "inicial": "const { Sequelize } = require('sequelize');\n\n// Configuración de Sequelize con SQLite\nconst sequelize = new Sequelize({ dialect: 'sqlite', storage: './veterinaria.sqlite', logging: false });\n\nmodule.exports = sequelize;\n",
+       "soloLectura": true
+      }
+     ],
+     "pruebas": [
+      {
+       "metodo": "PUT",
+       "url": "/api/pacientes/2",
+       "body": {
+        "NombreMascota": "Michi",
+        "Propietario": "Carlos Pérez",
+        "Telefono": "3510000000"
+       },
+       "espera": {
+        "status": 200,
+        "igual": {
+         "IdPaciente": 2,
+         "Telefono": "3510000000"
+        }
+       },
+       "ok": "Cambia el teléfono de Michi"
+      },
+      {
+       "metodo": "GET",
+       "url": "/api/pacientes/2",
+       "espera": {
+        "status": 200,
+        "igual": {
+         "Telefono": "3510000000"
+        }
+       },
+       "ok": "Quedó guardado"
+      },
+      {
+       "metodo": "PUT",
+       "url": "/api/pacientes/2",
+       "body": {
+        "NombreMascota": null,
+        "Propietario": "Carlos Pérez"
+       },
+       "espera": {
+        "status": 400
+       },
+       "ok": "Sin nombre → 400"
+      },
+      {
+       "metodo": "PUT",
+       "url": "/api/pacientes/99",
+       "body": {
+        "NombreMascota": "X",
+        "Propietario": "Y"
+       },
+       "espera": {
+        "status": 404
+       },
+       "ok": "Un id que no existe → 404"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "\\.update\\s*\\(",
+       "ok": "Usa `update`",
+       "error": "Modificá con `await paciente.update({...})`"
+      }
+     ],
+     "parte": 6
+    }
+   ],
+   "n": 6
+  },
+  {
+   "id": "front",
+   "titulo": "El frontend: fetch y la tabla",
+   "corto": "Frontend con fetch",
+   "pestana": "Frontend",
+   "explicacion": "El HTML ya está; en el `.js` se pide a la API con `fetch`, se pasa a objetos con `await respuesta.json()` y se arma una fila `<tr>` por elemento. Los botones llaman a funciones con `addEventListener`.",
+   "leccion": {
+    "que": "El frontend del 1º parcial es HTML con JavaScript: no hay React. Al cargar la página se llama a la API y se llena la tabla; el formulario de búsqueda vuelve a llamar con el filtro y **reemplaza** las filas.\nEstos ejercicios no se corren acá (no hay página): se revisa que el código tenga lo que pide. Probalo en tu compu abriendo el `index.html` con el backend levantado.",
+    "consta": [
+     [
+      "fetch",
+      "`const respuesta = await fetch(url);` y `const datos = await respuesta.json();`: los dos con `await`, adentro de una función `async`."
+     ],
+     [
+      "La URL con filtro",
+      "`${API}?jugador=${encodeURIComponent(texto)}`: `encodeURIComponent` arregla los espacios y los acentos."
+     ],
+     [
+      "La tabla",
+      "Se vacía (`tbody.innerHTML = ''`) y se agrega una fila por elemento, o se arma todo con `lista.map(x => `<tr>…</tr>`).join('')`."
+     ],
+     [
+      "Los eventos",
+      "`boton.addEventListener('click', () => …)`; en un formulario, `'submit'` con `e.preventDefault()` para que no recargue la página."
+     ],
+     [
+      "Mandar datos",
+      "`fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(objeto) })`; para borrar, `{ method: 'DELETE' }`."
+     ]
+    ],
+    "ejemplo": {
+     "archivo": "js/scripts.js",
+     "origen": "Simulacro Canchas",
+     "codigo": "async function recuperarReservas(jugador = '') {\n    const url = jugador ? `${API}?jugador=${encodeURIComponent(jugador)}` : API;\n    const respuesta = await fetch(url);\n    const reservas = await respuesta.json();\n    tbody.innerHTML = reservas.map(r => `\n        <tr><td>${r.idReserva}</td><td>${r.nombreJugador}</td><td>${r.pagada ? 'SI' : 'NO'}</td></tr>`).join('');\n}\n\ndocument.getElementById('formBuscar').addEventListener('submit', e => {\n    e.preventDefault();\n    recuperarReservas(document.getElementById('txtJugador').value.trim());\n});",
+     "marcas": [
+      [
+       2,
+       2,
+       2
+      ],
+      [
+       1,
+       3,
+       4
+      ],
+      [
+       3,
+       5,
+       6
+      ],
+      [
+       4,
+       9,
+       11
+      ]
+     ]
+    },
+    "ojo": [
+     "`fetch` devuelve una promesa: sin `await`, `respuesta.json` no existe todavía.",
+     "Si el backend no tiene `cors()`, el navegador bloquea la respuesta (el error aparece en la consola del navegador, no en el servidor).",
+     "Sin `e.preventDefault()`, el `submit` recarga la página y la tabla vuelve a la carga inicial.",
+     "`tbody.innerHTML +=` dentro de un bucle anda, pero hay que vaciar antes: si no, la búsqueda **suma** filas en vez de reemplazarlas."
+    ],
+    "parcial": "3K4: listar, buscar y eliminar libros (`fetchLibros` venía con un `alert('Completar código…')`). Veterinaria: listado, alta y modificación. Canchas: listado con la fecha `2025/4/28 - 15`. Starbucks: 15 filas y el filtro con texto y semihemisferio."
+   },
+   "ejercicios": [
+    {
+     "id": "d7.1",
+     "tema": "Parcial 3K4 · Libros",
+     "titulo": "cargar y buscar libros",
+     "tipo": "codigo",
+     "lenguaje": "javascript",
+     "donde": "`frontend/scripts/scripts.js` → `fetchLibros`, `renderLibros` y el botón",
+     "consigna": "Completá el frontend de libros:\n1. `fetchLibros(searchTerm)`: pide `GET /api/libros` (con `?search=` si hay texto) y le pasa la lista a `renderLibros`.\n2. `renderLibros(libros)`: vacía la tabla y agrega una fila por libro; si no hay ninguno, muestra `noBooksMessage`.\n3. El botón Buscar llama a `fetchLibros` con lo escrito.",
+     "pasos": [
+      "`const url = searchTerm ? `${API_URL}?search=${encodeURIComponent(searchTerm)}` : API_URL;`",
+      "`const respuesta = await fetch(url);` y `const libros = await respuesta.json();`",
+      "`renderLibros(libros);`",
+      "En `renderLibros`: `tableBody.innerHTML = '';` y `noBooksMessage.style.display = libros.length === 0 ? 'block' : 'none';`",
+      "`libros.forEach(libro => { const fila = document.createElement('tr'); fila.innerHTML = `<td>${libro.IdLibro}</td>…`; tableBody.appendChild(fila); });`",
+      "`searchButton.addEventListener('click', () => fetchLibros(searchInput.value.trim()));`"
+     ],
+     "pistas": [
+      "`fetchLibros` ya es `async`: adentro se puede usar `await`.",
+      "Los nombres de los campos son los del modelo: `IdLibro`, `Titulo`, `Autor`, `AnioPublicacion`."
+     ],
+     "archivos": [
+      {
+       "nombre": "frontend/scripts/scripts.js",
+       "inicial": "document.addEventListener('DOMContentLoaded', () => {\n\n    const API_URL = 'http://localhost:3000/api/libros';\n\n    const searchInput = document.getElementById('searchInput');\n    const searchButton = document.getElementById('searchButton');\n    const tableBody = document.getElementById('booksTableBody');\n    const noBooksMessage = document.getElementById('noBooksMessage');\n\n    // 1. Trae los libros (todos, o los que tienen searchTerm en el título) y llama a renderLibros\n    async function fetchLibros(searchTerm = '') {\n\n    }\n\n    // 2. Una fila <tr> por libro en tableBody (IdLibro, Titulo, Autor, AnioPublicacion).\n    //    Si no hay ninguno, se muestra noBooksMessage\n    function renderLibros(libros) {\n\n    }\n\n    // 3. El botón Buscar\n\n\n    fetchLibros(); // Carga inicial sin término de búsqueda\n\n});\n",
+       "solucion": "document.addEventListener('DOMContentLoaded', () => {\n\n    const API_URL = 'http://localhost:3000/api/libros';\n\n    const searchInput = document.getElementById('searchInput');\n    const searchButton = document.getElementById('searchButton');\n    const tableBody = document.getElementById('booksTableBody');\n    const noBooksMessage = document.getElementById('noBooksMessage');\n\n    // 1. Trae los libros (todos, o los que tienen searchTerm en el título) y llama a renderLibros\n    async function fetchLibros(searchTerm = '') {\n        const url = searchTerm ? `${API_URL}?search=${encodeURIComponent(searchTerm)}` : API_URL;\n        const respuesta = await fetch(url);\n        const libros = await respuesta.json();\n        renderLibros(libros);\n    }\n\n    // 2. Una fila <tr> por libro en tableBody (IdLibro, Titulo, Autor, AnioPublicacion).\n    //    Si no hay ninguno, se muestra noBooksMessage\n    function renderLibros(libros) {\n        tableBody.innerHTML = '';\n        noBooksMessage.style.display = libros.length === 0 ? 'block' : 'none';\n        libros.forEach(libro => {\n            const fila = document.createElement('tr');\n            fila.innerHTML = `\n                <td>${libro.IdLibro}</td>\n                <td>${libro.Titulo}</td>\n                <td>${libro.Autor}</td>\n                <td>${libro.AnioPublicacion ?? ''}</td>`;\n            tableBody.appendChild(fila);\n        });\n    }\n\n    // 3. El botón Buscar\n    searchButton.addEventListener('click', () => fetchLibros(searchInput.value.trim()));\n\n    fetchLibros(); // Carga inicial sin término de búsqueda\n\n});\n"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "await\\s+fetch\\s*\\(",
+       "ok": "`await fetch(...)`",
+       "error": "Pedí los datos con `await fetch(url)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\.json\\s*\\(\\s*\\)",
+       "ok": "`respuesta.json()`",
+       "error": "Pasá la respuesta a objetos con `await respuesta.json()`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "search=",
+       "ok": "Manda `?search=`",
+       "error": "El texto va en la URL: `?search=...`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "renderLibros\\s*\\(\\s*libros\\s*\\)",
+       "ok": "Llama a `renderLibros`",
+       "error": "`fetchLibros` tiene que terminar llamando a `renderLibros(libros)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "innerHTML\\s*=\\s*['\\\"`]\\s*['\\\"`]",
+       "ok": "Vacía la tabla",
+       "error": "Antes de agregar filas, vaciá la tabla: `tableBody.innerHTML = ''`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "<td>\\s*\\$\\{\\s*libro\\.Titulo\\s*\\}",
+       "ok": "Muestra el título",
+       "error": "Cada fila muestra `${libro.Titulo}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "noBooksMessage\\.style",
+       "ok": "Usa `noBooksMessage`",
+       "error": "Si no hay libros, mostrá `noBooksMessage` (con `noBooksMessage.style.display`)"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "searchButton\\.addEventListener\\s*\\(\\s*['\\\"]click['\\\"]",
+       "ok": "El botón Buscar",
+       "error": "Falta `searchButton.addEventListener('click', ...)`"
+      }
+     ],
+     "parte": 7
+    },
+    {
+     "id": "d7.2",
+     "tema": "Parcial 3K4 · Libros",
+     "titulo": "eliminar desde la tabla",
+     "tipo": "codigo",
+     "lenguaje": "javascript",
+     "donde": "`frontend/scripts/scripts.js` → el botón de cada fila y `eliminarLibro`",
+     "consigna": "Cada fila ya tiene su botón Eliminar:\n4. Que el botón llame a `eliminarLibro(libro)`.\n5. `eliminarLibro`: pide confirmación (`confirm`), manda `DELETE /api/libros/:id` y, si salió bien, vuelve a cargar la tabla con la búsqueda actual.",
+     "pasos": [
+      "`fila.querySelector('button').addEventListener('click', () => eliminarLibro(libro));`",
+      "`if (!confirm(`¿Eliminar \"${libro.Titulo}\"?`)) return;`",
+      "`const respuesta = await fetch(`${API_URL}/${libro.IdLibro}`, { method: 'DELETE' });`",
+      "`if (!respuesta.ok) return alert('No se pudo eliminar el libro.');`",
+      "`await fetchLibros(searchInput.value.trim());`"
+     ],
+     "pistas": [
+      "`confirm` devuelve `true` si tocan Aceptar.",
+      "`respuesta.ok` es `true` con 200 a 299."
+     ],
+     "archivos": [
+      {
+       "nombre": "frontend/scripts/scripts.js",
+       "inicial": "document.addEventListener('DOMContentLoaded', () => {\n\n    const API_URL = 'http://localhost:3000/api/libros';\n\n    const searchInput = document.getElementById('searchInput');\n    const searchButton = document.getElementById('searchButton');\n    const tableBody = document.getElementById('booksTableBody');\n    const noBooksMessage = document.getElementById('noBooksMessage');\n\n    // 1. Trae los libros (todos, o los que tienen searchTerm en el título) y llama a renderLibros\n    async function fetchLibros(searchTerm = '') {\n        const url = searchTerm ? `${API_URL}?search=${encodeURIComponent(searchTerm)}` : API_URL;\n        const respuesta = await fetch(url);\n        const libros = await respuesta.json();\n        renderLibros(libros);\n    }\n\n    // 2. Una fila <tr> por libro en tableBody (IdLibro, Titulo, Autor, AnioPublicacion).\n    //    Si no hay ninguno, se muestra noBooksMessage\n    function renderLibros(libros) {\n        tableBody.innerHTML = '';\n        noBooksMessage.style.display = libros.length === 0 ? 'block' : 'none';\n        libros.forEach(libro => {\n            const fila = document.createElement('tr');\n            fila.innerHTML = `\n                <td>${libro.IdLibro}</td>\n                <td>${libro.Titulo}</td>\n                <td>${libro.Autor}</td>\n                <td>${libro.AnioPublicacion ?? ''}</td>\n                <td><button class=\"btn btn-danger btn-sm\">Eliminar</button></td>`;\n            // 4. Que el botón llame a eliminarLibro(libro)\n\n            tableBody.appendChild(fila);\n        });\n    }\n\n    // 5. Pide confirmación, manda el DELETE a /api/libros/:id y vuelve a cargar la tabla\n    async function eliminarLibro(libro) {\n\n    }\n\n    // 3. El botón Buscar\n    searchButton.addEventListener('click', () => fetchLibros(searchInput.value.trim()));\n\n    fetchLibros(); // Carga inicial sin término de búsqueda\n\n});\n",
+       "solucion": "document.addEventListener('DOMContentLoaded', () => {\n\n    const API_URL = 'http://localhost:3000/api/libros';\n\n    const searchInput = document.getElementById('searchInput');\n    const searchButton = document.getElementById('searchButton');\n    const tableBody = document.getElementById('booksTableBody');\n    const noBooksMessage = document.getElementById('noBooksMessage');\n\n    // 1. Trae los libros (todos, o los que tienen searchTerm en el título) y llama a renderLibros\n    async function fetchLibros(searchTerm = '') {\n        const url = searchTerm ? `${API_URL}?search=${encodeURIComponent(searchTerm)}` : API_URL;\n        const respuesta = await fetch(url);\n        const libros = await respuesta.json();\n        renderLibros(libros);\n    }\n\n    // 2. Una fila <tr> por libro en tableBody (IdLibro, Titulo, Autor, AnioPublicacion).\n    //    Si no hay ninguno, se muestra noBooksMessage\n    function renderLibros(libros) {\n        tableBody.innerHTML = '';\n        noBooksMessage.style.display = libros.length === 0 ? 'block' : 'none';\n        libros.forEach(libro => {\n            const fila = document.createElement('tr');\n            fila.innerHTML = `\n                <td>${libro.IdLibro}</td>\n                <td>${libro.Titulo}</td>\n                <td>${libro.Autor}</td>\n                <td>${libro.AnioPublicacion ?? ''}</td>\n                <td><button class=\"btn btn-danger btn-sm\">Eliminar</button></td>`;\n            // 4. Que el botón llame a eliminarLibro(libro)\n            fila.querySelector('button').addEventListener('click', () => eliminarLibro(libro));\n            tableBody.appendChild(fila);\n        });\n    }\n\n    // 5. Pide confirmación, manda el DELETE a /api/libros/:id y vuelve a cargar la tabla\n    async function eliminarLibro(libro) {\n        if (!confirm(`¿Eliminar \"${libro.Titulo}\"?`)) return;\n        const respuesta = await fetch(`${API_URL}/${libro.IdLibro}`, { method: 'DELETE' });\n        if (!respuesta.ok) return alert('No se pudo eliminar el libro.');\n        await fetchLibros(searchInput.value.trim());\n    }\n\n    // 3. El botón Buscar\n    searchButton.addEventListener('click', () => fetchLibros(searchInput.value.trim()));\n\n    fetchLibros(); // Carga inicial sin término de búsqueda\n\n});\n"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "addEventListener\\s*\\(\\s*['\\\"]click['\\\"]\\s*,\\s*\\(\\s*\\)\\s*=>\\s*eliminarLibro\\s*\\(\\s*libro\\s*\\)",
+       "ok": "El botón llama a `eliminarLibro`",
+       "error": "El botón de la fila: `.addEventListener('click', () => eliminarLibro(libro))`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "confirm\\s*\\(",
+       "ok": "Pide confirmación",
+       "error": "Antes de borrar, `confirm(...)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "method\\s*:\\s*['\\\"]DELETE['\\\"]",
+       "ok": "Manda un DELETE",
+       "error": "El `fetch` va con `{ method: 'DELETE' }`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\$\\{\\s*API_URL\\s*\\}/\\$\\{\\s*libro\\.IdLibro\\s*\\}",
+       "ok": "A `/api/libros/:id`",
+       "error": "La URL es `${API_URL}/${libro.IdLibro}`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "fetchLibros\\s*\\(\\s*searchInput",
+       "ok": "Recarga la tabla",
+       "error": "Después de borrar, `fetchLibros(searchInput.value.trim())`"
+      }
+     ],
+     "parte": 7
+    },
+    {
+     "id": "d7.3",
+     "tema": "Simulacro · Veterinaria",
+     "titulo": "guardar con POST o PUT",
+     "tipo": "codigo",
+     "lenguaje": "javascript",
+     "donde": "`frontend/scripts/veterinaria.js` → `guardarPaciente`",
+     "consigna": "Completá `guardarPaciente`: si `patientId` tiene un id, **PUT** a `/api/pacientes/:id`; si está vacío, **POST** a `/api/pacientes`. El cuerpo va en JSON. Si el backend responde con error, mostrá su `error` en `formError`; si salió bien, ocultá el formulario y recargá la tabla.",
+     "pasos": [
+      "`const respuesta = await fetch(id ? `${API}/${id}` : API, { ... });`",
+      "`method: id ? 'PUT' : 'POST'`",
+      "`headers: { 'Content-Type': 'application/json' }` y `body: JSON.stringify(paciente)`",
+      "`if (!respuesta.ok) { const datos = await respuesta.json(); document.getElementById('formError').textContent = datos.error; return; }`",
+      "`ocultarFormulario();` y `await cargarPacientes();`"
+     ],
+     "pistas": [
+      "Sin el `Content-Type`, `express.json()` no lee el cuerpo y llega vacío.",
+      "`JSON.stringify` pasa el objeto a texto JSON."
+     ],
+     "archivos": [
+      {
+       "nombre": "frontend/scripts/veterinaria.js",
+       "inicial": "const API = 'http://localhost:3000/api/pacientes';\n\n// Lee el formulario y guarda: si patientId tiene un id, modifica (PUT /api/pacientes/:id);\n// si está vacío, da de alta (POST /api/pacientes). Después oculta el formulario y recarga la tabla.\n// Si el backend responde con error (400), muestra el mensaje en formError.\nasync function guardarPaciente(e) {\n    e.preventDefault();\n    const id = document.getElementById('patientId').value;\n    const paciente = {\n        NombreMascota: document.getElementById('nombreMascota').value.trim(),\n        Propietario: document.getElementById('propietario').value.trim(),\n        Telefono: document.getElementById('telefono').value.trim()\n    };\n\n}\n\ndocument.getElementById('formPaciente').addEventListener('submit', guardarPaciente);\n",
+       "solucion": "const API = 'http://localhost:3000/api/pacientes';\n\n// Lee el formulario y guarda: si patientId tiene un id, modifica (PUT /api/pacientes/:id);\n// si está vacío, da de alta (POST /api/pacientes). Después oculta el formulario y recarga la tabla.\n// Si el backend responde con error (400), muestra el mensaje en formError.\nasync function guardarPaciente(e) {\n    e.preventDefault();\n    const id = document.getElementById('patientId').value;\n    const paciente = {\n        NombreMascota: document.getElementById('nombreMascota').value.trim(),\n        Propietario: document.getElementById('propietario').value.trim(),\n        Telefono: document.getElementById('telefono').value.trim()\n    };\n    const respuesta = await fetch(id ? `${API}/${id}` : API, {\n        method: id ? 'PUT' : 'POST',\n        headers: { 'Content-Type': 'application/json' },\n        body: JSON.stringify(paciente)\n    });\n    if (!respuesta.ok) {\n        const datos = await respuesta.json();\n        document.getElementById('formError').textContent = datos.error;\n        return;\n    }\n    ocultarFormulario();\n    await cargarPacientes();\n}\n\ndocument.getElementById('formPaciente').addEventListener('submit', guardarPaciente);\n"
+      },
+      {
+       "nombre": "frontend/scripts/lo-que-ya-esta.js",
+       "inicial": "// (lo que ya está hecho en veterinaria.js)\nconst tbody = document.getElementById('patientsTableBody');\n\nasync function cargarPacientes() {\n    const respuesta = await fetch(API);\n    const pacientes = await respuesta.json();\n    tbody.innerHTML = pacientes.map(p => `\n        <tr><td>${p.IdPaciente}</td><td>${p.NombreMascota}</td><td>${p.Propietario}</td><td>${p.Telefono ?? ''}</td></tr>`).join('');\n}\n\nfunction ocultarFormulario() {\n    document.getElementById('formCard').hidden = true;\n    document.getElementById('formError').textContent = '';\n}\n",
+       "soloLectura": true
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "['\\\"]PUT['\\\"]",
+       "ok": "PUT para modificar",
+       "error": "Con id, el método es `'PUT'`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "['\\\"]POST['\\\"]",
+       "ok": "POST para el alta",
+       "error": "Sin id, el método es `'POST'`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "['\\\"]Content-Type['\\\"]\\s*:\\s*['\\\"]application/json['\\\"]",
+       "ok": "Avisa que es JSON",
+       "error": "Falta `headers: { 'Content-Type': 'application/json' }`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "JSON\\.stringify\\s*\\(\\s*paciente\\s*\\)",
+       "ok": "Manda el paciente en JSON",
+       "error": "El cuerpo es `JSON.stringify(paciente)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\.ok\\b",
+       "ok": "Mira si salió bien",
+       "error": "Revisá `respuesta.ok` antes de seguir"
+      },
+      {
+       "tipo": "cuenta",
+       "regex": "formError",
+       "ok": "Muestra el error",
+       "error": "Si falló, poné el mensaje en `formError`",
+       "archivo": "frontend/scripts/veterinaria.js",
+       "veces": 1
+      },
+      {
+       "tipo": "contiene",
+       "regex": "cargarPacientes\\s*\\(",
+       "ok": "Recarga la tabla",
+       "error": "Si salió bien, volvé a llamar a `cargarPacientes()`",
+       "archivo": "frontend/scripts/veterinaria.js"
+      }
+     ],
+     "parte": 7
+    },
+    {
+     "id": "d7.4",
+     "tema": "Simulacro · Canchas",
+     "titulo": "la tabla de reservas y su fecha",
+     "tipo": "codigo",
+     "lenguaje": "javascript",
+     "donde": "`frontend/js/scripts.js` → `formatearFecha`, `recuperarReservas` y la búsqueda",
+     "consigna": "Del simulacro de canchas:\n1. `formatearFecha`: `2025/4/28 - 15` (año/mes/día - hora).\n2. `recuperarReservas(jugador)`: pide `GET /api/reservas` (con `?jugador=` si hay texto) y arma una fila por reserva; `pagada` se muestra `SI` o `NO`.\n3. El formulario busca sin recargar la página.",
+     "pasos": [
+      "`const f = new Date(texto);`",
+      "`return `${f.getUTCFullYear()}/${f.getUTCMonth() + 1}/${f.getUTCDate()} - ${f.getUTCHours()}`;`",
+      "La URL con `?jugador=${encodeURIComponent(jugador)}`, `await fetch` y `await respuesta.json()`.",
+      "`tbody.innerHTML = reservas.map(r => `<tr>…</tr>`).join('');`",
+      "En el `submit`: `e.preventDefault();` y `recuperarReservas(...)`."
+     ],
+     "pistas": [
+      "`getMonth()` empieza en 0: enero es 0, por eso `+ 1`.",
+      "Sequelize guarda la fecha en UTC: con `getHours()` la hora se corre según la zona del navegador; con `getUTCHours()` sale la cargada.",
+      "`${r.pagada ? 'SI' : 'NO'}`"
+     ],
+     "archivos": [
+      {
+       "nombre": "frontend/js/scripts.js",
+       "inicial": "const API = 'http://localhost:3000/api/reservas';\nconst tbody = document.getElementById('tbodyReservas');\n\n// 1. La fecha como pide el enunciado: 2025/4/28 - 15 (año/mes/día - hora)\nfunction formatearFecha(texto) {\n\n}\n\n// 2. Trae las reservas (todas, o las del jugador que empieza con ese texto: ?jugador=...)\n//    y arma una fila por reserva: id, fecha, jugador, cancha, horas, pagada (SI / NO) e importe\nasync function recuperarReservas(jugador = '') {\n\n}\n\n// 3. El formulario de búsqueda: al enviarlo, busca sin recargar la página\ndocument.getElementById('formBuscar').addEventListener('submit', e => {\n\n});\n\nrecuperarReservas();\n",
+       "solucion": "const API = 'http://localhost:3000/api/reservas';\nconst tbody = document.getElementById('tbodyReservas');\n\n// 1. La fecha como pide el enunciado: 2025/4/28 - 15 (año/mes/día - hora)\n//    Sequelize guarda las fechas en UTC: se leen con getUTC... para ver la hora cargada\nfunction formatearFecha(texto) {\n    const f = new Date(texto);\n    return `${f.getUTCFullYear()}/${f.getUTCMonth() + 1}/${f.getUTCDate()} - ${f.getUTCHours()}`;\n}\n\n// 2. Trae las reservas (todas, o las del jugador que empieza con ese texto: ?jugador=...)\n//    y arma una fila por reserva: id, fecha, jugador, cancha, horas, pagada (SI / NO) e importe\nasync function recuperarReservas(jugador = '') {\n    const url = jugador ? `${API}?jugador=${encodeURIComponent(jugador)}` : API;\n    const respuesta = await fetch(url);\n    const reservas = await respuesta.json();\n    tbody.innerHTML = reservas.map(r => `\n        <tr>\n            <td>${r.idReserva}</td>\n            <td>${formatearFecha(r.fechaReserva)}</td>\n            <td>${r.nombreJugador}</td>\n            <td>${r.numeroCancha}</td>\n            <td>${r.cantidadHoras}</td>\n            <td>${r.pagada ? 'SI' : 'NO'}</td>\n            <td>${r.importe ?? ''}</td>\n        </tr>`).join('');\n}\n\n// 3. El formulario de búsqueda: al enviarlo, busca sin recargar la página\ndocument.getElementById('formBuscar').addEventListener('submit', e => {\n    e.preventDefault();\n    recuperarReservas(document.getElementById('txtJugador').value.trim());\n});\n\nrecuperarReservas();\n"
+      }
+     ],
+     "checks": [
+      {
+       "tipo": "contiene",
+       "regex": "getUTCMonth\\s*\\(\\s*\\)\\s*\\+\\s*1",
+       "ok": "El mes con `+ 1`",
+       "error": "El mes es `getUTCMonth() + 1` (empieza en 0)"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "getUTCFullYear|getFullYear",
+       "ok": "El año",
+       "error": "Falta el año: `getUTCFullYear()`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "getUTCHours|getHours",
+       "ok": "La hora",
+       "error": "Falta la hora: `getUTCHours()`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "jugador=",
+       "ok": "Manda `?jugador=`",
+       "error": "El filtro va en la URL: `?jugador=...`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "await\\s+fetch\\s*\\(",
+       "ok": "`await fetch(...)`",
+       "error": "Pedí las reservas con `await fetch(url)`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "\\?\\s*['\\\"]SI['\\\"]\\s*:\\s*['\\\"]NO['\\\"]",
+       "ok": "Pagada SI / NO",
+       "error": "`pagada` se muestra con `r.pagada ? 'SI' : 'NO'`"
+      },
+      {
+       "tipo": "contiene",
+       "regex": "preventDefault\\s*\\(\\s*\\)",
+       "ok": "No recarga la página",
+       "error": "En el `submit`, `e.preventDefault()`"
+      }
+     ],
+     "parte": 7
+    }
+   ],
+   "n": 7
+  }
+ ]
+}

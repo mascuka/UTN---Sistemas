@@ -1,0 +1,1156 @@
+{
+ "titulo": "Desarrollo de Software · 2º parcial",
+ "descripcion": "React (componentes, props, estado, hooks y eventos), Axios y React Hook Form: las preguntas de los cuestionarios del aula virtual, sin repetir y con el porqué.",
+ "secciones": [
+  {
+   "titulo": "Componentes y JSX",
+   "descripcion": "Qué es React, componentes funcionales, renderizado y Virtual DOM",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes opciones es una característica clave de React?",
+     "op": [
+      [
+       "Utiliza el modelo de programación orientado a objetos.",
+       false
+      ],
+      [
+       "Permite el desarrollo de aplicaciones nativas para dispositivos móviles.",
+       false
+      ],
+      [
+       "Proporciona un lenguaje de programación propio exclusivo de React.",
+       false
+      ],
+      [
+       "Utiliza un enfoque basado en componentes para construir interfaces de usuario.",
+       true
+      ]
+     ],
+     "ex": "En React todo es un componente: piezas chicas que se combinan para armar la pantalla. El lenguaje sigue siendo JavaScript (con JSX).",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el propósito principal de los componentes en React?",
+     "op": [
+      [
+       "Establecer la estructura y el diseño de la interfaz de usuario.",
+       true
+      ],
+      [
+       "Manipular el estado interno de la aplicación.",
+       false
+      ],
+      [
+       "Manejar las solicitudes HTTP y las APIs externas.",
+       false
+      ],
+      [
+       "Controlar el flujo de datos en la aplicación.",
+       false
+      ]
+     ],
+     "ex": "Cada componente es una parte de la pantalla (la barra de navegación, la tabla, una fila) con su aspecto y su comportamiento.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es un componente funcional en React?",
+     "op": [
+      [
+       "Un componente que se utiliza para definir la estructura de la aplicación.",
+       false
+      ],
+      [
+       "Un componente que recibe datos por props y devuelve elementos de la interfaz de usuario.",
+       true
+      ],
+      [
+       "Un componente que se encarga de la lógica de negocio de la aplicación.",
+       false
+      ],
+      [
+       "Un componente que utiliza la sintaxis de clase en lugar de la sintaxis de funciones para su definición.",
+       false
+      ]
+     ],
+     "ex": "Es una función: recibe props y devuelve JSX. function Fila({ ciudad }) { return &lt;tr&gt;...&lt;/tr&gt;; }",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué se entiende por renderización en React?",
+     "op": [
+      [
+       "La acción de agregar estilos y CSS a un componente.",
+       false
+      ],
+      [
+       "La transformación de componentes funcionales en componentes de clase.",
+       false
+      ],
+      [
+       "La generación y actualización de la interfaz de usuario en un componente.",
+       true
+      ],
+      [
+       "El proceso de actualizar el estado de un componente.",
+       false
+      ],
+      [
+       "La creación y manipulación de elementos HTML en un componente.",
+       false
+      ]
+     ],
+     "ex": "Renderizar es dibujar lo que devuelve el componente; cada vez que cambia su estado o sus props, React lo vuelve a renderizar.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es el Virtual DOM en React?",
+     "op": [
+      [
+       "Una representación en memoria de la estructura de la interfaz de usuario.",
+       true
+      ],
+      [
+       "Una técnica para renderizar componentes de forma síncrona.",
+       false
+      ],
+      [
+       "Un componente de React utilizado para crear elementos HTML.",
+       false
+      ],
+      [
+       "Una función que permite manejar eventos de usuario.",
+       false
+      ]
+     ],
+     "ex": "React arma la pantalla en memoria, compara con la anterior y cambia en el DOM real solo lo que hace falta.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué método se utiliza para renderizar un componente de clase en React?",
+     "op": [
+      [
+       "<code>componentDidMount()</code>",
+       false
+      ],
+      [
+       "<code>constructor()</code>",
+       false
+      ],
+      [
+       "<code>shouldComponentUpdate()</code>",
+       false
+      ],
+      [
+       "<code>render()</code>",
+       true
+      ]
+     ],
+     "ex": "En los componentes de clase, render() devuelve el JSX. En los funcionales, lo que devuelve la función.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el archivo que, de manera predeterminada, renderiza el componente principal de una aplicación React?",
+     "op": [
+      [
+       "index.html",
+       false
+      ],
+      [
+       "package.json",
+       false
+      ],
+      [
+       "App.js",
+       false
+      ],
+      [
+       "index.js (main.jsx en un proyecto de Vite)",
+       true
+      ]
+     ],
+     "ex": "Ahí está createRoot(document.getElementById('root')).render(&lt;App /&gt;). App.jsx es el componente que se renderiza, no el que renderiza.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    }
+   ]
+  },
+  {
+   "titulo": "Props, estado y hooks",
+   "descripcion": "props, useState, useEffect y useContext",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Qué es una prop en React?",
+     "op": [
+      [
+       "Un método de un objeto.",
+       false
+      ],
+      [
+       "Una función que se llama en un componente.",
+       false
+      ],
+      [
+       "Una propiedad que se pasa a un componente.",
+       true
+      ],
+      [
+       "Una variable global.",
+       false
+      ]
+     ],
+     "ex": "&lt;Fila ciudad={c} onEliminar={eliminar} /&gt;: ciudad y onEliminar son props.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el propósito principal de las props en un componente funcional de React?",
+     "op": [
+      [
+       "Definir métodos y funciones en el componente.",
+       false
+      ],
+      [
+       "Proporcionar datos y configuraciones al componente.",
+       true
+      ],
+      [
+       "Establecer el estado del componente.",
+       false
+      ],
+      [
+       "Controlar el ciclo de vida del componente.",
+       false
+      ]
+     ],
+     "ex": "Las props bajan del padre al hijo y el hijo no las cambia; lo que cambia adentro es el estado.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la ventaja de utilizar parámetros (props) en los componentes funcionales de React?",
+     "op": [
+      [
+       "Proporcionan una forma de comunicación entre componentes.",
+       true
+      ],
+      [
+       "Mejoran el rendimiento de la aplicación.",
+       false
+      ],
+      [
+       "Permiten manipular el estado interno del componente.",
+       false
+      ],
+      [
+       "Simplifican la estructura y el mantenimiento de los componentes.",
+       false
+      ]
+     ],
+     "ex": "El padre le pasa datos (y funciones) al hijo: así se hablan la lista y cada fila.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la forma correcta de pasar una prop de un componente padre a un componente hijo en React?",
+     "op": [
+      [
+       "Definiendo una propiedad en el objeto de opciones del componente hijo.",
+       false
+      ],
+      [
+       "Usando la sintaxis de atributos HTML en el componente hijo.",
+       true
+      ],
+      [
+       "Creando una variable global en el componente padre y accediendo a ella desde el componente hijo.",
+       false
+      ],
+      [
+       "Pasando la prop como un argumento en la llamada del componente hijo.",
+       false
+      ]
+     ],
+     "ex": "Como un atributo en el JSX: &lt;Lista pinturas={pinturas} /&gt;.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la forma correcta de pasar propiedades (props) a un componente funcional en React?",
+     "op": [
+      [
+       "Definir las props como variables globales y acceder a ellas dentro del componente.",
+       false
+      ],
+      [
+       "Pasar las props como argumentos en la declaración de la función del componente.",
+       false
+      ],
+      [
+       "Especificar las props directamente en el elemento JSX que representa el componente.",
+       true
+      ],
+      [
+       "Utilizar el método this.props dentro del componente funcional para acceder a las props.",
+       false
+      ]
+     ],
+     "ex": "Se pasan en el JSX (&lt;Fila ciudad={c} /&gt;) y el componente las recibe en su parámetro. this.props es de los componentes de clase.",
+     "fuente": "Cuestionario 10 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se accede a las props pasadas a un componente funcional en React?",
+     "op": [
+      [
+       "Leyéndolas de una variable global.",
+       false
+      ],
+      [
+       "A través de la variable props (el parámetro de la función).",
+       true
+      ],
+      [
+       "Utilizando el hook useParams de React.",
+       false
+      ],
+      [
+       "Utilizando la palabra clave this dentro del componente funcional.",
+       false
+      ]
+     ],
+     "ex": "function Fila(props) { props.ciudad }, o desestructurando: function Fila({ ciudad }). useParams es de React Router y lee la URL.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la forma correcta de utilizar una prop recibida en un componente funcional en React?",
+     "op": [
+      [
+       "Usando la función useState para guardar la prop en el estado del componente.",
+       false
+      ],
+      [
+       "Accediendo directamente a la prop en el código del componente.",
+       true
+      ],
+      [
+       "Pasando la prop como argumento a otras funciones.",
+       false
+      ],
+      [
+       "Almacenando la prop en una variable global y usándola en el componente.",
+       false
+      ]
+     ],
+     "ex": "Se usa tal cual: {props.nombre} o {nombre}. Copiarla al estado no hace falta y la deja desactualizada si el padre la cambia.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué función define un componente en React que recibe propiedades?",
+     "op": [
+      [
+       "<code>React.createClass(Componente)</code>",
+       false
+      ],
+      [
+       "<code>function Componente(props)</code>",
+       true
+      ],
+      [
+       "<code>React.Component(Componente)</code>",
+       false
+      ],
+      [
+       "<code>function Componente()</code>",
+       false
+      ]
+     ],
+     "ex": "El componente recibe las props en su primer parámetro. Las otras son de versiones viejas o no existen.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes opciones describe correctamente el concepto de «estado» en React?",
+     "op": [
+      [
+       "Representa la estructura jerárquica de los componentes en una aplicación.",
+       false
+      ],
+      [
+       "Es una estructura de datos que se utiliza para almacenar y actualizar datos en un componente.",
+       true
+      ],
+      [
+       "Es una representación en memoria de cómo debería lucir y comportarse un componente.",
+       false
+      ],
+      [
+       "Es una propiedad inmutable que se utiliza para pasar datos entre componentes.",
+       false
+      ]
+     ],
+     "ex": "El estado son los datos propios del componente que cambian (la lista traída de la API, lo que se escribe en un filtro). Lo inmutable que se pasa son las props.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué es useState en React?",
+     "op": [
+      [
+       "Una función (hook) que permite guardar y actualizar el estado de un componente.",
+       true
+      ],
+      [
+       "Una propiedad que define una prop.",
+       false
+      ],
+      [
+       "Una propiedad que define el estado de un componente.",
+       false
+      ],
+      [
+       "Una función que define una prop.",
+       false
+      ]
+     ],
+     "ex": "const [ciudades, setCiudades] = useState([]): el valor y la función para cambiarlo.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la función de useState en un componente funcional de React?",
+     "op": [
+      [
+       "Crear eventos de click en un componente funcional.",
+       false
+      ],
+      [
+       "Agregar estado al componente y permitir actualizarlo.",
+       true
+      ],
+      [
+       "Renderizar elementos HTML en el DOM.",
+       false
+      ],
+      [
+       "Cambiar el valor de una prop.",
+       false
+      ]
+     ],
+     "ex": "Al llamar a setCiudades(nuevas), React vuelve a renderizar el componente con el valor nuevo.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la forma recomendada de definir el estado en un componente funcional en React?",
+     "op": [
+      [
+       "Utilizar una variable global para almacenar el estado del componente funcional.",
+       false
+      ],
+      [
+       "Utilizar el hook useState para agregar estado local al componente funcional.",
+       true
+      ],
+      [
+       "Utilizar el método setState() dentro del componente funcional para actualizar el estado.",
+       false
+      ],
+      [
+       "Utilizar el hook useEffect para definir el estado inicial del componente.",
+       false
+      ]
+     ],
+     "ex": "setState es de los componentes de clase. En los funcionales, useState.",
+     "fuente": "Cuestionario 10 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué hook de React se utiliza para ejecutar código cuando un componente se inicializa o se actualiza?",
+     "op": [
+      [
+       "<code>useState</code>",
+       false
+      ],
+      [
+       "<code>useEffect</code>",
+       true
+      ],
+      [
+       "<code>useRef</code>",
+       false
+      ],
+      [
+       "<code>useMemo</code>",
+       false
+      ],
+      [
+       "<code>useContext</code>",
+       false
+      ]
+     ],
+     "ex": "useEffect(() => { buscar(); }, []): con el arreglo vacío corre una sola vez, al mostrarse el componente (ahí se llama a la API).",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Para qué se usa principalmente useContext en React?",
+     "op": [
+      [
+       "Para enviar datos directamente a un componente hijo, sin tener que pasar por cada componente intermedio.",
+       true
+      ],
+      [
+       "Para renderizar componentes en el DOM.",
+       false
+      ],
+      [
+       "Para hacer solicitudes HTTP.",
+       false
+      ],
+      [
+       "Para crear componentes funcionales.",
+       false
+      ],
+      [
+       "Para manejar eventos de usuario.",
+       false
+      ]
+     ],
+     "ex": "Evita pasar la misma prop por muchos niveles: por ejemplo, el usuario logueado.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se utiliza el hook useContext en un componente funcional de React?",
+     "op": [
+      [
+       "Se crea un contexto (createContext) y luego se usa useContext para acceder a él.",
+       true
+      ],
+      [
+       "Se usa para actualizar el estado del componente.",
+       false
+      ],
+      [
+       "Se usa para manejar eventos de usuario en el componente.",
+       false
+      ],
+      [
+       "Se usa dentro de un useEffect para acceder a las props del componente.",
+       false
+      ],
+      [
+       "Se usa para renderizar un componente en el DOM.",
+       false
+      ]
+     ],
+     "ex": "const Ctx = createContext(); un Provider de arriba le da el valor y abajo: const valor = useContext(Ctx).",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes códigos utiliza correctamente el hook useContext en React?",
+     "op": [
+      [
+       "<code>const value = useEffect(MyContext)</code>",
+       false
+      ],
+      [
+       "<code>const value = useState(MyContext)</code>",
+       false
+      ],
+      [
+       "<code>const value = useRef(MyContext)</code>",
+       false
+      ],
+      [
+       "<code>const value = useContext(MyContext)</code>",
+       true
+      ],
+      [
+       "<code>const value = useContext()</code>",
+       false
+      ]
+     ],
+     "ex": "useContext recibe el contexto que se quiere leer.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    }
+   ]
+  },
+  {
+   "titulo": "Eventos y renderizado",
+   "descripcion": "onClick, onChange, parámetros en eventos, renderizado condicional y listas con key",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Qué evento se utiliza para manejar la pulsación de un botón en React?",
+     "op": [
+      [
+       "onClick",
+       true
+      ],
+      [
+       "onDrag",
+       false
+      ],
+      [
+       "onSubmit",
+       false
+      ],
+      [
+       "onFocus",
+       false
+      ],
+      [
+       "onChange",
+       false
+      ]
+     ],
+     "ex": "&lt;button onClick={() => eliminar(c.id)}&gt;Eliminar&lt;/button&gt;. En React los eventos van en camelCase.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cómo se define un evento onClick en un elemento dentro de un componente funcional de React?",
+     "op": [
+      [
+       "Usando la propiedad «mouseClick» en el elemento.",
+       false
+      ],
+      [
+       "Usando la propiedad «onClick» en el elemento.",
+       true
+      ],
+      [
+       "Usando la propiedad «handleClick» en el elemento.",
+       false
+      ],
+      [
+       "Usando la propiedad «click» en el elemento.",
+       false
+      ]
+     ],
+     "ex": "Se le pasa una función, no una llamada: onClick={buscar}, no onClick={buscar()}.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué evento se utiliza para detectar cambios en un campo de texto (input) dentro de un componente funcional de React?",
+     "op": [
+      [
+       "onFocus",
+       false
+      ],
+      [
+       "onSubmit",
+       false
+      ],
+      [
+       "onBlur",
+       false
+      ],
+      [
+       "onChange",
+       true
+      ]
+     ],
+     "ex": "&lt;input value={nombre} onChange={e => setNombre(e.target.value)} /&gt;: se dispara con cada tecla.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es la forma correcta de pasar parámetros a través de un evento en un componente funcional de React?",
+     "op": [
+      [
+       "Enviar los parámetros como parte de un objeto de evento.",
+       false
+      ],
+      [
+       "Utilizar una función de flecha (arrow function) en el evento para tener acceso a los parámetros.",
+       true
+      ],
+      [
+       "Utilizar el método bind para pasar los parámetros.",
+       false
+      ],
+      [
+       "Pasar los parámetros directamente en la función de evento.",
+       false
+      ]
+     ],
+     "ex": "onClick={() => modificar(p.id)}. Escribir onClick={modificar(p.id)} la ejecuta al renderizar, no al tocar.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es una forma común de realizar el renderizado condicional en React utilizando un operador ternario?",
+     "op": [
+      [
+       "Utilizando el operador ternario para definir diferentes estilos CSS basados en una condición.",
+       false
+      ],
+      [
+       "Usando múltiples operadores ternarios anidados para lidiar con casos complejos.",
+       false
+      ],
+      [
+       "Evaluando una expresión lógica dentro del operador ternario para decidir qué componente o JSX renderizar.",
+       true
+      ],
+      [
+       "Utilizando el operador ternario para controlar la visibilidad de un único componente.",
+       false
+      ]
+     ],
+     "ex": "{libros.length ? &lt;Tabla libros={libros} /&gt; : &lt;p&gt;No se encontraron libros&lt;/p&gt;}",
+     "fuente": "Cuestionario 9 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes opciones es necesaria para que el renderizado de listas funcione correctamente en React?",
+     "op": [
+      [
+       "Usar un método forEach() para iterar sobre los elementos de la lista.",
+       false
+      ],
+      [
+       "Usar una lista con valores únicos.",
+       false
+      ],
+      [
+       "Usar una función render() para cada elemento de la lista.",
+       false
+      ],
+      [
+       "Usar un atributo key en cada elemento de la lista.",
+       true
+      ]
+     ],
+     "ex": "{ciudades.map(c => &lt;Fila key={c.id} ciudad={c} /&gt;)}: la key (única, como el id) le dice a React qué fila es cuál.",
+     "fuente": "Cuestionario 9 · aula virtual"
+    }
+   ]
+  },
+  {
+   "titulo": "Axios y APIs REST",
+   "descripcion": "axios.get, post, put y delete, encabezados y verbos HTTP",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes métodos se utiliza comúnmente en Axios para realizar una solicitud GET?",
+     "op": [
+      [
+       "<code>axios.fetch()</code>",
+       false
+      ],
+      [
+       "<code>axios.put()</code>",
+       false
+      ],
+      [
+       "<code>axios.delete()</code>",
+       false
+      ],
+      [
+       "<code>axios.get()</code>",
+       true
+      ],
+      [
+       "<code>axios.post()</code>",
+       false
+      ]
+     ],
+     "ex": "const res = await axios.get(URL, { params: { nombre } }); los datos vienen en res.data.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes métodos de Axios se utiliza para realizar una solicitud POST?",
+     "op": [
+      [
+       "<code>axios.delete()</code>",
+       false
+      ],
+      [
+       "<code>axios.put()</code>",
+       false
+      ],
+      [
+       "<code>axios.get()</code>",
+       false
+      ],
+      [
+       "<code>axios.post()</code>",
+       true
+      ],
+      [
+       "<code>axios.fetch()</code>",
+       false
+      ]
+     ],
+     "ex": "axios.post(URL, datos): el segundo parámetro es el cuerpo, que Axios manda como JSON.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué método de Axios se utiliza para enviar datos en una solicitud POST a una API REST en React?",
+     "op": [
+      [
+       "<code>axios.get(url)</code>",
+       false
+      ],
+      [
+       "<code>axios.send(\"POST\", url)</code>",
+       false
+      ],
+      [
+       "<code>axios.put(url)</code>",
+       false
+      ],
+      [
+       "<code>axios.post(url, datos)</code>",
+       true
+      ],
+      [
+       "<code>axios.request(\"POST\", url)</code>",
+       false
+      ]
+     ],
+     "ex": "Para modificar se usa axios.put(`${URL}/${id}`, datos).",
+     "fuente": "Cuestionario 12 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes métodos de Axios se utiliza para realizar una solicitud DELETE?",
+     "op": [
+      [
+       "<code>axios.delete()</code>",
+       true
+      ],
+      [
+       "<code>axios.post()</code>",
+       false
+      ],
+      [
+       "<code>axios.put()</code>",
+       false
+      ],
+      [
+       "<code>axios.patch()</code>",
+       false
+      ],
+      [
+       "<code>axios.remove()</code>",
+       false
+      ]
+     ],
+     "ex": "await axios.delete(`${URL}/${id}`) y después se vuelve a buscar la lista.",
+     "fuente": "Cuestionario 12 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué opción se utiliza para configurar encabezados personalizados en una solicitud HTTP con Axios?",
+     "op": [
+      [
+       "<code>params</code>",
+       false
+      ],
+      [
+       "<code>options</code>",
+       false
+      ],
+      [
+       "<code>parameters</code>",
+       false
+      ],
+      [
+       "<code>headers</code>",
+       true
+      ],
+      [
+       "<code>config</code>",
+       false
+      ]
+     ],
+     "ex": "axios.get(url, { headers: { Authorization: `Bearer ${token}` } }). params es para la cadena de consulta (?nombre=...).",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué verbo de HTTP se utiliza para actualizar un recurso en una API REST?",
+     "op": [
+      [
+       "DELETE",
+       false
+      ],
+      [
+       "GET",
+       false
+      ],
+      [
+       "PUT",
+       true
+      ],
+      [
+       "POST",
+       false
+      ],
+      [
+       "TRACE",
+       false
+      ]
+     ],
+     "ex": "PUT /api/pinturas/3 con los datos nuevos. POST crea uno nuevo.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    }
+   ]
+  },
+  {
+   "titulo": "React Hook Form",
+   "descripcion": "register, handleSubmit, reglas de validación, errores, formState y reset",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes opciones describe mejor las reglas de validación en react-hook-form?",
+     "op": [
+      [
+       "Reglas que definen cómo se deben enviar los datos de un formulario.",
+       false
+      ],
+      [
+       "Funciones que se ejecutan antes de validar los datos de un formulario.",
+       false
+      ],
+      [
+       "Expresiones regulares (y otras reglas) utilizadas para verificar la validez de los datos de un formulario.",
+       true
+      ],
+      [
+       "Configuraciones de React que definen el comportamiento de un formulario.",
+       false
+      ]
+     ],
+     "ex": "Las reglas van en register: required, min, max, minLength, pattern (una expresión regular) o validate.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes opciones describe mejor las expresiones regulares?",
+     "op": [
+      [
+       "Patrones de diseño utilizados para estructurar componentes de React.",
+       false
+      ],
+      [
+       "Sintaxis especial utilizada para escribir comentarios en el código de React.",
+       false
+      ],
+      [
+       "Secuencias de caracteres utilizadas para definir reglas de validación (por ejemplo, en react-hook-form).",
+       true
+      ],
+      [
+       "Funciones de JavaScript utilizadas para realizar operaciones matemáticas en React.",
+       false
+      ]
+     ],
+     "ex": "pattern: { value: /^[A-Za-z ]+$/, message: 'Solo letras' }.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "En react-hook-form, ¿cuál de estas reglas define una validación propia, escrita como una función?",
+     "op": [
+      [
+       "<code>check</code>",
+       false
+      ],
+      [
+       "<code>rules</code>",
+       false
+      ],
+      [
+       "<code>validate</code>",
+       true
+      ],
+      [
+       "<code>exception</code>",
+       false
+      ]
+     ],
+     "ex": "register('anio', { validate: v => v >= 1200 || 'Año inválido' }). Las otras reglas son required, min, max, pattern…",
+     "fuente": "Cuestionario 12 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué regla de react-hook-form se utiliza para validar que un campo es obligatorio?",
+     "op": [
+      [
+       "<code>pattern</code>",
+       false
+      ],
+      [
+       "<code>mandatory</code>",
+       false
+      ],
+      [
+       "<code>required</code>",
+       true
+      ],
+      [
+       "<code>max</code>",
+       false
+      ],
+      [
+       "<code>min</code>",
+       false
+      ]
+     ],
+     "ex": "register('nombre', { required: 'El nombre es obligatorio' }): el texto es el mensaje que queda en errors.",
+     "fuente": "Cuestionario 12 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué se usa en react-hook-form para cargar a mano un error con un mensaje personalizado en un campo?",
+     "op": [
+      [
+       "<code>setError()</code>",
+       true
+      ],
+      [
+       "<code>setErrorMessage()</code>",
+       false
+      ],
+      [
+       "<code>setErrorMessages()</code>",
+       false
+      ],
+      [
+       "<code>error()</code>",
+       false
+      ],
+      [
+       "<code>setSpecificMessage()</code>",
+       false
+      ]
+     ],
+     "ex": "setError('nombre', { message: 'Ya existe' }). El mensaje de cada regla también se puede poner en register.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes métodos de react-hook-form se utiliza para resetear los valores y errores de un formulario?",
+     "op": [
+      [
+       "<code>reset()</code>",
+       true
+      ],
+      [
+       "<code>resetForm()</code>",
+       false
+      ],
+      [
+       "<code>clearForm()</code>",
+       false
+      ],
+      [
+       "<code>clearAll()</code>",
+       false
+      ],
+      [
+       "<code>clearErrors()</code>",
+       false
+      ]
+     ],
+     "ex": "reset(pintura) también sirve para cargar el formulario con los datos traídos de la API al editar.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de los siguientes se utiliza para enviar un formulario validado en react-hook-form?",
+     "op": [
+      [
+       "<code>handleSubmit()</code>, en el onSubmit del formulario",
+       true
+      ],
+      [
+       "<code>handleFormSubmit()</code>",
+       false
+      ],
+      [
+       "<code>sendData()</code>",
+       false
+      ],
+      [
+       "<code>sendForm()</code>",
+       false
+      ]
+     ],
+     "ex": "&lt;form onSubmit={handleSubmit(guardar)}&gt;: valida y, si todo está bien, llama a guardar con los datos.",
+     "fuente": "Cuestionario 12 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes opciones se utiliza para obtener el estado de un formulario en react-hook-form?",
+     "op": [
+      [
+       "<code>formState.isDirty</code>",
+       false
+      ],
+      [
+       "<code>formState.isSubmitting</code>",
+       false
+      ],
+      [
+       "<code>formState.isValid</code>",
+       false
+      ],
+      [
+       "<code>formState.errors</code>",
+       false
+      ],
+      [
+       "Todas las anteriores",
+       true
+      ]
+     ],
+     "ex": "Todo sale de formState: errors (los errores por campo), isDirty (si se cambió algo), isSubmitting y isValid.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes opciones describe mejor el propósito de la propiedad «dirty» del formState de react-hook-form?",
+     "op": [
+      [
+       "Indicar si un campo es requerido o no.",
+       false
+      ],
+      [
+       "Indicar si un campo ha sido modificado o no.",
+       true
+      ],
+      [
+       "Indicar si un campo cumple con su respectiva validación.",
+       false
+      ],
+      [
+       "Indicar si un campo ha sido visitado o no.",
+       false
+      ]
+     ],
+     "ex": "isDirty / dirtyFields: si el valor cambió respecto del inicial. «Visitado» es touched.",
+     "fuente": "Cuestionario 11 · aula virtual"
+    }
+   ]
+  }
+ ]
+}

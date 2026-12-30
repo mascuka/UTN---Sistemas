@@ -567,9 +567,10 @@
   .dest-txt{display:block;margin-top:4px;font-style:normal;font-size:.86rem;font-weight:600;color:var(--mark-t)}
   .file.destacado .go{opacity:1;color:var(--mark-t)}
   .grupo + .grupo{margin-top:30px}
-  .grupo-head{margin-bottom:10px}
+  .grupo-head{margin-bottom:10px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
   .grupo-head h3{font-size:1rem;font-weight:500}
-  .grupo-head p{font-size:.85rem;color:var(--muted);margin-top:2px}
+  .grupo-nota{font-size:.85rem;color:var(--muted)}
+  .grupo-nota::before{content:"|";margin-right:10px;color:var(--line2)}
   .grupo .empty{padding:22px}
   .parte + .parte{margin-top:20px}
   /* Niveles del material: esencial, para profundizar y extra (plegado) */
@@ -1111,7 +1112,8 @@
   .mt-h2{display:flex;align-items:baseline;gap:10px;font:500 .95rem var(--sans);margin:0 0 12px}
   .mt-h2 small{font-weight:400;color:var(--muted);font-size:.82rem}
   .mt-main > * + .mt-h2{margin-top:32px}
-  .mt-partes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .mt-partes{display:flex;flex-wrap:wrap;gap:14px}
+  .mt-partes>.mt-parte{flex:1 1 calc((100% - (var(--cols) - 1) * 14px) / var(--cols));min-width:0}
   .mt-parte{position:relative;display:block;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:20px 44px 20px 22px;color:inherit;transition:border-color .15s,box-shadow .15s}
   .mt-parte:hover{border-color:var(--line2);box-shadow:0 8px 22px -18px rgba(30,25,15,.35)}
   .mt-parte h3{font:400 1.45rem/1.2 var(--serif);margin:0}
@@ -1162,8 +1164,6 @@
   .tm-bloque li + li{margin-top:3px}
   .tm-uno h3{font-size:.92rem}
   .tm-uno ul + h3{margin-top:12px}
-  .tm-uno .tm-archs + h3, .tm-uno .tm-vids + h3{margin-top:14px}
-  .tm-uno .tm-lbl{margin:8px 0 4px}
   .tm-tema{border-bottom:1px solid var(--line)}
   .tm-tema summary{display:flex;align-items:center;gap:14px;padding:12px 4px;cursor:pointer;list-style:none}
   .tm-tema summary::-webkit-details-marker{display:none}
@@ -1179,24 +1179,13 @@
   .tm-tema summary:hover .tm-t b{color:var(--accent)}
   .tm-cuerpo{padding:0 4px 16px 44px}
   .tm-cont{margin:0 0 4px 18px;font-size:.9rem;line-height:1.6;color:var(--text2)}
-  .tm-lbl{font-size:.74rem;color:var(--muted);margin:12px 0 6px}
-  .tm-archs{display:flex;flex-direction:column}
-  .tm-arch{display:flex;align-items:center;gap:12px;padding:6px 8px;margin:0 -8px;border-radius:10px;color:inherit}
-  .tm-arch:hover{background:var(--hover)}
-  .tm-arch .mini{width:30px;height:42px;object-fit:cover;object-position:top;border-radius:3px;border:1px solid var(--line);flex:none}
-  .tm-arch b{display:block;font-weight:500;font-size:.9rem}
-  .tm-arch small{display:block;color:var(--muted);font-size:.8rem}
-  .tm-vids{display:flex;flex-wrap:wrap;gap:6px}
-  .tm-vid{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:3px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:.8rem;color:var(--text2);cursor:pointer}
-  .tm-vid svg{width:14px;height:14px;color:var(--muted);flex:none}
-  .tm-vid:hover{border-color:var(--line2);color:var(--text)}
   .f-vid{display:inline-flex;align-items:center;gap:5px;vertical-align:1px;margin-left:4px;padding:1px 9px 1px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.74rem;font-weight:500;color:var(--text2);cursor:pointer;white-space:nowrap}
   .f-vid svg{width:13px;height:13px;color:#dc2626;flex:none}
   .f-vid:hover{border-color:#dc2626;color:var(--text)}
   @media (max-width:760px){
     .mt-cab{padding-bottom:14px;margin-bottom:18px}
     .mt-lead{font-size:1rem}
-    .mt-partes{grid-template-columns:1fr}
+    .mt-partes>.mt-parte{flex-basis:100%}
     .mt-parte{padding:16px 40px 16px 18px}
     .mt-parte h3{font-size:1.25rem}
     .mt-ir{top:17px}
@@ -1843,6 +1832,12 @@
     .wok-bar{position:static}
   }
   .ejp-salida-v summary{cursor:pointer;font-size:.82rem;color:var(--muted);padding:2px 0}
+  .node-ped{border:1px solid var(--line);border-radius:8px;margin:6px 0;background:var(--card)}
+  .node-ped summary{cursor:pointer;padding:6px 10px;font-size:.84rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .node-ped summary code{font-size:.82rem}
+  .node-ped pre{margin:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:260px;overflow:auto}
+  .node-st{font-weight:700;font-size:.76rem;padding:1px 7px;border-radius:10px;background:var(--ok-soft);color:var(--ok)}
+  .node-st.s4,.node-st.s5{background:var(--rojo-f);color:var(--rojo)}
   @media (max-width:600px){ .ejp-resp label{grid-template-columns:minmax(0,1fr) 118px 24px} .ejp-resp label.larga{grid-template-columns:minmax(0,1fr) 24px} .ejp-resp label.larga > span{grid-column:1 / -1} }
   .ejp-aviso{font-size:.78rem;color:var(--muted);margin:0}
   .ejp-orig{font-size:.82rem;color:var(--ok);margin:8px 0 0}
@@ -2763,7 +2758,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Límites, continuidad, derivadas y sus aplicaciones.",
+        descripcion: "",
         parciales: {
           material: [
             { nombre: "Modelo de 1º parcial 1H10 2019 (resuelto)", nota: "Resuelto", detalle: "La hoja de la cátedra en blanco y resuelta a mano: estudio de función, límite 1^∞, derivada y derivación logarítmica. Atrás, las tablas de límites y signos y el gráfico (3 págs.)", tipo: "PDF", url: "material/analisis-matematico-1/p1/parciales/modelo-1-parcial-1h10-2019-resuelto.pdf" },
@@ -2843,7 +2838,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "L'Hôpital, puntos críticos, integrales y sus aplicaciones.",
+        descripcion: "",
         parciales: {
           material: [
             { nombre: "2º parcial 1K13 (06/11/2023) resuelto", detalle: "Estudio de una función (dominio, signos, discontinuidades, extremos), una integral por sustitución y el área entre dos parábolas, paso a paso", tipo: "PDF", url: "material/analisis-matematico-1/p2/parciales/1k13-2023-11-06-resuelto.pdf" }
@@ -2933,7 +2928,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "El final tiene 3 partes: primero un examen multiple choice de 15 minutos; si lo aprobás, pasás al práctico (salvo que hayas promocionado), que son 3 ejercicios; y después el teórico, con 3 temas al azar.",
+        descripcion: "Tres partes: un multiple choice de 15 minutos; si lo aprobás, el práctico (3 ejercicios, salvo que hayas promocionado); y el teórico, con 3 temas al azar.",
         // El multiple choice: quiz/am1-final.json y el banco en PDF, armados con herramientas/quiz/am1_final.py (el quiz va en Parciales, arriba de los PDF)
         quiz: "quiz/am1-final.json",
         quizSecciones: [
@@ -2994,7 +2989,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 a 5: mediciones y errores, óptica geométrica, cinemática, leyes de Newton y trabajo y energía. Viene con tres problemas (cinemática, movimiento circular y dinámica) y dos preguntas cortas de teoría (la segunda ley de Newton y trabajo o energía cinética).",
+        descripcion: "Escrito: tres problemas (cinemática, movimiento circular y dinámica) y dos preguntas cortas de teoría.",
         quiz: "quiz/fisica1-1er-parcial.json",
         quizSecciones: [
           { t: "Mediciones y errores", u: "U1", nombre: "Mediciones", d: "Instrumentos, tipos de error, valor medio, error del promedio y propagación" },
@@ -3092,7 +3087,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Energía mecánica y su conservación, dinámica de los sistemas (cantidad de movimiento, impulso y choques), el cuerpo rígido (centro de masa, rotación, momento de inercia, Steiner y momento angular), estática, el movimiento oscilatorio y fluidos en reposo (hidrostática y Pascal). En otros años venía con tres problemas (dinámica con rozamiento o trabajo y energía, un choque y una rotación) y un teórico con un tema para desarrollar.",
+        descripcion: "En otros años: tres problemas (dinámica o energía, un choque y una rotación) y un tema de teoría para desarrollar.",
         quiz: "quiz/fisica1-2do-parcial.json",
         quizSecciones: [
           { t: "Trabajo y energía", u: "U5", d: "Trabajo con rozamiento, teorema trabajo–energía y energía mecánica" },
@@ -3189,7 +3184,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Termología, calorimetría y gases ideales, los principios de la termodinámica, carga y campo eléctrico, y en la teoría también potencial y ley de Ohm. En 2024 vino en una sola hoja con cuatro consignas: cada una pide definir y explicar (variables de estado, calor específico, campo eléctrico, ley de Ohm) y resolver una cuenta corta (un gas por dos caminos, hielo y agua, dos cargas, la tabla de un cable).",
+        descripcion: "En 2024, una sola hoja con cuatro consignas: cada una pide definir y explicar, y resolver una cuenta corta.",
         quiz: "quiz/fisica2-1er-parcial.json",
         quizSecciones: [
           { t: "Temperatura y calor", u: "U1", nombre: "Calor", d: "Termómetros, dilatación, calor, calor específico y latente, calorimetría" },
@@ -3258,7 +3253,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Capacitores y dieléctricos, corriente y circuitos de continua, campo magnético de corrientes (Biot-Savart y Ampère), flujo e inducción (Faraday-Lenz) y propiedades magnéticas de la materia. En 2024 vino en una sola hoja con cuatro consignas: un circuito de resistencias, uno de capacitores, el campo de dos conductores y Faraday-Lenz con una espira; el recuperatorio también pidió corriente y ley de Ohm. Las unidades 11 a 13 (corriente alterna, ondas y óptica) no entraron en los escritos de 2024, pero están en el preguntero.",
+        descripcion: "En 2024, una sola hoja con cuatro consignas de problemas.",
         quiz: "quiz/fisica2-2do-parcial.json",
         quizSecciones: [
           { t: "Capacitores y dieléctricos", u: "U5", nombre: "Capacitores", d: "Capacidad, dieléctricos, carga y energía" },
@@ -3388,7 +3383,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 a 3: procesos de negocio, requerimientos, el proceso de software, UML y casos de uso. En 2024 fue en papel, sobre un caso de estudio (un centro estético): el mapa de procesos, el BPMN del proceso esencial, reconocer y escribir requerimientos funcionales y no funcionales, el diagrama de casos de uso con sus objetivos y la descripción de un caso de uso en la plantilla. En otros años hubo un parcial práctico (la plantilla del proceso de negocio) y otro conceptual (verdadero o falso, marcar las correctas y preguntas para desarrollar).",
+        descripcion: "En 2024, en papel sobre un caso de estudio. Otros años hubo un parcial práctico y otro conceptual (verdadero o falso, marcar las correctas y para desarrollar).",
         quiz: "quiz/asi-1er-parcial.json",
         quizSecciones: [
           { t: "Procesos de negocio", u: "U1", nombre: "Procesos", d: "Proceso, tipos de procesos, cliente y dueño, organización por procesos y mapa" },
@@ -3421,13 +3416,13 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Resumen", descripcion: "Para leer primero: toda la teoría del 1º parcial en un solo archivo.", archivos: [
+            { nivel: "esencial", grupo: "Resumen", archivos: [
               { nombre: "Resumen del 1º parcial", nota: "Empezá por acá", detalle: "Organizaciones y sistemas de información, procesos y su gestión, BPM y BPMN, niveles de decisión, sistemas transaccionales, requerimientos, el proceso de software, UML y elicitación (48 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/teorico/resumen-1er-parcial.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Banco de preguntas", descripcion: "La teoría como la toman: verdadero o falso y marcar las correctas, con el porqué.", archivos: [
+            { nivel: "esencial", grupo: "Banco de preguntas", archivos: [
               { nombre: "Banco de preguntas del 1º parcial", detalle: "Las 101 preguntas del quiz por tema: cuestionarios y autoevaluaciones del campus, el parcial conceptual del campus de 2021 y el 1º y 2º conceptual de 2022, con la respuesta revisada y el porqué (31 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/teorico/banco-de-preguntas.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Apuntes de la cátedra", descripcion: "Las filminas de clase, en el orden del programa.", archivos: [
+            { nivel: "profundizar", grupo: "Apuntes de la cátedra", archivos: [
               { n: 1, nombre: "Apunte 1 · Procesos de negocio", detalle: "Conceptos básicos, procesos clave, tipos de procesos (estrategia, negocio y apoyo), razones para modelar, mapa de procesos y mapa del ámbito (20 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/teorico/01-procesos-de-negocio.pdf" },
               { n: 2, nombre: "Apunte 2 · Ficha de proceso y BPMN", detalle: "La ficha del proceso campo por campo (proveedores, recursos, formularios, reglas y restricciones) y BPMN: tareas, subprocesos, eventos, compuertas, pools y carriles (17 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/teorico/02-modelado-con-bpmn.pdf" },
               { n: 3, nombre: "Apunte 3 · Ingeniería de requerimientos", detalle: "Tipos de sistemas de información, sistemas transaccionales, requerimientos funcionales y no funcionales, y las actividades de la ingeniería de requerimientos (24 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/teorico/03-ingenieria-de-requerimientos.pdf" },
@@ -3448,12 +3443,12 @@ const MATERIAS = {
             { lista: "Videos de la cátedra", bloque: "Teórico", titulo: "Clases teóricas de la cátedra (lista)", url: "https://www.youtube.com/playlist?list=PLvEcnfMi3xU6Ha9pOoWWFiKu2WG0-pxXY" }
           ] },
         practico: { material: [
-            { nivel: "esencial", grupo: "Casos resueltos", descripcion: "Cómo se resuelve lo que se toma: la ficha del proceso, el BPMN, los casos de uso y su descripción.", archivos: [
+            { nivel: "esencial", grupo: "Casos resueltos", archivos: [
               { nombre: "Ejemplo resuelto · Ficha de proceso y BPMN", nota: "Resuelto por la cátedra", detalle: "Un lavadero: los procesos y el mapa, la plantilla del proceso de negocio completa y el BPMN del proceso esencial (5 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/practico/ejemplo-ficha-y-bpmn.pdf" },
               { nombre: "Caso Fundación Ave Fénix (resuelto)", nota: "Resuelto por la cátedra", detalle: "La práctica de la 1ª etapa: el BPMN a nivel operativo, de ahí los casos de uso y el diagrama, y la descripción completa de un caso de uso en la plantilla (28 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/practico/caso-ave-fenix-resuelto.pdf" },
               { nombre: "Final 14/02/2011 · Parroquia (resuelto)", nota: "Resuelto por la cátedra", detalle: "Un caso con requerimientos funcionales y no funcionales, el diagrama de casos de uso y su descripción (5 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/practico/final-2011-parroquia-resuelto.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Para practicar", descripcion: "Más casos y la referencia de BPMN.", archivos: [
+            { nivel: "profundizar", grupo: "Para practicar", archivos: [
               { nombre: "Guía de casos de estudio", detalle: "Los casos de la guía de aplicación práctica para identificar procesos, armar el mapa, la plantilla y el BPMN (9 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/practico/guia-de-casos-de-estudio.pdf" },
               { nombre: "Póster de BPMN 2.0", detalle: "Todos los símbolos en una hoja: actividades, eventos, compuertas y datos (1 pág.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p1/practico/bpmn-2-poster.pdf" }
             ] }
@@ -3475,7 +3470,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 3 y 4: ágiles y descubrimiento de producto, la especificación de requerimientos, objetos, el modelo de dominio, la máquina de estados, prototipos y validación. En 2024 fue en papel, sobre un caso (una venta de bicicletas): la relación entre dos clases, el modelo de dominio con atributos, multiplicidad, navegabilidad, patrones y responsabilidades, verdadero o falso de objetos y de validación, corregir y completar la plantilla de un caso de uso, el prototipo de la interfaz y qué es cada tipo de verificación.",
+        descripcion: "En 2024, en papel sobre un caso de estudio.",
         quiz: "quiz/asi-2do-parcial.json",
         quizSecciones: [
           { t: "Ágiles, Scrum y descubrimiento de producto", u: "U3", nombre: "Ágiles", d: "Manifiesto, Scrum, historias de usuario y técnicas de descubrimiento de producto" },
@@ -3508,13 +3503,13 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Resumen", descripcion: "Para leer primero: toda la teoría del 2º parcial en un solo archivo.", archivos: [
+            { nivel: "esencial", grupo: "Resumen", archivos: [
               { nombre: "Resumen del 2º parcial", nota: "Empezá por acá", detalle: "Elicitación, especificación y validación, ágiles y Scrum, historias de usuario, descubrimiento de producto, ERS, objetos, modelo de dominio, máquina de estados y prototipos (34 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/teorico/resumen-2do-parcial.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Banco de preguntas", descripcion: "La teoría como la toman: verdadero o falso y marcar las correctas, con el porqué.", archivos: [
+            { nivel: "esencial", grupo: "Banco de preguntas", archivos: [
               { nombre: "Banco de preguntas del 2º parcial", detalle: "Las 68 preguntas del quiz por tema: cuestionarios del campus, el parcial conceptual del campus de 2021, el 2º conceptual de 2022 y el parcial de 2023, con la respuesta revisada y el porqué (21 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/teorico/banco-de-preguntas.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Apuntes de la cátedra", descripcion: "Las filminas de clase, en el orden del programa.", archivos: [
+            { nivel: "profundizar", grupo: "Apuntes de la cátedra", archivos: [
               { n: 6, nombre: "Apunte 6 · Pensamiento ágil", detalle: "Manifiesto y principios ágiles, metodologías prescriptivas y adaptativas, el flujo de Scrum e historias de usuario (12 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/teorico/06-pensamiento-agil.pdf" },
               { n: 8, nombre: "Apunte 8 · Descubrimiento de producto", detalle: "Visión de producto, modelado de persona, mapa de empatía y mapa de impacto (15 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/teorico/08-descubrimiento-de-producto.pdf" },
               { n: 9, nombre: "Apunte 9 · Scrum e historias de usuario", detalle: "El framework Scrum, sus artefactos, el product backlog y cómo escribir historias de usuario (12 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/teorico/09-scrum-e-historias-de-usuario.pdf" },
@@ -3537,11 +3532,11 @@ const MATERIAS = {
             { lista: "Videos de la cátedra", bloque: "Teórico", titulo: "Clases teóricas de la cátedra (lista)", url: "https://www.youtube.com/playlist?list=PLvEcnfMi3xU6Ha9pOoWWFiKu2WG0-pxXY" }
           ] },
         practico: { material: [
-            { nivel: "esencial", grupo: "Casos resueltos", descripcion: "El modelo de dominio y la descripción de casos de uso, como se toman.", archivos: [
+            { nivel: "esencial", grupo: "Casos resueltos", archivos: [
               { nombre: "Ejercicio de práctica para el 2º parcial (resuelto)", nota: "Resuelto por la cátedra", detalle: "Viviendas Sol (construcción en seco): la relación entre dos clases, el modelo de dominio y la descripción de un caso de uso, con la solución orientativa (4 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/practico/ejercicio-practica-2do-parcial-resuelto.pdf" },
               { nombre: "Ejercicios resueltos de la cátedra", nota: "Resueltos por la cátedra", detalle: "Grúas, una colonia de vacaciones y otros casos: requerimientos, casos de uso, descripción y modelo de dominio con patrones (35 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/practico/ejercicios-resueltos-catedra.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Para practicar", descripcion: "Más casos para armar el modelo de dominio.", archivos: [
+            { nivel: "profundizar", grupo: "Para practicar", archivos: [
               { nombre: "Guía de ejercicios · Modelo de dominio", detalle: "Pedidos de compra, una casa de comidas rápidas y un salón de eventos (4 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/p2/practico/guia-modelo-de-dominio.pdf" }
             ] }
           ], videos: [
@@ -3564,7 +3559,7 @@ const MATERIAS = {
         descripcion: "Trabajo Práctico Integrador: en grupo, todo el año sobre un mismo caso, con varias entregas. En 2024 fue la tienda de disfraces (alquiler de disfraces en Villa Allende).",
         secciones: [],
         material: [
-            { nivel: "esencial", grupo: "El TPI 2024 resuelto", descripcion: "La última entrega, sin los nombres del grupo. Sirve de modelo para todo lo que se pide.", archivos: [
+            { nivel: "esencial", grupo: "El TPI 2024 resuelto", archivos: [
               { nombre: "TPI resuelto · La tienda de disfraces", detalle: "Objetivos de la organización, procesos y su objetivo, mapa de procesos, plantilla y BPMN del proceso esencial, requerimientos funcionales y no funcionales, diagrama de casos de uso, descripciones en la plantilla, modelo de dominio y prototipos (25 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/tp/tpi-resuelto-tienda-de-disfraces.pdf", destacado: "Así quedó la entrega" },
               { nombre: "Enunciado · La tienda de disfraces", detalle: "El caso de la cátedra: el dominio, cómo se alquila un disfraz y lo que necesita el dueño (3 págs.)", tipo: "PDF", url: "material/analisis-de-sistemas-de-informacion/tp/tpi-enunciado-tienda-de-disfraces.pdf" }
             ] }
@@ -3609,7 +3604,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 a 3: qué es un paradigma, el paradigma imperativo y el orientado a objetos. El parcial es práctico, de 1:15 h en la máquina: un programa en Smalltalk (Pharo) con una clase abstracta y dos hijas, una clase contenedora con su colección, add: con validación, un método polimórfico y dos o tres métodos que recorren la colección (detect:ifNone:, select:, collect:, inject:into:). La teoría se toma en los cuestionarios 1 a 3.",
+        descripcion: "Práctico, 1:15 h en la máquina: un programa en Smalltalk (Pharo). La teoría se toma en los cuestionarios 1 a 3.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/ppr-1er-parcial.json",
         quizSecciones: [
@@ -3639,12 +3634,12 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Apuntes de la cátedra", descripcion: "Uno por unidad: dicen lo mismo que las filminas, pero explicado y con ejemplos.", archivos: [
+            { nivel: "esencial", grupo: "Apuntes de la cátedra", archivos: [
               { nombre: "Unidad 1 · Lenguajes y paradigmas", detalle: "Qué es un paradigma, los cuatro paradigmas, lenguajes puros e híbridos y cómo se evalúa un lenguaje (22 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p1/teorico/unidad-1-lenguajes-y-paradigmas.pdf" },
               { nombre: "Unidad 2 · Paradigma imperativo", detalle: "Programación estructurada, estructuras de control, subrutinas y variables (23 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p1/teorico/unidad-2-paradigma-imperativo.pdf" },
               { nombre: "Unidad 3 · Paradigma orientado a objetos", nota: "La más larga", detalle: "Objetos, mensajes, clases, herencia, polimorfismo y colecciones, con la sintaxis de Smalltalk y ejemplos en Pharo (135 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p1/teorico/unidad-3-paradigma-orientado-a-objetos.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Banco de preguntas", descripcion: "Las preguntas del quiz por tema, con la respuesta y el porqué.", archivos: [
+            { nivel: "esencial", grupo: "Banco de preguntas", archivos: [
               { nombre: "Banco de preguntas del 1º parcial", detalle: "Las 104 preguntas de los cuestionarios 1 a 3 del campus, sin repetir, con la respuesta revisada con los apuntes y el porqué (33 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p1/teorico/banco-de-preguntas.pdf" }
             ] }
           ], videos: [] },
@@ -3667,7 +3662,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 4 a 6: el paradigma funcional (Haskell), el lógico (Prolog) y los elementos constitutivos de los lenguajes. El parcial es práctico, de 1:15 h en la máquina, en dos partes: dos o tres reglas en Prolog sobre hechos que ya vienen en el enunciado (findall, length, list_to_set, el corte) y tres funciones en Haskell (con guardas, listas por comprensión y una recursiva). La teoría se toma en los cuestionarios 4 a 6.",
+        descripcion: "Práctico, 1:15 h en la máquina, en dos partes: reglas en Prolog y tres funciones en Haskell. La teoría se toma en los cuestionarios 4 a 6.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/ppr-2do-parcial.json",
         quizSecciones: [
@@ -3694,12 +3689,12 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Apuntes de la cátedra", descripcion: "Uno por unidad: dicen lo mismo que las filminas, pero explicado y con ejemplos.", archivos: [
+            { nivel: "esencial", grupo: "Apuntes de la cátedra", archivos: [
               { nombre: "Unidad 4 · Paradigma funcional", detalle: "Funciones, orden superior, cálculo lambda y Haskell con ejemplos (48 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p2/teorico/unidad-4-paradigma-funcional.pdf" },
               { nombre: "Unidad 5 · Paradigma lógico", detalle: "Lógica de primer orden, cláusulas de Horn, unificación, backtracking y Prolog con ejemplos (51 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p2/teorico/unidad-5-paradigma-logico.pdf" },
               { nombre: "Unidad 6 · Elementos constitutivos", detalle: "Abstracción, modularización, polimorfismo, tipos, asignación y evaluación en los distintos paradigmas (30 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p2/teorico/unidad-6-elementos-constitutivos.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Banco de preguntas", descripcion: "Las preguntas del quiz por tema, con la respuesta y el porqué.", archivos: [
+            { nivel: "esencial", grupo: "Banco de preguntas", archivos: [
               { nombre: "Banco de preguntas del 2º parcial", detalle: "Las 97 preguntas de los cuestionarios 4 a 6 del campus, sin repetir, con la respuesta revisada y el porqué; las de código Haskell, probadas con GHC (31 págs.)", tipo: "PDF", url: "material/paradigmas-de-programacion/p2/teorico/banco-de-preguntas.pdf" }
             ] }
           ], videos: [] },
@@ -3759,7 +3754,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 a 3: qué es un sistema operativo y cómo está armado, archivos y discos, y procesos. Se rinde en el aula virtual, en el laboratorio: la mitad es teórica (opción múltiple) y la otra mitad, comandos de Linux sobre una jerarquía de directorios o un archivo que da el enunciado (rutas, enlaces, filtros, find, permisos).",
+        descripcion: "En el aula virtual, en el laboratorio: la mitad es teórica (opción múltiple) y la otra mitad, comandos de Linux.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/sop-1er-parcial.json",
         quizSecciones: [
@@ -3808,7 +3803,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 3 y 4: hilos, multiprocesamiento, concurrencia, planificación e interbloqueo, y memoria. Se rinde en el aula virtual, en el laboratorio: la mitad es teórica (opción múltiple) y la otra mitad, comandos de procesos y memoria en Linux (ps, kill, nice y renice, fg y bg, crontab, free, dd y el archivo de intercambio).",
+        descripcion: "En el aula virtual, en el laboratorio: la mitad es teórica (opción múltiple) y la otra mitad, comandos de procesos y memoria en Linux.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/sop-2do-parcial.json",
         quizSecciones: [
@@ -3853,7 +3848,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial",
-        descripcion: "Unidades 5 a 7: entrada/salida, discos y RAID, seguridad y procesamiento distribuido. Se rinde en el aula virtual, en el laboratorio: la parte teórica es de opción múltiple (a veces con alguna pregunta para desarrollar) y la práctica, un shell script con menú de opciones más comandos de usuarios, grupos, discos e impresión. En 2024 el script valió 25 puntos.",
+        descripcion: "En el aula virtual, en el laboratorio: teoría de opción múltiple (a veces alguna para desarrollar) y un shell script con menú, más comandos. En 2024 el script valió 25 puntos.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/sop-3er-parcial.json",
         quizSecciones: [
@@ -3940,7 +3935,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 y 2: el derecho, la Constitución y la organización del Estado, y las personas. Es el único parcial escrito (el 2º fue un TP) y el profe toma lo que dio en clase. Es de desarrollo, con 3 o 4 consignas: definir y diferenciar soberanía, autonomía y autarquía; enunciar y explicar las fuentes del derecho; nombrar las reformas de la Constitución (y lo que cambió en 1994); explicar la organización administrativa, y las personas (categorías, fin de la persona y la persona jurídica esquematizada).",
+        descripcion: "El único parcial escrito (el 2º fue un TP): de desarrollo, con 3 o 4 consignas. El profe toma lo que dio en clase.",
         secciones: ["teorico", "parciales"],
         quiz: "quiz/leg-1er-parcial.json",
         quizSecciones: [
@@ -3968,11 +3963,11 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Resumen", descripcion: "Para leer primero: el resumen de los temas del 1º parcial y lo que le falta.", archivos: [
+            { nivel: "esencial", grupo: "Resumen", archivos: [
               { nombre: "Resumen · Capítulos 1 a 4", nota: "Empezá por acá", detalle: "La convivencia y sus normas, el sistema jurídico, la Constitución y la persona (15 págs.)", tipo: "PDF", url: "material/legislacion/p1/teorico/resumen-capitulos-1-a-4.pdf" },
               { nombre: "Lo que se toma en el 1º parcial", nota: "Lo que le falta al resumen", detalle: "Soberanía, autonomía y autarquía; las fuentes según el Código Civil y Comercial; las reformas de la Constitución y lo que cambió en 1994; la organización administrativa, y las categorías, el fin de la persona y la persona jurídica, cada tema con lo que piden (5 págs.)", tipo: "PDF", url: "material/legislacion/p1/teorico/lo-que-se-toma-en-el-1er-parcial.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Banco de preguntas", descripcion: "Las preguntas del quiz por tema, con la respuesta y el porqué.", archivos: [
+            { nivel: "esencial", grupo: "Banco de preguntas", archivos: [
               { nombre: "Banco de preguntas del 1º parcial", detalle: "Las 53 preguntas del quiz: las consignas de los parciales de 2023 y 2024, la guía de preguntas y la actividad práctica, con la respuesta revisada y el porqué (18 págs.)", tipo: "PDF", url: "material/legislacion/p1/teorico/banco-de-preguntas.pdf" }
             ] }
           ], videos: [] },
@@ -3984,7 +3979,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "En 2024 no hubo 2º parcial escrito: como no se llegaron a dar todos los temas, el 2º parcial fue un trabajo práctico en grupo (hasta cuatro) sobre el nombre como atributo de la persona; está resuelto en Parciales. El profe toma lo que da, así que de los temas de acá entra solo lo que llegue a dar ese año. Son las unidades 3 a 15 del programa: el derecho civil y comercial (hechos y actos jurídicos, bienes, obligaciones, contratos, derechos reales y sociedades), el derecho del trabajo, los riesgos del trabajo y el ejercicio profesional del ingeniero. También sirven para el final.",
+        descripcion: "En 2024 fue un trabajo práctico en grupo (hasta cuatro), que está resuelto en Parciales. Entra solo lo que el profe llegue a dar.",
         secciones: ["teorico", "parciales"],
         quiz: "quiz/leg-2do-parcial.json",
         quizSecciones: [
@@ -4025,11 +4020,11 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Resumen", descripcion: "Para leer primero: el resumen de los temas del 2º parcial y lo que le falta.", archivos: [
+            { nivel: "esencial", grupo: "Resumen", archivos: [
               { nombre: "Resumen · Capítulos 5 a 11", nota: "Empezá por acá", detalle: "Hechos y actos jurídicos, obligaciones, derechos reales, contratos civiles y comerciales, sociedades y propiedad intelectual (40 págs.)", tipo: "PDF", url: "material/legislacion/p2/teorico/resumen-capitulos-5-a-11.pdf" },
               { nombre: "Trabajo, riesgos y ejercicio profesional", nota: "Lo que le falta al resumen", detalle: "El contrato de trabajo y sus modalidades; jornada, descansos y licencias; suspensión y extinción con las indemnizaciones; la ART, el ejercicio profesional del ingeniero y el perito (5 págs.)", tipo: "PDF", url: "material/legislacion/p2/teorico/trabajo-riesgos-y-ejercicio-profesional.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Banco de preguntas", descripcion: "Las preguntas del quiz por tema, con la respuesta y el porqué.", archivos: [
+            { nivel: "esencial", grupo: "Banco de preguntas", archivos: [
               { nombre: "Banco de preguntas del 2º parcial", detalle: "Las 55 preguntas del quiz: la guía de preguntas y preguntas armadas con el resumen y las leyes, con la respuesta revisada y el porqué (19 págs.)", tipo: "PDF", url: "material/legislacion/p2/teorico/banco-de-preguntas.pdf" }
             ] }
           ], videos: [] },
@@ -4063,7 +4058,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Estadística descriptiva, probabilidad y distribuciones. Con esta cátedra viene en papel, con cuatro o cinco ejercicios: una tabla de frecuencias agrupada (población y muestra, frecuencias, media, mediana, moda, varianza, coeficiente de variación y asimetría), una tabla de probabilidades con condicionales, y problemas de binomial, Poisson y normal (en la normal casi siempre hay que despejar primero la media). Otras comisiones lo toman por filas, con opción múltiple al principio.",
+        descripcion: "En papel, cuatro o cinco ejercicios. Otras comisiones lo toman por filas, con opción múltiple al principio.",
         quiz: "quiz/est-1er-parcial.json",
         quizSecciones: [
           { t: "Estadística descriptiva", u: "U2–4", nombre: "Descriptiva", d: "Variables, gráficos, medidas de posición y dispersión, asimetría" },
@@ -4134,7 +4129,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Muestreo, estimación y pruebas de hipótesis. Con esta cátedra viene en papel: intervalos de confianza (media con z o t, varianza con chi-cuadrado), error de estimación, una prueba de hipótesis, tamaño de muestra o afijación por estratos, y teoría: propiedades de los estimadores, métodos de muestreo y qué hacer ante un gráfico de control. Regresión y ANOVA no aparecieron en los modelos de la cátedra.",
+        descripcion: "En papel: ejercicios y teoría. Regresión y ANOVA no aparecieron en los modelos de la cátedra.",
         quiz: "quiz/est-2do-parcial.json",
         quizSecciones: [
           { t: "Muestreo y distribuciones muestrales", u: "U11–12", nombre: "Muestreo", d: "Tipos de muestreo, tamaño de muestra y teorema central del límite" },
@@ -4207,7 +4202,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 a 5: representaciones en R² y R³, dominio de campos escalares, límite y continuidad, derivadas parciales y direccional, diferenciabilidad y plano tangente, funciones compuestas e implícitas, Taylor y extremos libres y condicionados. Se rinde en dos partes: el teórico, de opción múltiple en el aula virtual, y el práctico, escrito, con cuatro ejercicios (el dominio graficado, una derivada direccional o implícita, la regla de la cadena y extremos libres o con Lagrange).",
+        descripcion: "En dos partes: el teórico, de opción múltiple en el aula virtual, y el práctico, escrito, con cuatro ejercicios.",
         quiz: "quiz/am2-1er-parcial.json",
         quizSecciones: [
           { t: "Funciones de varias variables y conjuntos", u: "U2", nombre: "Dominio y conjuntos", d: "Dominio, curvas de nivel, puntos interiores y frontera, conjuntos abiertos y conexos" },
@@ -4315,7 +4310,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 6 a 9: curvas y superficies, integrales dobles y triples (con cambio a polares, cilíndricas y esféricas), integrales curvilíneas y de superficie (Green, Stokes y la divergencia), y ecuaciones diferenciales de primer y segundo orden. Como el 1º, tiene un teórico de opción múltiple en el aula virtual y un práctico escrito: un área con integral doble, una integral curvilínea, una EDO de primer orden y una de segundo orden por coeficientes indeterminados.",
+        descripcion: "Como el 1º: el teórico de opción múltiple en el aula virtual y el práctico escrito, con cuatro ejercicios.",
         quiz: "quiz/am2-2do-parcial.json",
         quizSecciones: [
           { t: "Integrales múltiples", u: "U6", nombre: "Integrales múltiples", d: "Dobles y triples, dominios regulares y cambios de variables" },
@@ -4420,7 +4415,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "Entra toda la materia. Si promocionaste el práctico, el final es la teoría: te toman temas del programa al azar; podés escribir, pero básicamente lo das oral. Por eso no hay finales escritos para practicar: hay que estudiar todos los temas. Para repasar: las preguntas de los dos parciales juntas, y el teórico y los parciales resueltos de cada parte.",
+        descripcion: "Si promocionaste el práctico, rendís la teoría: temas del programa al azar, casi todo oral.",
         secciones: ["parciales"],
         quiz: "quiz/am2-final.json",
         quizSecciones: [
@@ -4477,7 +4472,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 a 4: vectores libres en R², R³ y Rⁿ, matrices, determinantes y sistemas de ecuaciones lineales. Tiene un parcial práctico (ejercicios: ecuaciones matriciales, determinantes por propiedades, un sistema para clasificar y resolver, operaciones con vectores dados en un gráfico) y uno teórico (preguntas a desarrollar).",
+        descripcion: "Un parcial práctico (ejercicios) y uno teórico (preguntas a desarrollar).",
         quiz: "quiz/aga-1er-parcial.json",
         quizSecciones: [
           { t: "Vectores", u: "U1", nombre: "Vectores", d: "Vectores libres, expresión cartesiana, dependencia lineal" },
@@ -4545,7 +4540,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 5 a 8: espacios vectoriales, transformaciones lineales, valores y vectores propios, y producto escalar, vectorial y mixto.",
+        descripcion: "",
         quiz: "quiz/aga-2do-parcial.json",
         quizSecciones: [
           { t: "Espacios vectoriales", u: "U5", nombre: "Espacios vectoriales", d: "Subespacios, generadores, bases, coordenadas y cambio de base" },
@@ -4610,7 +4605,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial",
-        descripcion: "Unidades 9 y 10: rectas y planos, cónicas y cuádricas. En 2023 también entraron los ejercicios de producto escalar, vectorial y mixto (unidad 8).",
+        descripcion: "",
         quiz: "quiz/aga-3er-parcial.json",
         quizSecciones: [
           { t: "Rectas", u: "U9", nombre: "Rectas", d: "Ecuaciones de la recta, posiciones y ángulos" },
@@ -4685,7 +4680,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "Entra toda la materia, más números complejos. Es en dos etapas: a la mañana, virtual y de opción múltiple (el práctico para los regulares, el teórico para los de promoción práctica); a la tarde, un oral con un tribunal. Si promocionaste el práctico, rendís solo la teoría: te toman temas del programa al azar y, aunque podés escribir, básicamente lo das oral. Por eso no hay finales escritos resueltos para practicar: hay que estudiar todos los temas.",
+        descripcion: "En dos etapas: a la mañana, virtual y de opción múltiple; a la tarde, un oral con tribunal. Si promocionaste el práctico, rendís solo la teoría, casi todo oral.",
         secciones: ["teorico", "practico"],
         herramientasEn: "teorico",
         quiz: "quiz/aga-final.json",
@@ -4758,7 +4753,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 0 a 4: nociones básicas, lógica proposicional, lógica de predicados, inducción matemática y conjuntos y conteo. En 2023 fue escrito: preguntas de opción múltiple (principios, tablas, particiones, proposiciones categóricas, razonamientos) y ejercicios de desarrollo (la forma normal de un conectivo, conjuntos por extensión con su cardinal y una demostración por inducción). El recuperatorio se rindió en el aula virtual.",
+        descripcion: "En 2023, escrito: opción múltiple y ejercicios de desarrollo. El recuperatorio fue en el aula virtual.",
         quiz: "quiz/led-1er-parcial.json",
         quizSecciones: [
           { t: "Proposiciones y lenguaje simbólico", u: "U1", nombre: "Lenguaje simbólico", d: "Pasar frases a símbolos, recíproca, contraria y contrarrecíproca" },
@@ -4826,7 +4821,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 5 a 7: relaciones, funciones y recurrencia; estructuras algebraicas y álgebra de Boole; grafos y árboles. En 2023 se rindió en el aula virtual, en los laboratorios de la facultad: unos 45 minutos con papel, lápiz y calculadora, 10 preguntas (opciones, desplegables y tablas para completar) de combinatoria y de las unidades 5, 6 y 7, y cada uno tuvo un juego de preguntas distinto.",
+        descripcion: "En 2023, en el aula virtual (en el laboratorio): unos 45 minutos con papel, lápiz y calculadora, 10 preguntas con opciones, desplegables y tablas; a cada uno le toca un juego distinto.",
         quiz: "quiz/led-2do-parcial.json",
         quizSecciones: [
           { t: "Combinatoria", u: "U4", nombre: "Conteo", d: "Inclusión y exclusión, permutaciones y combinaciones" },
@@ -4886,7 +4881,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "Entra toda la materia. Si promocionaste el práctico, el final es la teoría: te toman temas del programa al azar; podés escribir, pero básicamente lo das oral. Por eso no hay finales escritos para practicar: hay que estudiar todos los temas. Para repasar: las preguntas de los dos parciales juntas, y el teórico y los parciales resueltos de cada parte.",
+        descripcion: "Si promocionaste el práctico, rendís la teoría: temas del programa al azar, casi todo oral.",
         secciones: ["parciales"],
         quiz: "quiz/led-final.json",
         quizSecciones: [
@@ -4943,7 +4938,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Fichas 01 a 09: lo básico de Python, estructuras secuenciales, condicionales y ciclos, y el procesamiento de cadenas. Es en el aula virtual: un programa con números aleatorios (o una cadena) y una tabla donde se cargan los resultados, más alguna pregunta de opción múltiple.",
+        descripcion: "En el aula virtual: un programa con números aleatorios (o una cadena) y una tabla donde se cargan los resultados, más alguna pregunta de opción múltiple.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/aed-1er-parcial.json",
         quizSecciones: [
@@ -4997,7 +4992,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Fichas 10 a 14: funciones, parámetros, programación modular, módulos y paquetes, y recursividad. En 2023 fue como el 1º: un programa que procesa un texto caracter por caracter, con funciones, y cuatro resultados para cargar en el aula virtual.",
+        descripcion: "Como el 1º: un programa que procesa un texto caracter por caracter, con funciones, y cuatro resultados para cargar en el aula virtual.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/aed-2do-parcial.json",
         quizSecciones: [
@@ -5039,7 +5034,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial",
-        descripcion: "Fichas 15 a 22: arreglos, ordenamiento y búsqueda, registros y objetos, arreglos de objetos y matrices. Es un programa en PyCharm con al menos dos módulos, menú de opciones y un arreglo de registros: cargar, ordenar y mostrar, vector de acumulación y búsqueda.",
+        descripcion: "Un programa en PyCharm con al menos dos módulos, menú de opciones y un arreglo de registros.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/aed-3er-parcial.json",
         quizSecciones: [
@@ -5091,7 +5086,7 @@ const MATERIAS = {
       {
         id: "p4",
         titulo: "4º Parcial",
-        descripcion: "Fichas 23 a 27: archivos binarios y de texto, sus aplicaciones, la gestión ABM y el análisis de algoritmos (Big O). El parcial es un programa en PyCharm con dos módulos y menú: un arreglo de registros que se carga con inserción ordenada y búsqueda binaria, y un archivo binario (pickle) que se genera a partir del arreglo y se muestra.",
+        descripcion: "Un programa en PyCharm con dos módulos y menú: un arreglo de registros con inserción ordenada y búsqueda binaria, y un archivo binario (pickle).",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/aed-4to-parcial.json",
         quizSecciones: [
@@ -5137,7 +5132,7 @@ const MATERIAS = {
       {
         id: "p5",
         titulo: "Parcial 5",
-        descripcion: "No es uno de los 4 parciales de regularidad: es el coloquio teórico para la aprobación directa, con preguntas de opción múltiple sobre toda la materia, con peso en las fichas 28 a 32 (pilas y colas, árboles, grafos, divide y vencerás, ávidos, programación dinámica y backtracking). No tiene recuperatorio.",
+        descripcion: "El coloquio teórico para la aprobación directa: opción múltiple sobre toda la materia, con peso en las fichas 28 a 32. No tiene recuperatorio.",
         secciones: ["teorico", "parciales"],
         quiz: "quiz/aed-parcial-5.json",
         quizSecciones: [
@@ -5194,7 +5189,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "Los regulares rinden un práctico (un programa, como los de los parciales) y un teórico; los promocionados, solo el teórico. Se aprueba con 6. El teórico es de opción múltiple, como el Parcial 5, y casi todas sus preguntas salen de los cuestionarios. Si promocionaste, rendís solo la teoría, por eso no hay finales prácticos resueltos para practicar.",
+        descripcion: "Regulares: un práctico (un programa, como los parciales) y un teórico; promocionados, solo el teórico. El teórico es de opción múltiple y casi todo sale de los cuestionarios. Se aprueba con 6.",
         secciones: ["parciales"],
         quiz: "quiz/aed-final.json",
         quizSecciones: [
@@ -5231,7 +5226,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidad 1 (sistemas numéricos, complementos, códigos e IEEE 754) y la primera parte de la Unidad 2 (álgebra de Boole, Karnaugh y circuitos combinacionales). Viene con preguntas de teoría y ejercicios: conversiones, operaciones, códigos BCD, IEEE 754, Karnaugh y un circuito.",
+        descripcion: "Preguntas de teoría y ejercicios.",
         quiz: "quiz/aco-1er-parcial.json",
         quizSecciones: [
           { t: "Sistemas de numeración", u: "U1", d: "Sistemas posicionales, numeral y cantidad, el polinomio y las bases" },
@@ -5316,7 +5311,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Segunda parte de la Unidad 2 (circuitos secuenciales) y las unidades 3 a 6: memorias, arquitectura del computador, instrucciones y modos de direccionamiento, ensamblador y Debug, buses y entrada/salida. En el campus: preguntas de teoría y ejercicios (flip-flops, contadores, un programa en assembler).",
+        descripcion: "En el campus: preguntas de teoría y ejercicios.",
         // Pestañas: Temas · Teórico · Práctico · Videos · Parciales (el parcial fue en el campus: sus preguntas están en el quiz)
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/aco-2do-parcial.json",
@@ -5404,7 +5399,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "Entra toda la materia. Se rinde en el campus, con una parte práctica (ejercicios como los de los parciales: conversiones, códigos, Karnaugh, circuitos) y una teórica, de preguntas sobre todas las unidades.",
+        descripcion: "En el campus: una parte práctica (ejercicios como los de los parciales) y una teórica.",
         // Pestañas: Temas · Material · Parciales (el quiz con las preguntas de los dos parciales y los dos bancos)
         secciones: ["teorico", "parciales"],
         nombres: { teorico: "Material" },
@@ -5466,7 +5461,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidad 1: Teoría General de Sistemas. Teoría y un caso práctico: una organización vista como sistema (objetivo, ambiente, recursos, entradas, alcances y salidas).",
+        descripcion: "Teoría y un caso práctico.",
         // Pestañas: Temas · Material · Parciales (con el quiz arriba)
         secciones: ["teorico", "parciales"],
         nombres: { teorico: "Material" },
@@ -5501,7 +5496,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 2 y 3: la organización, los procesos y los sistemas de información. Teoría y un caso: mapa de procesos, diagrama de estructura básica, diagrama de secuencia de actividades y el sistema de información del proceso.",
+        descripcion: "Teoría y un caso práctico.",
         // Pestañas: Temas · Material · Parciales (con el quiz arriba)
         secciones: ["teorico", "parciales"],
         nombres: { teorico: "Material" },
@@ -5553,6 +5548,202 @@ const MATERIAS = {
       }
     ]
   },
+  // Desarrollo de Software (3º año, 1º cuatrimestre, 3K5 en 2025): 1º Parcial (backend: Node, Express, Sequelize y SQLite, y
+  // un frontend simple con fetch), 2º Parcial (frontend en React para un backend dado) y Trabajos prácticos (el TP paso a
+  // paso de la cátedra y los desafíos). Archivos en material/desarrollo-de-software/{p1,p2,tp}/ (herramientas/dds/dds_material.py):
+  // sin metadatos, sin el nombre ni el mail de los docentes y con los enunciados corregidos. Cada parcial o simulacro tiene el
+  // enunciado, el proyecto inicial de la cátedra y la solución propuesta (herramientas/dds/soluciones/, probadas).
+  // Práctica por partes con código de verdad: el backend corre en el navegador (practica/node/node.js, un Node mínimo con
+  // Express y Sequelize) y Verificar le hace los pedidos de "pruebas"; React se revisa por la estructura
+  // (herramientas/dds/practica_p1.py y practica_p2.py, probados con probar_practica.js). Quiz y bancos: herramientas/quiz/dds_quiz.py.
+  20: {
+    condiciones: {
+      directa: 7,
+      regular: 4,
+      aclaracion: "Condiciones 2025 de la cátedra. Los dos parciales son en computadora y llevan coloquio de defensa; el recuperatorio reemplaza a cualquiera de los dos y se queda la mejor nota.",
+      requisitos: [
+        { titulo: "Parciales", corto: "Parciales ≥ 4 (directa ≥ 6)", detalle: "Cada parcial, o su recuperatorio, con 4 o más para regularizar y 6 o más para la directa, contando el coloquio de defensa." },
+        { titulo: "Asistencia", corto: "Asistencia 80 %", detalle: "80 % de asistencia a las clases." },
+        { titulo: "Cuestionarios", corto: "Cuestionarios: el 80 %", detalle: "El 80 % de los cuestionarios del aula virtual (se hacen en clase, con dos intentos) y el cuestionario de base de datos." },
+        { titulo: "Actividades", corto: "Actividades ≥ 4 (directa ≥ 7)", detalle: "El video del uso de Git y el TP paso a paso, partes 1 y 2, subidos al portfolio antes de la fecha del recuperatorio. El portfolio personal tiene que estar al día con todas las clases." },
+        { titulo: "Desafíos", corto: "Todos los desafíos", detalle: "Hay que entregar todos los desafíos del aula virtual." },
+        { titulo: "Promedio final", corto: "Promedio ≥ 4 (directa ≥ 7)", detalle: "Con 7 o más y todo lo anterior, aprobación directa: solo se inscribe al final y se presenta con la libreta. Con menos, regular: final completo con el programa vigente." }
+      ]
+    },
+    comisiones: [],
+    parciales: [
+      {
+        id: "p1",
+        titulo: "1º Parcial",
+        quiz: "quiz/dds-1er-parcial.json",
+        descripcion: "En computadora: una API con Express y Sequelize sobre SQLite a partir de un proyecto inicial, a veces con un frontend simple con fetch, y después un coloquio.",
+        secciones: ["teorico", "parcial"],
+        nombres: { parcial: "Parciales / Simulacros" },
+        quizEn: "parcial",
+        // Práctica por partes: el modelo, el servidor, los filtros, GET por id, POST, PUT y DELETE (el backend corre en el
+        // navegador y Verificar le hace los pedidos) y el frontend con fetch. Arriba, el TP paso a paso del backend.
+        practicaPartes: {
+          fuentes: ["practica/dds-p1/ejercicios.json"],
+          resumen: { nombre: "TP paso a paso · Parte 1 · Backend", etiqueta: "Backend paso a paso", url: "material/desarrollo-de-software/tp/tp-paso-a-paso-1-backend.pdf", paginas: 53 }
+        },
+        practicaLenguaje: "javascript",
+        temas: {
+          plano: true,
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Desarrollo web", contenidos: ["Cliente, servidor y capas de una aplicación full stack", "Git: repositorio, commit, ramas, push y pull", "HTML, CSS y Bootstrap", "SQL básico con SQLite: CREATE, INSERT, SELECT, UPDATE y DELETE"] },
+            { titulo: "JavaScript y Node", contenidos: ["Variables, tipos, arreglos, objetos, clases y JSON", "El DOM, eventos y fetch", "Node y npm: package.json y módulos", "Asincronía: callbacks, promesas y async/await"] },
+            { titulo: "Backend", contenidos: ["APIs REST y HTTP: métodos, URL y códigos de estado", "Sequelize: conexión, modelos, DataTypes y validaciones", "Consultas: findAll, findByPk, where con Op, order, create, update y destroy", "Express: rutas, req.params, req.query, req.body y res.status().json()", "express.Router, middleware, CORS y archivos estáticos"] },
+            { titulo: "Testing y seguridad", contenidos: ["Tipos de pruebas, Jest y Supertest", "OWASP: inyección SQL, XSS y otras amenazas", "Autenticación y autorización con JWT"] }
+          ]
+        },
+        teorico: {
+          material: [
+            { nivel: "esencial", grupo: "Apuntes de la cátedra", partes: [
+              { titulo: "Introducción", archivos: [
+                { n: 1, nombre: "Apunte 01 · Introducción", detalle: "Frontend, backend y base de datos, el stack de Node, JavaScript en el servidor y el primer Hola Mundo (13 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-01-introduccion.pdf" },
+                { n: 2, nombre: "Apunte 02 · Git", nivel: "extra", detalle: "Control de versiones, configuración, commits, diferencias y el repositorio remoto (21 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-02-git.pdf" },
+                { n: 3, nombre: "SQL básico", detalle: "Los cuatro encuentros de base de datos en uno: crear una tabla y cargar datos, SELECT, UPDATE y DELETE con SQLite (49 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/sql-basico.pdf" }
+              ] },
+              { titulo: "Frontend con HTML, CSS y JavaScript", archivos: [
+                { n: 4, nombre: "Apunte 03 · Desarrollo web y HTML", nivel: "extra", detalle: "Aplicaciones web y las etiquetas básicas de HTML (18 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-03-html.pdf" },
+                { n: 5, nombre: "Apunte 04 · CSS", nivel: "extra", detalle: "Reglas y tipos de selectores (8 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-04-css.pdf" },
+                { n: 6, nombre: "Apunte 05 · Maquetación y Bootstrap", detalle: "El modelo de cajas, cómo agregar Bootstrap y sus componentes (10 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-05-bootstrap.pdf" },
+                { n: 7, nombre: "Apunte 06 · JavaScript I", detalle: "Variables, tipos de datos, operadores y estructuras de control (20 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-06-javascript-1.pdf" },
+                { n: 8, nombre: "Apunte 07 · JavaScript II", detalle: "Objetos, prototipos, clases, arreglos y JSON (25 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-07-javascript-2.pdf" },
+                { n: 9, nombre: "Apunte 08 · JavaScript y HTML", detalle: "El objeto document, eventos y una SPA simple: la lista de tareas (8 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-08-javascript-y-html.pdf" }
+              ] },
+              { titulo: "Backend con Node, Sequelize y Express", archivos: [
+                { n: 10, nombre: "Apunte 09 · Node", detalle: "El motor V8, la cola de eventos, npm, package.json y el versionado semántico (18 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-09-node.pdf" },
+                { n: 11, nombre: "Apunte 10 · Recursos externos", detalle: "Leer archivos con fs, callbacks, promesas, async/await y la colección Map (19 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-10-recursos-externos.pdf" },
+                { n: 12, nombre: "Apunte 11 · Sequelize", detalle: "SQLite, qué es un ORM, conexión, modelos, tipos de datos, validaciones y consultas (55 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-11-sequelize.pdf" },
+                { n: 13, nombre: "Apunte 12 · Arquitectura backend", detalle: "Cliente servidor, monolitos y microservicios, HTTP y qué tiene que tener una API (18 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-12-arquitectura-backend.pdf" },
+                { n: 14, nombre: "Apunte 13 · Express", detalle: "Instalación, enrutamiento básico y cómo responder las peticiones (8 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-13-express.pdf" },
+                { n: 15, nombre: "Apunte 14 · Express Router", detalle: "express.Router, CORS y archivos estáticos (4 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-14-express-router.pdf" },
+                { n: 16, nombre: "Apunte 15 · Middleware", detalle: "Funciones middleware y el manejo de errores (7 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-15-express-middleware.pdf" }
+              ] },
+              { titulo: "Testing y seguridad", archivos: [
+                { n: 17, nombre: "Apunte 16 · Testing", detalle: "Tipos de pruebas y el testing del backend con Jest y Supertest (15 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-16-testing.pdf" },
+                { n: 18, nombre: "Apunte 17 · Seguridad web", detalle: "Las amenazas del OWASP Top 10 y cómo mitigarlas (7 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-17-seguridad-web.pdf" },
+                { n: 19, nombre: "Apunte 18 · Autenticación y autorización", detalle: "Métodos de autenticación, OAuth 2.0 y autorización con JWT (5 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/apunte-18-autenticacion.pdf" }
+              ] }
+            ] },
+            { grupo: "Para repasar", archivos: [
+              { n: 20, nombre: "Banco de preguntas", detalle: "Las 260 preguntas del quiz por tema, con la respuesta y el porqué (86 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/teorico/banco-de-preguntas.pdf" }
+            ] }
+          ],
+          videos: []
+        },
+        parcial: {
+          material: [
+            { grupo: "Parciales y simulacros", filas: true, partes: [
+              { titulo: "Parcial 3K4 · 2025", tema: "Gestión de libros", detalle: "Listar y buscar libros por título y eliminarlos, con el backend y el frontend (05/05/2025)", archivos: [
+                { n: 21, nombre: "Enunciado", detalle: "El de la cátedra (5 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/parcial/parcial-3k4-libros/enunciado.pdf" },
+                { n: 22, nombre: "Proyecto inicial", detalle: "El backend con el modelo y los datos, y el frontend para completar", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/parcial-3k4-libros/proyecto-inicial.zip" },
+                { n: 23, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: GET con búsqueda por título y DELETE en el backend, y la tabla, el buscador y el botón eliminar en el frontend", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/parcial-3k4-libros/solucion.zip" }
+              ] },
+              { titulo: "Recuperatorio 3K5 · 2025", tema: "Autos", detalle: "Solo backend: la API de autos y categorías con Router, el filtro por categoría, fabricante y modelo, y el alta, la modificación y la baja", archivos: [
+                { n: 24, nombre: "Enunciado", detalle: "Pasado en limpio del .md de la cátedra, con el tipo de categorias.descripcion corregido: es varchar (3 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/parcial/recuperatorio-3k5/enunciado.pdf" },
+                { n: 25, nombre: "Proyecto inicial", detalle: "Los modelos, la conexión, la base autos.db ya cargada y las peticiones de prueba", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/recuperatorio-3k5/proyecto-inicial.zip" },
+                { n: 26, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: rutas y controladores de autos y categorías, probada con todas las peticiones de la carpeta http", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/recuperatorio-3k5/solucion.zip" }
+              ] },
+              { titulo: "Simulacro · 2025", tema: "Locales de Starbucks", detalle: "El modelo sobre una tabla grande, los 15 primeros locales con filtro por texto y semi hemisferio, y la tabla en el frontend", archivos: [
+                { n: 27, nombre: "Enunciado", detalle: "El de la cátedra (4 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/parcial/simulacro-starbucks/enunciado.pdf" },
+                { n: 28, nombre: "Proyecto inicial", detalle: "La base con todos los locales del mundo, el diccionario de países y el frontend base", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/simulacro-starbucks/proyecto-inicial.zip" },
+                { n: 29, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: el modelo StarbucksStore, GET /api/locales con los filtros, el país y el semi hemisferio, y el frontend", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/simulacro-starbucks/solucion.zip" }
+              ] },
+              { titulo: "Simulacro · 2025", tema: "Reservas de canchas", detalle: "Desde cero: la base en memoria, el modelo, el servicio con dos consultas, las rutas y una página con la tabla y el buscador", archivos: [
+                { n: 30, nombre: "Enunciado", detalle: "El de la cátedra (2 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/parcial/simulacro-canchas/enunciado.pdf" },
+                { n: 31, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: el backend completo (db, models, services, routes y app.js) y el frontend con fetch", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/simulacro-canchas/solucion.zip" }
+              ] },
+              { titulo: "Ejercitación tipo parcial", tema: "Veterinaria", detalle: "El ABM completo de pacientes: listar, buscar por propietario, ver uno, crear, modificar y eliminar", archivos: [
+                { n: 32, nombre: "Enunciado", detalle: "El de la cátedra (3 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p1/parcial/simulacro-veterinaria/enunciado.pdf" },
+                { n: 33, nombre: "Proyecto inicial", detalle: "El backend con el modelo y los datos, y el frontend para completar", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/simulacro-veterinaria/proyecto-inicial.zip" },
+                { n: 34, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: las seis rutas de /api/pacientes y el frontend con el formulario para crear y modificar", tipo: "ZIP", url: "material/desarrollo-de-software/p1/parcial/simulacro-veterinaria/solucion.zip" }
+              ] }
+            ] }
+          ],
+          videos: []
+        }
+      },
+      {
+        id: "p2",
+        titulo: "2º Parcial",
+        quiz: "quiz/dds-2do-parcial.json",
+        descripcion: "En computadora: el frontend en React para un backend dado, en 75 a 90 minutos. Aprueba con 6 y los ítems marcados funcionando; después, un coloquio sin IA.",
+        secciones: ["teorico", "parcial"],
+        nombres: { parcial: "Parciales" },
+        quizEn: "parcial",
+        // Práctica por partes con React (se revisa la estructura del código): componentes, estado, Axios, react-hook-form y
+        // react-router-dom, con los dos temas del parcial. Arriba, el paso a paso del frontend.
+        practicaPartes: {
+          fuentes: ["practica/dds-p2/ejercicios.json"],
+          resumen: { nombre: "Frontend en React paso a paso", etiqueta: "React paso a paso", url: "material/desarrollo-de-software/p2/teorico/frontend-paso-a-paso-react.pdf", paginas: 47 }
+        },
+        practicaLenguaje: "jsx",
+        temas: {
+          plano: true,
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "React", contenidos: ["Componentes funcionales, JSX y el Virtual DOM", "Props y paso de datos entre componentes", "useState, useEffect y useContext", "Eventos, renderizado condicional y listas con key", "Componentes controlados y no controlados"] },
+            { titulo: "Navegación", contenidos: ["react-router-dom: BrowserRouter, Routes, Route y NavLink", "useNavigate y useParams"] },
+            { titulo: "Consumo del backend", contenidos: ["Axios: get, post, put y delete en un servicio", "Filtros con parámetros en la URL"] },
+            { titulo: "Formularios", contenidos: ["react-hook-form: register, handleSubmit, reset y formState", "Reglas de validación y mensajes de error"] }
+          ]
+        },
+        teorico: {
+          material: [
+            { nivel: "esencial", grupo: "Para estudiar", archivos: [
+              { n: 1, nombre: "Frontend en React paso a paso", detalle: "La versión corta del TP paso a paso del frontend, de las clases intensivas: crear el proyecto, rutas, la consulta de categorías y el ABMC de artículos, con consejos para el parcial (47 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/frontend-paso-a-paso-react.pdf" }
+            ] },
+            { nivel: "esencial", grupo: "Apuntes de la cátedra", archivos: [
+              { n: 2, nombre: "Apunte 19 · React", detalle: "Qué es React, el Virtual DOM y cómo se arma una página con componentes (21 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/apunte-19-react.pdf" },
+              { n: 3, nombre: "Apunte 20 · Componentes", detalle: "Props, estado, reglas de los hooks, Context, renderizado condicional e iteraciones (16 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/apunte-20-componentes.pdf" },
+              { n: 4, nombre: "Apunte 21 · React Router", detalle: "Rutas jerárquicas, useParams, useLocation y la navegación (10 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/apunte-21-react-router.pdf" },
+              { n: 5, nombre: "Apunte 22 · React avanzado", detalle: "Comunicación padre e hijo, useContext, formularios y componentes controlados (14 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/apunte-22-react-avanzado.pdf" },
+              { n: 6, nombre: "Apunte 23 · Axios", detalle: "Por qué Axios en lugar de fetch, sus métodos y los servicios (5 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/apunte-23-axios.pdf" },
+              { n: 7, nombre: "Apunte 24 · React Hook Form", detalle: "useForm, register, reglas de validación y expresiones regulares (10 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/apunte-24-react-hook-form.pdf" }
+            ] },
+            { grupo: "Para repasar", archivos: [
+              { n: 8, nombre: "Banco de preguntas", detalle: "Las 44 preguntas del quiz por tema, con la respuesta y el porqué (16 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/teorico/banco-de-preguntas.pdf" }
+            ] }
+          ],
+          videos: []
+        },
+        parcial: {
+          material: [
+            { grupo: "Parciales", filas: true, partes: [
+              { titulo: "2º Parcial 3K5 · 2025 · Tema 1", tema: "Gestión de ciudades", detalle: "El listado de ciudades en una tabla, con filtros por nombre y provincia y el botón eliminar (75 minutos)", archivos: [
+                { n: 9, nombre: "Enunciado", detalle: "Corregido: la cátedra había dejado los puntos 2 y 3 de otro parcial (utilitarios) y el campo «ciudad» en vez de «nombre» (3 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/parcial/tema-1-ciudades/enunciado.pdf" },
+                { n: 10, nombre: "Proyecto inicial", detalle: "El backend que se da funcionando y el frontend de base con Vite, Bootstrap y las librerías", tipo: "ZIP", url: "material/desarrollo-de-software/p2/parcial/tema-1-ciudades/proyecto-inicial.zip" },
+                { n: 11, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: la opción del menú, el servicio con Axios, Ciudades y CiudadFila con los filtros y la eliminación", tipo: "ZIP", url: "material/desarrollo-de-software/p2/parcial/tema-1-ciudades/solucion.zip" }
+              ] },
+              { titulo: "2º Parcial 3K5 · 2025 · Tema 2", tema: "Pinacoteca", detalle: "El listado de pinturas en dos componentes y la pantalla para modificar técnica y año, con validaciones (90 minutos)", archivos: [
+                { n: 12, nombre: "Enunciado", detalle: "El de la cátedra, con los errores de tipeo corregidos (3 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/p2/parcial/tema-2-pinacoteca/enunciado.pdf" },
+                { n: 13, nombre: "Proyecto inicial", detalle: "El backend que se da funcionando y el frontend de base con Vite, Bootstrap y las librerías", tipo: "ZIP", url: "material/desarrollo-de-software/p2/parcial/tema-2-pinacoteca/proyecto-inicial.zip" },
+                { n: 14, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: Pinturas y PinturaFila, la ruta /pinturas/:id y PinturaEditar con react-hook-form", tipo: "ZIP", url: "material/desarrollo-de-software/p2/parcial/tema-2-pinacoteca/solucion.zip" }
+              ] }
+            ] }
+          ],
+          videos: []
+        }
+      },
+      {
+        id: "tp",
+        titulo: "Trabajos prácticos",
+        descripcion: "El TP paso a paso de la cátedra (se sube al portfolio antes del recuperatorio) y los desafíos del aula virtual, resueltos.",
+        secciones: [],
+        material: [
+            { n: 1, nombre: "TP paso a paso · Parte 1 · Backend", detalle: "La guía de la cátedra para armar el backend de Pymes 2025 de a etapas: Express, Sequelize y SQLite (53 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/tp/tp-paso-a-paso-1-backend.pdf" },
+            { n: 2, nombre: "TP paso a paso · Parte 2 · Frontend", detalle: "La continuación en React: Vite, rutas, Axios, la consulta de categorías y el ABMC de artículos (118 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/tp/tp-paso-a-paso-2-frontend.pdf" },
+            { n: 3, nombre: "Desafío 1 · Números aleatorios", nota: "Resuelto", detalle: "Un millón de enteros con seedrandom: conteos, contadores por decenas y el menor con su posición. La consigna, lo que se cargaba en el aula virtual y la solución (3 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/tp/desafio-1-numeros-aleatorios.pdf" },
+            { n: 4, nombre: "Desafío 2 · Archivo JSON", nota: "Resuelto", detalle: "Leer personas.json, armar la colección y calcular promedios, filtros y conteos con map, filter y reduce (3 págs.)", tipo: "PDF", url: "material/desarrollo-de-software/tp/desafio-2-archivo-json.pdf" },
+            { n: 5, nombre: "Código de los desafíos", detalle: "Las dos soluciones listas para correr con Node, con el personas.json de la cátedra", tipo: "ZIP", url: "material/desarrollo-de-software/tp/codigo-desafios.zip" }
+        ],
+        videos: []
+      }
+    ]
+  },
   // Backend de Aplicaciones (electiva): 1º Parcial y TPI (con teórico y práctico) + cuestionarios
   201: {
     // Condiciones de aprobación: nota para aprobar directo, nota para regularizar (null = no tiene) y qué hay que aprobar
@@ -5591,7 +5782,7 @@ const MATERIAS = {
         titulo: "1º Parcial",
         quiz: "quiz/backend-1er-parcial.json",
         herramientas: ["pasos", "csv", "streams"],
-        descripcion: "Parcial único: entra la introducción al backend y Java (plataforma, POO, colecciones y streams). Es en computadora, sin acceso a internet y sin uso de IA: antes te dan un preenunciado y, en el parcial, el enunciado con un nuevo archivo CSV para resolver en 45 minutos, y un cuestionario con preguntas de los cuestionarios y preguntas propias del parcial que estás haciendo.",
+        descripcion: "Parcial único, en computadora, sin internet ni IA: antes te dan un preenunciado; en el parcial, el enunciado con un CSV nuevo para resolver en 45 minutos, y un cuestionario.",
         secciones: ["teorico", "parcial"],
         nombres: { parcial: "Parciales / Simulacros" },
         quizEn: "parcial",          // el quiz y el paso a paso se muestran arriba de esta sección
@@ -5642,7 +5833,7 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { nivel: "esencial", grupo: "Apuntes de clase", descripcion: "Apuntes teóricos de la cátedra, en orden y agrupados por tema.", partes: [
+            { nivel: "esencial", grupo: "Apuntes de clase", partes: [
               { titulo: "Introducción", archivos: [
                 { n: 1, nombre: "Apunte 01 · Introducción al backend", detalle: "Capa de backend, stack tecnológico, microservicios y tecnologías de la materia", tipo: "PDF", url: "material/backend-de-aplicaciones/p1/teorico/apunte-01-introduccion-al-backend.pdf" }
               ] },
@@ -5737,13 +5928,13 @@ const MATERIAS = {
           // Arriba van las herramientas para practicar (quiz, paso a paso, ejercicios). Después, las dos guías y
           // cada parcial o simulacro en una fila que se despliega con sus archivos (filas: true)
           material: [
-            { grupo: "Para estudiar", descripcion: "Todas las preguntas, con su respuesta.", archivos: [
+            { grupo: "Para estudiar", archivos: [
               { n: 1, nombre: "Guía única del 1º parcial", detalle: "Todas las preguntas, con multiple choice: el parcial real tal cual salió, cómo corrige el profe la parte práctica, preguntas sobre el proyecto, Cuestionario 05, teoría y simulacros, con la respuesta correcta y el porqué (35 págs.)", tipo: "PDF", url: "material/backend-de-aplicaciones/p1/parcial/guia-unica-1er-parcial.pdf" }
             ] },
-            { grupo: "Herramienta de estudio", descripcion: "Funciona sin internet: le cargás el enunciado y el CSV de cualquier parcial y te da el Java resuelto.", archivos: [
+            { grupo: "Herramienta de estudio", archivos: [
               { n: 2, nombre: "Laboratorio del parcial", nota: "Sin internet", detalle: "Cargás el enunciado y el CSV (o el ZIP de cualquier parcial) y te da el Java resuelto, con lo nuevo marcado y el DECISIONES.md si lo pide. Abajo, el buscador con las 204 preguntas de los cuestionarios y del parcial", tipo: "HTML", descargar: "laboratorio-flota.html", url: "material/backend-de-aplicaciones/p1/parcial/recuperatorio-1/laboratorio-flota.html?v=f9b43b6" }
             ] },
-            { grupo: "Parciales y simulacros", descripcion: "Tocá uno para ver sus archivos. Para practicar, hacé cada simulacro en 45 minutos.", filas: true, partes: [
+            { grupo: "Parciales y simulacros", filas: true, partes: [
               { titulo: "Parcial 3K1 · 2026", tema: "Cloud Center", detalle: "Telemetría de servidores; el día del parcial, el ingreso promedio por servidor (19/09/2026)", archivos: [
                 { n: 3, nombre: "Preenunciado", detalle: "El PDF del preenunciado y el proyecto base: el código, el CSV y los tests", tipo: "ZIP", url: "material/backend-de-aplicaciones/p1/parcial/parcial-3k1/01-preenunciado.zip" },
                 { n: 4, nombre: "Enunciado", detalle: "El PDF del enunciado, el CSV nuevo y los tests nuevos. Corregido para seguir la consigna tal cual: el test venía suelto, sin su carpeta, y el CSV con otro nombre (en CORRECCIONES.md)", tipo: "ZIP", url: "material/backend-de-aplicaciones/p1/parcial/parcial-3k1/02-enunciado.zip" },
@@ -5787,7 +5978,7 @@ const MATERIAS = {
       {
         id: "tpi",
         titulo: "TPI",
-        descripcion: "Trabajo práctico integrador. Es acumulativo: entra todo lo del 1º Parcial más ORM y JPA, Spring, Spring Data, API Gateway, seguridad y el despliegue con Docker, logs y monitoreo. Tiene una entrega inicial, con corrección de pares, y una final con coloquio oral: contás el problema y la solución, mostrás Postman nombrando las reglas de negocio y te piden que muestres en el código dónde está cada cosa. Se aprueba con 6 o más entre la rúbrica y el coloquio (o en la re-entrega).",
+        descripcion: "Acumulativo: una entrega inicial (con corrección de pares) y una final con coloquio oral, donde contás el problema y la solución, mostrás Postman y dónde está cada cosa en el código. Se aprueba con 6.",
         secciones: ["teorico", "tpi"],
         // Pestaña "Mi TPI": nuestro trabajo (el ZIP) y la propuesta, nada más
         miTpi: {
@@ -5811,7 +6002,7 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { nivel: "esencial", grupo: "Apuntes de clase", descripcion: "Apuntes teóricos de la cátedra, en orden y agrupados por tema.", partes: [
+            { nivel: "esencial", grupo: "Apuntes de clase", partes: [
               { titulo: "ORM y JPA", archivos: [
                 { n: 12, nombre: "Apunte 12 · JDBC", detalle: "Bases de datos con H2, API JDBC, statements SQL, PostgreSQL en Docker y pool de conexiones", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/teorico/apunte-12-jdbc.pdf" },
                 { n: 13, nombre: "Apunte 13 · ORM con JPA", detalle: "ORM, JPA con Hibernate, mapeo de entidades, EntityManager, CRUD, JPQL y patrón Repositorio", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/teorico/apunte-13-orm-con-jpa.pdf" }
@@ -5883,15 +6074,15 @@ const MATERIAS = {
         },
         tpi: {
           material: [
-            { nivel: "esencial", grupo: "El enunciado", descripcion: "Versión preliminar del TPI 2026: lineamientos generales y dominios para elegir.", archivos: [
+            { nivel: "esencial", grupo: "El enunciado", archivos: [
               { n: 1, nombre: "Enunciado preliminar del TPI", nota: "Empezá por acá", detalle: "Microservicios con API Gateway, Keycloak, una API pública externa, persistencia, documentación y despliegue con Docker; diagramas C1 y C2 con C4 Model (9 págs.)", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/enunciado/01-enunciado-preliminar-tpi.pdf" },
               { n: 2, nombre: "Anexo · Dominios sugeridos", detalle: "10 dominios para elegir o reinterpretar: refugios de animales, competencias deportivas, servicios técnicos, entregas de última milla, turismo, incidentes urbanos, agro, energía, reservas y eventos (4 págs.)", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/enunciado/02-anexo-dominios-sugeridos.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Cómo se evalúa", descripcion: "Lo que la cátedra pide leer antes de la propuesta: qué esperan del TPI y el borrador de la rúbrica con la que lo van a corregir.", archivos: [
+            { nivel: "esencial", grupo: "Cómo se evalúa", archivos: [
               { n: 3, nombre: "Alcance, compromiso y criterios de evaluación", nota: "Antes de la propuesta", detalle: "Qué esperan: un proceso de negocio de punta a punta (no solo CRUD), colaboración real entre microservicios, el compromiso de alcance (un MVP) que declara cada equipo y cómo se valora cumplirlo, las funcionalidades extra, los cambios de alcance y la defensa (7 págs.)", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/enunciado/03-alcance-compromiso-y-criterios.pdf" },
               { n: 4, nombre: "Rúbrica general (borrador)", detalle: "12 criterios con sus niveles y puntos, 105 en total: proceso de negocio central 15; arquitectura e integración entre servicios 12 cada uno; calidad técnica, persistencia y despliegue y reglas de negocio 10; seguridad y alcance 8; desafío, defensa, colección de endpoints y apreciación docente 5. Para cada uno, qué hacer y qué mostrar (11 págs.)", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/enunciado/04-rubrica-general-borrador.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Guías para la API externa", descripcion: "Tutoriales de la cátedra (2025) para calcular distancias entre ubicaciones desde un microservicio Spring Boot.", archivos: [
+            { nivel: "profundizar", grupo: "Guías para la API externa", archivos: [
               { n: 5, nombre: "Google Maps Distance Matrix con RestClient", detalle: "Microservicio paso a paso que recibe dos coordenadas y devuelve la distancia usando la API de Google (necesita API key de Google Cloud) (7 págs.)", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/enunciado/05-google-maps-distance-matrix.pdf" },
               { n: 6, nombre: "OSRM · rutas y distancias en Argentina", detalle: "Alternativa gratis y offline: OSRM en Docker con el mapa de Argentina de OpenStreetMap y su endpoint HTTP (4 págs.)", tipo: "PDF", url: "material/backend-de-aplicaciones/tpi/enunciado/06-osrm-rutas-argentina.pdf" }
             ] }
@@ -5902,14 +6093,14 @@ const MATERIAS = {
     ],
     secciones: [
       { id: "cuestionarios", titulo: "Cuestionarios", descripcion: "Cuestionarios semanales de autoevaluación, resueltos con el estilo del campus: tu intento 2026 y, debajo, las preguntas de 2023 y 2025 que no se repiten. Cada una dice por qué, y las que estaban mal tienen la corrección.", material: [
-        { grupo: "Hasta el 1º Parcial", descripcion: "Introducción, Java, POO, Colecciones y Streams: estas preguntas pueden aparecer en el parcial.", archivos: [
+        { grupo: "Hasta el 1º Parcial", descripcion: "Pueden aparecer en el parcial", archivos: [
         { n: 1, nombre: "Cuestionario 01 · Introducción al backend", detalle: "34 preguntas: tu intento 2026 (15), 5 nuevas de tu otro intento y 14 de 2023 (capas, microservicios, APIs REST, arquitectura hexagonal y patrones de diseño)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-01-introduccion.pdf" },
         { n: 2, nombre: "Cuestionario 02 · Java y Maven", detalle: "40 preguntas: tus dos intentos 2026 (10 y 10) y 20 de 2023 (tipos y casting, operadores, var, código para seguir a mano, Maven y sus archetypes)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-02-java-maven.pdf" },
         { n: 3, nombre: "Cuestionario 03 · POO, arreglos y excepciones", detalle: "19 preguntas de 2023 (clases y objetos, modificadores de acceso, sobrecarga, arreglos y excepciones)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-03-poo-excepciones.pdf" },
         { n: 4, nombre: "Cuestionario 04 · Herencia, colecciones y genéricos", detalle: "18 preguntas de 2023 (final y abstract, polimorfismo, ArrayList y HashMap, wrappers y autoboxing, genéricos)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-04-herencia-colecciones.pdf" },
         { n: 5, nombre: "Cuestionario 05 · Programación funcional y streams", detalle: "30 preguntas: tu intento 2026 (20) y 10 de 2023 (lambdas, interfaces funcionales, operaciones intermedias y terminales, reduce)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-05-streams.pdf" },
         ] },
-        { grupo: "Después del 1º Parcial (TPI)", descripcion: "ORM/JPA, Spring, Spring Data, Seguridad y lo que sigue: temas del TPI.", archivos: [
+        { grupo: "Después del 1º Parcial (TPI)", archivos: [
         { n: 6, nombre: "Cuestionario 06 · JDBC y ORM con JPA", detalle: "28 preguntas: tu intento 2026 (12) y 16 de 2023 (Statement y PreparedStatement, ResultSet, transacciones, EntityManager y JPQL)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-06-orm-jpa.pdf" },
         { n: 7, nombre: "Cuestionario 07 · Spring", detalle: "21 preguntas: tu intento 2026 (15) y 6 de 2023 (beans y sus scopes, inyección de dependencias, verbos HTTP, @RestController y @RequestParam)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-07-spring.pdf" },
         { n: 8, nombre: "Cuestionario 08 · Spring Data", detalle: "32 preguntas: tu intento 2026 (9), 16 de 2023 y 7 de 2025 (repositorios, consultas derivadas, @Query, capas y DTOs)", tipo: "PDF", url: "material/backend-de-aplicaciones/cuestionarios/cuestionario-08-spring-data.pdf" },
@@ -5962,14 +6153,14 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { nivel: "esencial", grupo: "Apunte de la cátedra", descripcion: "Los capítulos que entran en el parcial, en orden.", archivos: [
+            { nivel: "esencial", grupo: "Apunte de la cátedra", archivos: [
               { nombre: "Apunte · Cap. 1–2 · Programación estructurada y secuencias", detalle: "Tipos de datos, operadores, condicionales, ciclos y funciones; cadenas, tuplas, listas y listas por comprensión. Con ejercicios", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/01-apunte-cap-01-02-programacion-estructurada-y-secuencias.pdf" },
               { nombre: "Apunte · Cap. 3–5 · Archivos, conjuntos, diccionarios y excepciones", detalle: "Archivos de texto (abrir, leer y escribir), conjuntos y diccionarios, y manejo de errores con try/except", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/02-apunte-cap-03-05-archivos-colecciones-y-excepciones.pdf" },
               { nombre: "Apunte · Cap. 6 · Programación funcional", detalle: "Funciones de orden superior, funciones como variables, lambdas y operaciones funcionales sobre secuencias", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/03-apunte-cap-06-programacion-funcional.pdf" },
               { nombre: "Apunte · Cap. 7–9 · Clases, encapsulamiento y composición", detalle: "Clases, atributos, constructor, referencias y métodos; propiedades y métodos mágicos; composición, agregación y cardinalidad", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/04-apunte-cap-07-09-clases-encapsulamiento-y-composicion.pdf" },
               { nombre: "Apunte · Cap. 10–12 · Herencia, polimorfismo y testing", detalle: "Herencia (“es un”), clases y métodos abstractos, interfaces y testing unitario con pytest", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/05-apunte-cap-10-12-herencia-polimorfismo-y-testing.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Clases 2026", descripcion: "Las diapositivas de cada clase, en orden.", archivos: [
+            { nivel: "esencial", grupo: "Clases 2026", archivos: [
               { nombre: "Clase · Semana 1 · Presentación y Python", detalle: "Cómo es la materia y cómo se aprueba, los ejes, el proyecto integrador y los temas de la primera clase", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/06-clase-semana-1-presentacion-y-python.pdf" },
               { nombre: "Clase · Semana 2 · Comprensiones, lambda, map, filter y reduce", detalle: "Programación funcional, comprensiones de listas y diccionarios, lambdas y funciones de orden superior, con el ejercicio de la clase", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/07-clase-semana-2-comprensiones-lambda-map-filter-reduce.pdf" },
               { nombre: "Clase · Semana 3 · Archivos, JSON, conjuntos y diccionarios", detalle: "Archivos de texto y CSV, JSON con la librería json, conjuntos y diccionarios con sus operaciones", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/teorico/08-clase-semana-3-archivos-json-conjuntos-y-diccionarios.pdf" },
@@ -5983,13 +6174,13 @@ const MATERIAS = {
         },
         parcial: {
           material: [
-            { nivel: "esencial", grupo: "Para prepararlo", descripcion: "La receta para resolver el parcial, con moldes de código.", archivos: [
+            { nivel: "esencial", grupo: "Para prepararlo", archivos: [
               { n: 1, nombre: "Resumen · Cómo resolver un parcial de POO en Python", nota: "Empezá por acá", detalle: "La receta en 7 pasos con moldes de código: leer el test primero, clases, herencia, la contenedora, los 3 casos para leer el CSV, pytest y los errores de VS Code más comunes (8 págs.)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/01-resumen-como-resolver-un-parcial-de-poo.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Herramienta de estudio", descripcion: "Funciona sin internet: le cargás el enunciado, el CSV y el test de cualquier parcial o recuperatorio y te arma el programa en Python.", archivos: [
+            { nivel: "esencial", grupo: "Herramienta de estudio", archivos: [
               { n: 2, nombre: "Laboratorio del parcial", nota: "Sin internet", detalle: "Cargás el enunciado, el CSV y el test (o el ZIP del parcial) y te arma el programa entero en Python: las clases, la colección y el main. Antes de mostrarlo lo prueba contra cada assert del test, y lo bajás en un ZIP listo para correr con pytest", tipo: "HTML", descargar: "laboratorio-dao.html", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/laboratorio-dao.html?v=f2f89d4" }
             ] },
-            { nivel: "esencial", grupo: "Parciales y recuperatorio · 2026", descripcion: "Tocá uno para ver sus dos archivos: el enunciado tal cual se entregó y la solución. Para practicar, hacelo en el tiempo del parcial antes de abrir la solución.", filas: true, partes: [
+            { nivel: "esencial", grupo: "Parciales y recuperatorio · 2026", filas: true, partes: [
               { titulo: "Parcial 4K1 · T2 · 2026", tema: "Equipajes", detalle: "Equipajes comunes y especiales de una aerolínea: el importe de cada uno, la recaudación, la cantidad por destino y el destino con más equipajes", archivos: [
                 { n: 3, nombre: "Enunciado", detalle: "El enunciado, el CSV y el test tal cual se entregaron", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/parcial-4k1-t2-equipajes/01-enunciado.zip" },
                 { n: 4, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: pasa los 2 tests y da los mismos números que la cuenta hecha aparte con el CSV", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/parcial-4k1-t2-equipajes/02-solucion.zip" }
@@ -6011,7 +6202,7 @@ const MATERIAS = {
                 { n: 12, nombre: "Solución propuesta", nota: "Hecha por nosotros", detalle: "No es oficial: pasa los 3 tests y da los mismos números que la cuenta hecha aparte con el CSV", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/recuperatorio-t2-reparaciones/02-solucion.zip" }
               ] }
             ] },
-            { nivel: "profundizar", grupo: "Simulacros de la cátedra", descripcion: "Tocá uno para ver sus dos archivos: el enunciado y la solución (la de la cátedra o, si no publicó una, una propuesta).", filas: true, partes: [
+            { nivel: "profundizar", grupo: "Simulacros de la cátedra", filas: true, partes: [
               { titulo: "Simulacro", tema: "La fábrica (mantenimientos)", detalle: "Mantenimientos preventivos y correctivos de una máquina. Trae también otra versión del mismo simulacro, con otro test", archivos: [
                 { n: 13, nombre: "Enunciado", detalle: "El PDF del enunciado y los datos, y la otra versión con su enunciado, su CSV y su test", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/simulacro-la-fabrica/01-enunciado.zip" },
                 { n: 14, nombre: "Resolución de la cátedra", detalle: "Con sus tests (32 pasan), y una solución propuesta para la otra versión (12 tests)", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/p1/parcial/simulacro-la-fabrica/02-solucion.zip" }
@@ -6062,18 +6253,18 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { nivel: "esencial", grupo: "Apunte de la cátedra", descripcion: "Persistencia y patrones de diseño.", archivos: [
+            { nivel: "esencial", grupo: "Apunte de la cátedra", archivos: [
               { nombre: "Apunte · Cap. 13–14 · Bases de datos con sqlite3 y SQLAlchemy", detalle: "Conexión, cursor, consultas, transacciones y errores; el patrón DAO (Data Access Object) y el ORM SQLAlchemy con ejemplos completos", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/01-apunte-cap-13-14-bases-de-datos-sqlite3-y-sqlalchemy.pdf" },
               { nombre: "Apunte · Cap. 15–16 · Patrones Singleton, State y Strategy", detalle: "Singleton (según GoF y en Python), State y Strategy, con ejercicios", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/02-apunte-cap-15-16-patrones-singleton-state-y-strategy.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Clases 2026", descripcion: "La guía de acceso a datos, y las clases y la guía de patrones.", archivos: [
+            { nivel: "esencial", grupo: "Clases 2026", archivos: [
               { nombre: "Guía · Acceso a SQLite desde Python", detalle: "Conexión, cursor, execute con parámetros, fetchone y fetchall, commit y rollback, y su relación con el ABMC", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/03-guia-acceso-a-sqlite-desde-python.pdf" },
               { nombre: "Clase · Patrones de diseño", detalle: "Qué es un patrón y cómo se describe; Singleton, Factory y Observer con ejemplos en Python", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/04-clase-patrones-de-diseno.pdf" },
               { nombre: "Código de la clase de patrones", detalle: "Singleton, Factory y Observer, y un caso que junta Observer con un Singleton de SQLite", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/10-codigo-clase-patrones.zip" },
               { nombre: "Clase · Semana 10 · Patrones Strategy, State e Iterator", detalle: "Patrones de comportamiento: qué problema resuelve cada uno, un ejemplo resuelto de cada patrón (descuentos, pedido y biblioteca) y la comparación final", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/08-clase-semana-10-patrones-strategy-state-iterator.pdf" },
               { nombre: "Guía · Patrones Strategy, State e Iterator", detalle: "La clase explicada paso a paso (qué hace Pendiente() y qué significa self.estado.avanzar(self)), con un ejercicio por patrón y preguntas de repaso (7 págs.)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/09-guia-patrones-strategy-state-iterator.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Interfaces gráficas y reportes", descripcion: "La pantalla del trabajo integrador: Flet (lo que se usa este año), los conceptos con Tkinter y cómo armar reportes.", archivos: [
+            { nivel: "esencial", grupo: "Interfaces gráficas y reportes", archivos: [
               { nombre: "Guía · Interfaces gráficas con Flet", detalle: "Qué es Flet, controles, Row y Column, eventos, una pantalla como clase y la separación en capas: presentación, negocio y datos (6 págs.)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/11-guia-interfaces-graficas-con-flet.pdf" },
               { nombre: "Código · Interfaz gráfica con Flet", detalle: "Formulario simple, eventos, menús, formularios y modales, y un ABM de alumnos en tres capas con SQLite", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/12-codigo-interfaz-grafica-con-flet.zip" },
               { nombre: "Material conceptual · Interfaces gráficas con Tkinter", detalle: "Ventana, etiquetas, cuadros de texto y botones; validaciones, eventos con bind, ttk y temas, y 6 ejercicios de práctica (19 págs.)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/13-material-conceptual-interfaces-graficas-tkinter.pdf" },
@@ -6082,7 +6273,7 @@ const MATERIAS = {
             { nivel: "profundizar", grupo: "Material conceptual", archivos: [
               { nombre: "Acceso a base de datos (2023)", detalle: "SQLite y la librería sqlite3: conexión, cursores y operaciones, con un ejemplo de lectura y escritura", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/05-material-conceptual-acceso-a-base-de-datos.pdf" }
             ] },
-            { nivel: "extra", grupo: "SQL", descripcion: "Material adicional de la cátedra para repasar SQL.", archivos: [
+            { nivel: "extra", grupo: "SQL", archivos: [
               { nombre: "Ejercicios resueltos de SQL", detalle: "Nueve casos con sus consultas resueltas: tienda, empleados, almacenes, películas, directores, piezas y proveedores…", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/06-ejercicios-resueltos-de-sql.pdf" },
               { nombre: "Manual práctico de SQL", detalle: "Crear tablas, restricciones, SELECT, condiciones, orden, JOIN y consultas resumen (orientado a SQL Server)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/teorico/07-manual-practico-de-sql.pdf" }
             ] }
@@ -6091,19 +6282,19 @@ const MATERIAS = {
         },
         practico: {
           material: [
-            { nivel: "esencial", grupo: "Tema 3 · Persistencia con SQLite", descripcion: "Los ejercicios del repositorio de la cátedra: ABM de personas y reportes con SQL.", archivos: [
+            { nivel: "esencial", grupo: "Tema 3 · Persistencia con SQLite", archivos: [
               { nombre: "Guía · Tema 3 · Persistencia con SQLite", detalle: "SQLite desde Python en una hoja, el ABM completo con 8 reportes (GROUP BY, HAVING, CASE) y su salida", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/02-guia-tema-3-persistencia-con-sqlite.pdf" },
               { nombre: "Código del tema 3", detalle: "El programa con la base personas.sqlite de la cátedra", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/03-codigo-tema-3.zip" }
             ] },
             { nivel: "esencial", grupo: "Prácticos de persistencia", archivos: [
               { nombre: "Ejercicios con persistencia de datos", detalle: "Cinco ABMC con sqlite3 (agenda, comercio, alumnos, biblioteca y veterinaria) y el caso de la agenda resuelto", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/01-practicos-persistencia-con-sqlite.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Patrones Strategy, State e Iterator", descripcion: "El TP de la cátedra y sus ejercicios resueltos, junto con los de la guía.", archivos: [
+            { nivel: "esencial", grupo: "Patrones Strategy, State e Iterator", archivos: [
               { nombre: "TP · Patrones Strategy, State e Iterator", detalle: "Un ejemplo resuelto y dos ejercicios por patrón: salarios, pagos, reproductor de música, biblioteca, alumnos aprobados y tareas al revés (4 págs.)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/04-tp-patrones-strategy-state-iterator.pdf" },
               { nombre: "Guía resuelta · Patrones Strategy, State e Iterator", detalle: "Los 6 ejercicios del TP y los 3 de la guía resueltos: cómo se piensa cada uno, el código y su salida (16 págs.)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/05-guia-resuelta-patrones-strategy-state-iterator.pdf" },
               { nombre: "Código de los ejercicios resueltos", detalle: "Un archivo por ejercicio; cada uno se corre solo", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/06-codigo-patrones-resueltos.zip" }
             ] },
-            { nivel: "esencial", grupo: "Interfaces gráficas", descripcion: "Los 6 ejercicios de práctica del material de Tkinter, resueltos.", archivos: [
+            { nivel: "esencial", grupo: "Interfaces gráficas", archivos: [
               { nombre: "Guía resuelta · Formularios con Tkinter", detalle: "Registro, inicio de sesión, datos personales, reserva de hotel, contacto y encuesta: cómo se piensa cada uno, el código, la captura de la ventana y sus mensajes (15 págs.)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/07-guia-resuelta-formularios-con-tkinter.pdf" },
               { nombre: "Código de los formularios resueltos", detalle: "Un archivo por ejercicio; cada uno abre su ventana", tipo: "ZIP", url: "material/desarrollo-de-aplicaciones-con-objetos/tpi/practico/08-codigo-formularios-tkinter.zip" }
             ] }
@@ -6115,7 +6306,7 @@ const MATERIAS = {
     // Cuestionarios del campus (valen el 20 %), en PDF con el estilo de la revisión: herramientas/cuestionarios-dao/
     secciones: [
       { id: "cuestionarios", titulo: "Cuestionarios", descripcion: "Los cuestionarios del campus (valen el 20 % de la nota), resueltos con el estilo de la revisión: tu intento, la respuesta correcta y por qué.", material: [
-        { grupo: "Programación estructurada y funcional", descripcion: "La unidad tiene 7 cuestionarios; por ahora está el 01.", archivos: [
+        { grupo: "Programación estructurada y funcional", descripcion: "Por ahora está el 01", archivos: [
         { n: 1, nombre: "Cuestionario 01 · Repaso de programación estructurada", detalle: "Tu intento 2026, 20 preguntas (bool y valores falsos, listas con *, comprensiones y range, // y slicing, f-strings con :.2f, isalpha y endswith, chr, comparaciones encadenadas y if not)", tipo: "PDF", url: "material/desarrollo-de-aplicaciones-con-objetos/cuestionarios/cuestionario-01-programacion-estructurada.pdf" }
         ] }
       ] }
@@ -6138,11 +6329,11 @@ const MATERIAS = {
         descripcion: "Informe grupal sobre sustentabilidad en la ingeniería de sistemas. Nuestro tema: el impacto ambiental de la IA y el consumo energético.",
         secciones: [],
         material: [
-            { nivel: "esencial", grupo: "El TP 1", descripcion: "El enunciado de nuestra comisión (4K1A, Vane) y nuestro trabajo resuelto.", archivos: [
+            { nivel: "esencial", grupo: "El TP 1", archivos: [
               { nombre: "TP 1 · Enunciado", detalle: "Informe grupal de 5 a 10 págs. que relacione 16 conceptos (huella de carbono, net zero, compensación, normas, mitigación…), con un caso de empresa de software y un anexo con las preguntas a la IA; después, auditoría cruzada entre grupos · entrega 14/4", tipo: "DOC", url: "https://docs.google.com/document/d/1b3Sm3hRIVWGklsJSqGynUcGhhJXh6NK6/edit?usp=sharing" },
               { nombre: "TP 1 · Resuelto", detalle: "Impacto ambiental de la IA y el consumo energético: data centers, huella de carbono y net zero, normas, mitigación y compensación, el caso Microsoft y la propuesta Green AI Dev (11 págs.)", tipo: "PDF", url: "material/green-software/tpi-1/tpi-1-impacto-ambiental-de-la-ia-resuelto.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Material de clase", descripcion: "Los conceptos que pide el informe.", archivos: [
+            { nivel: "profundizar", grupo: "Material de clase", archivos: [
               { nombre: "Green Software · presentación general", detalle: "Energía, net zero, huella de carbono, compensación, alcances, green cloud y niveles de sustentabilidad", tipo: "PPT", url: "https://drive.google.com/file/d/1UeP2aggbiE7buH3DrSI7bWpwaIoc9P1I/view" },
               { nombre: "Glosario Net Zero · Oxford", detalle: "Qué significa net zero y los términos relacionados", tipo: "LINK", url: "https://netzeroclimate.org/what-is-net-zero/" },
               { nombre: "GHG Protocol", detalle: "El estándar más usado para medir emisiones; de acá salen los alcances 1, 2 y 3", tipo: "LINK", url: "https://ghgprotocol.org/" },
@@ -6164,11 +6355,11 @@ const MATERIAS = {
         descripcion: "Aplicar una técnica de análisis y resolución de problemas a un desafío de Green IT, Green Software o Green Hardware. Nosotros usamos FODA.",
         secciones: [],
         material: [
-            { nivel: "esencial", grupo: "El TP 2", descripcion: "El enunciado de nuestra comisión (4K1A, Vane) y nuestro trabajo resuelto.", archivos: [
+            { nivel: "esencial", grupo: "El TP 2", archivos: [
               { nombre: "TP 2 · Enunciado", detalle: "Elegir una técnica de análisis (FODA, Ishikawa, seis sombreros, PDCA, PESTEL…) y aplicarla a una pregunta de encuadre sobre Green IT, software o hardware; exposición en dos partes con integrantes por sorteo · entrega 12/5, exposición 13/5", tipo: "DOC", url: "https://docs.google.com/document/d/15PPdAmsn8ohiKvY_Hawv8NzKrFNEhis-/edit?usp=sharing" },
               { nombre: "TP 2 · Resuelto", detalle: "FODA sobre Green IT en la educación: conceptos de Green IT, software y hardware, la técnica y su aplicación a cómo enseñar sustentabilidad tecnológica en la escuela, con un plan de acción para Argentina (23 págs.)", tipo: "PDF", url: "material/green-software/tpi-2/tpi-2-foda-green-it-en-la-educacion-resuelto.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Material de clase", descripcion: "Green IT, Green Software y Green Hardware: el estudio preliminar del TP.", archivos: [
+            { nivel: "profundizar", grupo: "Material de clase", archivos: [
               { nombre: "Taller 3 · Green hardware", detalle: "Emisiones de un servidor, carbono incorporado, proporcionalidad energética e intensidad de carbono", tipo: "PPT", url: "https://drive.google.com/file/d/1PhGSs7t4D6-t4j1MOQzvEM2KY9SAA8oM/view" },
               { nombre: "¿Cómo pueden los ingenieros hacer que la TI sea más sostenible?", detalle: "White paper traducido: la mirada holística, qué y cómo medir, casos de TI verde y próximos pasos (44 págs.)", tipo: "PDF", url: "material/green-software/biblioteca/it-sustainability.pdf" },
               { nombre: "The green IT revolution · McKinsey", detalle: "Dónde se generan las emisiones de la TI de una empresa: los dispositivos de los usuarios emiten de 1,5 a 2 veces más que los data centers (2022, 8 págs.)", tipo: "PDF", url: "material/green-software/biblioteca/mckinsey-the-green-it-revolution.pdf" },
@@ -6185,11 +6376,11 @@ const MATERIAS = {
         descripcion: "Pensamiento sistémico sobre una fase del ciclo de vida del software para detectar la falta de sustentabilidad y proponer soluciones. Nosotros analizamos la caída de Autogestión en las inscripciones.",
         secciones: [],
         material: [
-            { nivel: "esencial", grupo: "El TP 3", descripcion: "El enunciado de nuestra comisión (4K1A, Vane) y nuestro trabajo resuelto.", archivos: [
+            { nivel: "esencial", grupo: "El TP 3", archivos: [
               { nombre: "TP 3 · Enunciado", detalle: "Pensamiento sistémico sobre una fase del ciclo de vida del software: estrellas y pregunta de encuadre, mapeo de fuerzas, análisis SAT, modelo en Kumu y 10 estrategias de apalancamiento; defensa oral · desde el 2/6", tipo: "DOC", url: "https://docs.google.com/document/d/16Qfc03CRTkfFZQ_KUaeuPgj-_ttX6OX2/edit?usp=sharing" },
               { nombre: "TP 3 · Resuelto", detalle: "Autogestión 4 en las inscripciones, analizado desde la fase de diseño: interrelaciones, procesos, pregunta de encuadre, estrategias de apalancamiento, mapeo de fuerzas y análisis SAT (19 págs.)", tipo: "PDF", url: "material/green-software/tpi-3/tpi-3-pensamiento-sistemico-autogestion-resuelto.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Material de clase", descripcion: "El paso a paso del pensamiento sistémico que pide el TP.", archivos: [
+            { nivel: "profundizar", grupo: "Material de clase", archivos: [
               { nombre: "Manual · Pensamiento sistémico para el desarrollo del Green Software", detalle: "El paso a paso que se usa en el TPI 3 (15 págs.)", tipo: "PDF", url: "material/green-software/talleres/pensamiento-sistemico-para-green-software.pdf" },
               { nombre: "Taller 2 · Pensamiento sistémico", detalle: "Pregunta de encuadre, estrellas, mapeo de fuerzas, análisis SAT, modelado y apalancamiento", tipo: "PPT", url: "https://drive.google.com/file/d/19sGl-1YbNDMj3EjzTWFpjxXPTh5-0dDK/view" },
               { nombre: "Taller 2.1 · Sistemas complejos", detalle: "Complejidad, puntos de inflexión, bucles de retroalimentación y los 12 puntos de apalancamiento", tipo: "PPT", url: "https://drive.google.com/file/d/1MuoORtY-W917vqZ4HJ9wf-mIllDMzU1b/view" },
@@ -6204,7 +6395,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Evaluación final",
-        descripcion: "Charla retrospectiva con el docente: preguntas grupales e individuales sobre los temas de los talleres y los hallazgos del TPI 3.",
+        descripcion: "Una charla retrospectiva con el docente, con preguntas grupales e individuales.",
         secciones: ["teorico"],
         temas: {
           titulo: "Temas posibles de la charla",
@@ -6233,7 +6424,7 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { grupo: "Para preparar la charla", descripcion: "La guía de la evaluación y las presentaciones de donde salen los temas.", archivos: [
+            { grupo: "Para preparar la charla", archivos: [
               { nombre: "Brújula orientadora para la charla retrospectiva", detalle: "Objetivo, dinámica y temas posibles de la evaluación", tipo: "DOC", url: "https://docs.google.com/document/d/1zTFIRxKwn76WT5gTxGWZVBXykBhhAKoeIHbn5whWoKY/edit?usp=sharing" },
               { nombre: "Green Software · presentación general", detalle: "Energía, net zero, huella de carbono, compensación, alcances, green cloud y niveles de sustentabilidad", tipo: "PPT", url: "https://drive.google.com/file/d/1UeP2aggbiE7buH3DrSI7bWpwaIoc9P1I/view" },
               { nombre: "Taller 3 · Green hardware", detalle: "Emisiones de un servidor, carbono incorporado, proporcionalidad energética e intensidad de carbono", tipo: "PPT", url: "https://drive.google.com/file/d/1PhGSs7t4D6-t4j1MOQzvEM2KY9SAA8oM/view" },
@@ -6271,7 +6462,7 @@ const MATERIAS = {
         id: "p1",
         titulo: "1º Parcial · Robótica",
         quiz: "quiz/tpa-1er-parcial.json",
-        descripcion: "Robots y sus partes, ubicación espacial, matrices de rotación y homogéneas, composición de transformaciones y Denavit–Hartenberg. Se rinde en el campus resolviendo con Octave/Matlab.",
+        descripcion: "En el campus, resolviendo con Octave/Matlab.",
         secciones: ["teorico", "parcial"],
         nombres: { parcial: "Parciales" },
         quizEn: "parcial",                  // el simulacro y el quiz van arriba de Parciales
@@ -6307,16 +6498,16 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { nivel: "esencial", grupo: "Presentaciones de clase (2026)", descripcion: "Las presentaciones del profe: con estas tres se cubre la teoría del parcial.", archivos: [
+            { nivel: "esencial", grupo: "Presentaciones de clase (2026)", archivos: [
               { n: 1, nombre: "Definiciones", detalle: "Robot, partes, grados de libertad y tipos de robots (2026)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/03-definiciones-2026.pdf" },
               { n: 2, nombre: "Herramientas matemáticas", detalle: "Rotaciones, traslaciones, matrices homogéneas y composición (2026)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/04-herramientas-matematicas-2026.pdf" },
               { n: 3, nombre: "Denavit–Hartenberg", detalle: "El algoritmo paso a paso y la cinemática directa (2026)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/05-denavit-hartenberg-2026.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Apuntes 2026", descripcion: "Los capítulos nuevos de la cátedra: la misma teoría, explicada de corrido y con ejemplos resueltos en Octave.", archivos: [
+            { nivel: "profundizar", grupo: "Apuntes 2026", archivos: [
               { n: 4, nombre: "Capítulo 1 · Herramientas matemáticas", detalle: "Del punto a la matriz de transformación homogénea: rotaciones, traslaciones, composición y cambio de sistema (53 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/14-apunte-2026-cap1-herramientas-matematicas.pdf" },
               { n: 5, nombre: "Capítulo 2 · Cinemática directa y Denavit–Hartenberg", detalle: "Del robot como cadena cinemática a la matriz del extremo: el algoritmo DH y ejemplos (54 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/15-apunte-2026-cap2-cinematica-directa-y-dh.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Ejemplos de clase", descripcion: "Robots, sistemas de referencia y tablas DH resueltos en clase.", archivos: [
+            { nivel: "profundizar", grupo: "Ejemplos de clase", archivos: [
               { n: 6, nombre: "Partes y tipos de robots", detalle: "Con las figuras de cada tipo de robot (sirve para las preguntas de “cómo se llama el robot de la figura”)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/06-partes-y-tipos-de-robots.pdf" },
               { n: 7, nombre: "Denavit–Hartenberg · teoría y robot cilíndrico", detalle: "Las reglas del algoritmo y el ejemplo del robot cilíndrico de 4 GDL", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/07-denavit-hartenberg-teoria-y-robot-cilindrico.pdf" },
               { n: 8, nombre: "Denavit–Hartenberg · ejemplo robot 2R", detalle: "Ubicación de los sistemas y tabla, paso a paso", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/08-denavit-hartenberg-ejemplo-robot-2r.pdf" },
@@ -6324,7 +6515,7 @@ const MATERIAS = {
               { n: 10, nombre: "Composición de matrices homogéneas", detalle: "Premultiplicar y posmultiplicar, con ejemplos (clase de sistemas)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/10-composicion-de-matrices-homogeneas.pdf" },
               { n: 11, nombre: "El problema del avión", detalle: "Ver un punto desde distintos sistemas de referencia", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/11-problema-del-avion.pdf" }
             ] },
-            { nivel: "extra", grupo: "Adicional", descripcion: "Solo si querés profundizar.", archivos: [
+            { nivel: "extra", grupo: "Adicional", archivos: [
               { n: 12, nombre: "Apunte de la cátedra · Herramientas matemáticas para la robótica", detalle: "El apunte largo de años anteriores (mismos temas que las presentaciones)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/13-apunte-catedra-herramientas-matematicas.pdf" }
             ] }
           ],
@@ -6345,12 +6536,12 @@ const MATERIAS = {
         },
         parcial: {
           material: [
-            { grupo: "Para estudiar", descripcion: "El resumen con los ejercicios modelo y todas las preguntas de los parciales anteriores, resueltas.", archivos: [
+            { grupo: "Para estudiar", archivos: [
               { n: 1, nombre: "Resumen y ejercicios modelo", nota: "Empezá por acá", detalle: "Definiciones, rotaciones, matrices homogéneas, composición (fijo vs. móvil), Denavit–Hartenberg y 5 ejercicios tipo parcial resueltos con Octave (7 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/01-resumen-y-ejercicios-modelo-1er-parcial.pdf" },
               { n: 2, nombre: "Banco de preguntas", detalle: "Los ejercicios de los parciales 2023–2026 como en el campus: 8 de rotaciones, 4 de DH con figura y 16 de opción múltiple, con la respuesta, el porqué y el código (16 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/02-banco-de-preguntas-1er-parcial.pdf" },
               { n: 3, nombre: "Guía de ejercicios resueltos con código", detalle: "Los ejercicios de parcial resueltos en Octave, con las funciones de rotación y traslación (hecha por alumnos)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p1/12-guia-de-ejercicios-resueltos-con-codigo.pdf" }
             ] },
-            { grupo: "Octave / Matlab", descripcion: "Instalá Octave y tené estas funciones en la carpeta de trabajo durante el parcial.", archivos: [
+            { grupo: "Octave / Matlab", descripcion: "Tené estas funciones en la carpeta durante el parcial", archivos: [
               { nombre: "Descargar Octave", detalle: "Gratis. Alternativa a Matlab: corre las mismas funciones", tipo: "LINK", url: "https://octave.org/download" },
               { nombre: "Funciones del 1º parcial", detalle: "Rotx, Roty, Rotz, Traslacion, matrizDenavitHartenberg, DibujarEjes y dibujarOrigen + los scripts de clase", tipo: "ZIP", url: "material/tecnologias-para-la-automatizacion/p1/funciones-octave-1er-parcial.zip" }
             ] }
@@ -6360,7 +6551,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial · Robótica",
-        descripcion: "Martes 6/10, online. Tres ejercicios: cinemática inversa geométrica de un robot RRR, cinemática inversa numérica (DLS) de un robot cilíndrico de hasta 4 GDL con resultados a completar, y generación de trayectorias respondida con código.",
+        descripcion: "Online, tres ejercicios: cinemática inversa geométrica, cinemática inversa numérica con resultados a completar y generación de trayectorias con código.",
         secciones: ["teorico", "parcial"],
         nombres: { parcial: "Parciales" },
         quizEn: "parcial",
@@ -6396,16 +6587,16 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { nivel: "esencial", grupo: "Presentación y guías de clase (2026)", descripcion: "La teoría de cinemática y las guías del profe con el robot 3R: alcanzan para el parcial.", archivos: [
+            { nivel: "esencial", grupo: "Presentación y guías de clase (2026)", archivos: [
               { n: 1, nombre: "Cinemática · métodos geométricos", detalle: "Presentación 2026: directa e inversa del robot 2R, con código Octave", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/04-cinematica-metodos-geometricos-2026.pdf" },
               { n: 2, nombre: "Guías del profe · robot 3R", detalle: "Las 7 guías de clase unidas: 3R, rectas, círculo, cuadrado, Jacobiano, CI numérica y DLS (35 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/03-guias-del-profe-robot-3r.pdf" },
               { nombre: "Scripts de las clases 4 a 9", detalle: "Robot 2R, robot 3R, rectas, círculo, cuadrado y CI numérica", tipo: "ZIP", url: "material/tecnologias-para-la-automatizacion/p2/scripts-de-clase-robot-3r.zip" }
             ] },
-            { nivel: "profundizar", grupo: "Sistemas de control", descripcion: "Lo que sigue a la cinemática: realimentación, PID, control digital y el control de un robot móvil. En el 2º parcial 2026 no se tomó.", archivos: [
+            { nivel: "profundizar", grupo: "Sistemas de control", descripcion: "En el 2º parcial 2026 no se tomó", archivos: [
               { n: 3, nombre: "Sistemas de control", detalle: "Lazo abierto y cerrado, realimentación, estabilidad, sobreimpulso, error en estado estable, PID y control digital (2026)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/05-sistemas-de-control-2026.pdf" },
               { n: 4, nombre: "Robot móvil con geometría de Ackermann", detalle: "Un auto LEGO que sigue una trayectoria: modelo de bicicleta, dos lazos PI, odometría y caminos de Reeds–Shepp (2026)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/06-robot-movil-ackermann.pdf" }
             ] },
-            { nivel: "extra", grupo: "Presentaciones de años anteriores", descripcion: "Las versiones previas a 2026. La de control cinemático explica los tipos de trayectoria y la interpolación, que sirve para el ejercicio 3.", archivos: [
+            { nivel: "extra", grupo: "Presentaciones de años anteriores", descripcion: "La de control cinemático sirve para el ejercicio 3", archivos: [
               { n: 5, nombre: "Control cinemático · trayectorias", detalle: "Trayectorias punto a punto, coordinadas y continuas, e interpolación lineal (versión anterior)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/07-control-cinematico-trayectorias.pdf" },
               { n: 6, nombre: "Sistemas de control · versión anterior", detalle: "Lazo abierto y cerrado, sistemas autorregulados y estabilidad", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/08-sistemas-de-control-version-anterior.pdf" }
             ] }
@@ -6429,15 +6620,15 @@ const MATERIAS = {
         },
         parcial: {
           material: [
-            { grupo: "Para estudiar", descripcion: "La teoría justa con los 3 ejercicios tipo parcial resueltos, y el parcial 2026 tal cual salió.", archivos: [
+            { grupo: "Para estudiar", archivos: [
               { n: 1, nombre: "Resumen y ejercicios modelo", nota: "Empezá por acá", detalle: "Teoría resumida, los 3 ejercicios tipo parcial resueltos con las funciones del profe, ejercicios para practicar con respuesta y errores típicos (14 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/01-resumen-y-ejercicios-modelo-2do-parcial.pdf" },
               { n: 2, nombre: "El parcial 2026 resuelto", nota: "Enunciados reales", detalle: "Los 5 ejercicios del 6/10 como salieron en el campus (capturas tal cual): cilíndrico, RPR, RPP e IRB2400 para completar la tabla, y la trayectoria circular con código. Respuestas verificadas en Octave (9 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p2/02-parcial-2026-resuelto.pdf" }
             ] },
-            { grupo: "Octave / Matlab", descripcion: "Las funciones del profe, los ejercicios modelo y las dos plantillas vacías que dio para el parcial.", archivos: [
+            { grupo: "Octave / Matlab", archivos: [
               { nombre: "Descargar Octave", detalle: "Gratis. Alternativa a Matlab: corre las mismas funciones", tipo: "LINK", url: "https://octave.org/download" },
               { nombre: "Funciones del 2º parcial + ejercicios modelo", detalle: "Las funciones del profe (cinemática directa e inversa, jacobianos, trayectorias, animación), los 3 scripts del resumen los del parcial 2026 (IRB2400 y círculo) y las plantillas vacías del profe", tipo: "ZIP", url: "material/tecnologias-para-la-automatizacion/p2/funciones-octave-2do-parcial.zip" }
             ] },
-            { grupo: "Para practicar más", descripcion: "TPs de robótica de la comisión 4K1: un robot RRR que dibuja una figura (sirven para practicar el ejercicio 1).", archivos: [
+            { grupo: "Para practicar más", descripcion: "Sirven para el ejercicio 1", archivos: [
               { nombre: "Grupo 7 · Pac-Man", detalle: "Google Drive · archivos de Matlab y presentación (el video está en la pestaña Videos)", tipo: "LINK", url: "https://drive.google.com/drive/folders/1FpaZFuejbIwEwrou9kXIN-7LV-60-itD" },
               { nombre: "Grupo 9 · Helado", detalle: "Google Drive · archivos de Matlab y presentación", tipo: "LINK", url: "https://drive.google.com/drive/folders/1j49I03Oz7oHyBZxDb4DIsfouaXyN-RSB?usp=drive_link" }
             ] }
@@ -6448,7 +6639,7 @@ const MATERIAS = {
         id: "p3",
         titulo: "3º Parcial · IoT",
         quiz: "quiz/tpa-3er-parcial.json",
-        descripcion: "Internet de las cosas con la ESP32: arquitectura, entradas y salidas, sensores, protocolos de comunicación, WiFi y la nube. Es un cuestionario en el campus.",
+        descripcion: "Un cuestionario en el campus.",
         secciones: ["teorico", "parcial"],
         nombres: { parcial: "Parciales" },
         quizEn: "parcial",
@@ -6480,20 +6671,20 @@ const MATERIAS = {
         },
         teorico: {
           material: [
-            { nivel: "esencial", grupo: "Apunte y clases", descripcion: "El apunte del profe y las presentaciones de las primeras clases.", archivos: [
+            { nivel: "esencial", grupo: "Apunte y clases", archivos: [
               { n: 1, nombre: "Apunte IoT 2026", detalle: "El apunte completo del profe (51 págs.)", destacado: "Todo lo que toma el parcial sale de acá: leelo entero", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/03-apunte-iot-2026.pdf" },
               { n: 2, nombre: "Clase 1 · Presentación de la ESP32", detalle: "Qué es IoT, la placa, sus pines y periféricos", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/04-clase-1-presentacion-de-la-esp32.pdf" },
               { n: 3, nombre: "Clase 2 · Introducción a C++", detalle: "Lo básico del lenguaje para programar la ESP32", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/05-clase-2-introduccion-a-cpp.pdf" },
               { n: 4, nombre: "Conceptos básicos de electrónica", detalle: "Tensión, corriente, resistencia, ley de Ohm, LEDs y resistencias limitadoras: lo justo para conectar la placa (2026)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/13-conceptos-basicos-de-electronica.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Apuntes cortos", descripcion: "Protocolos, pines y MQTT.", archivos: [
+            { nivel: "profundizar", grupo: "Apuntes cortos", archivos: [
               { n: 5, nombre: "Diferencia entre I2C y SPI", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/06-diferencia-entre-i2c-y-spi.pdf" },
               { n: 6, nombre: "Ejemplo de uso de protocolos de comunicación", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/07-ejemplo-de-protocolos-de-comunicacion.pdf" },
               { n: 7, nombre: "Esquema de pines de la ESP32", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/08-esquema-de-pines-esp32.pdf" },
               { n: 8, nombre: "Instructivo MQTT", detalle: "Broker Mosquitto y dos ESP32 que se mandan mensajes", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/09-instructivo-mqtt.pdf" },
               { nombre: "Sketch de conexión MQTT", detalle: "El código del instructivo", tipo: "INO", url: "material/tecnologias-para-la-automatizacion/p3-iot/conexion-mqtt.ino" }
             ] },
-            { nivel: "extra", grupo: "Adicional", descripcion: "Presentaciones de otro profe de la cátedra, por si querés repasar con otras explicaciones.", archivos: [
+            { nivel: "extra", grupo: "Adicional", archivos: [
               { n: 9, nombre: "ESP32 · características", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/10-esp32-caracteristicas.pdf" },
               { n: 10, nombre: "ESP32 · periféricos", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/11-esp32-perifericos.pdf" },
               { n: 11, nombre: "LEDs", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/12-leds.pdf" }
@@ -6513,7 +6704,7 @@ const MATERIAS = {
         },
         parcial: {
           material: [
-            { grupo: "Para estudiar", descripcion: "El resumen y todas las preguntas que ya salieron, resueltas.", archivos: [
+            { grupo: "Para estudiar", archivos: [
               { n: 1, nombre: "Resumen de IoT", nota: "Empezá por acá", detalle: "La ESP32 en números, qué se conecta dónde, PWM, ADC y DAC, millis vs. delay, UART/I2C/SPI, WiFi, MQTT y la nube, y los sketches de los prácticos (6 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/01-resumen-iot.pdf" },
               { n: 2, nombre: "Banco de preguntas", detalle: "Las 66 preguntas de los parciales, recuperatorios y simulacros de IoT 2025 y 2026 (de los intentos reales del campus, hasta el parcial del 3/11) como en el campus, con la respuesta y el porqué, la de armar el programa arrastrando las líneas, más 155 de práctica (del apunte y de un cuestionario: verdadero o falso, ordenar y leer código) y cómo se califica (91 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/p3-iot/02-banco-de-preguntas-iot.pdf" }
             ] }
@@ -6544,23 +6735,23 @@ const MATERIAS = {
         },
         practicaLenguaje: "cpp",
         material: [
-          { nivel: "esencial", grupo: "El TP integrador", descripcion: "Lo que hay que entregar: dos sketches, uno manda datos a ThingSpeak y habilita OTA, y el otro (subido por OTA) los lee y los muestra.", archivos: [
+          { nivel: "esencial", grupo: "El TP integrador", archivos: [
             { nombre: "TPI 4K3 · ThingSpeak y programación OTA", nota: "Entrega 28/10", detalle: "La consigna: potenciómetro y touch con PWM de 12 bits, DHT22 y display, 6 campos a ThingSpeak cada 16 s, y el segundo sketch por OTA con el pulsador (2 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/tp-esp32/04-tpi-4k3-thingspeak-y-ota.pdf" }
           ] },
-          { nivel: "esencial", grupo: "El TPI resuelto (grupo 1)", descripcion: "Cómo lo resolvió el grupo: los dos sketches y la guía que explica cada parte, el OTA y lo que falta probar en la placa. Las claves están tapadas: poné las tuyas. En la Práctica (parte 9) se corren en la placa simulada y están las preguntas para la defensa.", archivos: [
+          { nivel: "esencial", grupo: "El TPI resuelto (grupo 1)", descripcion: "Las claves están tapadas: poné las tuyas", archivos: [
             { nombre: "Guía técnica del TPI", detalle: "Requisitos y dónde está cada uno en el código, pines, los 6 campos de ThingSpeak, cada función de los dos sketches, OTA y firewall, y qué se probó en Wokwi y en la placa (19 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/tp-esp32/07-tpi-resuelto-grupo-1-guia-tecnica.pdf" },
             { nombre: "Los dos sketches", detalle: "sketch_envio_grupo_1 (pote, touch, DHT22, display, ThingSpeak cada 16 s y ArduinoOTA) y sketch_lectura_grupo_1 (lee el canal por HTTP con ArduinoJson y cuenta pulsaciones), cada uno en su carpeta, más la guía en Markdown", tipo: "ZIP", url: "material/tecnologias-para-la-automatizacion/tp-esp32/tpi-resuelto-grupo-1.zip" }
           ] },
-          { nivel: "esencial", grupo: "Instalación (en este orden)", descripcion: "Para programar la placa real desde la PC.", archivos: [
+          { nivel: "esencial", grupo: "Instalación (en este orden)", archivos: [
             { n: 1, nombre: "Arduino IDE 2 · instalación y primeros pasos", detalle: "Guía oficial de Arduino", tipo: "LINK", url: "https://docs.arduino.cc/software/ide-v2/tutorials/getting-started-ide-v2/" },
             { n: 2, nombre: "Agregar la placa ESP32 al Arduino IDE", detalle: "Random Nerd Tutorials · paso a paso en Windows", tipo: "LINK", url: "https://randomnerdtutorials.com/installing-the-esp32-board-in-arduino-ide-windows-instructions/" },
             { n: 3, nombre: "Driver USB CP210x", detalle: "Silicon Labs · instalalo si la PC no reconoce la placa por USB", tipo: "LINK", url: "https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers?tab=overview" }
           ] },
-          { nivel: "extra", grupo: "Sin placa: simulador Wokwi", descripcion: "Para probar el código sin hardware, desde VS Code.", archivos: [
+          { nivel: "extra", grupo: "Sin placa: simulador Wokwi", archivos: [
             { n: 4, nombre: "Wokwi en VS Code", detalle: "Instalar la extensión, sacar la licencia gratis y simular con PlatformIO", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/tp-esp32/02-wokwi-en-vscode.pdf" },
             { nombre: "Plantilla de proyecto PlatformIO + Wokwi", detalle: "Proyecto listo para abrir: LED que parpadea en el GPIO 26", tipo: "ZIP", url: "material/tecnologias-para-la-automatizacion/tp-esp32/plantilla-platformio-wokwi.zip" }
           ] },
-          { nivel: "esencial", grupo: "Los prácticos", descripcion: "Los casos a resolver y los tutoriales que piden.", archivos: [
+          { nivel: "esencial", grupo: "Los prácticos", archivos: [
             { n: 5, nombre: "Prácticos 2026", detalle: "Los casos prácticos: LEDs, potenciómetro, relay, OLED, DHT22, servidor web, Arduino Cloud, ThingSpeak y Telegram", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/tp-esp32/01-practicos-2026.pdf" },
             { n: 6, nombre: "Tutorial ThingSpeak", detalle: "Crear el canal, los campos y las claves, y mandar datos desde la ESP32 (8 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/tp-esp32/06-tutorial-thingspeak.pdf" },
             { n: 7, nombre: "Tutorial Arduino Cloud", detalle: "Conectar la ESP32 a Arduino Cloud IoT: el dispositivo, la cosa, las variables y el dashboard (17 págs.)", tipo: "PDF", url: "material/tecnologias-para-la-automatizacion/tp-esp32/05-tutorial-arduino-cloud.pdf" },
@@ -6636,7 +6827,7 @@ const MATERIAS = {
       {
         id: "parcial",
         titulo: "Parcial",
-        descripcion: "Se toma apenas arranca la cursada: con 7 o más la materia queda aprobada. Es lectocomprensión: un texto técnico en inglés y ejercicios que se responden en español.",
+        descripcion: "Se toma al arrancar la cursada y con 7 o más queda aprobada. Lectocomprensión: un texto técnico en inglés y ejercicios en español.",
         secciones: [],
         quiz: "quiz/ingles-1.json",
         quizSecciones: [
@@ -6692,7 +6883,7 @@ const MATERIAS = {
       {
         id: "parcial",
         titulo: "Parcial",
-        descripcion: "Es la prueba de suficiencia (PdS): se toma apenas arranca la cursada y con 7 o más la materia queda aprobada. Es lectocomprensión: un texto técnico en inglés con los renglones numerados y ejercicios que se responden en español.",
+        descripcion: "La prueba de suficiencia: se toma al arrancar la cursada y con 7 o más queda aprobada. Un texto técnico en inglés con los renglones numerados y ejercicios en español.",
         secciones: [],
         quiz: "quiz/ingles-2.json",
         quizSecciones: [
@@ -6758,7 +6949,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 y 2: la universidad y la UTN, la ciencia y la tecnología, y la ingeniería como profesión. Suele ser de a 2.",
+        descripcion: "Suele ser de a 2.",
         secciones: [],
         temas: {
           titulo: "Temas que entran",
@@ -6780,7 +6971,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 3 y 4: la industria y la economía argentina, el desarrollo sostenible y la ética profesional. Suele ser de a 2.",
+        descripcion: "Suele ser de a 2.",
         secciones: [],
         temas: {
           titulo: "Temas que entran",
@@ -6804,7 +6995,7 @@ const MATERIAS = {
       {
         id: "tfi",
         titulo: "TFI",
-        descripcion: "Trabajo Final Integrador, en grupo: no se evalúan unidades sueltas de memoria, sino aplicar de forma crítica los conceptos de toda la materia a un caso real o una problemática actual. Informe escrito por avances y defensa oral.",
+        descripcion: "En grupo: un informe escrito por avances y la defensa oral, aplicando la materia a un caso real.",
         secciones: [],
         temas: {
           titulo: "Cómo es el TFI",
@@ -6851,10 +7042,10 @@ const MATERIAS = {
           ]
         },
         material: [
-          { nivel: "esencial", grupo: "Para el examen", descripcion: "Las 5 preguntas del campus, resueltas paso a paso.", archivos: [
+          { nivel: "esencial", grupo: "Para el examen", archivos: [
             { nombre: "Examen de ingreso · las 5 preguntas resueltas", nota: "Empezá por acá", detalle: "Cómo se piensa cada pregunta (conversión, vectores, MRU, trabajo y tensiones), los tres simulacros del campus y el examen 2021 resueltos (6 págs.)", tipo: "PDF", url: "material/cursillo/fisica/01-examen-de-ingreso-resuelto.pdf" }
           ] },
-          { nivel: "profundizar", grupo: "Exámenes de años anteriores", descripcion: "Con otro formato (opción múltiple y ejercicios), pero los mismos temas y algunos más (leyes de Newton).", archivos: [
+          { nivel: "profundizar", grupo: "Exámenes de años anteriores", descripcion: "Otro formato, mismos temas", archivos: [
             { nombre: "Exámenes finales 2011 y 2012 · clave de corrección", detalle: "Finales y recuperatorios de marzo 2011 y marzo 2012, con la respuesta marcada y los ejercicios resueltos. Están todos en el quiz, con la resolución corregida donde la clave redondea de más (16 págs.)", tipo: "PDF", url: "material/cursillo/fisica/02-examenes-finales-2011-2012.pdf" }
           ] }
         ],
@@ -6905,7 +7096,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Señales y sistemas, convolución, serie y transformada de Fourier, muestreo y filtros. En papel, cinco o seis ejercicios casi siempre iguales: graficar una señal transformada (desplazada, escalada o multiplicada por otra), la salida de un sistema LTI con impulsos y una integral de convolución, los coeficientes de la serie de Fourier, la salida con la propiedad de convolución y un filtro sen(Wt)/πt, un muestreo con su espectro, y una demostración (desplazamiento, convolución o el par de transformadas a partir de la serie).",
+        descripcion: "En papel, cinco o seis ejercicios casi siempre iguales.",
         secciones: ["teorico", "practico", "parciales"],
         temas: {
           titulo: "Temas que entran",
@@ -6982,7 +7173,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "El cuestionario del aula virtual: Fourier en tiempo discreto, muestreo, FFT y filtros FIR. Son preguntas de «indicar las afirmaciones verdaderas» con números (frecuencia digital, ceros de relleno, duración y resolución de la FFT, largo de una convolución, altura del sinc) y se corrigen todo o nada: hay que marcar todas las correctas y ninguna incorrecta. En la reparcialización se toma en papel: cuatro cuestiones de «seleccionar la o las opciones correctas», donde cada opción mal elegida resta.",
+        descripcion: "Un cuestionario del aula virtual de «indicar las afirmaciones verdaderas», todo o nada. En la reparcialización, en papel: cuatro cuestiones donde cada opción mal elegida resta.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/an-2do-parcial.json",
         quizSecciones: [
@@ -7027,7 +7218,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial",
-        descripcion: "Lo que la cátedra llama «2º parcial»: mínimos cuadrados, ecuaciones no lineales y ecuaciones diferenciales. En papel: un ajuste por mínimos cuadrados con dos funciones (cuál aproxima mejor), un Newton-Raphson con una aplicación (ingresos y egresos, oferta y demanda) con dx ≤ 10⁻³, dos pasos de Euler mejorado o Runge-Kutta, y teoría (punto fijo, la convergencia cuadrática de Newton, la deducción de Euler mejorado o las ecuaciones normales).",
+        descripcion: "Lo que la cátedra llama «2º parcial». En papel: tres ejercicios y teoría.",
         secciones: ["teorico", "practico", "parciales"],
         temas: {
           titulo: "Temas que entran",
@@ -7096,7 +7287,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "Para los regulares (con todo ≥ 7 se promociona). Es corto: un ejercicio de métodos numéricos (Newton-Raphson con una aplicación o dos pasos de Euler mejorado) y una convolución o un filtro, y después dos temas de teoría que se explican en forma oral, casi siempre uno de cada parte (Fourier, muestreo o filtros, y un método numérico).",
+        descripcion: "Para los regulares (con todo en 7 o más se promociona): un ejercicio de métodos numéricos y una convolución o un filtro, y dos temas de teoría orales.",
         secciones: ["parciales"],
         temas: {
           titulo: "Lo que se tomó en el oral",
@@ -7164,7 +7355,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "DBMS: el sistema de base de datos, el nivel físico y los índices, los modelos de datos, las bases distribuidas, el modelo relacional y el álgebra. La sumativa es escrita: armar un índice principal y uno secundario sobre una relación dada (bloques y punteros), preguntas de teoría (funciones del DBMS, componentes, usuarios, sublenguajes, distribuidas) y consultas en álgebra relacional. Antes hay formativas en el aula virtual con verdadero o falso y opción múltiple.",
+        descripcion: "La sumativa es escrita: índices, preguntas de teoría y álgebra relacional. Antes hay formativas en el aula virtual (verdadero o falso y opción múltiple).",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/bdd-1er-parcial.json",
         quizSecciones: [
@@ -7218,7 +7409,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Normalización. La sumativa es un enunciado de una organización (una constructora, una plataforma de streaming, una aplicación de criptomonedas) que hay que llevar a un modelo relacional en 3FN, con cada tabla en mayúsculas, la PK a la izquierda y las FK a la derecha. Antes hay formativas en el aula virtual que muestran modelos y preguntan qué permiten registrar, en qué forma normal están o cuál resuelve el enunciado.",
+        descripcion: "La sumativa es un enunciado para llevar a un modelo relacional en 3FN. Antes hay formativas en el aula virtual.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/bdd-2do-parcial.json",
         quizSecciones: [
@@ -7270,7 +7461,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial",
-        descripcion: "SQL. La sumativa tiene una parte práctica, sentencias sobre un modelo dado (consultas simples y multitabla, agrupamiento con HAVING, subconsultas con IN, EXISTS o ALL, UPDATE, DELETE, vistas, procedimientos y triggers), y preguntas de teoría (regla de procesamiento, funciones de columna con nulos, composición externa, transacciones, vistas actualizables). Antes hay formativas en el aula virtual y en el laboratorio.",
+        descripcion: "La sumativa tiene sentencias SQL sobre un modelo dado y preguntas de teoría. Antes hay formativas en el aula virtual y en el laboratorio.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/bdd-3er-parcial.json",
         quizSecciones: [
@@ -7349,7 +7540,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 y 2: sistemas de comunicación, física de las comunicaciones y decibeles, señales y Fourier, teoría de la información, velocidades y capacidad de canal, códigos de línea y modulación. Se toma en el aula virtual: opción múltiple, verdadero o falso, completar y ejercicios con cuentas (atenuación en dB y dBm, armónicas que pasan un filtro, entropía, Nyquist y Shannon). Las heurísticas de la cátedra son la guía de los ejercicios y el seminario de integración es el ejercicio tipo parcial.",
+        descripcion: "En el aula virtual: opción múltiple, verdadero o falso, completar y ejercicios con cuentas.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/com-1er-parcial.json",
         quizSecciones: [
@@ -7414,7 +7605,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidad 3, medios de transmisión: PCM y multiplexación, transmisión serie y paralelo, RS-232, IEEE 1284 y USB, fibra óptica, cables y cableado estructurado, radioenlaces y antenas, satélites, telefonía celular e inalámbricos. Se toma en el aula virtual, teórico y práctico: opción múltiple, verdadero o falso, completar, identificar cables, conectores y herramientas en figuras, y ejercicios de PCM, de tramas E1 y T1 y de radioenlaces (pérdida en el espacio libre, margen de desvanecimiento, zona de Fresnel).",
+        descripcion: "En el aula virtual: opción múltiple, verdadero o falso, completar, identificar en figuras y ejercicios.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/com-2do-parcial.json",
         quizSecciones: [
@@ -7488,7 +7679,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial",
-        descripcion: "Unidades 4 y 5: ruido y perturbaciones (ISI, EMI, jitter, latencia, diagrama de ojo), control de errores (paridad, CRC, Hamming), certificación del cableado (NEXT, FEXT, ACR, pérdida de retorno), modelo OSI y conmutación, y tecnologías de última milla (dial-up, xDSL, cable módem y fibra). Se toma en el aula virtual: opción múltiple, verdadero o falso y cuentas cortas (capacidad de un canal DMT o de un cable módem, la palabra código con CRC).",
+        descripcion: "En el aula virtual: opción múltiple, verdadero o falso y cuentas cortas.",
         secciones: ["teorico", "practico", "parciales"],
         quiz: "quiz/com-3er-parcial.json",
         quizSecciones: [
@@ -7587,7 +7778,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "El análisis en el proceso de desarrollo: PUD y flujo de análisis, UML 2.0, máquina de estados, realizaciones de casos de uso y patrones GRASP. Viene con 30 puntos de teoría (desde 2026, seis preguntas de opción múltiple con una o varias correctas: si marcás una incorrecta, la pregunta vale 0) y 70 de práctico sobre un caso: máquina de estados de una clase, vista de análisis solo con las clases que usa el escenario y el diagrama de secuencia, que es el tema central. Se aprueba con 55.",
+        descripcion: "30 puntos de teoría (desde 2026, seis preguntas de opción múltiple: si marcás una incorrecta, la pregunta vale 0) y 70 de práctico sobre un caso. Se aprueba con 55.",
         quiz: "quiz/dsi-1er-parcial.json",
         herramientas: ["secuencia", "maquina"],
         herramientasEn: "practico",   // las herramientas (prácticas de secuencia y de máquina de estados, y el quiz) van arriba del Práctico
@@ -7703,7 +7894,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial · Arquitectura",
-        descripcion: "Diseño de arquitecturas de software: qué es la arquitectura y el proceso de Gorton, los requerimientos no funcionales, las vistas, los estilos y patrones arquitectónicos, y monolito frente a microservicios. Hasta 2023 la teoría eran cuatro preguntas de desarrollo y se contestaban tres, incluida la obligatoria (40 puntos). El práctico (60) son las vistas arquitectónicas de un caso: funcionalidad (los casos de uso significativos, justificados), diseño (diagrama de componentes) y despliegue. Puede pedirlo con monolito (capas) o con microservicios (con los subdominios del problema): toma cualquiera de los dos.",
+        descripcion: "Teoría de desarrollo (hasta 2023, tres de cuatro preguntas, 40 puntos) y un práctico (60): las vistas arquitectónicas de un caso, con monolito o con microservicios.",
         quiz: "quiz/dsi-2do-parcial.json",
         quizSecciones: [
           { t: "Arquitectura y proceso de diseño", nombre: "Arquitectura", d: "Qué es, el arquitecto, RNF y requerimientos significativos, Gorton, validación, documentación, ISO 25000" },
@@ -7810,7 +8001,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial · Patrones de diseño",
-        descripcion: "Diseño orientado a objetos: principios de diseño, patrones de diseño y diseño de persistencia. La teoría son preguntas de desarrollo y una de modelar con un diagrama de clases; el práctico, rediseñar la realización de análisis de un caso de uso con dos patrones (desde noviembre de 2025 se toman State, Strategy, Observer, Adapter e Iterator), con el diagrama de clases, la secuencia y el pseudocódigo.",
+        descripcion: "Teoría de desarrollo y una de modelar con un diagrama de clases; el práctico, rediseñar la realización de análisis de un caso con dos patrones (clases, secuencia y pseudocódigo).",
         quiz: "quiz/dsi-3er-parcial.json",
         quizSecciones: [
           { t: "Diseño y principios", nombre: "Principios", d: "Qué se diseña, SOLID, acoplamiento y cohesión, Demeter, programar hacia la interfaz, herencia, composición y delegación" },
@@ -7918,10 +8109,10 @@ const MATERIAS = {
         descripcion: "Proyecto Práctico de Aplicación Integrador: el trabajo de la materia, que se va entregando a lo largo del año. En 2025 fue Red Sísmica (una red de estaciones sismológicas).",
         secciones: [],
         material: [
-            { nivel: "esencial", grupo: "Lo que resolvimos", descripcion: "La entrega 1: la realización de análisis del caso de uso que le tocó al grupo (a los grupos impares, el 23). Sirve de modelo para lo que se pide.", archivos: [
+            { nivel: "esencial", grupo: "Lo que resolvimos", archivos: [
               { nombre: "CU 23 Registrar resultado de revisión manual · realización de análisis", detalle: "La vista de clases de análisis (pantalla, gestor y entidades) y el diagrama de secuencia completo, en su versión final (2 págs. grandes: conviene ampliar)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/ppai/ppai-2025-cu23-realizacion-de-analisis.pdf", destacado: "Así quedó la entrega" }
             ] },
-            { nivel: "esencial", grupo: "El enunciado de la cátedra (2025)", descripcion: "Lo que da la cátedra al principio del año: el dominio, los requerimientos y qué hay que entregar.", archivos: [
+            { nivel: "esencial", grupo: "El enunciado de la cátedra (2025)", archivos: [
               { nombre: "Consignas de las entregas", detalle: "Formato y modalidad de entrega, el caso de uso de cada grupo (pares: 37 Dar cierre a orden de inspección; impares: 23 Registrar resultado de revisión manual) y lo que pide cada una de las tres entregas: análisis (con su implementación), diseño arquitectónico y diseño (5 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/ppai/consignas-de-las-entregas.pdf" },
               { nombre: "Descripción del dominio · Red Sísmica", detalle: "Estaciones sismológicas y sismógrafos, adquisición de datos sísmicos, eventos sísmicos y su revisión, instalación, mantenimiento e inspecciones (9 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/ppai/descripcion-del-dominio.pdf" },
               { nombre: "Especificación de requerimientos (ERS) v1.4", detalle: "Propósito y alcance, reglas de negocio, actores, la vista de casos de uso esencial, el listado de casos de uso, la descripción de los casos de uso y los requerimientos no funcionales (24 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/ppai/ers-red-sismica.pdf" },
@@ -7940,7 +8131,7 @@ const MATERIAS = {
         descripcion: "El trabajo de investigación de la Unidad 5 (evolución del software), expuesto en formato de charla TED.",
         secciones: [],
         material: [
-            { nivel: "esencial", grupo: "Charla TED · Refactoring", descripcion: "Nuestra charla y lo que pidió la cátedra.", archivos: [
+            { nivel: "esencial", grupo: "Charla TED · Refactoring", archivos: [
               { nombre: "Charla TED · Refactoring (resuelta)", detalle: "La presentación: qué es refactorizar, el proceso, dónde hacerlo, evaluar con evidencia, SOLID y un ejemplo aplicado (LAN Simulator). Casi sin texto, como piden; al final, el guion del cierre (10 diapositivas)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/tp/charla-ted-refactoring.pdf", destacado: "Nuestra charla" },
               { nombre: "Lineamientos del trabajo de investigación 2025", detalle: "Los temas de la Unidad 5 para repartir entre los grupos (procesos de evolución, Lehman, mantenimiento, reingeniería, refactoring, sistemas heredados), cómo tiene que ser la charla TED y cómo se evalúa (3 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/tp/lineamientos-del-trabajo-de-investigacion-2025.pdf" }
             ] }
@@ -7950,7 +8141,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
-        descripcion: "El final tiene un práctico de 100 puntos, con un mínimo en cada consigna (el de cualquiera de los tres parciales), y un teórico oral con tres temas. El práctico es el filtro.",
+        descripcion: "Un práctico de 100 puntos, con un mínimo en cada consigna, y un teórico oral con tres temas. El práctico es el filtro.",
         temas: {
           titulo: "Cómo es el final",
           unidades: [
@@ -8061,7 +8252,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
-        descripcion: "Unidades 1 a 4: máquinas abstractas y compiladores, gramáticas y lenguajes formales, autómatas finitos deterministas (con la minimización) y no deterministas. Tiene preguntas de teoría, muy parecidas a las de los cuestionarios, y ejercicios: el tipo de una gramática, limpiarla y pasarla a FNC y FNG, armar y minimizar un AFD y pasar un AFND-λ a AFD.",
+        descripcion: "Preguntas de teoría, muy parecidas a las de los cuestionarios, y ejercicios.",
         quiz: "quiz/ssl-1er-parcial.json",
         quizNombre: "Quiz de los cuestionarios y parciales",
         quizDetalle: "Las preguntas de los cuestionarios del campus de las unidades 1 a 4, sin repetir, y las de teoría de los parciales anteriores, con el porqué",
@@ -8096,11 +8287,11 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Para estudiar", descripcion: "El resumen de las cuatro unidades y el cuadro de las máquinas para tener a mano.", archivos: [
+            { nivel: "esencial", grupo: "Para estudiar", archivos: [
               { n: 1, nombre: "Resumen del 1º parcial", nota: "Resumen de alumno", detalle: "Las unidades 1 a 4 con ejemplos: palabras y lenguajes, gramáticas y Chomsky, limpia y bien formada, FNC y FNG, AFD, minimización y AFND (20 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/teorico/resumen-1er-parcial.pdf" },
               { n: 2, nombre: "Cuadro de las máquinas abstractas", detalle: "Cada máquina con su tipo de Chomsky, sus producciones, la definición formal, la función de transición y cómo acepta (1 pág.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/teorico/cuadro-de-maquinas.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Filminas de la cátedra", descripcion: "Las filminas de resumen de cada unidad.", archivos: [
+            { nivel: "profundizar", grupo: "Filminas de la cátedra", archivos: [
               { n: 3, nombre: "U1 · Máquinas abstractas y compiladores", detalle: "Jerarquía de máquinas y gramáticas, compiladores e intérpretes (10 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/teorico/u1-filminas-resumen.pdf" },
               { n: 4, nombre: "U2 · Gramáticas y lenguajes formales", detalle: "Lenguajes, gramáticas, limpieza, recursividad y formas normales (20 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/teorico/u2-filminas-resumen.pdf" },
               { n: 5, nombre: "U3 · Máquinas secuenciales y AFD", detalle: "Mealy y Moore, AFD, configuraciones, AFDB y minimización (54 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/teorico/u3-filminas-resumen.pdf" },
@@ -8108,7 +8299,7 @@ const MATERIAS = {
             ] }
         ], videos: [] },
         practico: { material: [
-            { nivel: "esencial", grupo: "Guías de la cátedra", descripcion: "Los ejercicios de cada tema; las de la unidad 2 traen las soluciones al final.", archivos: [
+            { nivel: "esencial", grupo: "Guías de la cátedra", archivos: [
               { n: 1, nombre: "U2 · Cadenas y lenguajes", nota: "Con soluciones", detalle: "Operaciones con palabras, alfabetos y lenguajes (6 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/practico/u2-cadenas-y-lenguajes.pdf" },
               { n: 2, nombre: "U2 · Derivaciones y tipos de gramáticas", nota: "Con soluciones", detalle: "Derivar palabras, el lenguaje de una gramática y su tipo según Chomsky (8 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/practico/u2-derivaciones-y-tipos.pdf" },
               { n: 3, nombre: "U2 · Gramática limpia", nota: "Con soluciones", detalle: "Reglas innecesarias, símbolos inaccesibles y superfluos, y gramática bien formada (11 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/practico/u2-gramatica-limpia.pdf" },
@@ -8122,16 +8313,16 @@ const MATERIAS = {
             { titulo: "Práctica de la unidad 2", detalle: "Clase de práctica grabada: ejercicios de gramáticas y lenguajes formales de la U2", url: "https://www.youtube.com/watch?v=lCT9Hoah7GU" }
         ] },
         parciales: { material: [
-            { nivel: "esencial", grupo: "Parciales anteriores, resueltos", descripcion: "Los primeros parciales de las fotos, pasados en limpio (sin nombres ni notas de nadie): la hoja de cada examen como la entrega la cátedra, resuelta a mano encima (la opción encerrada, lo de cada ítem debajo del ítem, las tablas completadas) y, abajo, el desarrollo de lo que no entra. Cada examen en su propia página. Los autómatas se probaron con un programa.", archivos: [
+            { nivel: "esencial", grupo: "Parciales anteriores, resueltos", archivos: [
               { n: 1, nombre: "Parciales anteriores resueltos", nota: "Empezá por acá", detalle: "16 exámenes de 2017 a 2024 (teóricos y prácticos, temas A y B, y el simulacro), 114 consignas: gramáticas limpias, bien formadas y en FNC y FNG, AFD, minimización, AFND-λ a AFD, expresiones regulares y teoría. Una página por examen: arriba la hoja como la entrega la cátedra, resuelta a mano encima, y abajo el desarrollo de lo que no entra (grafos, tablas, pasos)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/parciales/parciales-anteriores-resueltos.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Cuestionarios del campus, resueltos", descripcion: "Los de las unidades 1 a 4, con el estilo de la revisión del campus: cada intento, sin repetir, con la respuesta correcta y por qué. Son los mismos de la sección Cuestionarios.", archivos: [
+            { nivel: "esencial", grupo: "Cuestionarios del campus, resueltos", archivos: [
               { n: 2, nombre: "U1 · Informática teórica", detalle: "24 preguntas de 3 intentos: esquemas de máquinas, Chomsky, tipos de compiladores y fases (25 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/cuestionarios/cuestionario-u1-informatica-teorica.pdf" },
               { n: 3, nombre: "U2 · Lingüística matemática", detalle: "50 preguntas de 5 intentos: palabras y lenguajes, limpieza, FNC y FNG, recursividad y expresiones regulares (37 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/cuestionarios/cuestionario-u2-linguistica-matematica.pdf" },
               { n: 4, nombre: "U3 · AFD y máquinas secuenciales", detalle: "40 preguntas de 4 intentos: Mealy y Moore, AFD y AFDB, lenguaje de un AFD y minimización (39 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/cuestionarios/cuestionario-u3-afd-maquinas-secuenciales.pdf" },
               { n: 5, nombre: "U4 · AFND", detalle: "10 preguntas: paso a AFD, T y T*, árbol de configuraciones y gramática isomorfa (13 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/cuestionarios/cuestionario-u4-afnd.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Simulacro", descripcion: "El simulacro de la cátedra (curso intensivo, febrero de 2025).", archivos: [
+            { nivel: "esencial", grupo: "Simulacro", descripcion: "Curso intensivo, febrero de 2025", archivos: [
               { n: 6, nombre: "Simulacro del 1º parcial", detalle: "En blanco, para hacerlo con tiempo: gramática para limpiar, pasar a bien formada, sacarle la recursividad y llevar a FNG y FNC; AFD para minimizar; AF de una expresión regular y preguntas. La resolución está en «Parciales anteriores resueltos» (2 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p1/parciales/simulacro-1er-parcial-2024.pdf" }
             ] }
         ], videos: [] }
@@ -8139,7 +8330,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial",
-        descripcion: "Unidades 5 a 7: autómatas con pila y analizadores sintácticos, autómata linealmente acotado y máquina de Turing (con la complejidad) y semántica. Tiene preguntas de teoría y ejercicios: diseñar un autómata con pila y su tabla operativa, armar el analizador descendente o ascendente de una gramática y diseñar una máquina de Turing y calcular su complejidad.",
+        descripcion: "Preguntas de teoría y ejercicios.",
         quiz: "quiz/ssl-2do-parcial.json",
         quizNombre: "Quiz de los cuestionarios y parciales",
         quizDetalle: "Las preguntas de los cuestionarios del campus de las unidades 5 a 7, sin repetir, y las de teoría de los parciales anteriores, con el porqué",
@@ -8167,10 +8358,10 @@ const MATERIAS = {
           ]
         },
         teorico: { material: [
-            { nivel: "esencial", grupo: "Para estudiar", descripcion: "El resumen de las tres unidades.", archivos: [
+            { nivel: "esencial", grupo: "Para estudiar", archivos: [
               { n: 1, nombre: "Resumen del 2º parcial", nota: "Resumen de alumno", detalle: "Autómata con pila y analizadores, ALA y máquina de Turing, complejidad y semántica, con ejemplos (27 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/teorico/resumen-2do-parcial.pdf" }
             ] },
-            { nivel: "profundizar", grupo: "Filminas de la cátedra", descripcion: "Las filminas de cada unidad.", archivos: [
+            { nivel: "profundizar", grupo: "Filminas de la cátedra", archivos: [
               { n: 2, nombre: "U5 · Autómatas con pila", detalle: "AP, aceptación y analizadores sintácticos (34 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/teorico/u5-filminas.pdf" },
               { n: 3, nombre: "U6 · ALA y máquina de Turing", detalle: "Definiciones, funcionamiento y variantes de la MT (44 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/teorico/u6-filminas-ala-mt.pdf" },
               { n: 4, nombre: "U6 · Complejidad de los problemas", detalle: "Complejidad temporal y espacial de la MT, P y NP (29 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/teorico/u6-filminas-complejidad.pdf" },
@@ -8181,7 +8372,7 @@ const MATERIAS = {
             { titulo: "Complejidad, parte 2", detalle: "Clase grabada del 30/10/2024: la continuación", url: "https://www.youtube.com/watch?v=hGCckDASfrA" }
         ] },
         practico: { material: [
-            { nivel: "esencial", grupo: "Guías de la cátedra", descripcion: "Teoría corta y ejercicios de cada tema; la de complejidad trae ejercicios resueltos.", archivos: [
+            { nivel: "esencial", grupo: "Guías de la cátedra", archivos: [
               { n: 1, nombre: "U5 · Autómatas con pila", detalle: "Diseñar AP para un lenguaje, tablas operativas y árboles de configuraciones (10 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/practico/u5-automatas-con-pila.pdf" },
               { n: 2, nombre: "U5 · Analizadores sintácticos", detalle: "El AP asociado a una GIC: analizador descendente y ascendente (14 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/practico/u5-analizadores-sintacticos.pdf" },
               { n: 3, nombre: "U6 · Autómata linealmente acotado", detalle: "Diseñar ALA y seguir su funcionamiento (6 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/practico/u6-ala.pdf" },
@@ -8190,10 +8381,10 @@ const MATERIAS = {
             ] }
         ], videos: [] },
         parciales: { material: [
-            { nivel: "esencial", grupo: "Parciales anteriores, resueltos", descripcion: "Los segundos parciales y el simulacro de las fotos, pasados en limpio (sin nombres ni notas de nadie): la hoja de cada examen como la entrega la cátedra, resuelta a mano encima y, abajo, el desarrollo de lo que no entra (grafos, tablas operativas, pasos). Cada examen en su propia página. Cada autómata con pila, analizador y máquina se probó con un programa.", archivos: [
+            { nivel: "esencial", grupo: "Parciales anteriores, resueltos", archivos: [
               { n: 1, nombre: "Parciales anteriores resueltos", nota: "Empezá por acá", detalle: "12 exámenes de 2022 a 2024 (con el simulacro de 2024), 79 consignas: autómatas con pila con su tabla operativa, ASD y ASA, máquinas de Turing y ALA con grafo, tabla y complejidad, y la teoría. Una página por examen: arriba la hoja resuelta a mano encima y abajo el desarrollo de lo que no entra", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/p2/parciales/parciales-anteriores-resueltos.pdf" }
             ] },
-            { nivel: "esencial", grupo: "Cuestionarios del campus, resueltos", descripcion: "Los de las unidades 5 a 7, con el estilo de la revisión del campus: cada intento, sin repetir, con la respuesta correcta y por qué. Son los mismos de la sección Cuestionarios.", archivos: [
+            { nivel: "esencial", grupo: "Cuestionarios del campus, resueltos", archivos: [
               { n: 2, nombre: "U5 · Autómata con pila", detalle: "67 preguntas de 7 intentos: transiciones, tablas operativas, lenguaje de un AP, ASD y ASA (68 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/cuestionarios/cuestionario-u5-automata-con-pila.pdf" },
               { n: 3, nombre: "U6 · ALA y máquina de Turing", detalle: "20 preguntas de 2 intentos: qué hace cada máquina, configuraciones, aceptación y complejidad (21 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/cuestionarios/cuestionario-u6-ala-maquina-de-turing.pdf" },
               { n: 4, nombre: "U7 · Semántica", detalle: "20 preguntas de 2 intentos: especificaciones semánticas y gramáticas atribuidas (15 págs.)", tipo: "PDF", url: "material/sintaxis-y-semantica-de-los-lenguajes/cuestionarios/cuestionario-u7-semantica.pdf" }
@@ -8277,7 +8468,7 @@ const MATERIAS = {
         id: "p1",
         titulo: "1º Parcial",
         herramientas: ["subredes"],
-        descripcion: "El primer parcial consta de teórico y práctico.",
+        descripcion: "Teórico y práctico.",
         temas: {
           titulo: "Temas que entran",
           unidades: [
@@ -8382,7 +8573,7 @@ const MATERIAS = {
         id: "p2",
         titulo: "2º Parcial",
         herramientas: ["subredes"],
-        descripcion: "El segundo parcial consta de una parte teórica y una parte práctica. En cada una vas a encontrar el material de lectura y los videos de las clases.",
+        descripcion: "Teórico y práctico.",
         temas: {
           titulo: "Temas que entran",
           unidades: [
@@ -8503,7 +8694,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial",
-        descripcion: "El tercer parcial consta de teórico y práctico.",
+        descripcion: "Teórico y práctico.",
         temas: {
           titulo: "Temas que entran",
           unidades: [
@@ -8884,6 +9075,8 @@ function pestanasDe(p){
     ...tabMiTpi(p)
   ];
 }
+/* Cuántas tarjetas por fila: hasta 4, con las filas lo más parejas posible (la última se estira y llena el ancho) */
+const colsPartes = n => { const filas = Math.ceil(n / 4); return Math.max(1, Math.ceil(n / filas)); };
 /* La pestaña "Mi TPI" (nuestro trabajo y la propuesta), al final, en las partes que tienen "miTpi" */
 const tabMiTpi = p => p.miTpi ? [{ go: "/mi", t: "Mi TPI", on: d => d[0] === "mi" }] : [];
 /* La parte que se está viendo (un parcial o una sección de la materia) */
@@ -9882,10 +10075,10 @@ function viewMateria(m){
     </div>`;
   if(!c) return `${cab}<div class="empty">Todavía no hay material cargado para esta materia.</div>`;
 
-  // Las partes (parciales, TPI, final…) como tarjetas simples; las secciones sueltas (cuestionarios) como filas abajo
+  // Las partes (parciales, TPI, final…) como tarjetas simples, solo con el título; las secciones sueltas (cuestionarios) como filas abajo
   const partes = c.parciales.length ? `
-    <div class="mt-partes">${c.parciales.map(p => `
-      <a class="mt-parte" data-go="m${m.n}/${p.id}" href="#/m${m.n}/${p.id}"><h3>${esc(p.titulo)}</h3>${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ""}<span class="mt-ir">${ICON_DER}</span></a>`).join("")}</div>` : "";
+    <div class="mt-partes" style="--cols:${colsPartes(c.parciales.length)}">${c.parciales.map(p => `
+      <a class="mt-parte" data-go="m${m.n}/${p.id}" href="#/m${m.n}/${p.id}"><h3>${esc(p.titulo)}</h3><span class="mt-ir">${ICON_DER}</span></a>`).join("")}</div>` : "";
   const filas = [
     ...(c.secciones || []).map(x => ({ go: `m${m.n}/${x.id}`, ic: iconoSeccion(x.id), t: x.titulo, d: x.descripcion })),
     ...(c.actividades ? [{ go: `m${m.n}/actividades`, ic: ICON_CHECK, t: "Actividades", d: "Trabajos prácticos, entregas y consignas." }] : [])
@@ -9965,8 +10158,6 @@ function crumbs(m, ...rest){
   return `<div class="crumbs"><span data-go="nivel/${m.nivel}">${nombreCorto(m.nivel)}</span> / <span data-go="m${m.n}">${esc(m.nombre)}</span> / ${rest.join(" / ")}</div>`;
 }
 
-/* Pestaña "Temas" de un parcial: los temas numerados; cada uno se despliega con lo que entra y su material
-   (los archivos de las partes que se llaman como el tema y los videos de su bloque) */
 /* ---------- Mi TPI: nuestro trabajo (el ZIP) y la propuesta ---------- */
 function viewMiTpi(m, p){
   const fs = p.miTpi.archivos || [];
@@ -9978,38 +10169,15 @@ function viewParcial(m, p){
   return `${cabParte(p, true)}<div class="mt-main pc">${temasParcial(m, p) || `<div class="empty">Este parcial no tiene los temas cargados.</div>`}</div>`;
 }
 const normal = x => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
-function materialDeTema(p, titulo){
-  const t = normal(titulo), archivos = [], videos = [];
-  // Una página sola (secciones: []) o una sección de la materia tienen el material adentro
-  const lugares = (p.secciones && !p.secciones.length) || p.material ? [[p, "videos"]] : seccionesDe(p).map(k => [seccion(p, k), `${k}/videos`]);
-  lugares.forEach(([x, ir]) => {
-    (x.material || []).forEach(g => (g.partes || []).forEach(pt => { if(normal(pt.titulo) === t) archivos.push(...pt.archivos); }));
-    (x.videos || []).forEach(v => { if(v.bloque && normal(v.bloque.split(" · ")[0]) === t) videos.push({ v, ir }); });
-  });
-  return { archivos, videos };
-}
 function temasParcial(m, p){
   const t = p.temas;
   if(!t || !t.unidades || !t.unidades.length) return "";
-  // En todas las materias, la misma hoja: una sola tarjeta con cada tema, su título y sus viñetas (como el 1º Parcial de
-  // Backend). Si un tema tiene material o videos propios (las partes y los bloques que se llaman como el tema), van debajo
-  // de sus viñetas, dentro de la misma hoja
-  const archivoTema = f => {
-    const pdf = esPdfLocal(f), bajar = /^(ZIP|INO)$/.test(f.tipo) || f.bajar;
-    return `<a class="tm-arch" href="${esc(f.url)}" ${bajar ? `download${typeof f.bajar === "string" ? `="${esc(f.bajar)}"` : ""}` : `target="_blank" rel="noopener"`}${pdf ? ` data-pdf="${esc(f.nombre)}"` : ""}>${pdf
-      ? `<img class="mini" src="${esc(miniDe(f.url))}" alt="" loading="lazy" onload="this.classList.add('ok')" onerror="sinMini(this)">`
-      : `<span class="badge">${esc(f.tipo || "LINK")}</span>`}<span><b>${esc(f.nombre)}</b>${f.detalle ? `<small>${esc(f.detalle)}</small>` : ""}</span></a>`;
-  };
+  // En todas las materias, la misma hoja: una sola tarjeta con cada tema, su título y sus viñetas, nada más (los
+  // archivos y los videos están en sus pestañas)
   return `
     <h2 class="mt-h2">${esc(t.titulo || "Temas que entran")}</h2>
-    <div class="tm-plano"><section class="tm-bloque tm-uno">${t.unidades.map(u => {
-      const { archivos, videos } = t.plano ? { archivos: [], videos: [] } : materialDeTema(p, u.titulo);
-      return `
-      <h3>${esc(u.titulo)}</h3><ul>${u.contenidos.map(c => `<li>${esc(c)}</li>`).join("")}</ul>${archivos.length ? `
-      <div class="tm-lbl">Para leer</div><div class="tm-archs">${archivos.map(archivoTema).join("")}</div>` : ""}${videos.length ? `
-      <div class="tm-lbl">Videos</div><div class="tm-vids">${videos.map(({ v, ir }) => `
-        <span class="tm-vid" data-go="m${m.n}/${p.id}/${ir}"${ytId(v.url) ? ` data-vid="${ytId(v.url)}"` : ""}>${ICON_PLAY}${esc(v.titulo || "Video")}</span>`).join("")}</div>` : ""}`;
-    }).join("")}</section></div>`;
+    <div class="tm-plano"><section class="tm-bloque tm-uno">${t.unidades.map(u => `
+      <h3>${esc(u.titulo)}</h3><ul>${u.contenidos.map(c => `<li>${esc(c)}</li>`).join("")}</ul>`).join("")}</section></div>`;
 }
 
 /* Secciones propias de una materia (ej.: Teórico, Práctico, Cuestionarios, TPI) */
@@ -10186,7 +10354,7 @@ function listaArchivos(items){
   if(items.some(f => f.grupo)){
     return items.map(g => `
       <section class="grupo">
-        <div class="grupo-head"><h3>${esc(g.grupo)}</h3>${g.descripcion ? `<p>${esc(g.descripcion)}</p>` : ""}</div>
+        <div class="grupo-head"><h3>${esc(g.grupo)}</h3>${g.descripcion ? `<span class="grupo-nota">${esc(g.descripcion)}</span>` : ""}</div>
         ${g.simulacro ? `<div class="sim" data-sim="${g.simulacro.id}">${simHtml(g.simulacro)}</div>` : ""}
         ${g.partes && g.filas ? `<div class="ex-lista">${g.partes.map(filaExamen).join("")}</div>` : g.partes ? g.partes.map(p => `
           <div class="parte">
@@ -11248,8 +11416,23 @@ function resaltarCpp(t){
   });
   return out + esc(t.slice(i));
 }
-const resaltar = (t, leng) => leng === "java" ? resaltarJava(t) : leng === "octave" ? resaltarOct(t) : leng === "cpp" ? resaltarCpp(t) : resaltarPy(t);
-const NOMBRE_LENG = { java: "Java", octave: "Octave", cpp: "C++ · Arduino", python: "Python" };
+/* JavaScript (Node, el navegador y JSX de React): las etiquetas <Componente> y </div> van como decoradores */
+const JS_CLAVES = "async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|finally|for|from|function|if|import|in|instanceof|let|new|of|return|static|super|switch|this|throw|try|typeof|var|void|while|yield|null|undefined|true|false";
+const RE_JS = new RegExp(String.raw`(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|${"`"}(?:\\.|[^${"`"}\\])*${"`"}?)|(<\/?[A-Za-z][\w.]*|\/?>)|\b(\d+(?:\.\d+)?)\b|\b(${JS_CLAVES})\b|\b([A-Z]\w*)\b|\b(\w+)(?=\s*\()`, "g");
+function resaltarJs(t){
+  let out = "", i = 0;
+  t.replace(RE_JS, (todo, com, cad, tag, num, cla, tipo, fun, pos) => {
+    out += esc(t.slice(i, pos));
+    out += com ? `<span class="t-com">${esc(com)}</span>` : cad ? `<span class="t-cad">${esc(cad)}</span>` : tag ? `<span class="t-dec">${esc(tag)}</span>`
+      : num ? `<span class="t-num">${num}</span>` : cla ? `<span class="t-cla">${cla}</span>` : tipo ? `<span class="t-nom">${tipo}</span>` : `<span class="t-fun">${fun}</span>`;
+    i = pos + todo.length;
+    return todo;
+  });
+  return out + esc(t.slice(i));
+}
+const ES_JS = leng => leng === "javascript" || leng === "jsx";
+const resaltar = (t, leng) => leng === "java" ? resaltarJava(t) : leng === "octave" ? resaltarOct(t) : leng === "cpp" ? resaltarCpp(t) : ES_JS(leng) ? resaltarJs(t) : resaltarPy(t);
+const NOMBRE_LENG = { java: "Java", octave: "Octave", cpp: "C++ · Arduino", python: "Python", javascript: "JavaScript · Node", jsx: "React · JSX" };
 function montarEditor(caja, valor, soloLectura, alCambiar, leng = "python", alEnter = () => accionPr("seguir")){
   caja.innerHTML = `<div class="ed ${soloLectura ? "lectura" : ""}"><div class="ed-num" aria-hidden="true"></div><div class="ed-cuerpo">
     <pre class="ed-hl" aria-hidden="true"></pre>
@@ -11276,7 +11459,7 @@ function montarEditor(caja, valor, soloLectura, alCambiar, leng = "python", alEn
       e.preventDefault();
       const ini = ta.value.lastIndexOf("\n", ta.selectionStart - 1) + 1, linea = ta.value.slice(ini, ta.selectionStart);
       let s = linea.match(/^ */)[0];
-      if(leng === "java" || leng === "cpp"){
+      if(leng === "java" || leng === "cpp" || ES_JS(leng)){
         // Después de { (o de un paréntesis abierto) se entra un nivel; si la llave ya está cerrada, queda abajo
         if(/[{(\[]\s*(\/\/.*)?$/.test(linea)){
           const cierra = /^[})\]]/.test(ta.value.slice(ta.selectionEnd));
@@ -11292,7 +11475,7 @@ function montarEditor(caja, valor, soloLectura, alCambiar, leng = "python", alEn
       escribir(ta, "\n" + s);
       return;
     }
-    if((leng === "java" || leng === "cpp") && e.key === "}" && ta.selectionStart === ta.selectionEnd){
+    if((leng === "java" || leng === "cpp" || ES_JS(leng)) && e.key === "}" && ta.selectionStart === ta.selectionEnd){
       // La llave que cierra vuelve un nivel atrás
       const ini = ta.value.lastIndexOf("\n", ta.selectionStart - 1) + 1, antes = ta.value.slice(ini, ta.selectionStart);
       if(antes.length >= 4 && /^ +$/.test(antes)){ e.preventDefault(); ta.selectionStart = ta.selectionStart - 4; escribir(ta, "}"); return; }
@@ -11797,8 +11980,8 @@ function sinComentarios(c){
   let out = "", i = 0, enStr = null;
   while(i < c.length){
     const ch = c[i], dos = c.slice(i, i + 2);
-    if(enStr){ out += ch; if(ch === "\\"){ out += c[i + 1] || ""; i += 2; continue; } if(ch === enStr || ch === "\n") enStr = null; i++; continue; }
-    if(ch === '"' || ch === "'"){ enStr = ch; out += ch; i++; continue; }
+    if(enStr){ out += ch; if(ch === "\\"){ out += c[i + 1] || ""; i += 2; continue; } if(ch === enStr || (ch === "\n" && enStr !== "`")) enStr = null; i++; continue; }
+    if(ch === '"' || ch === "'" || ch === "`"){ enStr = ch; out += ch; i++; continue; }   // en JS, `...` también es texto (y puede tener varias líneas)
     if(dos === "//"){ while(i < c.length && c[i] !== "\n") i++; continue; }
     if(dos === "/*"){ const f = c.indexOf("*/", i + 2); i = f < 0 ? c.length : f + 2; continue; }
     out += ch; i++;
@@ -12245,7 +12428,8 @@ const tablaEjp = t => `<div class="ejp-tabla"><div class="ejp-tabla-t">${mdLinea
 /* El lenguaje de un ejercicio: el suyo o el de la práctica (Java en Backend, Octave en TPA) */
 const lengEj = ej => ej.lenguaje || (ej.tipo === "octave" ? "octave" : ej.tipo === "esp32" ? "cpp" : ejp && ejp.p.practicaLenguaje) || "java";
 const TECLAS = { java: ["⇥", "⇤", "{}", "()", ";", "\"\"", "=", "this.", "->", "<>", "::"], cpp: ["⇥", "⇤", "{}", "()", ";", "\"\"", "=", "==", "[]", "<", ">"],
-  octave: ["⇥", "⇤", "()", "[]", ";", ",", "'", ":", "*", "^", "=", "end"] };
+  octave: ["⇥", "⇤", "()", "[]", ";", ",", "'", ":", "*", "^", "=", "end"],
+  javascript: ["⇥", "⇤", "{}", "()", "[]", ";", "''", "=>", "await ", "req.", "res."], jsx: ["⇥", "⇤", "{}", "()", "<>", "''", "=>", "className=", "useState", "useEffect"] };
 function pintarDerEjp(){
   const ej = ejp.ej, otro = hayOtroEjp() ? `<button class="pr-chico" data-ejp="otro">Otro ejemplo →</button>` : "";
   const res = `<div class="pr-res" id="ejpRes" aria-live="polite"></div>`;
@@ -12258,7 +12442,7 @@ function pintarDerEjp(){
     return;
   }
   if(ej.tipo === "codigo" || ej.tipo === "octave" || ej.tipo === "esp32"){
-    const oct = ej.tipo === "octave" || ej.tipo === "esp32";   // se corren: Octave del navegador o la placa simulada
+    const oct = ej.tipo === "octave" || ej.tipo === "esp32" || !!ej.pruebas;   // se corren: Octave del navegador, la placa simulada o el Node de práctica
     $("#ejpDer").innerHTML = `
       <div class="pr-tabs" id="ejpTabs"></div>
       <div class="pr-ed" id="ejpEd"></div>
@@ -12328,7 +12512,7 @@ function pintarEdEjp(){
     return;
   }
   if(viendo || a.soloLectura){ ejp.ed = null; $("#ejpEd").innerHTML = codigoLecturaEjp(viendo ? a.solucion : a.inicial, viendo ? a.inicial : null, leng); return; }
-  ejp.ed = montarEditor($("#ejpEd"), codigoEjp(ej)[a.nombre], false, v => { guardarCodigoEjp(ej, a.nombre, v); pintarBtnVerif(); if(esWokwi(ej)) codigoCambioPlaca(); }, leng, () => accionEjp(ej.tipo === "octave" || ej.tipo === "esp32" ? "ejecutar" : "verificar"));
+  ejp.ed = montarEditor($("#ejpEd"), codigoEjp(ej)[a.nombre], false, v => { guardarCodigoEjp(ej, a.nombre, v); pintarBtnVerif(); if(esWokwi(ej)) codigoCambioPlaca(); }, leng, () => accionEjp(ej.tipo === "octave" || ej.tipo === "esp32" || ej.pruebas ? "ejecutar" : "verificar"));
 }
 /* Código en solo lectura; con "inicial", las líneas que no estaban ahí se marcan (así se ve la solución) */
 function codigoLecturaEjp(texto, inicial, leng = "java"){
@@ -12962,6 +13146,12 @@ async function ejecutarEjp(){
   const ej = ejp.ej;
   if(ejp.sol === 2){ ejp.sol = 1; pintarEdEjp(); }
   if(ej.tipo === "esp32"){ ejecutarPlaca(); return; }
+  if(ej.pruebas){
+    const r = await correrNodeEjp(ej, "Levantando tu backend y haciéndole los pedidos…");
+    if(r && ejp && ejp.ej === ej) resEjp(salidaNodeEjp(r));
+    if(innerWidth <= 900) $("#ejpRes").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
   resEjp(`<div class="pr-corre"><span class="giro"></span>Corriendo…</div>`);
   let O;
   try { O = await cargarOctave(); } catch(e){ resEjp(`<div class="pr-mal"><b>No se pudo cargar Octave del navegador.</b><p>Revisá la conexión y probá de nuevo.</p></div>`); return; }
@@ -12970,6 +13160,69 @@ async function ejecutarEjp(){
   const { codigo, lineaDe, varios, archivos } = codigoOctEj(ej);
   resEjp(salidaOctEjp(O.correr(codigo, { ocultar: ej.ocultar, archivos }), lineaDe, varios));
   if(innerWidth <= 900) $("#ejpRes").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+/* ---- El Node de práctica (practica/node/node.js, se carga la primera vez): corre el backend del ejercicio (Express +
+   Sequelize en memoria) en un Worker y le hace los pedidos de "pruebas". Cada prueba: { metodo, url, body?, espera: {
+   status, cantidad, minimo, vacio, todos: {campo: valor | "~contiene" | "^empieza"}, ninguno, incluye, igual, orden: "campo" | "-campo" },
+   ok?, error? }. Los pedidos van en orden sobre la misma base (un POST y después un GET ven el dato nuevo). */
+let cargaNode = null;
+function cargarNode(){
+  if(window.MiniNode) return Promise.resolve(window.MiniNode);
+  return cargaNode || (cargaNode = new Promise((ok, mal) => {
+    const s = document.createElement("script");
+    s.src = "practica/node/node.js";
+    s.onload = () => window.MiniNode ? ok(window.MiniNode) : mal(new Error("no cargó"));
+    s.onerror = () => { cargaNode = null; s.remove(); mal(new Error("no cargó")); };
+    document.head.appendChild(s);
+  }));
+}
+async function correrNodeEjp(ej, txt){
+  resEjp(`<div class="pr-corre"><span class="giro"></span>${txt}</div>`);
+  let N;
+  try { N = await cargarNode(); } catch(e){ resEjp(`<div class="pr-mal"><b>No se pudo cargar el Node de práctica.</b><p>Revisá la conexión y probá de nuevo.</p></div>`); return null; }
+  const t = codigoEjp(ej), archivos = {};
+  archivosEj(ej).forEach(a => { archivos[a.nombre] = a.soloLectura ? a.inicial : t[a.nombre] ?? a.inicial; });
+  return N.correr(archivos, ej.principal || archivosEj(ej)[0].nombre, ej.pruebas.map(p => ({ metodo: p.metodo, url: p.url, body: p.body })));
+}
+const errorNode = e => `${e.msg}${e.linea ? `  (línea ${e.linea}${e.archivo ? ` de ${e.archivo}` : ""})` : e.archivo ? `  (en ${e.archivo})` : ""}`;
+function compararPrueba(p, r){
+  const que = `\`${p.metodo || "GET"} ${p.url}\``, e = p.espera || {};
+  const mal = m => ({ ok: false, msg: p.error ? `${p.error} (${m})` : `${que}: ${m}` });
+  if(!r) return mal("no se llegó a hacer el pedido");
+  if(r.error) return mal(r.error);
+  const c = r.cuerpo, lista = Array.isArray(c) ? c : null;
+  const dijo = c && typeof c === "object" && !lista && [c.error, c.mensaje, c.message].find(x => typeof x === "string");
+  if(e.status && r.status !== e.status) return mal(`tenía que responder ${e.status} y respondió ${r.status}${r.status === 404 && typeof c === "string" && /^Cannot /.test(c) ? " (no hay ninguna ruta para ese pedido)" : dijo ? `: «${dijo.slice(0, 140)}»` : ""}`);
+  // "~texto": que lo contenga; "^texto": que empiece así (sin distinguir mayúsculas); si no, igual
+  const vale = (x, v) => typeof v === "string" && /^[~^]/.test(v) ? x != null && (v[0] === "~" ? String(x).toLowerCase().includes(v.slice(1).toLowerCase()) : String(x).toLowerCase().startsWith(v.slice(1).toLowerCase())) : String(x) === String(v);
+  const cumple = (o, w) => o && typeof o === "object" && Object.entries(w).every(([k, v]) => vale(o[k], v));
+  const fila = w => Object.entries(w).map(([k, v]) => `${k} ${typeof v === "string" && /^[~^]/.test(v) ? `que ${v[0] === "~" ? "contenga" : "empiece con"} "${v.slice(1)}"` : `= ${v}`}`).join(" y ");
+  if((e.cantidad != null || e.minimo != null || e.todos || e.ninguno || e.orden) && !lista) return mal(`tenía que devolver una lista (un array) y devolvió ${c === undefined ? "nada" : typeof c === "object" ? "un objeto" : `"${String(c).slice(0, 60)}"`}`);
+  if(e.cantidad != null && lista.length !== e.cantidad) return mal(`tenía que devolver ${e.cantidad} y devolvió ${lista.length}`);
+  if(e.minimo != null && lista.length < e.minimo) return mal(`tenía que devolver al menos ${e.minimo} y devolvió ${lista.length}`);
+  if(e.vacio && !(c === undefined || c === "" || (lista && !lista.length))) return mal("tenía que responder sin datos");
+  if(e.todos){ const x = lista.find(o => !cumple(o, e.todos)); if(x) return mal(`todos tenían que tener ${fila(e.todos)}, y vino ${JSON.stringify(x).slice(0, 120)}`); }
+  if(e.ninguno){ const x = lista.find(o => cumple(o, e.ninguno)); if(x) return mal(`no tenía que venir ninguno con ${fila(e.ninguno)}`); }
+  if(e.incluye && !(lista ? lista.some(o => cumple(o, e.incluye)) : cumple(c, e.incluye))) return mal(`no vino ${fila(e.incluye)}`);
+  if(e.igual && !cumple(c, e.igual)) return mal(`tenía que devolver un objeto con ${fila(e.igual)}${c && typeof c === "object" ? `, y vino ${JSON.stringify(c).slice(0, 120)}` : ""}`);
+  if(e.orden){
+    const k = e.orden.replace(/^-/, ""), desc = e.orden.startsWith("-");
+    const cmp = (a, b) => typeof a === "number" && typeof b === "number" ? a - b : String(a ?? "").localeCompare(String(b ?? ""), "es");
+    if(lista.some((o, i) => i && (desc ? cmp(lista[i - 1][k], o[k]) < 0 : cmp(lista[i - 1][k], o[k]) > 0))) return mal(`tenía que venir ordenado por ${k}${desc ? " de mayor a menor" : ""}`);
+  }
+  return { ok: true, msg: p.ok || `${que} responde ${r.status}${lista ? ` con ${lista.length} ${lista.length === 1 ? "elemento" : "elementos"}` : ""}` };
+}
+function salidaNodeEjp(r){
+  const er = r.error ? `<div class="pr-salida"><div>Error</div><pre class="ejp-consola"><span class="err">${esc(errorNode(r.error))}</span></pre></div>` : "";
+  const log = r.log.length ? `<div class="pr-salida"><div>Consola (console.log)</div><pre class="ejp-consola">${r.log.map(l => l.tipo === "log" ? esc(l.texto) : `<span class="err">${esc(l.texto)}</span>`).join("\n")}</pre></div>` : "";
+  const ped = r.respuestas.map(x => {
+    const c = x.cuerpo, n = Array.isArray(c) ? ` · ${c.length} ${c.length === 1 ? "elemento" : "elementos"}` : "";
+    const cuerpo = x.error ? `<span class="err">${esc(x.error)}</span>` : c === undefined ? `<span class="vacio">(sin cuerpo)</span>` : esc(typeof c === "string" ? c : JSON.stringify(Array.isArray(c) && c.length > 6 ? [...c.slice(0, 6), `… y ${c.length - 6} más`] : c, null, 2));
+    const st = x.status ? `<span class="node-st s${String(x.status)[0]}">${x.status}</span>` : `<span class="node-st s5">—</span>`;
+    return `<details class="node-ped"><summary><b>${esc(x.metodo)}</b> <code>${esc(x.url)}</code> ${st}${n}</summary><pre class="ejp-consola">${cuerpo}</pre></details>`;
+  }).join("");
+  const sin = !r.respuestas.length && !r.error ? `<p class="vacio">No se hizo ningún pedido.</p>` : "";
+  return `${er}${log}${ped ? `<div class="pr-salida"><div>Pedidos${r.escucha ? ` · escuchando en el puerto ${esc(String(r.escucha))}` : ""}</div>${ped}</div>` : ""}${sin}`;
 }
 /* Compara una variable del código con lo esperado (números con tolerancia relativa) */
 function compararVar(v, vars){
@@ -13009,6 +13262,13 @@ async function verificarTodoEjp(firma){
     if(r.error) checks.push({ ok: false, msg: `Tu código da un error: ${errorOct(r, lineaDe, varios).replace(/^error: /, "")}` });
     (ej.vars || []).forEach(v => checks.push(compararVar(v, r.vars)));
     salida = salidaOctEjp(r, lineaDe, varios);
+  }
+  if(ej.pruebas){
+    const r = await correrNodeEjp(ej, "Corriendo tu backend y probando los pedidos…");
+    if(!r || !ejp || ejp.ej !== ej) return;
+    if(r.error) checks.push({ ok: false, msg: `Tu código da un error: ${errorNode(r.error)}` });
+    ej.pruebas.forEach((p, i) => checks.push(compararPrueba(p, r.respuestas[i])));
+    salida = salidaNodeEjp(r);
   }
   if(ej.tipo === "esp32"){
     resEjp(`<div class="pr-corre"><span class="giro"></span>Probando tu sketch en la placa…</div>`);
@@ -13217,7 +13477,7 @@ function accionEjp(a){
     const firma = firmaEjp();
     if(ejp.verif === firma && $("#ejpRes").dataset.que === "verif"){ resEjp(""); return; }   // el mismo botón la oculta
     if(ejp.sol === 2 && ej.tipo !== "respuestas"){ ejp.sol = 1; pintarEdEjp(); }
-    if(ej.tipo === "octave" || ej.tipo === "esp32" || ej.tipo === "respuestas" || (ej.respuestas || []).length){ verificarTodoEjp(firma); return; }
+    if(ej.tipo === "octave" || ej.tipo === "esp32" || ej.tipo === "respuestas" || ej.pruebas || (ej.respuestas || []).length){ verificarTodoEjp(firma); return; }
     const t = codigoEjp(ej);
     ejp.verif = firma;
     pintarChecksEjp(verificarEjp(k => sinComentarios(k.archivo ? t[k.archivo] ?? "" : Object.values(t).join("\n")), ej.checks || []), true);
@@ -13244,11 +13504,13 @@ function pintarChecksEjp(r, verif = false, salida = ""){
   if(todo && az && az.ok !== az.s){ az.ok = az.s; az.bien = (az.bien || 0) + 1; guardarEjp(); pintarIzqEjp(); }
   const aviso = ej.tipo === "octave" ? "Se corrió tu código con Octave del navegador y se compararon los resultados."
     : ej.tipo === "esp32" ? "Se corrió tu sketch en la placa simulada con las pruebas del ejercicio (el pulsador, el pote, el monitor serie… en momentos fijos) y se comparó lo que pasó. En la placa de verdad, probalo igual." : ej.tipo === "respuestas" ? ""
-    : lengEj(ej) === "cpp" ? "No se corre en la placa: se revisa que el código tenga lo que pide. Probalo en Wokwi o en tu ESP32." : "Verificación orientativa: compará también con la solución.";
+    : lengEj(ej) === "cpp" ? "No se corre en la placa: se revisa que el código tenga lo que pide. Probalo en Wokwi o en tu ESP32."
+    : ej.pruebas ? "Se corrió tu backend en el navegador (un Express y un Sequelize de práctica, con la base en memoria) y se le hicieron los pedidos del ejercicio. En tu compu, probalo igual con node y el archivo .http."
+    : ES_JS(lengEj(ej)) ? "No se corre: se revisa que el código tenga lo que pide. Probalo en tu compu (npm run dev) y compará con la solución." : "Verificación orientativa: compará también con la solución.";
   resEjp(`
     <div class="${todo ? "pr-bien" : "pr-resumen"}"><b>${todo ? `✓ ${r.length === 1 ? "Está bien" : `Pasa las ${r.length} verificaciones`}` : `${bien} de ${r.length} verificaciones bien`}</b>${todo ? seguirEjp() : ""}</div>
     <ul class="pr-checks">${r.map(x => `<li class="${x.ok ? "ok" : "mal"}"><span>${x.ok ? "✓" : "✗"}</span><div><b>${mdLinea(x.msg)}</b>${varios && x.archivo ? `<small class="ejp-arch">${esc(x.archivo)}</small>` : ""}</div></li>`).join("")}</ul>
-    ${salida ? `<details class="ejp-salida-v"${todo ? "" : " open"}><summary>${ej.tipo === "esp32" ? "Lo que pasó en la placa en cada prueba" : "Lo que mostró tu código"}</summary>${salida}</details>` : ""}
+    ${salida ? `<details class="ejp-salida-v"${todo ? "" : " open"}><summary>${ej.tipo === "esp32" ? "Lo que pasó en la placa en cada prueba" : ej.pruebas ? "Lo que respondió tu backend a cada pedido" : "Lo que mostró tu código"}</summary>${salida}</details>` : ""}
     ${aviso ? `<p class="ejp-aviso">${aviso}</p>` : ""}`, verif ? "verif" : "");
   if(innerWidth <= 900) $("#ejpRes").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
