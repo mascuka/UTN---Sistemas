@@ -7138,6 +7138,203 @@ const MATERIAS = {
       }
     ]
   },
+  // Bases de Datos (3º año, 1º cuatrimestre): 1º Parcial (DBMS: sistema de base de datos, nivel físico e índices, modelos,
+  // distribuidas, modelo relacional y álgebra), 2º Parcial (normalización) y 3º Parcial (SQL), más el Final práctico
+  // (normalización + SQL). Archivos en material/bases-de-datos/{p1,p2,p3,final}/: el material de la cátedra elegido y limpio
+  // sale de herramientas/quiz/bdd_material.py (sin metadatos ni nombres); los exámenes en papel, de bdd_p1.py, bdd_p2.py,
+  // bdd_p3.py, bdd_teoricos.py y bdd_finales.py (con bdd_papel.py); el quiz y los bancos de las formativas, de bdd_quiz.py.
+  // Las revisiones del aula virtual y las fotos de exámenes tienen nombres y notas: no se publican, van transcriptas.
+  // Videos: los ejercicios de normalización de la guía resueltos por la cátedra (lista del dueño), en el práctico del 2º parcial.
+  19: {
+    condiciones: {
+      directa: 6,
+      regular: 4,
+      aclaracion: "Tres evaluaciones sumativas con nota (DBMS, normalización y SQL; acá, 1º, 2º y 3º Parcial) y las actividades formativas, que no llevan nota pero hay que hacerlas (condiciones 2024 de la cátedra).",
+      requisitos: [
+        { titulo: "Evaluaciones sumativas", corto: "Cada sumativa ≥ 4 (directa ≥ 6)", detalle: "Individuales y con nota: DBMS (escrita, con índices y álgebra), normalización (un enunciado que se lleva a 3FN) y SQL (sentencias sobre un modelo y preguntas de teoría)." },
+        { titulo: "Formativas", corto: "Formativas presentadas", detalle: "Sin nota: ejercicios de índices y bloques, álgebra, normalización y SQL, casi todos en el aula virtual. No cuentan para la nota pero sí para la condición (la cátedra las cuenta con la regla «2 de 3»)." },
+        { titulo: "Recuperatorio", corto: "Se recupera con nota", detalle: "Hay recuperación de normalización y evaluaciones de integración que recuperan DBMS y SQL. Se puede llegar a la directa aunque se haya recuperado." },
+        { titulo: "Aprobación directa", corto: "Todo ≥ 6: solo se inscribe al final", detalle: "Con todas las evaluaciones en 6 o más (individuales, grupales, sumativas e integradoras) y las actividades aprobadas, se inscribe al final y se presenta con la libreta para que registren la nota." },
+        { titulo: "Final", corto: "Final completo: escrito y oral", detalle: "Para los regulares (4 o 5, o actividades sin presentar). El práctico es 50 % normalización y 50 % SQL, y hay que sacar al menos 30 % en cada parte; después, teoría." },
+        { titulo: "Escala", corto: "4 = 55 %, 6 = 60 %", detalle: "4: 55 a 57 % · 5: 58 a 59 % · 6: 60 a 68 % · 7: 69 a 77 % · 8: 78 a 86 % · 9: 87 a 95 % · 10: 96 a 100 %." }
+      ]
+    },
+    comisiones: [],
+    parciales: [
+      {
+        id: "p1",
+        titulo: "1º Parcial",
+        descripcion: "DBMS: el sistema de base de datos, el nivel físico y los índices, los modelos de datos, las bases distribuidas, el modelo relacional y el álgebra. La sumativa es escrita: armar un índice principal y uno secundario sobre una relación dada (bloques y punteros), preguntas de teoría (funciones del DBMS, componentes, usuarios, sublenguajes, distribuidas) y consultas en álgebra relacional. Antes hay formativas en el aula virtual con verdadero o falso y opción múltiple.",
+        secciones: ["teorico", "practico", "parciales"],
+        quiz: "quiz/bdd-1er-parcial.json",
+        quizSecciones: [
+          { t: "Sistema de base de datos y DBMS", u: "U1", d: "Componentes, funciones y módulos del DBMS, diccionario, usuarios y DBA" },
+          { t: "DDL, DML y DCL", u: "U1", d: "A qué sublenguaje corresponde cada acción" },
+          { t: "Arquitectura ANSI/SPARC", u: "U1", d: "Esquemas externo, conceptual e interno e independencia de datos" },
+          { t: "Almacenamiento e índices", u: "U2", d: "Jerarquía de almacenamiento, ficheros, bloques e índices" },
+          { t: "Bases de datos distribuidas", u: "U2", d: "Fragmentación, replicación y localidades" },
+          { t: "Modelo relacional e integridad", u: "U2", d: "Claves, reglas de integridad y reglas de negocio" },
+          { t: "Álgebra relacional", u: "U2", d: "Selección, proyección, conjuntos, producto y reuniones" }
+        ],
+        quizDetalle: "Las preguntas de las formativas del aula virtual y de años anteriores, revisadas y con el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Sistema de base de datos y DBMS", contenidos: [
+              "Base de datos, DBMS y sistema de base de datos: componentes (hardware, software, datos y usuarios) y ventajas frente a los archivos (redundancia, inconsistencia, independencia).",
+              "Funciones del DBMS (definición, manipulación, transacciones, concurrencia, integridad, seguridad, respaldo) y sus módulos: compilador DDL, compilador y optimizador de consultas, administrador de datos almacenados, diccionario.",
+              "Usuarios: DBA, diseñadores, programadores de aplicaciones y usuarios finales (casuales y paramétricos). Sublenguajes DDL, DML y DCL.",
+              "Arquitectura ANSI/SPARC de tres niveles (externo, conceptual e interno) e independencia lógica y física."
+            ] },
+            { titulo: "Nivel físico e índices", contenidos: [
+              "Jerarquía de almacenamiento (principal, secundario y terciario), discos, bloques, factor de bloqueo y organización extendida o no extendida.",
+              "Ficheros desordenados, ordenados y de dispersión; cómo pide los datos la aplicación al DBMS, el DBMS al administrador de archivos y este al de disco.",
+              "Índices principal, agrupado y secundario; densos y no densos; multinivel. Cómo armar uno sobre una relación dada."
+            ] },
+            { titulo: "Modelos de datos y bases distribuidas", contenidos: [
+              "Modelos de datos: conceptuales, lógicos (jerárquico, de red, relacional) y físicos.",
+              "Bases distribuidas: localidades, transacciones locales y globales, fragmentación horizontal (selección) y vertical (proyección), replicación total o parcial, transparencia y sistemas homogéneos o heterogéneos."
+            ] },
+            { titulo: "Modelo relacional y álgebra", contenidos: [
+              "Relación, tupla, atributo y dominio; propiedades de las relaciones. Superclave, clave candidata (unicidad y minimalidad), primaria, alternativa y foránea.",
+              "Reglas de integridad de entidad y referencial; restricciones semánticas o reglas de negocio (aserciones y disparadores).",
+              "Álgebra relacional: unión, intersección, diferencia, producto cartesiano, selección, proyección, reunión (natural, theta, externas) y división. Consultas en álgebra."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Filminas de la cátedra · U1 y U2", detalle: "Sistema de base de datos y DBMS, nivel físico e índices, modelos de datos, bases distribuidas, modelo relacional y álgebra, con marcadores por tema (64 págs.)", tipo: "PDF", url: "material/bases-de-datos/p1/teorico/filminas-u1-u2.pdf" },
+            { n: 2, nombre: "Banco de preguntas", detalle: "Las 71 preguntas del quiz por tema, con la respuesta y el porqué (26 págs.)", tipo: "PDF", url: "material/bases-de-datos/p1/teorico/banco-de-preguntas.pdf" }
+        ], videos: [] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Guía de estudio de álgebra relacional", detalle: "De la cátedra: los operadores con ejemplos y consultas para resolver (3 págs.)", tipo: "PDF", url: "material/bases-de-datos/p1/practico/guia-de-estudio-algebra.pdf" }
+        ], videos: [] },
+        parciales: { material: [
+            { nombre: "Evaluación sumativa 1 · 03/04/2024", nota: "Resuelto", detalle: "Índice principal y secundario sobre la relación Alumnos (con el dibujo de bloques y punteros), funciones del DBMS, componentes, distribuidas y almacenamiento (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p1/parciales/sumativa-2024-04-03-resuelta.pdf" },
+            { nombre: "Evaluación sumativa 2 · 17/04/2024", nota: "Resuelto", detalle: "Los operadores tradicionales del álgebra y dos consultas en álgebra relacional sobre clientes, artículos y facturas (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p1/parciales/sumativa-2024-04-17-algebra-resuelta.pdf" },
+            { nombre: "Evaluación sumativa A · 06/05/2023", nota: "Resuelto", detalle: "Opción de álgebra, índices secundarios, funciones del DBA, sublenguajes, el diseño de una base distribuida para la UTN e integridad referencial (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p1/parciales/sumativa-2023-05-06-resuelta.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "p2",
+        titulo: "2º Parcial",
+        descripcion: "Normalización. La sumativa es un enunciado de una organización (una constructora, una plataforma de streaming, una aplicación de criptomonedas) que hay que llevar a un modelo relacional en 3FN, con cada tabla en mayúsculas, la PK a la izquierda y las FK a la derecha. Antes hay formativas en el aula virtual que muestran modelos y preguntan qué permiten registrar, en qué forma normal están o cuál resuelve el enunciado.",
+        secciones: ["teorico", "practico", "parciales"],
+        quiz: "quiz/bdd-2do-parcial.json",
+        quizSecciones: [
+          { t: "Formas normales", u: "U3", d: "1FN, 2FN, 3FN y dependencia funcional" },
+          { t: "Leer y elegir modelos", u: "U3", d: "Qué permite registrar un modelo, en qué forma normal está y cuál resuelve el enunciado" }
+        ],
+        quizDetalle: "Las preguntas de las formativas de normalización, con los modelos pasados a tablas y el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Normalización", contenidos: [
+              "Para qué se normaliza: redundancia y anomalías de inserción, modificación y borrado.",
+              "Dependencia funcional (X → Y), dependencia completa, parcial y transitiva.",
+              "1FN (valores atómicos y monovalentes), 2FN (nada depende de una parte de la PK) y 3FN (nada depende de un atributo no clave).",
+              "Cómo se escribe el modelo: nombre de la tabla en mayúsculas, PK a la izquierda, FK a la derecha, FK compuestas como una sola."
+            ] },
+            { titulo: "Estructuras típicas", contenidos: [
+              "Cabecera y detalle (facturas, pedidos), con el precio y el IVA copiados al vender.",
+              "Historia de precios o de estados con fecha en la PK; datos que se pisan frente a datos que se guardan.",
+              "Autorreferencia (empleado y jefe), estructura de componentes (materiales compuestos y mezclas) y relaciones N a N con tabla intermedia.",
+              "Clave artificial o natural, claves candidatas y alternativas; buenas prácticas de nombres y diseño."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Filminas de normalización", detalle: "De la cátedra: dependencias funcionales, 1FN, 2FN y 3FN con ejemplos (57 págs.)", tipo: "PDF", url: "material/bases-de-datos/p2/teorico/filminas-normalizacion.pdf" },
+            { n: 2, nombre: "Estructuras típicas", detalle: "Las estructuras que se repiten en los enunciados (cabecera y detalle, historias, autorreferencias, componentes) ya normalizadas (14 págs.)", tipo: "PDF", url: "material/bases-de-datos/p2/teorico/estructuras-tipicas.pdf" },
+            { n: 3, nombre: "Principios para las buenas prácticas", detalle: "De la cátedra: nombres, claves y decisiones de diseño que se corrigen en el parcial (27 págs.)", tipo: "PDF", url: "material/bases-de-datos/p2/teorico/principios-buenas-practicas.pdf" },
+            { n: 4, nombre: "Banco de preguntas", detalle: "Las 42 preguntas del quiz, con los modelos en tablas, la respuesta y el porqué (24 págs.)", tipo: "PDF", url: "material/bases-de-datos/p2/teorico/banco-de-preguntas.pdf" }
+        ], videos: [] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Prácticos de normalización", detalle: "Los enunciados de la guía de la cátedra, de los más simples a los integradores (74 págs.)", tipo: "PDF", url: "material/bases-de-datos/p2/practico/guia-normalizacion.pdf" },
+            { nivel: "esencial", nombre: "Soluciones propuestas", detalle: "Las soluciones de la cátedra para los ejercicios de la guía (6 págs.)", tipo: "PDF", url: "material/bases-de-datos/p2/practico/soluciones-normalizacion.pdf" }
+        ], videos: [
+            { lista: "Ejercicios de la guía", bloque: "Normalización", titulo: "Ejercicio 2", url: "https://www.youtube.com/watch?v=1mk5PR02jHI" },
+            { lista: "Ejercicios de la guía", bloque: "Normalización", titulo: "Ejercicio 3", url: "https://www.youtube.com/watch?v=36RDpnyJTSo" },
+            { lista: "Ejercicios de la guía", bloque: "Normalización", titulo: "Ejercicio 4", url: "https://www.youtube.com/watch?v=5qltoB01GBc" },
+            { lista: "Ejercicios de la guía", bloque: "Normalización", titulo: "Ejercicio 5", url: "https://www.youtube.com/watch?v=phG2oJZc51o" },
+            { lista: "Ejercicios de la guía", bloque: "Normalización", titulo: "Ejercicio 8", url: "https://www.youtube.com/watch?v=_sCKyIXbeHk" },
+            { lista: "Ejercicios de la guía", bloque: "Normalización", titulo: "Ejercicio 11", url: "https://www.youtube.com/watch?v=pW8t50O36hs" },
+            { lista: "Ejercicios de la guía", bloque: "Normalización", titulo: "Ejercicio 15", url: "https://www.youtube.com/watch?v=IVHP_SFrEJg" }
+        ] },
+        parciales: { material: [
+            { nombre: "Evaluación sumativa 3K5 · 29/04/2025", nota: "Resuelto", detalle: "Gestión de proyectos de una empresa constructora, en 3FN, con cada decisión de clave explicada (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p2/parciales/sumativa-2025-04-29-constructora-resuelta.pdf" },
+            { nombre: "Evaluación sumativa · 05/2024", nota: "Resuelto", detalle: "UTNFlix, una plataforma de streaming: usuarios y suscripciones, contenidos con temporadas y capítulos, personas e idiomas, en 3FN (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p2/parciales/sumativa-2024-05-utnflix-resuelta.pdf" },
+            { nombre: "Examen de normalización · 02/05/2023", nota: "Resuelto", detalle: "Una aplicación financiera con criptomonedas: clientes, cotizaciones, monederos y transacciones, en 3FN (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p2/parciales/examen-2023-05-02-criptomonedas-resuelto.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "p3",
+        titulo: "3º Parcial",
+        descripcion: "SQL. La sumativa tiene una parte práctica, sentencias sobre un modelo dado (consultas simples y multitabla, agrupamiento con HAVING, subconsultas con IN, EXISTS o ALL, UPDATE, DELETE, vistas, procedimientos y triggers), y preguntas de teoría (regla de procesamiento, funciones de columna con nulos, composición externa, transacciones, vistas actualizables). Antes hay formativas en el aula virtual y en el laboratorio.",
+        secciones: ["teorico", "practico", "parciales"],
+        quiz: "quiz/bdd-3er-parcial.json",
+        quizSecciones: [
+          { t: "Consultas simples", u: "U4", d: "Condiciones de búsqueda, nulos, LIKE, BETWEEN, IN y orden" },
+          { t: "Agrupamiento y subconsultas", u: "U4", d: "GROUP BY, HAVING, IN, EXISTS y ALL" },
+          { t: "Funciones de columna", u: "U4", d: "COUNT, SUM, AVG, MIN y MAX con nulos" },
+          { t: "Triggers, vistas y regla de procesamiento", u: "U4", d: "La teoría que se pregunta junto con las consultas" }
+        ],
+        quizDetalle: "Las preguntas de las formativas de SQL y las tablas de los parciales teóricos, con el porqué",
+        temas: {
+          titulo: "Temas que entran",
+          unidades: [
+            { titulo: "Consultas", contenidos: [
+              "SELECT, FROM, WHERE y ORDER BY. Condiciones de búsqueda: comparación, rango (BETWEEN), pertenencia (IN), patrón (LIKE) y nulo (IS NULL).",
+              "Consultas multitabla: composición con WHERE o JOIN, alias, autocomposición y composición externa (izquierda, derecha y completa).",
+              "Consultas sumarias: funciones de columna (COUNT, SUM, AVG, MIN, MAX) y nulos, GROUP BY y HAVING. La regla de procesamiento de una consulta.",
+              "Subconsultas: comparación, pertenencia, existencia (EXISTS) y cuantificados (ANY, ALL); referencia externa."
+            ] },
+            { titulo: "DML, integridad y transacciones", contenidos: [
+              "INSERT (una fila o con SELECT), UPDATE y DELETE, con y sin subconsultas.",
+              "Integridad: datos requeridos, CHECK, PRIMARY KEY, FOREIGN KEY y reglas de supresión y actualización (RESTRICT, CASCADE, SET NULL, SET DEFAULT).",
+              "Transacciones: COMMIT, ROLLBACK y puntos de guarda; problemas de concurrencia, cerramiento (bloqueo) e interbloqueo."
+            ] },
+            { titulo: "Vistas, seguridad y diccionario", contenidos: [
+              "Vistas: ventajas y condiciones para que sean actualizables. Procedimientos almacenados y disparadores.",
+              "Seguridad con GRANT y REVOKE. El diccionario de datos (catálogo)."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Filminas de SQL", detalle: "De la cátedra, las diez: introducción, consultas simples, DML, multitabla, sumarias, subconsultas, integridad, transacciones, vistas y seguridad y diccionario, con marcadores (108 págs.)", tipo: "PDF", url: "material/bases-de-datos/p3/teorico/filminas-sql.pdf" },
+            { n: 2, nombre: "Banco de preguntas", detalle: "Las 37 preguntas del quiz por tema, con la respuesta y el porqué (17 págs.)", tipo: "PDF", url: "material/bases-de-datos/p3/teorico/banco-de-preguntas.pdf" }
+        ], videos: [] },
+        practico: { material: [
+            { nivel: "esencial", nombre: "Prácticos de SQL", detalle: "Los ejercicios de la guía de la cátedra, las soluciones de la autoevaluación, el modelo de datos del laboratorio y las funciones de fecha de SQL Server (33 págs.)", tipo: "PDF", url: "material/bases-de-datos/p3/practico/guia-sql.pdf" }
+        ], videos: [] },
+        parciales: { material: [
+            { nombre: "Evaluación sumativa del aula virtual · 15/06/2024", nota: "Resuelto", detalle: "La página como se ve en el campus: claves de una tabla, consultas simples, multitabla, agrupadas y el máximo con ALL, el efecto de un trigger y dos de opción múltiple (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p3/parciales/sumativa-2024-06-15-aula-virtual-resuelta.pdf" },
+            { nombre: "Evaluación SQL DML-DDL · 3K4 2024", nota: "Resuelto", detalle: "Tablas con sus restricciones, la vista, el procedimiento y el trigger de auditoría, y las preguntas de cada sentencia (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p3/parciales/evaluacion-2024-dml-ddl-resuelta.pdf" },
+            { nombre: "Parcial práctico · 23/06/2018", nota: "Resuelto", detalle: "Órdenes de servicio: UPDATE, LIKE, multitabla, totales entre fechas, NOT EXISTS y el cliente con más órdenes (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p3/parciales/parcial-2018-06-23-servicios-resuelto.pdf" },
+            { nombre: "Simulacro de segundo parcial · 2017", nota: "Resuelto", detalle: "Productos y facturas: multitabla, totales facturados comparados entre años, UPDATE de precios, NOT EXISTS, HAVING y CREATE TABLE con CHECK (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p3/parciales/simulacro-2017-productos-resuelto.pdf" },
+            { nombre: "Parcial práctico · 25/06/2016", nota: "Resuelto", detalle: "Farmacias y remedios: UPDATE, EXISTS y NOT EXISTS, LIKE, el que más gastó con ALL, HAVING y DISTINCT (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/p3/parciales/parcial-2016-06-25-farmacias-resuelto.pdf" },
+            { nombre: "Parciales teóricos de SQL · 2007 a 2013", nota: "Resuelto", detalle: "Ocho hojas de la cátedra con la teoría que se toma: funciones de columna con nulos, composición externa, regla de procesamiento, vistas, transacciones, cerramiento e integridad (8 págs.)", tipo: "PDF", url: "material/bases-de-datos/p3/parciales/teoricos-sql-2007-2013-resueltos.pdf" }
+        ], videos: [] }
+      },
+      {
+        id: "final",
+        titulo: "Final",
+        descripcion: "Para los regulares (quien tiene todo en 6 o más solo se inscribe y registra la nota). Es el examen final unificado de la cátedra: un enunciado para normalizar en 3FN y sentencias SQL sobre otro modelo, 50 % cada parte, y hay que sacar al menos 30 % en cada una; después, teoría escrita u oral del programa.",
+        secciones: ["practico", "parciales"],
+        practico: { material: [
+            { nivel: "esencial", nombre: "Ejercicios de exámenes resueltos", detalle: "De la guía de la cátedra: ejercicios de normalización y SQL de finales, con la solución (11 págs.)", tipo: "PDF", url: "material/bases-de-datos/final/practico/examenes-resueltos.pdf" },
+            { nombre: "Ejemplos de exámenes finales", detalle: "Más enunciados de finales de la guía, para practicar (28 págs.)", tipo: "PDF", url: "material/bases-de-datos/final/practico/ejemplos-de-finales.pdf" }
+        ], videos: [] },
+        parciales: { material: [
+            { nombre: "Final práctico · ciclo 2024", nota: "Resuelto", detalle: "Organización de festivales en 3FN y SQL sobre facturas y formas de pago (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/final/parciales/final-2024-festivales-resuelto.pdf" },
+            { nombre: "Final práctico · 04/02/2021", nota: "Resuelto", detalle: "Transporte «El naftero» en 3FN y SQL sobre inscripciones y finales (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/final/parciales/final-2021-02-04-naftero-resuelto.pdf" },
+            { nombre: "Final práctico · 20/02/2020", nota: "Resuelto", detalle: "Unión Internacional de Ciclismo en 3FN y SQL sobre venta de celulares (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/final/parciales/final-2020-02-20-ciclismo-resuelto.pdf" },
+            { nombre: "Final práctico · 06/12/2018", nota: "Resuelto", detalle: "Una institución de donaciones en 3FN y SQL sobre equipos, proyectos y tareas (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/final/parciales/final-2018-12-06-donaciones-resuelto.pdf" },
+            { nombre: "Final práctico · taller de chapa y pintura", nota: "Resuelto", detalle: "Materiales, lotes y facturas de un taller: la normalización y el SQL (1 pág.)", tipo: "PDF", url: "material/bases-de-datos/final/parciales/final-taller-chapa-pintura-resuelto.pdf" }
+        ], videos: [] }
+      }
+    ]
+  },
   // Diseño de Sistemas de Información (3º nivel, integradora): 3 parciales, el PPAI, el TP (charla TED) y el final.
   // 1º Parcial: teoría del análisis (PUD, UML, máquina de estados, realizaciones y GRASP) y el práctico (máquina de estados,
   // vista de análisis y secuencia). Lo propio lo arma herramientas/quiz/dsi1.py (quiz, preguntero, guía y parciales resueltos).

@@ -1,0 +1,749 @@
+{
+ "titulo": "Bases de Datos · 3º parcial (SQL)",
+ "descripcion": "Consultas simples, agrupamiento, subconsultas, funciones de columna y triggers: las formativas de SQL y las tablas de los parciales teóricos, con el porqué.",
+ "secciones": [
+  {
+   "titulo": "Consultas simples",
+   "descripcion": "Condiciones de búsqueda, nulos, LIKE, BETWEEN, IN y orden",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Completá la sentencia en la posición (completar), para que devuelva la cantidad de días desde que una moto fue lanzada al mercado, pero solo de las motos que hace más de 15 días que fueron lanzadas (la función que devuelve el día de la fecha es getdate()).<pre>SELECT Modelo, Marca, Getdate()-Fecha_Lanzamiento as Antigüedad\nFROM Motos\nWHERE (completar);</pre>",
+     "op": [
+      [
+       "(Diff(getdate(), Fecha_Lanzamiento) > 15",
+       false
+      ],
+      [
+       "(Getdate()-Fecha_Lanzamiento) < 15",
+       false
+      ],
+      [
+       "(Fecha_actual() – Fecha_Lanzamiento) > 5",
+       false
+      ],
+      [
+       "(Getdate()-Fecha_Lanzamiento) > 15",
+       true
+      ]
+     ],
+     "ex": "La condición repite la expresión del SELECT: el alias Antigüedad no se puede usar en el WHERE. Fecha_actual() y Diff() no existen en SQL Server.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Listar los empleados que no tienen jefes asignados aún y cuyos apellidos son 'ALVAREZ' o 'BORGES'.",
+     "op": [
+      [
+       "<pre>SELECT * FROM Empleados E\nWHERE E.Apellido IN ('ALVAREZ', 'BORGES')\n  AND E.Legajo_jefe = NULL</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT * FROM Empleados E\nWHERE E.Apellido = 'ALVAREZ' AND E.Apellido = 'BORGES'\n  AND E.Legajo_jefe IS NULL</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT * FROM Empleados E\nWHERE E.Apellido IN ('ALVAREZ', 'BORGES')\n  AND E.Legajo_jefe IS NULL</pre>",
+       true
+      ],
+      [
+       "<pre>SELECT * FROM Empleados E\nWHERE E.Apellido IN ('ALVAREZ', 'BORGES')\n  AND E.Legajo_jefe = 0</pre>",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Los nulos se preguntan con IS NULL (con «= NULL» no da verdadero nunca). Un apellido no puede ser ALVAREZ y BORGES a la vez: es IN (o OR).",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Listar todos los datos de los clientes cuyo apellido comienza con 'SCH' o contiene 'FEL'; no se conoce la ciudad y el valor de calle es 'San Juan', 'Belgrano' o 'Colón'.",
+     "op": [
+      [
+       "<pre>SELECT *\nFROM CLIENTES\nWHERE Apellido LIKE '%FEL%'\n   OR Apellido LIKE 'SCH%'\n  AND Ciudad = NULL\n  AND (Calle='San Juan' OR Calle='Belgrano' OR Calle='Colón')</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT *\nFROM CLIENTES\nWHERE Apellido LIKE '%FEL%'\n  AND Apellido LIKE 'SCH%'\n  AND Ciudad IS NOT NULL\n  AND Calle IN ('San Juan','Belgrano','Colón')</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT *\nFROM CLIENTES\nWHERE Calle IN ('San Juan','Belgrano','Colón')\n  AND (Apellido LIKE '%FEL%' OR Apellido LIKE 'SCH%')\n  AND Ciudad IS NULL</pre>",
+       true
+      ],
+      [
+       "<pre>SELECT *\nFROM CLIENTES\nWHERE Apellido LIKE '%FEL%'\n   OR Apellido LIKE 'SCH%'\n  AND Ciudad IS NULL\n  AND (Calle='San Juan' OR Calle='Belgrano' OR Calle='Colón')</pre>",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "AND se evalúa antes que OR: sin paréntesis, «FEL OR (SCH AND ciudad AND calle)» trae todos los FEL sin filtrar. Hay que encerrar el OR de los apellidos entre paréntesis.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes frases completa correctamente la afirmación «Los Alias de tabla sirven para…»?",
+     "op": [
+      [
+       "definir el título de la columna",
+       false
+      ],
+      [
+       "identificar a qué tablas pertenecen las columnas",
+       true
+      ],
+      [
+       "guardar las consultas en un archivo",
+       false
+      ],
+      [
+       "definir la abreviatura del nombre de las tablas y son usados solamente en el from",
+       false
+      ]
+     ],
+     "ex": "El alias de tabla (FROM Clientes C) se usa en toda la consulta para calificar columnas (C.nombre), sobre todo cuando dos tablas tienen columnas con el mismo nombre. El título de la columna es el alias de columna.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué resultado devuelve la siguiente consulta?<pre>SELECT *\nFROM Clientes\nWHERE Apellido LIKE 'A%'\n  AND Apellido LIKE 'B%'\n  AND Calle LIKE 'Av.%'</pre>",
+     "op": [
+      [
+       "Devuelve todas las filas de la tabla Clientes.",
+       false
+      ],
+      [
+       "No devuelve ninguna fila.",
+       true
+      ],
+      [
+       "Todos los datos de clientes cuyo apellido comience con la letra 'A' o con la letra 'B', y además viven en calles que comiencen con 'Av.'.",
+       false
+      ],
+      [
+       "Todos los datos de clientes cuyo apellido comience con la letra 'A' y además viven en calles que comiencen con 'Av.'",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Un apellido no puede empezar con A y con B a la vez: la condición nunca es verdadera.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué consulta resuelve el enunciado «Mostrar todos los datos de los empleados que cumplen años en el mes actual y que tienen jefe. Ordenar el resultado por el apellido del empleado alfabéticamente»?",
+     "op": [
+      [
+       "<pre>SELECT *\nFROM EMPLEADOS E\nWHERE MONTH(FEC_NAC) = MONTH(GETDATE())\n  AND LEGAJO_JEFE IS NULL\nORDER BY E.Apellido</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT *\nFROM EMPLEADOS E\nWHERE MONTH(FEC_NAC) = MONTH(GETDATE())\n  AND LEGAJO_JEFE IS NOT NULL</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT *\nFROM EMPLEADOS E\nWHERE MONTH(FEC_NAC) = MONTH(GETDATE())\n  AND LEGAJO_JEFE IS NOT NULL\nORDER BY E.Apellido</pre>",
+       true
+      ],
+      [
+       "<pre>SELECT *\nFROM EMPLEADOS E\nWHERE MONTH(FEC_NAC) = YEAR(GETDATE())\n  AND LEGAJO_JEFE IS NOT NULL\nORDER BY E.Apellido</pre>",
+       false
+      ]
+     ],
+     "ex": "Mes contra mes (MONTH con MONTH), «tienen jefe» es IS NOT NULL y hace falta el ORDER BY.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Mostrar número de ticket, tipo y número de documento del cliente que posee tickets realizados en el día de ayer por un monto menor o igual a 10.000 y no se conoce el vendedor que realizó la venta.",
+     "op": [
+      [
+       "<pre>SELECT Nro_Ticket, Tipo_Doc_Cli, Nro_Doc_Cli\nFROM Ventas\nWHERE Fecha = getdate()\n  AND Monto = 10000\n  AND Legajo_Vend = NULL</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT Nro_Ticket, Tipo_Doc_Cli, Nro_Doc_Cli\nFROM Ventas\nWHERE Fecha = getdate() - 1\n  AND Monto = 10000\n  AND Legajo_Vend IS NOT NULL</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT Nro_Ticket, Tipo_Doc_Cli, Nro_Doc_Cli\nFROM Ventas\nWHERE Fecha = getdate() - 1\n  AND Monto <= 10000\n  AND Legajo_Vend IS NULL</pre>",
+       true
+      ],
+      [
+       "<pre>SELECT Nro_Ticket, Tipo_Doc_Cli, Nro_Doc_Cli\nFROM Ventas\nWHERE Fecha = getdate() - 1\n  AND Monto <= 10000\n  AND Legajo_Vend IS = NULL</pre>",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Ayer es getdate() − 1, «menor o igual» es <= y «no se conoce» es IS NULL («IS = NULL» es un error de sintaxis).",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Listar los Productos cuyo precio de lista supera los $1000, cuyo stock actual es menor al stock mínimo y que no requieren de recetas archivadas.",
+     "op": [
+      [
+       "SELECT * FROM PRODUCTOS WHERE precio_lista >= 1000 AND stock_actual > stock_minimo AND receta_archivada ='N'",
+       false
+      ],
+      [
+       "SELECT * FROM PRODUCTOS WHERE precio_lista >= 1000 AND stock_minimo < stock_actual AND receta_archivada ='S'",
+       false
+      ],
+      [
+       "SELECT * FROM PRODUCTOS WHERE precio_lista > 1000 AND stock_actual > stock_minimo AND receta_archivada ='N'",
+       false
+      ],
+      [
+       "SELECT * FROM PRODUCTOS WHERE precio_lista > 1000 AND stock_actual < stock_minimo AND receta_archivada ='N'",
+       true
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "«Supera» es > (no >=), «stock actual menor al mínimo» es stock_actual < stock_minimo y «no requiere receta» es 'N'.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Teniendo la siguiente sentencia SQL, seleccioná la opción que indica lo que devuelve la consulta:<pre>SELECT * FROM MOTOS\nWHERE YEAR(fecha_lanzamiento)=2019\n  AND precio BETWEEN 15000 AND 30000\n  AND cod_segmento NOT IN (10,23,52)</pre>",
+     "op": [
+      [
+       "Todos los datos de motos lanzadas en 2019 con precio desde 15.000 a 30.000 inclusive que no sean del segmento 10, 23 o 52",
+       true
+      ],
+      [
+       "Todos los datos de motos lanzadas en 2019 con precio entre 15.000 a 30.000 del segmento 10, 23 o 52",
+       false
+      ],
+      [
+       "Todos los datos de motos lanzadas en 2019 con precio mayor a 15.000 y menor a 30.000",
+       false
+      ],
+      [
+       "Todos los datos de motos lanzadas en 2019 con precio mayor a 15.000 y menor a 30.000 del segmento 10, 23 o 52",
+       false
+      ]
+     ],
+     "ex": "BETWEEN incluye los dos extremos y NOT IN excluye esos segmentos.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Mostrar marca y modelo de las motos que no tienen definido aún el segmento al que pertenecen, cuya marca sea 'Kawasaki' y hayan sido lanzadas al mercado el año pasado.",
+     "op": [
+      [
+       "<pre>SELECT Marca, Modelo\nFROM Motos\nWHERE Cod_segmento = NULL\n  AND marca = 'Kawasaki'\n  AND YEAR(Fecha_Lanzamiento) = YEAR(GetDate()) - 1</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT Marca, Modelo\nFROM Motos\nWHERE Cod_Segmento IS NULL\n  AND Marca NOT LIKE 'Kawasaki %'\n  AND YEAR(Fecha_lanzamiento) = YEAR(GetDate()) - 1</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT Marca, Modelo\nFROM Motos\nWHERE Cod_segmento IS NULL\n  AND Marca = 'Kawasaki'\n  AND YEAR(Fecha_lanzamiento) = YEAR(GetDate()) - 1</pre>",
+       true
+      ],
+      [
+       "<pre>SELECT Marca, Modelo\nFROM Motos\nWHERE Cod_Segmento IS NOT NULL\n  AND Marca = 'Kawasaki'\n  AND YEAR(Fecha_lanzamiento) = YEAR(GetDate()) - 1</pre>",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "IS NULL para el segmento, igualdad para la marca y el año pasado es YEAR(GetDate()) − 1.",
+     "fuente": "1º formativa SQL de laboratorio · aula virtual 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "En una consulta con una sola tabla se puede incluir:",
+     "op": [
+      [
+       "Composición externa.",
+       false
+      ],
+      [
+       "Referencia externa.",
+       false
+      ],
+      [
+       "Test de Rango",
+       true
+      ],
+      [
+       "Funciones sumarias.",
+       true
+      ],
+      [
+       "Agrupamiento.",
+       true
+      ]
+     ],
+     "ex": "Con una tabla se puede filtrar (BETWEEN es el test de rango), usar funciones de columna y agrupar. La composición externa necesita dos tablas y la referencia externa, una subconsulta que mire a la consulta de afuera.",
+     "fuente": "Sumativa SQL · aula virtual 2024"
+    }
+   ]
+  },
+  {
+   "titulo": "Agrupamiento y subconsultas",
+   "descripcion": "GROUP BY, HAVING, IN, EXISTS y ALL",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Listar nombre y apellido, tipo y número de documento junto al total comprado del cliente que ha comprado por más de $300.000.",
+     "op": [
+      [
+       "<pre>SELECT c.Nombre, c.Apellido, c.Tipo_doc, c.Nro_doc, SUM(v.Monto)\nFROM Clientes c JOIN Ventas v ON (c.Tipo_doc = v.Tipo_doc_cli AND c.Nro_doc = v.Nro_doc_cli)\nWHERE SUM(v.Monto) > 300000\nGROUP BY c.Nombre, c.Apellido, c.Tipo_doc, c.Nro_doc</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT c.Nombre, c.Apellido, c.Tipo_doc, c.Nro_doc, SUM(v.Monto)\nFROM Clientes c JOIN Ventas v ON (c.Tipo_doc = v.Tipo_doc_cli AND c.Nro_doc = v.Nro_doc_cli)\nGROUP BY c.Nombre, c.Apellido, c.Tipo_doc, c.Nro_doc\nHAVING SUM(v.Monto) > 300000</pre>",
+       true
+      ],
+      [
+       "<pre>SELECT c.*, SUM(v.Monto)\nFROM Clientes c JOIN Ventas v ON (c.Tipo_doc = v.Tipo_doc_cli AND c.Nro_doc = v.Nro_doc_cli)\nGROUP BY c.*\nHAVING SUM(v.Monto) > 300000</pre>",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Las funciones de columna no van en el WHERE (se filtra el grupo con HAVING) y GROUP BY c.* no existe: hay que nombrar las columnas.",
+     "fuente": "2º formativa SQL · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Mostrar el nombre y apellido de los vendedores y el monto total vendido por cada uno en lo que va del año siempre y cuando ese monto supere los $100.000.",
+     "op": [
+      [
+       "<pre>SELECT E.Nombre, E.Apellido, SUM(V.Monto)\nFROM VENTAS V, EMPLEADOS E\nWHERE V.Legajo_Vend = E.Legajo\n  AND YEAR(V.Fecha) = YEAR(GetDate())\nGROUP BY E.Legajo, E.Nombre, E.Apellido\nHAVING COUNT(V.Monto) > 100000</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT E.Nombre, E.Apellido, SUM(V.Monto)\nFROM VENTAS V, EMPLEADOS E\nWHERE V.Legajo_vend = E.Legajo\n  AND YEAR(V.Fecha) = YEAR(GetDate())\nGROUP BY E.Nombre, E.Apellido, V.*\nHAVING SUM(V.Monto) > 100000</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT E.Nombre, E.Apellido, SUM(V.Monto)\nFROM VENTAS V, EMPLEADOS E\nWHERE V.Legajo_Vend = E.Legajo\n  AND YEAR(V.Fecha) = YEAR(GetDate())\nGROUP BY E.Legajo, E.Nombre\nHAVING SUM(V.Monto) > 100000</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT E.Nombre, E.Apellido, SUM(V.Monto)\nFROM VENTAS V, EMPLEADOS E\nWHERE V.Legajo_vend = E.Legajo\n  AND YEAR(V.Fecha) = YEAR(GetDate())\nGROUP BY E.Legajo, E.Nombre, E.Apellido\nHAVING SUM(V.Monto) > 100000</pre>",
+       true
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Se agrupa por el legajo (dos vendedores pueden llamarse igual) y por todas las columnas no agregadas del SELECT (falta Apellido en una). La condición es sobre la suma, no sobre la cantidad.",
+     "fuente": "2º formativa SQL · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Mostrar todos los datos de los médicos que tienen más de 3 especialidades.",
+     "op": [
+      [
+       "<pre>SELECT M.*\nFROM Medicos M\nWHERE EXISTS (SELECT ME.Matricula\n              FROM MedicoXEspecialidad ME\n              WHERE M.Matricula = ME.Matricula\n              GROUP BY ME.Matricula\n              HAVING Count(*) > 1)</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT M.*\nFROM Medicos M\nWHERE M.Matricula IN (SELECT ME.Id_espec\n                      FROM MedicoXEspecialidad ME\n                      GROUP BY ME.Matricula\n                      HAVING Count(*) > 3)</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT M.*\nFROM Medicos M\nWHERE EXISTS (SELECT ME.Matricula\n              FROM MedicoXEspecialidad ME\n              WHERE M.Matricula = ME.Id_espec\n              GROUP BY ME.Matricula\n              HAVING Count(*) > 3)</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT M.*\nFROM Medicos M\nWHERE M.Matricula IN (SELECT ME.Matricula\n                      FROM MedicoXEspecialidad ME\n                      GROUP BY ME.Matricula\n                      HAVING Count(*) > 3)</pre>",
+       true
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "La subconsulta devuelve las matrículas con más de 3 filas en MedicoXEspecialidad. Las otras cuentan más de 1, comparan la matrícula con el código de especialidad o correlacionan mal.",
+     "fuente": "2º formativa SQL · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Se desea saber el id y la razón social del laboratorio con su cantidad de ventas total, del laboratorio que más ventas realizó en el corriente año.",
+     "op": [
+      [
+       "<pre>SELECT L.id_laboratorio, L.razon_social, count(*) cantVentas\nFROM LABORATORIOS L JOIN PRODUCTOS P ON (L.id_laboratorio = P.id_laboratorio)\n     JOIN VENTAS V ON (P.id = V.id_producto)\nWHERE YEAR(V.Fecha_factura) = YEAR(getDate())\nHAVING COUNT(*) >= ALL (SELECT COUNT(*)\n                        FROM PRODUCTOS P JOIN VENTAS V ON (P.id = V.id_producto)\n                        WHERE YEAR(Fecha_factura) = YEAR(getDate())\n                        GROUP BY Id_laboratorio)</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT L.id_laboratorio, L.razon_social, count(*) cantVentas\nFROM LABORATORIOS L JOIN PRODUCTOS P ON (L.id_laboratorio = P.id_laboratorio)\n     JOIN VENTAS V ON (P.id = V.id_producto)\nWHERE YEAR(V.Fecha_factura) = YEAR(getDate())\nGROUP BY L.id_laboratorio, L.razon_social\nHAVING COUNT(*) >= ALL (SELECT COUNT(*)\n                        FROM PRODUCTOS P JOIN VENTAS V ON (P.id = V.id_producto)\n                        WHERE YEAR(Fecha_factura) = YEAR(getDate())\n                        GROUP BY P.Id_laboratorio)</pre>",
+       true
+      ],
+      [
+       "<pre>SELECT L.id_laboratorio, L.razon_social, count(*) cantVentas\nFROM LABORATORIOS L JOIN PRODUCTOS P ON (L.id_laboratorio = P.id_laboratorio)\n     JOIN VENTAS V ON (P.id = V.id_producto)\nWHERE YEAR(V.Fecha_factura) = YEAR(getDate())\nGROUP BY L.id_laboratorio, L.razon_social\nHAVING COUNT(*) >= ALL (SELECT COUNT(*)\n                        FROM PRODUCTOS P JOIN VENTAS V ON (P.id = V.id_producto)\n                        WHERE YEAR(Fecha_factura) = YEAR(getDate()))</pre>",
+       false
+      ],
+      [
+       "<pre>SELECT L.id_laboratorio, L.razon_social, count(*) cantVentas\nFROM LABORATORIOS L JOIN PRODUCTOS P ON (L.id_laboratorio = P.id_laboratorio)\n     JOIN VENTAS V ON (P.id = V.id_producto)\nWHERE YEAR(V.Fecha_factura) = YEAR(getDate())\nHAVING COUNT(*) >= ALL (SELECT COUNT(*)\n                        FROM PRODUCTOS P JOIN VENTAS V ON (P.id = V.id_producto)\n                        WHERE YEAR(Fecha_factura) = YEAR(getDate()))</pre>",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Las dos consultas tienen que agrupar por laboratorio: la de afuera para contar las ventas de cada uno (sin GROUP BY, el SELECT con columnas no agregadas da error) y la de adentro para que >= ALL compare contra la cantidad de cada laboratorio, no contra el total.",
+     "fuente": "2º formativa SQL · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál es el resultado que retorna la siguiente consulta?<pre>SELECT M.Marca, M.Modelo, COUNT(*)\nFROM MOTOS M JOIN VENTAS V ON (M.Modelo = V.Modelo AND M.Marca = V.Marca)\nWHERE YEAR(V.Fecha) = YEAR(getDate())\nGROUP BY M.Marca, M.Modelo\nHAVING COUNT(*) <= ALL (SELECT COUNT(*)\n                       FROM MOTOS M1 JOIN VENTAS V1 ON (M1.Modelo = V1.Modelo AND M1.Marca = V1.Marca)\n                       WHERE YEAR(V1.Fecha) = YEAR(getDate())\n                       GROUP BY M1.Marca, M1.Modelo)</pre>",
+     "op": [
+      [
+       "Da error.",
+       false
+      ],
+      [
+       "Marca y modelo de la moto menos vendida en el corriente año.",
+       true
+      ],
+      [
+       "Marca y modelo de la moto más vendida por segmento en el corriente año.",
+       false
+      ],
+      [
+       "Marca y modelo de la moto más vendida por segmento en 2020.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "<= ALL se queda con el grupo cuya cantidad es menor o igual que la de todos: la moto menos vendida este año (entre las que tuvieron ventas). No hay segmentos en la consulta.",
+     "fuente": "2º formativa SQL · aula virtual 2025"
+    }
+   ]
+  },
+  {
+   "titulo": "Funciones de columna",
+   "descripcion": "Qué devuelven COUNT, SUM, AVG, MIN y MAX con nulos (tablas de los parciales teóricos)",
+   "preguntas": [
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(NroVend)</b>?<div class=\"qz-tabla\"><table><tr><th>NroSuc</th><th>NroFac</th><th>CodCliente</th><th>NroVend</th><th>MontoTot</th><th>Observacion</th><th>FechaFac</th></tr><tr><th>0001</th><td>00770956</td><td>M01</td><td>5</td><td>500.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0001</th><td>00770957</td><td>C02</td><td>4</td><td>100.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0002</th><td>00003409</td><td>F11</td><td>7</td><td>200.00</td><td>Null</td><td>30/01/2004</td></tr><tr><th>0001</th><td>00000123</td><td>M03</td><td>5</td><td>150.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000782</td><td>G03</td><td>Null</td><td>300.00</td><td>Null</td><td>31/01/2004</td></tr><tr><th>0001</th><td>00770958</td><td>M01</td><td>4</td><td>120.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000783</td><td>H08</td><td>7</td><td>Null</td><td>Null</td><td>Null</td></tr><tr><th>0001</th><td>00770959</td><td>D09</td><td>4</td><td>300.00</td><td>Null</td><td>21/01/2004</td></tr></table></div>",
+     "resp": [
+      "7"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "COUNT(columna) no cuenta los nulos: 8 filas, una con NroVend nulo → 7.",
+     "fuente": "Parcial teórico de SQL · 16/06/2012"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(Observacion)</b>?<div class=\"qz-tabla\"><table><tr><th>NroSuc</th><th>NroFac</th><th>CodCliente</th><th>NroVend</th><th>MontoTot</th><th>Observacion</th><th>FechaFac</th></tr><tr><th>0001</th><td>00770956</td><td>M01</td><td>5</td><td>500.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0001</th><td>00770957</td><td>C02</td><td>4</td><td>100.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0002</th><td>00003409</td><td>F11</td><td>7</td><td>200.00</td><td>Null</td><td>30/01/2004</td></tr><tr><th>0001</th><td>00000123</td><td>M03</td><td>5</td><td>150.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000782</td><td>G03</td><td>Null</td><td>300.00</td><td>Null</td><td>31/01/2004</td></tr><tr><th>0001</th><td>00770958</td><td>M01</td><td>4</td><td>120.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000783</td><td>H08</td><td>7</td><td>Null</td><td>Null</td><td>Null</td></tr><tr><th>0001</th><td>00770959</td><td>D09</td><td>4</td><td>300.00</td><td>Null</td><td>21/01/2004</td></tr></table></div>",
+     "resp": [
+      "0"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Todas las observaciones son nulas: COUNT da 0 (COUNT nunca devuelve nulo).",
+     "fuente": "Parcial teórico de SQL · 16/06/2012"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(DISTINCT NroSuc)</b>?<div class=\"qz-tabla\"><table><tr><th>NroSuc</th><th>NroFac</th><th>CodCliente</th><th>NroVend</th><th>MontoTot</th><th>Observacion</th><th>FechaFac</th></tr><tr><th>0001</th><td>00770956</td><td>M01</td><td>5</td><td>500.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0001</th><td>00770957</td><td>C02</td><td>4</td><td>100.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0002</th><td>00003409</td><td>F11</td><td>7</td><td>200.00</td><td>Null</td><td>30/01/2004</td></tr><tr><th>0001</th><td>00000123</td><td>M03</td><td>5</td><td>150.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000782</td><td>G03</td><td>Null</td><td>300.00</td><td>Null</td><td>31/01/2004</td></tr><tr><th>0001</th><td>00770958</td><td>M01</td><td>4</td><td>120.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000783</td><td>H08</td><td>7</td><td>Null</td><td>Null</td><td>Null</td></tr><tr><th>0001</th><td>00770959</td><td>D09</td><td>4</td><td>300.00</td><td>Null</td><td>21/01/2004</td></tr></table></div>",
+     "resp": [
+      "2"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Valores distintos: 0001 y 0002.",
+     "fuente": "Parcial teórico de SQL · 16/06/2012"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>AVG(MontoTot)</b>?<div class=\"qz-tabla\"><table><tr><th>NroSuc</th><th>NroFac</th><th>CodCliente</th><th>NroVend</th><th>MontoTot</th><th>Observacion</th><th>FechaFac</th></tr><tr><th>0001</th><td>00770956</td><td>M01</td><td>5</td><td>500.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0001</th><td>00770957</td><td>C02</td><td>4</td><td>100.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0002</th><td>00003409</td><td>F11</td><td>7</td><td>200.00</td><td>Null</td><td>30/01/2004</td></tr><tr><th>0001</th><td>00000123</td><td>M03</td><td>5</td><td>150.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000782</td><td>G03</td><td>Null</td><td>300.00</td><td>Null</td><td>31/01/2004</td></tr><tr><th>0001</th><td>00770958</td><td>M01</td><td>4</td><td>120.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000783</td><td>H08</td><td>7</td><td>Null</td><td>Null</td><td>Null</td></tr><tr><th>0001</th><td>00770959</td><td>D09</td><td>4</td><td>300.00</td><td>Null</td><td>21/01/2004</td></tr></table></div>",
+     "resp": [
+      "238,57",
+      "238.57",
+      "238,5714",
+      "238.5714",
+      "238,571",
+      "238.571"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "AVG ignora el nulo: (500 + 100 + 200 + 150 + 300 + 120 + 300) / 7 = 1670 / 7 = 238,57.",
+     "fuente": "Parcial teórico de SQL · 16/06/2012"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(DISTINCT FechaFac)</b>?<div class=\"qz-tabla\"><table><tr><th>NroSuc</th><th>NroFac</th><th>CodCliente</th><th>NroVend</th><th>MontoTot</th><th>Observacion</th><th>FechaFac</th></tr><tr><th>0001</th><td>00770956</td><td>M01</td><td>5</td><td>500.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0001</th><td>00770957</td><td>C02</td><td>4</td><td>100.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0002</th><td>00003409</td><td>F11</td><td>7</td><td>200.00</td><td>Null</td><td>30/01/2004</td></tr><tr><th>0001</th><td>00000123</td><td>M03</td><td>5</td><td>150.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000782</td><td>G03</td><td>Null</td><td>300.00</td><td>Null</td><td>31/01/2004</td></tr><tr><th>0001</th><td>00770958</td><td>M01</td><td>4</td><td>120.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000783</td><td>H08</td><td>7</td><td>Null</td><td>Null</td><td>Null</td></tr><tr><th>0001</th><td>00770959</td><td>D09</td><td>4</td><td>300.00</td><td>Null</td><td>21/01/2004</td></tr></table></div>",
+     "resp": [
+      "4"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Fechas distintas sin contar el nulo: 20/01, 21/01, 30/01 y 31/01.",
+     "fuente": "Parcial teórico de SQL · 16/06/2012"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>MIN(FechaFac)</b>?<div class=\"qz-tabla\"><table><tr><th>NroSuc</th><th>NroFac</th><th>CodCliente</th><th>NroVend</th><th>MontoTot</th><th>Observacion</th><th>FechaFac</th></tr><tr><th>0001</th><td>00770956</td><td>M01</td><td>5</td><td>500.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0001</th><td>00770957</td><td>C02</td><td>4</td><td>100.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0002</th><td>00003409</td><td>F11</td><td>7</td><td>200.00</td><td>Null</td><td>30/01/2004</td></tr><tr><th>0001</th><td>00000123</td><td>M03</td><td>5</td><td>150.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000782</td><td>G03</td><td>Null</td><td>300.00</td><td>Null</td><td>31/01/2004</td></tr><tr><th>0001</th><td>00770958</td><td>M01</td><td>4</td><td>120.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000783</td><td>H08</td><td>7</td><td>Null</td><td>Null</td><td>Null</td></tr><tr><th>0001</th><td>00770959</td><td>D09</td><td>4</td><td>300.00</td><td>Null</td><td>21/01/2004</td></tr></table></div>",
+     "resp": [
+      "20/01/2004",
+      "2004-01-20",
+      "20/1/2004"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "La menor fecha (el nulo no participa).",
+     "fuente": "Parcial teórico de SQL · 16/06/2012"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>MAX(CodCliente)</b>?<div class=\"qz-tabla\"><table><tr><th>NroSuc</th><th>NroFac</th><th>CodCliente</th><th>NroVend</th><th>MontoTot</th><th>Observacion</th><th>FechaFac</th></tr><tr><th>0001</th><td>00770956</td><td>M01</td><td>5</td><td>500.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0001</th><td>00770957</td><td>C02</td><td>4</td><td>100.00</td><td>Null</td><td>20/01/2004</td></tr><tr><th>0002</th><td>00003409</td><td>F11</td><td>7</td><td>200.00</td><td>Null</td><td>30/01/2004</td></tr><tr><th>0001</th><td>00000123</td><td>M03</td><td>5</td><td>150.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000782</td><td>G03</td><td>Null</td><td>300.00</td><td>Null</td><td>31/01/2004</td></tr><tr><th>0001</th><td>00770958</td><td>M01</td><td>4</td><td>120.00</td><td>Null</td><td>21/01/2004</td></tr><tr><th>0002</th><td>00000783</td><td>H08</td><td>7</td><td>Null</td><td>Null</td><td>Null</td></tr><tr><th>0001</th><td>00770959</td><td>D09</td><td>4</td><td>300.00</td><td>Null</td><td>21/01/2004</td></tr></table></div>",
+     "resp": [
+      "M03"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "En texto se compara carácter a carácter: M03 > M01 > H08 > … > C02.",
+     "fuente": "Parcial teórico de SQL · 16/06/2012"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(DISTINCT StoMin)</b>?<div class=\"qz-tabla\"><table><tr><th>Id_Articulo</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Impresora</td><td>10</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Toner</td><td>15</td><td>13</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Memoria</td><td>Null</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Pen Drive</td><td>20</td><td>18</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Disco Fijo</td><td>9</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Teclado</td><td>30</td><td>30</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "4"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Valores distintos de StoMin: 5, 3, 10 y 1.",
+     "fuente": "Recuperatorio teórico de SQL · 29/06/2013"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>SUM(StoMax - StoAct)</b>?<div class=\"qz-tabla\"><table><tr><th>Id_Articulo</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Impresora</td><td>10</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Toner</td><td>15</td><td>13</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Memoria</td><td>Null</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Pen Drive</td><td>20</td><td>18</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Disco Fijo</td><td>9</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Teclado</td><td>30</td><td>30</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "4"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Si un operando es nulo, la resta da nulo y SUM la ignora: (15 − 13) + (20 − 18) + (30 − 30) = 4.",
+     "fuente": "Recuperatorio teórico de SQL · 29/06/2013"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>AVG(Precio)</b>?<div class=\"qz-tabla\"><table><tr><th>Id_Articulo</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Impresora</td><td>10</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Toner</td><td>15</td><td>13</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Memoria</td><td>Null</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Pen Drive</td><td>20</td><td>18</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Disco Fijo</td><td>9</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Teclado</td><td>30</td><td>30</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "Null",
+      "NULL",
+      "nulo"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Todos los precios son nulos: AVG (como SUM, MIN y MAX) devuelve nulo.",
+     "fuente": "Recuperatorio teórico de SQL · 29/06/2013"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(StoMax)</b>?<div class=\"qz-tabla\"><table><tr><th>Id_Articulo</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Impresora</td><td>10</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Toner</td><td>15</td><td>13</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Memoria</td><td>Null</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Pen Drive</td><td>20</td><td>18</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Disco Fijo</td><td>9</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Teclado</td><td>30</td><td>30</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "5"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Seis filas, una con StoMax nulo → 5.",
+     "fuente": "Recuperatorio teórico de SQL · 29/06/2013"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(*)</b>?<div class=\"qz-tabla\"><table><tr><th>NumArt</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Escritorio</td><td>Null</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Mesa</td><td>15</td><td>Null</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Silla AA</td><td>40</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Banco largo</td><td>20</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Sillón</td><td>Null</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Banco Corto</td><td>30</td><td>Null</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "6"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "COUNT(*) cuenta filas, tengan o no nulos.",
+     "fuente": "Parcial teórico de SQL · 14/06/2008"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>SUM(StoMax - StoMin)</b>?<div class=\"qz-tabla\"><table><tr><th>NumArt</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Escritorio</td><td>Null</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Mesa</td><td>15</td><td>Null</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Silla AA</td><td>40</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Banco largo</td><td>20</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Sillón</td><td>Null</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Banco Corto</td><td>30</td><td>Null</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "77"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Sin las filas con StoMax nulo: (15 − 3) + (40 − 10) + (20 − 5) + (30 − 10) = 12 + 30 + 15 + 20 = 77.",
+     "fuente": "Parcial teórico de SQL · 14/06/2008"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>AVG(StoMax)</b>?<div class=\"qz-tabla\"><table><tr><th>NumArt</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Escritorio</td><td>Null</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Mesa</td><td>15</td><td>Null</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Silla AA</td><td>40</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Banco largo</td><td>20</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Sillón</td><td>Null</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Banco Corto</td><td>30</td><td>Null</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "26,25",
+      "26.25"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "(15 + 40 + 20 + 30) / 4 = 105 / 4 = 26,25: se divide por los valores no nulos, no por las 6 filas.",
+     "fuente": "Parcial teórico de SQL · 14/06/2008"
+    },
+    {
+     "tipo": "escribir",
+     "en": "Dada la tabla, ¿qué devuelve <b>COUNT(Precio)</b>?<div class=\"qz-tabla\"><table><tr><th>NumArt</th><th>Descripcion</th><th>StoMax</th><th>StoAct</th><th>StoMin</th><th>Precio</th></tr><tr><th>156023</th><td>Escritorio</td><td>Null</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156038</th><td>Mesa</td><td>15</td><td>Null</td><td>3</td><td>Null</td></tr><tr><th>145562</th><td>Silla AA</td><td>40</td><td>Null</td><td>10</td><td>Null</td></tr><tr><th>178562</th><td>Banco largo</td><td>20</td><td>Null</td><td>5</td><td>Null</td></tr><tr><th>156001</th><td>Sillón</td><td>Null</td><td>Null</td><td>1</td><td>Null</td></tr><tr><th>145654</th><td>Banco Corto</td><td>30</td><td>Null</td><td>10</td><td>Null</td></tr></table></div>",
+     "resp": [
+      "0"
+     ],
+     "ph": "Resultado (Null si da nulo)",
+     "ex": "Todos nulos: 0.",
+     "fuente": "Parcial teórico de SQL · 14/06/2008"
+    }
+   ]
+  },
+  {
+   "titulo": "Triggers, vistas y regla de procesamiento",
+   "descripcion": "Lo teórico que se pregunta junto con las consultas",
+   "preguntas": [
+    {
+     "tipo": "varias",
+     "en": "Respecto a los triggers, seleccioná las afirmaciones que consideres correctas:",
+     "op": [
+      [
+       "Ninguna de las opciones es correcta.",
+       false
+      ],
+      [
+       "El programador puede controlar la actualización desde la aplicación.",
+       false
+      ],
+      [
+       "Permite aumentar la complejidad de los programas de aplicaciones.",
+       false
+      ],
+      [
+       "Su definición se almacena en el diccionario de datos.",
+       true
+      ],
+      [
+       "Se puede programar que se ejecute automáticamente con cualquier sentencia DML.",
+       true
+      ]
+     ],
+     "ex": "El trigger se guarda en la base (en el catálogo) y lo dispara el DBMS ante un INSERT, UPDATE o DELETE: la regla queda en la base y los programas se simplifican, no se complican.",
+     "fuente": "Sumativa SQL · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Una vez creado un trigger AFTER UPDATE sobre Empleados que, si cambió el salario, inserta en Auditoria_salarios una fila por cada fila de Deleted unida con Inserted, se ejecuta <code>UPDATE Empleados SET salario = salario * 1.2 WHERE id IN (500, 601)</code>. Hay mil empleados (id del 1 al 1000) con salario asignado. ¿Cuántas filas afectó el update y cuántas se insertaron en Auditoria_salarios?",
+     "op": [
+      [
+       "2 y 1",
+       false
+      ],
+      [
+       "2 y 2",
+       true
+      ],
+      [
+       "2 y 0",
+       false
+      ],
+      [
+       "1000 y 2",
+       false
+      ]
+     ],
+     "ex": "IN (500, 601) toca 2 filas. En SQL Server el trigger se dispara una vez por sentencia, pero Deleted e Inserted traen las 2 filas modificadas: el INSERT … SELECT inserta 2.",
+     "fuente": "Evaluación SQL DML-DDL · 3K4 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Según el SQL estándar, toda vista se puede actualizar (INSERT, UPDATE, DELETE) sin importar cómo esté definida.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Una vista es actualizable si sale de una sola tabla, sin DISTINCT, sin funciones de columna ni GROUP BY/HAVING, y con las columnas que no admiten nulos de la tabla base.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "COUNT(*) y COUNT(columna) devuelven siempre lo mismo.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "COUNT(*) cuenta filas; COUNT(columna) cuenta los valores no nulos de esa columna.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "En una consulta con GROUP BY, toda columna del SELECT que no esté dentro de una función de columna tiene que figurar en el GROUP BY.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Cada fila del resultado es un grupo: una columna suelta tiene que valer lo mismo en todo el grupo, y eso solo se garantiza si se agrupa por ella.",
+     "fuente": "Práctica",
+     "practica": true
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué orden procesa el DBMS las cláusulas de una consulta (regla de procesamiento)?",
+     "op": [
+      [
+       "FROM → GROUP BY → WHERE → HAVING → ORDER BY → SELECT",
+       false
+      ],
+      [
+       "FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY",
+       true
+      ],
+      [
+       "WHERE → FROM → SELECT → GROUP BY → HAVING → ORDER BY",
+       false
+      ],
+      [
+       "SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY",
+       false
+      ]
+     ],
+     "ex": "Primero arma el producto de las tablas del FROM, filtra filas con WHERE, forma los grupos, filtra grupos con HAVING, calcula las columnas del SELECT y por último ordena. Por eso un alias del SELECT no se puede usar en el WHERE.",
+     "fuente": "Práctica",
+     "practica": true
+    }
+   ]
+  }
+ ]
+}

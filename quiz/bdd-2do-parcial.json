@@ -1,0 +1,1053 @@
+{
+ "titulo": "Bases de Datos · 2º parcial (normalización)",
+ "descripcion": "Formas normales y lectura de modelos: las preguntas de las formativas de normalización, con los modelos pasados a tablas y el porqué.",
+ "secciones": [
+  {
+   "titulo": "Formas normales",
+   "descripcion": "Definiciones de 1FN, 2FN, 3FN y dependencia funcional",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Señalá a qué forma normal pertenece el siguiente tramo de una definición: «…todos los dominios simples subyacentes de los atributos contienen valores atómicos y monovalentes.»",
+     "op": [
+      [
+       "FNBC",
+       false
+      ],
+      [
+       "4FN",
+       false
+      ],
+      [
+       "1FN",
+       true
+      ],
+      [
+       "2FN",
+       false
+      ],
+      [
+       "3FN",
+       false
+      ]
+     ],
+     "ex": "Atómicos y monovalentes (un solo valor por atributo, sin grupos repetitivos) es la 1FN.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En cuál de los siguientes casos tiene sentido analizar si una relación cumple con la 2FN? (sólo una opción)",
+     "op": [
+      [
+       "Cuando la PK está compuesta por más de un atributo.",
+       true
+      ],
+      [
+       "Cuando las claves candidatas dependen transitivamente de la PK.",
+       false
+      ],
+      [
+       "Cuando la relación tiene más de una clave candidata.",
+       false
+      ],
+      [
+       "En ninguno de los casos tiene sentido el análisis.",
+       false
+      ],
+      [
+       "Cuando la PK está compuesta solo por un atributo.",
+       false
+      ]
+     ],
+     "ex": "La 2FN pide que nada dependa de una parte de la PK. Si la PK tiene un solo atributo no hay partes: una tabla en 1FN con PK simple ya está en 2FN.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En cuál de los siguientes casos tiene sentido analizar si una tabla cumple con la 3FN? (sólo una opción)",
+     "op": [
+      [
+       "Cuando la tabla está en la 2FN",
+       true
+      ],
+      [
+       "Cuando las claves primarias son múltiples",
+       false
+      ],
+      [
+       "Cuando está en 1FN y no en la 2FN",
+       false
+      ],
+      [
+       "Cuando la tabla tiene más de una clave foránea.",
+       false
+      ],
+      [
+       "Cuando la PK está compuesta solo por un atributo, no importando si está en 2FN",
+       false
+      ]
+     ],
+     "ex": "Las formas normales se cumplen en orden: para estar en 3FN primero hay que estar en 2FN.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de las siguientes afirmaciones son correctas?",
+     "op": [
+      [
+       "Una clave primaria compuesta podría aceptar valores Nulos en alguno de sus atributos siempre y cuando no haya otra Tupla con exactamente la misma combinación de datos.",
+       false
+      ],
+      [
+       "Una relación se encuentra en 2FN si la misma se encuentra en 1FN y además todos los atributos no clave dependen en forma parcial de la clave primaria.",
+       false
+      ],
+      [
+       "La clave primaria es un atributo o conjunto de atributos que sólo deben cumplir con la propiedad de unicidad.",
+       false
+      ],
+      [
+       "Un atributo X define funcionalmente a otro atributo Y si para cada valor de X se encuentra un solo valor de Y.",
+       true
+      ],
+      [
+       "Una relación se encuentra en 3FN si la misma se encuentra en 2FN y no existe dependencia funcional entre atributos no clave.",
+       true
+      ]
+     ],
+     "ex": "Ningún atributo de la PK puede ser nulo. En 2FN los no clave dependen en forma completa (no parcial) de la PK. La PK cumple unicidad y minimalidad. Las otras dos son las definiciones de dependencia funcional y de 3FN.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de las siguientes afirmaciones NO son correctas?",
+     "op": [
+      [
+       "Un atributo X define funcionalmente a otro atributo Y si para cada valor de X se encuentra un solo valor de Y.",
+       false
+      ],
+      [
+       "Una clave primaria compuesta podría aceptar valores Nulos en alguno de sus atributos siempre y cuando no haya otra Tupla con exactamente la misma combinación de datos.",
+       true
+      ],
+      [
+       "La clave primaria es un atributo o conjunto de atributos que sólo deben cumplir con la propiedad de unicidad.",
+       true
+      ],
+      [
+       "Una relación se encuentra en 3FN si la misma se encuentra en 2FN y no existe dependencia funcional entre atributos no clave.",
+       false
+      ],
+      [
+       "Una relación se encuentra en 2FN si la misma se encuentra en 1FN y además todos los atributos no clave dependen en forma parcial de la clave primaria.",
+       true
+      ]
+     ],
+     "ex": "Es la pregunta anterior al revés: están mal la de los nulos en la PK, la de «solo unicidad» (falta minimalidad) y la de «dependen en forma parcial» (es completa).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Indicá cuáles de las siguientes afirmaciones son correctas para una dependencia funcional X → Y entre dos conjuntos de atributos X e Y de una relación R:",
+     "op": [
+      [
+       "Ninguna es correcta.",
+       false
+      ],
+      [
+       "Los valores del componente X de una tupla determinan los valores del componente Y.",
+       true
+      ],
+      [
+       "Los componentes Y de una tupla están determinados por los componentes X.",
+       true
+      ],
+      [
+       "Los componentes X de una tupla están determinados por los componentes Y.",
+       false
+      ],
+      [
+       "Si X → Y en R, esto supone que Y → X en R.",
+       false
+      ]
+     ],
+     "ex": "X → Y: a igual X, igual Y. La dependencia no es simétrica: legajo → nombre no implica nombre → legajo.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Las bases de datos relacionales se normalizan para:",
+     "op": [
+      [
+       "Evitar la redundancia de los datos",
+       true
+      ],
+      [
+       "Deducir el número de atributos en la clave primaria.",
+       false
+      ],
+      [
+       "Reducir la cantidad de Relaciones del modelo resultante.",
+       false
+      ],
+      [
+       "Proteger la integridad de los datos",
+       true
+      ],
+      [
+       "Evitar problemas de actualización de los datos en las tablas.",
+       true
+      ]
+     ],
+     "ex": "Normalizar elimina la redundancia y con ella las anomalías de inserción, modificación y borrado, que dañan la integridad. Normalmente aumenta la cantidad de tablas.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "«El objetivo de la Segunda Forma Normal (2FN) es reducir la cantidad de atributos de una tabla, para que el motor de base de datos funcione más rápido y use menos memoria.»",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "El objetivo es sacar las dependencias parciales de la PK (y con ellas la redundancia), no la velocidad ni la memoria.",
+     "fuente": "Formativas de años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "Leer y elegir modelos",
+   "descripcion": "Qué permite registrar un modelo, en qué forma normal está y cuál resuelve el enunciado",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Considerando que el atributo legajo_jefe referencia al atributo legajo en la tabla Empleados, indicá qué situaciones permite registrar.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ingreso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">salario</td><td></td></tr><tr><td></td><td style=\"text-align:left\">legajo_jefe</td><td>FK a EMPLEADOS</td></tr></table></div>",
+     "op": [
+      [
+       "Cada empleado puede tener más de un jefe en un momento dado.",
+       false
+      ],
+      [
+       "Empleados con y sin jefe asignados.",
+       true
+      ],
+      [
+       "Cada jefe puede tener solo un empleado a su cargo.",
+       false
+      ],
+      [
+       "Una estructura matricial con varios jefes por empleado.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "legajo_jefe es una FK a la misma tabla y no es parte de la PK: cada empleado tiene a lo sumo un jefe (puede quedar nulo) y un mismo legajo puede repetirse como jefe de muchos.",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Observá el modelo y seleccioná la opción correcta.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">legajo_jefe</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "Permite registrar un empleado con muchos jefes.",
+       false
+      ],
+      [
+       "Permite registrar un jefe con muchos empleados.",
+       true
+      ]
+     ],
+     "ex": "Cada fila (empleado) tiene un solo legajo_jefe; el mismo jefe puede aparecer en muchas filas.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Teniendo en cuenta la regla de negocio «en una organización del tipo tradicional un empleado NO puede tener más de un jefe al mismo tiempo», ¿la tabla cumple con el requerimiento?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADO</th></tr><tr><td>PK</td><td style=\"text-align:left\">Leg_Empleado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre_Empleado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido_Empleado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Nacimiento</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Ingreso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Leg_Jefe</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Leg_Jefe es un solo atributo en la fila del empleado: no hay forma de cargarle dos jefes.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Dada la siguiente estructura de tabla, indicá qué otras tablas deben crearse en el modelo.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">Persona</th></tr><tr><td>PK</td><td style=\"text-align:left\">nroDoc</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">tipoDoc</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">idProfesion</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">idTurno</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">nroDocJefe</td><td>FK a Persona</td></tr><tr><td></td><td style=\"text-align:left\">tipoDocJefe</td><td>FK a Persona</td></tr></table></div>",
+     "op": [
+      [
+       "Profesiones y Turnos",
+       true
+      ],
+      [
+       "No son necesarias otras tablas",
+       false
+      ],
+      [
+       "Jefes",
+       false
+      ],
+      [
+       "Profesiones, Turnos y Jefes",
+       false
+      ]
+     ],
+     "ex": "idProfesion e idTurno son FK: necesitan sus tablas. El jefe es otra persona, así que (nroDocJefe, tipoDocJefe) referencia a la misma tabla Persona: no hace falta una tabla Jefes.",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "En la relación ALUMNOS, e-mail es la mejor clave primaria y se debe modificar el modelo.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALUMNOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">tipo_doc</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">nro_doc</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombres</td><td></td></tr><tr><td></td><td style=\"text-align:left\">e_mail</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "El e-mail puede cambiar o faltar; una PK tiene que ser estable y no nula. El legajo sirve como PK y el modelo no se tiene que cambiar por eso.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "En la relación EMPLEADOS la clave primaria es mínima.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">nroDoc</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">idTipoDoc</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">legajo</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Ni el número ni el tipo de documento solos identifican a una persona; juntos sí, y no sobra ninguno: es mínima.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Dadas las siguientes tablas, seleccioná la opción correcta:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALUMNOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_nac</td><td></td></tr></table><table><tr><th colspan=\"3\">ASISTENCIAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">fecha_hora_ing</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_hora_egreso</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "En la tabla Asistencias el legajo debe ser de un alumno existente y debe tener fecha_hora_ing.",
+       true
+      ],
+      [
+       "En la tabla Asistencias, legajo puede ser nulo por ser clave foránea.",
+       false
+      ],
+      [
+       "En la tabla Asistencias, fecha_hora_ing puede ser nulo hasta que se conozca la fecha-hora de ingreso.",
+       false
+      ],
+      [
+       "En la tabla Asistencias el legajo debe ser de un alumno existente y puede o no tener fecha_hora_ing.",
+       false
+      ],
+      [
+       "Ninguna de las otras opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "legajo y fecha_hora_ing forman la PK: ninguno puede ser nulo. Además legajo es FK, así que tiene que existir en ALUMNOS.",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué forma normal se encuentra la siguiente tabla de Asistencia de Empleados?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">Asistencias</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fechaNacimiento</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fechaHoraIngreso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fechaHoraEgreso</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "1 FN",
+       false
+      ],
+      [
+       "2 FN",
+       false
+      ],
+      [
+       "3 FN",
+       false
+      ],
+      [
+       "No aplica 1FN, tampoco 3FN, ni 2FN.",
+       true
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Un empleado tiene muchas asistencias, así que legajo no puede ser la PK: se repetiría. Sin una PK válida no es una relación bien definida y no se puede hablar de ninguna forma normal.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "varias",
+     "en": "En una empresa donde los empleados hacen turnos rotativos se obtienen los siguientes registros de la tabla ASISTENCIAS (PK: Legajo y Fecha_Ingreso). Luego de revisar la salida de datos, indicá las afirmaciones correctas:<div class=\"qz-tabla\"><table><tr><th>Nombre</th><th>Apellido</th><th>Legajo (PK)</th><th>Fecha_Ingreso (PK)</th><th>Fecha_Egreso</th></tr><tr><th>Jose</th><td>Perez</td><td>6781</td><td>12/10/2019 9:00</td><td>12/10/2019 18:00</td></tr><tr><th>Juan</th><td>Echevarría</td><td>6782</td><td>12/10/2019 18:00</td><td>13/10/2019 2:00</td></tr><tr><th>Miguel</th><td>Russo</td><td>6790</td><td>14/5/2019 9:00</td><td>14/5/2019 18:00</td></tr><tr><th>Jose</th><td>Perez</td><td>6781</td><td>14/5/2019 9:00</td><td>14/5/2019 18:00</td></tr><tr><th>Luis</th><td>Ponce</td><td>6741</td><td>13/8/2019 14:00</td><td>13/8/2019 20:00</td></tr><tr><th>Miguel</th><td>Russo</td><td>6790</td><td>19/12/2019 9:00</td><td>19/12/2019 18:00</td></tr></table></div>",
+     "op": [
+      [
+       "La tabla está en 2FN porque los atributos Nombre y Apellido no dependen en forma completa de la PK.",
+       false
+      ],
+      [
+       "La tabla No está en 3FN ni tampoco en 2FN porque hay atributos que no dependen en forma completa de la PK.",
+       true
+      ],
+      [
+       "La PK no es única, para lograr que sea única debería incluir el atributo Fecha_Egreso como parte de la clave.",
+       false
+      ],
+      [
+       "La tabla está en 3FN porque todos los atributos no clave dependen en forma directa de la PK completa o en parte.",
+       false
+      ],
+      [
+       "La tabla no está en 3FN pero sí en 1FN porque todos sus atributos son atómicos.",
+       true
+      ]
+     ],
+     "ex": "Nombre y Apellido dependen solo de Legajo (una parte de la PK): dependencia parcial, no está en 2FN (ni en 3FN). Los valores son atómicos, así que sí está en 1FN. Legajo + Fecha_Ingreso ya es única.",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué no se cumple o falta en esta entidad?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">FACTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_factura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">numero_sucursal</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre_sucursal</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_factura</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_cliente</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "El id_cliente debería ser parte de la PK.",
+       false
+      ],
+      [
+       "No se cumple 1FN.",
+       false
+      ],
+      [
+       "No se cumple ninguna forma normal.",
+       false
+      ],
+      [
+       "Falta el número de CUIT del cliente.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       true
+      ]
+     ],
+     "ex": "Está en 1FN y el CUIT se obtiene por id_cliente. Lo que falla es la 2FN (nombre_sucursal depende solo de numero_sucursal), pero esa opción no está: ninguna es correcta.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué no se cumple o falta en esta entidad?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">cuit</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">calle</td><td></td></tr><tr><td></td><td style=\"text-align:left\">calle_nro</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_barrio</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "No cumple 2FN.",
+       false
+      ],
+      [
+       "No cumple 1FN.",
+       false
+      ],
+      [
+       "Calle, calle_nro e id_barrio, debe integrar el atributo domicilio, con Fk a la entidad DOMICILIOS.",
+       false
+      ],
+      [
+       "Ninguna respuesta es correcta.",
+       true
+      ],
+      [
+       "Todas son correctas",
+       false
+      ]
+     ],
+     "ex": "PK simple (cuit) y atributos atómicos que dependen solo de ella: está en 3FN. No hace falta una tabla de domicilios.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Considerando la siguiente tabla de Facturas, ¿cuál de las siguientes afirmaciones es falsa?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">FACTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipoFactura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">numeroFactura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">fechaFacturacion</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">nroDoc</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">tipoDoc</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">precioALaFecha</td><td></td></tr><tr><td></td><td style=\"text-align:left\">idArticulo</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">idCategoria</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cantidadArticulos</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Está normalizada en 3FN.",
+       true
+      ],
+      [
+       "La clave primaria no es mínima.",
+       false
+      ],
+      [
+       "Ninguna es correcta",
+       false
+      ]
+     ],
+     "ex": "Tipo y número ya identifican la factura: sobran la fecha y el documento en la PK (no es mínima, eso es verdadero). Con el artículo adentro, cada factura tendría un solo artículo o se repetirían los datos: no está normalizada. La falsa es la de 3FN.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Considerando las siguientes tablas normalizadas en 3FN, indicá qué afirmación es correcta:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">FACTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">NROFACTURA</td><td></td></tr><tr><td></td><td style=\"text-align:left\">FECHA</td><td></td></tr><tr><td></td><td style=\"text-align:left\">IDARTICULO</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">CANTIDAD</td><td></td></tr><tr><td></td><td style=\"text-align:left\">IDCLIENTE</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">ARTICULOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">IDARTICULO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">DESCRIPCION</td><td></td></tr><tr><td></td><td style=\"text-align:left\">PRECIO</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Una factura puede contener muchos artículos y pertenecer a varios clientes.",
+       false
+      ],
+      [
+       "Una factura puede contener varios artículos y pertenecer a un cliente.",
+       false
+      ],
+      [
+       "Una factura puede contener un artículo y pertenecer a varios clientes.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       true
+      ]
+     ],
+     "ex": "IDARTICULO e IDCLIENTE están en la fila de la factura (PK NROFACTURA): cada factura tiene un solo artículo y un solo cliente. Ninguna opción dice eso.",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Qué opciones describen el modelo de datos siguiente?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">FACTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">NroFactura</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha</td><td></td></tr><tr><td></td><td style=\"text-align:left\">IdArticulo</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">IdCliente</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">ARTICULOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">IdArticulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr></table><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">IdCliente</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombres</td><td></td></tr></table><table><tr><th colspan=\"3\">HISTO_PRECIOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">IdArticulo</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">FechaDesde</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Precio</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Un cliente debe tener una factura al menos registrada para tener sus datos",
+       false
+      ],
+      [
+       "Un precio histórico corresponde a uno o a varios productos",
+       false
+      ],
+      [
+       "Una factura corresponde a un solo cliente y un cliente puede tener ninguna factura o varias facturas asociadas.",
+       true
+      ],
+      [
+       "Una factura contiene un solo artículo y el precio de venta del mismo no se puede obtener del histórico de precios.",
+       false
+      ],
+      [
+       "Una factura contiene un solo artículo y el precio de venta del mismo se puede obtener del histórico de precios.",
+       true
+      ]
+     ],
+     "ex": "IdCliente está en la factura: un cliente por factura, y un cliente puede no tener facturas. El artículo también está en la factura (uno solo); su precio a la fecha sale de HISTO_PRECIOS buscando la FechaDesde vigente. Cada precio histórico es de un artículo.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál afirmación es correcta según estas relaciones.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">DETALLE_FACTURA</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipo_factura</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">nro_factura</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">precio_sin_iva_unitario(neto)</td><td></td></tr><tr><td></td><td style=\"text-align:left\">porcentaje_iva_aplicado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">sub_total</td><td></td></tr></table><table><tr><th colspan=\"3\">PRODUCTO</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_sin_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">porcentaje_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ultima_actualizacion_precio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_minimo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_actual</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "El porcentaje_iva_aplicado en una venta particular siempre coincide con el porcentaje_iva de la tabla Productos.",
+       false
+      ],
+      [
+       "El porcentaje_iva_aplicado en una venta particular es igual al porcentaje_iva de la tabla Productos en el mismo instante (temporal) de la venta y el sub_total es calculable.",
+       true
+      ],
+      [
+       "El porcentaje_iva_aplicado en una venta particular refleja el porcentaje_iva de la tabla Productos a la fecha de la venta y el sub_total no es calculable.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Al vender se copia el porcentaje de IVA vigente en ese momento; después el del producto puede cambiar, así que no siempre coinciden. El sub_total se calcula con precio, IVA y cantidad.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál afirmación es correcta respecto al atributo fecha_ultima_actualizacion_precio.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTO</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_sin_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">porcentaje_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ultima_actualizacion_precio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_minimo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_actual</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "No es posible registrar un producto nuevo si no se cuenta con el precio.",
+       false
+      ],
+      [
+       "Nunca puede ser nulo o desconocido.",
+       false
+      ],
+      [
+       "Permite conocer la evolución de precios del producto en el tiempo.",
+       false
+      ],
+      [
+       "Puede ser nulo o desconocerse y si se conoce se puede actualizar todas las veces que sea necesario.",
+       true
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "No es parte de la PK, así que puede ser nulo (un producto recién cargado). Guarda solo la última fecha: se pisa en cada cambio y no da la evolución, que necesitaría una tabla histórica.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál afirmación es correcta sobre el historial de roles de un empleado.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">telefono</td><td></td></tr></table><table><tr><th colspan=\"3\">HISTORIAL_LABORAL</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_rol</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_desde</td><td></td></tr></table><table><tr><th colspan=\"3\">ROLES</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_rol</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "No puede haber roles si no existen empleados con ese rol.",
+       false
+      ],
+      [
+       "Si un empleado tiene asignado un rol se puede desconocer la fecha desde que se le otorgó ese rol.",
+       true
+      ],
+      [
+       "Pueden existir roles sin empleados asignados pero cada empleado tiene asignado al menos un rol.",
+       false
+      ],
+      [
+       "Un empleado puede ocupar varias veces el mismo rol en diferentes períodos de tiempo.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "La PK es (legajo, cod_rol): el mismo empleado no puede tener dos veces el mismo rol. fecha_desde no está en la PK, así que puede quedar nula. Nada obliga a que un empleado tenga rol.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál afirmación es correcta teniendo en cuenta el atributo salario.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">telefono</td><td></td></tr></table><table><tr><th colspan=\"3\">HISTORIAL_LABORAL</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_rol</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_desde</td><td></td></tr><tr><td></td><td style=\"text-align:left\">salario</td><td></td></tr></table><table><tr><th colspan=\"3\">ROLES</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_rol</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">salario</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "El modelo no está en ninguna forma normal.",
+       false
+      ],
+      [
+       "El modelo sólo está en 1FN, pero no en 2FN.",
+       false
+      ],
+      [
+       "El modelo sólo está en 2FN, pero no en 3FN.",
+       false
+      ],
+      [
+       "El modelo está en 3FN.",
+       true
+      ],
+      [
+       "Ninguna de las otras opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "El salario de ROLES es el actual del rol; el de HISTORIAL_LABORAL es el que cobró ese empleado en ese rol (puede ser otro). Son datos distintos y cada uno depende de toda su PK: 3FN.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá qué afirmación es correcta (forma normal de las tablas):<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_Cliente</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre_Razon_Social</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Calle</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nro</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Piso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Cod_Barrio</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Nombre_Barrio</td><td></td></tr></table><table><tr><th colspan=\"3\">BARRIO</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Barrio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Cod_Ciudad</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">CIUDAD</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Ciudad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre_Ciudad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Cod_Provincia</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">PROVINCIA</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Provincia</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre_Provincia</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "La tabla clientes se encuentra en 2FN y el resto de las tablas en 3FN.",
+       true
+      ],
+      [
+       "Todas las tablas se encuentran en 2FN.",
+       false
+      ],
+      [
+       "Todas las tablas se encuentran en 3FN.",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta.",
+       false
+      ]
+     ],
+     "ex": "En CLIENTES, Nombre_Barrio depende de Cod_Barrio, que no es clave: dependencia transitiva, queda en 2FN. Nombre_Barrio tendría que estar en BARRIO. Las otras tres están en 3FN.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "¿En qué forma normal se encuentra la tabla siguiente?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ARTICULOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">idArticulo</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">idCategoria</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombreCategoria</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precioUnitario</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "La tabla está en 2FN pero no en 3FN.",
+       false
+      ],
+      [
+       "La tabla se encuentra en 3FN.",
+       false
+      ],
+      [
+       "La tabla se encuentra en 2FN.",
+       false
+      ],
+      [
+       "La tabla está en 1FN.",
+       true
+      ],
+      [
+       "Ninguna opción es correcta.",
+       false
+      ]
+     ],
+     "ex": "nombreCategoria depende solo de idCategoria, una parte de la PK: dependencia parcial. Está en 1FN pero no en 2FN.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Se almacena información sobre productos de computación, por ejemplo: impresora «Fast Multifunción», del modelo «XP-2101», que sólo es provisto por la marca «EPSON» ya que cada marca tiene sus propios modelos. Dadas las siguientes tablas, seleccioná la opción correcta:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">codProducto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">idMarca</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">idModelo</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fechaFabricacion</td><td></td></tr></table><table><tr><th colspan=\"3\">MARCAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">idMarca</td><td></td></tr><tr><td></td><td style=\"text-align:left\">marca</td><td></td></tr></table><table><tr><th colspan=\"3\">MODELOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">idModelo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">modelo</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "El modelo se encuentra en 2FN.",
+       true
+      ],
+      [
+       "El modelo se encuentra en 3FN.",
+       false
+      ],
+      [
+       "El modelo se encuentra en 1FN.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Cada modelo es de una sola marca: idModelo → idMarca. En PRODUCTOS, idMarca depende de la PK a través de idModelo (transitiva): está en 2FN, no en 3FN. idMarca tendría que ir en MODELOS.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Teniendo en cuenta el requerimiento «una persona puede tener más de un teléfono de contacto», ¿es verdadero que las tablas modeladas NO cumplen con el requerimiento pedido?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">TELEFONOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Numero_Telefono</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Tipo_Telefono</td><td></td></tr></table><table><tr><th colspan=\"3\">PERSONAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">DNI</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Numero_Telefono</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Numero_Telefono está en la fila de la persona: cada persona tiene un solo teléfono. Para varios hace falta una tabla intermedia (DNI, Numero_Telefono).",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Teniendo en cuenta los requerimientos «de los productos se registra un Código como PK, junto con un Nombre; cada producto tiene sólo un precio actual de venta; se desea conservar los precios de venta anteriores; los precios sólo pueden cambiar una vez al día», la tabla Historia_precios está completa en su definición.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Codigo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_actual</td><td></td></tr></table><table><tr><th colspan=\"3\">HISTORIA_PRECIOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Codigo</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">Fecha</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_venta</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "La PK (Codigo, Fecha) está bien (un cambio por día), pero a Codigo le falta ser FK a PRODUCTOS: sin eso se podría cargar historia de un producto que no existe.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Esta porción de modelo relacional tiene algunos errores. ¿Cuál afirmación los define mejor?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">FACTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_factura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">numero_sucursal</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_factura</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_cliente</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">DETALLES_FACTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_factura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">numero_sucursal</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">id_articulo</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr></table><table><tr><th colspan=\"3\">NOTAS_PEDIDOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_nota_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_nota_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_proveedor</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">DETALLE_NOTAS_PEDIDOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_nota_pedido</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">id_articulo</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr></table><table><tr><th colspan=\"3\">PROVEEDORES/CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">codigo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">razon_social</td><td></td></tr><tr><td></td><td style=\"text-align:left\">clasificador</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">ARTICULOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_articulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre_articulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Las FK en la tabla Detalle_Facturas y Detalle_Nota_Pedidos no son precisas. Además falta la tabla referencia del atributo clasificador.",
+       true
+      ],
+      [
+       "Notas_Pedidos y Facturas deberían ser una única tabla.",
+       false
+      ],
+      [
+       "Las FK en la tabla Detalle_Facturas no son precisas. Además id_proveedor no puede referenciar a código.",
+       false
+      ],
+      [
+       "Algunas Fk son necesarias sólo si se quiere realizar controles de integridad.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "En DETALLES_FACTURAS, (nro_factura, numero_sucursal) tiene que ser una sola FK compuesta a FACTURAS; en DETALLE_NOTAS_PEDIDOS falta la FK id_nota_pedido. clasificador es FK pero no hay tabla de clasificadores. id_proveedor sí puede referenciar a codigo.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Considerando la 3ra Forma Normal, ¿cuál de estas afirmaciones es correcta?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_actual</td><td></td></tr></table><table><tr><th colspan=\"3\">COMPRA</th></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha</td><td></td></tr></table><table><tr><th colspan=\"3\">DETALLE_COMPRA</th></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">ID_PRODUCTO</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_comprado</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Se debe agregar el atributo «cantidad_comprada» en la tabla PRODUCTOS.",
+       false
+      ],
+      [
+       "Se debe agregar el atributo «descripcion» en la tabla DETALLE_COMPRA, sin esto no podemos imprimir la descripción del producto comprado.",
+       false
+      ],
+      [
+       "El atributo «precio_actual» en la tabla PRODUCTOS contiene el precio actual del producto mientras que el precio_comprado representa el precio que tuvo el producto en el momento en el cual se lo compró.",
+       true
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "No son redundantes: el precio actual cambia y el de la compra queda fijo. La descripción se obtiene por la FK (copiarla rompería la 3FN) y la cantidad es de cada compra.",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Dado el siguiente modelo, seleccioná la afirmación que sea correcta:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Tipo_doc</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_Doc</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Telefono</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Alta</td><td></td></tr></table><table><tr><th colspan=\"3\">MATERIALES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Material</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Cod_Tipo_Material</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">COMPOSICION</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Material_Compuesto</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Material_Componente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Cantidad</td><td></td></tr></table><table><tr><th colspan=\"3\">TIPO_MATERIAL</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Tipo_Material</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Los materiales que no tienen materiales que lo compongan también se registran en la tabla COMPOSICION.",
+       false
+      ],
+      [
+       "La tabla COMPOSICION refleja una relación muchos a muchos entre tipos de material y materiales.",
+       false
+      ],
+      [
+       "La tabla COMPOSICION permite reflejar una estructura de materiales indicando qué materiales y en qué cantidad son necesarios para formar otro material.",
+       true
+      ],
+      [
+       "Si un material no tiene tipo no puede componer a otro material.",
+       false
+      ],
+      [
+       "Ninguna de las otras opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "COMPOSICION es una estructura de componentes: las dos FK van a MATERIALES (compuesto y componente) con la cantidad. Los materiales simples no aparecen como compuestos.",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "Una tienda de mascotas vende alimentos para animales; de cada uno registra código, marca, peso, tipo de mascota (gatos, perros, canarios…) y sabor (carne, pollo, pescado, mix…). Además vende alimentos mezclados (por ejemplo 50% sabor pollo, 40% carne y 10% mix), que también son alimentos a la venta, de los que se conoce qué alimentos los componen y en qué proporción. ¿Cuál modelo es correcto?<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALIMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Codigo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">marca</td><td></td></tr><tr><td></td><td style=\"text-align:left\">peso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">tipo_mascota</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">sabor</td><td></td></tr></table><table><tr><th colspan=\"3\">TIPO_MASCOTA</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipo_mascota</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr></table><table><tr><th colspan=\"3\">ALIMENTOS_MEZCLA</th></tr><tr><td>PK</td><td style=\"text-align:left\">Codigo_Alim_Mezcla</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Codigo_Alim_Componente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Porcentaje_Composicion</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALIMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Codigo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">marca</td><td></td></tr><tr><td></td><td style=\"text-align:left\">peso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">tipo_mascota</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">sabor</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Codigo_Alim_Componente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Porcentaje_Alim_Componente</td><td></td></tr></table><table><tr><th colspan=\"3\">TIPO_MASCOTA</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipo_mascota</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALIMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Codigo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">marca</td><td></td></tr><tr><td></td><td style=\"text-align:left\">peso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">tipo_mascota</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">sabor</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Codigo_Alim_Componente_1</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Codigo_Alim_Componente_2</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Porcentaje_Alim_Componente</td><td></td></tr></table><table><tr><th colspan=\"3\">TIPO_MASCOTA</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipo_mascota</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "El Modelo A es el correcto.",
+       true
+      ],
+      [
+       "El Modelo B es el correcto.",
+       false
+      ],
+      [
+       "El Modelo C es el correcto.",
+       false
+      ],
+      [
+       "Ningún modelo es correcto",
+       false
+      ],
+      [
+       "Todos los modelos son correctos",
+       false
+      ]
+     ],
+     "ex": "Una mezcla tiene varios componentes, cada uno con su porcentaje: hace falta una estructura de componentes aparte (A). B admite un solo componente y C, dos, con un único porcentaje.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Una organización tiene departamentos con número único, nombre y un empleado que lo dirige en un momento. Se quiere registrar qué empleados dirigieron cada departamento y en qué período, pudiendo un empleado dirigir varias veces un departamento en distintas fechas (pero siempre uno a la vez). ¿Cuál modelo es correcto?<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">numero_dto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">JEFES</th></tr><tr><td>PK</td><td style=\"text-align:left\">numero_dto</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">legajo_empleado</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_desde</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_hasta</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">numero_dto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">JEFES</th></tr><tr><td>PK</td><td style=\"text-align:left\">numero_dto</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">fecha_desde</td><td></td></tr><tr><td></td><td style=\"text-align:left\">legajo_empleado</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_hasta</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">numero_dto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">JEFES</th></tr><tr><td>PK</td><td style=\"text-align:left\">numero_dto</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">legajo_empleado</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">fecha_desde</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_hasta</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo D</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">numero_dto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">legajo_empleado</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_desde</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Modelo A",
+       false
+      ],
+      [
+       "Modelo B",
+       true
+      ],
+      [
+       "Modelo C",
+       false
+      ],
+      [
+       "Modelo D",
+       false
+      ],
+      [
+       "Ninguno de los modelos es correcto.",
+       false
+      ]
+     ],
+     "ex": "B: PK (numero_dto, fecha_desde). En cada fecha de inicio el departamento tiene un solo director, y el mismo empleado puede volver en otra fecha. A no deja repetir al empleado; C deja dos directores con la misma fecha; D no guarda la historia.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "En un sistema de ventas el cliente hace un pedido por cada producto, ya que cada producto es especial. Cada pedido debe tener un precio, cantidad del producto pedido y fecha. ¿Cuál modelo es correcto?<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr></table><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha</td><td></td></tr></table><table><tr><th colspan=\"3\">DETALLE_PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_producto</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nro_pedido</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr></table><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_producto</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo D</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr></table><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_producto</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Modelo A",
+       false
+      ],
+      [
+       "Modelo B",
+       false
+      ],
+      [
+       "Modelo C",
+       false
+      ],
+      [
+       "Modelo D",
+       true
+      ],
+      [
+       "Ninguno de los modelos es correcto.",
+       false
+      ]
+     ],
+     "ex": "Un producto por pedido: el producto, su precio, la cantidad y la fecha van en la fila del pedido (D). A sirve para varios productos por pedido; B pone el pedido en el producto; C no guarda ni precio ni fecha.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Un pedido puede pasar por varios estados, corresponde a un solo cliente y el cliente puede tener varios pedidos. Seleccioná la respuesta correcta.<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cod_cliente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cod_estado</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">ESTADOS_x_PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_estado</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_cambio_estado</td><td></td></tr></table><table><tr><th colspan=\"3\">ESTADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_estado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_cliente</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cod_cliente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cod_estado</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">ESTADOS_x_PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">fecha_cambio_estado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nro_pedido</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">ESTADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_estado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_cliente</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Ambos modelos resuelven el requerimiento.",
+       false
+      ],
+      [
+       "El modelo B resuelve el requerimiento mejor que el modelo A",
+       false
+      ],
+      [
+       "Ningún modelo resuelve el requerimiento.",
+       false
+      ],
+      [
+       "Ninguna de las otras opciones es correcta",
+       true
+      ]
+     ],
+     "ex": "A resuelve: ESTADOS_x_PEDIDO guarda cada estado de cada pedido con su fecha, y el pedido tiene un cliente. B no: la PK es solo la fecha (dos pedidos no podrían cambiar de estado al mismo tiempo) y no dice a qué estado pasó. Como lo correcto es «solo A», ninguna de las otras opciones es correcta.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Seleccioná la respuesta correcta según los modelos A y B.<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cuit_proveedor</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">id_obra</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">DETALLE PEDIDOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_pedido</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_material</td><td>FK</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PEDIDO</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_pedido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cuit_proveedor</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">DETALLE PEDIDOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_pedido</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_material</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">id_obra</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "El modelo B permite registrar en un pedido materiales para más de una obra.",
+       true
+      ],
+      [
+       "El modelo A permite registrar un pedido de materiales para distintas obras.",
+       false
+      ]
+     ],
+     "ex": "En A la obra está en el pedido: todo el pedido es para una obra. En B está en cada renglón del detalle: un mismo pedido puede llevar materiales para distintas obras.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Según las estructuras del modelo A y del modelo B: «El modelo A permite inscribir un alumno en un examen sin validar si cuenta con un registro en la tabla ALUMNOS_X_MATERIA».<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALUMNOS_X_MATERIA</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo_alumno</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_materia</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">INSCRIPCION_EXAMEN</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_examen</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">legajo_alumno</td><td>FK a ALUMNOS</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_materia</td><td>FK a MATERIAS</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALUMNOS_X_MATERIA</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo_alumno</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_materia</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">INSCRIPCION_EXAMEN</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_examen</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">legajo_alumno</td><td>FK (compuesta) a</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_materia</td><td>ALUMNOS_X_MATERIA</td></tr></table></div>",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "En A cada FK va por separado (alumno por un lado, materia por otro): se puede inscribir a alguien en una materia que no cursa. En B el par (legajo_alumno, cod_materia) es una FK compuesta a ALUMNOS_X_MATERIA y eso lo impide.",
+     "fuente": "1º formativa de normalización · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "La organización del Mundial de Fútbol posee este modelo normalizado en 3FN. Indicá cuál de las siguientes afirmaciones es correcta:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">MUNDIAL</th></tr><tr><td>PK</td><td style=\"text-align:left\">Año</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Ciudad_Sede</td><td></td></tr></table><table><tr><th colspan=\"3\">PAISES_PARTICIPANTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Año</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Pais</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">JUGADORES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_Pasaporte</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Nacimiento</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Cod_Posicion</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Cod_Pais</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">POSICION</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Posicion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descrip</td><td></td></tr></table><table><tr><th colspan=\"3\">JUGADORES_PARTICIPANTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Año</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_Pasaporte</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">PAIS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Pais</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "La posición debería ser un atributo de la tabla JUGADORES_PARTICIPANTES, para que se pueda conocer la posición que ocupó cada jugador en cada mundial.",
+       false
+      ],
+      [
+       "Sólo se conocerá la posición que ocupa un jugador en el último mundial registrado.",
+       false
+      ],
+      [
+       "Cada año, un mundial sólo podrá tener una ciudad sede.",
+       false
+      ],
+      [
+       "Se podría evitar inconsistencia añadiendo el atributo «año» en la relación «jugadores» para conformar clave foránea a países participantes (año+cod_pais)",
+       false
+      ],
+      [
+       "Todas las respuestas son correctas.",
+       true
+      ]
+     ],
+     "ex": "Hoy un jugador puede figurar en un mundial donde su país no participó (posible inconsistencia que se evita con una FK a PAISES_PARTICIPANTES). La sede está en MUNDIAL (una por año). La posición está en JUGADORES, así que se pisa: debería ir en JUGADORES_PARTICIPANTES. Todas son ciertas.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Dado el siguiente modelo, seleccioná el enunciado más adecuado:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PACIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Nac</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Calle</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Numero</td><td></td></tr></table><table><tr><th colspan=\"3\">REMEDIOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Laboratorio</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Remedio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Tipo_Remedio</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Precio_Lista</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Alta</td><td></td></tr></table><table><tr><th colspan=\"3\">COMPRAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Farmacia</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_Factura</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Paciente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Factura</td><td></td></tr></table><table><tr><th colspan=\"3\">DETALLE_COMPRAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Farmacia</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_Factura</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Laboratorio</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Remedio</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Precio</td><td></td></tr></table><table><tr><th colspan=\"3\">LABORATORIOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Lab</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Razon_Social</td><td></td></tr></table><table><tr><th colspan=\"3\">FARMACIAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Farmacia</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Calle</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Numero</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Un remedio sólo es provisto por un laboratorio. Cada remedio es de un solo tipo. El número de factura de compra es un correlativo por farmacia. Se debe saber qué paciente compró cada remedio. Cada laboratorio asigna precio de lista a cada uno de sus remedios.",
+       true
+      ],
+      [
+       "Un remedio puede ser provisto por más de un laboratorio. Cada remedio es de un solo tipo. El número de factura de compra es un correlativo por farmacia. Se debe saber qué paciente compró cada remedio. Cada laboratorio almacena solo el precio de venta de sus remedios.",
+       false
+      ],
+      [
+       "Un remedio puede ser provisto por más de un laboratorio. Cada remedio puede ser de varios tipos. El número de factura de compra no es un correlativo por farmacia. Se debe saber qué paciente compró cada remedio. Cada laboratorio almacena solo el precio de venta de sus remedios.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "El remedio se identifica dentro de su laboratorio (PK Id_Laboratorio + Id_Remedio): cada remedio es de un laboratorio, con un tipo y su Precio_Lista. La factura se numera por farmacia (PK Id_Farmacia + Nro_Factura) y tiene el paciente.",
+     "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    }
+   ]
+  }
+ ]
+}

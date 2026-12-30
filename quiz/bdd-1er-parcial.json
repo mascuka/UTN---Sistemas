@@ -1,0 +1,1854 @@
+{
+ "titulo": "Bases de Datos · 1º parcial (formativas)",
+ "descripcion": "DBMS, arquitectura ANSI/SPARC, almacenamiento e índices, distribuidas, modelo relacional y álgebra: las preguntas de las formativas del aula virtual, con el porqué.",
+ "secciones": [
+  {
+   "titulo": "Sistema de base de datos y DBMS",
+   "descripcion": "Componentes, funciones y módulos del DBMS, diccionario, usuarios y DBA",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Los componentes de un sistema de bases de datos son (una sola opción):",
+     "op": [
+      [
+       "Hardware - Red de comunicación - Sistema Operativo - Datos",
+       false
+      ],
+      [
+       "Hardware - Usuarios - Software - Datos",
+       true
+      ],
+      [
+       "Hardware - Software - Datos",
+       false
+      ],
+      [
+       "Usuarios - Software - Datos - DBA",
+       false
+      ]
+     ],
+     "ex": "Son cuatro: hardware (donde se guardan y procesan los datos), software (el DBMS y las aplicaciones), datos (la base y el diccionario) y usuarios (DBA, diseñadores, programadores y usuarios finales). El DBA es un usuario más.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles son funciones del DBMS?",
+     "op": [
+      [
+       "Diseñar el modelo de tablas",
+       false
+      ],
+      [
+       "Control de la integridad de los datos",
+       true
+      ],
+      [
+       "Control de transacciones",
+       true
+      ],
+      [
+       "Definición de la base de datos",
+       true
+      ],
+      [
+       "Control de la seguridad de la base de datos",
+       true
+      ]
+     ],
+     "ex": "El DBMS permite definir la base (DDL), manipularla, controlar las transacciones y la concurrencia, la integridad y la seguridad. Diseñar el modelo es trabajo del diseñador, no del DBMS.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "varias",
+     "en": "Marcá las funciones del DBMS:",
+     "op": [
+      [
+       "Permitir crear aplicaciones de cualquier tipo y lenguaje de programación.",
+       false
+      ],
+      [
+       "Ofrecer posibilidad de respaldo y recuperación de los datos.",
+       true
+      ],
+      [
+       "Acceder al disco para extraer los datos almacenados.",
+       false
+      ],
+      [
+       "Restringir el acceso a usuarios no autorizados.",
+       true
+      ],
+      [
+       "Permitir definir estructuras e integridad en la base de datos.",
+       true
+      ]
+     ],
+     "ex": "Respaldo y recuperación, seguridad (control de acceso) y definición de estructuras e integridad son funciones del DBMS. El acceso físico al disco lo hace el sistema operativo (el DBMS le pide páginas). Las aplicaciones se escriben con otras herramientas.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "El DBMS es:",
+     "op": [
+      [
+       "Software que trabaja como backend en un sistema de BD.",
+       true
+      ],
+      [
+       "Software que trabaja como interfaz entre el usuario y la base de datos.",
+       true
+      ],
+      [
+       "Software que accede al disco para realizar las operaciones de entrada/salida.",
+       false
+      ],
+      [
+       "Un conjunto de aplicaciones para que el usuario final paramétrico escriba sus consultas.",
+       false
+      ]
+     ],
+     "ex": "El DBMS es el servidor (backend) y hace de intermediario entre los usuarios o las aplicaciones y los datos. La entrada/salida física la hace el sistema operativo; el usuario paramétrico no escribe consultas, usa aplicaciones ya hechas.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles son módulos del DBMS (según el esquema de componentes del DBMS)?",
+     "op": [
+      [
+       "Adm. de datos almacenados",
+       true
+      ],
+      [
+       "Comandos Privilegiados",
+       false
+      ],
+      [
+       "Optimizador de consultas",
+       true
+      ],
+      [
+       "Catálogo de la base de datos",
+       false
+      ],
+      [
+       "Compilador DDL",
+       true
+      ],
+      [
+       "Subsistema de Control de Concurrencia",
+       true
+      ],
+      [
+       "Compilador de Lenguaje Host",
+       false
+      ]
+     ],
+     "ex": "Son programas del DBMS el compilador DDL, el compilador de consultas y su optimizador, el administrador de datos almacenados y los subsistemas de concurrencia, respaldo y recuperación. Los comandos privilegiados son lo que escribe el DBA (una entrada), el catálogo son datos guardados y el compilador del lenguaje anfitrión es externo al DBMS.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Señalá la tarea que realiza el Compilador DDL:",
+     "op": [
+      [
+       "Recibe las sentencias de acceso a base de datos separadas de las correspondientes a un lenguaje de programación.",
+       false
+      ],
+      [
+       "Usa algoritmos e índices correctos para mejorar performance",
+       false
+      ],
+      [
+       "Puede reconfigurar y reordenar sentencias recibidas antes de ejecutarlas",
+       false
+      ],
+      [
+       "Atiende, analiza y ejecuta las sentencias escritas por el DBA.",
+       true
+      ]
+     ],
+     "ex": "El compilador DDL procesa las definiciones de esquema que escribe el DBA y guarda las descripciones en el catálogo. Mejorar la performance y reordenar es del optimizador; separar las sentencias del lenguaje anfitrión es del precompilador.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Señalá la tarea que realiza el Compilador de consultas:",
+     "op": [
+      [
+       "Reconfigura las sentencias DDL recibidas antes de ejecutarlas.",
+       false
+      ],
+      [
+       "Atiende, analiza y ejecuta las sentencias escritas por el DBA.",
+       false
+      ],
+      [
+       "Almacena los nombres de los archivos, nombres de campos, definiciones de seguridad y de integridad en el Diccionario de Datos.",
+       false
+      ],
+      [
+       "Analiza sintácticamente lo escrito por un usuario casual y los nombres de los elementos incluidos",
+       true
+      ]
+     ],
+     "ex": "El compilador de consultas recibe las consultas interactivas (del usuario casual), revisa la sintaxis y que existan las tablas y columnas nombradas, y las pasa a una forma interna.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Seleccioná la tarea que corresponde al Optimizador de Consultas:",
+     "op": [
+      [
+       "Atiende, analiza y ejecuta las sentencias escritas por el DBA.",
+       false
+      ],
+      [
+       "Almacena los nombres de los archivos, nombres de campos, definiciones de seguridad y de integridad en el Diccionario de Datos.",
+       false
+      ],
+      [
+       "Analiza sintácticamente lo escrito por un usuario casual y los nombres de los objetos incluidos.",
+       false
+      ],
+      [
+       "Puede reconfigurar y reordenar sentencias recibidas antes de ejecutarlas.",
+       true
+      ]
+     ],
+     "ex": "El optimizador reordena y combina operaciones, elige algoritmos e índices y arma el plan de ejecución más eficiente.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Señalá la información que se almacena en el diccionario de datos del sistema de base de datos:",
+     "op": [
+      [
+       "Nombres de todos los objetos definidos en cada base de datos.",
+       true
+      ],
+      [
+       "Definición de tipo de dato y nombre de los atributos de una tabla.",
+       true
+      ],
+      [
+       "Claves primarias y foráneas de las tablas creadas.",
+       true
+      ],
+      [
+       "Contenido de cada columna de una tabla.",
+       false
+      ],
+      [
+       "Valor de una clave primaria.",
+       false
+      ]
+     ],
+     "ex": "El diccionario (catálogo) guarda metadatos: las definiciones de los objetos, sus atributos, tipos y restricciones. Los valores de las filas son datos, no metadatos.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La naturaleza autodescriptiva de un sistema de bases de datos se logra por (opción única):",
+     "op": [
+      [
+       "El aislamiento entre programas y datos",
+       false
+      ],
+      [
+       "El procesamiento de transacciones multiusuario",
+       false
+      ],
+      [
+       "La completa definición de la estructura de la base de datos y sus restricciones",
+       true
+      ],
+      [
+       "La posibilidad de hacer consultas",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "La base guarda, además de los datos, su propia descripción (estructura y restricciones) en el catálogo. Eso la hace autodescriptiva.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El usuario final paramétrico interactúa con el DBMS al:",
+     "op": [
+      [
+       "utilizar los programas de aplicaciones que le corresponden",
+       true
+      ],
+      [
+       "escribir código de programación",
+       false
+      ],
+      [
+       "hacer uso de sentencias DDL",
+       false
+      ],
+      [
+       "ninguna de las opciones",
+       false
+      ],
+      [
+       "consultar el diccionario de datos",
+       false
+      ]
+     ],
+     "ex": "El usuario paramétrico (un cajero, un empleado de ventas) hace siempre las mismas operaciones con aplicaciones ya programadas (transacciones enlatadas).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "El usuario DBA es quien:",
+     "op": [
+      [
+       "Prueba los códigos ejecutables.",
+       false
+      ],
+      [
+       "Define el esquema conceptual en el DBMS.",
+       true
+      ],
+      [
+       "Interactúa con aplicaciones generadas por el programador de aplicaciones.",
+       false
+      ],
+      [
+       "Diseña las estructuras de datos a utilizar.",
+       false
+      ],
+      [
+       "Escribe sentencias DDL.",
+       true
+      ]
+     ],
+     "ex": "El DBA define los esquemas conceptual e interno con sentencias DDL, las restricciones, la seguridad y los procedimientos de respaldo. Probar programas es del programador; usar aplicaciones, del usuario final; elegir las estructuras es tarea del diseñador de la base.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Las desventajas de la redundancia son:",
+     "op": [
+      [
+       "Pérdida de espacio físico.",
+       true
+      ],
+      [
+       "Mayor inseguridad para la BD.",
+       false
+      ],
+      [
+       "Inconvenientes con las actualizaciones.",
+       true
+      ],
+      [
+       "Menor disponibilidad de datos.",
+       false
+      ],
+      [
+       "Posibles inconsistencias.",
+       true
+      ]
+     ],
+     "ex": "Guardar lo mismo en varios lugares ocupa más espacio, obliga a actualizar cada copia y, si una se olvida, los datos quedan inconsistentes.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Cuando dos tablas se relacionan entre sí con múltiples asociaciones (muchos a muchos):",
+     "op": [
+      [
+       "Las relaciones se definen en ambas tablas",
+       false
+      ],
+      [
+       "Deberá unirse las dos tablas en una única tabla",
+       false
+      ],
+      [
+       "Debe crearse otra tabla que relacione estas dos tablas",
+       true
+      ],
+      [
+       "Ninguna opción es correcta",
+       false
+      ]
+     ],
+     "ex": "Una relación N a N se resuelve con una tabla intermedia cuya PK está formada por las PK de las dos tablas (que además son FK).",
+     "fuente": "Formativas de años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "DDL, DML y DCL",
+   "descripcion": "A qué sublenguaje corresponde cada acción",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Elegí el tipo de instrucción que corresponde a la acción «agregar un nuevo estudiante»:",
+     "op": [
+      [
+       "DML",
+       true
+      ],
+      [
+       "DCL",
+       false
+      ],
+      [
+       "DDL",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "Insertar filas (INSERT) es manipulación de datos: DML.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Elegí el tipo de instrucción que corresponde a la acción «cambiar la dirección y teléfono de un cliente, por actualización de datos del mismo»:",
+     "op": [
+      [
+       "DDL",
+       false
+      ],
+      [
+       "DCL",
+       false
+      ],
+      [
+       "DML",
+       true
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "Modificar valores de filas (UPDATE) es DML.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Elegí el tipo de instrucción que corresponde a la acción «crear un índice para acelerar el acceso al archivo de exámenes»:",
+     "op": [
+      [
+       "DDL",
+       true
+      ],
+      [
+       "DML",
+       false
+      ],
+      [
+       "DCL",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "CREATE INDEX define un objeto de la base: DDL.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Elegí el tipo de instrucción que corresponde a la acción «agregar la restricción en la tabla Artículos: que stock de un artículo no puede ser menor a stock mínimo»:",
+     "op": [
+      [
+       "DCL",
+       false
+      ],
+      [
+       "DDL",
+       true
+      ],
+      [
+       "DML",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "Es un ALTER TABLE … ADD CONSTRAINT … CHECK: cambia la definición de la tabla, DDL.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Marcá las acciones que corresponden al lenguaje DML:",
+     "op": [
+      [
+       "Definir un atributo como PK.",
+       false
+      ],
+      [
+       "Borrar un producto de la tabla porque ya no se comercializa.",
+       true
+      ],
+      [
+       "Insertar un nuevo producto en la tabla.",
+       true
+      ],
+      [
+       "Quitar una clave foránea de una tabla.",
+       false
+      ],
+      [
+       "Cambiar derechos a un usuario.",
+       false
+      ]
+     ],
+     "ex": "DELETE e INSERT son DML. Definir o quitar una PK o una FK es DDL (ALTER TABLE). Los derechos son DCL (GRANT, REVOKE).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué sublenguaje corresponde «Asignar el derecho de borrar datos al usuario JJGuzman»?",
+     "op": [
+      [
+       "DCL",
+       true
+      ],
+      [
+       "DML",
+       false
+      ],
+      [
+       "DDL",
+       false
+      ]
+     ],
+     "ex": "GRANT DELETE ON … TO … es control de datos: DCL.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿A qué sublenguaje corresponde «Quitar la columna Observación de la tabla DetalleVentas»?",
+     "op": [
+      [
+       "DCL",
+       false
+      ],
+      [
+       "DML",
+       false
+      ],
+      [
+       "DDL",
+       true
+      ]
+     ],
+     "ex": "ALTER TABLE DetalleVentas DROP COLUMN Observacion cambia la estructura: DDL. En cambio, «eliminar los artículos no vendidos en el último año» es un DELETE: DML.",
+     "fuente": "Formativas de años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "Arquitectura ANSI/SPARC",
+   "descripcion": "Esquemas externo, conceptual e interno e independencia de datos",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "La independencia física de datos es la posibilidad de (opción única):",
+     "op": [
+      [
+       "Cambiar el esquema conceptual sin modificar los programas de aplicación",
+       false
+      ],
+      [
+       "Cambiar el esquema conceptual sin modificar los esquemas externos",
+       false
+      ],
+      [
+       "Cambiar el esquema interno sin modificar el esquema conceptual",
+       true
+      ],
+      [
+       "Cambiar el esquema conceptual sin modificar los esquemas externos y los programas de aplicación",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Física: se cambia cómo se guardan los datos (archivos, índices) y el esquema conceptual no se entera. Lógica: se cambia el conceptual sin tocar los externos ni los programas.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La independencia lógica de datos es la posibilidad de:",
+     "op": [
+      [
+       "Cambiar el esquema interno sin modificar el esquema conceptual",
+       false
+      ],
+      [
+       "Cambiar el esquema conceptual sin modificar solo los esquemas externos",
+       false
+      ],
+      [
+       "Cambiar el esquema conceptual sin modificar solo los programas de aplicación",
+       false
+      ],
+      [
+       "Cambiar el esquema conceptual sin modificar los esquemas externos y los programas de aplicación",
+       true
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Es la definición de Elmasri: cambiar el esquema conceptual (agregar un atributo, una tabla) sin cambiar los esquemas externos ni los programas que se apoyan en ellos.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La Independencia de datos se logra cuando (opción única):",
+     "op": [
+      [
+       "Se puede cambiar un esquema de nivel inferior, sin afectar el del nivel inmediato superior",
+       true
+      ],
+      [
+       "Se pueden modificar los programas de aplicación sin afectar la base de datos",
+       false
+      ],
+      [
+       "Se puede cambiar de DBMS sin modificar los programas de aplicación",
+       false
+      ],
+      [
+       "Se logra controlar la integridad de datos en la base de datos",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "En la arquitectura de tres niveles, cada nivel se puede cambiar sin afectar al de arriba: el interno sin tocar el conceptual (física) y el conceptual sin tocar los externos (lógica).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El esquema conceptual es:",
+     "op": [
+      [
+       "El esquema que describe las rutas de acceso a la base de datos",
+       false
+      ],
+      [
+       "El esquema al que pueden acceder los usuarios finales",
+       false
+      ],
+      [
+       "El esquema que mapea las entidades con su ubicación física",
+       false
+      ],
+      [
+       "Un esquema donde se definen las relaciones y sus restricciones",
+       true
+      ],
+      [
+       "La arquitectura de la base de datos",
+       false
+      ]
+     ],
+     "ex": "El conceptual describe toda la base para la comunidad de usuarios: tablas, atributos, relaciones y restricciones, sin detalles físicos. Las rutas de acceso son del interno y lo que ve cada usuario, del externo.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Señalá el esquema de la arquitectura ANSI/SPARC en el que se definen los índices de una tabla (una opción correcta):",
+     "op": [
+      [
+       "Esquema externo",
+       false
+      ],
+      [
+       "Esquema interno",
+       true
+      ],
+      [
+       "Esquema conceptual",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Los índices son estructuras físicas de acceso: van en el esquema interno.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Señalá el esquema de la arquitectura ANSI/SPARC en el que se define la vista de un gerente de la empresa donde está instalada una base de datos:",
+     "op": [
+      [
+       "Esquema conceptual",
+       false
+      ],
+      [
+       "Esquema interno",
+       false
+      ],
+      [
+       "Esquema externo",
+       true
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Cada grupo de usuarios ve la parte de la base que le interesa: es un esquema externo (una vista).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Señalá el esquema de la arquitectura ANSI/SPARC en el que se define la estructura de una tabla, con sus atributos y restricciones:",
+     "op": [
+      [
+       "Esquema interno",
+       false
+      ],
+      [
+       "Indistinto entre nivel interno y conceptual",
+       false
+      ],
+      [
+       "Esquema conceptual",
+       true
+      ],
+      [
+       "Esquema externo",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Tablas, atributos y restricciones son del esquema conceptual.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿El nivel interno en un DBMS es el encargado de vincular la definición de las bases de datos (tablas) y los datos almacenados (registros) con la forma específica que el SO almacena los datos físicamente?",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "El nivel interno describe el almacenamiento físico: cómo las tablas y registros se guardan en archivos, bloques e índices del sistema operativo.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    }
+   ]
+  },
+  {
+   "titulo": "Almacenamiento e índices",
+   "descripcion": "Jerarquía de almacenamiento, ficheros, bloques e índices",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "El almacenamiento principal es el encargado de persistir los datos para su posterior uso.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "El principal (memoria RAM, caché) es volátil: se pierde al cortar la energía. Los datos persisten en el secundario (discos).",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Es conveniente utilizar el almacenamiento terciario al (opción única):",
+     "op": [
+      [
+       "Leer una página de disco y recuperar el registro.",
+       false
+      ],
+      [
+       "Realizar un backup de la base de datos.",
+       true
+      ],
+      [
+       "Almacenar la base de datos.",
+       false
+      ],
+      [
+       "Ninguna de las opciones.",
+       false
+      ]
+     ],
+     "ex": "El terciario (cintas, discos ópticos) es lento y barato, fuera de línea: sirve para copias de seguridad y archivo histórico.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Cuando hay una solicitud de lectura de datos del disco, ¿qué pedido recibe el DBMS de parte de las aplicaciones? (una opción correcta)",
+     "op": [
+      [
+       "Información",
+       false
+      ],
+      [
+       "Páginas",
+       false
+      ],
+      [
+       "Tablas y registros",
+       true
+      ],
+      [
+       "Dirección de una página",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "La cadena es: la aplicación le pide registros (de tablas) al DBMS; el DBMS le pide páginas al administrador de archivos del SO; este le pide al administrador de disco los bloques físicos.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Cuando hay una solicitud de consultar datos de la base de datos, ¿qué pedido hace el DBMS al administrador de archivos del S.O.? (una opción correcta)",
+     "op": [
+      [
+       "Tablas y registros",
+       false
+      ],
+      [
+       "Dirección de una página",
+       false
+      ],
+      [
+       "Páginas",
+       true
+      ],
+      [
+       "Información",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "El DBMS trabaja con páginas: le pide al administrador de archivos la página que contiene el registro.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué componente del S.O. maneja la correspondencia entre páginas y localización física en el disco? (una opción correcta)",
+     "op": [
+      [
+       "Aplicaciones",
+       false
+      ],
+      [
+       "Administrador de archivos",
+       false
+      ],
+      [
+       "Administrador de disco",
+       true
+      ],
+      [
+       "DBMS",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "El administrador de archivos pide la página; el administrador de disco sabe en qué cilindro, pista y bloque está.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Señalá la conformación de la dirección física de un bloque en el disco (opción única):",
+     "op": [
+      [
+       "Número de disco + Número de cilindro + Número de pista",
+       false
+      ],
+      [
+       "Número de buffer + Número de cilindro + Número de bloque",
+       false
+      ],
+      [
+       "Número de clúster + Número de cilindro + Número de bloque",
+       false
+      ],
+      [
+       "Número de pista + Número de cilindro + Número de bloque",
+       true
+      ],
+      [
+       "Ninguna de las opciones.",
+       false
+      ]
+     ],
+     "ex": "La dirección de hardware de un bloque es cilindro, pista (superficie) y número de bloque dentro de la pista.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál opción es correcta respecto a los ficheros en un DBMS. Los ficheros pueden ser:",
+     "op": [
+      [
+       "De bloques extendidos, De bloques no extendidos. Ordenados. Desordenados.",
+       false
+      ],
+      [
+       "Ficheros extendidos, ficheros no extendidos y ficheros que utilizan técnicas de dispersión",
+       false
+      ],
+      [
+       "Ficheros de registros ordenados, ficheros de registros desordenados y ficheros que utilizan técnicas de dispersión",
+       true
+      ]
+     ],
+     "ex": "Por la organización de los registros, los ficheros son desordenados (heap), ordenados por un campo o dispersos (hashing). Extendida o no extendida es cómo entran los registros en los bloques, otra cosa.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Un fichero con organización de bloque no extendida es aquel que aloja los registros completando totalmente el bloque, es decir no desperdicia espacio de almacenamiento.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "No extendida: un registro no puede quedar partido entre dos bloques, así que al final del bloque queda espacio sin usar. La extendida es la que aprovecha todo el bloque partiendo registros.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Los índices son estructuras auxiliares que ayudan a guardar los datos en el disco de manera eficiente reduciendo la cantidad de espacio ocupado por las tablas.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Los índices aceleran la búsqueda de registros; no reducen el espacio, al contrario, ocupan espacio extra.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál es la opción correcta respecto a la clasificación de los índices.",
+     "op": [
+      [
+       "Índice Multinivel e Índice Superior",
+       false
+      ],
+      [
+       "Índice Secundario, Índice Principal e Índice Extendido",
+       false
+      ],
+      [
+       "Índice Principal, Índice Agrupado e Índice Hashing",
+       false
+      ],
+      [
+       "Índice Principal, Índice Secundario e Índice Agrupado",
+       true
+      ]
+     ],
+     "ex": "Los índices de un nivel son principales (sobre el campo clave de orden del fichero), agrupados (sobre un campo de orden no clave) y secundarios (sobre cualquier otro campo). Con ellos se arman los multinivel.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "El índice Principal (opción única):",
+     "op": [
+      [
+       "Tiene niveles de índices y toma al nivel anterior como conjunto ordenado.",
+       false
+      ],
+      [
+       "Posee una entrada al archivo índice por cada registro en el archivo de datos.",
+       false
+      ],
+      [
+       "Necesita que el archivo de datos esté ordenado y es escaso o no denso.",
+       true
+      ],
+      [
+       "Se utiliza cuando el archivo de datos ya posee un índice generado por otro atributo.",
+       false
+      ]
+     ],
+     "ex": "El principal se arma sobre el campo clave por el que está ordenado el fichero y tiene una entrada por bloque (el primer registro de cada bloque): es no denso.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuántos archivos índices principales puede haber para un archivo de datos ordenado?",
+     "op": [
+      [
+       "Uno",
+       true
+      ],
+      [
+       "Dos",
+       false
+      ],
+      [
+       "Los que quiera",
+       false
+      ],
+      [
+       "Uno por atributo",
+       false
+      ],
+      [
+       "Ninguna de las opciones",
+       false
+      ]
+     ],
+     "ex": "El fichero está ordenado físicamente por un solo campo: hay a lo sumo un índice principal (o uno agrupado). Secundarios puede haber varios.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Un fichero ordenado por un campo clave puede tener un índice principal y a la vez disponer de un índice secundario y otro agrupado.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Principal y agrupado se arman sobre el campo de orden del fichero (clave o no clave): o uno o el otro. Lo que sí puede tener, además, son índices secundarios.",
+     "fuente": "1º formativa DBMS · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "En el índice secundario los campos que lo conforman son:",
+     "op": [
+      [
+       "Valor del campo por el que se ordenó el fichero de datos y el puntero a registro",
+       false
+      ],
+      [
+       "Valor de un campo clave o no clave y puntero a bloque o registro",
+       true
+      ],
+      [
+       "Valor de la clave primaria del archivo y puntero al bloque",
+       false
+      ],
+      [
+       "Valor de la clave primaria y tantos punteros como valores repetidos haya en el archivo",
+       false
+      ],
+      [
+       "Valor de un campo no clave y puntero a bloque",
+       false
+      ]
+     ],
+     "ex": "El secundario se arma sobre un campo que no es el de orden; ese campo puede ser clave o no clave. Cada entrada tiene el valor y un puntero (a bloque o a registro).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "El índice Multinivel (opción única):",
+     "op": [
+      [
+       "Es un índice denso en todos los niveles.",
+       false
+      ],
+      [
+       "Tiene niveles y cada nivel es un índice del nivel anterior.",
+       true
+      ],
+      [
+       "Posee una entrada al archivo índice por cada registro en el archivo de datos.",
+       false
+      ],
+      [
+       "Se utiliza cuando el archivo de datos es muy pequeño.",
+       false
+      ],
+      [
+       "Ninguna de las opciones.",
+       false
+      ]
+     ],
+     "ex": "El primer nivel es un índice del fichero; el segundo, un índice (no denso) del primero, y así hasta que el último entra en un bloque.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "escribir",
+     "en": "El archivo Estudiantes tiene 15000 registros y se genera un índice denso por Apellido y Nombres (bloques de 8 KB, registros de longitud fija de 212 bytes, organización no extendida). ¿Cuántas filas tiene el archivo índice?",
+     "resp": [
+      "15000",
+      "15.000"
+     ],
+     "ph": "Cantidad de filas",
+     "ex": "Denso = una entrada por cada registro del archivo de datos: 15000 filas. El tamaño del bloque sirve para calcular cuántos bloques ocupa, no cuántas filas tiene.",
+     "fuente": "Formativas de años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "Bases de datos distribuidas",
+   "descripcion": "Fragmentación, replicación y localidades",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Si necesitáramos fragmentar verticalmente una relación, para una base de datos distribuida, ¿qué operación del álgebra relacional se debería usar? (opción única)",
+     "op": [
+      [
+       "Unión",
+       false
+      ],
+      [
+       "Selección",
+       false
+      ],
+      [
+       "División",
+       false
+      ],
+      [
+       "Intersección",
+       false
+      ],
+      [
+       "Proyección",
+       true
+      ]
+     ],
+     "ex": "Vertical = se reparten columnas: proyección (cada fragmento lleva la PK). Horizontal = se reparten filas: selección.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Marcá la operación del álgebra relacional que permitiría volver a armar una relación, de una base de datos distribuida, que está fragmentada verticalmente (opción única):",
+     "op": [
+      [
+       "Selección",
+       false
+      ],
+      [
+       "Unión",
+       false
+      ],
+      [
+       "Intersección",
+       false
+      ],
+      [
+       "Reunión",
+       true
+      ],
+      [
+       "Proyección",
+       false
+      ]
+     ],
+     "ex": "Los fragmentos verticales se juntan por la PK que comparten: reunión (join). Los horizontales se juntan con unión.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "En un entorno de bases de datos distribuidas, indicá cuáles afirmaciones son correctas:",
+     "op": [
+      [
+       "El usuario debe indicar en qué localidad está el dato que desea actualizar",
+       false
+      ],
+      [
+       "Todas las localidades cuentan con el mismo contenido de la base de datos",
+       false
+      ],
+      [
+       "Todas las localidades tienen que tener el mismo DBMS para poder funcionar",
+       false
+      ],
+      [
+       "Cada localidad es en sí un sistema de bases de datos",
+       true
+      ],
+      [
+       "Las localidades participan en transacciones locales y globales",
+       true
+      ]
+     ],
+     "ex": "Cada localidad tiene su propio sistema y puede hacer transacciones locales y participar de globales. Gracias a la transparencia, el usuario no indica la localidad; los contenidos pueden ser distintos y los DBMS también (sistemas heterogéneos).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "En un entorno de bases de datos distribuidas, indicá cuáles afirmaciones son correctas (otra versión):",
+     "op": [
+      [
+       "Puede haber réplicas totales o parciales de los datos",
+       true
+      ],
+      [
+       "Las localidades no cuentan con datos locales, sólo acceden a la base de datos central",
+       false
+      ],
+      [
+       "No es necesario que todas las localidades posean el mismo DBMS",
+       true
+      ],
+      [
+       "Tener un diseño con replicación no implica tener más disponibilidad de los datos",
+       false
+      ],
+      [
+       "Una localidad solo puede trabajar con los datos ubicados en la base de datos local",
+       false
+      ]
+     ],
+     "ex": "La replicación puede ser total o parcial y aumenta la disponibilidad. Los DBMS pueden ser distintos. Cada localidad tiene datos propios y puede acceder a los de las otras.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Indicá cuáles afirmaciones son correctas en un entorno de bases de datos distribuidas:",
+     "op": [
+      [
+       "Todas las localidades tienen que tener el mismo diseño y réplica",
+       false
+      ],
+      [
+       "La fragmentación vertical se hace con la operación del álgebra relacional: división",
+       false
+      ],
+      [
+       "Los usuarios deben indicar de qué localidad necesitan los datos",
+       false
+      ],
+      [
+       "Se necesita un DBMS para administrar la base de datos distribuida",
+       true
+      ],
+      [
+       "Hay un costo adicional de la transferencia de la información entre las localidades",
+       true
+      ]
+     ],
+     "ex": "Hace falta un DBMS distribuido que coordine las localidades, y mover datos por la red tiene un costo. La fragmentación vertical es con proyección; el usuario no indica localidades.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "En un entorno de bases de datos distribuidas, indicá cuáles afirmaciones son correctas (tercera versión):",
+     "op": [
+      [
+       "El DBMS debe administrar el diccionario de datos o catálogo del sistema",
+       true
+      ],
+      [
+       "Los datos de todas las localidades deben estar replicados en las bases de datos de las demás localidades",
+       false
+      ],
+      [
+       "El DBMS debe administrar las transacciones que se producen",
+       true
+      ],
+      [
+       "El usuario final debe conocer la estructura de la base de datos para solicitar la información que necesita",
+       false
+      ],
+      [
+       "Los usuarios deben saber en qué réplica se encuentra el dato que necesitan",
+       false
+      ]
+     ],
+     "ex": "El DBMS distribuido maneja el catálogo global (dónde está cada fragmento) y las transacciones distribuidas. No todo tiene que estar replicado, y el usuario no necesita saber dónde está cada dato.",
+     "fuente": "Formativas de años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "Modelo relacional e integridad",
+   "descripcion": "Claves, reglas de integridad, reglas de negocio y propiedades de las relaciones",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Una Clave candidata es (opción única):",
+     "op": [
+      [
+       "Un atributo o conjunto de ellos que permiten vincular una tabla con otra.",
+       false
+      ],
+      [
+       "Un atributo que forma parte del conjunto de atributos de una tabla utilizados como PK.",
+       false
+      ],
+      [
+       "Un atributo o conjunto de ellos que permiten encontrar rápidamente determinada fila buscada.",
+       false
+      ],
+      [
+       "Un atributo o conjunto de ellos que cumplen con las condiciones de minimalidad y unicidad.",
+       true
+      ],
+      [
+       "Un atributo o conjunto de ellos que permiten identificar a cada registro de una tabla y puede utilizarse como FK.",
+       false
+      ]
+     ],
+     "ex": "Clave candidata: identifica cada fila (unicidad) y no le sobra ningún atributo (minimalidad). De las candidatas se elige la PK.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Se tiene la entidad Clientes con dos claves candidatas: por un lado los atributos Tipo y Nro de documento y por otro el atributo Código de cliente. ¿Cuál de las dos opciones es mínima?",
+     "op": [
+      [
+       "Código de cliente porque es solo un atributo.",
+       false
+      ],
+      [
+       "Tipo y Nro de documento porque no es clave artificial.",
+       false
+      ],
+      [
+       "Ambas son mínimas.",
+       true
+      ],
+      [
+       "Ninguna opción es correcta.",
+       false
+      ]
+     ],
+     "ex": "Minimalidad no es «tener menos atributos»: es que no se pueda sacar ninguno sin perder la unicidad. Ni el tipo ni el número solos identifican al cliente, así que el par es mínimo; el código también.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Considerando el enunciado «Todos los profesionales de la clínica son médicos. De todos ellos se conoce el tipo y número de documento. Todos los médicos cuentan con matrícula profesional. Todos los médicos tienen número de legajo.», ¿cuál de las afirmaciones es correcta?",
+     "op": [
+      [
+       "Tanto legajo, como tipo y número de documento, como matrícula, son claves candidatas.",
+       true
+      ],
+      [
+       "Tanto legajo, como tipo y número de documento, como matrícula, son claves simultáneas.",
+       false
+      ],
+      [
+       "Tanto legajo, como tipo y número de documento, como matrícula, son claves foráneas.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Cada una identifica a un médico y es mínima: las tres son candidatas. Se elige una como PK y las otras quedan como claves alternativas (UNIQUE).",
+     "fuente": "1º formativa · aula virtual 2024"
+    },
+    {
+     "tipo": "una",
+     "en": "La clave primaria puede estar compuesta por un conjunto de atributos. Si este conjunto es muy grande, por ejemplo de más de 3 atributos, se puede registrar Nulo en alguno de los atributos que la componen para agilizar la carga de datos.",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Regla de integridad de entidad: ningún atributo de la PK puede ser nulo, sea simple o compuesta.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Puede haber una tabla donde la clave primaria esté formada por todos los atributos de ella.",
+     "op": [
+      [
+       "Verdadero",
+       true
+      ],
+      [
+       "Falso",
+       false
+      ]
+     ],
+     "vf": true,
+     "ex": "Pasa en tablas que solo relacionan (por ejemplo, ALUMNOS_X_MATERIA con legajo y código de materia): la combinación completa es la que identifica.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La regla de integridad referencial dice que:",
+     "op": [
+      [
+       "La clave foránea debe referenciar a un atributo que es clave primaria de la relación referenciada",
+       false
+      ],
+      [
+       "Si la clave foránea tiene un valor, este debe coincidir con un valor de la clave primaria en la relación referenciada",
+       true
+      ],
+      [
+       "Las claves foráneas no pueden ser nulas",
+       false
+      ],
+      [
+       "Las claves foráneas en parte pueden ser nulas",
+       false
+      ],
+      [
+       "Ninguna de las otras opciones",
+       false
+      ]
+     ],
+     "ex": "La FK puede ser nula (si el negocio lo permite), pero si tiene valor ese valor tiene que existir como PK en la tabla referenciada.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Entre el conjunto de restricciones denominadas reglas de negocio se pueden citar:",
+     "op": [
+      [
+       "El valor del atributo nota en la facultad es numérico y asume valores entre 1 y 10",
+       true
+      ],
+      [
+       "Definir que un cliente no puede comprar más de 10000 en cuenta corriente",
+       true
+      ],
+      [
+       "La clave primaria no puede aceptar valores nulos",
+       false
+      ],
+      [
+       "Concordancia del valor de la clave foránea con la clave primaria en otra tabla",
+       false
+      ]
+     ],
+     "ex": "Las reglas de negocio (restricciones semánticas) dependen de cada organización: el rango de la nota, el límite de crédito. Que la PK no sea nula (integridad de entidad) y que la FK coincida con una PK (integridad referencial) valen para cualquier base relacional.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Entre el conjunto de restricciones denominadas reglas de negocio se pueden citar (otra versión):",
+     "op": [
+      [
+       "Restringir que el monto mínimo para una caja de ahorro sea 7000",
+       true
+      ],
+      [
+       "Concordancia del valor de la clave foránea con clave primaria",
+       false
+      ],
+      [
+       "Definir que la calificación de un cliente puede ser: Buena, Regular o Excelente",
+       true
+      ],
+      [
+       "Definir que el stock de un artículo no puede ser menor que cero",
+       true
+      ],
+      [
+       "Especificar que la clave primaria no puede ser repetida",
+       false
+      ]
+     ],
+     "ex": "Monto mínimo, valores posibles de la calificación y stock no negativo son decisiones del negocio. La concordancia FK-PK y la unicidad de la PK son reglas propias del modelo relacional.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Ejemplos de las reglas de negocio son:",
+     "op": [
+      [
+       "Determinar que sólo se vende a clientes registrados",
+       true
+      ],
+      [
+       "Definir que ningún atributo de la clave primaria puede asumir valor nulo",
+       false
+      ],
+      [
+       "Especificar que el valor de la clave foránea debe coincidir con un valor de clave primaria en otra tabla.",
+       false
+      ],
+      [
+       "Definir que la clave primaria puede ser nula",
+       false
+      ],
+      [
+       "Especificar que nunca un empleado debe ganar más que el gerente general.",
+       true
+      ]
+     ],
+     "ex": "Vender solo a clientes registrados y el tope de sueldo son reglas de esa organización. Las de PK y FK son integridad de entidad y referencial; «la PK puede ser nula» directamente está mal.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de los siguientes elementos de una base de datos pueden ser utilizados para asegurar restricciones semánticas o reglas de negocio?",
+     "op": [
+      [
+       "Tabla",
+       false
+      ],
+      [
+       "Vista",
+       false
+      ],
+      [
+       "Índice",
+       false
+      ],
+      [
+       "Aserción",
+       true
+      ],
+      [
+       "Trigger",
+       true
+      ]
+     ],
+     "ex": "Las restricciones semánticas que no entran en la definición de una tabla se aseguran con aserciones (CREATE ASSERTION) y con disparadores (triggers).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Señalá las características o propiedades de las relaciones que encuentres entre las opciones:",
+     "op": [
+      [
+       "Las relaciones pueden tener tuplas repetidas en situaciones especiales",
+       false
+      ],
+      [
+       "Los atributos mantienen el orden de creación",
+       false
+      ],
+      [
+       "En cada intersección de tupla y columna se encuentra una estructura de datos",
+       false
+      ],
+      [
+       "Cada valor que conforma a una tupla es atómico",
+       true
+      ],
+      [
+       "Las tuplas de una relación no poseen ordenamiento",
+       true
+      ]
+     ],
+     "ex": "Una relación es un conjunto: no tiene tuplas repetidas ni orden de tuplas (ni de atributos), y cada valor es atómico.",
+     "fuente": "Formativas de años anteriores"
+    }
+   ]
+  },
+  {
+   "titulo": "Álgebra relacional",
+   "descripcion": "Selección, proyección, unión, intersección, producto y reuniones",
+   "preguntas": [
+    {
+     "tipo": "una",
+     "en": "Marcá cuál de las siguientes afirmaciones es correcta (una sola opción):",
+     "op": [
+      [
+       "La selección se emplea para obtener de una relación un subconjunto de atributos",
+       false
+      ],
+      [
+       "La selección se emplea para obtener las tuplas duplicadas de una relación",
+       false
+      ],
+      [
+       "La selección se emplea para obtener, de una relación, un subconjunto de tuplas que representan las tuplas en común con otra relación",
+       false
+      ],
+      [
+       "La selección se emplea para obtener un subconjunto de tuplas de una relación que cumplen con una o varias condiciones dadas",
+       true
+      ],
+      [
+       "Ninguna de las opciones es correcta.",
+       false
+      ]
+     ],
+     "ex": "Selección (σ) filtra filas por una condición. Elegir columnas es proyección (π); las tuplas en común son la intersección.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Marcá cuál de las siguientes afirmaciones sobre la intersección es correcta (una sola opción):",
+     "op": [
+      [
+       "La intersección es una operación binaria que devuelve como resultado una relación que contiene todas las tuplas de ambas relaciones, eliminando las duplicadas",
+       false
+      ],
+      [
+       "La intersección es una operación binaria que devuelve como resultado una relación que contiene las tuplas de la primera relación que no están en la segunda",
+       false
+      ],
+      [
+       "La intersección es una operación binaria que devuelve como resultado una relación que contiene las tuplas en común de ambas relaciones",
+       true
+      ],
+      [
+       "La intersección es una operación binaria que devuelve como resultado una relación que contiene las tuplas de la segunda relación que no están en la primera",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Intersección: las tuplas que están en las dos (relaciones compatibles con la unión). Todas sin repetir es la unión; las de una que no están en la otra, la diferencia.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Marcá cuál de las siguientes afirmaciones sobre la unión es correcta (una sola opción):",
+     "op": [
+      [
+       "La unión es una operación binaria que devuelve como resultado una relación que contiene todas las tuplas de ambas relaciones, eliminando las duplicadas",
+       true
+      ],
+      [
+       "La unión es una operación binaria que devuelve como resultado una relación que contiene las tuplas en común de ambas relaciones.",
+       false
+      ],
+      [
+       "La unión es una operación binaria que devuelve como resultado una relación que contiene las tuplas de la primera relación que no están en la segunda.",
+       false
+      ],
+      [
+       "La unión es una operación binaria que devuelve como resultado una relación que contiene las tuplas de la segunda relación que no están en la primera",
+       false
+      ],
+      [
+       "Ninguna de las otras opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "Unión: todas las tuplas de las dos relaciones (compatibles), sin repetidas.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "El producto cartesiano es una operación binaria con las siguientes características:",
+     "op": [
+      [
+       "Selecciona los atributos de una relación",
+       false
+      ],
+      [
+       "No aplica condiciones para trabajar con las tuplas",
+       true
+      ],
+      [
+       "Selecciona las tuplas que cumplen con condiciones determinadas",
+       false
+      ],
+      [
+       "Devuelve todas las posibles combinaciones de tuplas.",
+       true
+      ],
+      [
+       "Concatena solamente relaciones que son compatibles respecto a la Unión",
+       false
+      ]
+     ],
+     "ex": "El producto cartesiano combina cada tupla de una relación con cada tupla de la otra, sin condición y sin pedir compatibilidad.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "¿Cuáles de las siguientes afirmaciones son características de la operación reunión o concatenación?",
+     "op": [
+      [
+       "Se utiliza para combinar dos tuplas por una condición indicada",
+       true
+      ],
+      [
+       "Contiene solamente atributos no comunes entre las relaciones",
+       false
+      ],
+      [
+       "Se utiliza para combinar tuplas con todas las combinaciones posibles",
+       false
+      ],
+      [
+       "La relación entre dos tuplas se hace en base a atributos en común.",
+       true
+      ],
+      [
+       "Se utiliza para eliminar filas duplicadas",
+       false
+      ]
+     ],
+     "ex": "La reunión combina tuplas de dos relaciones que cumplen una condición sobre atributos en común (es un producto cartesiano seguido de una selección). Todas las combinaciones es el producto cartesiano.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La Reunión o Concatenación Natural (NATURAL JOIN) requiere para efectuarse que (una sola opción):",
+     "op": [
+      [
+       "Los atributos sean complementarios entre sí.",
+       false
+      ],
+      [
+       "Los atributos se encuentren en el mismo orden dentro de cada relación",
+       false
+      ],
+      [
+       "Ambos deben existir pero con distinto nombre y dominio, según la definición estándar.",
+       false
+      ],
+      [
+       "Los atributos involucrados deben tener el mismo nombre en ambas relaciones, según la definición estándar.",
+       true
+      ],
+      [
+       "Los atributos tengan nombres distintos pero basados en el mismo dominio.",
+       false
+      ]
+     ],
+     "ex": "La natural iguala los atributos que se llaman igual en las dos relaciones y deja una sola copia de cada uno.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "La reunión o concatenación externa es (una sola opción):",
+     "op": [
+      [
+       "Es una operación del álgebra relacional que devuelve solamente las tuplas que no cumplen con el criterio de concatenación",
+       false
+      ],
+      [
+       "Es una operación que selecciona todas las combinaciones posibles entre las tuplas de ambas relaciones",
+       false
+      ],
+      [
+       "No es una operación válida del álgebra relacional",
+       false
+      ],
+      [
+       "Es una operación del álgebra relacional que devuelve las tuplas que cumplen con la condición y aquellas deseadas que no cumplen.",
+       true
+      ],
+      [
+       "Ninguna de las opciones es correcta",
+       false
+      ]
+     ],
+     "ex": "La externa devuelve lo mismo que la interna más las tuplas de una (o de las dos) relaciones que no tienen pareja, completadas con nulos.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "La reunión o concatenación externa se clasifica en:",
+     "op": [
+      [
+       "Reunión o Concatenación Externa Izquierda (LEFT JOIN) cuando devuelve las tuplas que cumplen el criterio y las tuplas de la relación de la izquierda que no cumplen con el criterio",
+       true
+      ],
+      [
+       "Reunión o Concatenación Externa Exclusiva (EXCLUSIVE JOIN), cuando devuelve solamente las tuplas que no cumplen con el criterio de concatenación",
+       false
+      ],
+      [
+       "Reunión o Concatenación Externa Inclusiva (INCLUSIVE JOIN) cuando devuelve las tuplas que se encuentran en ambas relaciones.",
+       false
+      ],
+      [
+       "Reunión o Concatenación Externa Derecha (RIGHT JOIN) cuando devuelve las tuplas que cumplen el criterio y las tuplas de la relación de la derecha que no cumplen con el criterio",
+       true
+      ],
+      [
+       "Reunión o Concatenación Externa Completa (FULL JOIN) cuando devuelve las tuplas que cumplen el criterio y las tuplas de ambas relaciones que no cumplen con el criterio.",
+       true
+      ]
+     ],
+     "ex": "Son tres: izquierda, derecha y completa. «Exclusiva» e «inclusiva» no existen.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Señalá la opción correcta respecto a la operación que permite concatenar tuplas (una sola opción):",
+     "op": [
+      [
+       "Reunión o concatenación con FULL JOIN",
+       false
+      ],
+      [
+       "Reunión o concatenación con RIGHT JOIN",
+       false
+      ],
+      [
+       "Reunión o concatenación con EQUIJOIN",
+       false
+      ],
+      [
+       "Reunión o concatenación con LEFT JOIN",
+       false
+      ],
+      [
+       "Todas las opciones son correctas",
+       true
+      ]
+     ],
+     "ex": "Todas son reuniones: la equirreunión (interna, con «=») y las externas izquierda, derecha y completa.",
+     "fuente": "Formativas de años anteriores"
+    }
+   ]
+  }
+ ]
+}
