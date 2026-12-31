@@ -1134,6 +1134,15 @@
   .mt-parte.dib h3{font-size:1.35rem}
   .mt-sub{display:block;margin-top:3px;color:var(--muted);font-size:.875rem;line-height:1.4}
   .mt-parte.dib .mt-ir{top:calc(50% - 9px)}
+  /* Con lugar (la fila de tarjetas mide 1060 px o más, unos 350 por tarjeta), el dibujo va al costado: la tarjeta queda a
+     la mitad de alto y el dibujo llena su cuadro */
+  .mt-partes.dibs{container-type:inline-size}
+  @container (min-width:1060px){
+    .mt-partes.dibs > .mt-parte.dib{flex-direction:row}
+    .mt-partes.dibs .mt-dib{flex:none;width:36%;height:auto;min-height:118px}
+    .mt-partes.dibs .mt-dib svg{height:66px;max-width:82%}
+    .mt-partes.dibs .mt-txt{flex:1;align-self:center;padding:14px 40px 14px 20px}
+  }
   .tono-azul{--t-bg:#e5ebf1;--t-ink:#3f6285}
   .tono-ocre{--t-bg:#f1e8d3;--t-ink:#8a6623}
   .tono-verde{--t-bg:#e2eadb;--t-ink:#4a6d44}
@@ -1332,7 +1341,7 @@
     .comis-fila > span::before,.comis-reco::before{content:attr(data-l);display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   }
   /* Comisiones en corto (opcional, «comisionesCortas»): un renglón por comisión (comisión y turno, apellidos de los
-     profes y el comentario, que llega hasta el final); «Recomendada» y la asistencia, como etiquetas solo si hay dato */
+     profes y el comentario); «Recomendada» y la asistencia, como etiquetas pegadas al comentario, solo si hay dato */
   .cm-tabla{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .cm{display:grid;grid-template-columns:122px 176px minmax(0,1fr);gap:20px;align-items:center;padding:12px 20px;font-size:.9rem;line-height:1.45}
   .cm + .cm{border-top:1px solid var(--line)}
@@ -1341,17 +1350,18 @@
   .cm-cod small{color:var(--muted);font-size:.82rem}
   .cm-prof{font-weight:500}
   .cm-com{display:flex;align-items:center;gap:12px;min-width:0}
-  .cm-txt{flex:1;min-width:0;color:var(--text2)}
+  .cm-txt{flex:0 1 auto;min-width:0;color:var(--text2)}
   .cm-txt b{font-weight:600;color:var(--text);margin-right:2px}
   .cm-txt small{color:var(--muted)}
-  .cm-etis{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none}
+  .cm-etis{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+  .cm-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .cm-h .asis{position:relative;top:-2px}
   .cm-tag{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
   .cm-tag.no{background:var(--rojo-f);color:var(--rojo)}
   @media (max-width:760px){
     .cm{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 16px}
     .cm-com{flex-direction:column;align-items:flex-start;gap:6px}
     .cm-etis{justify-content:flex-start}
-    .cm-txt .comis-vacio{display:none}
   }
   .back{color:var(--muted)}
 
@@ -8346,29 +8356,29 @@ const MATERIAS = {
     comisionesCortas: true,
     comisionesNota: "El examen es el mismo en todas las comisiones; lo que cambia es cómo explica y corrige cada profe.",
     comisiones: [
-      { comision: "3K1", horario: "Mañana", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
+      { comision: "3K1", horario: "Mañana", profesor: "Judith Meles", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
       { comision: "3K1", horario: "Mañana", profesor: "Valeria Abdala", rol: "Práctico (JTP)" },
-      { comision: "3K2", horario: "Mañana", profesor: "Cecilia Massano", rol: "Teórico", examen: "Unificado: el mismo para todas" },
+      { comision: "3K2", horario: "Mañana", profesor: "Cecilia Massano", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas" },
       { comision: "3K2", horario: "Mañana", profesor: "Valeria Abdala", rol: "Práctico (JTP)" },
-      { comision: "3K3", horario: "Mañana", profesor: "Marcela Cattaneo", rol: "Teórico", examen: "Unificado: el mismo para todas", recomendada: true, motivo: "La mejor comisión: Cattaneo corrige a favor y Vélez es el mejor práctico.", comentario: "Excelente: corrige a favor." },
+      { comision: "3K3", horario: "Mañana", profesor: "Marcela Cattaneo", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", recomendada: true, motivo: "La mejor comisión: Cattaneo corrige a favor y Vélez es el mejor práctico.", comentario: "Excelente: corrige a favor." },
       { comision: "3K3", horario: "Mañana", profesor: "Germán Vélez", rol: "Práctico (JTP)", comentario: "El mejor práctico de la cátedra: explica bien y corrige justo." },
       { comision: "3K3", horario: "Mañana", profesor: "Federico Mizzau Anadón", rol: "Ayudante" },
-      { comision: "3K4", horario: "Noche", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
+      { comision: "3K4", horario: "Noche", profesor: "Judith Meles", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
       { comision: "3K4", horario: "Noche", profesor: "María Sol Vega", rol: "Práctico (JTP)" },
       { comision: "3K4", horario: "Noche", profesor: "Federico Mizzau Anadón", rol: "Ayudante de 1ra" },
-      { comision: "3K5", horario: "Noche", profesor: "Laura Covaro", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Es como hablar con una pared y te mata corrigiendo." },
+      { comision: "3K5", horario: "Noche", profesor: "Laura Covaro", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", comentario: "Es como hablar con una pared y te mata corrigiendo." },
       { comision: "3K5", horario: "Noche", profesor: "María Sol Vega", rol: "Práctico (JTP)" },
       { comision: "3K5", horario: "Noche", profesor: "Georgina González", rol: "Ayudante de 1ra" },
       { comision: "3K5", horario: "Noche", profesor: "Silvia Pereyra", rol: "Ayudante de 1ra" },
-      { comision: "3K5A", horario: "Noche", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", recomendada: true, motivo: "Por Vélez, el mejor práctico; Meles explica bien, pero te mata corrigiendo.", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
+      { comision: "3K5A", horario: "Noche", profesor: "Judith Meles", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", recomendada: true, motivo: "Por Vélez, el mejor práctico; Meles explica bien, pero te mata corrigiendo.", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
       { comision: "3K5A", horario: "Noche", profesor: "Germán Vélez", rol: "Práctico (JTP)", comentario: "El mejor práctico de la cátedra: explica bien y corrige justo." },
       { comision: "3K5A", horario: "Noche", profesor: "María Salomé Sánchez Cassia", rol: "Ayudante de 1ra", comentario: "Es una pared: no tiene sentido discutirle nada." },
-      { comision: "3K6", horario: "Noche", profesor: "Liz Jeinson", rol: "Teórico", examen: "Unificado: el mismo para todas" },
+      { comision: "3K6", horario: "Noche", profesor: "Liz Jeinson", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas" },
       { comision: "3K6", horario: "Noche", profesor: "Inés Haefeli", rol: "Práctico (JTP)", comentario: "Explica bien." },
-      { comision: "3K7", horario: "Tarde", profesor: "Liz Jeinson", rol: "Teórico", examen: "Unificado: el mismo para todas" },
+      { comision: "3K7", horario: "Tarde", profesor: "Liz Jeinson", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas" },
       { comision: "3K7", horario: "Tarde", profesor: "Inés Haefeli", rol: "Práctico (JTP)", comentario: "Explica bien." },
       { comision: "3K7", horario: "Tarde", profesor: "Valeria Abdala", rol: "Ayudante de 1ra" },
-      { comision: "3K90", horario: "Intensivo", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
+      { comision: "3K90", horario: "Intensivo", profesor: "Judith Meles", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
       { comision: "3K90", horario: "Intensivo", profesor: "María Sol Zanel", rol: "Práctico (JTP)" }
     ],
     parciales: [
@@ -10943,9 +10953,9 @@ function comisiones(lista, nota){
 }
 
 /* Comisiones en corto: un renglón por comisión, en el orden en que se cargaron: la comisión y el turno, los apellidos de
-   los profes de teoría y de práctica (al pasar el mouse, el nombre entero y el rol), y el comentario, que ocupa el resto
-   del ancho. «Recomendada» y la asistencia van como etiquetas al final del renglón, solo cuando hay dato, así no quedan
-   columnas vacías. El comentario es el «motivo» de la comisión si hay; si no, el comentario corto de cada profe, con su
+   los profes de teoría y de práctica (al pasar el mouse, el nombre entero y el rol), y el comentario. «Recomendada» y la
+   asistencia van como etiquetas pegadas al comentario, solo cuando hay dato; si la asistencia es la misma en todas, va
+   una sola vez al lado del título. El comentario es el «motivo» de la comisión si hay; si no, el comentario corto de cada profe, con su
    apellido en negrita. No se despliega */
 function comisionesCortas(lista, nota){
   const grupos = [];
@@ -10957,11 +10967,19 @@ function comisionesCortas(lista, nota){
   const y = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}` : a[0] || "";
   const esAyud = p => /^ayudante/i.test(p.rol || "");
   const reco = g => (g.profes.find(p => p.recomendada !== undefined) || {}).recomendada;
-  const asistencia = g => {
+  // La asistencia de la comisión: true, false, "mixta" (según el profe) o undefined si no se sabe. Si es la misma en
+  // todas, se dice una sola vez al lado del título; si no, va en la fila de cada una
+  const valAs = g => {
     const v = g.profes.filter(p => p.asistencia !== undefined).map(p => p.asistencia);
-    if(!v.length) return "";
-    if(!v.every(x => x === v[0])) return `<span class="asis">Asistencia según el profe</span>`;
-    return `<span class="asis ${v[0] ? "si" : "no"}">${v[0] ? "Toma asistencia" : "No toma asistencia"}</span>`;
+    return !v.length ? undefined : v.every(x => x === v[0]) ? v[0] : "mixta";
+  };
+  const vals = grupos.map(valAs);
+  const igual = vals.length > 0 && vals.every(v => typeof v === "boolean" && v === vals[0]);
+  const asistencia = g => {
+    const v = valAs(g);
+    if(igual || v === undefined) return "";
+    if(v === "mixta") return `<span class="asis">Asistencia según el profe</span>`;
+    return `<span class="asis ${v ? "si" : "no"}">${v ? "Toma asistencia" : "No toma asistencia"}</span>`;
   };
   // El examen se nombra solo si no es el mismo en todas (si es el mismo, lo dice la nota)
   const examenes = new Set(grupos.map(g => (g.profes.find(p => p.examen) || {}).examen || ""));
@@ -10976,12 +10994,12 @@ function comisionesCortas(lista, nota){
         <div class="cm">
           <span class="cm-cod"><b>${esc(g.comision)}</b>${g.horario ? `<small>${esc(g.horario)}</small>` : ""}</span>
           <span class="cm-prof" title="${esc(profes.map(p => p.profesor + (p.rol ? ` (${p.rol})` : "")).join(" · "))}">${esc(y([...new Set(profes.map(p => apellido(p.profesor)))]))}</span>
-          <span class="cm-com"><span class="cm-txt">${idea || `<span class="comis-vacio">—</span>`}${ex && examenes.size > 1 ? ` <small>· Examen: ${esc(ex)}</small>` : ""}</span>${etiquetas ? `<span class="cm-etis">${etiquetas}</span>` : ""}</span>
+          <span class="cm-com"><span class="cm-txt">${idea}${ex && examenes.size > 1 ? ` <small>· Examen: ${esc(ex)}</small>` : ""}</span>${etiquetas ? `<span class="cm-etis">${etiquetas}</span>` : ""}</span>
         </div>`;
   }).join("");
   return `
     <section class="comis" id="comis">
-      <h2>Comisiones</h2>
+      <div class="cm-h"><h2>Comisiones</h2>${igual ? `<span class="asis ${vals[0] ? "si" : "no"}">${vals[0] ? "Todas toman asistencia" : "No toman asistencia"}</span>` : ""}</div>
       ${nota ? `<p class="comis-nota">${esc(nota)}</p>` : ""}
       <div class="cm-tabla">${filas}
       </div>
