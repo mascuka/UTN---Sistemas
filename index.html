@@ -1270,6 +1270,9 @@
   /* Dentro de una materia el contenido va más angosto (el plan usa todo el ancho) */
   #app.angosto{max-width:1120px}
   .pie.angosto{max-width:1120px}
+  /* La portada de una materia con tarjetas con dibujo usa el ancho de las otras páginas (1560 px): tres tarjetas anchas
+     por fila y las comisiones en un renglón, sin espacio vacío a los costados */
+  #app.angosto:has(.mt-partes.dibs){max-width:1560px}
   .card.compacta p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
   /* Comisiones de la materia */
@@ -1333,7 +1336,6 @@
   .cm-tabla{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .cm{display:grid;grid-template-columns:122px 176px minmax(0,1fr);gap:20px;align-items:center;padding:12px 20px;font-size:.9rem;line-height:1.45}
   .cm + .cm{border-top:1px solid var(--line)}
-  .cm.cm-si{background:linear-gradient(90deg,var(--ok-soft),transparent 60%)}
   .cm-cod{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
   .cm-cod b{font-weight:600}
   .cm-cod small{color:var(--muted);font-size:.82rem}
@@ -1347,7 +1349,6 @@
   .cm-tag.no{background:var(--rojo-f);color:var(--rojo)}
   @media (max-width:760px){
     .cm{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 16px}
-    .cm.cm-si{background:linear-gradient(180deg,var(--ok-soft),transparent 80%)}
     .cm-com{flex-direction:column;align-items:flex-start;gap:6px}
     .cm-etis{justify-content:flex-start}
     .cm-txt .comis-vacio{display:none}
@@ -8337,6 +8338,10 @@ const MATERIAS = {
   // El 3º Parcial es de patrones de diseño: cada patrón es un grupo del material (por ahora, Iterator).
   // Archivos en material/diseno-de-sistemas-de-informacion/
   23: {
+    condiciones: {
+      directa: 7,
+      aclaracion: "La materia se promociona con 7: con esa nota se aprueba directo, sin rendir el final."
+    },
     comisionesCortas: true,
     comisionesNota: "El examen es el mismo en todas las comisiones; lo que cambia es cómo explica y corrige cada profe.",
     comisiones: [
@@ -10859,7 +10864,7 @@ function viewMateria(m){
 
   // Las partes (parciales, TPI, final…) como tarjetas simples, solo con el título; las secciones sueltas (cuestionarios) como filas abajo
   const partes = c.parciales.length ? `
-    <div class="mt-partes" style="--cols:${colsPartes(c.parciales.length)}">${c.parciales.map((p, i) => `
+    <div class="mt-partes${c.parciales.some(p => p.dibujo && DIBUJOS[p.dibujo]) ? " dibs" : ""}" style="--cols:${colsPartes(c.parciales.length)}">${c.parciales.map((p, i) => `
       ${tarjetaParte(m, p, i)}`).join("")}</div>` : "";
   const filas = [
     ...(c.secciones || []).map(x => ({ go: `m${m.n}/${x.id}`, ic: iconoSeccion(x.id), t: x.titulo, d: x.descripcion })),
@@ -10967,7 +10972,7 @@ function comisionesCortas(lista, nota){
     const r = reco(g), as = asistencia(g);
     const etiquetas = `${r === undefined ? "" : `<span class="cm-tag${r ? "" : " no"}">${r ? "Recomendada" : "No recomendada"}</span>`}${as}`;
     return `
-        <div class="cm${r ? " cm-si" : ""}">
+        <div class="cm">
           <span class="cm-cod"><b>${esc(g.comision)}</b>${g.horario ? `<small>${esc(g.horario)}</small>` : ""}</span>
           <span class="cm-prof" title="${esc(profes.map(p => p.profesor + (p.rol ? ` (${p.rol})` : "")).join(" · "))}">${esc(y([...new Set(profes.map(p => apellido(p.profesor)))]))}</span>
           <span class="cm-com"><span class="cm-txt">${idea || `<span class="comis-vacio">—</span>`}${ex && examenes.size > 1 ? ` <small>· Examen: ${esc(ex)}</small>` : ""}</span>${etiquetas ? `<span class="cm-etis">${etiquetas}</span>` : ""}</span>
