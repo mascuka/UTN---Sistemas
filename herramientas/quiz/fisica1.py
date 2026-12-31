@@ -479,7 +479,8 @@ U.append(('Cinemática', 'Gráficos x–t y v–t, MRU y MRUV, encuentro, caída
     num('El gráfico v–t de un móvil: <b>20 m/s</b> constante de 0 a 5 s; sube en línea recta hasta <b>40 m/s</b> en t = 10 s; baja en línea recta hasta <b>0</b> en t = 14 s. a) ¿Cuánto vale la aceleración en t = 3 s, 7 s y 12 s? b) ¿Qué distancia recorrió de 0 a 14 s?',
         f'a) {r("0")}; {r("4")} m/s²; {r("−10")} m/s². b) {r("330")} m',
         'La aceleración es la pendiente del gráfico v–t: a(3) = 0; a(7) = (40 − 20)/5 = <b>4 m/s²</b>; a(12) = (0 − 40)/4 = <b>−10 m/s²</b>.<br>'
-        'La distancia es el área bajo la curva: 20·5 + (20 + 40)/2·5 + 40·4/2 = 100 + 150 + 80 = <b>330 m</b>.<br>v(t): 20 en [0,5]; 20 + 4(t − 5) en [5,10]; 40 − 10(t − 10) en [10,14].', EJ),
+        'La distancia es el área bajo la curva: 20·5 + (20 + 40)/2·5 + 40·4/2 = 100 + 150 + 80 = <b>330 m</b>.<br>v(t): 20 en [0,5]; 20 + 4(t − 5) en [5,10]; 40 − 10(t − 10) en [10,14].', EJ,
+        img='quiz/img/fisica1/grafico-v-t.png'),
     una('En un gráfico posición–tiempo, ¿qué representa la pendiente de la recta tangente en un instante?', ['*La velocidad instantánea', 'La aceleración', 'La distancia recorrida', 'El tiempo transcurrido'],
         'v = dx/dt: la pendiente de x(t). Pendiente constante → MRU; pendiente cero (máximo o mínimo) → v = 0; pendiente negativa → se mueve hacia −x.', PRAC),
     una('En un gráfico velocidad–tiempo, ¿qué representa el área bajo la curva?', ['*El desplazamiento', 'La aceleración', 'La velocidad media', 'La fuerza'],

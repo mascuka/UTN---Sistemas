@@ -11,7 +11,7 @@ Arma, desde una sola lista de preguntas:
 De dónde sale: los cuestionarios de clase del campus (uno por tema), las dos autoevaluaciones individuales (2024), el parcial
 conceptual del campus de 2021 y las consignas de verdadero o falso y de marcar con una cruz de los parciales conceptuales de 2022
 y del 2º parcial de 2023 (los mismos que están en papel, resueltos). Las revisiones del campus no se publican: acá van transcriptas,
-una vez cada pregunta. Las consignas con varios ítems para emparejar van de a una pregunta por ítem. Las respuestas se revisaron con
+una vez cada pregunta (las que van con un fragmento de diagrama BPMN llevan la figura del campus, recortada: quiz/img/asi/). Las consignas con varios ítems para emparejar van de a una pregunta por ítem. Las respuestas se revisaron con
 los apuntes de la cátedra; cuando lo marcado por un alumno estaba mal, va la correcta. Los temas siguen el programa de 2024: objetos
 y modelo de dominio entran en el 2º parcial, aunque en 2021 y 2022 se tomaban en el 1º. Las marcadas «Práctica» son preguntas
 armadas con los apuntes, para los temas que los cuestionarios casi no cubren.
@@ -598,6 +598,29 @@ ESTADOS_VALIDACION = [
     una('Principio de diseño de la interfaz de usuario que pide que las acciones parecidas se hagan siempre igual:',
         ['*Consistencia', 'Recuperabilidad', 'Mínima sorpresa', 'Diversidad de usuarios'],
         'Los principios: familiaridad del usuario, consistencia, mínima sorpresa, recuperabilidad, guía al usuario y diversidad de usuarios.', PRAC),
+]
+
+# ─── Las preguntas de la autoevaluación 1 que van con un fragmento de diagrama BPMN (la figura del campus, recortada) ───
+BPMN += [
+    una('A continuación se muestra un gráfico parcial de un proceso de ventas de una tienda en línea utilizando la notación BPMN. Basándote en la representación proporcionada, '
+        '¿cuál de las siguientes opciones describe correctamente la actividad que sigue después de la tarea «Procesar pago del cliente»?',
+        ['*«Enviar confirmación de pedido por correo electrónico al cliente»', '«Empaquetar productos para envío»', '«Verificar la disponibilidad de los productos en el almacén»',
+         '«Actualizar el inventario de productos en el sistema»'],
+        'Con el pago procesado, lo que sigue es avisarle al cliente que el pedido se recibió y se cobró. Empaquetar viene después, y la disponibilidad se tendría que haber verificado antes de confirmar la venta.',
+        AE1, img='quiz/img/asi/bpmn-tienda-en-linea.png'),
+    una('Dado el siguiente fragmento del proceso «Conectar servicio eléctrico residencial» para una empresa de energía eléctrica, ¿qué significa el símbolo que tienen las actividades presentadas?',
+        ['Que se trata de actividades que modelan tareas ejecutadas por una persona, que involucran en algún momento el uso de un software de soporte',
+         '*Que se trata de actividades automáticas, ejecutadas completamente por un software', 'Que se trata de actividades que modelan y ejecutan una regla de negocio', 'Que se trata de subprocesos'],
+        'Los engranajes marcan una tarea de servicio: la hace un sistema, sin una persona, como una transacción en línea. La tarea de usuario (una persona usando un software) lleva una persona; '
+        'la de regla de negocio, una tabla; y el subproceso, un «+» abajo.', AE1, img='quiz/img/asi/bpmn-turnero.png'),
+    vf('En el fragmento del proceso «Conectar servicio eléctrico residencial», «Ticket de turno» es un insumo.', False,
+       'El ticket sale de la actividad «Entregar turno»: es un documento que se genera en el proceso (una salida), no algo que entra.', AE1, img='quiz/img/asi/bpmn-turnero.png'),
+    varias('Dado el siguiente fragmento del proceso «Conectar servicio eléctrico residencial» para una empresa de energía eléctrica, indique cuáles de las siguientes afirmaciones son correctas:',
+           ['El carril representa un recurso humano que pertenece a la organización y ejecuta las actividades del proceso', '*El primer símbolo corresponde a un evento de inicio de recepción de mensaje',
+            'Las actividades presentadas son de usuario porque implican el uso de un software', 'El primer símbolo corresponde a un evento intermedio de recepción de mensaje',
+            '*El carril representa transacciones en línea ejecutadas completamente por un software'],
+           'El círculo de borde simple con un sobre es un evento de inicio de mensaje (el intermedio tiene doble borde). Las tareas llevan engranajes, son de servicio: '
+           'el carril «Receptor de Solicitud Online» es un sistema, no una persona.', AE1, img='quiz/img/asi/bpmn-solicitud-online.png'),
 ]
 
 P1 = [

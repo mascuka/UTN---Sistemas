@@ -241,7 +241,7 @@ PLANO += [
     una('Se dibuja un plano coordenado perpendicular al plano xz (el plano xy o el yz). Entonces:', ['El plano coordenado lleva por ecuación general Ax + By + Cz + D = 0 con todos sus términos distintos de cero', 'El plano coordenado es paralelo al plano yz',
         '*El plano contiene vectores cuya dirección puede estar representada por vectores del tipo (0; 1; 0)'],
         'Los dos planos coordenados perpendiculares al xz (el xy y el yz) contienen al eje y, así que contienen la dirección (0; 1; 0). Un plano coordenado pasa por el origen: D = 0.', F),
-    una('El esquema muestra un plano π₁ que corta al eje x y al eje y y se extiende paralelo al eje z. Indique la opción correcta:', ['El plano π₁ es paralelo al plano zy', 'El plano π₁ es paralelo al eje x', 'El plano π₁ tendrá una ecuación del tipo Ax + By + Cz + D = 0 donde A = B = 0',
+    una('El esquema muestra un plano π₁ que corta al eje x y al eje y y se extiende paralelo al eje z. Indique la opción correcta:' + FIG('plano-paralelo-al-eje-z.png', 'Plano que corta a los ejes x e y, paralelo al eje z'), ['El plano π₁ es paralelo al plano zy', 'El plano π₁ es paralelo al eje x', 'El plano π₁ tendrá una ecuación del tipo Ax + By + Cz + D = 0 donde A = B = 0',
         '*El plano π₁ tendrá una ecuación del tipo Ax + By + Cz + D = 0 donde C = 0', 'El plano π₁ es paralelo al plano xy'],
         'Un plano paralelo al eje z no depende de z: su normal (A; B; C) es perpendicular a (0; 0; 1), así que C = 0 y queda Ax + By + D = 0.', F),
     una('Un plano corta a los ejes coordenados en M(3; 0; 0), R(0; 4; 0) y S(0; 0; 5). Indique la opción correcta:', ['*Es posible expresar una ecuación segmentaria del tipo x/3 + y/4 + z/5 = 1', 'La ecuación general del plano será Ax + By + Cz + D = 0 en donde A = B = 0',
@@ -249,7 +249,7 @@ PLANO += [
         'Con las tres intersecciones con los ejes (a; b; c) se escribe la segmentaria x/a + y/b + z/c = 1. La simétrica es de la recta, no del plano.', F),
     una('En la ecuación paramétrica vectorial del plano es posible leer:', ['Un vector perpendicular al plano de interés', 'Tres puntos coordenados', 'Un punto y un vector normal al plano', '*Un punto y dos vectores dirección del plano'],
         '(x; y; z) = P₀ + λ·u + μ·w: un punto P₀ y dos vectores no paralelos del plano.', F),
-    una('El esquema muestra un plano horizontal (paralelo al plano xy) que corta al eje z. Indique la opción correcta:', ['Se trata de un plano coordenado paralelo al eje z', 'Se trata de un plano cuya ecuación general es Ax + By + Cz + D = 0 en donde todos los términos son distintos de cero',
+    una('El esquema muestra un plano horizontal (paralelo al plano xy) que corta al eje z. Indique la opción correcta:' + FIG('plano-horizontal.png', 'Plano horizontal que corta al eje z'), ['Se trata de un plano coordenado paralelo al eje z', 'Se trata de un plano cuya ecuación general es Ax + By + Cz + D = 0 en donde todos los términos son distintos de cero',
         '*Se trata de un plano que lleva como ecuación general Cz + D = 0', 'Se trata de un plano paralelo al plano yz'],
         'Paralelo al plano xy: z constante. A = B = 0 y queda Cz + D = 0 (z = −D/C).', F),
 ]

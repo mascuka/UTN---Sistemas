@@ -9,7 +9,8 @@ Arma, desde una sola lista de preguntas:
 
 De dónde sale: los cuestionarios del campus (el parcial práctico de distribuciones y la evaluación teórica de inferencia, que circulan
 como capturas de pantalla), las consignas de opción múltiple del 1º parcial por filas de otra comisión y las de verdadero o falso de un
-modelo de la cátedra, más un 1º parcial de opción múltiple de otro curso (2020). Las capturas no se publican (tienen datos de alumnos): acá van transcriptas, una vez cada pregunta. Los problemas
+modelo de la cátedra, más un 1º parcial de opción múltiple de otro curso (2020). Las capturas no se publican (tienen datos de alumnos): acá van transcriptas, una vez cada pregunta. La pregunta de la gráfica de la densidad exponencial va con
+la gráfica dibujada de nuevo (est_figuras.py, quiz/img/est/). Los problemas
 numéricos se recalcularon con scipy (la normal con z de dos decimales, como en la tabla; la aproximación de la binomial por la normal
 con z = (x − n·p)/√(n·p·q), como en el apunte), y la respuesta correcta sale de esa cuenta, no de lo que estaba marcado. Las marcadas
 «Práctica» son consignas de los parciales escritos pasadas a opción múltiple, o preguntas armadas con el resumen de la cátedra.
@@ -510,6 +511,111 @@ CAL = [  # control de calidad, regresión y ANOVA
         'Un F grande significa que la variación entre grupos es mucho mayor que la que hay dentro de cada grupo.', PRAC),
 ]
 
+
+# ─── Preguntas de la evaluación teórica del campus que circulan como fotos (las opciones con fórmulas van como texto;
+#     la de la gráfica de la densidad, con la gráfica dibujada de nuevo con est_figuras.py) ───
+PIEZA = ('<span style="display:inline-flex;align-items:center;gap:6px;vertical-align:middle">f(x) ='
+         '<span style="font-size:2.4em;font-weight:200;line-height:1">{</span>'
+         '<span style="display:inline-block;line-height:1.45">q &nbsp;si x = 0<br>p &nbsp;si x = 1<br>0 &nbsp;en otro caso</span></span>')
+DESC += [
+    una('Se pregunta a los individuos su opinión sobre una cuestión, pudiendo valorar estos su respuesta en términos de: en contra, en parte a favor, muy a favor, totalmente de acuerdo. Elija la afirmación correcta:',
+        ['*La variable es de tipo ordinal', 'La variable es de tipo cualitativo nominal', 'Podemos calcular el coeficiente de variación', 'Podemos calcular la media', 'Ninguna de las anteriores es cierta'],
+        'Las categorías tienen un orden (de «en contra» a «totalmente de acuerdo») pero no son números: es una variable cualitativa ordinal. Como no hay distancias medibles entre categorías, '
+        'no se pueden calcular la media ni el coeficiente de variación; sí la moda y la mediana.', CT),
+    una('El coeficiente se obtiene de esta forma: [(1/n)·Σ(x<sub>i</sub> − x̄)⁴] / s⁴ − 3. Su información se usa para saber:',
+        ['La representatividad de la muestra', 'Los límites muestrales', '*La curtosis de un conjunto de datos', 'La simetría de un conjunto de datos', 'La asimetría de un conjunto de datos'],
+        'Es el momento de orden 4 respecto de la media dividido por s⁴: mide el apuntamiento (curtosis). Se le resta 3, lo que da la normal: si queda positivo la distribución es más apuntada que la normal '
+        '(leptocúrtica) y si queda negativo, más aplastada (platicúrtica). La asimetría se mide con el momento de orden 3.', CT),
+    una('En una distribución normal:',
+        ['*La moda, la media y la mediana tienen el mismo valor', 'La media es mayor que la mediana', 'La media es menor que la mediana y menor que la moda', 'La mediana es mayor que la moda', 'Ninguna de las anteriores'],
+        'La normal es simétrica y tiene un solo pico en μ: media = mediana = moda = μ.', CT),
+    una('Señale cuál de las siguientes afirmaciones es verdadera:',
+        ['Las marcas de clase de una variable cualitativa se calculan como los puntos medios de los intervalos', 'La media, la mediana y la moda resumen todo tipo de información de los datos',
+         'La media, la mediana y el rango orientan sobre la tendencia central de los datos', 'El rango orienta sobre la simetría de la distribución', '*La desviación típica orienta sobre la «validez» (representatividad) de la media'],
+        'Cuanto más chica es la desviación típica, más se parecen los datos a la media y mejor la representa. El rango es una medida de dispersión, no de tendencia central ni de simetría, '
+        'y una variable cualitativa no tiene intervalos ni marcas de clase.', CT),
+    una('El coeficiente de variación:',
+        ['*Permite comparar la dispersión de dos poblaciones', 'No depende de la media ni de la desviación típica', 'Depende de la escala que se use al medir la variable', 'Es menor que la media', 'Es menor que la desviación típica'],
+        'CV = s/x̄: es la desviación medida en «medias», sin unidades. Por eso sirve para comparar la dispersión de poblaciones o variables distintas, y no cambia si se cambia la unidad. '
+        'No tiene por qué ser menor que la media ni que la desviación (si x̄ < 1, CV > s).', CT),
+]
+PROB += [
+    una('Un «espacio probabilístico» puede ser:',
+        ['Aleatorio o determinístico', 'Mutuamente excluyente o no mutuamente excluyente', 'Cuantitativo o cualitativo', 'Elemental o compuesto', '*Discreto o continuo'],
+        'Depende de cuántos resultados tenga: discreto si son finitos o se pueden numerar (tirar un dado) y continuo si son todos los valores de un intervalo (medir un tiempo). '
+        'Los que son elementales o compuestos, y mutuamente excluyentes o no, son los sucesos.', CT),
+]
+VA += [
+    una('Sea una variable X y una constante k. La varianza (V) cumple la siguiente propiedad:',
+        ['V(k·X) = k²·[V(X)]²', 'V(k·X) = k²·V(k)', '*V(k·X) = k²·V(X)', 'V(k·X) = k·V(X²)', 'V(k·X) = k·V(X)'],
+        'V(kX) = E[(kX − kμ)²] = k²·E[(X − μ)²] = k²·V(X): la constante sale al cuadrado. Sumar una constante, en cambio, no cambia la varianza.', CT),
+    una('Si se tiene la variable Y y una constante k, la media aritmética cumple la propiedad:',
+        ['*M(k + Y) = k + M(Y)', 'M(k + X) = k·M(X)', 'M(k + Y) = x·M(Y)', 'M(k + Y) = k·M(Y)', 'M(k·Y) = k + M(Y)'],
+        'Sumar k a todos los datos corre la media en k: M(k + Y) = k + M(Y). Multiplicarlos por k la multiplica: M(k·Y) = k·M(Y).', CT),
+]
+DISC += [
+    una('Si la variable aleatoria X toma los valores x₁, x₂, …, x<sub>k</sub> con idénticas probabilidades, la distribución de probabilidades está dada por f(x; k) = 1/k. Se trata de la distribución:',
+        ['*Uniforme discreta', 'Poisson', 'Binomial', 'Uniforme continua', 'Hipergeométrica'],
+        'Son k valores sueltos, todos con la misma probabilidad 1/k (como las caras de un dado): uniforme discreta. La uniforme continua reparte la probabilidad en todo un intervalo.', CT),
+    una('La esperanza matemática y la varianza de esta distribución de variable aleatoria discreta son iguales, ya que tiene un único parámetro. Nos referimos a la distribución:',
+        ['Binomial', '*Poisson', 'Bipuntual', 'Hipergeométrica', 'Uniforme'],
+        'En la Poisson E(X) = V(X) = λ. En la binomial E = n·p y V = n·p·q, que es menor.', CT),
+    una('Si la función de probabilidad es ' + PIEZA + ' se trata de la función de probabilidad de la distribución:',
+        ['Poisson', '*Bernoulli', 'Binomial', 'Uniforme discreta', 'Uniforme continua'],
+        'Es un solo ensayo: éxito (x = 1) con probabilidad p o fracaso (x = 0) con probabilidad q = 1 − p. La binomial cuenta los éxitos en n ensayos de Bernoulli.', CT),
+]
+CONT += [
+    una('Una de las siguientes distribuciones de probabilidad corresponde a una variable aleatoria continua:',
+        ['Bernoulli', '*Normal', 'Poisson', 'Hipergeométrica', 'Binomial'],
+        'Bernoulli, binomial, hipergeométrica y Poisson cuentan (toman valores enteros). La normal toma cualquier valor real.', CT),
+    vf('La distribución exponencial se aplica si lo que interesa es el tiempo o el espacio hasta la ocurrencia del primer evento, el tiempo entre dos eventos sucesivos, '
+       'o el tiempo que transcurre hasta que se presenta el primer evento después de cualquier punto elegido al azar.', True,
+       'Es el tiempo de espera de un proceso de Poisson. Como no tiene memoria, da lo mismo empezar a contar en un evento o en un instante cualquiera.', CT),
+    vf('La gráfica típica que muestra los valores de la función de densidad del modelo exponencial es la de la figura.', False,
+       'La densidad exponencial f(x) = α·e<sup>−αx</sup> vale α en x = 0 y desde ahí baja siempre: la curva arranca arriba, pegada al eje vertical, y no tiene joroba. '
+       'La de la figura sube y después baja, como una chi-cuadrado.', CT, img='quiz/img/est/densidad-con-joroba.png'),
+]
+MUES += [
+    una('En la distribución de la media muestral para MCR (muestreo con reposición), se afirma que:',
+        ['E(x̄) = σ²', 'E(x̄) = σ', 'E(x) = μ', '*E(x̄) = μ', 'E(x̄) ≠ μ'],
+        'El promedio de todas las medias muestrales posibles es la media de la población: E(x̄) = μ (con reposición o sin ella). E(x) = μ habla de la variable, no de la media muestral.', CT),
+    una('En la distribución de la media muestral para MSR (muestreo sin reposición), se afirma que:',
+        ['V(x̄) = (σ²/N)·(N − n)/(N − 1)', 'V(x̄) = (σ²/√n)·(N − n)/(N − 1)', 'V(x) = σ²/n', '*V(x̄) = (σ²/n)·(N − n)/(N − 1)', 'V(x̄) ≠ (σ²/n)·(N − n)/(N − 1)'],
+        'Sin reposición, la varianza de x̄ es la de con reposición (σ²/n) por el factor de corrección para poblaciones finitas (N − n)/(N − 1), que es menor que 1.', CT),
+    una('Si se trabaja con una población, la varianza se obtiene con la siguiente fórmula teórica o conceptual:',
+        ['*σ² = Σ<sub>i=1</sub><sup>N</sup> (x<sub>i</sub> − μ)² / N', 'σ² = Σ<sub>i=1</sub><sup>N</sup> (x̄<sub>i</sub> − μ)² / N', 'σ² = Σ<sub>i=1</sub><sup>N</sup> (x<sub>i</sub> − μ)² / n',
+         'σ² = Σ<sub>i=1</sub><sup>n</sup> (x<sub>i</sub> − μ)² / N'],
+        'En la población entran los N elementos y la media poblacional μ, y se divide por N. Con una muestra se usan los n datos y x̄, y se divide por n − 1.', CT),
+]
+ESTI += [
+    una('En una estimación por intervalos de la proporción poblacional se utiliza:',
+        ['Z = (p̂ − P) / √(q(1 − p)/n)', 'Z = (q − P) / √(p(1 − p)/n)', '*Z = (p̂ − P) / √(p̂(1 − p̂)/n)', 'Z = (p̂ − P) / √(p(1 − p)/N)', 't = (p̂ − P) / √(p(1 − p)/n)'],
+        'Con n grande, p̂ es casi normal con media P y desviación √(P(1 − P)/n). Como P es lo que se busca, en el intervalo se reemplaza por p̂: p̂ ± z·√(p̂(1 − p̂)/n). Va z (no t) y n, el tamaño de la muestra.', CT),
+    una('En estimación por intervalos de la proporción poblacional, con muestras grandes, se utiliza la:',
+        ['Distribución F', 'Distribución hipergeométrica', 'Distribución binomial', '*Distribución normal', 'Distribución chi-cuadrado'],
+        'La cantidad de éxitos es binomial, pero con n grande (n·p y n·q mayores que 5) p̂ se aproxima por una normal y el intervalo se arma con z.', CT),
+    una('En general, los límites de un intervalo de confianza se obtienen de la siguiente manera:',
+        ['Estimador ± desviación estándar del estimador', 'Estimador ± desviación estándar muestral', 'Parámetro ± desviación estándar muestral', '*Estimador ± error de estimación', 'Parámetro ± error de estimación'],
+        'El intervalo se centra en la estimación puntual y se abre a cada lado el error de estimación (por ejemplo, z·σ/√n para la media): θ̂ ± e. El parámetro no se conoce: es lo que se estima.', CT),
+    una('La estimación por intervalos consiste en obtener un cierto intervalo aleatorio (L<sub>i</sub>; L<sub>s</sub>). Para obtenerlo se parte de:',
+        ['El parámetro', 'Un estimador sesgado', '*La estimación puntual', 'Un valor cualquiera de la muestra', 'Un valor constante'],
+        'Primero se calcula la estimación puntual (por ejemplo, x̄) con un estimador insesgado, y a partir de ella se suma y resta el error de estimación.', CT),
+    una('Un elemento para la estimación por intervalo es el «coeficiente de confianza». ¿Cuál es su expresión general?',
+        ['1 − α = Pr[k₁ < k = f(θ) < k₂]', '1 − α = Pr[θ̂ − k₁ < k = f(θ) < θ̂ − k₂]', '*1 − α = Pr[k₁ < k = f(θ, θ̂) < k₂]', '1 − α = Pr[k = f(θ, θ̂) < k₁] + Pr[k = f(θ, θ̂) > k₂]',
+         '1 − α = Pr[θ̂ − k₁ < k = f(θ̂ − θ) < θ̂ − k₂]'],
+        'Se usa una variable pivote k = f(θ, θ̂) que depende del parámetro y del estimador y tiene distribución conocida (por ejemplo, z = (x̄ − μ)/(σ/√n)). 1 − α es la probabilidad de que caiga entre k₁ y k₂; '
+        'despejando θ salen los límites. La suma de las dos colas da α, no 1 − α.', CT),
+]
+HIPO += [
+    una('Para tomar la decisión de no rechazar la hipótesis nula:',
+        ['El estimador debe caer en zona de rechazo', 'El parámetro debe pertenecer a la zona de no rechazo', '*El estimador debe caer en zona de no rechazo', 'El parámetro debe pertenecer a la zona de aceptación', 'El estadístico debe pertenecer al área β'],
+        'Se decide con lo que da la muestra (el estimador o el estadístico), nunca con el parámetro, que no se conoce: si cae en la zona de no rechazo, no se rechaza H₀.', CT),
+    una('En una prueba de hipótesis de media poblacional, cuando la varianza poblacional es desconocida y la muestra es pequeña, se aplica la:',
+        ['Distribución chi-cuadrado', 'Distribución hipergeométrica', 'Distribución F', '*Distribución t de Student', 'Distribución normal'],
+        'Sin σ se usa s, y con n < 30 el estadístico (x̄ − μ₀)/(s/√n) sigue una t de Student con n − 1 grados de libertad.', CT),
+    vf('Una prueba es de una cola lateral derecha (zona de rechazo a la derecha) cuando la hipótesis alternativa plantea un valor del parámetro o una serie de valores mayores al valor del parámetro propuesto en la hipótesis nula.', True,
+       'H₀: θ ≤ θ₀ y H₁: θ > θ₀. Los valores del estimador que contradicen a H₀ son los grandes, así que la zona de rechazo (de área α, sin dividir por 2) queda a la derecha.', CT),
+]
 
 P1 = [
     ('Estadística descriptiva', 'Variables, gráficos, medidas de posición y dispersión, asimetría', DESC),

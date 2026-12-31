@@ -11,7 +11,8 @@ De dónde sale: las revisiones de las formativas del aula virtual (DBMS, normali
 SQL del aula virtual (2024), el preguntero de formativas de años anteriores y las tablas de los parciales teóricos de SQL
 (2008, 2012 y 2013). No se publican las capturas ni las revisiones: acá van transcriptas, una vez cada pregunta. Los modelos
 de las preguntas de normalización van como tablas (PK a la izquierda, FK a la derecha). Las preguntas que dependen de una
-imagen que no se ve bien no se incluyen. Cada respuesta se revisó con la teoría; cuando la clave del campus estaba mal (o la
+imagen que no se ve bien no se incluyen; las que tienen una figura legible (modelos, tablas y
+expresiones del álgebra) van con la figura rehecha como tabla o como texto. Cada respuesta se revisó con la teoría; cuando la clave del campus estaba mal (o la
 respuesta marcada en la revisión era incorrecta), va la correcta.
 
 Desde la raíz:
@@ -42,7 +43,7 @@ T07, T08, T11, T12, T13, T13R = ('Parcial teórico de SQL · 16/06/2007', 'Parci
 def una(en, ops, ex, f, **k):
     """Como aco.una, pero «Ninguna…», «Todas…» quedan al final y las opciones «Modelo A, B…» van en orden."""
     lim = [o.lstrip('*') for o in ops]
-    if all(re.match(r'(El )?(Modelo [A-D]|Verdadero|Falso)', o) or re.match(r'(Ning[uú]n|Todas|Todos)', o) for o in lim):
+    if all(re.match(r'(El )?(Modelo [A-D]|Opción [A-E]$|Resultado [A-D]$|Verdadero|Falso)', o) or re.match(r'(Ning[uú]n|Todas|Todos)', o) for o in lim):
         orden = sorted(ops, key=lambda o: (bool(re.match(r'\*?(Ning[uú]n|Todas|Todos)', o)), o.lstrip('*')))
         return aco._q('una', en, orden, ex, f, **k)
     fijas = [o for o in ops if re.match(r'\*?(Ning[uú]n|Todas las|Todos los|Todas son)', o)]
@@ -691,6 +692,219 @@ DDL = [
         ['*FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY', 'SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY', 'FROM → GROUP BY → WHERE → HAVING → ORDER BY → SELECT', 'WHERE → FROM → SELECT → GROUP BY → HAVING → ORDER BY'],
         'Primero arma el producto de las tablas del FROM, filtra filas con WHERE, forma los grupos, filtra grupos con HAVING, calcula las columnas del SELECT y por último ordena. Por eso un alias del SELECT no se puede usar en el WHERE.', PRAC),
 ]
+
+# ─── Preguntas que en el aula virtual van con una figura: los modelos y las tablas, pasados a tablas ───
+def rel(titulo, cab, filas):
+    return f'<p style="margin:8px 0 0"><b>{titulo}</b></p>' + aco.tabla(filas, cab)
+
+
+def j(c):
+    return f' ⋈<sub>{c}</sub> '
+
+
+WZY = mod(('W (datos de estudiantes)', ['Leg', 'Apellido', 'Nombres', 'Calle', 'Nro', 'Sexo', 'Dni']), ('Z (resultados de exámenes)', ['Leg', 'Codmat', 'Turno', 'Nota']),
+          ('Y (datos de materias)', ['Codmat', 'Descrip']))
+WZ_Y = f'((W{j("leg=leg")}Z){j("codmat=codmat")}Y)'
+WY_Z = f'((W{j("leg=leg")}Y){j("codmat=codmat")}Z)'
+SIGMA = lambda c: f'σ<sub>{c}</sub>'  # noqa: E731
+PI = lambda c: f'π<sub>{c}</sub>'  # noqa: E731
+ALUM_PROF = (rel('Alumnos (A)', ['Legajo', 'Apellido', 'Nombre'], [['10', 'Sosa', 'Carlos'], ['20', 'Avilla', 'Marina'], ['30', 'Tozzoni', 'Lucía']])
+             + rel('Profesores (B)', ['Legajo', 'Apellido', 'Nombre'], [['10', 'Migueletes', 'Oscar'], ['20', 'Mauri', 'Camila'], ['30', 'Silvestre', 'Lorenzo']])
+             + f'<p style="margin:8px 0 0">{PI("Legajo, Apellido")} ( {SIGMA("Legajo = 10 OR Legajo = 20")} ( A ∪ B ) )</p>'
+             + rel('Resultado A', ['Legajo', 'Apellido'], [['10', 'Sosa'], ['20', 'Avilla'], ['10', 'Migueletes'], ['20', 'Mauri']])
+             + rel('Resultado B', ['Legajo', 'Apellido'], [['10', 'Sosa'], ['20', 'Avilla'], ['30', 'Silvestre'], ['10', 'Migueletes'], ['20', 'Mauri'], ['30', 'Silvestre']])
+             + rel('Resultado C', ['Legajo', 'Apellido'], [['20', 'Avilla'], ['30', 'Silvestre'], ['20', 'Mauri'], ['30', 'Silvestre']])
+             + rel('Resultado D', ['Legajo', 'Apellido'], [['10', 'Sosa'], ['20', 'Avilla']]))
+OPS_ALG = ['X ⋈ Y', f'{SIGMA("codigo = 5")} (Y)', f'{PI("codigo, nombre")} (X)', 'A ∪ B']
+
+ALG += [
+    una('Considerando las relaciones W, Z e Y, señalá la expresión del álgebra relacional que obtiene el legajo, apellido y nombres de los estudiantes que obtuvieron nota de 7 o más (una opción correcta).' + WZY,
+        [f'*{PI("leg, apellido, nombres")} ({SIGMA("nota&gt;6")} {WZ_Y})', f'{PI("leg, apellido, nombres")} ({SIGMA("nota&gt;6")} {WY_Z})',
+         f'{SIGMA("nota&gt;6")} ({PI("leg, apellido, nombres")} {WZ_Y})', f'{PI("leg, apellido, nombres")} ({SIGMA("nota&gt;6")} ((W × Y) × Z))',
+         f'{SIGMA("nota&gt;6")} ({PI("leg, apellido, nombres")} ((W ∪ Y) ∪ Z))'],
+        'La nota está en Z, que se une con W por leg; después se filtra (nota > 6) y al final se proyecta. Si se proyecta antes, la nota ya no está para filtrar. '
+        'W no tiene codmat, así que no se une con Y por leg, y el producto o la unión no relacionan al alumno con su nota.', PG),
+    una('Considerando las relaciones W, Z e Y, señalá la expresión del álgebra relacional que obtiene los legajos de los estudiantes que rindieron Gestión y Diseño (sólo una opción).' + WZY,
+        [f'*{PI("leg")} ({SIGMA("descrip=&quot;Gestión&quot;")} {WZ_Y}) ∩ {PI("leg")} ({SIGMA("descrip=&quot;Diseño&quot;")} {WZ_Y})',
+         f'{PI("leg")} (({SIGMA("descrip=&quot;Gestión&quot;")} {WZ_Y}) ∪ ({SIGMA("descrip=&quot;Diseño&quot;")} {WZ_Y}))',
+         f'{PI("leg")} ({SIGMA("descrip=&quot;Gestión&quot; OR descrip=&quot;Diseño&quot;")} {WY_Z})',
+         f'{PI("leg")} ({SIGMA("descrip=&quot;Gestión&quot; AND descrip=&quot;Diseño&quot;")} {WY_Z})',
+         f'({SIGMA("descrip=&quot;Gestión&quot;")} {WY_Z}) ∩ ({SIGMA("descrip=&quot;Diseño&quot;")} {WY_Z})'],
+        'Cada fila de examen es de una sola materia: con AND no sale ninguna, y con OR o con la unión salen los que rindieron una u otra. Se sacan los legajos de los que rindieron Gestión y los de '
+        'los que rindieron Diseño, y se intersecan: quedan los que rindieron las dos. Se proyecta leg antes de intersecar, porque las filas completas de una y otra materia nunca son iguales.', PG),
+    una('Dadas las relaciones Alumnos (A) y Profesores (B) y la operación indicada, ¿cuál es la relación resultante?' + ALUM_PROF,
+        ['*Resultado A', 'Resultado B', 'Resultado C', 'Resultado D', 'Ninguna de las opciones es correcta'],
+        'A ∪ B junta las seis filas (no hay repetidas); la selección deja las de legajo 10 o 20, que son cuatro (Sosa, Avilla, Migueletes y Mauri), y la proyección se queda con Legajo y Apellido. '
+        'B no filtra, C toma los legajos 20 y 30, y D se olvida de las filas de Profesores.', PG),
+    varias('Indicá cuáles de las siguientes operaciones del álgebra relacional son unarias (puede haber más de una correcta).',
+           [('*' if '<sub>' in o else '') + o for o in OPS_ALG],
+           'La selección y la proyección trabajan sobre una sola relación: son unarias. La reunión y la unión necesitan dos: son binarias.', PG),
+    varias('Indicá cuáles de las siguientes operaciones del álgebra relacional son binarias (puede haber más de una correcta).',
+           [('' if '<sub>' in o else '*') + o for o in OPS_ALG],
+           'La reunión (X ⋈ Y) y la unión (A ∪ B) toman dos relaciones: son binarias. La selección y la proyección trabajan sobre una sola.', PG),
+    varias('Marcá cuáles de las siguientes operaciones del álgebra relacional son unarias (puede haber más de una correcta):',
+           ['*Proyección', '*Selección', 'Unión', 'Intersección', 'División'],
+           'Proyección y selección se aplican a una relación. Unión, intersección y división combinan dos.', PG),
+    varias('La operación A ∪ B es (puede haber más de una opción correcta):',
+           ['Todas las opciones son correctas', '*Binaria', '*Conmutativa', 'Unaria', '*Asociativa'],
+           'La unión toma dos relaciones (binaria); A ∪ B da lo mismo que B ∪ A (conmutativa) y (A ∪ B) ∪ C lo mismo que A ∪ (B ∪ C) (asociativa). No es unaria, así que «todas» no va.', PG),
+    una(f'La expresión {PI("Apellido, Nombre")} ( X ∩ Y ) realiza una de las siguientes acciones (una sola opción):',
+        ['Genera la intersección de los atributos de las relaciones X e Y', '*Proyecta los atributos Apellido y Nombre de la relación que resulta de la intersección de las relaciones X e Y',
+         'Selecciona las tuplas de la relación que es resultado de la intersección de X e Y', 'Ninguna de las opciones es correcta',
+         'Agrupa por los atributos Apellido y Nombre de la relación que resulta de la unión de las relaciones X e Y'],
+        'Primero X ∩ Y (las tuplas que están en las dos) y después la proyección se queda con las columnas Apellido y Nombre. La proyección elige columnas: no selecciona filas ni agrupa.', PG),
+]
+
+REL += [
+    una('En función de la entidad, seleccioná cuál afirmación no se cumple.' + mod(('PERSONAS', ['*tipo_documento>FK', '*nro_documento', 'telefono', 'fecha_nacimiento', 'telefono', 'apellido', 'nombre'])),
+        ['El conjunto de atributos clave tiene una relación unívoca con el conjunto de atributos no claves.', 'Los atributos no tienen un orden establecido en la entidad.', 'Los atributos deben ser atómicos.',
+         '*Los nombres de atributos deben ser únicos en la entidad.', 'La PK debe ser mínima.'],
+        'El atributo telefono aparece dos veces: en una relación cada atributo tiene un nombre distinto. Lo demás se cumple: la PK (tipo y número de documento) es mínima y determina al resto.', PG),
+]
+
+PRODUCTO_PRECIO = ('PRODUCTO', ['*cod_producto', 'descripcion', 'precio_sin_iva', 'porcentaje_iva', 'fecha_ultima_actualizacion_precio', 'stock_minimo', 'stock_actual'])
+EMPRESAS = lambda pk, depto: mod(('EMPRESAS', pk), ('EMPLEADOS', ['*LEGAJO', 'nombre']), ('DEPARTAMENTOS', depto + ['nombre', 'empleados_jefe>FK']), titulo=None)  # noqa: E731
+LEG = ('LEGISLADORES', ['*ID', 'nombre', 'apellido', 'fecha_inicio'])
+PROY = ('PROYECTOS', ['*ID', 'titulo', 'fecha_presentacion', 'id_legislador>FK'])
+SES = ('SESIONES', ['*AÑO', '*NUMERO', 'fecha_sesion', 'id_presidente>FK'])
+
+LEER += [
+    vf('En este modelo, un empleado nunca podrá ser jefe de más de un empleado, es decir que no puede registrarse su legajo en el legajo_jefe de más de un empleado por ser ésta una clave foránea.'
+       + mod(('EMPLEADOS', ['*legajo', 'nombre', 'apellido', 'legajo_jefe>FK'])), False,
+       'Una FK no tiene que ser única: el mismo legajo puede aparecer como legajo_jefe en muchas filas. Así un jefe tiene muchos empleados, y cada empleado, un solo jefe.', PG),
+    una('Dada la siguiente estructura de tabla, indicá la multiplicidad de la relación entre los jefes y sus empleados.'
+        + mod(('Persona', ['*nroDoc', '*tipoDoc>FK', 'nombre', 'apellido', 'idProfesion>FK', 'idTurno>FK', 'nroDocJefe>FK a Persona', 'tipoDocJefe>FK a Persona'])),
+        ['N-N', '*1-N', '1-1', 'Ninguna de las opciones es correcta.'],
+        'Cada persona tiene un solo jefe (un par nroDocJefe, tipoDocJefe en su fila) y el mismo jefe puede repetirse en muchas filas: un jefe, muchos empleados.', PG),
+    varias('Indicá las afirmaciones correctas según la siguiente estructura de datos:'
+           + mod(('AFILIADOS', ['*tipo_doc', '*nro_doc', 'apellido', 'nombres']),
+                 ('FAMILIARES', ['*tipo_doc_familiar', '*nro_doc_familiar', 'tipo_doc_afiliado>FK', 'nro_doc_afiliado>FK', 'id_parentesco', 'apellido', 'nombres'])),
+           ['Todas son correctas.', '*Un afiliado puede tener más de un pariente.', 'Un mismo familiar puede estar registrado como pariente de dos o más afiliados.', '*Las estructuras se encuentran en tercera forma normal.'],
+           'El familiar se identifica por su documento y tiene un solo afiliado en su fila: un afiliado puede tener muchos familiares, pero cada familiar es de un solo afiliado. '
+           'Los atributos dependen solo de la PK completa: 3FN.', PG),
+    una('Teniendo en cuenta los requerimientos «permitir listar el id de producto, el nombre, el precio y cómo se compone el producto; se debe poder vender un producto por separado o como parte de otro '
+        'producto compuesto; saber en todo momento cómo están compuestos los productos a fabricar», indicá si las tablas modeladas en 3FN cumplen con los requerimientos.'
+        + mod(('PRODUCTOS', ['*id_prod', 'nombre', 'precio']), ('COMPOSICION', ['*id_prod>FK', '*id_componente>FK', 'cantidad_componente'])),
+        ['*Cumplen con los requerimientos.', 'No cumplen con los requerimientos.'],
+        'COMPOSICION es una estructura de componentes: cada producto compuesto lista sus componentes (que también son PRODUCTOS) con la cantidad. Un producto simple se vende solo y además puede ser componente de otro.', PG),
+    una('¿Qué no se cumple o falta en la entidad FACTURAS?' + mod(('FACTURAS', ['*nro_factura', '*numero_sucursal', 'nombre_sucursal', 'fecha_factura', 'id_cliente>FK'])),
+        ['Falta el nombre y domicilio del cliente.', 'Falta el total_factura.', '*No se cumple 2FN.', 'No se cumple 1FN.', 'La PK no es mínima.', 'Faltan señalar FK.', 'No se cumple 3FN.'],
+        'nombre_sucursal depende solo de numero_sucursal, una parte de la PK: dependencia parcial, así que no llega a 2FN. Está en 1FN; el nombre y el domicilio del cliente salen por id_cliente y el total se calcula con el detalle.', PG),
+    una('Dada la siguiente tabla con información sobre los artículos ofrecidos a la venta por una empresa, ¿qué forma normal no se está respetando?'
+        + mod(('Articulos', ['*idTipoArticulo>FK', '*idArticulo', 'nombre', 'descripcion', 'idMarca>FK', 'proveedor', 'telefono_proveedor'])),
+        ['Se respetan todas las formas normales.', '*3FN', '2FN', 'No se respeta ninguna.', '1FN'],
+        'telefono_proveedor depende de proveedor, que no es clave: dependencia transitiva. Lo demás depende de la PK completa (el artículo se numera dentro de su tipo): está en 2FN pero no en 3FN.', PG),
+    una('Indicá cuál afirmación es correcta respecto al precio según esta relación:' + mod(PRODUCTO_PRECIO),
+        ['Se puede consultar la variación histórica del precio de cada producto (precio en cualquier momento del tiempo), al tener la última actualización registrada.',
+         '*Solo se puede saber el último precio de cada producto.', 'Todas las opciones son correctas.', 'Según el modelo relacional, se puede registrar más de un precio_sin_iva por producto.',
+         'El precio se puede consultar siempre y cuando esté cargado el stock actual del producto.'],
+        'Hay un solo precio_sin_iva por producto (una fila por cod_producto): al cambiarlo se pisa el anterior. La fecha de la última actualización dice cuándo cambió, no cuánto valía antes.', PG),
+    una('Indicá cuál afirmación es correcta respecto al IVA según estas relaciones:'
+        + mod(('DETALLE_FACTURA', ['*tipo_factura>FK', '*nro_factura>FK', '*cod_producto>FK', 'precio_sin_iva_unitario(neto)', 'porcentaje_iva_aplicado', 'cantidad', 'sub_total']), PRODUCTO_PRECIO),
+        ['Es posible visualizar el porcentaje de IVA actual de cada producto.', 'Se puede discriminar el precio neto (sin IVA) de cada venta.',
+         'Se puede consultar el porcentaje de IVA que se aplicó a un producto en una venta.', '*Todas las opciones son correctas.'],
+        'PRODUCTO guarda el porcentaje_iva actual; DETALLE_FACTURA guarda, en cada renglón vendido, el precio neto unitario y el porcentaje de IVA que se aplicó en ese momento. Las tres cosas se pueden consultar.', PG),
+    una('Indicá cuál afirmación es correcta respecto a los responsables de compra y de servicio técnico de cada producto.'
+        + mod(('EMPLEADOS', ['*legajo', 'nombre', 'apellido', 'telefono']),
+              ('PRODUCTO', ['*cod_producto', 'descripcion', 'precio_sin_iva', 'porcentaje_iva', 'legajo_responsable_compra>FK', 'legajo_responsable_servicio_tecnico>FK'])),
+        ['El responsable de servicio técnico tiene que ser otro empleado distinto al responsable de compra.', 'Cada producto debe tener obligadamente los dos responsables conocidos: uno de compra y uno de servicio técnico.',
+         'Los dos responsables (de compra y de servicio técnico) pueden no ser empleados.', 'Todas las opciones son correctas.', '*Ninguna de las opciones es correcta.'],
+        'Las dos FK van a EMPLEADOS: si tienen valor, son empleados. Nada impide que sean el mismo legajo, y una FK que no es parte de la PK puede quedar nula: no son obligatorios.', PG),
+    una('Una fábrica de pintura produce y comercializa varias líneas de pintura: Látex Interior y Látex Exterior. Las pinturas se identifican por su nombre y su línea, y tienen una descripción y un color. '
+        'Hay pinturas de un solo color y pinturas de colores mezclados, que surgen de la composición en forma proporcional de más de una pintura; hay que registrar el porcentaje de la mezcla. '
+        'Se proponen tres modelos en 3FN:'
+        + mod(('PINTURAS', ['*Nombre_Pintura', '*Linea', 'Descripcion', 'color', 'Nombre_Pintura_Componente>FK', 'Linea_Pintura_Componente>FK']), titulo='Modelo A')
+        + mod(('PINTURAS', ['*Nombre_Pintura', 'Linea', 'Descripcion', 'color']), ('PINTURAS_MEZCLADAS', ['*Nombre_Pintura_Mezclada>FK', '*Nombre_Pintura_Componente>FK']), titulo='Modelo B')
+        + mod(('PINTURAS', ['*Nombre_Pintura', '*Linea', 'Descripcion', 'color']),
+              ('PINTURAS_MEZCLADAS', ['*Nombre_Pintura_Mezclada>FK', '*Linea_Pintura_Mezclada>FK', '*Nombre_Pintura_Componente>FK', '*Linea_Pintura_Componente>FK', 'Porcentaje_Componente']), titulo='Modelo C'),
+        ['El Modelo A y C son correctos.', 'El Modelo B y C son correctos.', 'El Modelo A es el correcto.', 'El Modelo B es el correcto.', '*El Modelo C es el correcto.'],
+        'Solo C identifica la pintura por nombre y línea, permite que una mezcla tenga varias componentes y guarda el porcentaje. A admite una sola componente por pintura y no tiene porcentaje; '
+        'B identifica la pintura solo por el nombre y tampoco guarda el porcentaje.', PG),
+    varias('Seleccioná las opciones que describen a la siguiente estructura de datos:'
+           + mod(('EQUIPOS', ['*Id_equipo', 'Nombre', 'Nro_doc>FK', 'Tipo_doc>FK']), ('CLIENTES', ['*Nro_doc', '*Tipo_doc', 'Nombre', 'Apellido', 'Telefono', 'Calle', 'Altura'])),
+           ['*Un cliente puede tener ninguno, uno o más equipos.', '*Un equipo puede tener sólo un cliente.', 'Un equipo puede tener varios clientes.', 'Un cliente puede tener sólo un equipo.',
+            'Ninguna de las opciones describe a la estructura.'],
+           'El cliente está como FK en la fila del equipo: cada equipo tiene un solo cliente, y un mismo cliente puede repetirse en muchos equipos (o en ninguno).', PG),
+    varias('Teniendo en cuenta el siguiente modelo, indicá cuáles de las siguientes afirmaciones son correctas:'
+           + mod(('ALUMNOS', ['*tipodocu', '*nrodocu', 'apellido', 'nombres', 'Fec_nac', 'Sexo', 'calle', 'calle_nro']), ('MATERIAS', ['*id_materia', '*id_carrera>FK', 'descripcion', 'año', 'cuatrimestre']),
+                 ('CURSAR', ['*id_materia>FK', '*id_carrera>FK', '*tipodocu>FK', '*nrodocu>FK', 'Fecha_inscrip']),
+                 ('EXAMEN', ['*id_materia>FK', '*id_carrera>FK', '*tipodocu>FK', '*nrodocu>FK', '*fecha_exam', 'nota']),
+                 ('INSCRCARRERA', ['*id>FK', '*tipodocu>FK', '*nrodocu>FK', 'fecha_insc']), ('CARRERAS', ['*id', 'titulo'])),
+           ['*La misma materia puede ser dictada en varias carreras.', '*Los alumnos sólo pueden cursar las materias una sola vez.', 'Los alumnos sólo pueden rendir examen de una materia una sola vez al año.',
+            '*Los alumnos se pueden inscribir en varias carreras.', 'Todas son correctas.'],
+           'MATERIAS tiene PK (id_materia, id_carrera): el mismo id_materia puede estar en varias carreras. CURSAR no tiene fecha en la PK: cada alumno cursa cada materia una sola vez. '
+           'EXAMEN sí tiene la fecha en la PK: puede rendir varias veces, también en el mismo año. INSCRCARRERA tiene la carrera en la PK: varias carreras por alumno.', PG),
+    una('En la primera tabla se listan los posibles menús de un local de comidas rápidas; en la segunda, el detalle de cada plato. Seleccioná la opción adecuada para el diseño de la estructura de datos.'
+        + aco.tabla([['1', 'Milanesa a caballo'], ['2', 'Milanesa napolitana clásica'], ['3', 'Papas fritas'], ['4', 'Milanesa de ternera'], ['5', 'Huevo frito'], ['6', 'Jamón'], ['7', 'Queso']], ['Código', 'Productos'])
+        + aco.tabla([['1 - Milanesa a caballo', '4 - Milanesa de ternera', '1'], ['1 - Milanesa a caballo', '5 - Huevo frito', '1'], ['2 - Milanesa napolitana clásica', '4 - Milanesa de ternera', '1'],
+                     ['2 - Milanesa napolitana clásica', '6 - Jamón', '1'], ['2 - Milanesa napolitana clásica', '7 - Queso', '1']], ['Producto', 'Ingrediente', 'Cantidad']),
+        ['*Estructura de componentes', 'Ninguna opción es adecuada', 'Estructura padre con hijos múltiples', 'Estructura con autorreferencia', 'Estructura maestro detalle'],
+        'Los ingredientes son productos de la misma tabla y cada plato se arma con varios de ellos en cierta cantidad: es una estructura de componentes (producto compuesto, producto componente y cantidad).', PG),
+    una('En un grupo de empresas, cada una tiene razón social, domicilio y CUIT (clave única de identificación tributaria). Cada empresa tiene departamentos con nombres, que se pueden repetir entre las '
+        'empresas del grupo, y un número de identificación, que también se repite entre las empresas. Un empleado es asignado para dirigir cada departamento en cada empresa. Los empleados tienen '
+        'legajo único para todo el grupo. ¿Cuál modelo es el correcto?'
+        + '<p style="margin:8px 0 0"><b>Modelo A</b></p>' + EMPRESAS(['*CUIT', 'razon_social', 'domicilio'], ['*EMPRESA_CUIT>FK', '*NUMERODEPTO'])
+        + '<p style="margin:8px 0 0"><b>Modelo B</b></p>' + EMPRESAS(['*CUIT', '*RAZON_SOCIAL', 'domicilio'], ['*EMPRESA_CUIT>FK', '*RAZON_SOCIAL>FK', '*NUMERODEPTO'])
+        + '<p style="margin:8px 0 0"><b>Modelo C</b></p>' + EMPRESAS(['*CUIT', '*RAZON_SOCIAL', '*DOMICILIO'], ['*EMPRESA_CUIT>FK', '*RAZON_SOCIAL>FK', '*DOMICILIO>FK', '*NUMERODEPTO'])
+        + '<p style="margin:8px 0 0"><b>Modelo D</b></p>' + EMPRESAS(['*CUIT', 'razon_social', 'domicilio'], ['*EMPRESA_CUIT>FK']),
+        ['*Modelo A', 'Modelo B', 'Modelo C', 'Modelo D', 'Ninguno es correcto.'],
+        'El departamento se identifica por la empresa y su número (PK EMPRESA_CUIT + NUMERODEPTO) y el jefe es un empleado (FK). B y C meten la razón social (y el domicilio) en la PK de EMPRESAS, '
+        'que ya no es mínima. D identifica el departamento solo por la empresa: cada empresa tendría un único departamento.', PG),
+    una('Se desean registrar productos. Se conoce la descripción del producto, y el código de producto es un número secuencial dentro de una categoría. Seleccioná la opción correcta para la relación Productos.'
+        + mod(('PRODUCTOS', ['*cod_producto', 'cod_categoria>FK']), titulo='Opción A') + mod(('CATEGORIAS', ['*codigo_categoria>FK', 'cod_producto']), titulo='Opción B')
+        + mod(('PRODUCTOS', ['*cod_categoria>FK', '*cod_producto', 'descripcion']), titulo='Opción C') + mod(('PRODUCTOS', ['*cod_categoria>FK', '*cod_producto>FK', 'descripcion']), titulo='Opción D'),
+        ['Opción A', 'Opción B', '*Opción C', 'Opción D', 'Ninguna es correcta.'],
+        'Si el código se repite en cada categoría, el producto se identifica por la categoría y el código juntos: PK (cod_categoria, cod_producto), con cod_categoria FK a CATEGORIAS. '
+        'A deja el código solo como PK, B arma otra tabla y D marca cod_producto como FK sin que apunte a ninguna tabla.', PG),
+    una('Seleccioná el enunciado que mejor describe el siguiente modelo de datos:'
+        + mod(('CONGRESOS', ['*Sigla', 'Nombre', 'Fecha_primer']), ('CONGRESOSXAÑO', ['*Sigla>FK', '*Fecha_inicio', 'Fecha_fin', 'Id_universidad>FK']), ('UNIVERSIDADES', ['*Id_Universidad', 'Nombre_univ'])),
+        ['*Una red de universidades organiza Congresos de Informática. Los congresos se identifican por una sigla que no cambia con el tiempo; tienen un nombre y antigüedad. Cada congreso se realiza anualmente en una universidad y se registran fecha de inicio y fin.',
+         'Una red de universidades organiza Congresos de Informática. Los congresos se identifican por una sigla y por un nombre que puede cambiar en el tiempo. Cada congreso se realiza anualmente y se registran la fecha de inicio junto con la universidad donde se realiza.',
+         'Una red de universidades organiza Congresos de Informática. Los congresos se identifican por una sigla que no cambia con el tiempo; tienen un nombre y antigüedad. Cada congreso se realiza anualmente y se registran fecha de inicio, fin y las universidades donde se realiza.'],
+        'La sigla es la PK de CONGRESOS (el nombre es un atributo más) y Fecha_primer da la antigüedad. Cada edición (sigla + fecha de inicio) tiene fecha de fin y una sola universidad, que es una FK en su fila.', PG),
+    una('En la legislatura unicameral de la provincia es necesario registrar que a los proyectos los votan los legisladores en una sesión, determinada por un número correlativo dentro de cada año, y qué '
+        'legislador presidía esa sesión. Los votos posibles son afirmativo, negativo y abstención; no se registra el voto cuando el legislador está ausente. ¿Cuál modelo es el correcto?'
+        + mod(LEG, PROY, SES, ('VOTACION', ['*AÑO_SESION>FK', '*NUMERO_SESION>FK', '*ID_PROYECTO>FK', '*ID_LEGISLADOR>FK', 'voto']), titulo='Modelo A')
+        + mod(LEG, ('PROYECTOS', ['*ID', 'titulo', 'fecha_presentacion']), SES, ('VOTACION', ['*AÑO_SESION>FK', '*NUMERO_SESION>FK', '*ID_PROYECTO>FK', 'id_legislador>FK', 'voto']), titulo='Modelo B')
+        + mod(LEG, PROY, ('SESIONES', ['*NUMERO_SESION', 'fecha_sesion', 'id_presidente>FK']), ('VOTACION', ['*NUMERO_SESION>FK', '*ID_PROYECTO>FK', '*ID_LEGISLADOR>FK', 'voto']), titulo='Modelo C')
+        + mod(LEG, ('PROYECTOS', ['*ID', 'titulo', 'fecha_presentacion', 'año>FK', 'voto']), SES, ('VOTACION', ['*ID_PROYECTO>FK', '*CANTIDAD_VOTOS', 'id_legislador>FK']), titulo='Modelo D'),
+        ['*Modelo A', 'Modelo B', 'Modelo C', 'Modelo D', 'Ninguno de los modelos es correcto.'],
+        'En A la sesión se identifica por año y número, con su presidente (FK), y VOTACION tiene una fila por sesión, proyecto y legislador con el voto (si está ausente, no hay fila). '
+        'B deja al legislador fuera de la PK de VOTACION (un solo voto por proyecto y sesión), C numera las sesiones sin el año y D guarda una cantidad de votos en lugar del voto de cada legislador.', PG),
+    una('Indicá cuál de las siguientes opciones de la relación EMPLEADOS es la indicada si se requiere consultar en cualquier momento la antigüedad y la edad de cada empleado.'
+        + mod(('EMPLEADOS', ['*legajo', 'nombre', 'apellido', 'fecha_ingreso', 'antiguedad', 'fecha_nacimiento', 'edad']), titulo='Opción A')
+        + mod(('EMPLEADOS', ['*legajo', 'nombre', 'apellido', 'fecha_ingreso', 'fecha_nacimiento', 'fecha_cumpleaños']), titulo='Opción B')
+        + mod(('EMPLEADOS', ['*legajo', 'nombre', 'apellido', 'fecha_ingreso', 'fecha_nacimiento']), titulo='Opción C')
+        + mod(('EMPLEADOS', ['*legajo', 'nombre', 'apellido', 'antiguedad', 'edad']), titulo='Opción D'),
+        ['Opción A', 'Opción B', '*Opción C', 'Opción D'],
+        'La antigüedad y la edad cambian con el tiempo: se guardan las fechas de ingreso y de nacimiento y se calculan al consultar. A además las guarda (datos derivados que quedan viejos), '
+        'B repite el cumpleaños, que sale de la fecha de nacimiento, y D las guarda fijas.', PG),
+    una('Se debe cumplir con el siguiente requerimiento: «más de un cliente puede registrar el mismo teléfono de contacto que otro cliente; por ejemplo, clientes que son familiares entre sí comparten '
+        'teléfono». ¿Qué cambio debe hacerse en la estructura para cumplir con el requerimiento?'
+        + mod(('CLIENTES', ['*id_cliente', 'apellido', 'nombre', 'e_mail']), ('TELEFONOS_CLIENTES', ['*nro_telefono', 'id_cliente>FK'])),
+        ['*El id_cliente debería ser parte de la clave primaria en la relación TELEFONOS_CLIENTES.', 'Ninguna es correcta.',
+         'Agregar una nueva relación «TELEFONOS_FAMILIARES» manteniendo las dos tablas existentes.', 'Ningún cambio, porque se pueden registrar varios teléfonos para un cliente.'],
+        'Con PK nro_telefono cada teléfono aparece una sola vez, con un solo cliente. Con PK (nro_telefono, id_cliente) el mismo número puede estar en varias filas, una por cliente.', PG),
+    una('Una concesionaria de la ciudad de Córdoba vende autos nuevos y usados. Los usados se identifican por su patente y se guardan color, número de chasis, número de motor, marca, modelo y año de '
+        'fabricación. Como los autos nuevos aún no tienen patente, se los identifica por su número de motor y número de chasis en forma conjunta; también se registran marca, modelo, color y año de '
+        'fabricación. Si los autos nuevos y los usados se guardan en la tabla AUTOS, ¿es correcto decir que el atributo PATENTE podría usarse como PK?'
+        + mod(('AUTOS', ['Patente', 'Color', 'Numero_Chasis', 'Numero_Motor', 'Marca', 'Modelo', 'Año_Fabrica'])),
+        ['*Incorrecto', 'Correcto'],
+        'Los autos nuevos no tienen patente y una PK no puede ser nula. La que sirve para todos es (Numero_Motor, Numero_Chasis).', PG),
+    una('Un profesional debe reflejar que un material está compuesto de otro material en una determinada proporción. Elegí la respuesta correcta.'
+        + mod(('MATERIALES', ['*Identificador_Material', 'Descrip', 'Unidad_Medida>FK', 'Fecha_Ingreso_Deposito', 'Identificador_Material_Compuesto_1>FK', 'Porcentaje_Composicion_1',
+                              'Identificador_Material_Compuesto_2>FK', 'Porcentaje_Composicion_2']), ('UNIDAD_MEDIDA', ['*Unidad_Medida', 'Descripcion'])),
+        ['*El modelo no está en 3FN: presenta dependencia funcional transitiva.', 'Ninguna opción es correcta.', 'El modelo está en 3FN y sólo permite que un material esté compuesto por dos materiales.', 'El modelo está en 3FN.'],
+        'Cada porcentaje es un dato de la composición (qué material lleva a cuál) y queda colgando del identificador del compuesto, que no es la PK: es la dependencia transitiva que marca la cátedra. '
+        'Además repite el par compuesto y porcentaje en columnas (_1, _2): la composición va en otra tabla, con una fila por material y componente.', PG),
+    una('¿Cuál de las siguientes tablas NO se encuentra en 3FN?'
+        + mod(('CLIENTES', ['*Tipo_doc', '*Nro_Doc', 'Apellido', 'Nombre', 'Telefono', 'Fecha_Alta']), ('MATERIALES', ['*Cod_Material', 'Nombre', 'Unidad_Medida', 'Cod_Tipo_Material>FK']),
+              ('COMPOSICION', ['*Cod_Material_Compuesto>FK', '*Cod_Material_Componente>FK', 'Cantidad']), ('TIPO_MATERIAL', ['*Cod_Tipo_Material', 'Descripcion'])),
+        ['Las tablas MATERIALES, COMPOSICION y TIPO_MATERIAL NO se encuentran en 3FN.', 'Sólo la tabla COMPOSICION no se encuentra en 3FN.', 'Sólo la tabla MATERIALES no se encuentra en 3FN.',
+         '*Todas las tablas se encuentran en 3FN.', 'Las tablas CLIENTES y MATERIALES no están en 3FN.'],
+        'En cada tabla los atributos dependen de la PK completa y de nada más: la Cantidad de COMPOSICION depende del par compuesto y componente, y la descripción del tipo está en TIPO_MATERIAL, no en MATERIALES.', PG),
+]
+
 
 P1 = [('Sistema de base de datos y DBMS', 'Componentes, funciones y módulos del DBMS, diccionario, usuarios y DBA', DBMS),
       ('DDL, DML y DCL', 'A qué sublenguaje corresponde cada acción', SUBLENG),

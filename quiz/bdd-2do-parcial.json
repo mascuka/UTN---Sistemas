@@ -1046,6 +1046,563 @@
      ],
      "ex": "El remedio se identifica dentro de su laboratorio (PK Id_Laboratorio + Id_Remedio): cada remedio es de un laboratorio, con un tipo y su Precio_Lista. La factura se numera por farmacia (PK Id_Farmacia + Nro_Factura) y tiene el paciente.",
      "fuente": "2º formativa de normalización (práctico) · aula virtual 2025"
+    },
+    {
+     "tipo": "una",
+     "en": "En este modelo, un empleado nunca podrá ser jefe de más de un empleado, es decir que no puede registrarse su legajo en el legajo_jefe de más de un empleado por ser ésta una clave foránea.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">legajo_jefe</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "Verdadero",
+       false
+      ],
+      [
+       "Falso",
+       true
+      ]
+     ],
+     "vf": true,
+     "ex": "Una FK no tiene que ser única: el mismo legajo puede aparecer como legajo_jefe en muchas filas. Así un jefe tiene muchos empleados, y cada empleado, un solo jefe.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Dada la siguiente estructura de tabla, indicá la multiplicidad de la relación entre los jefes y sus empleados.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">Persona</th></tr><tr><td>PK</td><td style=\"text-align:left\">nroDoc</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">tipoDoc</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">idProfesion</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">idTurno</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">nroDocJefe</td><td>FK a Persona</td></tr><tr><td></td><td style=\"text-align:left\">tipoDocJefe</td><td>FK a Persona</td></tr></table></div>",
+     "op": [
+      [
+       "1-N",
+       true
+      ],
+      [
+       "N-N",
+       false
+      ],
+      [
+       "1-1",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta.",
+       false
+      ]
+     ],
+     "ex": "Cada persona tiene un solo jefe (un par nroDocJefe, tipoDocJefe en su fila) y el mismo jefe puede repetirse en muchas filas: un jefe, muchos empleados.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Indicá las afirmaciones correctas según la siguiente estructura de datos:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">AFILIADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipo_doc</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">nro_doc</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombres</td><td></td></tr></table><table><tr><th colspan=\"3\">FAMILIARES</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipo_doc_familiar</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">nro_doc_familiar</td><td></td></tr><tr><td></td><td style=\"text-align:left\">tipo_doc_afiliado</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">nro_doc_afiliado</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">id_parentesco</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombres</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Todas son correctas.",
+       false
+      ],
+      [
+       "Un afiliado puede tener más de un pariente.",
+       true
+      ],
+      [
+       "Un mismo familiar puede estar registrado como pariente de dos o más afiliados.",
+       false
+      ],
+      [
+       "Las estructuras se encuentran en tercera forma normal.",
+       true
+      ]
+     ],
+     "ex": "El familiar se identifica por su documento y tiene un solo afiliado en su fila: un afiliado puede tener muchos familiares, pero cada familiar es de un solo afiliado. Los atributos dependen solo de la PK completa: 3FN.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Teniendo en cuenta los requerimientos «permitir listar el id de producto, el nombre, el precio y cómo se compone el producto; se debe poder vender un producto por separado o como parte de otro producto compuesto; saber en todo momento cómo están compuestos los productos a fabricar», indicá si las tablas modeladas en 3FN cumplen con los requerimientos.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_prod</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio</td><td></td></tr></table><table><tr><th colspan=\"3\">COMPOSICION</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_prod</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">id_componente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cantidad_componente</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "No cumplen con los requerimientos.",
+       false
+      ],
+      [
+       "Cumplen con los requerimientos.",
+       true
+      ]
+     ],
+     "ex": "COMPOSICION es una estructura de componentes: cada producto compuesto lista sus componentes (que también son PRODUCTOS) con la cantidad. Un producto simple se vende solo y además puede ser componente de otro.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Qué no se cumple o falta en la entidad FACTURAS?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">FACTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_factura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">numero_sucursal</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre_sucursal</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_factura</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_cliente</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "La PK no es mínima.",
+       false
+      ],
+      [
+       "No se cumple 2FN.",
+       true
+      ],
+      [
+       "Falta el nombre y domicilio del cliente.",
+       false
+      ],
+      [
+       "Faltan señalar FK.",
+       false
+      ],
+      [
+       "No se cumple 3FN.",
+       false
+      ],
+      [
+       "Falta el total_factura.",
+       false
+      ],
+      [
+       "No se cumple 1FN.",
+       false
+      ]
+     ],
+     "ex": "nombre_sucursal depende solo de numero_sucursal, una parte de la PK: dependencia parcial, así que no llega a 2FN. Está en 1FN; el nombre y el domicilio del cliente salen por id_cliente y el total se calcula con el detalle.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Dada la siguiente tabla con información sobre los artículos ofrecidos a la venta por una empresa, ¿qué forma normal no se está respetando?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">Articulos</th></tr><tr><td>PK</td><td style=\"text-align:left\">idTipoArticulo</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">idArticulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">idMarca</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">proveedor</td><td></td></tr><tr><td></td><td style=\"text-align:left\">telefono_proveedor</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "2FN",
+       false
+      ],
+      [
+       "3FN",
+       true
+      ],
+      [
+       "Se respetan todas las formas normales.",
+       false
+      ],
+      [
+       "No se respeta ninguna.",
+       false
+      ],
+      [
+       "1FN",
+       false
+      ]
+     ],
+     "ex": "telefono_proveedor depende de proveedor, que no es clave: dependencia transitiva. Lo demás depende de la PK completa (el artículo se numera dentro de su tipo): está en 2FN pero no en 3FN.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál afirmación es correcta respecto al precio según esta relación:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTO</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_sin_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">porcentaje_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ultima_actualizacion_precio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_minimo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_actual</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Solo se puede saber el último precio de cada producto.",
+       true
+      ],
+      [
+       "El precio se puede consultar siempre y cuando esté cargado el stock actual del producto.",
+       false
+      ],
+      [
+       "Se puede consultar la variación histórica del precio de cada producto (precio en cualquier momento del tiempo), al tener la última actualización registrada.",
+       false
+      ],
+      [
+       "Según el modelo relacional, se puede registrar más de un precio_sin_iva por producto.",
+       false
+      ],
+      [
+       "Todas las opciones son correctas.",
+       false
+      ]
+     ],
+     "ex": "Hay un solo precio_sin_iva por producto (una fila por cod_producto): al cambiarlo se pisa el anterior. La fecha de la última actualización dice cuándo cambió, no cuánto valía antes.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál afirmación es correcta respecto al IVA según estas relaciones:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">DETALLE_FACTURA</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipo_factura</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">nro_factura</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">precio_sin_iva_unitario(neto)</td><td></td></tr><tr><td></td><td style=\"text-align:left\">porcentaje_iva_aplicado</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cantidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">sub_total</td><td></td></tr></table><table><tr><th colspan=\"3\">PRODUCTO</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_sin_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">porcentaje_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ultima_actualizacion_precio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_minimo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">stock_actual</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Se puede consultar el porcentaje de IVA que se aplicó a un producto en una venta.",
+       false
+      ],
+      [
+       "Se puede discriminar el precio neto (sin IVA) de cada venta.",
+       false
+      ],
+      [
+       "Es posible visualizar el porcentaje de IVA actual de cada producto.",
+       false
+      ],
+      [
+       "Todas las opciones son correctas.",
+       true
+      ]
+     ],
+     "ex": "PRODUCTO guarda el porcentaje_iva actual; DETALLE_FACTURA guarda, en cada renglón vendido, el precio neto unitario y el porcentaje de IVA que se aplicó en ese momento. Las tres cosas se pueden consultar.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál afirmación es correcta respecto a los responsables de compra y de servicio técnico de cada producto.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">telefono</td><td></td></tr></table><table><tr><th colspan=\"3\">PRODUCTO</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">precio_sin_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">porcentaje_iva</td><td></td></tr><tr><td></td><td style=\"text-align:left\">legajo_responsable_compra</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">legajo_responsable_servicio_tecnico</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "El responsable de servicio técnico tiene que ser otro empleado distinto al responsable de compra.",
+       false
+      ],
+      [
+       "Los dos responsables (de compra y de servicio técnico) pueden no ser empleados.",
+       false
+      ],
+      [
+       "Cada producto debe tener obligadamente los dos responsables conocidos: uno de compra y uno de servicio técnico.",
+       false
+      ],
+      [
+       "Todas las opciones son correctas.",
+       false
+      ],
+      [
+       "Ninguna de las opciones es correcta.",
+       true
+      ]
+     ],
+     "ex": "Las dos FK van a EMPLEADOS: si tienen valor, son empleados. Nada impide que sean el mismo legajo, y una FK que no es parte de la PK puede quedar nula: no son obligatorios.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Una fábrica de pintura produce y comercializa varias líneas de pintura: Látex Interior y Látex Exterior. Las pinturas se identifican por su nombre y su línea, y tienen una descripción y un color. Hay pinturas de un solo color y pinturas de colores mezclados, que surgen de la composición en forma proporcional de más de una pintura; hay que registrar el porcentaje de la mezcla. Se proponen tres modelos en 3FN:<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PINTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nombre_Pintura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">Linea</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">color</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre_Pintura_Componente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Linea_Pintura_Componente</td><td>FK</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PINTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nombre_Pintura</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Linea</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">color</td><td></td></tr></table><table><tr><th colspan=\"3\">PINTURAS_MEZCLADAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nombre_Pintura_Mezclada</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Nombre_Pintura_Componente</td><td>FK</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PINTURAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nombre_Pintura</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">Linea</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">color</td><td></td></tr></table><table><tr><th colspan=\"3\">PINTURAS_MEZCLADAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nombre_Pintura_Mezclada</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Linea_Pintura_Mezclada</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Nombre_Pintura_Componente</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Linea_Pintura_Componente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Porcentaje_Componente</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "El Modelo A es el correcto.",
+       false
+      ],
+      [
+       "El Modelo A y C son correctos.",
+       false
+      ],
+      [
+       "El Modelo B es el correcto.",
+       false
+      ],
+      [
+       "El Modelo B y C son correctos.",
+       false
+      ],
+      [
+       "El Modelo C es el correcto.",
+       true
+      ]
+     ],
+     "ex": "Solo C identifica la pintura por nombre y línea, permite que una mezcla tenga varias componentes y guarda el porcentaje. A admite una sola componente por pintura y no tiene porcentaje; B identifica la pintura solo por el nombre y tampoco guarda el porcentaje.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Seleccioná las opciones que describen a la siguiente estructura de datos:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EQUIPOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Id_equipo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nro_doc</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Tipo_doc</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_doc</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">Tipo_doc</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Telefono</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Calle</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Altura</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Un cliente puede tener ninguno, uno o más equipos.",
+       true
+      ],
+      [
+       "Un equipo puede tener sólo un cliente.",
+       true
+      ],
+      [
+       "Un equipo puede tener varios clientes.",
+       false
+      ],
+      [
+       "Un cliente puede tener sólo un equipo.",
+       false
+      ],
+      [
+       "Ninguna de las opciones describe a la estructura.",
+       false
+      ]
+     ],
+     "ex": "El cliente está como FK en la fila del equipo: cada equipo tiene un solo cliente, y un mismo cliente puede repetirse en muchos equipos (o en ninguno).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "varias",
+     "en": "Teniendo en cuenta el siguiente modelo, indicá cuáles de las siguientes afirmaciones son correctas:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">ALUMNOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">tipodocu</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">nrodocu</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombres</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fec_nac</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Sexo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">calle</td><td></td></tr><tr><td></td><td style=\"text-align:left\">calle_nro</td><td></td></tr></table><table><tr><th colspan=\"3\">MATERIAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_materia</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">id_carrera</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">año</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cuatrimestre</td><td></td></tr></table><table><tr><th colspan=\"3\">CURSAR</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_materia</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">id_carrera</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">tipodocu</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">nrodocu</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Fecha_inscrip</td><td></td></tr></table><table><tr><th colspan=\"3\">EXAMEN</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_materia</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">id_carrera</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">tipodocu</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">nrodocu</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">fecha_exam</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nota</td><td></td></tr></table><table><tr><th colspan=\"3\">INSCRCARRERA</th></tr><tr><td>PK</td><td style=\"text-align:left\">id</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">tipodocu</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">nrodocu</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">fecha_insc</td><td></td></tr></table><table><tr><th colspan=\"3\">CARRERAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">id</td><td></td></tr><tr><td></td><td style=\"text-align:left\">titulo</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "La misma materia puede ser dictada en varias carreras.",
+       true
+      ],
+      [
+       "Los alumnos sólo pueden cursar las materias una sola vez.",
+       true
+      ],
+      [
+       "Los alumnos sólo pueden rendir examen de una materia una sola vez al año.",
+       false
+      ],
+      [
+       "Los alumnos se pueden inscribir en varias carreras.",
+       true
+      ],
+      [
+       "Todas son correctas.",
+       false
+      ]
+     ],
+     "ex": "MATERIAS tiene PK (id_materia, id_carrera): el mismo id_materia puede estar en varias carreras. CURSAR no tiene fecha en la PK: cada alumno cursa cada materia una sola vez. EXAMEN sí tiene la fecha en la PK: puede rendir varias veces, también en el mismo año. INSCRCARRERA tiene la carrera en la PK: varias carreras por alumno.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En la primera tabla se listan los posibles menús de un local de comidas rápidas; en la segunda, el detalle de cada plato. Seleccioná la opción adecuada para el diseño de la estructura de datos.<div class=\"qz-tabla\"><table><tr><th>Código</th><th>Productos</th></tr><tr><th>1</th><td>Milanesa a caballo</td></tr><tr><th>2</th><td>Milanesa napolitana clásica</td></tr><tr><th>3</th><td>Papas fritas</td></tr><tr><th>4</th><td>Milanesa de ternera</td></tr><tr><th>5</th><td>Huevo frito</td></tr><tr><th>6</th><td>Jamón</td></tr><tr><th>7</th><td>Queso</td></tr></table></div><div class=\"qz-tabla\"><table><tr><th>Producto</th><th>Ingrediente</th><th>Cantidad</th></tr><tr><th>1 - Milanesa a caballo</th><td>4 - Milanesa de ternera</td><td>1</td></tr><tr><th>1 - Milanesa a caballo</th><td>5 - Huevo frito</td><td>1</td></tr><tr><th>2 - Milanesa napolitana clásica</th><td>4 - Milanesa de ternera</td><td>1</td></tr><tr><th>2 - Milanesa napolitana clásica</th><td>6 - Jamón</td><td>1</td></tr><tr><th>2 - Milanesa napolitana clásica</th><td>7 - Queso</td><td>1</td></tr></table></div>",
+     "op": [
+      [
+       "Estructura de componentes",
+       true
+      ],
+      [
+       "Estructura con autorreferencia",
+       false
+      ],
+      [
+       "Estructura maestro detalle",
+       false
+      ],
+      [
+       "Estructura padre con hijos múltiples",
+       false
+      ],
+      [
+       "Ninguna opción es adecuada",
+       false
+      ]
+     ],
+     "ex": "Los ingredientes son productos de la misma tabla y cada plato se arma con varios de ellos en cierta cantidad: es una estructura de componentes (producto compuesto, producto componente y cantidad).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En un grupo de empresas, cada una tiene razón social, domicilio y CUIT (clave única de identificación tributaria). Cada empresa tiene departamentos con nombres, que se pueden repetir entre las empresas del grupo, y un número de identificación, que también se repite entre las empresas. Un empleado es asignado para dirigir cada departamento en cada empresa. Los empleados tienen legajo único para todo el grupo. ¿Cuál modelo es el correcto?<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPRESAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">CUIT</td><td></td></tr><tr><td></td><td style=\"text-align:left\">razon_social</td><td></td></tr><tr><td></td><td style=\"text-align:left\">domicilio</td><td></td></tr></table><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">LEGAJO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">EMPRESA_CUIT</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERODEPTO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">empleados_jefe</td><td>FK</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPRESAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">CUIT</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">RAZON_SOCIAL</td><td></td></tr><tr><td></td><td style=\"text-align:left\">domicilio</td><td></td></tr></table><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">LEGAJO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">EMPRESA_CUIT</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">RAZON_SOCIAL</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERODEPTO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">empleados_jefe</td><td>FK</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPRESAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">CUIT</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">RAZON_SOCIAL</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">DOMICILIO</td><td></td></tr></table><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">LEGAJO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">EMPRESA_CUIT</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">RAZON_SOCIAL</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">DOMICILIO</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERODEPTO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">empleados_jefe</td><td>FK</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo D</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPRESAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">CUIT</td><td></td></tr><tr><td></td><td style=\"text-align:left\">razon_social</td><td></td></tr><tr><td></td><td style=\"text-align:left\">domicilio</td><td></td></tr></table><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">LEGAJO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr></table><table><tr><th colspan=\"3\">DEPARTAMENTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">EMPRESA_CUIT</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">empleados_jefe</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "Modelo A",
+       true
+      ],
+      [
+       "Modelo B",
+       false
+      ],
+      [
+       "Modelo C",
+       false
+      ],
+      [
+       "Modelo D",
+       false
+      ],
+      [
+       "Ninguno es correcto.",
+       false
+      ]
+     ],
+     "ex": "El departamento se identifica por la empresa y su número (PK EMPRESA_CUIT + NUMERODEPTO) y el jefe es un empleado (FK). B y C meten la razón social (y el domicilio) en la PK de EMPRESAS, que ya no es mínima. D identifica el departamento solo por la empresa: cada empresa tendría un único departamento.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Se desean registrar productos. Se conoce la descripción del producto, y el código de producto es un número secuencial dentro de una categoría. Seleccioná la opción correcta para la relación Productos.<p style=\"margin:8px 0 0\"><b>Opción A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">cod_categoria</td><td>FK</td></tr></table></div><p style=\"margin:8px 0 0\"><b>Opción B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">CATEGORIAS</th></tr><tr><td>PK</td><td style=\"text-align:left\">codigo_categoria</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">cod_producto</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Opción C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_categoria</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td></td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Opción D</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">PRODUCTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">cod_categoria</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">cod_producto</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">descripcion</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Opción A",
+       false
+      ],
+      [
+       "Opción B",
+       false
+      ],
+      [
+       "Opción C",
+       true
+      ],
+      [
+       "Opción D",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ]
+     ],
+     "ex": "Si el código se repite en cada categoría, el producto se identifica por la categoría y el código juntos: PK (cod_categoria, cod_producto), con cod_categoria FK a CATEGORIAS. A deja el código solo como PK, B arma otra tabla y D marca cod_producto como FK sin que apunte a ninguna tabla.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Seleccioná el enunciado que mejor describe el siguiente modelo de datos:<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">CONGRESOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">Sigla</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_primer</td><td></td></tr></table><table><tr><th colspan=\"3\">CONGRESOSXAÑO</th></tr><tr><td>PK</td><td style=\"text-align:left\">Sigla</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Fecha_inicio</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_fin</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Id_universidad</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">UNIVERSIDADES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Id_Universidad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre_univ</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Una red de universidades organiza Congresos de Informática. Los congresos se identifican por una sigla y por un nombre que puede cambiar en el tiempo. Cada congreso se realiza anualmente y se registran la fecha de inicio junto con la universidad donde se realiza.",
+       false
+      ],
+      [
+       "Una red de universidades organiza Congresos de Informática. Los congresos se identifican por una sigla que no cambia con el tiempo; tienen un nombre y antigüedad. Cada congreso se realiza anualmente y se registran fecha de inicio, fin y las universidades donde se realiza.",
+       false
+      ],
+      [
+       "Una red de universidades organiza Congresos de Informática. Los congresos se identifican por una sigla que no cambia con el tiempo; tienen un nombre y antigüedad. Cada congreso se realiza anualmente en una universidad y se registran fecha de inicio y fin.",
+       true
+      ]
+     ],
+     "ex": "La sigla es la PK de CONGRESOS (el nombre es un atributo más) y Fecha_primer da la antigüedad. Cada edición (sigla + fecha de inicio) tiene fecha de fin y una sola universidad, que es una FK en su fila.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "En la legislatura unicameral de la provincia es necesario registrar que a los proyectos los votan los legisladores en una sesión, determinada por un número correlativo dentro de cada año, y qué legislador presidía esa sesión. Los votos posibles son afirmativo, negativo y abstención; no se registra el voto cuando el legislador está ausente. ¿Cuál modelo es el correcto?<p style=\"margin:8px 0 0\"><b>Modelo A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">LEGISLADORES</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_inicio</td><td></td></tr></table><table><tr><th colspan=\"3\">PROYECTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">titulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_presentacion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_legislador</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">SESIONES</th></tr><tr><td>PK</td><td style=\"text-align:left\">AÑO</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_sesion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_presidente</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">VOTACION</th></tr><tr><td>PK</td><td style=\"text-align:left\">AÑO_SESION</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO_SESION</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">ID_PROYECTO</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">ID_LEGISLADOR</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">voto</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">LEGISLADORES</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_inicio</td><td></td></tr></table><table><tr><th colspan=\"3\">PROYECTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">titulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_presentacion</td><td></td></tr></table><table><tr><th colspan=\"3\">SESIONES</th></tr><tr><td>PK</td><td style=\"text-align:left\">AÑO</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_sesion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_presidente</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">VOTACION</th></tr><tr><td>PK</td><td style=\"text-align:left\">AÑO_SESION</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO_SESION</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">ID_PROYECTO</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">id_legislador</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">voto</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">LEGISLADORES</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_inicio</td><td></td></tr></table><table><tr><th colspan=\"3\">PROYECTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">titulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_presentacion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_legislador</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">SESIONES</th></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO_SESION</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_sesion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_presidente</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">VOTACION</th></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO_SESION</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">ID_PROYECTO</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">ID_LEGISLADOR</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">voto</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Modelo D</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">LEGISLADORES</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_inicio</td><td></td></tr></table><table><tr><th colspan=\"3\">PROYECTOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID</td><td></td></tr><tr><td></td><td style=\"text-align:left\">titulo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_presentacion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">año</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">voto</td><td></td></tr></table><table><tr><th colspan=\"3\">SESIONES</th></tr><tr><td>PK</td><td style=\"text-align:left\">AÑO</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">NUMERO</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_sesion</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_presidente</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">VOTACION</th></tr><tr><td>PK</td><td style=\"text-align:left\">ID_PROYECTO</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">CANTIDAD_VOTOS</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_legislador</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "Modelo A",
+       true
+      ],
+      [
+       "Modelo B",
+       false
+      ],
+      [
+       "Modelo C",
+       false
+      ],
+      [
+       "Modelo D",
+       false
+      ],
+      [
+       "Ninguno de los modelos es correcto.",
+       false
+      ]
+     ],
+     "ex": "En A la sesión se identifica por año y número, con su presidente (FK), y VOTACION tiene una fila por sesión, proyecto y legislador con el voto (si está ausente, no hay fila). B deja al legislador fuera de la PK de VOTACION (un solo voto por proyecto y sesión), C numera las sesiones sin el año y D guarda una cantidad de votos en lugar del voto de cada legislador.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Indicá cuál de las siguientes opciones de la relación EMPLEADOS es la indicada si se requiere consultar en cualquier momento la antigüedad y la edad de cada empleado.<p style=\"margin:8px 0 0\"><b>Opción A</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ingreso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">antiguedad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_nacimiento</td><td></td></tr><tr><td></td><td style=\"text-align:left\">edad</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Opción B</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ingreso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_nacimiento</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_cumpleaños</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Opción C</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_ingreso</td><td></td></tr><tr><td></td><td style=\"text-align:left\">fecha_nacimiento</td><td></td></tr></table></div><p style=\"margin:8px 0 0\"><b>Opción D</b></p><div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">EMPLEADOS</th></tr><tr><td>PK</td><td style=\"text-align:left\">legajo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">antiguedad</td><td></td></tr><tr><td></td><td style=\"text-align:left\">edad</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Opción A",
+       false
+      ],
+      [
+       "Opción B",
+       false
+      ],
+      [
+       "Opción C",
+       true
+      ],
+      [
+       "Opción D",
+       false
+      ]
+     ],
+     "ex": "La antigüedad y la edad cambian con el tiempo: se guardan las fechas de ingreso y de nacimiento y se calculan al consultar. A además las guarda (datos derivados que quedan viejos), B repite el cumpleaños, que sale de la fecha de nacimiento, y D las guarda fijas.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Se debe cumplir con el siguiente requerimiento: «más de un cliente puede registrar el mismo teléfono de contacto que otro cliente; por ejemplo, clientes que son familiares entre sí comparten teléfono». ¿Qué cambio debe hacerse en la estructura para cumplir con el requerimiento?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">id_cliente</td><td></td></tr><tr><td></td><td style=\"text-align:left\">apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">e_mail</td><td></td></tr></table><table><tr><th colspan=\"3\">TELEFONOS_CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">nro_telefono</td><td></td></tr><tr><td></td><td style=\"text-align:left\">id_cliente</td><td>FK</td></tr></table></div>",
+     "op": [
+      [
+       "El id_cliente debería ser parte de la clave primaria en la relación TELEFONOS_CLIENTES.",
+       true
+      ],
+      [
+       "Agregar una nueva relación «TELEFONOS_FAMILIARES» manteniendo las dos tablas existentes.",
+       false
+      ],
+      [
+       "Ninguna es correcta.",
+       false
+      ],
+      [
+       "Ningún cambio, porque se pueden registrar varios teléfonos para un cliente.",
+       false
+      ]
+     ],
+     "ex": "Con PK nro_telefono cada teléfono aparece una sola vez, con un solo cliente. Con PK (nro_telefono, id_cliente) el mismo número puede estar en varias filas, una por cliente.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Una concesionaria de la ciudad de Córdoba vende autos nuevos y usados. Los usados se identifican por su patente y se guardan color, número de chasis, número de motor, marca, modelo y año de fabricación. Como los autos nuevos aún no tienen patente, se los identifica por su número de motor y número de chasis en forma conjunta; también se registran marca, modelo, color y año de fabricación. Si los autos nuevos y los usados se guardan en la tabla AUTOS, ¿es correcto decir que el atributo PATENTE podría usarse como PK?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">AUTOS</th></tr><tr><td></td><td style=\"text-align:left\">Patente</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Color</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Numero_Chasis</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Numero_Motor</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Marca</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Modelo</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Año_Fabrica</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Correcto",
+       false
+      ],
+      [
+       "Incorrecto",
+       true
+      ]
+     ],
+     "ex": "Los autos nuevos no tienen patente y una PK no puede ser nula. La que sirve para todos es (Numero_Motor, Numero_Chasis).",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "Un profesional debe reflejar que un material está compuesto de otro material en una determinada proporción. Elegí la respuesta correcta.<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">MATERIALES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Identificador_Material</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descrip</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Unidad_Medida</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Ingreso_Deposito</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Identificador_Material_Compuesto_1</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Porcentaje_Composicion_1</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Identificador_Material_Compuesto_2</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Porcentaje_Composicion_2</td><td></td></tr></table><table><tr><th colspan=\"3\">UNIDAD_MEDIDA</th></tr><tr><td>PK</td><td style=\"text-align:left\">Unidad_Medida</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "El modelo está en 3FN.",
+       false
+      ],
+      [
+       "El modelo está en 3FN y sólo permite que un material esté compuesto por dos materiales.",
+       false
+      ],
+      [
+       "El modelo no está en 3FN: presenta dependencia funcional transitiva.",
+       true
+      ],
+      [
+       "Ninguna opción es correcta.",
+       false
+      ]
+     ],
+     "ex": "Cada porcentaje es un dato de la composición (qué material lleva a cuál) y queda colgando del identificador del compuesto, que no es la PK: es la dependencia transitiva que marca la cátedra. Además repite el par compuesto y porcentaje en columnas (_1, _2): la composición va en otra tabla, con una fila por material y componente.",
+     "fuente": "Formativas de años anteriores"
+    },
+    {
+     "tipo": "una",
+     "en": "¿Cuál de las siguientes tablas NO se encuentra en 3FN?<div class=\"qz-tabla\" style=\"display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start\"><table><tr><th colspan=\"3\">CLIENTES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Tipo_doc</td><td></td></tr><tr><td>PK</td><td style=\"text-align:left\">Nro_Doc</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Apellido</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Telefono</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Fecha_Alta</td><td></td></tr></table><table><tr><th colspan=\"3\">MATERIALES</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Material</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Nombre</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Unidad_Medida</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Cod_Tipo_Material</td><td>FK</td></tr></table><table><tr><th colspan=\"3\">COMPOSICION</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Material_Compuesto</td><td>FK</td></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Material_Componente</td><td>FK</td></tr><tr><td></td><td style=\"text-align:left\">Cantidad</td><td></td></tr></table><table><tr><th colspan=\"3\">TIPO_MATERIAL</th></tr><tr><td>PK</td><td style=\"text-align:left\">Cod_Tipo_Material</td><td></td></tr><tr><td></td><td style=\"text-align:left\">Descripcion</td><td></td></tr></table></div>",
+     "op": [
+      [
+       "Sólo la tabla COMPOSICION no se encuentra en 3FN.",
+       false
+      ],
+      [
+       "Las tablas CLIENTES y MATERIALES no están en 3FN.",
+       false
+      ],
+      [
+       "Las tablas MATERIALES, COMPOSICION y TIPO_MATERIAL NO se encuentran en 3FN.",
+       false
+      ],
+      [
+       "Sólo la tabla MATERIALES no se encuentra en 3FN.",
+       false
+      ],
+      [
+       "Todas las tablas se encuentran en 3FN.",
+       true
+      ]
+     ],
+     "ex": "En cada tabla los atributos dependen de la PK completa y de nada más: la Cantidad de COMPOSICION depende del par compuesto y componente, y la descripción del tipo está en TIPO_MATERIAL, no en MATERIALES.",
+     "fuente": "Formativas de años anteriores"
     }
    ]
   }

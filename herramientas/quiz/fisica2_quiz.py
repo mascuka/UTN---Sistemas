@@ -10,7 +10,8 @@ De dónde sale: el banco de preguntas de los cuestionarios del campus (unidades 
 alumnos de otros años, más preguntas de práctica armadas con las consignas de teoría de los parciales de 2024 (marcadas «Práctica»).
 Los PDF de origen no se publican: acá van transcriptas, una vez cada pregunta (las repetidas, o casi iguales, quedaron en una sola).
 En esos PDF la respuesta venía resaltada y muchas veces estaba mal: cada una se revisó con el apunte de la cátedra (Serway) y va la
-correcta, con el porqué. No se pasaron las que dependen de una figura que no estaba ni las que estaban mal planteadas.
+correcta, con el porqué. No se pasaron las que estaban mal planteadas. Las que van con una figura (el calorímetro, las gráficas p–V, las tres cargas,
+las líneas de campo) llevan la figura dibujada de nuevo con fisica2_figuras.py (quiz/img/fisica2/).
 
 Desde la raíz:
   python3 herramientas/quiz/fisica2_quiz.py           (los dos quiz)
@@ -202,9 +203,10 @@ TERMO = [  # Unidad 2: primera y segunda ley, máquinas térmicas
             '*El trabajo neto es la integral de p(V)·dV a lo largo de la trayectoria cerrada', 'No pueden combinarse distintos tipos de transformaciones', '*El trabajo neto puede ser positivo o negativo'],
            'En un ciclo el estado final es el inicial, así que ΔU = 0. El trabajo neto es ∮ p dV, el área encerrada: positivo si el ciclo va en sentido horario (máquina térmica) y negativo si va al revés (refrigerador). '
            'El ciclo combina varias transformaciones e intercambia calor.', B),
-    una('En una transformación cíclica representada en un diagrama p–V, el trabajo neto está representado por:',
-        ['El área debajo de la curva de ida', 'El área debajo de la curva de vuelta', '*El área encerrada entre las curvas de ida y de vuelta', 'No puede representarse el trabajo en una gráfica p–V'],
-        'El trabajo de ida es el área bajo esa curva y el de vuelta se resta: queda el área encerrada por el ciclo.', B),
+    una('El trabajo neto en la transformación cíclica de la gráfica está representado por:',
+        ['El área debajo de la curva de la transformación A-B', 'El área debajo de la curva de la transformación B-A', '*El área encerrada entre las curvas de las transformaciones A-B y B-A',
+         'No puede representarse el trabajo en una gráfica p–V'],
+        'El trabajo de A a B es el área bajo esa curva (positivo, el gas se expande) y el de B a A se resta (se comprime): queda el área encerrada por el ciclo.', B, img='quiz/img/fisica2/ciclo.png'),
     una('En una máquina térmica, el sistema:', ['*Realiza trabajo al exterior', 'Está en equilibrio', 'Recibe trabajo'],
         'La máquina térmica toma calor del foco caliente, entrega trabajo al exterior y tira el resto al foco frío. El que recibe trabajo es el refrigerador.', B),
     una('Si el sistema absorbe calor a una temperatura superior (y entrega trabajo), es una máquina:', ['*Térmica', 'Frigorífica', 'Adiabática'],
@@ -484,6 +486,78 @@ CA = [  # Unidades 11 a 13: corriente alterna, ondas y óptica
         'Δy = λ·L/d. En el agua la longitud de onda baja (λ/n), y bajar λ o L junta las franjas; reducir d las separa.', PG),
 ]
 
+
+# ─── Preguntas del cuestionario que van con una figura (dibujada de nuevo con fisica2_figuras.py) ───
+FIG = 'quiz/img/fisica2/'
+CALOR += [
+    vf('En función del esquema, si la temperatura de equilibrio del sistema es de 40 °C, ¿la capacidad calorífica del hielo es mayor que la del metal?', False,
+       'El metal baja solo 30 °C y con eso funde todo el hielo y además lleva esa agua de 0 °C a 40 °C: C' + sub('metal') + '·30 °C = m·L' + sub('f') + ' + m·c' + sub('agua') + '·40 °C. '
+       'Para dar tanto calor bajando tan poco, la capacidad calorífica del metal tiene que ser mucho mayor que la del hielo.', B, img=FIG + 'calorimetria-esquema.png'),
+    vf('En función del esquema, el calor cedido por el metal es igual al calor latente de fusión de la masa de hielo más el calor necesario para elevar la temperatura del agua a 40 °C.', True,
+       'Si el recipiente no intercambia calor, todo lo que cede el metal (de 70 °C a 40 °C) lo absorbe el hielo: primero para fundirse a 0 °C (m·L' + sub('f') + ') y después, ya como agua, '
+       'para subir de 0 °C a 40 °C (m·c' + sub('agua') + '·40 °C).', B, img=FIG + 'calorimetria-esquema.png'),
+    una('Dada la situación de la figura, elegí la opción correcta.',
+        ['*La temperatura de equilibrio quedará más cercana a la del cuerpo de mayor capacidad calorífica', 'Si T' + sub('A') + ' = 2·T' + sub('B') + ', entonces la temperatura de equilibrio es T = T' + sub('A') + '/2',
+         'C' + sub('A') + ' y C' + sub('B') + ' son los calores específicos de A y B'],
+        'T es el promedio de T' + sub('A') + ' y T' + sub('B') + ' pesado con las capacidades caloríficas: el cuerpo con más C tira más del resultado. Con T' + sub('A') + ' = 2·T' + sub('B')
+        + ' queda T = T' + sub('B') + '·(2C' + sub('A') + ' + C' + sub('B') + ')/(C' + sub('A') + ' + C' + sub('B') + '), que no es T' + sub('A') + '/2 salvo que C' + sub('A')
+        + ' fuera cero. Y C' + sub('A') + ', C' + sub('B') + ' son capacidades caloríficas (m·c), no calores específicos.', B, img=FIG + 'calorimetro-mezcla.png'),
+]
+GASES += [
+    varias('A partir de la representación gráfica de la figura (pV en función de la temperatura en °C), elegí la o las afirmaciones correctas.',
+           ['Representa la ley de variación de un termómetro a volumen constante', '*A partir de la gráfica es posible determinar el cero absoluto de temperatura',
+            '*Corresponde a la escala Kelvin de temperaturas: la gráfica representa la ecuación del gas ideal p·V = n·R·T',
+            'El punto triple corresponde a −273 °C y es fácilmente realizable en cualquier laboratorio'],
+           'pV = nR(t + 273): son rectas que, para cualquier cantidad de gas, se anulan en t = −273 °C, el cero absoluto, donde arranca la escala Kelvin (T = t + 273). '
+           'La gráfica es la ecuación de estado en general, no la de un termómetro a volumen constante (que grafica p contra t), y el punto triple del agua está en 0,01 °C.', B, img=FIG + 'pv-t.png'),
+    vf('La gráfica p–V muestra transformaciones isotérmicas a distintas temperaturas.', True,
+       'Cada curva es pV = nRT con T fija: una hipérbola (p = cte/V), que es la ecuación de estado del gas ideal a temperatura constante. Cuanto más alta la temperatura, más lejos de los ejes queda la curva.',
+       B, img=FIG + 'isotermas.png'),
+]
+TERMO += [
+    vf('En la figura, el proceso termodinámico representado es irreversible.', True,
+       'El metal caliente y el hielo intercambian calor con una diferencia de temperatura finita, y el sistema no vuelve solo al estado inicial: es irreversible (la entropía del universo aumenta).',
+       B, img=FIG + 'calorimetria-esquema.png'),
+]
+EX_3Q = ('q2 es negativa: las dos positivas la atraen, q1 hacia abajo y q3 hacia la derecha. Son dos fuerzas perpendiculares, así que no se anulan, y la resultante va abajo a la derecha. '
+         'Sobre q1, q2 tira hacia arriba y q3 la empuja por la diagonal hacia abajo a la izquierda: la componente x neta es negativa. La fuerza necesita una carga sobre la cual actuar; '
+         'lo que es una propiedad del espacio es el campo.')
+ELEC += [
+    varias('Dado el siguiente sistema de 3 cargas interactuando, indicá la o las opciones correctas.',
+           ['La carga q2 es atraída por q1 y rechazada por q3', '*La carga q1 podría desplazarse hacia −x (x negativo) por acción de la fuerza de Coulomb',
+            'La fuerza es una propiedad del espacio y no es necesario disponer de cargas para calcularla', '*Sobre la carga 2 la fuerza neta no podría ser nula',
+            '*La carga q2 recibe una fuerza neta hacia abajo y a la derecha del plano (cuadrante +x; −y)'], EX_3Q, B, img=FIG + 'tres-cargas.png'),
+    varias('Dado el siguiente sistema de 3 cargas interactuando, indicá la o las opciones correctas (otra versión).',
+           ['La carga q2 recibe una fuerza neta hacia arriba y a la izquierda del plano (cuadrante −x; +y)', 'Sobre la carga 1 la fuerza neta es cero',
+            'La fuerza neta es una propiedad del espacio y puede obtenerse en cualquier punto del espacio cercano al arreglo de cargas', '*La carga q1 no podría nunca desplazarse en dirección +x',
+            'Sobre las cargas 1 y 2 no existen fuerzas eléctricas', '*La carga q2 es atraída por q1 y q3'], EX_3Q, B, img=FIG + 'tres-cargas.png'),
+]
+EX_POS = ('Con dos cargas positivas, V = kq/r' + sub('1') + ' + kq/r' + sub('2') + ' es positivo en todo punto y solo tiende a cero lejos. Las líneas de campo (rojas) salen de las cargas y cortan en ángulo '
+          'recto a las equipotenciales (azules). Cuanto más cerca de las cargas, más alto el potencial: V' + sub('3') + ' (la más de afuera) < V' + sub('4') + ' < V' + sub('5') + '. '
+          'En el punto medio los dos campos se anulan: ahí E = 0, pero V no.')
+EX_DIP = ('En el plano medio del dipolo los dos aportes son iguales y de signo contrario: V' + sub('4') + ' = 0. Del lado de la carga negativa el potencial es negativo y del lado de la positiva, positivo, '
+          'con los mismos valores en espejo: V' + sub('1') + ' = −V' + sub('7') + ' y V' + sub('2') + ' = −V' + sub('6') + '. Al alejarse de cada carga el valor absoluto baja: '
+          'V' + sub('3') + ' < V' + sub('2') + ' < V' + sub('1') + ' < 0 < V' + sub('7') + ' < V' + sub('6') + ' < V' + sub('5') + '. Las azules son equipotenciales: las líneas de campo las cortan en ángulo recto.')
+POT += [
+    varias('La figura muestra la modificación que producen 2 cargas positivas en su entorno. Elegí la o las afirmaciones correctas.',
+           ['*El potencial eléctrico de la configuración nunca puede ser nulo, salvo en el infinito',
+            '*Las líneas rojas representan las líneas de campo eléctrico y las azules, un corte transversal de las superficies equipotenciales',
+            'El valor del potencial eléctrico V' + sub('5') + ' es igual a cero siempre en esta configuración', '*El valor del potencial V' + sub('4') + ' es mayor al valor del potencial V' + sub('3'),
+            'El campo eléctrico no puede ser nulo en el entorno de las cargas, sólo en el infinito'], EX_POS, B, img=FIG + 'dos-positivas.png'),
+    varias('La figura muestra la modificación que producen 2 cargas positivas en su entorno. Elegí la o las afirmaciones correctas (otra versión).',
+           ['El potencial eléctrico de la configuración puede ser negativo', 'Las líneas rojas representan las líneas de campo eléctrico y las azules representan superficies gaussianas',
+            '*El campo eléctrico puede ser nulo en el espacio entre las cargas, pero no así el potencial', '*El valor del potencial V' + sub('5') + ' es mayor al valor del potencial V' + sub('3') + ' y ambos son positivos',
+            'Las líneas de campo eléctrico no siempre son perpendiculares a las superficies equipotenciales que atraviesan'], EX_POS, B, img=FIG + 'dos-positivas.png'),
+    varias('La figura muestra la modificación que produce un dipolo eléctrico en su entorno. Elegí la o las afirmaciones correctas.',
+           ['*El valor del potencial eléctrico V' + sub('4') + ' es igual a cero siempre en esta configuración', 'Las líneas rojas representan las líneas de campo eléctrico y las azules representan superficies gaussianas',
+            'El valor del potencial V' + sub('1') + ' es igual al valor del potencial V' + sub('7'),
+            '*Las líneas rojas representan las líneas de campo eléctrico y las azules, un corte transversal de las superficies equipotenciales', '*El potencial V' + sub('7') + ' es menor que el potencial V' + sub('5')],
+           EX_DIP, B, img=FIG + 'dipolo.png'),
+    varias('La figura muestra la modificación que produce un dipolo eléctrico en su entorno. Elegí la o las afirmaciones correctas (otra versión).',
+           ['*El valor del potencial V' + sub('2') + ' es igual al valor del potencial V' + sub('6') + ' cambiando el signo', '*El potencial V' + sub('2') + ' es menor que el potencial V' + sub('1') + ' y ambos son negativos',
+            'Las líneas azules representan gaussianas para plantear la integral de Gauss', '*Las líneas rojas son las líneas de campo eléctrico y las azules indican superficies equipotenciales',
+            'En la configuración dada el potencial eléctrico nunca puede ser cero, exceptuando el infinito'], EX_DIP, B, img=FIG + 'dipolo.png'),
+]
 
 P1 = [
     ('Temperatura y calor', 'Termómetros, dilatación, calor, calor específico y latente, calorimetría', CALOR),

@@ -680,7 +680,7 @@ P1_DOM = [  # funciones de varias variables, dominio, conjuntos
         'Los logaritmos piden x + y > 0 y 3 − x − y > 0 (la franja entre las dos rectas); la raíz en el denominador pide 9 − x² − y² > 0, estricto porque no puede valer cero.', B1),
     una('El lugar geométrico de todos los puntos M(x; y; z) que satisfacen x²/a² + y²/b² + z²/c² = 1 representa:', ['Ninguna es correcta', 'Un volumen en el espacio', '*Una superficie en el espacio', 'Una recta en el espacio'],
         'Es un elipsoide: una sola ecuación entre x, y, z describe una superficie. El volumen (el elipsoide «lleno») sería x²/a² + y²/b² + z²/c² ≤ 1.', B1),
-    una('La figura es una esfera dibujada en el espacio, pensada como gráfica de z = f(x; y). Responder si la función cumple:', ['*No cumple el criterio de unicidad, pero sí el de existencia', 'Cumple el criterio de unicidad y el de existencia',
+    una('La figura es una esfera dibujada en el espacio, pensada como gráfica de z = f(x; y). Responder si la función cumple:' + FIG('esfera.png', 'Esfera centrada en el origen', 200), ['*No cumple el criterio de unicidad, pero sí el de existencia', 'Cumple el criterio de unicidad y el de existencia',
         'No cumple ninguno', 'Cumple el de unicidad, pero no el de existencia'],
         'Para cada (x; y) del círculo de la base hay un valor de z (existencia), pero hay dos, uno arriba y otro abajo (no hay unicidad): la esfera entera no es la gráfica de una función z = f(x; y).', B1),
     una('¿Qué es una línea y una superficie de nivel?', ['f(x; y; z) es el conjunto de todos los puntos en los que la función toma el mismo valor', 'Una línea de nivel de una superficie z',
