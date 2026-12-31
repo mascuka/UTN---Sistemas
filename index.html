@@ -1328,33 +1328,45 @@
     .comis-centro,.comis-reco.comis-centro{text-align:left;align-items:flex-start}
     .comis-fila > span::before,.comis-reco::before{content:attr(data-l);display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   }
-  /* Comisiones en corto (opcional, «comisionesCortas»): una línea por comisión con el turno, los profes de teoría y de
-     práctica, el comentario en una frase y si se recomienda; al tocarla se abre cada profe con su comentario entero */
-  .cm-lista{border-top:1px solid var(--line)}
-  .cm{border-bottom:1px solid var(--line)}
-  .cm-lista .cm{border-radius:0}
-  .cm summary{list-style:none;display:grid;grid-template-columns:62px 78px minmax(140px,.8fr) minmax(0,2.2fr) 112px 16px;gap:16px;align-items:center;padding:12px 4px;cursor:pointer;font-size:.9rem;line-height:1.45}
-  .cm summary::-webkit-details-marker{display:none}
-  .cm summary:hover{background:var(--hover)}
-  .cm-cod{font-weight:600}
-  .cm-hor{color:var(--muted)}
-  .cm-com{color:var(--muted)}
-  .cm-tag{justify-self:end;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+  /* Comisiones en corto (opcional, «comisionesCortas»): una fila por comisión con encabezado (comisión y turno, profes con
+     su rol, comentario, asistencia, recomendación); las que tienen más de un comentario se abren con el de cada profe */
+  .cm-tabla{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cm-fila{display:grid;grid-template-columns:84px minmax(200px,1fr) minmax(0,1.75fr) 92px 118px 16px;gap:20px;align-items:center;padding:14px 20px;font-size:.9rem;line-height:1.5}
+  .cm-head{padding:11px 20px;font-size:.7rem;line-height:1.3;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .cm{border-top:1px solid var(--line)}
+  details.cm > summary{list-style:none;cursor:pointer}
+  details.cm > summary::-webkit-details-marker{display:none}
+  details.cm > summary:hover{background:var(--hover)}
+  details.cm > summary > svg{width:16px;height:16px;color:var(--muted);transition:transform .2s}
+  details.cm[open] > summary > svg{transform:rotate(180deg)}
+  .cm-cod{display:flex;flex-direction:column;gap:1px}
+  .cm-cod b{font-weight:600}
+  .cm-cod small{color:var(--muted);font-size:.8rem}
+  .cm-prof{display:flex;flex-direction:column;gap:3px}
+  .cm-pr b{font-weight:500}
+  .cm-pr small{color:var(--muted);font-size:.8rem;white-space:nowrap}
+  .cm-ay{color:var(--muted);font-size:.8rem;line-height:1.4}
+  .cm-com{color:var(--text2)}
+  .cm-quien{font-weight:600;color:var(--text);margin-right:2px}
+  .cm-as,.cm-rc{display:flex;justify-content:center;text-align:center}
+  .cm-tag{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
   .cm-tag.no{background:var(--rojo-f);color:var(--rojo)}
-  .cm summary > svg{width:16px;height:16px;color:var(--muted);transition:transform .2s}
-  .cm[open] summary > svg{transform:rotate(180deg)}
-  .cm-det{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 24px;padding:4px 4px 16px 176px;font-size:.86rem;line-height:1.5}
-  .cm-p b{font-weight:600}
-  .cm-p small{color:var(--muted);margin-left:6px;white-space:nowrap}
-  .cm-p p{color:var(--text2);margin-top:2px}
-  .cm-p .asis{margin-top:4px}
-  .cm-ex{grid-column:1 / -1;color:var(--muted)}
+  .cm-det{padding:0 20px 8px}
+  .cm-dp{display:grid;grid-template-columns:84px minmax(200px,1fr) minmax(0,1.75fr) 92px 118px 16px;gap:20px;align-items:start;padding:11px 0;border-top:1px dashed var(--line);font-size:.875rem;line-height:1.5}
   @media (max-width:760px){
-    .cm summary{grid-template-columns:auto auto 1fr 16px;gap:2px 10px}
-    .cm-prof{grid-column:1 / -1;grid-row:2}
-    .cm-com{grid-column:1 / -1;grid-row:3}
-    .cm-tag{grid-column:3;grid-row:1}
-    .cm-det{padding:4px 4px 14px;grid-template-columns:1fr}
+    .cm-head{display:none}
+    .cm-fila{grid-template-columns:1fr auto 16px;gap:6px 10px;padding:14px 16px}
+    .cm-cod{flex-direction:row;align-items:baseline;gap:8px;grid-column:1;grid-row:1}
+    .cm-rc{grid-column:2;grid-row:1}
+    .cm-fila > :last-child{grid-column:3;grid-row:1}
+    .cm-prof,.cm-com,.cm-as{grid-column:1 / -1}
+    .cm-as{justify-content:flex-start;gap:8px;align-items:center}
+    .cm-as::before{content:attr(data-l);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+    .cm-as.sin,.cm-com.sin,.cm-rc.sin span{display:none}
+    .cm-det{padding:0 16px 8px}
+    .cm-dp{display:block}
+    .cm-dp > span{display:block}
+    .cm-dp .cm-com{margin-top:2px}
   }
   .back{color:var(--muted)}
 
@@ -8344,13 +8356,13 @@ const MATERIAS = {
     comisionesCortas: true,
     comisionesNota: "Los exámenes son unificados: es el mismo para todas las comisiones, cursés donde cursés. Lo que cambia es cómo explica cada profe. En cada comisión hay además ayudantes alumnos y adscriptos, que no figuran acá.",
     comisiones: [
-      { comision: "3K1", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Explica bien, pero es muy exigente y tiene muy firme lo que piensa: hablar con ella es como hablar con una pared y no da el brazo a torcer. No es mala persona." },
-      { comision: "3K1", profesor: "Valeria Abdala", rol: "Práctico (JTP)" },
+      { comision: "3K1", horario: "Mañana", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Explica bien, pero es muy exigente y tiene muy firme lo que piensa: hablar con ella es como hablar con una pared y no da el brazo a torcer. No es mala persona." },
+      { comision: "3K1", horario: "Mañana", profesor: "Valeria Abdala", rol: "Práctico (JTP)" },
       { comision: "3K2", horario: "Mañana", profesor: "Cecilia Massano", rol: "Teórico", examen: "Unificado: el mismo para todas" },
       { comision: "3K2", horario: "Mañana", profesor: "Valeria Abdala", rol: "Práctico (JTP)" },
-      { comision: "3K3", profesor: "Marcela Cattaneo", rol: "Teórico", examen: "Unificado: el mismo para todas", recomendada: true, motivo: "Cattaneo y Germán Vélez explican bien y se puede hablar con los dos.", comentario: "Explica bien y es muy buena: se puede hablar y es razonable." },
-      { comision: "3K3", profesor: "Germán Vélez", rol: "Práctico (JTP)", comentario: "Excelente. Es estricto, pero explica muy bien y se puede hablar: si le vas con lógica, te escucha." },
-      { comision: "3K3", profesor: "Federico Mizzau Anadón", rol: "Ayudante" },
+      { comision: "3K3", horario: "Mañana", profesor: "Marcela Cattaneo", rol: "Teórico", examen: "Unificado: el mismo para todas", recomendada: true, motivo: "Cattaneo y Germán Vélez explican bien y se puede hablar con los dos.", comentario: "Explica bien y es muy buena: se puede hablar y es razonable." },
+      { comision: "3K3", horario: "Mañana", profesor: "Germán Vélez", rol: "Práctico (JTP)", comentario: "Excelente. Es estricto, pero explica muy bien y se puede hablar: si le vas con lógica, te escucha." },
+      { comision: "3K3", horario: "Mañana", profesor: "Federico Mizzau Anadón", rol: "Ayudante" },
       { comision: "3K4", horario: "Noche", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Explica bien, pero es muy exigente y tiene muy firme lo que piensa: hablar con ella es como hablar con una pared y no da el brazo a torcer. No es mala persona." },
       { comision: "3K4", horario: "Noche", profesor: "María Sol Vega", rol: "Práctico (JTP)" },
       { comision: "3K4", horario: "Noche", profesor: "Federico Mizzau Anadón", rol: "Ayudante de 1ra" },
@@ -10940,9 +10952,10 @@ function comisiones(lista, nota){
     </section>`;
 }
 
-/* Comisiones en corto: una línea por comisión (las recomendadas primero) con el turno, los apellidos de los profes de
-   teoría y de práctica (sin los ayudantes), el comentario en una frase y si se recomienda. Al tocarla se abre con cada
-   profe, su rol y su comentario entero, así no se pierde nada de lo que tiene el cuadro largo */
+/* Comisiones en corto: una fila por comisión (en el orden en que se cargaron), con encabezado: la comisión y el turno, los
+   profes de teoría y práctica con su rol (los ayudantes en una línea chica), el comentario, la asistencia y si se
+   recomienda. Si hay un solo comentario va entero; si hay más (o un motivo de la recomendación), va el motivo o la
+   primera frase y la fila se abre con el comentario entero de cada profe. Nada de lo que tiene el cuadro largo se pierde */
 function comisionesCortas(lista, nota){
   const grupos = [];
   lista.forEach(x => {
@@ -10951,36 +10964,48 @@ function comisionesCortas(lista, nota){
   });
   const apellido = n => n.trim().split(/\s+/).pop();
   const y = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}` : a[0] || "";
-  const titulares = g => { const t = g.profes.filter(p => !/^ayudante/i.test(p.rol || "")); return t.length ? t : g.profes; };
+  const esAyud = p => /^ayudante/i.test(p.rol || "");
   const reco = g => (g.profes.find(p => p.recomendada !== undefined) || {}).recomendada;
-  // La frase: el motivo de la recomendación si hay; si no, el comentario del primer profe que tenga, hasta el primer «:» o punto
-  const frase = g => {
-    const mot = (g.profes.find(p => p.motivo) || {}).motivo;
-    if(mot) return mot;
-    const p = g.profes.find(p => p.comentario);
-    if(!p) return "";
-    const t = p.comentario.split(/[:.;]/)[0].trim();
-    return `${apellido(p.profesor)}: ${t.charAt(0).toLowerCase()}${t.slice(1)}`;
+  const vacio = `<span class="comis-vacio">—</span>`;
+  const chip = a => `<span class="asis ${a ? "si" : "no"}">${a ? "Toma" : "No toma"}</span>`;
+  const asistencia = g => {
+    const v = g.profes.filter(p => p.asistencia !== undefined).map(p => p.asistencia);
+    return !v.length ? "" : v.every(x => x === v[0]) ? chip(v[0]) : `<span class="asis">Según el profe</span>`;
   };
   // El examen va adentro solo si no es el mismo en todas (si es el mismo, lo dice la nota)
   const examenes = new Set(grupos.map(g => (g.profes.find(p => p.examen) || {}).examen || ""));
-  const orden = grupos.filter(g => reco(g) === true).concat(grupos.filter(g => reco(g) !== true));
   const flecha = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  const filas = grupos.map(g => {
+    const tit = g.profes.filter(p => !esAyud(p)), ay = tit.length ? g.profes.filter(esAyud) : [];
+    const coms = g.profes.filter(p => p.comentario), mot = (g.profes.find(p => p.motivo) || {}).motivo;
+    const ex = (g.profes.find(p => p.examen) || {}).examen, verEx = ex && examenes.size > 1;
+    const abre = !!mot || coms.length > 1 || verEx;
+    // Con el apellido de quién es, en negrita, delante del comentario tal cual
+    const comentario = mot ? esc(mot) : coms.length ? `<b class="cm-quien">${esc(apellido(coms[0].profesor))}</b> ${esc(coms.length === 1 ? coms[0].comentario : coms[0].comentario.split(/[:.;]/)[0].trim() + ".")}` : "";
+    const r = reco(g), as = asistencia(g);
+    const celdas = `
+            <span class="cm-cod"><b>${esc(g.comision)}</b>${g.horario ? `<small>${esc(g.horario)}</small>` : ""}</span>
+            <span class="cm-prof">${(tit.length ? tit : g.profes).map(p => `<span class="cm-pr"><b>${esc(p.profesor)}</b>${p.rol ? ` <small>${esc(p.rol)}</small>` : ""}</span>`).join("")}${ay.length ? `<span class="cm-ay">${ay.length > 1 ? "Ayudantes" : "Ayudante"}: ${esc(y(ay.map(p => p.profesor)))}</span>` : ""}</span>
+            <span class="cm-com${comentario ? "" : " sin"}">${comentario || vacio}</span>
+            <span class="cm-as${as ? "" : " sin"}" data-l="Asistencia">${as || vacio}</span>
+            <span class="cm-rc${r === undefined ? " sin" : ""}">${r === undefined ? vacio : `<span class="cm-tag${r ? "" : " no"}">${r ? "Recomendada" : "No recomendada"}</span>`}</span>`;
+    if(!abre) return `
+        <div class="cm cm-fila">${celdas}<span></span></div>`;
+    return `
+        <details class="cm">
+          <summary class="cm-fila">${celdas}${flecha}</summary>
+          <div class="cm-det">${g.profes.filter(p => p.comentario || p.asistencia !== undefined).map(p => `
+            <div class="cm-dp"><span></span><span class="cm-pr"><b>${esc(p.profesor)}</b>${p.rol ? ` <small>${esc(p.rol)}</small>` : ""}</span><span class="cm-com">${p.comentario ? esc(p.comentario) : vacio}</span><span class="cm-as">${p.asistencia === undefined ? "" : chip(p.asistencia)}</span></div>`).join("")}
+            ${verEx ? `<div class="cm-dp"><span></span><span class="cm-pr"><small>Examen</small></span><span class="cm-com">${esc(ex)}</span></div>` : ""}
+          </div>
+        </details>`;
+  }).join("");
   return `
     <section class="comis" id="comis">
       <h2>Comisiones</h2>
       ${nota ? `<p class="comis-nota">${esc(nota)}</p>` : ""}
-      <div class="cm-lista">${orden.map(g => {
-        const r = reco(g), ex = (g.profes.find(p => p.examen) || {}).examen;
-        return `
-        <details class="cm">
-          <summary><b class="cm-cod">${esc(g.comision)}</b><span class="cm-hor">${esc(g.horario || "")}</span><span class="cm-prof">${esc(y([...new Set(titulares(g).map(p => apellido(p.profesor)))]))}</span><span class="cm-com">${esc(frase(g))}</span>${r === undefined ? "<span></span>" : `<span class="cm-tag${r ? "" : " no"}">${r ? "Recomendada" : "No recomendada"}</span>`}${flecha}</summary>
-          <div class="cm-det">${g.profes.map(p => `
-            <div class="cm-p"><b>${esc(p.profesor)}</b>${p.rol ? `<small>${esc(p.rol)}</small>` : ""}${p.comentario ? `<p>${esc(p.comentario)}</p>` : ""}${p.asistencia === undefined ? "" : `<div><span class="asis ${p.asistencia ? "si" : "no"}">${p.asistencia ? "Toma asistencia" : "No toma asistencia"}</span></div>`}</div>`).join("")}
-            ${ex && examenes.size > 1 ? `<div class="cm-ex">Examen: ${esc(ex)}</div>` : ""}
-          </div>
-        </details>`;
-      }).join("")}
+      <div class="cm-tabla">
+        <div class="cm-fila cm-head"><span>Comisión</span><span>Profesores</span><span>Comentario</span><span class="cm-as">Asistencia</span><span class="cm-rc">¿La recomiendo?</span><span></span></div>${filas}
       </div>
     </section>`;
 }
