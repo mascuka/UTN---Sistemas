@@ -1123,6 +1123,32 @@
   .mt-ir{position:absolute;right:16px;top:22px;color:var(--line2);transition:color .15s,transform .15s}
   .mt-ir svg{width:18px;height:18px}
   .mt-parte:hover .mt-ir{color:var(--text2);transform:translateX(2px)}
+  /* Tarjetas con dibujo (opcional, por parte: «dibujo», «tono» y «sub»): arriba un dibujo de línea del tema sobre un
+     fondo suave, abajo el título y en una línea qué entra. Los tonos son apagados, de la misma familia cálida */
+  .mt-parte.dib{display:flex;flex-direction:column;padding:0;overflow:hidden;transition:border-color .15s,box-shadow .2s,transform .2s}
+  .mt-parte.dib:hover{transform:translateY(-2px);box-shadow:0 14px 28px -22px rgba(30,25,15,.45)}
+  .mt-dib{display:grid;place-items:center;height:124px;background:var(--t-bg);color:var(--t-ink)}
+  .mt-dib svg{width:auto;height:80px;max-width:84%;overflow:visible;transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+  .mt-parte.dib:hover .mt-dib svg{transform:scale(1.05)}
+  .mt-txt{position:relative;display:block;padding:15px 44px 17px 20px}
+  .mt-parte.dib h3{font-size:1.35rem}
+  .mt-sub{display:block;margin-top:3px;color:var(--muted);font-size:.875rem;line-height:1.4}
+  .mt-parte.dib .mt-ir{top:calc(50% - 9px)}
+  .tono-azul{--t-bg:#e5ebf1;--t-ink:#3f6285}
+  .tono-ocre{--t-bg:#f1e8d3;--t-ink:#8a6623}
+  .tono-verde{--t-bg:#e2eadb;--t-ink:#4a6d44}
+  .tono-coral{--t-bg:#f4e2da;--t-ink:#ae5539}
+  .tono-lila{--t-bg:#e9e4f0;--t-ink:#695891}
+  .tono-turquesa{--t-bg:#dcecec;--t-ink:#2c7880}
+  @media (prefers-color-scheme: dark){
+    .tono-azul{--t-bg:#27313d;--t-ink:#a4c0e3}
+    .tono-ocre{--t-bg:#3a3122;--t-ink:#e3c07c}
+    .tono-verde{--t-bg:#27342a;--t-ink:#a2cfa8}
+    .tono-coral{--t-bg:#3e2b27;--t-ink:#eea48f}
+    .tono-lila{--t-bg:#312c3f;--t-ink:#c4b6e8}
+    .tono-turquesa{--t-bg:#203638;--t-ink:#86cfd5}
+  }
+  @media (prefers-reduced-motion: reduce){ .mt-parte.dib,.mt-dib svg{transition:none} .mt-parte.dib:hover,.mt-parte.dib:hover .mt-dib svg{transform:none} }
   .mt-cuenta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted)}
   .mt-cuenta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .mt-cuenta svg{width:14px;height:14px;flex:none}
@@ -1191,6 +1217,12 @@
     .mt-parte{padding:16px 40px 16px 18px}
     .mt-parte h3{font-size:1.25rem}
     .mt-ir{top:17px}
+    .mt-parte.dib{flex-direction:row;padding:0}
+    .mt-dib{flex:none;width:96px;height:auto;min-height:78px}
+    .mt-dib svg{width:74px;height:auto;max-width:none}
+    .mt-txt{flex:1;align-self:center;padding:13px 40px 13px 16px}
+    .mt-parte.dib h3{font-size:1.2rem}
+    .mt-parte.dib .mt-ir{top:calc(50% - 9px)}
     .mt-fila .mt-cuenta{display:none}
     .tm-c{display:none}
     .tm-cuerpo{padding-left:4px}
@@ -1295,6 +1327,34 @@
     .comis-reco{padding:0 0 14px}
     .comis-centro,.comis-reco.comis-centro{text-align:left;align-items:flex-start}
     .comis-fila > span::before,.comis-reco::before{content:attr(data-l);display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  }
+  /* Comisiones en corto (opcional, «comisionesCortas»): una línea por comisión con el turno, los profes de teoría y de
+     práctica, el comentario en una frase y si se recomienda; al tocarla se abre cada profe con su comentario entero */
+  .cm-lista{border-top:1px solid var(--line)}
+  .cm{border-bottom:1px solid var(--line)}
+  .cm-lista .cm{border-radius:0}
+  .cm summary{list-style:none;display:grid;grid-template-columns:62px 78px minmax(140px,.8fr) minmax(0,2.2fr) 112px 16px;gap:16px;align-items:center;padding:12px 4px;cursor:pointer;font-size:.9rem;line-height:1.45}
+  .cm summary::-webkit-details-marker{display:none}
+  .cm summary:hover{background:var(--hover)}
+  .cm-cod{font-weight:600}
+  .cm-hor{color:var(--muted)}
+  .cm-com{color:var(--muted)}
+  .cm-tag{justify-self:end;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+  .cm-tag.no{background:var(--rojo-f);color:var(--rojo)}
+  .cm summary > svg{width:16px;height:16px;color:var(--muted);transition:transform .2s}
+  .cm[open] summary > svg{transform:rotate(180deg)}
+  .cm-det{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 24px;padding:4px 4px 16px 176px;font-size:.86rem;line-height:1.5}
+  .cm-p b{font-weight:600}
+  .cm-p small{color:var(--muted);margin-left:6px;white-space:nowrap}
+  .cm-p p{color:var(--text2);margin-top:2px}
+  .cm-p .asis{margin-top:4px}
+  .cm-ex{grid-column:1 / -1;color:var(--muted)}
+  @media (max-width:760px){
+    .cm summary{grid-template-columns:auto auto 1fr 16px;gap:2px 10px}
+    .cm-prof{grid-column:1 / -1;grid-row:2}
+    .cm-com{grid-column:1 / -1;grid-row:3}
+    .cm-tag{grid-column:3;grid-row:1}
+    .cm-det{padding:4px 4px 14px;grid-template-columns:1fr}
   }
   .back{color:var(--muted)}
 
@@ -8281,6 +8341,7 @@ const MATERIAS = {
   // El 3º Parcial es de patrones de diseño: cada patrón es un grupo del material (por ahora, Iterator).
   // Archivos en material/diseno-de-sistemas-de-informacion/
   23: {
+    comisionesCortas: true,
     comisionesNota: "Los exámenes son unificados: es el mismo para todas las comisiones, cursés donde cursés. Lo que cambia es cómo explica cada profe. En cada comisión hay además ayudantes alumnos y adscriptos, que no figuran acá.",
     comisiones: [
       { comision: "3K1", profesor: "Judith Meles", rol: "Teórico", examen: "Unificado: el mismo para todas", comentario: "Explica bien, pero es muy exigente y tiene muy firme lo que piensa: hablar con ella es como hablar con una pared y no da el brazo a torcer. No es mala persona." },
@@ -8312,6 +8373,7 @@ const MATERIAS = {
       {
         id: "p1",
         titulo: "1º Parcial",
+        sub: "Análisis y máquina de estados", dibujo: "estados", tono: "azul",
         descripcion: "30 puntos de teoría (desde 2026, seis preguntas de opción múltiple: si marcás una incorrecta, la pregunta vale 0) y 70 de práctico sobre un caso. Se aprueba con 55.",
         quiz: "quiz/dsi-1er-parcial.json",
         herramientas: ["secuencia", "maquina"],
@@ -8428,6 +8490,7 @@ const MATERIAS = {
       {
         id: "p2",
         titulo: "2º Parcial · Arquitectura",
+        sub: "Arquitectura: monolito o microservicios", dibujo: "microservicios", tono: "ocre",
         descripcion: "Teoría de desarrollo (hasta 2023, tres de cuatro preguntas, 40 puntos) y un práctico (60): las vistas arquitectónicas de un caso, con monolito o con microservicios.",
         quiz: "quiz/dsi-2do-parcial.json",
         quizSecciones: [
@@ -8535,6 +8598,7 @@ const MATERIAS = {
       {
         id: "p3",
         titulo: "3º Parcial · Patrones de diseño",
+        dibujo: "patrones", tono: "verde",
         descripcion: "Teoría de desarrollo y una de modelar con un diagrama de clases; el práctico, rediseñar la realización de análisis de un caso con dos patrones (clases, secuencia y pseudocódigo).",
         quiz: "quiz/dsi-3er-parcial.json",
         quizSecciones: [
@@ -8640,6 +8704,7 @@ const MATERIAS = {
       {
         id: "ppai",
         titulo: "PPAI",
+        sub: "Red Sísmica", dibujo: "sismo", tono: "coral",
         descripcion: "Proyecto Práctico de Aplicación Integrador: el trabajo de la materia, que se va entregando a lo largo del año. En 2025 fue Red Sísmica (una red de estaciones sismológicas).",
         secciones: [],
         material: [
@@ -8662,6 +8727,7 @@ const MATERIAS = {
       {
         id: "tp",
         titulo: "Trabajos prácticos",
+        sub: "Charla TED sobre refactoring", dibujo: "charla", tono: "lila",
         descripcion: "El trabajo de investigación de la Unidad 5 (evolución del software), expuesto en formato de charla TED.",
         secciones: [],
         material: [
@@ -8675,6 +8741,7 @@ const MATERIAS = {
       {
         id: "final",
         titulo: "Final",
+        sub: "Práctico y oral", dibujo: "examen", tono: "turquesa",
         descripcion: "Un práctico de 100 puntos, con un mínimo en cada consigna, y un teórico oral con tres temas. El práctico es el filtro.",
         temas: {
           titulo: "Cómo es el final",
@@ -10706,6 +10773,76 @@ function aprobacion(x){
       </div>
     </details>`;
 }
+/* Dibujos de línea para las tarjetas de las partes (campo «dibujo» de la parte). Son del tema de cada parte, con la
+   notación de la materia; usan currentColor (la tinta del tono) y var(--t-bg) para tapar donde se superponen */
+const DIB_SVG = c => `<svg viewBox="0 0 200 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${c}</svg>`;
+const DIBUJOS = {
+  // Máquina de estados: estado inicial, cuatro estados con sus transiciones (uno se repite) y el estado final
+  estados: DIB_SVG(`
+    <circle cx="24" cy="30" r="5" fill="currentColor"/><path d="M30 30h21M46 26l5 4-5 4"/>
+    <rect x="54" y="19" width="46" height="22" rx="11"/><path d="M66 30h22" stroke-opacity=".45"/>
+    <path d="M100 30h25M120 26l5 4-5 4"/>
+    <rect x="128" y="19" width="46" height="22" rx="11" fill="currentColor" fill-opacity=".16"/><path d="M140 30h22" stroke-opacity=".45"/>
+    <path d="M162 19c2-12 22-10 13 5M171 22l4 3 1-5"/>
+    <path d="M151 41v21M147 57l4 5 4-5"/>
+    <rect x="128" y="65" width="46" height="22" rx="11"/><path d="M140 76h22" stroke-opacity=".45"/>
+    <path d="M128 76h-25M108 72l-5 4 5 4"/>
+    <rect x="54" y="65" width="46" height="22" rx="11"/><path d="M66 76h22" stroke-opacity=".45"/>
+    <path d="M77 65V44M73 49l4-5 4 5"/>
+    <path d="M54 76H37M42 72l-5 4 5 4"/>
+    <circle cx="28" cy="76" r="7"/><circle cx="28" cy="76" r="3.4" fill="currentColor"/>`),
+  // Arquitectura con microservicios: la puerta de entrada (gateway), tres servicios y la base de datos de cada uno
+  microservicios: DIB_SVG(`
+    <rect x="70" y="6" width="60" height="20" rx="4" fill="currentColor" fill-opacity=".16"/><path d="M84 16h32" stroke-opacity=".45"/>
+    <path d="M100 26v10M40 36h120M40 36v10M100 36v10M160 36v10"/>
+    <rect x="18" y="46" width="44" height="20" rx="4"/><path d="M28 56h24" stroke-opacity=".45"/>
+    <rect x="78" y="46" width="44" height="20" rx="4"/><path d="M88 56h24" stroke-opacity=".45"/>
+    <rect x="138" y="46" width="44" height="20" rx="4"/><path d="M148 56h24" stroke-opacity=".45"/>
+    <path d="M40 66v6M100 66v6M160 66v6"/>
+    ${[40, 100, 160].map(x => `<ellipse cx="${x}" cy="77" rx="12" ry="4"/><path d="M${x - 12} 77v11a12 4 0 0 0 24 0V77"/>`).join("")}`),
+  // Patrón Estrategia o Estado: el contexto con su agregación a la interfaz y tres clases concretas que la implementan
+  patrones: DIB_SVG(`
+    <rect x="10" y="10" width="42" height="24" rx="2"/><path d="M10 19h42"/>
+    <path d="M52 22l6-4 6 4-6 4z"/><path d="M64 22h10"/>
+    <rect x="74" y="6" width="52" height="32" rx="2"/><rect x="74" y="6" width="52" height="11" rx="2" fill="currentColor" fill-opacity=".16"/><path d="M74 17h52M74 27h52"/>
+    <path d="M100 38l-6 10h12z"/>
+    <path d="M100 48v8M36 56h128M36 56v8M100 56v8M164 56v8" stroke-dasharray="4 3"/>
+    <rect x="14" y="64" width="44" height="26" rx="2"/><path d="M14 74h44"/>
+    <rect x="78" y="64" width="44" height="26" rx="2"/><path d="M78 74h44"/>
+    <rect x="142" y="64" width="44" height="26" rx="2"/><path d="M142 74h44"/>`),
+  // Red Sísmica: el sismograma de una estación, con la línea de base punteada
+  sismo: DIB_SVG(`
+    <path d="M12 86h176" stroke-dasharray="1 6" stroke-opacity=".6"/>
+    <path d="M12 50h40l5-6 4 12 5-26 5 42 5-54 6 66 5-48 5 26 5-16 5 8 5-6 5 4 4-2 5 1h59"/>
+    <path d="M12 14v4M56 14v4M100 14v4M144 14v4M188 14v4" stroke-opacity=".45"/>`),
+  // Charla sobre refactoring: la pantalla con código desprolijo que pasa a ordenado, y el globo de la charla
+  charla: DIB_SVG(`
+    <rect x="46" y="6" width="120" height="66" rx="4"/>
+    <path d="M106 72v12M90 92l16-8 16 8"/>
+    <path d="M60 22h22M56 30h14M64 38h20M56 46h10M62 54h18" stroke-opacity=".7"/>
+    <path d="M94 38h14M103 34l5 4-5 4"/>
+    <path d="M120 24h32M126 32h22M126 40h18M120 48h32M126 56h14" stroke-opacity=".7"/>
+    <path d="M12 30h26a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H26l-8 6v-6h-6a5 5 0 0 1-5-5V35a5 5 0 0 1 5-5z" style="fill:var(--t-bg)"/>
+    <path d="M12 30h26a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H26l-8 6v-6h-6a5 5 0 0 1-5-5V35a5 5 0 0 1 5-5z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M15 38h20M15 45h13" stroke-opacity=".6"/>`),
+  // Final: la hoja del práctico con sus consignas y el globo del oral
+  examen: DIB_SVG(`
+    <path d="M58 6h52l14 14v74H58z"/><path d="M110 6v14h14"/>
+    <path d="M68 20h32"/>
+    ${[36, 50, 64, 78].map((y, i) => `<circle cx="71" cy="${y}" r="3.2"${i === 1 ? ' fill="currentColor"' : ""}/><path d="M80 ${y}h${i % 2 ? 22 : 32}" stroke-opacity=".7"/>`).join("")}
+    <path d="M124 50h40a7 7 0 0 1 7 7v14a7 7 0 0 1-7 7h-26l-10 8v-8h-4a7 7 0 0 1-7-7V57a7 7 0 0 1 7-7z" style="fill:var(--t-bg)"/>
+    <path d="M124 50h40a7 7 0 0 1 7 7v14a7 7 0 0 1-7 7h-26l-10 8v-8h-4a7 7 0 0 1-7-7V57a7 7 0 0 1 7-7z" fill="currentColor" fill-opacity=".16"/>
+    <path d="M126 60h34M126 68h22" stroke-opacity=".6"/>`)
+};
+const TONOS = ["azul", "ocre", "verde", "coral", "lila", "turquesa"];
+// La tarjeta de una parte: con dibujo, si la parte lo tiene (el título hasta el «·» y abajo «sub»); si no, solo el título
+function tarjetaParte(m, p, i){
+  const ir = `data-go="m${m.n}/${p.id}" href="#/m${m.n}/${p.id}"`;
+  if(!(p.dibujo && DIBUJOS[p.dibujo])) return `<a class="mt-parte" ${ir}><h3>${esc(p.titulo)}</h3><span class="mt-ir">${ICON_DER}</span></a>`;
+  const [tit, resto] = p.titulo.split(" · ");
+  const sub = p.sub || resto;
+  return `<a class="mt-parte dib tono-${p.tono || TONOS[i % TONOS.length]}" ${ir}><span class="mt-dib" aria-hidden="true">${DIBUJOS[p.dibujo]}</span><span class="mt-txt"><h3>${esc(tit)}</h3>${sub ? `<span class="mt-sub">${esc(sub)}</span>` : ""}<span class="mt-ir">${ICON_DER}</span></span></a>`;
+}
 function viewMateria(m){
   const c = MATERIAS[m.n];
   const eti = [nombreCorto(m.nivel), m.creditos ? "Electiva" : !m.ingreso && MOD[m.mod]].filter(Boolean).join(" · ");
@@ -10726,8 +10863,8 @@ function viewMateria(m){
 
   // Las partes (parciales, TPI, final…) como tarjetas simples, solo con el título; las secciones sueltas (cuestionarios) como filas abajo
   const partes = c.parciales.length ? `
-    <div class="mt-partes" style="--cols:${colsPartes(c.parciales.length)}">${c.parciales.map(p => `
-      <a class="mt-parte" data-go="m${m.n}/${p.id}" href="#/m${m.n}/${p.id}"><h3>${esc(p.titulo)}</h3><span class="mt-ir">${ICON_DER}</span></a>`).join("")}</div>` : "";
+    <div class="mt-partes" style="--cols:${colsPartes(c.parciales.length)}">${c.parciales.map((p, i) => `
+      ${tarjetaParte(m, p, i)}`).join("")}</div>` : "";
   const filas = [
     ...(c.secciones || []).map(x => ({ go: `m${m.n}/${x.id}`, ic: iconoSeccion(x.id), t: x.titulo, d: x.descripcion })),
     ...(c.actividades ? [{ go: `m${m.n}/actividades`, ic: ICON_CHECK, t: "Actividades", d: "Trabajos prácticos, entregas y consignas." }] : [])
@@ -10748,7 +10885,7 @@ function viewMateria(m){
   return `
     ${cab}
     <div class="mt-main">${general}${partes}${filas}${suelto}</div>
-    ${c.comisiones && c.comisiones.length ? comisiones(c.comisiones, c.comisionesNota) : ""}`;
+    ${c.comisiones && c.comisiones.length ? (c.comisionesCortas ? comisionesCortas : comisiones)(c.comisiones, c.comisionesNota) : ""}`;
 }
 
 /* Cuadro de comisiones: profesor, examen, comentario y recomendación */
@@ -10799,6 +10936,51 @@ function comisiones(lista, nota){
             ${reco(g, st)}
           </div>`;
         }).join("")}
+      </div>
+    </section>`;
+}
+
+/* Comisiones en corto: una línea por comisión (las recomendadas primero) con el turno, los apellidos de los profes de
+   teoría y de práctica (sin los ayudantes), el comentario en una frase y si se recomienda. Al tocarla se abre con cada
+   profe, su rol y su comentario entero, así no se pierde nada de lo que tiene el cuadro largo */
+function comisionesCortas(lista, nota){
+  const grupos = [];
+  lista.forEach(x => {
+    const g = grupos.find(g => g.comision === x.comision);
+    g ? g.profes.push(x) : grupos.push({ comision: x.comision, horario: x.horario, profes: [x] });
+  });
+  const apellido = n => n.trim().split(/\s+/).pop();
+  const y = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}` : a[0] || "";
+  const titulares = g => { const t = g.profes.filter(p => !/^ayudante/i.test(p.rol || "")); return t.length ? t : g.profes; };
+  const reco = g => (g.profes.find(p => p.recomendada !== undefined) || {}).recomendada;
+  // La frase: el motivo de la recomendación si hay; si no, el comentario del primer profe que tenga, hasta el primer «:» o punto
+  const frase = g => {
+    const mot = (g.profes.find(p => p.motivo) || {}).motivo;
+    if(mot) return mot;
+    const p = g.profes.find(p => p.comentario);
+    if(!p) return "";
+    const t = p.comentario.split(/[:.;]/)[0].trim();
+    return `${apellido(p.profesor)}: ${t.charAt(0).toLowerCase()}${t.slice(1)}`;
+  };
+  // El examen va adentro solo si no es el mismo en todas (si es el mismo, lo dice la nota)
+  const examenes = new Set(grupos.map(g => (g.profes.find(p => p.examen) || {}).examen || ""));
+  const orden = grupos.filter(g => reco(g) === true).concat(grupos.filter(g => reco(g) !== true));
+  const flecha = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+  return `
+    <section class="comis" id="comis">
+      <h2>Comisiones</h2>
+      ${nota ? `<p class="comis-nota">${esc(nota)}</p>` : ""}
+      <div class="cm-lista">${orden.map(g => {
+        const r = reco(g), ex = (g.profes.find(p => p.examen) || {}).examen;
+        return `
+        <details class="cm">
+          <summary><b class="cm-cod">${esc(g.comision)}</b><span class="cm-hor">${esc(g.horario || "")}</span><span class="cm-prof">${esc(y([...new Set(titulares(g).map(p => apellido(p.profesor)))]))}</span><span class="cm-com">${esc(frase(g))}</span>${r === undefined ? "<span></span>" : `<span class="cm-tag${r ? "" : " no"}">${r ? "Recomendada" : "No recomendada"}</span>`}${flecha}</summary>
+          <div class="cm-det">${g.profes.map(p => `
+            <div class="cm-p"><b>${esc(p.profesor)}</b>${p.rol ? `<small>${esc(p.rol)}</small>` : ""}${p.comentario ? `<p>${esc(p.comentario)}</p>` : ""}${p.asistencia === undefined ? "" : `<div><span class="asis ${p.asistencia ? "si" : "no"}">${p.asistencia ? "Toma asistencia" : "No toma asistencia"}</span></div>`}</div>`).join("")}
+            ${ex && examenes.size > 1 ? `<div class="cm-ex">Examen: ${esc(ex)}</div>` : ""}
+          </div>
+        </details>`;
+      }).join("")}
       </div>
     </section>`;
 }
