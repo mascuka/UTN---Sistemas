@@ -721,8 +721,8 @@
 
   @media (max-width:1000px){ .player-wrap{grid-template-columns:1fr} }
   /* Modo cine (como YouTube): el video ocupa todo el ancho y la lista pasa abajo, en una fila */
-  .now-row{display:flex;align-items:flex-start;gap:12px}
-  .now-row > div{flex:1;min-width:0}
+  .now-row{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:12px}
+  .now-row > div{flex:1 1 260px;min-width:0}
   .cine-btn{display:none;flex-shrink:0;margin-top:12px;align-items:center;gap:7px;font:inherit;font-size:.84rem;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
   .cine-btn:hover{border-color:var(--accent);color:var(--accent)}
   /* «Ver en YouTube»: siempre visible (los videos con restricción de edad solo se pueden ver allá) */
@@ -6293,6 +6293,141 @@ const MATERIAS = {
         secciones: [],
         material: [
             { n: 1, nombre: "TP1 · Hormigonera: gestión de activos", nota: "Enunciado", detalle: "La reseña de la empresa y su proceso, el módulo 1 (materiales de almacén, herramientas, equipos y partes en Consuman) y los anexos con las plantas, los hormigones, la flota y la política de stock ABC (8 págs.)", tipo: "PDF", url: "material/gestion-industrial/tp/tp1-hormigonera-gestion-de-activos.pdf" }
+        ],
+        videos: []
+      }
+    ]
+  },
+  // Gestión de la Mejora de Procesos (electiva de 4º). No hay parciales: se aprueba con el TPI (tres etapas de matrices y dos
+  // exposiciones en grupo). Una parte por unidad (clases, apuntes, banco, quiz y videos) y el TPI con la consigna y uno resuelto.
+  // Material en material/gestion-de-la-mejora-de-procesos/; quiz y bancos: herramientas/quiz/gmp_quiz.py
+  204: {
+    comisiones: [],
+    parciales: [
+      {
+        id: "u1",
+        titulo: "Unidad 1",
+        descripcion: "Introducción a la mejora de procesos: los desafíos de las organizaciones, la estrategia, la arquitectura basada en procesos, la cadena de valor, la ISO 9001:2015 y el ciclo de mejora. Es lo que se usa en la etapa 1 del TPI.",
+        secciones: ["teorico"],
+        quiz: "quiz/gmp-unidad-1.json",
+        quizSecciones: [
+          { t: "Desafíos, estrategia y FODA", u: "U1", nombre: "Estrategia", d: "Misión, visión y estrategia, estrategias competitivas, ventaja competitiva, FODA, CAME y objetivos SMART" },
+          { t: "Arquitectura basada en procesos y cadena de valor", u: "U1", nombre: "Procesos", d: "Qué es un proceso, arquitectura empresarial, mapa de procesos, cadena de valor y gestión por procesos" },
+          { t: "Calidad, ISO 9001:2015 y ciclo de mejora", u: "U1", nombre: "ISO 9001", d: "Calidad, los 7 principios, la estructura de la norma, PHVA, riesgos y el ciclo de mejora" }
+        ],
+        quizDetalle: "Preguntas armadas con las clases y los apuntes de la unidad, con la respuesta y el porqué",
+        temas: {
+          titulo: "Temas de la unidad",
+          unidades: [
+            { titulo: "Las organizaciones hoy", contenidos: [
+              "Desafíos: globalización, crecimiento, competitividad y clientes. Misión (lo que se hace hoy), visión (a dónde se quiere llegar) y estrategia (el camino).",
+              "Estrategias competitivas (liderazgo en costos, diferenciación, enfoque; excelencia operativa, liderazgo de producto, intimidad con el cliente), propuesta de valor y ventaja competitiva. Objetivos estratégicos a partir del FODA y la matriz CAME."
+            ] },
+            { titulo: "Arquitectura basada en procesos", contenidos: [
+              "De la arquitectura clásica por departamentos a la vista por procesos. Arquitectura empresarial: de negocio (mapa de procesos), de datos, de aplicaciones y tecnológica.",
+              "Qué es un proceso y sus características; mapa de procesos (estratégicos, clave y de apoyo); cadena de valor de Porter (actividades primarias y de soporte); objetivos, ventajas y principios de la gestión por procesos; digitalización."
+            ] },
+            { titulo: "Calidad, ISO 9001:2015 y ciclo de mejora", contenidos: [
+              "Calidad de producto y de procesos, sistema de gestión de la calidad, los 7 principios y la estructura de la norma (puntos 4 a 10). Enfoque a procesos con PHVA y pensamiento basado en riesgos.",
+              "Ciclo de mejora: elegir y modelar el proceso (proveedores, entradas, cliente, producto), relevar cómo está (As Is), medir, mejorar y verificar."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Clases de la unidad 1", detalle: "Las tres clases de la cátedra en un PDF: desafíos actuales y estrategia, arquitectura de negocios basada en procesos, e ISO 9001:2015 y ciclo de mejora (68 diapositivas)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u1/teorico/clases-unidad-1.pdf" },
+            { n: 2, nombre: "Apuntes de la unidad 1", detalle: "Estrategias organizacionales y procesos, valor y cadena de valor, la gestión por procesos (artículo), la ISO 9001:2015 punto por punto y el plan de mejora continua (52 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u1/teorico/apuntes-unidad-1.pdf" },
+            { n: 3, nombre: "Banco de preguntas", detalle: "Las 37 preguntas del quiz por tema, con la respuesta y el porqué (13 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u1/teorico/banco-de-preguntas.pdf" }
+        ], videos: [
+            { titulo: "Lego: evolución e innovación", detalle: "Video de la unidad 1 en el aula virtual", url: "https://www.youtube.com/watch?v=DwajNSFR3eU" },
+            { titulo: "Mejora continua: la evolución de las organizaciones", detalle: "Video de la unidad 1 en el aula virtual", url: "https://www.youtube.com/watch?v=oHuGgWGvouc" }
+        ] }
+      },
+      {
+        id: "u2",
+        titulo: "Unidad 2",
+        descripcion: "El ciclo de la mejora: cómo elegir el proceso y analizarlo (control, marco regulatorio, puestos y roles), los objetivos de la mejora y los indicadores para medirla. Es lo que se usa en la etapa 2 del TPI y en los resultados de la etapa 3.",
+        secciones: ["teorico"],
+        quiz: "quiz/gmp-unidad-2.json",
+        quizSecciones: [
+          { t: "Selección y análisis del proceso", u: "U2", nombre: "Selección y análisis", d: "Criterios para elegir el proceso, aspectos a analizar, seguridad y objetivos generales y específicos" },
+          { t: "Control, marco regulatorio y roles", u: "U2", nombre: "Control y roles", d: "Componentes del control, legislación, normas y reglamento interno, puesto, perfil y rol" },
+          { t: "Indicadores de proceso", u: "U2", nombre: "Indicadores", d: "Eficacia y eficiencia, tipos de indicadores con sus cuentas, qué medir, cuándo y cómo definirlos" }
+        ],
+        quizDetalle: "Preguntas armadas con las clases y los apuntes de la unidad, con la respuesta y el porqué",
+        temas: {
+          titulo: "Temas de la unidad",
+          unidades: [
+            { titulo: "Selección y análisis del proceso", contenidos: [
+              "Criterios para elegir el proceso a mejorar: necesidades estratégicas, FODA, problemas, cliente y producto; impacto en los objetivos estratégicos y repercusión en el cliente.",
+              "Qué se analiza: efectividad y eficiencia, calidad, productividad e información; marco estratégico y regulatorio (legislación, normas, reglamento interno), ambiente de trabajo, RRHH (puesto, perfil y rol), documentos, IT e integración.",
+              "Seguridad del proceso y control interno: ambiente de control, evaluación de riesgos, actividades de control, información y comunicación, y supervisión."
+            ] },
+            { titulo: "Objetivos e indicadores", contenidos: [
+              "Objetivos generales (para la organización) y específicos (para el proceso, SMART).",
+              "Indicadores: eficacia y eficiencia; de capacidad, productividad, calidad, beneficio, rentabilidad, valor, satisfacción y competitividad. Qué medir (resultado, proceso e insumos), cuándo, características y ficha de un indicador."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Clases de la unidad 2", detalle: "Selección y análisis del proceso para la mejora, e indicadores de proceso (42 diapositivas)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u2/teorico/clases-unidad-2.pdf" },
+            { n: 2, nombre: "Apuntes de la unidad 2", detalle: "Criterios para seleccionar los procesos a mejorar (artículo), el control en el proceso, el marco regulatorio y puesto, perfil y rol (27 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u2/teorico/apuntes-unidad-2.pdf" },
+            { n: 3, nombre: "Banco de preguntas", detalle: "Las 28 preguntas del quiz por tema, con la respuesta y el porqué (10 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u2/teorico/banco-de-preguntas.pdf" }
+        ], videos: [
+            { titulo: "Clase grabada: selección y análisis del proceso", detalle: "La clase de la unidad 2 sobre cómo elegir y analizar el proceso a mejorar", url: "https://www.youtube.com/watch?v=E8FdAdkj7ss" },
+            { titulo: "Estrategias de mejora continua", detalle: "Video de la unidad 2 en el aula virtual", url: "https://www.youtube.com/watch?v=RXpaSNdmolU" }
+        ] }
+      },
+      {
+        id: "u3",
+        titulo: "Unidad 3",
+        descripcion: "La mejora de procesos: los modelos de mejora, la innovación, la tecnología que soporta la mejora (BI, ERP, CRM) y los procesos tercerizados. Es lo que se usa en la etapa 3 del TPI (plan de mejora, esquema de IT y herramientas para decidir).",
+        secciones: ["teorico"],
+        quiz: "quiz/gmp-unidad-3.json",
+        quizSecciones: [
+          { t: "Modelos de mejora", u: "U3", nombre: "Modelos", d: "PDCA, Lean (muda, mura y muri), Kaizen, Six Sigma (DMAIC) y EFQM, con los ejemplos de la universidad" },
+          { t: "Innovación e IT en los negocios", u: "U3", nombre: "Innovación e IT", d: "Innovación y buenas prácticas de mejora, BI, ERP, CRM e información para las decisiones" },
+          { t: "La mejora y los procesos tercerizados", u: "U3", nombre: "Tercerización", d: "Línea de base y documentación, outsourcing (BPO): tipos, ventajas y desventajas, y el esquema de IT del TPI" }
+        ],
+        quizDetalle: "Preguntas armadas con las clases y los apuntes de la unidad, con la respuesta y el porqué",
+        temas: {
+          titulo: "Temas de la unidad",
+          unidades: [
+            { titulo: "Modelos de mejora", contenidos: [
+              "PDCA (ciclo de Deming), Lean (valor, cadena de valor, desperdicios: muda, mura y muri), Kaizen (pequeños cambios con todos), Six Sigma (DMAIC) y el modelo EFQM (dirección, ejecución y resultados)."
+            ] },
+            { titulo: "Innovación e IT en los negocios", contenidos: [
+              "Innovación: concepto, tipos (producto, procesos, marketing, organizacional) y niveles, buenas prácticas de mejora y nuevas tecnologías (IA, IoT, big data, blockchain).",
+              "Business Intelligence, ERP y CRM; la información según el nivel de decisión; data mining, analytics y data science."
+            ] },
+            { titulo: "La mejora y la tercerización", contenidos: [
+              "La mejora de procesos de negocio: alcance, línea de base, métricas y documentación.",
+              "Procesos tercerizados (BPO): alcances, razones, tipos (in-house, off-site, offshoring, co-sourcing, colaborativo), beneficios y desventajas."
+            ] }
+          ]
+        },
+        teorico: { material: [
+            { n: 1, nombre: "Clases de la unidad 3", detalle: "Modelos de mejora (PDCA, Lean, Kaizen, Six Sigma y EFQM, con ejemplos en una universidad), innovación y mejora, e IT en los negocios: BI, ERP y CRM (51 diapositivas)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u3/teorico/clases-unidad-3.pdf" },
+            { n: 2, nombre: "Apuntes de la unidad 3", detalle: "La mejora de procesos de negocio y los procesos tercerizados (BPO) (15 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u3/teorico/apuntes-unidad-3.pdf" },
+            { n: 3, nombre: "Banco de preguntas", detalle: "Las 28 preguntas del quiz por tema, con la respuesta y el porqué (10 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/u3/teorico/banco-de-preguntas.pdf" }
+        ], videos: [
+            { titulo: "Conceptos básicos de Business Intelligence", detalle: "Video de la unidad 3 en el aula virtual", url: "https://www.youtube.com/watch?v=WXjjFu_EWKY" },
+            { titulo: "Blockchain y contratos inteligentes", detalle: "Video de la unidad 3 en el aula virtual", url: "https://www.youtube.com/watch?v=S3PJl4Dl1pI" }
+        ] }
+      },
+      {
+        id: "tpi",
+        titulo: "TPI",
+        descripcion: "Es la evaluación de la materia: en grupo, sobre un caso que da la cátedra, en un tablero compartido (Miro). Tres etapas de matrices: la situación actual (organización, motivaciones, FODA, CAME y mapa de procesos), el análisis del proceso (definición con SIPOC, grupos de interés, información y propuesta de valor) y la mejora (alcance, resultados, plan y esquema de IT, con un documento final). Hay dos exposiciones: después de la etapa 2 y al final.",
+        secciones: [],
+        material: [
+            { nivel: "esencial", grupo: "La consigna", archivos: [
+              { n: 1, nombre: "Consigna del TPI", detalle: "Las condiciones y etapas 2025 (qué va en cada matriz y en el documento final) y las guías de la cátedra para armar la exposición 1 y la 2 (20 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/tpi/consigna-del-tpi.pdf" },
+              { n: 2, nombre: "Planilla de matrices", detalle: "La planilla de la cátedra para completar: las matrices de las etapas 1, 2 y 3 con lo que va en cada celda, y el mapa de tendencias", tipo: "XLS", url: "material/gestion-de-la-mejora-de-procesos/tpi/planilla-de-matrices.xlsx" }
+            ] },
+            { nivel: "esencial", grupo: "Un TPI resuelto · GreenWise", archivos: [
+              { n: 3, nombre: "TPI resuelto · GreenWise", nota: "Resuelto", detalle: "Forestación y cuidado de espacios verdes: el documento final (objetivos, impacto de la tecnología, infraestructura de IT, plan de implementación con cronograma y recursos, reportes y tableros, conclusión), el esquema de IT y, como anexo, las matrices de las tres etapas (33 págs.)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/tpi/resuelto/tpi-greenwise-resuelto.pdf" },
+              { n: 4, nombre: "Exposiciones 1 y 2 · GreenWise", nota: "Resueltas", detalle: "Las dos presentaciones: la situación actual (contexto, mapa de procesos, FODA y el proceso de mantenimiento) y la mejora (objetivos, infraestructura, cronograma, tableros y resultados) (44 diapositivas)", tipo: "PDF", url: "material/gestion-de-la-mejora-de-procesos/tpi/resuelto/exposiciones-greenwise.pdf" }
+            ] }
         ],
         videos: []
       }
