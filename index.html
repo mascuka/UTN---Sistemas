@@ -1341,7 +1341,7 @@
     .comis-fila > span::before,.comis-reco::before{content:attr(data-l);display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
   }
   /* Comisiones en corto (opcional, «comisionesCortas»): un renglón por comisión (comisión y turno, apellidos de los
-     profes y el comentario); «Recomendada» y la asistencia, como etiquetas pegadas al comentario, solo si hay dato */
+     profes, la asistencia de cada una si hay dato y el comentario, con «Recomendada» pegada al final) */
   .cm-tabla{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
   .cm{display:grid;grid-template-columns:122px 176px minmax(0,1fr);gap:20px;align-items:center;padding:12px 20px;font-size:.9rem;line-height:1.45}
   .cm + .cm{border-top:1px solid var(--line)}
@@ -1349,17 +1349,18 @@
   .cm-cod b{font-weight:600}
   .cm-cod small{color:var(--muted);font-size:.82rem}
   .cm-prof{font-weight:500}
+  .cm-tabla.con-as .cm{grid-template-columns:122px 176px 150px minmax(0,1fr)}
   .cm-com{display:flex;align-items:center;gap:12px;min-width:0}
   .cm-txt{flex:0 1 auto;min-width:0;color:var(--text2)}
   .cm-txt b{font-weight:600;color:var(--text);margin-right:2px}
   .cm-txt small{color:var(--muted)}
   .cm-etis{display:flex;flex-wrap:wrap;gap:6px;flex:none}
-  .cm-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-  .cm-h .asis{position:relative;top:-2px}
   .cm-tag{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
   .cm-tag.no{background:var(--rojo-f);color:var(--rojo)}
   @media (max-width:760px){
-    .cm{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 16px}
+    .cm,.cm-tabla.con-as .cm{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:12px 16px}
+    .cm-prof,.cm-com{grid-column:1 / -1}
+    .cm-as{grid-column:2;grid-row:1;align-self:center}
     .cm-com{flex-direction:column;align-items:flex-start;gap:6px}
     .cm-etis{justify-content:flex-start}
   }
@@ -10953,9 +10954,8 @@ function comisiones(lista, nota){
 }
 
 /* Comisiones en corto: un renglón por comisión, en el orden en que se cargaron: la comisión y el turno, los apellidos de
-   los profes de teoría y de práctica (al pasar el mouse, el nombre entero y el rol), y el comentario. «Recomendada» y la
-   asistencia van como etiquetas pegadas al comentario, solo cuando hay dato; si la asistencia es la misma en todas, va
-   una sola vez al lado del título. El comentario es el «motivo» de la comisión si hay; si no, el comentario corto de cada profe, con su
+   los profes de teoría y de práctica (al pasar el mouse, el nombre entero y el rol), la asistencia de esa comisión (si
+   alguna tiene el dato) y el comentario, con «Recomendada» pegada al final. El comentario es el «motivo» de la comisión si hay; si no, el comentario corto de cada profe, con su
    apellido en negrita. No se despliega */
 function comisionesCortas(lista, nota){
   const grupos = [];
@@ -10967,17 +10967,16 @@ function comisionesCortas(lista, nota){
   const y = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} y ${a[a.length - 1]}` : a[0] || "";
   const esAyud = p => /^ayudante/i.test(p.rol || "");
   const reco = g => (g.profes.find(p => p.recomendada !== undefined) || {}).recomendada;
-  // La asistencia de la comisión: true, false, "mixta" (según el profe) o undefined si no se sabe. Si es la misma en
-  // todas, se dice una sola vez al lado del título; si no, va en la fila de cada una
+  // La asistencia de cada comisión (cada una puede ser distinta): true, false, "mixta" (según el profe) o undefined si no
+  // se sabe. Va en su columna, entre los profes y el comentario; la columna está solo si alguna comisión tiene el dato
   const valAs = g => {
     const v = g.profes.filter(p => p.asistencia !== undefined).map(p => p.asistencia);
     return !v.length ? undefined : v.every(x => x === v[0]) ? v[0] : "mixta";
   };
-  const vals = grupos.map(valAs);
-  const igual = vals.length > 0 && vals.every(v => typeof v === "boolean" && v === vals[0]);
+  const hayAs = grupos.some(g => valAs(g) !== undefined);
   const asistencia = g => {
     const v = valAs(g);
-    if(igual || v === undefined) return "";
+    if(v === undefined) return "";
     if(v === "mixta") return `<span class="asis">Asistencia según el profe</span>`;
     return `<span class="asis ${v ? "si" : "no"}">${v ? "Toma asistencia" : "No toma asistencia"}</span>`;
   };
@@ -10989,19 +10988,20 @@ function comisionesCortas(lista, nota){
     const idea = mot ? esc(mot) : profes.filter(p => p.comentario).map(p => `<b>${esc(apellido(p.profesor))}</b> ${esc(p.comentario)}`).join(" ");
     const ex = (g.profes.find(p => p.examen) || {}).examen;
     const r = reco(g), as = asistencia(g);
-    const etiquetas = `${r === undefined ? "" : `<span class="cm-tag${r ? "" : " no"}">${r ? "Recomendada" : "No recomendada"}</span>`}${as}`;
+    const etiquetas = r === undefined ? "" : `<span class="cm-tag${r ? "" : " no"}">${r ? "Recomendada" : "No recomendada"}</span>`;
     return `
         <div class="cm">
           <span class="cm-cod"><b>${esc(g.comision)}</b>${g.horario ? `<small>${esc(g.horario)}</small>` : ""}</span>
           <span class="cm-prof" title="${esc(profes.map(p => p.profesor + (p.rol ? ` (${p.rol})` : "")).join(" · "))}">${esc(y([...new Set(profes.map(p => apellido(p.profesor)))]))}</span>
+          ${hayAs ? `<span class="cm-as${as ? "" : " sin"}">${as}</span>` : ""}
           <span class="cm-com"><span class="cm-txt">${idea}${ex && examenes.size > 1 ? ` <small>· Examen: ${esc(ex)}</small>` : ""}</span>${etiquetas ? `<span class="cm-etis">${etiquetas}</span>` : ""}</span>
         </div>`;
   }).join("");
   return `
     <section class="comis" id="comis">
-      <div class="cm-h"><h2>Comisiones</h2>${igual ? `<span class="asis ${vals[0] ? "si" : "no"}">${vals[0] ? "Todas toman asistencia" : "No toman asistencia"}</span>` : ""}</div>
+      <h2>Comisiones</h2>
       ${nota ? `<p class="comis-nota">${esc(nota)}</p>` : ""}
-      <div class="cm-tabla">${filas}
+      <div class="cm-tabla${hayAs ? " con-as" : ""}">${filas}
       </div>
     </section>`;
 }
