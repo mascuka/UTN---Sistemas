@@ -917,6 +917,27 @@
   :is(.mos-el .mos-c,.mos-c.an).bloq{--borde-el:color-mix(in srgb,var(--muted) 55%,transparent)}
   :is(.mos-el a.mos-c,a.mos-c.an):hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
   :is(.mos-el a.mos-c,a.mos-c.an).disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
+  /* En fondo claro, los estados con colores suaves: el fondo apenas teñido, la sigla y la nota en el color del estado y un
+     filete fino; las electivas, con el borde discontinuo del mismo tono y sin el filete del fondo. En oscuro siguen llenos */
+  .mos-c.ok{--sb:#eaf2ec;--bd:#d3e3d8;--bdd:#a9c8b3;--ink:#3f7052}
+  .mos-c.reg{--sb:#f0ecf7;--bd:#ddd5ec;--bdd:#b9acd8;--ink:#6e5c9e}
+  .mos-c.cur{--sb:#e8f3f4;--bd:#cfe5e7;--bdd:#9fcbd0;--ink:#347f87}
+  .mos-c:is(.ok,.reg,.cur){background-color:var(--sb);color:var(--ink);box-shadow:inset 0 0 0 1px var(--bd)}
+  .mos-c.bloq{color:#a9a79f}
+  :is(.mos-el .mos-c,.mos-c.an){border-width:1.5px;box-shadow:none}
+  :is(.mos-el .mos-c,.mos-c.an):is(.ok,.reg,.cur){--borde-el:var(--bdd);box-shadow:none}
+  a.mos-c:is(.ok,.reg,.cur):hover{box-shadow:inset 0 0 0 1px var(--bd),0 6px 16px rgba(30,25,15,.12)}
+  :is(.mos-el a.mos-c,a.mos-c.an):hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
+  @media (prefers-color-scheme: dark){
+    .mos-c.ok{--sb:var(--ok);--bdd:var(--ok)} .mos-c.reg{--sb:var(--reg);--bdd:var(--reg)} .mos-c.cur{--sb:var(--cur);--bdd:var(--cur)}
+    .mos-c:is(.ok,.reg,.cur){color:var(--bg);box-shadow:none}
+    .mos-c.bloq{color:var(--muted)}
+    :is(.mos-el .mos-c,.mos-c.an),:is(.mos-el .mos-c,.mos-c.an):is(.ok,.reg,.cur){border-width:2px;box-shadow:inset 0 0 0 2px var(--bg)}
+    :is(.mos-el .mos-c,.mos-c.an).disp{box-shadow:none}
+    a.mos-c:is(.ok,.reg,.cur):hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
+    :is(.mos-el a.mos-c,a.mos-c.an):hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
+    :is(.mos-el a.mos-c,a.mos-c.an).disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
+  }
   /* La ★ del Seminario: dorada y un poco más grande, para que se vea sobre cualquier color */
   .mos-an{position:absolute;top:3px;right:5px;font-style:normal;font-size:.9rem;line-height:1;color:var(--estrella);text-shadow:0 0 2px var(--bg),0 0 1px var(--bg)}
   .mos-an-ley{font-size:.9rem;line-height:1;color:var(--estrella);font-weight:400}
@@ -1061,6 +1082,24 @@
   .mt-eti span[data-go]:hover{color:var(--text)}
   .mt-tit{font-weight:400;letter-spacing:-.015em;margin:8px 0 0;line-height:1.15}
   .mt-acc{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .mt-cab{gap:16px 32px;padding-bottom:24px;margin-bottom:28px}
+  .mt-tit{font-weight:500;font-size:2.45rem;line-height:1.1;letter-spacing:-.018em;margin-top:10px}
+  .mt-baj{margin-top:8px;font-size:.97rem;line-height:1.5;color:var(--text2)}
+  /* A la derecha: los datos de cómo se aprueba, en columnas iguales, y abajo el botón del ZIP, del mismo ancho (con datos,
+     el botón no agranda la columna: la mide lo de arriba) */
+  .mt-lado{display:grid;gap:12px;flex:none}
+  .mt-lado.con-datos .mt-zip{width:0;min-width:100%}
+  .mt-datos summary{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;padding:6px 0;border-radius:10px;transition:background .15s}
+  .mt-datos summary:hover,.mt-datos[open] summary{background:var(--hover)}
+  .mt-dato{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 20px;white-space:nowrap}
+  .mt-dato + .mt-dato{border-left:1px solid var(--line)}
+  .mt-dato small{font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .mt-dato b{font:500 1.2rem/1.2 var(--serif);color:var(--text)}
+  .zip-btn.mt-zip{justify-content:center;gap:8px;height:40px;margin:0;padding:0 16px;border-radius:10px;font-size:.86rem;font-weight:500;color:var(--text);background:var(--card);border:1px solid var(--line2)}
+  .zip-btn.mt-zip:hover{background:var(--hover);border-color:var(--line2)}
+  .zip-btn.mt-zip svg{width:16px;height:16px;color:var(--accent)}
+  .zip-btn.mt-zip span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .zip-btn.mt-zip small{font-size:.78rem;font-weight:400;color:var(--muted)}
   .p-anio{margin-left:6px;font-size:.8rem;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
   .anio-in,.com-in{width:4.4em;font:inherit;color:var(--muted);background:none;border:0;border-bottom:1px dashed var(--line2);border-radius:0;padding:0 1px;text-align:center;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
   .anio-in::-webkit-outer-spin-button,.anio-in::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -1082,17 +1121,7 @@
   /* Las que todavía no tienen estado ni datos: los campos aparecen al pasar el mouse por la fila (en el celular, siempre) */
   .p-anio.oculto{display:none} .pfila:hover .p-anio.oculto,.p-anio.oculto:focus-within{display:inline}
   @media (hover:none){ .p-anio.oculto{display:inline} }
-  /* En el encabezado de la materia, igual que en la lista del nivel: «Cursada en 2024 - 2K10» como texto, sin raya cuando
-     están completos (se editan con un clic; la raya aparece solo vacíos, al pasar el mouse o al escribir) */
-  .mt-anio{display:inline-flex;align-items:baseline;gap:5px;text-transform:none;letter-spacing:0;font-size:.8rem}
   .cur-sep{margin:0 6px;color:var(--muted)}
-  .mt-anio .cur-sep{margin:0 .3em;color:inherit}
-  .mt-anio .anio-in,.mt-anio .com-in{color:inherit;font-weight:600;text-align:left;padding:0;border-bottom-color:transparent;cursor:text}
-  .mt-anio .anio-in{width:2.9em} .mt-anio .com-in{width:3.6em}
-  @supports (field-sizing:content){ .mt-anio .anio-in,.mt-anio .com-in{field-sizing:content;width:auto;min-width:1ch} }
-  .mt-anio .anio-in:placeholder-shown,.mt-anio .com-in:placeholder-shown{border-bottom-color:var(--line2);font-weight:400}
-  .mt-anio .anio-in:hover,.mt-anio .com-in:hover{border-bottom-color:var(--line2)}
-  .mt-anio .anio-in:focus,.mt-anio .com-in:focus{border-bottom-color:var(--muted)}
   .tag.libre{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:600;cursor:help;margin-left:8px}
   .pnom .tag{margin-left:12px}   /* Integradora, Electiva y «Se puede rendir libre»: un poco separadas del nombre */
   .mt-pill.mt-libre{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:600;cursor:help}
@@ -1133,15 +1162,21 @@
   .mt-txt{position:relative;display:block;padding:15px 44px 17px 20px}
   .mt-parte.dib h3{font-size:1.35rem}
   .mt-sub{display:block;margin-top:3px;color:var(--muted);font-size:.875rem;line-height:1.4}
-  .mt-parte.dib .mt-ir{top:calc(50% - 9px)}
+  .mt-parte.dib .mt-ir{top:auto;bottom:14px;color:var(--muted)}
+  .mt-parte.dib .mt-txt{display:flex;flex-direction:column;padding-right:18px}
+  .mt-parte.dib h3{padding-right:4px}
+  .mt-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding:12px 30px 0 0;font-size:.8rem;color:var(--muted)}
+  .mt-meta span{display:inline-flex;align-items:center;gap:5px}
+  .mt-meta i{font-style:normal}
+  .mt-meta svg{width:14px;height:14px;flex:none}
   /* Con lugar (la fila de tarjetas mide 1060 px o más, unos 350 por tarjeta), el dibujo va al costado: la tarjeta queda a
      la mitad de alto y el dibujo llena su cuadro */
   .mt-partes.dibs{container-type:inline-size}
   @container (min-width:1060px){
     .mt-partes.dibs > .mt-parte.dib{flex-direction:row}
-    .mt-partes.dibs .mt-dib{flex:none;width:36%;height:auto;min-height:118px}
-    .mt-partes.dibs .mt-dib svg{height:66px;max-width:82%}
-    .mt-partes.dibs .mt-txt{flex:1;align-self:center;padding:14px 40px 14px 20px}
+    .mt-partes.dibs .mt-dib{flex:none;width:34%;height:auto;min-height:124px}
+    .mt-partes.dibs .mt-dib svg{height:66px;max-width:80%}
+    .mt-partes.dibs .mt-txt{flex:1;align-self:stretch;padding:16px 18px 14px 20px}
   }
   .tono-azul{--t-bg:#e5ebf1;--t-ink:#3f6285}
   .tono-ocre{--t-bg:#f1e8d3;--t-ink:#8a6623}
@@ -1150,12 +1185,12 @@
   .tono-lila{--t-bg:#e9e4f0;--t-ink:#695891}
   .tono-turquesa{--t-bg:#dcecec;--t-ink:#2c7880}
   @media (prefers-color-scheme: dark){
-    .tono-azul{--t-bg:#27313d;--t-ink:#a4c0e3}
-    .tono-ocre{--t-bg:#3a3122;--t-ink:#e3c07c}
-    .tono-verde{--t-bg:#27342a;--t-ink:#a2cfa8}
-    .tono-coral{--t-bg:#3e2b27;--t-ink:#eea48f}
-    .tono-lila{--t-bg:#312c3f;--t-ink:#c4b6e8}
-    .tono-turquesa{--t-bg:#203638;--t-ink:#86cfd5}
+    .tono-azul{--t-bg:#2c3440;--t-ink:#a2b9d8}
+    .tono-ocre{--t-bg:#383227;--t-ink:#d7ba82}
+    .tono-verde{--t-bg:#2c352d;--t-ink:#a4c7a5}
+    .tono-coral{--t-bg:#3b2e2b;--t-ink:#e0a391}
+    .tono-lila{--t-bg:#332f3d;--t-ink:#bcb1dc}
+    .tono-turquesa{--t-bg:#273839;--t-ink:#8bc8cc}
   }
   @media (prefers-reduced-motion: reduce){ .mt-parte.dib,.mt-dib svg{transition:none} .mt-parte.dib:hover,.mt-parte.dib:hover .mt-dib svg{transform:none} }
   .mt-cuenta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted)}
@@ -1230,8 +1265,10 @@
     .mt-dib{flex:none;width:96px;height:auto;min-height:78px}
     .mt-dib svg{width:74px;height:auto;max-width:none}
     .mt-txt{flex:1;align-self:center;padding:13px 40px 13px 16px}
+    .mt-parte.dib .mt-txt{align-self:stretch;padding:13px 16px 12px}
     .mt-parte.dib h3{font-size:1.2rem}
-    .mt-parte.dib .mt-ir{top:calc(50% - 9px)}
+    .mt-parte.dib .mt-ir{top:auto;bottom:12px}
+    .mt-tit{font-size:1.7rem}
     .mt-fila .mt-cuenta{display:none}
     .tm-c{display:none}
     .tm-cuerpo{padding-left:4px}
@@ -1342,27 +1379,35 @@
   }
   /* Comisiones en corto (opcional, «comisionesCortas»): un renglón por comisión (comisión y turno, apellidos de los
      profes, la asistencia de cada una si hay dato y el comentario, con «Recomendada» pegada al final) */
-  .cm-tabla{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .cm{display:grid;grid-template-columns:122px 176px minmax(0,1fr);gap:20px;align-items:center;padding:12px 20px;font-size:.9rem;line-height:1.45}
+  /* Arriba, el título y la nota en la misma línea; la tabla con su encabezado, y las columnas (--cm-cols) según lo que haya */
+  .cm-sup{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;margin-bottom:12px}
+  .cm-sup h2{margin:0}
+  .cm-sup .comis-nota{margin:0;font-size:.85rem}
+  .cm-tabla{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cm{display:grid;grid-template-columns:var(--cm-cols);gap:16px;align-items:center;min-height:50px;padding:10px 20px;font-size:.9rem;line-height:1.45}
   .cm + .cm{border-top:1px solid var(--line)}
-  .cm-cod{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+  .cm-h{min-height:38px;padding-top:8px;padding-bottom:8px;background:var(--hover);font-size:.68rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+  .cm-cod{display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .cm-tu{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--t-bg);color:var(--t-ink)}
+  .cm-tu svg{width:14px;height:14px}
   .cm-cod b{font-weight:600}
-  .cm-cod small{color:var(--muted);font-size:.82rem}
-  .cm-prof{font-weight:500}
-  .cm-tabla.con-as .cm{grid-template-columns:122px 176px 150px minmax(0,1fr)}
-  .cm-com{display:flex;align-items:center;gap:12px;min-width:0}
-  .cm-txt{flex:0 1 auto;min-width:0;color:var(--text2)}
+  .cm-cod small{color:var(--muted);font-size:.8rem}
+  .cm-prof{color:var(--text)}
+  .cm-txt{min-width:0;color:var(--text2)}
   .cm-txt b{font-weight:600;color:var(--text);margin-right:2px}
   .cm-txt small{color:var(--muted)}
-  .cm-etis{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+  .cm-vacio{color:var(--muted)}
+  .cm-etis{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
   .cm-tag{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
   .cm-tag.no{background:var(--rojo-f);color:var(--rojo)}
   @media (max-width:760px){
-    .cm,.cm-tabla.con-as .cm{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:12px 16px}
-    .cm-prof,.cm-com{grid-column:1 / -1}
+    .cm{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 16px}
+    .cm-h{display:none}
+    .cm-h + .cm{border-top:0}
+    .cm-prof,.cm-txt,.cm-etis{grid-column:1 / -1}
     .cm-as{grid-column:2;grid-row:1;align-self:center}
-    .cm-com{flex-direction:column;align-items:flex-start;gap:6px}
     .cm-etis{justify-content:flex-start}
+    .cm-etis:empty{display:none}
   }
   .back{color:var(--muted)}
 
@@ -8349,6 +8394,7 @@ const MATERIAS = {
   // El 3º Parcial es de patrones de diseño: cada patrón es un grupo del material (por ahora, Iterator).
   // Archivos en material/diseno-de-sistemas-de-informacion/
   23: {
+    bajada: "Del caso de uso al diseño: análisis, arquitectura y patrones.",
     condiciones: {
       directa: 7,
       regular: 4,
@@ -8361,9 +8407,9 @@ const MATERIAS = {
       { comision: "3K1", horario: "Mañana", profesor: "Valeria Abdala", rol: "Práctico (JTP)" },
       { comision: "3K2", horario: "Mañana", profesor: "Cecilia Massano", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas" },
       { comision: "3K2", horario: "Mañana", profesor: "Valeria Abdala", rol: "Práctico (JTP)" },
-      { comision: "3K3", horario: "Mañana", profesor: "Marcela Cattaneo", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", recomendada: true, motivo: "La mejor comisión: Cattaneo corrige a favor y Vélez es el mejor práctico.", comentario: "Excelente: corrige a favor." },
-      { comision: "3K3", horario: "Mañana", profesor: "Germán Vélez", rol: "Práctico (JTP)", comentario: "El mejor práctico de la cátedra: explica bien y corrige justo." },
-      { comision: "3K3", horario: "Mañana", profesor: "Federico Mizzau Anadón", rol: "Ayudante" },
+      { comision: "3K3", horario: "Tarde", profesor: "Marcela Cattaneo", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", recomendada: true, motivo: "La mejor comisión: Cattaneo corrige a favor y Vélez es el mejor práctico.", comentario: "Excelente: corrige a favor." },
+      { comision: "3K3", horario: "Tarde", profesor: "Germán Vélez", rol: "Práctico (JTP)", comentario: "El mejor práctico de la cátedra: explica bien y corrige justo." },
+      { comision: "3K3", horario: "Tarde", profesor: "Federico Mizzau Anadón", rol: "Ayudante" },
       { comision: "3K4", horario: "Noche", profesor: "Judith Meles", rol: "Teórico", asistencia: false, examen: "Unificado: el mismo para todas", comentario: "Explica bien, sin paciencia y te mata corrigiendo." },
       { comision: "3K4", horario: "Noche", profesor: "María Sol Vega", rol: "Práctico (JTP)" },
       { comision: "3K4", horario: "Noche", profesor: "Federico Mizzau Anadón", rol: "Ayudante de 1ra" },
@@ -9546,6 +9592,12 @@ const ICON_DL   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>';
 const ICON_CODIGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>';
 const ICON_SOL  = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>';
+/* Íconos chicos del turno de las comisiones */
+const ICON_T_SOL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.5"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></svg>';
+const ICON_T_TARDE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a6 6 0 0 1 12 0"/><path d="M2 14h16M10 4v2M4.8 7l1.4 1.4M15.2 7l-1.4 1.4M5 17h10"/></svg>';
+const ICON_T_LUNA = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 11.5A6.5 6.5 0 1 1 8.5 4a5 5 0 0 0 7.5 7.5z"/></svg>';
+const ICON_T_RAYO = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2L4.5 11h5l-1 7L15 9h-5z"/></svg>';
+const ICON_FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ICON_LUNA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
 const ICON_LAYER= '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>';
 
@@ -10804,15 +10856,14 @@ const DIBUJOS = {
     <path d="M77 65V44M73 49l4-5 4 5"/>
     <path d="M54 76H37M42 72l-5 4 5 4"/>
     <circle cx="28" cy="76" r="7"/><circle cx="28" cy="76" r="3.4" fill="currentColor"/>`),
-  // Arquitectura con microservicios: la puerta de entrada (gateway), tres servicios y la base de datos de cada uno
+  // Monolito o microservicios: a la izquierda, un solo bloque (en capas) con su única base de datos; a la derecha, tres
+  // servicios chicos, cada uno con su propia base
   microservicios: DIB_SVG(`
-    <rect x="70" y="6" width="60" height="20" rx="4" fill="currentColor" fill-opacity=".16"/><path d="M84 16h32" stroke-opacity=".45"/>
-    <path d="M100 26v10M40 36h120M40 36v10M100 36v10M160 36v10"/>
-    <rect x="18" y="46" width="44" height="20" rx="4"/><path d="M28 56h24" stroke-opacity=".45"/>
-    <rect x="78" y="46" width="44" height="20" rx="4"/><path d="M88 56h24" stroke-opacity=".45"/>
-    <rect x="138" y="46" width="44" height="20" rx="4"/><path d="M148 56h24" stroke-opacity=".45"/>
-    <path d="M40 66v6M100 66v6M160 66v6"/>
-    ${[40, 100, 160].map(x => `<ellipse cx="${x}" cy="77" rx="12" ry="4"/><path d="M${x - 12} 77v11a12 4 0 0 0 24 0V77"/>`).join("")}`),
+    <rect x="14" y="10" width="60" height="44" rx="5" fill="currentColor" fill-opacity=".16"/><path d="M14 25h60M14 39h60" stroke-opacity=".45"/>
+    <path d="M44 54v11"/><ellipse cx="44" cy="70" rx="16" ry="4.5"/><path d="M28 70v13a16 4.5 0 0 0 32 0V70"/>
+    <path d="M84 32h22M101 28l5 4-5 4"/>
+    ${[118, 144, 170].map(x => `<rect x="${x}" y="10" width="20" height="44" rx="4"/><path d="M${x + 10} 54v12"/><ellipse cx="${x + 10}" cy="70" rx="9" ry="3"/><path d="M${x + 1} 70v12a9 3 0 0 0 18 0V70"/>`).join("")}
+    <path d="M138 32h6M164 32h6" stroke-opacity=".45"/>`),
   // Patrón Estrategia o Estado: el contexto con su agregación a la interfaz y tres clases concretas que la implementan
   patrones: DIB_SVG(`
     <rect x="10" y="10" width="42" height="24" rx="2"/><path d="M10 19h42"/>
@@ -10828,16 +10879,13 @@ const DIBUJOS = {
     <path d="M12 86h176" stroke-dasharray="1 6" stroke-opacity=".6"/>
     <path d="M12 50h40l5-6 4 12 5-26 5 42 5-54 6 66 5-48 5 26 5-16 5 8 5-6 5 4 4-2 5 1h59"/>
     <path d="M12 14v4M56 14v4M100 14v4M144 14v4M188 14v4" stroke-opacity=".45"/>`),
-  // Charla sobre refactoring: la pantalla con código desprolijo que pasa a ordenado, y el globo de la charla
+  // Charla sobre refactoring: quien expone, al lado de la pantalla donde el código desprolijo pasa a ordenado
   charla: DIB_SVG(`
-    <rect x="46" y="6" width="120" height="66" rx="4"/>
-    <path d="M106 72v12M90 92l16-8 16 8"/>
-    <path d="M60 22h22M56 30h14M64 38h20M56 46h10M62 54h18" stroke-opacity=".7"/>
-    <path d="M94 38h14M103 34l5 4-5 4"/>
-    <path d="M120 24h32M126 32h22M126 40h18M120 48h32M126 56h14" stroke-opacity=".7"/>
-    <path d="M12 30h26a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H26l-8 6v-6h-6a5 5 0 0 1-5-5V35a5 5 0 0 1 5-5z" style="fill:var(--t-bg)"/>
-    <path d="M12 30h26a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H26l-8 6v-6h-6a5 5 0 0 1-5-5V35a5 5 0 0 1 5-5z" fill="currentColor" fill-opacity=".16"/>
-    <path d="M15 38h20M15 45h13" stroke-opacity=".6"/>`),
+    <rect x="56" y="8" width="132" height="64" rx="4"/><path d="M122 72v10M106 92l16-10 16 10"/>
+    <path d="M68 22h26M78 30h10M66 38h22M82 46h16M70 54h8M76 62h20" stroke-opacity=".7"/>
+    <path d="M110 40h14M119 36l5 4-5 4"/>
+    <path d="M136 22h40M144 30h28M144 38h22M136 50h40M144 58h26" stroke-opacity=".7"/>
+    <circle cx="24" cy="38" r="8"/><path d="M8 92c0-20 6-32 16-32s16 12 16 32" fill="currentColor" fill-opacity=".16"/><path d="M34 66l16-14"/>`),
   // Final: la hoja del práctico con sus consignas y el globo del oral
   examen: DIB_SVG(`
     <path d="M58 6h52l14 14v74H58z"/><path d="M110 6v14h14"/>
@@ -10849,28 +10897,72 @@ const DIBUJOS = {
 };
 const TONOS = ["azul", "ocre", "verde", "coral", "lila", "turquesa"];
 // La tarjeta de una parte: con dibujo, si la parte lo tiene (el título hasta el «·» y abajo «sub»); si no, solo el título
+/* Lo que tiene la parte, abajo de la tarjeta: archivos, videos y preguntas del quiz (el número sale de quiz/cuentas.json,
+   que arma herramientas/quiz/cuentas.py; si el quiz no está ahí, dice «Quiz») */
+let cuentasQuiz = null;
+function metaParte(p){
+  const ss = partesDe(p);
+  const a = ss.reduce((t, x) => t + cantArchivos(x.material || []), 0), v = ss.reduce((t, x) => t + (x.videos || []).length, 0);
+  const nq = p.quiz && cuentasQuiz && cuentasQuiz[p.quiz];
+  const xs = [
+    a && `<span title="${a} archivo${a === 1 ? "" : "s"}">${ICON_DOC}${a}</span>`,
+    v && `<span title="${v} video${v === 1 ? "" : "s"}">${ICON_VIDEO}${v}</span>`,
+    p.quiz && `<span title="${nq ? `Quiz de ${nq} preguntas` : "Quiz"}" data-nq="${esc(p.quiz)}">${ICON_CHECK}<i>${nq || "Quiz"}</i></span>`
+  ].filter(Boolean);
+  return xs.length ? `<span class="mt-meta">${xs.join("")}</span>` : "";
+}
+function ponerCuentasQuiz(){
+  const pintar = () => document.querySelectorAll(".mt-meta [data-nq]").forEach(el => {
+    const n = cuentasQuiz[el.dataset.nq];
+    if(n){ el.querySelector("i").textContent = n; el.title = `Quiz de ${n} preguntas`; }
+  });
+  if(cuentasQuiz){ pintar(); return; }
+  if(!document.querySelector(".mt-meta [data-nq]")) return;
+  fetch("quiz/cuentas.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(d => { cuentasQuiz = d; pintar(); }).catch(() => {});
+}
 function tarjetaParte(m, p, i){
   const ir = `data-go="m${m.n}/${p.id}" href="#/m${m.n}/${p.id}"`;
   if(!(p.dibujo && DIBUJOS[p.dibujo])) return `<a class="mt-parte" ${ir}><h3>${esc(p.titulo)}</h3><span class="mt-ir">${ICON_DER}</span></a>`;
   const [tit, resto] = p.titulo.split(" · ");
   const sub = p.sub || resto;
-  return `<a class="mt-parte dib tono-${p.tono || TONOS[i % TONOS.length]}" ${ir}><span class="mt-dib" aria-hidden="true">${DIBUJOS[p.dibujo]}</span><span class="mt-txt"><h3>${esc(tit)}</h3>${sub ? `<span class="mt-sub">${esc(sub)}</span>` : ""}<span class="mt-ir">${ICON_DER}</span></span></a>`;
+  return `<a class="mt-parte dib tono-${p.tono || TONOS[i % TONOS.length]}" ${ir}><span class="mt-dib" aria-hidden="true">${DIBUJOS[p.dibujo]}</span><span class="mt-txt"><h3>${esc(tit)}</h3>${sub ? `<span class="mt-sub">${esc(sub)}</span>` : ""}${metaParte(p)}<span class="mt-ir">${ICON_FLECHA}</span></span></a>`;
+}
+/* Cómo se aprueba, en la cabecera de la materia: la promoción, la regularidad y si se puede rendir libre, en columnas
+   iguales; al tocarlos se despliega cada requisito. Abajo va el botón del ZIP, del mismo ancho */
+function datosMateria(m, c){
+  const x = (c && c.condiciones) || {};
+  const ds = [];
+  if(x.directa != null) ds.push(["Promoción", `con ${x.directa}`]);
+  if("regular" in x) ds.push(["Regular", x.regular == null ? "no hay" : `con ${x.regular}`]);
+  if(m.libre) ds.push(["Libre", "se puede"]);
+  const reqs = [...(x.requisitos || []).map(r => [r.corto || r.titulo, r.detalle || r.titulo]), ...(m.libre ? [["Libre", TXT_LIBRE]] : [])];
+  if(!ds.length && !reqs.length) return "";
+  if(!ds.length) ds.push(["Aprobación", "ver detalle"]);
+  return `
+        <details class="mt-cond mt-datos">
+          <summary title="Cómo se aprueba">${ds.map(([k, v]) => `<span class="mt-dato"><small>${k}</small><b>${esc(v)}</b></span>`).join("")}</summary>
+          <div class="mt-cond-pop">
+            <b>Cómo se aprueba</b>
+            ${x.aclaracion ? `<p>${esc(x.aclaracion)}</p>` : ""}
+            ${reqs.map(([k, v]) => `<div class="mt-req"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}
+          </div>
+        </details>`;
 }
 function viewMateria(m){
   const c = MATERIAS[m.n];
   const eti = [nombreCorto(m.nivel), m.creditos ? "Electiva" : !m.ingreso && MOD[m.mod]].filter(Boolean).join(" · ");
   const nZip = c ? archivosZip(c).length : 0;
+  // Solo la info de la materia: lo de tu cursada (año y comisión) se anota en la lista del nivel
+  const datos = datosMateria(m, c);
+  const zip = nZip ? `<button class="zip-btn mt-zip" data-zip="${m.n}" title="Todos los PDF y archivos de la materia (${nZip}), en carpetas con el mismo orden que la página (sin videos)">${ICON_DL}<span>Descargar todo</span><small>${nZip}</small></button>` : "";
   const cab = `
     <div class="mt-cab">
       <div class="mt-cab-iz">
-        <div class="mt-eti">${m.abr ? abr(m) : ""}<span data-go="nivel/${m.nivel}">${esc(eti)}</span>${estadoDe(idMat(m)) ? `<label class="mt-anio" title="El año y la comisión en que la cursaste">Cursada en ${camposCursada(m)}</label>` : ""}</div>
+        <div class="mt-eti">${m.abr ? abr(m) : ""}<span data-go="nivel/${m.nivel}">${esc(eti)}</span></div>
         <h1 class="mt-tit">${esc(m.nombre)}</h1>
+        ${c && c.bajada ? `<p class="mt-baj">${esc(c.bajada)}</p>` : ""}
       </div>
-      <div class="mt-acc">
-        ${m.libre ? `<span class="mt-pill mt-libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}
-        ${c && c.condiciones ? aprobacion(c.condiciones) : ""}
-        ${nZip ? `<button class="zip-btn mt-pill" data-zip="${m.n}" title="Todos los PDF y archivos de la materia, en carpetas con el mismo orden que la página (sin videos)">${ICON_DL}<span>ZIP completo</span><small>${nZip}</small></button>` : ""}
-      </div>
+      ${datos || zip ? `<div class="mt-lado${datos ? " con-datos" : ""}">${datos}${zip}</div>` : ""}
     </div>`;
   if(!c) return `${cab}<div class="empty">Todavía no hay material cargado para esta materia.</div>`;
 
@@ -10977,31 +11069,42 @@ function comisionesCortas(lista, nota){
   const asistencia = g => {
     const v = valAs(g);
     if(v === undefined) return "";
-    if(v === "mixta") return `<span class="asis">Asistencia según el profe</span>`;
-    return `<span class="asis ${v ? "si" : "no"}">${v ? "Toma asistencia" : "No toma asistencia"}</span>`;
+    if(v === "mixta") return `<span class="asis">Según el profe</span>`;
+    return `<span class="asis ${v ? "si" : "no"}">${v ? "Toma" : "No toma"}</span>`;
   };
+  // El ícono del turno (mañana, tarde, noche o intensivo), en un círculo del tono
+  const TURNOS = [[/mañana/i, "ocre", ICON_T_SOL], [/tarde/i, "coral", ICON_T_TARDE], [/noche/i, "azul", ICON_T_LUNA], [/intensiv|verano|invierno/i, "lila", ICON_T_RAYO]];
+  const turnoDe = h => h && TURNOS.find(([re]) => re.test(h));
+  const hayTu = grupos.some(g => turnoDe(g.horario)), hayReco = grupos.some(g => reco(g) !== undefined);
+  const icTurno = h => { const t = turnoDe(h); return t ? `<i class="cm-tu tono-${t[1]}" aria-hidden="true">${t[2]}</i>` : `<i class="cm-tu"></i>`; };
+  const cols = `${hayTu ? "158px" : "122px"} 176px${hayAs ? " 112px" : ""} minmax(0,1fr)${hayReco ? " 124px" : ""}`;
   // El examen se nombra solo si no es el mismo en todas (si es el mismo, lo dice la nota)
   const examenes = new Set(grupos.map(g => (g.profes.find(p => p.examen) || {}).examen || ""));
   const filas = grupos.map(g => {
     const tit = g.profes.filter(p => !esAyud(p)), profes = tit.length ? tit : g.profes;
     const mot = (g.profes.find(p => p.motivo) || {}).motivo;
-    const idea = mot ? esc(mot) : profes.filter(p => p.comentario).map(p => `<b>${esc(apellido(p.profesor))}</b> ${esc(p.comentario)}`).join(" ");
+    // El comentario sigue al apellido como una frase («Meles explica bien…»): la primera letra va en minúscula, salvo que
+    // empiece con una sigla o con el nombre de alguien de la comisión
+    const nombres = new Set(g.profes.flatMap(p => p.profesor.split(/\s+/)));
+    const seguido = t => /^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]/.test(t) && !nombres.has(t.split(/[\s,.:;]/)[0]) ? t[0].toLowerCase() + t.slice(1) : t;
+    const idea = mot ? esc(mot) : profes.filter(p => p.comentario).map(p => `<b>${esc(apellido(p.profesor))}</b> ${esc(seguido(p.comentario))}`).join(" ");
     const ex = (g.profes.find(p => p.examen) || {}).examen;
     const r = reco(g), as = asistencia(g);
     const etiquetas = r === undefined ? "" : `<span class="cm-tag${r ? "" : " no"}">${r ? "Recomendada" : "No recomendada"}</span>`;
     return `
         <div class="cm">
-          <span class="cm-cod"><b>${esc(g.comision)}</b>${g.horario ? `<small>${esc(g.horario)}</small>` : ""}</span>
+          <span class="cm-cod">${hayTu ? icTurno(g.horario) : ""}<b>${esc(g.comision)}</b>${g.horario ? `<small>${esc(g.horario)}</small>` : ""}</span>
           <span class="cm-prof" title="${esc(profes.map(p => p.profesor + (p.rol ? ` (${p.rol})` : "")).join(" · "))}">${esc(y([...new Set(profes.map(p => apellido(p.profesor)))]))}</span>
           ${hayAs ? `<span class="cm-as${as ? "" : " sin"}">${as}</span>` : ""}
-          <span class="cm-com"><span class="cm-txt">${idea}${ex && examenes.size > 1 ? ` <small>· Examen: ${esc(ex)}</small>` : ""}</span>${etiquetas ? `<span class="cm-etis">${etiquetas}</span>` : ""}</span>
+          <span class="cm-txt">${idea || `<span class="cm-vacio">—</span>`}${ex && examenes.size > 1 ? ` <small>· Examen: ${esc(ex)}</small>` : ""}</span>
+          ${hayReco ? `<span class="cm-etis">${etiquetas}</span>` : ""}
         </div>`;
   }).join("");
   return `
     <section class="comis" id="comis">
-      <h2>Comisiones</h2>
-      ${nota ? `<p class="comis-nota">${esc(nota)}</p>` : ""}
-      <div class="cm-tabla${hayAs ? " con-as" : ""}">${filas}
+      <div class="cm-sup"><h2>Comisiones</h2>${nota ? `<p class="comis-nota">${esc(nota)}</p>` : ""}</div>
+      <div class="cm-tabla" style="--cm-cols:${cols}">
+        <div class="cm cm-h" aria-hidden="true"><span>Comisión</span><span>Profes</span>${hayAs ? "<span>Asistencia</span>" : ""}<span>Qué dicen</span>${hayReco ? "<span></span>" : ""}</div>${filas}
       </div>
     </section>`;
 }
@@ -16886,6 +16989,7 @@ function render(arriba = true){
   } else if(m){
     ruta = a;
     app.innerHTML = viewMateria(m);
+    ponerCuentasQuiz();
     if(cont && cont.videos && cont.videos.length) mountPlayer(cont.videos, m.nombre);
     titulo = m.nombre;
   } else if(a === "cronograma"){
