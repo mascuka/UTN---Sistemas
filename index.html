@@ -883,6 +883,7 @@
   .es{font:inherit;font-size:.72rem;font-weight:600;color:var(--muted);background:none;border:0;border-radius:999px;padding:4px 9px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
   @media (hover:hover){ .es:not(.on):hover{color:var(--text);background:var(--hover)} }
   .es.cursando.on{background:var(--cur-soft);color:var(--cur)}
+  .es:disabled{opacity:.45;cursor:default}
   .es.regular.on{background:var(--reg-soft);color:var(--reg)}
   .es.aprobada.on{background:var(--ok);color:#fff}
   .es:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -894,12 +895,14 @@
   .pfila.e-aprobada{box-shadow:inset 3px 0 0 var(--ok),0 1px 2px rgba(30,25,15,.04)}
   .pfila.e-regular{box-shadow:inset 3px 0 0 var(--reg),0 1px 2px rgba(30,25,15,.04)}
   .pfila.e-cursando{box-shadow:inset 3px 0 0 var(--cur),0 1px 2px rgba(30,25,15,.04)}
+  .pfila.e-proxima{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--cur) 40%,transparent),0 1px 2px rgba(30,25,15,.04)}
+  .tag.prox-tag{color:var(--cur);background:var(--cur-soft)}
   .num.reg{background:var(--reg-soft);color:var(--reg)}
   /* Cabecera del año: cuántas en cada estado y una barra apilada */
   .pley{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem}
   .pley b{font-weight:600;display:inline-flex;align-items:center;gap:5px;color:var(--muted)}
   .pley b::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-  .pley .l-ok{color:var(--ok)}.pley .l-reg{color:var(--reg)}.pley .l-cur{color:var(--cur)}
+  .pley .l-ok{color:var(--ok)}.pley .l-reg{color:var(--reg)}.pley .l-cur{color:var(--cur)}.pley .l-prox{color:var(--cur);font-weight:500}
   .pley .l-prom{color:var(--text)}.pley .l-prom::before{display:none}
   .pstack{display:flex;width:150px;height:7px;border-radius:9px;background:var(--hover);overflow:hidden}
   .pstack i{display:block;height:100%}
@@ -977,6 +980,10 @@
   .mos-c.ok{background:var(--ok)} .mos-c.reg{background:var(--reg)} .mos-c.cur{background:var(--cur)}
   .mos-c.disp{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 65%,transparent)}
   .mos-c.bloq{background:var(--hover);color:var(--muted)}
+  /* Vas a cursarla (en el cronograma de un cuatrimestre que todavía no empezó): vacía, con el borde y la sigla del color de cursando */
+  .mos-c.prox{background:var(--card);color:var(--cur);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--cur) 75%,transparent)}
+  /* «Final»: la regular que vas a rendir en el período de finales de ahora, donde va la nota */
+  .mos-c small.mos-fin{font:600 .56rem/1 var(--sans,inherit);letter-spacing:.06em;text-transform:uppercase;opacity:.9}
   /* Las electivas, además, con el borde de líneas discontinuas (del color de su estado) y un filete del color del fondo
      entre el borde y el relleno; el relleno arranca adentro del borde (padding-box) para que los huecos dejen ver el fondo */
   /* El Seminario (.an, solo para Analista) también lleva el borde discontinuo: tampoco es obligatorio para Ingeniero/a */
@@ -984,6 +991,7 @@
   :is(.mos-el .mos-c,.mos-c.an).ok{--borde-el:var(--ok)} :is(.mos-el .mos-c,.mos-c.an).reg{--borde-el:var(--reg)} :is(.mos-el .mos-c,.mos-c.an).cur{--borde-el:var(--cur)}
   :is(.mos-el .mos-c,.mos-c.an).disp{--borde-el:color-mix(in srgb,var(--muted) 75%,transparent);box-shadow:none}
   :is(.mos-el .mos-c,.mos-c.an).bloq{--borde-el:color-mix(in srgb,var(--muted) 55%,transparent)}
+  :is(.mos-el .mos-c,.mos-c.an).prox{--borde-el:var(--cur);box-shadow:none}
   :is(.mos-el a.mos-c,a.mos-c.an):hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
   :is(.mos-el a.mos-c,a.mos-c.an).disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
   /* En fondo claro, los estados con colores suaves: el fondo apenas teñido, la sigla y la nota en el color del estado y un
@@ -1002,7 +1010,7 @@
     .mos-c:is(.ok,.reg,.cur){color:var(--bg);box-shadow:none}
     .mos-c.bloq{color:var(--muted)}
     :is(.mos-el .mos-c,.mos-c.an),:is(.mos-el .mos-c,.mos-c.an):is(.ok,.reg,.cur){border-width:2px;box-shadow:inset 0 0 0 2px var(--bg)}
-    :is(.mos-el .mos-c,.mos-c.an).disp{box-shadow:none}
+    :is(.mos-el .mos-c,.mos-c.an):is(.disp,.prox){box-shadow:none}
     a.mos-c:is(.ok,.reg,.cur):hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
     :is(.mos-el a.mos-c,a.mos-c.an):hover{box-shadow:inset 0 0 0 2px var(--bg),0 6px 16px rgba(30,25,15,.12)}
     :is(.mos-el a.mos-c,a.mos-c.an).disp:hover{box-shadow:0 6px 16px rgba(30,25,15,.12)}
@@ -10021,8 +10029,8 @@ function renderLado(m){
       ${partes.length ? `<div class="l-hijos">${partes.map(h => `<a class="l-hijo ${h.on ? "on" : ""}" data-go="${h.go}" href="#/${h.go}" title="${esc(h.t)}">${esc(h.t)}</a>`).join("")}</div>` : ""}`;
   };
   // En el cronograma quedó elegida una parte: si son los finales, van «Finales a rendir»; si es un cuatrimestre, sus materias
-  const vista = vistaVigente(), fin = esFinales(vista);
-  const curs = fin ? finalesDe(vista).sort((x, y) => x.nombre.localeCompare(y.nombre)) : cursandoLista(vista || cuatriActual());
+  const vista = vistaVigente() || parteActual(), fin = esFinales(vista);
+  const curs = fin ? finalesDe(vista).sort((x, y) => x.nombre.localeCompare(y.nombre)) : cursandoLista(vista);
   const otra = m && !curs.some(x => x.n === m.n) ? infoMat(m.n) : null;
   const p = progreso(), C = 2 * Math.PI * 14;
   $("#lado").innerHTML = `
@@ -10032,7 +10040,7 @@ function renderLado(m){
       ${item("cronograma", ICON_CALEN, "Cronograma", a === "cronograma")}
       ${item("plan", ICON_PLAN, "Plan de la carrera", a === "plan" || a === "nivel")}
       ${otra ? `<div class="l-grupo">Estás viendo</div>${fila(otra)}` : ""}
-      <div class="l-grupo">${fin ? "Finales a rendir" : "Cursando"}</div>
+      <div class="l-grupo">${fin ? "Finales a rendir" : todaviaNo(vista) ? "Vas a cursar" : "Cursando"}</div>
       ${curs.length ? curs.map(fila).join("") : fin ? `<a class="l-vacio" data-go="cronograma" href="#/cronograma">Elegí en el <u>cronograma</u> los finales que vas a rendir.</a>` : `<a class="l-vacio" data-go="cronograma" href="#/cronograma">Armá tu <u>cronograma</u> y tus materias aparecen acá.</a>`}
     </div>
     <a class="lado-pie" data-go="plan" href="#/plan" title="Tu avance en la carrera">
@@ -10877,8 +10885,11 @@ function celdaCorr(list){
 const ESTADOS = [["cursando", "Cursando"], ["regular", "Regular"], ["aprobada", "Aprobada"]];
 function controlEstado(x){
   const id = idDe(x), e = estadoDe(id), nota = notaDe(id);
+  // Si está en el cronograma de un cuatrimestre que todavía no empezó, «Cursando» no se marca a mano: pasa sola cuando empieza
+  const prox = estadoVisto(x) === "proxima";
   return `<span class="est" role="group" aria-label="Estado de ${esc(x.nombre)}">
-    <span class="est-btns">${ESTADOS.map(([k, t]) => `<button class="es ${k} ${e === k ? "on" : ""}" data-est="${k}" data-id="${esc(id)}" aria-pressed="${e === k}">${t}</button>`).join("")}</span>
+    <span class="est-btns">${ESTADOS.map(([k, t]) => { const no = prox && k === "cursando", on = !no && e === k;
+      return `<button class="es ${k} ${on ? "on" : ""}" data-est="${k}" data-id="${esc(id)}" aria-pressed="${on}"${no ? ` disabled title="Está en tu cronograma de un cuatrimestre que todavía no empezó: pasa a Cursando sola cuando empiezan las clases"` : ""}>${t}</button>`; }).join("")}</span>
     ${e === "aprobada" && !x.ingreso ? `<input class="nota-in" type="number" inputmode="numeric" min="1" max="10" step="1" placeholder="Nota" data-nota="${esc(id)}" value="${nota ?? ""}" aria-label="Nota de ${esc(x.nombre)}" title="La nota con la que aprobaste">` : ""}
   </span>`;
 }
@@ -10891,8 +10902,8 @@ function filaPlan(x){
   const id = el ? idElec(x) : idMat(x);
   const go = !el || MATERIAS[x.n] ? ` data-go="m${x.n}"` : "";
   return `
-    <div class="pfila ${el ? "elec" : ""} ${estadoDe(id) ? "e-" + estadoDe(id) : ""}"${go}>
-      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${!x.recurso ? ` <span class="p-anio${!estadoDe(id) && !anioPropio(x) && !comisionPropia(x) ? " oculto" : ""}" title="El año y la comisión en que la cursaste o vas a cursarla (tocalos para cambiarlos)"><span class="cur-sep">-</span>${camposCursada(x)}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
+    <div class="pfila ${el ? "elec" : ""} ${estadoVisto(x) ? "e-" + estadoVisto(x) : ""}"${go}>
+      <span class="pnom">${abr(x)}<span>${esc(x.nombre)}${!x.recurso ? ` <span class="p-anio${!estadoDe(id) && !anioPropio(x) && !comisionPropia(x) ? " oculto" : ""}" title="El año y la comisión en que la cursaste o vas a cursarla (tocalos para cambiarlos)"><span class="cur-sep">-</span>${camposCursada(x)}</span>` : ""}${el ? ` <span class="tag elec-tag">Electiva</span>` : ""}${estadoVisto(x) === "proxima" ? ` <span class="tag prox-tag" title="Está en el cronograma de un cuatrimestre que todavía no empezó">Vas a cursarla</span>` : ""}${x.integradora ? ` <span class="tag">Integradora</span>` : ""}${x.libre ? ` <span class="tag libre" title="${esc(TXT_LIBRE)}">Se puede rendir libre</span>` : ""}</span></span>
       <span class="c cur" data-l="Cursado">${MOD_CORTO[x.mod]}${x.cc ? ` <span class="tag" title="Se puede cursar contra cuatrimestre">CC</span>` : ""}</span>
       <span class="c hs" data-l="${el ? "Créditos" : "Horas"}">${el ? `${x.creditos} créd.` : x.horas ? `${x.horas} hs` : "—"}</span>
       <span class="c cor ${x.regular.length ? "" : "vacia"}" data-l="Regularizadas">${celdaCorr(x.regular)}</span>
@@ -10908,8 +10919,8 @@ function tablaNivel(n, solo = false){
   const el = CARRERA.electivas.filter(e => e.nivel === n);
   const hs = ms.reduce((t, m) => t + m.horas, 0);
   const hechas = ms.filter(m => ok(idMat(m))).length;
-  const cuenta = k => ms.filter(m => estadoDe(idMat(m)) === k).length;
-  const reg = cuenta("regular"), cur = cuenta("cursando");
+  const cuenta = k => ms.filter(m => estadoVisto(m) === k).length;
+  const reg = cuenta("regular"), cur = cuenta("cursando"), prox = cuenta("proxima");
   const prom = promedio([...ms, ...ti, ...el]);
   const pc = k => (k / ms.length * 100).toFixed(1);
   const cred = el.filter(e => ok(idElec(e))).reduce((t, e) => t + e.creditos, 0);
@@ -10919,7 +10930,7 @@ function tablaNivel(n, solo = false){
         <h2>${nombreNivel(n)}</h2>
         <span>${ms.length} materias${hs ? ` · ${hs} hs` : ""}${el.length ? ` · ${el.length} electivas` : ""}</span>
         <span class="pav">
-          <span class="pley"><b class="l-ok">${hechas}/${ms.length} aprobadas</b>${reg ? `<b class="l-reg">${reg} regular${reg > 1 ? "es" : ""}</b>` : ""}${cur ? `<b class="l-cur">${cur} cursando</b>` : ""}${prom ? `<b class="l-prom">Promedio ${fmtNota(prom.valor)}</b>` : ""}</span>
+          <span class="pley"><b class="l-ok">${hechas}/${ms.length} aprobadas</b>${reg ? `<b class="l-reg">${reg} regular${reg > 1 ? "es" : ""}</b>` : ""}${cur ? `<b class="l-cur">${cur} cursando</b>` : ""}${prox ? `<b class="l-prox">${prox} para cursar</b>` : ""}${prom ? `<b class="l-prom">Promedio ${fmtNota(prom.valor)}</b>` : ""}</span>
           <span class="pstack"><i class="ok" style="width:${pc(hechas)}%"></i><i class="reg" style="width:${pc(reg)}%"></i><i class="cur" style="width:${pc(cur)}%"></i></span>
         </span>
       </div>
@@ -10953,15 +10964,18 @@ function viewResumen(){
     : `<div class="av-k"><small>Promedio</small><b>—</b>${linea(0, 10)}<p>Cargá la nota de cada materia aprobada en su año y acá aparece tu promedio</p></div>`;
   // El mosaico: un renglón por año y un cuadrado por materia, todos en las mismas columnas; al final, después de un lugar vacío con una línea, todas las electivas del nivel
   const claseDe = x => {
-    const e = estadoDe(idDe(x));
-    return e === "aprobada" ? "ok" : e === "regular" ? "reg" : e === "cursando" ? "cur" : puedeCursar({ m: x }) ? "disp" : "bloq";
+    const e = estadoVisto(x);
+    return e === "aprobada" ? "ok" : e === "regular" ? "reg" : e === "cursando" ? "cur" : e === "proxima" ? "prox" : puedeCursar({ m: x }) ? "disp" : "bloq";
   };
-  const QUE = { ok: "aprobada", reg: "regular", cur: "cursando", disp: "podés cursarla", bloq: "todavía no: te faltan correlativas" };
+  const QUE = { ok: "aprobada", reg: "regular", cur: "cursando", prox: "vas a cursarla", disp: "podés cursarla", bloq: "todavía no: te faltan correlativas" };
+  // Las regulares que vas a rendir en el período de finales de ahora (o el que estás mirando en el cronograma) llevan «Final»
+  const vf = vistaVigente(), aRendir = new Set(finalesDe(esFinales(vf) ? vf : finalesActual()).map(i => i.n));
   const cuadro = (x, el) => {
     const c = claseDe(x), v = notaDe(idDe(x)), ir = !el || MATERIAS[x.n] ? `m${x.n}` : `nivel/${x.nivel}`;
     // El Seminario Integrador (intermedio) es solo para el título de Analista: la ★ dorada en la esquina y el borde discontinuo (como las electivas) lo distinguen
-    const t = `${x.nombre}${el ? " (electiva)" : ""} · ${QUE[c]}${v != null ? ` con ${fmtNota(v)}` : ""}${x.intermedio ? " · Solo para el título de Analista: no cuenta para Ingeniero/a" : ""}`;
-    return `<a class="mos-c ${c}${el ? " el" : ""}${x.intermedio ? " an" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || siglaDe(x.nombre))}</b>${x.intermedio ? `<i class="mos-an" aria-hidden="true">★</i>` : ""}${v != null ? `<small>${fmtNota(v)}</small>` : ""}</a>`;
+    const fin = c === "reg" && aRendir.has(x.n);
+    const t = `${x.nombre}${el ? " (electiva)" : ""} · ${QUE[c]}${fin ? " · final a rendir" : ""}${v != null ? ` con ${fmtNota(v)}` : ""}${x.intermedio ? " · Solo para el título de Analista: no cuenta para Ingeniero/a" : ""}`;
+    return `<a class="mos-c ${c}${el ? " el" : ""}${x.intermedio ? " an" : ""}" data-go="${ir}" href="#/${ir}" title="${esc(t)}"><b>${esc(x.abr || siglaDe(x.nombre))}</b>${x.intermedio ? `<i class="mos-an" aria-hidden="true">★</i>` : ""}${v != null ? `<small>${fmtNota(v)}</small>` : fin ? `<small class="mos-fin">Final</small>` : ""}</a>`;
   };
   const renglon = n => {
     const ms = CARRERA.materias.filter(m => m.nivel === n && !m.recurso);
@@ -10988,7 +11002,7 @@ function viewResumen(){
       </div>
     </section>
     <section class="mos">${NIVELES_PLAN.map(renglon).join("")}</section>
-    <div class="mos-ley"><span><i class="mos-c ok"></i>Aprobada</span><span><i class="mos-c reg"></i>Regular</span><span><i class="mos-c cur"></i>Cursando</span><span><i class="mos-c disp"></i>Podés cursarla</span><span><i class="mos-c bloq"></i>Te faltan correlativas</span><span><i class="mos-c el"></i><i class="mos-sep"></i>Electivas: después de la línea y con borde discontinuo</span><span><b class="mos-an-ley">★</b>Solo para Analista: no cuenta para Ingeniero/a</span></div>
+    <div class="mos-ley"><span><i class="mos-c ok"></i>Aprobada</span><span><i class="mos-c reg"></i>Regular</span><span><i class="mos-c cur"></i>Cursando</span>${vasACursar().size ? `<span><i class="mos-c prox"></i>Vas a cursarla</span>` : ""}<span><i class="mos-c disp"></i>Podés cursarla</span><span><i class="mos-c bloq"></i>Te faltan correlativas</span><span><i class="mos-c el"></i><i class="mos-sep"></i>Electivas: después de la línea y con borde discontinuo</span><span><b class="mos-an-ley">★</b>Solo para Analista: no cuenta para Ingeniero/a</span></div>
     <div class="notas"><ul>${CARRERA.notas.map(t => `<li>${t}</li>`).join("")}</ul></div>`;
 }
 /* El camino de la carrera: Ingreso, 1º, 2º, 3º, ★ Analista, 4º, 5º y ★ Ingeniero/a.
@@ -16705,7 +16719,7 @@ const ICON_LUNA_CHICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 /* ---------- Inicio ----------
    Solo lo que viene: las próximas fechas del calendario y este mes y el que sigue. */
 function clasesDelDia(fecha){
-  const cr = cronoGuardado(cuatriActual()), d = (fecha.getDay() + 6) % 7;
+  const q = cursadaActual(), cr = q && cronoGuardado(q), d = (fecha.getDay() + 6) % 7;
   if(!cr) return [];
   return Object.entries(cr.materias).flatMap(([k, x]) => x.b.filter(b => b[0] === d).map(([, a, z]) => ({ k, c: x.c, a, z })))
     .sort((x, y) => aMin(x.a) - aMin(y.a));
@@ -16790,7 +16804,7 @@ function calcularEscala(){
 function viewInicio(){
   const ahora = new Date(), h = ahora.getHours();
   const saludo = h < 6 ? "Buenas noches" : h < 13 ? "Buen día" : h < 20 ? "Buenas tardes" : "Buenas noches";
-  const cr = cronoGuardado(cuatriActual()), hoy = clasesDelDia(ahora);
+  const q = cursadaActual(), cr = q && cronoGuardado(q), hoy = clasesDelDia(ahora);
   const fechaTxt = `${DIAS_CR[(ahora.getDay() + 6) % 7] || "Domingo"} ${ahora.getDate()} de ${MESES[ahora.getMonth()]}`;
   const bajada = !cr ? fechaTxt : hoy.length ? `${fechaTxt} · hoy tenés ${hoy.length === 1 ? "una clase" : `${hoy.length} clases`}, desde las ${hoy[0].a}` : `${fechaTxt} · hoy no cursás`;
   const prox = proximasFechas(6, true);
@@ -16882,6 +16896,25 @@ const claveDia = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,
 const hoyClave = () => claveDia(new Date());
 const deClave = k => { const [a, m, d] = k.split("-").map(Number); return new Date(a, m - 1, d); };
 const cuatriActual = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() < 7 ? 1 : 2}`; };
+/* La cursada en marcha: el 1º cuatrimestre de marzo a julio y el 2º de agosto a diciembre. En enero y febrero no se cursa
+   (son los finales y el verano): ninguna. Lo guardado en el cronograma de un cuatrimestre que todavía no empezó es lo que
+   vas a cursar, no lo que cursás (por ejemplo, el del 1º cuatrimestre armado en enero) */
+const cursadaActual = () => { const d = new Date(), m = d.getMonth(); return m >= 7 ? `${d.getFullYear()}-2` : m >= 2 ? `${d.getFullYear()}-1` : null; };
+const empiezaCuatri = q => { const [a, c] = q.split("-").map(Number); return new Date(a, c === 1 ? 2 : 7, 1); };
+const todaviaNo = q => /^\d{4}-[12]$/.test(q || "") && empiezaCuatri(q) > new Date();
+// Las materias de los cronogramas de cuatrimestres que todavía no empezaron
+const vasACursar = () => new Set(Object.keys(cronogramas).filter(todaviaNo).flatMap(q => Object.keys(cronogramas[q].materias || {})));
+/* El estado que se ve en el plan: el guardado, salvo lo que sale del cronograma. Cursando: lo del cronograma de la cursada en
+   marcha (o lo marcado a mano); "proxima" (vas a cursarla): lo del cronograma de un cuatrimestre que todavía no empezó */
+function estadoVisto(x){
+  const e = estadoDe(idDe(x));
+  if(e === "aprobada" || e === "regular") return e;
+  const k = String(x.n), q = cursadaActual(), cr = q && cronoGuardado(q);
+  if(cr && cr.materias[k]) return "cursando";
+  return vasACursar().has(k) ? "proxima" : e;
+}
+// La parte que toca ahora: la cursada en marcha o, en enero y febrero, los finales
+const parteActual = () => cursadaActual() || finalesActual();
 // El cuatrimestre de un día, con la misma regla: de enero a julio, el 1º
 const cuatriDe = k => { const [a, m] = k.split("-").map(Number); return `${a}-${m <= 7 ? 1 : 2}`; };
 /* ---------- Finales ----------
@@ -17054,7 +17087,7 @@ function tabsCr(){
   return `<span class="cr-cuatri"><button class="${c === "1" ? "on" : ""}" data-cr="cuatri" data-q="${anio}-1">1º cuatrimestre</button><button class="${c === "2" ? "on" : ""}" data-cr="cuatri" data-q="${anio}-2">2º cuatrimestre</button><button class="${fin ? "on" : ""}" data-cr="cuatri" data-q="${fin ? CR.q : finalesActual()}">Finales</button></span>`;
 }
 function viewCronograma(){
-  if(!CR.q) CR.q = vistaVigente() || cuatriActual();
+  if(!CR.q) CR.q = vistaVigente() || parteActual();
   if(esFinales(CR.q)) return viewFinales();
   const guardado = cronoGuardado(CR.q);
   // Sin cronograma guardado se arranca editando; si después llega uno de GitHub (y no tocaste nada), se muestra ese
