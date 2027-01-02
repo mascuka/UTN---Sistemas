@@ -1,6 +1,7 @@
 /* Práctica de máquinas de estado (DSI). Se monta dentro de la web: window.DsiMaquina.montar(elemento).
    Los datos (window.DSM_DATOS) y el corrector (window.CorrectorMaquina) vienen en el mismo archivo, que arma armar.py.
-   Vistas: inicio (la tira de lo básico y la lista de casos) › caso (sus partes) › ejercicio; y lo básico.
+   Vistas: inicio (la tira de lo básico y la lista de casos) › caso (sus partes como pasos) › ejercicio (consigna arriba, enunciado en
+   pestañas, lienzo y corrección con resumen); y lo básico. El encabezado de la página se ve solo en el inicio.
    El lienzo: estados, inicial y final se arrastran desde la paleta; las transiciones se tiran desde el puntito del
    borde de un nodo hasta otro; doble clic para escribir el nombre o el evento; los textos de las flechas se arrastran. */
 (function () {
@@ -148,7 +149,6 @@
     const hoja = (k, titulo) => `<div class="hoja"><div class="hoja-cab"><b>Cátedra Diseño de Sistemas de Información</b><span>${esc(k.origen)}</span></div>
       <p class="hoja-t">${esc(titulo || 'Reglas de negocio')}</p>
       <table class="cu-tabla rn"><tr class="cab"><td>Regla de negocio</td><td>Descripción</td></tr>${k.reglas.map(([t, d]) => `<tr><td><b>${esc(t)}</b></td><td>${d}</td></tr>`).join('')}</table></div>`;
-    const listaCU = k => `<section class="card"><h3>Casos de uso del dominio <span class="muted">· para nombrar los eventos</span></h3><div class="cus">${k.cus.map(c => `<span class="cu-c">${esc(c)}</span>`).join('')}</div></section>`;
 
     // ───────────── Vistas ─────────────
     const migas = partes => `<nav class="migas">${partes.map(([t, go], k) => k === 0 ? `<button class="miga volver" data-ir="${go}">‹ Todos los casos</button>` : go ? `<button class="miga" data-ir="${go}">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('<span class="sep">›</span>')}</nav>`;
@@ -198,31 +198,50 @@
         ${PRACTICA[b.id] ? `<button class="btn chico" data-practicar="${PRACTICA[b.id]}">Practicar esto →</button>` : ''}</section>`).join('');
       return migas([['Práctica', 'inicio'], ['Lo básico']]) + `<div class="grilla">${reglas}${cards}</div>`;
     }
+    const tamCaso = k => `${k.m.nodos.filter(n => n.t === 'e').length} estados, ${k.m.trans.filter(t => t.ok && !t.opc).length} transiciones`;
+    const empezada = e => e.id === G.cur || ((G.ej[e.id] || {}).items || []).some(x => !x.fijo);
+    const chipsCU = k => `<div class="cus">${k.cus.map(c => `<span class="cu-c">${esc(c)}</span>`).join('')}</div>`;
     function vistaCaso(c) {
       const k = D.casos[c], es = delCaso(c);
-      const filas = es.map((e, n) => {
-        const st = G.ej[e.id] || {};
-        return `<button class="parte${st.ok ? ' hecha' : ''}" data-ir="ej:${e.id}"><span class="pn">${st.ok ? '✓' : e.parte === 'completa' ? '★' : n + 1}</span>
-          <span class="pt"><b>${esc(e.titulo)}</b><small>${e.parte === 'estados' ? 'Estados, inicial y finales' : e.parte === 'transiciones' ? 'Con los estados ya puestos' : 'Como en el parcial'}</small></span><span class="pi">›</span></button>`;
+      const sig = es.find(e => e.id === G.cur && !(G.ej[e.id] || {}).ok) || es.find(e => !(G.ej[e.id] || {}).ok);
+      const sub = { estados: 'Estados, inicial y finales', transiciones: 'Con los estados ya puestos', completa: 'Todo junto, como en el parcial' };
+      const pasos = es.map((e, n) => {
+        const ok = !!(G.ej[e.id] || {}).ok, esSig = !!sig && e.id === sig.id;
+        return `${n ? '<span class="paso-f" aria-hidden="true">›</span>' : ''}<button class="paso${ok ? ' hecha' : ''}${esSig ? ' sig' : ''}" data-ir="ej:${e.id}">
+          <span class="pn">${ok ? '✓' : e.parte === 'completa' ? '★' : n + 1}</span><b>${esc(e.titulo)}</b><small>${sub[e.parte] || ''}</small>
+          <span class="pe">${ok ? 'Resuelta' : esSig ? 'Te toca esta' : ''}${esSig ? `<span class="btn prim">${empezada(e) ? 'Seguir' : 'Empezar'} →</span>` : ''}</span></button>`;
       }).join('');
-      return migas([['Práctica', 'inicio'], [k.corto]]) + `<div class="cols caso-cols">
-        <div class="izq"><section class="card"><h3>El enunciado <span class="muted">· ${esc(k.dominio)}</span></h3><p class="muted chico">Las reglas que hablan de los estados de <b>${esc(k.clase)}</b>.</p>${hoja(k)}</section>
-          <section class="card contexto"><h3>Lo que tenés que saber del caso</h3><ul>${k.contexto.map(x => `<li>${x}</li>`).join('')}<li>${esc(k.historial)}</li></ul></section></div>
-        <div class="der"><section class="card"><h3>Las partes</h3><p class="muted chico">Primero los estados, después las transiciones y al final la máquina entera, como en el parcial.</p><div class="partes">${filas}</div></section></div></div>`;
+      return migas([['Práctica', 'inicio'], [k.corto]]) + `<div class="caso-cab"><span class="etq">${esc(k.origen)}</span><h2>${esc(k.corto)}</h2>
+          <p class="meta">Clase ${esc(k.clase)} · ${tamCaso(k)}</p><p class="resu">${esc(k.resumen)}</p></div>
+        <div class="pasos">${pasos}</div>
+        <div class="caso-g"><div><section class="card"><h3>El enunciado <span class="muted">· ${esc(k.dominio)}</span></h3><p class="muted chico">Las reglas que hablan de los estados de <b>${esc(k.clase)}</b>.</p>${hoja(k)}</section></div>
+          <div><section class="card contexto"><h3>Lo que tenés que saber del caso</h3><ul>${k.contexto.map(x => `<li>${x}</li>`).join('')}<li>${esc(k.historial)}</li></ul></section>
+          <section class="card"><h3>Casos de uso del dominio <span class="muted">· para nombrar los eventos</span></h3>${chipsCU(k)}</section></div></div>`;
     }
     const PIEZAS = [['e', 'Estado', '<rect x="4" y="5" width="38" height="16" rx="6"/>'],
       ['i', 'Inicial', '<circle class="ll" cx="23" cy="13" r="6"/>'],
       ['f', 'Final', '<circle cx="23" cy="13" r="8"/><circle class="ll" cx="23" cy="13" r="4.5"/>']];
-    const paleta = fijos => `<div class="paleta"><span class="pal-t">Arrastrá al lienzo<br><span class="muted">o tocá para agregar</span></span>${PIEZAS.filter(p => !fijos || p[0] !== 'e').map(([id, n, d]) => `<button class="pieza" data-pieza="${id}" title="Arrastralo al lugar del lienzo donde va, o tocalo para agregarlo"><svg viewBox="0 0 46 26">${d}</svg><span>${n}</span></button>`).join('')}
-      <span class="pal-t pal-tr"><svg viewBox="0 0 40 16"><line x1="3" y1="8" x2="34" y2="8"/><polyline points="28,3 35,8 28,13"/></svg><span>Transición: arrastrá desde un <b>puntito</b> del borde de un estado hasta otro</span></span></div>`;
+    const paleta = (fijos, mas) => `<div class="paleta"><span class="pal-t">Arrastrá al lienzo<br><span class="muted">o tocá para agregar</span></span>${PIEZAS.filter(p => !fijos || p[0] !== 'e').map(([id, n, d]) => `<button class="pieza" data-pieza="${id}" title="Arrastralo al lugar del lienzo donde va, o tocalo para agregarlo"><svg viewBox="0 0 46 26">${d}</svg><span>${n}</span></button>`).join('')}
+      <span class="pal-t pal-tr"><svg viewBox="0 0 40 16"><line x1="3" y1="8" x2="34" y2="8"/><polyline points="28,3 35,8 28,13"/></svg><span>Transición: arrastrá desde un <b>puntito</b> del borde de un estado hasta otro</span></span>${mas || ''}</div>`;
     function vistaEjercicio() {
       const e = ej(), st = estadoEj(e.id), k = caso(e), es = delCaso(e.caso), n = es.indexOf(e);
       const res = S.res, ant = es[n - 1], sig = es[n + 1];
       const m = comoMaquina(st.items, k.m.W, k.m.H);
       const editando = S.edit != null ? st.items.find(x => x.id === S.edit) : null;
       const notas = res ? res.notas.map(x => `<li class="nota ${x.tipo}"${x.ref ? ` data-ref="${esc(x.ref)}"` : ''}>${esc(x.txt).replace(/«(.*?)»/g, '<code>$1</code>')}</li>`).join('') : '';
-      const resumen = res ? (res.resuelto ? `<div class="res ok">¡Bien! ${res.bien} de ${res.total}. ${sig ? `<button class="btn prim" data-ir="ej:${sig.id}">Siguiente parte →</button>` : `<button class="btn prim" data-ir="caso:${e.caso}">Volver al caso</button>`}</div>`
-        : `<div class="res mal">${res.bien} de ${res.total} bien. Mirá las marcas en el lienzo.</div>`) : '';
+      let resumen = '';
+      if (res && res.resuelto) resumen = `<div class="res ok">¡Bien! ${res.bien} de ${res.total}. ${sig ? `<button class="btn prim" data-ir="ej:${sig.id}">Siguiente parte →</button>` : `<button class="btn prim" data-ir="caso:${e.caso}">Volver al caso</button>`}</div>${notas ? `<ul class="notas">${notas}</ul>` : ''}`;
+      else if (res) {
+        const cuantas = (...ts) => res.notas.filter(x => ts.includes(x.tipo)).length;
+        const f = cuantas('falta'), so = cuantas('sobra'), ma = cuantas('mal'), re = cuantas('nombre', 'frag');
+        const prim = res.notas.findIndex(x => ['mal', 'sobra', 'falta', 'nombre', 'frag'].includes(x.tipo));
+        const g = [f && `<span><b>✗</b> ${f} ${f === 1 ? 'falta' : 'faltan'}</span>`, so && `<span><b>✗</b> ${so} ${so === 1 ? 'sobra' : 'sobran'}</span>`,
+          ma && `<span><b>✗</b> ${ma} mal</span>`, re && `<span class="w"><b>~</b> ${re} para revisar</span>`].filter(Boolean).join('');
+        const li = notas.match(/<li[\s\S]*?<\/li>/g) || [];
+        resumen = `<div class="res-c"><div class="res-h"><big>${res.bien}<small> de ${res.total}</small></big><span class="res-g">${g}</span><span class="res-m">Mirá las marcas en el lienzo</span></div>
+          ${prim >= 0 ? `<div class="res-p"><small>Empezá por acá</small><ul class="notas">${li[prim]}</ul></div>` : ''}
+          ${li.length > 1 ? `<button class="res-d" data-acc="detalle"><span>${S.det ? 'Ocultar lo demás' : `Ver lo demás (${li.length - (prim >= 0 ? 1 : 0)})`}</span><span aria-hidden="true">${S.det ? '⌃' : '⌄'}</span></button>${S.det ? `<ul class="notas det">${li.filter((x, j) => j !== prim).join('')}</ul>` : ''}` : ''}</div>`;
+      }
       let sol = '';
       if (S.sol) {
         const N = {}; k.m.nodos.forEach(x => { N[x.id] = x; });
@@ -232,18 +251,24 @@
           <div class="lienzo sol">${dibujo(k.m)}</div><ul class="porque">${pq}</ul></section>`;
       }
       const sugs = editando && editando.t === 'tr' ? k.cus.map(c => `<button class="sug" data-sug="${esc(c)}">${esc(c)}</button>`).join('') + '<button class="sug" data-sug=" [condición]">[condición]</button><button class="sug" data-sug=" /método()">/método()</button>' : '';
+      const tabs = [['enun', 'Enunciado'], ...(e.parte !== 'estados' ? [['cus', 'Casos de uso']] : []), ['saber', 'Lo que tenés que saber', 'Datos']];
+      const tab = tabs.some(x => x[0] === S.tab) ? S.tab : 'enun';
+      const panel = tab === 'cus' ? `<p class="muted chico">El evento de cada transición es el caso de uso donde pasa el cambio: el número y el nombre, como la cátedra.</p>${chipsCU(k)}`
+        : tab === 'saber' ? `<ul>${k.contexto.map(x => `<li>${x}</li>`).join('')}<li>${esc(k.historial)}</li></ul>`
+        : `<p class="muted chico">${esc(k.dominio)} · las reglas que hablan de los estados de <b>${esc(k.clase)}</b>.</p>${hoja(k)}`;
+      const barra = es.map(x => `<button class="pp${(G.ej[x.id] || {}).ok ? ' ok' : ''}${x.id === e.id ? ' va' : ''}" data-ir="ej:${x.id}" title="${esc(x.titulo)}" aria-label="${esc(x.titulo)}"></button>`).join('');
       return `${migas([['Práctica', 'inicio'], [k.corto, 'caso:' + e.caso], [e.titulo]])}
-        <div class="nav-ej"><button class="btn" ${ant ? `data-ir="ej:${ant.id}"` : 'disabled'}>‹ Anterior</button><h2>${esc(e.titulo)}${st.ok ? ' <span class="ok-t">✓ resuelto</span>' : ''}</h2><button class="btn" ${sig ? `data-ir="ej:${sig.id}"` : 'disabled'}>Siguiente ›</button></div>
-        <div class="cols"><div class="izq">
-          <section class="card consigna"><p><span class="chip">Clase ${esc(k.clase)}</span> ${e.consigna}</p>
-            <div class="pistas">${e.pistas.slice(0, st.pistas).map((p, j) => `<div class="pista"><b>Pista ${j + 1}.</b> ${p}</div>`).join('')}</div></section>
-          <section class="card"><h3>El enunciado <span class="muted">· ${esc(k.dominio)}</span></h3>${hoja(k)}</section>
-          ${e.parte !== 'estados' ? listaCU(k) : ''}
-          <section class="card contexto"><h3>Lo que tenés que saber del caso</h3><ul>${k.contexto.map(x => `<li>${x}</li>`).join('')}</ul></section>
+        <div class="ej-top"><h2>${esc(e.titulo)}${st.ok ? ' <span class="ok-t">✓ resuelto</span>' : ''}</h2><span class="pps">${barra}</span><span class="muted chico pn-t">Parte ${n + 1} de ${es.length}</span>
+          <span class="sp"></span><button class="btn" ${ant ? `data-ir="ej:${ant.id}"` : 'disabled'} aria-label="Parte anterior">‹<span class="t"> Anterior</span></button><button class="btn" ${sig ? `data-ir="ej:${sig.id}"` : 'disabled'} aria-label="Parte siguiente"><span class="t">Siguiente </span>›</button></div>
+        <section class="consigna-b"><p><span class="chip">Clase ${esc(k.clase)}</span> ${e.consigna}</p>
+          ${st.pistas ? `<div class="pistas">${e.pistas.slice(0, st.pistas).map((p, j) => `<div class="pista"><b>Pista ${j + 1}.</b> ${p}</div>`).join('')}</div>` : ''}</section>
+        <div class="cols${G.ancho ? ' ancho' : ''}"><div class="izq">
+          <section class="card tabs-c${S.verEnun ? ' abierta' : ''}"><div class="tabs-h"><div class="tabs-l" role="tablist">${tabs.map(([id, t, c]) => `<button class="tab${id === tab ? ' on' : ''}" data-tab="${id}" role="tab" aria-selected="${id === tab}">${c ? `<span class="lg">${t}</span><span class="ct">${c}</span>` : t}</button>`).join('')}</div><button class="tab-ver" data-acc="plegar">${S.verEnun ? 'Ocultar ⌃' : 'Ver ⌄'}</button></div>
+            <div class="tab-p">${panel}</div></section>
         </div>
         <div class="der"><section class="card armar">
-          ${paleta(e.parte === 'transiciones')}
-          <p class="ayuda">${e.parte === 'transiciones' ? 'Los estados ya están: movelos si querés. ' : 'Soltá el estado donde va y escribí su nombre (Enter). '}Para una transición, arrastrá desde un puntito del borde de un estado hasta el otro y escribí el evento. Doble clic para cambiar un nombre o un evento; los textos de las flechas se pueden arrastrar.</p>
+          ${paleta(e.parte === 'transiciones', `<span class="pal-b"><button class="como" data-acc="ayuda">¿Cómo se usa? ${G.ayuda ? '⌃' : '⌄'}</button><button class="como ancho-b" data-acc="ancho" title="${G.ancho ? 'El enunciado vuelve al costado' : 'El lienzo a todo el ancho y el enunciado abajo'}">${G.ancho ? '⤡ Achicar el lienzo' : '⤢ Agrandar el lienzo'}</button></span>`)}
+          <p class="ayuda"${G.ayuda ? '' : ' hidden'}>${e.parte === 'transiciones' ? 'Los estados ya están: movelos si querés. ' : 'Soltá el estado donde va y escribí su nombre (Enter). '}Para una transición, arrastrá desde un puntito del borde de un estado hasta el otro y escribí el evento. Doble clic para cambiar un nombre o un evento; los textos de las flechas se pueden arrastrar.</p>
           <div class="lienzo">${dibujo(m, { edit: true, marcas: res ? res.marcas : null, sel: S.sel })}${editando ? `<input class="en-diag${editando.t === 'tr' ? ' ancho' : ''}" data-campo="nombre" placeholder="${editando.t === 'tr' ? (m.nodos.find(x => x.id === editando.d) || {}).t === 'i' ? 'Caso de uso que lo crea /new()' : 'Caso de uso [condición] /método()' : 'NombreDelEstado'}" autocomplete="off" spellcheck="false">` : ''}</div>
           ${sugs ? `<div class="sugs"><span class="muted chico">Tocá para escribir:</span>${sugs}</div>` : ''}
           <div class="herr">
@@ -255,7 +280,7 @@
             <button class="btn prim" data-acc="corregir">Corregir</button>
             <button class="btn" data-acc="versol">${S.sol ? 'Ocultar solución' : 'Ver solución'}</button>
           </div>
-          ${resumen}${notas ? `<ul class="notas">${notas}</ul>` : ''}
+          ${resumen}
         </section></div></div>${sol}`;
     }
 
@@ -266,7 +291,9 @@
         const it = estadoEj(G.cur).items.find(x => x.id === S.edit), inp = $('.en-diag');
         if (it && inp) { inp.value = it.t === 'tr' ? it.ev || '' : it.n || ''; colocarEditor(); inp.focus({ preventScroll: true }); inp.select(); }
       }
-      if (foco === 'res') { const r = $('.res'); if (r) r.scrollIntoView({ block: 'nearest' }); }
+      if (foco === 'res') { const r = $('.res, .res-c'); if (r) r.scrollIntoView({ block: 'nearest' }); }
+      // El encabezado de la página (el de las pestañas) va solo en el inicio: adentro de un caso, las migas alcanzan
+      if (root.parentElement) [...root.parentElement.children].forEach(x => { if (x.matches('.pt-cab, .herr-lead')) x.style.display = G.vista === 'inicio' ? '' : 'none'; });
     }
     /** Redibuja solo el lienzo (mientras se arrastra), sin tocar lo demás */
     function redibujar(op = {}) {
@@ -434,6 +461,7 @@
       if (t.dataset.ir) { ev.stopPropagation(); ir(t.dataset.ir); return; }
       if (t.dataset.practicar) { const e = D.ejercicios.find(x => x.parte === t.dataset.practicar); if (e) ir('ej:' + e.id); return; }
       if (G.vista !== 'ej') return;
+      if (t.dataset.tab) { S.tab = t.dataset.tab; S.verEnun = true; render(); return; }
       const st = estadoEj(G.cur), e = ej();
       const id = t.dataset.nodo || t.dataset.tr || t.dataset.etq;
       if (id) {
@@ -456,6 +484,10 @@
       }
       if (t.matches('svg')) { if (S.sel) { S.sel = null; render(); } return; }
       const acc = t.dataset.acc; if (!acc) return;
+      if (acc === 'ayuda') { G.ayuda = !G.ayuda; guardar(); render(); return; }
+      if (acc === 'ancho') { G.ancho = !G.ancho; guardar(); render(); return; }
+      if (acc === 'plegar') { S.verEnun = !S.verEnun; render(); return; }
+      if (acc === 'detalle') { S.det = !S.det; render(); return; }
       if (acc === 'borrar' && S.sel) return borrar(S.sel);
       if (acc === 'editar' && S.sel) {
         const it = st.items.find(x => x.id === S.sel);
@@ -465,7 +497,7 @@
         S.edit = S.sel; S.nuevo = null; render(); return;
       }
       if (acc === 'pista') { st.pistas = Math.min(st.pistas + 1, e.pistas.length); guardar(); render(); return; }
-      if (acc === 'corregir') { S.res = C.corregir(st.items, caso(e).m, e.parte); if (S.res.resuelto) st.ok = true; guardar(); render('res'); return; }
+      if (acc === 'corregir') { S.det = false; S.res = C.corregir(st.items, caso(e).m, e.parte); if (S.res.resuelto) st.ok = true; guardar(); render('res'); return; }
       if (acc === 'versol') { S.sol = !S.sol; if (S.sol) st.vio = true; guardar(); render(); if (S.sol) $('.solucion').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
       if (acc === 'reiniciar') {
         if (!confirm('¿Borrar todo lo que armaste en esta parte?')) return;
