@@ -2677,6 +2677,51 @@
   .practica-s .practica{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin:0}
   .practica-s .pr-btn{gap:14px;padding:12px;border-radius:14px;transition:border-color .15s}
   .practica-s .pr-btn:hover{border-color:var(--line2)}
+  /* Parciales en tabla (parcialesTabla): arriba lo que toman siempre; abajo una fila por examen, alineadas con subgrid */
+  .xt-w{container-type:inline-size}
+  .xt-rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px}
+  .xt-rep-t b{display:block;font:500 1.12rem/1.25 var(--serif)}
+  .xt-rep-t span{display:block;font-size:.82rem;line-height:1.45;color:var(--muted);margin-top:4px}
+  .xt-rep-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .xt-rc{display:flex;gap:11px;align-items:center;min-width:0}
+  .xt-rc .pr-dib{width:64px;height:48px;border-radius:9px}
+  .xt-rc b{display:block;font-size:.86rem;font-weight:500;line-height:1.25}
+  .xt-rc small{display:block;font-size:.76rem;color:var(--muted);margin-top:2px}
+  .xt{display:grid;grid-template-columns:auto minmax(150px,1fr) repeat(4,auto) auto;column-gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .xt-f,a.file.xt-f{display:grid;grid-template-columns:subgrid;grid-column:1/-1;column-gap:18px;row-gap:0;align-items:center;padding:14px 16px;border-top:1px solid var(--line);border-radius:0}
+  .xt-f > span{min-width:0}
+  .xt-cab{border-top:0;padding-top:12px;padding-bottom:12px;font:600 .66rem/1.35 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--card) 82%,var(--bg))}
+  .xt-a{font:500 1.25rem/1 var(--serif);color:var(--text)}
+  .xt-a .tag{display:block;width:max-content;margin:6px 0 0}
+  .xt-c b{display:block;font-weight:600;font-size:.9rem;line-height:1.3;color:var(--text)}
+  .xt-c .tag{display:none}
+  .xt-c small{display:block;font-size:.78rem;line-height:1.35;color:var(--muted);margin-top:2px}
+  .xt-v{font-size:.86rem;color:var(--text2);white-space:nowrap}
+  .xt-p{font-variant-numeric:tabular-nums}
+  .xt-b .go2{justify-content:flex-end}
+  a.file.xt-f.actual{box-shadow:inset 3px 0 0 var(--accent)}
+  .xt-sep{grid-column:1/-1;padding:11px 16px;border-top:1px solid var(--line);font:600 .66rem/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--card) 82%,var(--bg))}
+  @container (max-width:960px){
+    .xt-rep{grid-template-columns:minmax(0,1fr);gap:14px}
+    .xt-rep-c{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .xt{display:block}
+    .xt-cab{display:none}
+    a.file.xt-f{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;row-gap:4px;position:relative;padding:13px 14px 13px 78px}
+    .xt-a{position:absolute;left:16px;top:15px;font-size:1.15rem}
+    .xt-a .tag{display:none}
+    .xt-c{flex:1}
+    .xt-c .tag{display:inline-block;margin-left:8px;vertical-align:1px}
+    a.file.xt-f::after{content:"";order:1;flex-basis:100%}
+    .xt-v{order:2;font-size:.78rem;white-space:normal}
+    .xt-v::before{content:attr(data-k) ": ";color:var(--muted)}
+    .xt-v.vacio{display:none}
+  }
+  @container (max-width:520px){
+    .xt-rc .pr-dib{width:46px;height:36px}
+    a.file.xt-f{padding-left:66px}
+    .xt-a{left:14px;font-size:1.02rem}
+    .xt-p{display:none}
+  }
   .pr-dib{width:92px;height:70px;border-radius:10px;display:grid;place-items:center;background:var(--t-bg);color:var(--t-ink);flex:none}
   .pr-dib > svg{width:86%;height:auto;stroke-width:3.2}
   .sec-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font:500 .8rem/1 var(--sans);color:var(--muted);margin-right:12px;position:relative;top:-3px}
@@ -8560,6 +8605,11 @@ const MATERIAS = {
           maquina: ["Máquina de estados", "Estados y transiciones de los parciales, con las reglas al lado"],
           secuencia: ["Diagrama de secuencia", "El diagrama de a partes, con el caso de uso al lado"]
         },
+        // Parciales en una tabla: arriba lo que toman siempre (dibujo, tono, nombre, puntos); cada examen, en una fila
+        parcialesTabla: {
+          titulo: "Siempre toman lo mismo", texto: "Cambia el caso. Desde 2026 la teoría es de opción múltiple.",
+          partes: [["quiz", "lila", "Teoría", "30 pts"], ["estados", "azul", "Máquina de estados", "≈18 pts"], ["patrones", "ocre", "Vista de análisis", "≈25 pts"], ["secuencia", "verde", "Secuencia", "≈27 pts"]]
+        },
         quizSecciones: [
           { t: "Proceso unificado y flujo de análisis", nombre: "Flujo de análisis", d: "Propósito del análisis, fases, trabajadores, actividades y dominio del problema" },
           { t: "Modelo de análisis", d: "Artefactos, clases de análisis y realizaciones de casos de uso" },
@@ -8660,11 +8710,11 @@ const MATERIAS = {
             { bloque: "Clases de práctica", titulo: "Simulacro del 1º parcial · Gestión de eventos", detalle: "Clase de práctica grabada · 3K3 (01/06/2021)", url: "https://www.youtube.com/watch?v=9tKdBQpweFM" }
         ] },
         parciales: { material: [
-            { nombre: "1º parcial 30/05/2026 · CreditIn, resuelto", actual: true, resumen: "Préstamos y cuotas", tomaron: ["6 de opción múltiple", "Máquinas: Préstamo y Cuota", "Vista de análisis", "Secuencia: pagar una cuota"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Préstamos y cuotas: la hoja pasada tal cual del examen (las 6 de opción múltiple en su tabla, el glosario, las reglas y el caso de uso) y, en la resolución, las 6 con el porqué y el práctico (máquinas de estados de Préstamo y Cuota, vista de análisis y secuencia del pago de una cuota) (8 hojas de parcial + 8 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2026-creditin-resuelto.pdf" },
-            { nombre: "1º parcial 17/05/2025 · Cajas de seguridad, resuelto", resumen: "14 reglas de negocio", tomaron: ["Máquina: CajaDeSeguridad", "Vista de análisis", "Secuencia: acceso forzado"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. La consigna, el glosario, las 14 reglas de negocio y el caso de uso de acceso forzado; máquina de estados de CajaDeSeguridad, vista de análisis y secuencia (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2025-cajas-de-seguridad-resuelto.pdf" },
-            { nombre: "1º parcial 18/05/2024 · Draft de la NBA, resuelto", resumen: "Rondas, lotería y ofertas", tomaron: ["Máquina: Jugador", "Vista de análisis", "Secuencia: generar rondas"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Tema 1: reglas del draft (rondas, lotería, ofertas) y el caso de uso Generar rondas de draft; máquina de estados de Jugador, vista de análisis y secuencia (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2024-draft-nba-resuelto.pdf" },
-            { nombre: "1º parcial 2023 · PlateUp, kits de comida, resuelto", resumen: "Planes alimentarios", tomaron: ["Máquina: KitDeComida", "Vista de análisis", "Secuencia: pausar plan"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Planes alimentarios y kits con historial de estados; máquina de KitDeComida, vista de análisis y secuencia de Pausar plan alimentario (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2023-kits-de-comida-resuelto.pdf" },
-            { nombre: "1º parcial 2020 · Subtes de Berlín (BVG), resuelto", resumen: "Tickets por tipo y zona", tomaron: ["Máquina: Ticket", "Vista de análisis", "Secuencia: renovar ticket"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Tickets por tipo y zona, renovaciones y bajas; máquina de Ticket, vista de análisis y secuencia de Renovar ticket, con un CU incluido y el correo como actor secundario (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2020-subtes-de-berlin-resuelto.pdf" },
+            { nombre: "1º parcial 30/05/2026 · CreditIn, resuelto", actual: true, resumen: "Préstamos y cuotas", teoria: "6 de opción múltiple", puntos: "30 · 70", tomaron: ["6 de opción múltiple", "Máquinas: Préstamo y Cuota", "Vista de análisis", "Secuencia: pagar una cuota"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Préstamos y cuotas: la hoja pasada tal cual del examen (las 6 de opción múltiple en su tabla, el glosario, las reglas y el caso de uso) y, en la resolución, las 6 con el porqué y el práctico (máquinas de estados de Préstamo y Cuota, vista de análisis y secuencia del pago de una cuota) (8 hojas de parcial + 8 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2026-creditin-resuelto.pdf" },
+            { nombre: "1º parcial 17/05/2025 · Cajas de seguridad, resuelto", resumen: "14 reglas de negocio", teoria: "De desarrollo", puntos: "30 · 18 · 25 · 27", tomaron: ["Máquina: CajaDeSeguridad", "Vista de análisis", "Secuencia: acceso forzado"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. La consigna, el glosario, las 14 reglas de negocio y el caso de uso de acceso forzado; máquina de estados de CajaDeSeguridad, vista de análisis y secuencia (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2025-cajas-de-seguridad-resuelto.pdf" },
+            { nombre: "1º parcial 18/05/2024 · Draft de la NBA, resuelto", resumen: "Rondas, lotería y ofertas", teoria: "De desarrollo", puntos: "30 · 20 · 25 · 25", tomaron: ["Máquina: Jugador", "Vista de análisis", "Secuencia: generar rondas"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Tema 1: reglas del draft (rondas, lotería, ofertas) y el caso de uso Generar rondas de draft; máquina de estados de Jugador, vista de análisis y secuencia (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2024-draft-nba-resuelto.pdf" },
+            { nombre: "1º parcial 2023 · PlateUp, kits de comida, resuelto", resumen: "Planes alimentarios", teoria: "De desarrollo", puntos: "30 · 20 · 25 · 25", tomaron: ["Máquina: KitDeComida", "Vista de análisis", "Secuencia: pausar plan"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Planes alimentarios y kits con historial de estados; máquina de KitDeComida, vista de análisis y secuencia de Pausar plan alimentario (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2023-kits-de-comida-resuelto.pdf" },
+            { nombre: "1º parcial 2020 · Subtes de Berlín (BVG), resuelto", resumen: "Tickets por tipo y zona", puntos: "— · 25 · 35 · 40", tomaron: ["Máquina: Ticket", "Vista de análisis", "Secuencia: renovar ticket"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Tickets por tipo y zona, renovaciones y bajas; máquina de Ticket, vista de análisis y secuencia de Renovar ticket, con un CU incluido y el correo como actor secundario (2 hojas de parcial + 4 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/parciales/1p-2020-subtes-de-berlin-resuelto.pdf" },
             { nombre: "Final 26/11/2024 · Bolsines (1º parcial), resuelto", resumen: "Envío de documentación", hojas: "5 + 3", tomaron: ["Vista con el historial de estados", "Secuencia: generar bolsín"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: la consigna, el dominio (envío de documentación en bolsines entre comisiones médicas), las reglas de negocio y el caso de uso 19 Generar bolsín (5 hojas). Después, con otro estilo, la resolución: la vista de análisis con el historial de estados del bolsín y la secuencia (3 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2024-11-26-bolsines-resuelto.pdf" },
             { nombre: "Final 03/12/2024 · Concursos docentes (1º parcial), resuelto", resumen: "Control de gestión docente", hojas: "5 + 3", tomaron: ["Vista de análisis", "Secuencia: asignar tribunal"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: la consigna, el dominio (concursos y control de gestión docente de una universidad) y el caso de uso 7 Asignar tribunal docente a un concurso (5 hojas). Después, con otro estilo, la resolución: la vista de análisis y la secuencia, con quién puede ser jurado y la regla de procedencia (3 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2024-12-03-concursos-resuelto.pdf" }
         ], videos: [] }
@@ -11444,7 +11494,8 @@ const enGrande = f => f && f.url && !f.descargar && !f.bajar && !/^(ZIP|INO)$/.t
 /* En la sección de parciales, una lista va en tarjetas de examen si alguno tiene año (los demás, guías o cuestionarios, no) */
 const conAnio = fs => fs.some(f => partesExamen(f.nombre || "").anio);
 function filesList(items, op = {}){
-  const { medio = "", examenes = false, chico = false, titulo = "", fin = null } = op;
+  const { medio = "", examenes = false, chico = false, titulo = "", fin = null, tabla = null } = op;
+  const examenesEn = fs => tabla ? tablaExamenes(fs, tabla) : gridExamenes(fs);   // tabla: parcialesTabla de la parte
   items = items || [];
   if(!items.length) return (fin ? fin(0) : medio) || `<div class="empty">Todavía no hay material cargado.</div>`;
   // Con fin (el «camino»), lo esencial va en pasos numerados y la práctica es el último paso, al final de la página
@@ -11492,13 +11543,13 @@ function filesList(items, op = {}){
           <div class="parte">
             <div class="parte-head">${esc(p.titulo)}<span>${p.archivos.length} archivo${p.archivos.length === 1 ? "" : "s"}</span></div>
             ${listaArchivos(p.archivos)}
-          </div>`).join("") : examenes && conAnio(g.archivos) ? gridExamenes(g.archivos) : listaArchivos(g.archivos)}
+          </div>`).join("") : examenes && conAnio(g.archivos) ? examenesEn(g.archivos) : listaArchivos(g.archivos)}
       </section>`;
     }
     const nv = NIVELES.find(x => x.k === b.nv);
     // Una lista suelta después de «Practicá acá mismo» lleva el nombre de la sección, para no confundirse con las herramientas
     const cab = nv && nv.k !== "extra" ? `<div class="sec-h"><h2>${nv.t}</h2><span>${nv.s}</span></div>` : medio && titulo ? `<div class="sec-h"><h2>${esc(titulo)}</h2></div>` : "";
-    return `<section class="fbloque">${cab ? "" : rk}${cab}${examenes && conAnio(b.fs) ? gridExamenes(b.fs) : listaArchivos(b.fs)}</section>`;
+    return `<section class="fbloque">${cab ? "" : rk}${cab}${examenes && conAnio(b.fs) ? examenesEn(b.fs) : listaArchivos(b.fs)}</section>`;
   };
   const extra = bloques.filter(b => b.nv === "extra");
   html += bloques.filter(b => b.nv !== "extra").map(bloque).join("");
@@ -11633,6 +11684,35 @@ function gridExamenes(fs){
   const fin = fs.filter(esFinal), par = fs.filter(f => !esFinal(f));
   if(!fin.length || !par.length) return grilla(fs);
   return `${grilla(par)}<div class="sec-h xc-fin"><h2>En los finales</h2><span>Lo de este parcial, tomado en la fecha de final</span></div>${grilla(fin)}`;
+}
+/* Los parciales en una tabla (parcialesTabla en la parte; por ahora solo DSI 1º parcial): arriba, lo que toman siempre,
+   con su dibujo y sus puntos; abajo, una fila por examen (año, caso, teoría, máquina, secuencia y puntos) y los finales
+   al pie. La máquina y la secuencia salen de tomaron («Máquina: …», «Secuencia: …»); teoria y puntos, del archivo.
+   Las columnas se alinean con subgrid; si no entra a lo ancho, cada fila se apila (año, caso y botones; abajo, lo tomado) */
+function tablaExamenes(fs, t){
+  if(!fs.length || !fs.every(f => esPdfLocal(f) && !f.descargar)) return listaArchivos(fs);
+  const de = (f, re) => { const x = (f.tomaron || []).find(y => re.test(y)); return x ? x.replace(re, "") : ""; };
+  const may = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : "";
+  const celda = (k, v, c = "") => `<span class="xt-v${c}${v ? "" : " vacio"}" data-k="${k}">${esc(v || "—")}</span>`;
+  const fila = f => {
+    const x = partesExamen(f.nombre || ""), sub = [x.fecha, f.resumen || ""].filter(Boolean).join(" · ");
+    const tag = f.actual ? `<span class="tag nota">Formato actual</span>` : "";
+    return `
+      <a class="file xt-f${f.actual ? " actual" : ""}" href="${esc(f.url)}" target="_blank" rel="noopener" data-pdf="${esc(f.nombre)}">
+        <span class="xt-a">${esc(x.anio)}${tag}</span>
+        <span class="xt-c"><b>${esc(x.nombre)}${tag}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+        ${celda("Teoría", f.teoria)}${celda("Máquina", de(f, /^M[aá]quinas?: /))}${celda("Secuencia", may(de(f, /^Secuencia: /)))}${celda("Puntos", f.puntos, " xt-p")}
+        <span class="xt-b">${botonesPdf()}</span>
+      </a>`;
+  };
+  const esFinal = f => /^final\b/i.test(f.nombre);
+  const par = fs.filter(f => !esFinal(f)), fin = fs.filter(esFinal);
+  const rep = (t.partes || []).length ? `
+    <div class="xt-rep"><div class="xt-rep-t"><b>${esc(t.titulo || "")}</b>${t.texto ? `<span>${esc(t.texto)}</span>` : ""}</div>
+      <div class="xt-rep-c">${t.partes.map(([d, tono, n, s]) => `<div class="xt-rc"><span class="pr-dib tono-${tono}">${DIBUJOS[d] || ""}</span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></div>`).join("")}</div></div>` : "";
+  return `<div class="xt-w">${rep}<div class="xt">
+    <div class="xt-f xt-cab"><span>Año</span><span>Caso</span><span>Teoría</span><span>Máquina</span><span>Secuencia</span><span>Puntos<br>T · M · V · S</span><span></span></div>
+    ${par.map(fila).join("")}${fin.length && par.length ? `<div class="xt-sep">En los finales</div>` : ""}${fin.map(fila).join("")}</div></div>`;
 }
 const ICON_COSTADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16"/><path d="M16 9h2M16 12h2" stroke-linecap="round"/></svg>';
 const ICON_PESTANA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
@@ -12081,7 +12161,7 @@ function viewSeccion(m, p, k, tab, li = 0){
   // al final de la página; el quiz va en la pestaña que diga quizPestana (el de teoría, en Teórico)
   const kh = p.herramientasEn || seccionesDe(p).find(x => esSeccionParcial(p, x));
   const kq = p.quizPestana || kh;
-  const op = { examenes: esSeccionParcial(p, k), titulo: nombreSec(p, k) };
+  const op = { examenes: esSeccionParcial(p, k), titulo: nombreSec(p, k), tabla: esSeccionParcial(p, k) && p.parcialesTabla || null };
   if(p.camino && !p.practicaAparte && (k === kh || k === kq)){
     const nota = typeof p.camino === "object" ? p.camino[k] : "";
     op.fin = n => parcialBox(m, p, { n, nota, soloQuiz: k !== kh, sinQuiz: k !== kq });
