@@ -2678,7 +2678,10 @@
   .practica-s .pr-btn{gap:14px;padding:12px;border-radius:14px;transition:border-color .15s}
   .practica-s .pr-btn:hover{border-color:var(--line2)}
   .pr-dib{width:92px;height:70px;border-radius:10px;display:grid;place-items:center;background:var(--t-bg);color:var(--t-ink);flex:none}
-  .pr-dib > svg{width:86%;height:auto}
+  .pr-dib > svg{width:86%;height:auto;stroke-width:3.2}
+  .sec-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);font:500 .8rem/1 var(--sans);color:var(--muted);margin-right:12px;position:relative;top:-3px}
+  .practica-s.practica-fin .practica{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:760px){ .practica-s.practica-fin .practica{grid-template-columns:minmax(0,1fr)} .sec-n{width:22px;height:22px;font-size:.74rem;margin-right:9px} }
   .pr-ic svg{width:26px;height:26px}
   .pr-tx{min-width:0}
   .practica-s .pr-btn b{font:500 1.06rem/1.25 var(--serif)}
@@ -8549,7 +8552,14 @@ const MATERIAS = {
         descripcion: "30 puntos de teoría (desde 2026, seis preguntas de opción múltiple: si marcás una incorrecta, la pregunta vale 0) y 70 de práctico sobre un caso. Se aprueba con 55.",
         quiz: "quiz/dsi-1er-parcial.json",
         herramientas: ["maquina", "secuencia"],
-        herramientasEn: "practico",   // las herramientas (prácticas de secuencia y de máquina de estados, y el quiz) van arriba del Práctico
+        herramientasEn: "practico",   // las prácticas de máquina de estados y de secuencia van en el Práctico…
+        quizPestana: "teorico",       // …y el quiz (la teoría, opción múltiple) en el Teórico
+        // Pasos numerados y «Practicá acá mismo» como último paso, al final de la pestaña (con la nota de cada una)
+        camino: { practico: "Con la corrección al instante", teorico: "Para los 30 puntos de teoría" },
+        herramientasTarjeta: {
+          maquina: ["Máquina de estados", "Estados y transiciones de los parciales, con las reglas al lado"],
+          secuencia: ["Diagrama de secuencia", "El diagrama de a partes, con el caso de uso al lado"]
+        },
         quizSecciones: [
           { t: "Proceso unificado y flujo de análisis", nombre: "Flujo de análisis", d: "Propósito del análisis, fases, trabajadores, actividades y dominio del problema" },
           { t: "Modelo de análisis", d: "Artefactos, clases de análisis y realizaciones de casos de uso" },
@@ -8582,8 +8592,8 @@ const MATERIAS = {
         teorico: { material: [
             {
               nivel: "esencial",
-              grupo: "Para estudiar la teoría",
-              descripcion: "El resumen para leer y todas las preguntas que tomaron, respondidas.",
+              grupo: "Para estudiar",
+              descripcion: "El resumen y lo que ya tomaron",
               archivos: [
                 { nombre: "Resumen del 1º parcial", detalle: "Resumen de alumno: POO, UML 2.0, PUD, el flujo de análisis con sus artefactos, trabajadores y actividades, GRASP, máquina de estados y realizaciones con secuencia (50 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/teorico/resumen-1er-parcial.pdf" },
                 { nombre: "Preguntas del teórico, resueltas", etiqueta: "Lo que ya tomaron", detalle: "Las 33 preguntas de desarrollo de los parciales de 2017 a 2025, de los recuperatorios y de los pregunteros, sin repetir y con respuesta, cuadros y diagramas (12 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/teorico/preguntas-del-teorico-resueltas.pdf" }
@@ -8617,7 +8627,7 @@ const MATERIAS = {
             {
               nivel: "esencial",
               grupo: "Cómo se resuelve",
-              descripcion: "El paso a paso sobre un ejercicio tipo parcial resuelto, anotado a mano: por dónde empezar y lo que va siempre.",
+              descripcion: "Leelo antes de encarar un caso",
               archivos: [
                 { nombre: "Paso a paso del práctico", detalle: "El Consultorio de Salud Mental (tipo 1º parcial de la cátedra) anotado a mano: el enunciado marcado con colores (la clase, los estados, los pasos del CU) y, en cada diagrama, arriba cómo se llega y abajo la solución con lo que va siempre resaltado; la secuencia en una hoja larga y, al final, el machete (9 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/practico/guia-paso-a-paso.pdf", destacado: "Empezá por acá: muestra por dónde arrancar cada diagrama" },
                 { nombre: "Tips para el diagrama de secuencia", etiqueta: "Para la secuencia", detalle: "Filminas de la cátedra: crear objetos (con y sin cambio de estado), buscar, modificar y recorrer, cada caso con su secuencia (37 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p1/practico/tips-para-el-diagrama-de-secuencia.pdf" }
@@ -9957,7 +9967,8 @@ function pestanasDe(p){
   const kp = ks.find(k => esSeccionParcial(p, k));
   const conArch = k => cantArchivos(seccion(p, k).material) > 0;
   const kh = p.herramientasEn || kp;   // la sección que muestra las herramientas para practicar (por defecto, la de parciales)
-  const tab = k => ({ go: `/${k}/material`, t: nombreSec(p, k), on: d => (d[0] === k && d[1] !== "videos") || (k === kh && enHerr(d) && !p.practicaAparte) });
+  const kq = p.quizPestana || kh;   // el quiz puede ir en otra pestaña (en DSI 1º parcial, el de teoría va en Teórico)
+  const tab = k => ({ go: `/${k}/material`, t: nombreSec(p, k), on: d => (d[0] === k && d[1] !== "videos") || (!p.practicaAparte && (d[0] === "quiz" ? k === kq : k === kh && enHerr(d))) });
   const conVideos = ks.find(k => seccion(p, k).videos.length);
   return [
     ...temas,
@@ -11273,7 +11284,7 @@ function temasParcial(m, p){
   // En todas las materias, la misma hoja: una sola tarjeta con cada tema, su título y sus viñetas, nada más (los
   // archivos y los videos están en sus pestañas)
   // Al final, cómo es el examen (la descripción de la parte), si los temas no lo cuentan ya
-  const como = p.descripcion && !t.unidades.some(u => /^c[oó]mo (es|se)/i.test(u.titulo)) ? `<div class="tm-como"><h3>Cómo es</h3><p>${esc(p.descripcion)}</p></div>` : "";
+  const como = p.descripcion && ![t.titulo, ...t.unidades.map(u => u.titulo)].some(x => /^c[oó]mo (es|se)/i.test(x || "")) ? `<div class="tm-como"><h3>Cómo es</h3><p>${esc(p.descripcion)}</p></div>` : "";
   return `
     <h2 class="mt-h2">${esc(t.titulo || "Temas que entran")}</h2>
     <div class="tm-plano"><section class="tm-bloque tm-uno">${t.unidades.map(u => `
@@ -11433,9 +11444,12 @@ const enGrande = f => f && f.url && !f.descargar && !f.bajar && !/^(ZIP|INO)$/.t
 /* En la sección de parciales, una lista va en tarjetas de examen si alguno tiene año (los demás, guías o cuestionarios, no) */
 const conAnio = fs => fs.some(f => partesExamen(f.nombre || "").anio);
 function filesList(items, op = {}){
-  const { medio = "", examenes = false, chico = false, titulo = "" } = op;
+  const { medio = "", examenes = false, chico = false, titulo = "", fin = null } = op;
   items = items || [];
-  if(!items.length) return medio || `<div class="empty">Todavía no hay material cargado.</div>`;
+  if(!items.length) return (fin ? fin(0) : medio) || `<div class="empty">Todavía no hay material cargado.</div>`;
+  // Con fin (el «camino»), lo esencial va en pasos numerados y la práctica es el último paso, al final de la página
+  let paso = 0;
+  const num = nv => fin && nv === "esencial" ? `<span class="sec-n">${++paso}</span>` : "";
   const nivelDe = (f, g) => f.nivel || (g && g.nivel) || "esencial";
   const conNivel = items.some(x => x.nivel || (x.grupo && archivosDe(x).some(f => f.nivel)));
   const grupos = items.some(x => x.grupo);
@@ -11461,7 +11475,8 @@ function filesList(items, op = {}){
     // si son dos sueltos, «Empezá por acá» y «Después»
     const rot = (f, i) => f.etiqueta || (b0.nv === "esencial" ? (i ? (b0.g && b0.g.grupo) || "Esencial" : "Empezá por acá")
       : b0.g ? b0.g.grupo : fs0.length > 1 ? (i ? "Después" : "Empezá por acá") : "");
-    html += `<div class="fgrs">${fs0.map((f, i) => tarjetaGrande(f, rot(f, i))).join("")}</div>`;
+    const cab0 = fin && b0.g ? `<div class="sec-h"><h2>${num(b0.nv)}${esc(b0.g.grupo)}</h2>${b0.g.descripcion ? `<span>${esc(b0.g.descripcion)}</span>` : ""}</div>` : "";
+    html += `${cab0}<div class="fgrs">${fs0.map((f, i) => tarjetaGrande(f, rot(f, i))).join("")}</div>`;
     bloques.shift();
   }
   html += medio;
@@ -11471,7 +11486,7 @@ function filesList(items, op = {}){
     if(b.g){
       const g = b.g;
       return `
-      <section class="fbloque">${rk}<div class="sec-h"><h2>${esc(g.grupo)}</h2>${g.descripcion ? `<span>${esc(g.descripcion)}</span>` : ""}</div>
+      <section class="fbloque">${rk}<div class="sec-h"><h2>${num(b.nv)}${esc(g.grupo)}</h2>${g.descripcion ? `<span>${esc(g.descripcion)}</span>` : ""}</div>
         ${g.simulacro ? `<div class="sim" data-sim="${g.simulacro.id}">${simHtml(g.simulacro)}</div>` : ""}
         ${g.partes && g.filas ? `<div class="ex-lista">${g.partes.map(filaExamen).join("")}</div>` : g.partes ? g.partes.map(p => `
           <div class="parte">
@@ -11491,7 +11506,7 @@ function filesList(items, op = {}){
     const n = extra.reduce((s, b) => s + (b.g ? archivosDe(b.g).length : b.fs.length), 0);
     html += `<details class="nivel extra"><summary><span class="nv-t">Extra</span><span class="nv-s">${n} archivo${n === 1 ? "" : "s"} más · opcional</span></summary>${extra.map(bloque).join("")}</details>`;
   }
-  return html;
+  return html + (fin ? fin(paso + 1) : "");
 }
 function listaArchivos(items){
   if(items.some(f => f.grupo)){
@@ -12062,9 +12077,17 @@ function viewSeccion(m, p, k, tab, li = 0){
   }
   // En la sección de parciales (o la que diga herramientasEn), las herramientas para practicar, después de lo que va en
   // grande (salvo que la Práctica tenga su pestaña: practicaAparte)
-  const herr = !p.practicaAparte && k === (p.herramientasEn || seccionesDe(p).find(x => esSeccionParcial(p, x))) ? parcialBox(m, p) : "";
+  // Con camino (por ahora, DSI 1º parcial), lo esencial va en pasos numerados y «Practicá acá mismo» es el último paso,
+  // al final de la página; el quiz va en la pestaña que diga quizPestana (el de teoría, en Teórico)
+  const kh = p.herramientasEn || seccionesDe(p).find(x => esSeccionParcial(p, x));
+  const kq = p.quizPestana || kh;
+  const op = { examenes: esSeccionParcial(p, k), titulo: nombreSec(p, k) };
+  if(p.camino && !p.practicaAparte && (k === kh || k === kq)){
+    const nota = typeof p.camino === "object" ? p.camino[k] : "";
+    op.fin = n => parcialBox(m, p, { n, nota, soloQuiz: k !== kh, sinQuiz: k !== kq });
+  } else op.medio = !p.practicaAparte && k === kh ? parcialBox(m, p) : "";
   return `${cabParte(p)}
-    <div id="tabBody">${filesList(s.material, { medio: herr, examenes: esSeccionParcial(p, k), titulo: nombreSec(p, k) })}</div>`;
+    <div id="tabBody">${filesList(s.material, op)}</div>`;
 }
 
 /* ---------- Reproductor con lista (estilo YouTube) ---------- */
@@ -12354,30 +12377,33 @@ const ICON_LAPIZ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 /* El nombre de una sección del quiz en la dirección: #/m4/parcial/quiz/antonimos */
 const slugQz = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 /* Adónde se vuelve desde el quiz: la pestaña Práctica (o la sección del parcial que tiene las herramientas) */
-const quizVuelta = (m, p) => { const kp = p.herramientasEn || seccionesDe(p).find(k => esSeccionParcial(p, k)); return `m${m.n}/${p.id}/${(p.secciones && !p.secciones.length) || !kp || p.practicaAparte ? "practica" : kp + "/material"}`; };
+const quizVuelta = (m, p) => { const kp = p.quizPestana || p.herramientasEn || seccionesDe(p).find(k => esSeccionParcial(p, k)); return `m${m.n}/${p.id}/${(p.secciones && !p.secciones.length) || !kp || p.practicaAparte ? "practica" : kp + "/material"}`; };
 const ICON_TOOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>';
 
 /* Herramientas para practicar: «Practicá acá mismo», arriba de Parciales (o en la pestaña Práctica de una parte de una
    sola página, o entre lo esencial y el resto de la sección que dice herramientasEn), en este orden: las herramientas (en
    Backend, el paso a paso del parcial), el parcial por partes y el quiz. Cada una con su dibujo, si lo tiene */
 const DIB_HERR = { maquina: "estados", secuencia: "secuencia" };
-function parcialBox(m, p){
+function parcialBox(m, p, o = {}){
   const temas = (p.practicaTemas || []).filter(t => t.grupo === "parcial");
-  const hs = [...herramientasParte(p), ...(p.herramientasParcial || []), ...temas.flatMap(t => t.herramientas || [])].filter((h, i, xs) => HERRAMIENTAS[h] && (p.herramientas || []).includes(h) && xs.indexOf(h) === i);
-  if(!p.quiz && !hs.length && !p.practicaParcial) return "";
+  const hs = o.soloQuiz ? [] : [...herramientasParte(p), ...(p.herramientasParcial || []), ...temas.flatMap(t => t.herramientas || [])].filter((h, i, xs) => HERRAMIENTAS[h] && (p.herramientas || []).includes(h) && xs.indexOf(h) === i);
+  const conQuiz = p.quiz && !o.sinQuiz, conPP = p.practicaParcial && !o.soloQuiz;
+  if(!conQuiz && !hs.length && !conPP) return "";
   // El quiz es una sola tarjeta: el tema (si tiene quizSecciones) y la cantidad se eligen adentro, al empezar
   const porTema = p.quiz && (p.quizSecciones || []).length > 1;
   const detQuiz = (p.quizDetalle || "Preguntas de parciales, con la corrección al instante") + (porTema ? ". Por tema o todo mezclado" : "");
   const tonos = ["ocre", "turquesa", "coral"];
   const tarjeta = (go, dib, tono, t, d) => `<span class="pr-btn" data-go="${go}"><span class="pr-dib tono-${tono}" aria-hidden="true">${dib}</span><span class="pr-tx"><b>${esc(t)}</b><small>${esc(d)}</small></span></span>`;
   const dib = (h, ic) => DIBUJOS[DIB_HERR[h]] || `<span class="pr-ic">${ic}</span>`;
+  // herramientasTarjeta: { maquina: ["Máquina de estados", "…"] } cambia el nombre y el detalle de la tarjeta en esa parte
+  const tj = h => (p.herramientasTarjeta || {})[h] || [];
   return `
-    <section class="practica-s">
-      <div class="sec-h"><h2>Practicá acá mismo</h2></div>
+    <section class="practica-s${o.n ? " practica-fin" : ""}">
+      <div class="sec-h"><h2>${o.n ? `<span class="sec-n">${o.n}</span>` : ""}Practicá acá mismo</h2>${o.nota ? `<span>${esc(o.nota)}</span>` : ""}</div>
       <div class="practica">
-        ${hs.map((h, i) => tarjeta(`m${m.n}/${p.id}/h/${h}`, dib(h, ICON_TOOL), h === "maquina" ? "azul" : h === "secuencia" ? "verde" : tonos[i % tonos.length], HERRAMIENTAS[h].titulo, HERRAMIENTAS[h].corto)).join("")}
-        ${p.practicaParcial ? tarjeta(`m${m.n}/${p.id}/pp`, dib("", ICON_CODIGO), "ocre", (p.practicaParcialTarjeta || {}).titulo || "El parcial por partes", (p.practicaParcialTarjeta || {}).detalle || "Cada parte del parcial con ejemplos de todos los parciales y simulacros") : ""}
-        ${p.quiz ? tarjeta(`m${m.n}/${p.id}/quiz`, DIBUJOS.quiz, "lila", p.quizNombre || "Quiz", detQuiz) : ""}
+        ${hs.map((h, i) => tarjeta(`m${m.n}/${p.id}/h/${h}`, dib(h, ICON_TOOL), h === "maquina" ? "azul" : h === "secuencia" ? "verde" : tonos[i % tonos.length], tj(h)[0] || HERRAMIENTAS[h].titulo, tj(h)[1] || HERRAMIENTAS[h].corto)).join("")}
+        ${conPP ? tarjeta(`m${m.n}/${p.id}/pp`, dib("", ICON_CODIGO), "ocre", (p.practicaParcialTarjeta || {}).titulo || "El parcial por partes", (p.practicaParcialTarjeta || {}).detalle || "Cada parte del parcial con ejemplos de todos los parciales y simulacros") : ""}
+        ${conQuiz ? tarjeta(`m${m.n}/${p.id}/quiz`, DIBUJOS.quiz, "lila", p.quizNombre || "Quiz", detQuiz) : ""}
       </div>
     </section>`;
 }
@@ -14811,7 +14837,7 @@ const quizCache = {};
 let qz = null;   // el quiz abierto: datos, preguntas elegidas, posición y puntaje (no se guarda nada)
 const mezclar = a => { for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function viewQuiz(m, p){
-  const kp = p.herramientasEn || seccionesDe(p).find(k => esSeccionParcial(p, k));   // vuelve a donde están las herramientas
+  const kp = p.quizPestana || p.herramientasEn || seccionesDe(p).find(k => esSeccionParcial(p, k));   // vuelve a donde está el quiz
   return `
     ${kp && !p.practicaAparte ? `<div class="crumbs"><span data-go="m${m.n}/${p.id}/${kp}/material">‹ ${esc(nombreSec(p, kp))}</span></div>` : ""}
     ${cabDe(m, p)}
