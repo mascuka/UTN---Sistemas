@@ -2752,12 +2752,12 @@
   .xt-rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:22px}
   .xt-rep-t b{display:block;font:500 1.12rem/1.25 var(--serif)}
   .xt-rep-t span{display:block;font-size:.82rem;line-height:1.45;color:var(--muted);margin-top:4px}
-  .xt-rep-c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .xt-rep-c{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
   .xt-rc{display:flex;gap:11px;align-items:center;min-width:0}
   .xt-rc .pr-dib{width:64px;height:48px;border-radius:9px}
   .xt-rc b{display:block;font-size:.86rem;font-weight:500;line-height:1.25}
   .xt-rc small{display:block;font-size:.76rem;color:var(--muted);margin-top:2px}
-  .xt{display:grid;grid-template-columns:auto minmax(150px,1fr) repeat(4,auto) auto;column-gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .xt{display:grid;grid-template-columns:auto minmax(150px,1fr) repeat(var(--n,4),auto) auto;column-gap:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
   .xt-f,a.file.xt-f{display:grid;grid-template-columns:subgrid;grid-column:1/-1;column-gap:18px;row-gap:0;align-items:center;padding:14px 16px;border-top:1px solid var(--line);border-radius:0}
   .xt-f > span{min-width:0}
   .xt-cab{border-top:0;padding-top:12px;padding-bottom:12px;font:600 .66rem/1.35 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:color-mix(in srgb,var(--card) 82%,var(--bg))}
@@ -8795,8 +8795,16 @@ const MATERIAS = {
         id: "p2",
         titulo: "2º Parcial · Arquitectura",
         sub: "Arquitectura: monolito o microservicios", dibujo: "microservicios", tono: "ocre",
+        puntos: [["Teoría", "40"], ["Práctico", "60"], ["Vistas", "3"]],
         descripcion: "Teoría de desarrollo (hasta 2023, tres de cuatro preguntas, 40 puntos) y un práctico (60): las vistas arquitectónicas de un caso, con monolito o con microservicios.",
         quiz: "quiz/dsi-2do-parcial.json",
+        quizPestana: "teorico",       // el quiz (la teoría) en el Teórico, como en el 1º parcial
+        camino: { teorico: "Para los 40 puntos de teoría", practico: "" },
+        parcialesTabla: {
+          titulo: "Siempre toman lo mismo", texto: "Cambia el caso y el estilo: monolito en capas o microservicios.",
+          partes: [["quiz", "lila", "Teoría", "40 pts"], ["vistas", "turquesa", "Vista de funcionalidad", "≈17 pts"], ["componentes", "ocre", "Vista de diseño", "≈28 pts"], ["arquitectura", "azul", "Vista de despliegue", "≈15 pts"]],
+          columnas: [["Teoría", "teoria"], ["Estilo", "Estilo"], ["Puntos", "puntos", "T · F · D · Dp"]]
+        },
         quizSecciones: [
           { t: "Arquitectura y proceso de diseño", nombre: "Arquitectura", d: "Qué es, el arquitecto, RNF y requerimientos significativos, Gorton, validación, documentación, ISO 25000", dib: "arquitectura", tono: "turquesa" },
           { t: "Vistas arquitectónicas", nombre: "Vistas", d: "4+1, vistas del PUD, qué diagrama va en cada una, notación de componentes y despliegue", dib: "vistas", tono: "azul" },
@@ -8826,11 +8834,11 @@ const MATERIAS = {
         teorico: { material: [
             {
               nivel: "esencial",
-              grupo: "Para estudiar la teoría",
-              descripcion: "El resumen para leer y todas las preguntas que tomaron, respondidas.",
+              grupo: "Para estudiar",
+              descripcion: "El resumen y lo que ya tomaron",
               archivos: [
                 { nombre: "Resumen del 2º parcial", detalle: "Resumen de alumno: el diseño en el PUD, la arquitectura, sus estilos y vistas (72 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/teorico/resumen-2do-parcial.pdf" },
-                { nombre: "Preguntas del teórico, resueltas", detalle: "Las 40 preguntas de desarrollo de los parciales de 2023 a 2025, del programa anterior y del preguntero de la cátedra, sin repetir, con respuesta, cuadros y en qué parcial salió cada una (20 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/teorico/preguntas-del-teorico-resueltas.pdf" }
+                { nombre: "Preguntas del teórico, resueltas", etiqueta: "Lo que ya tomaron", detalle: "Las 40 preguntas de desarrollo de los parciales de 2023 a 2025, del programa anterior y del preguntero de la cátedra, sin repetir, con respuesta, cuadros y en qué parcial salió cada una (20 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/teorico/preguntas-del-teorico-resueltas.pdf" }
               ]
             },
             {
@@ -8859,7 +8867,7 @@ const MATERIAS = {
             {
               nivel: "esencial",
               grupo: "Cómo se resuelve",
-              descripcion: "Los pasos para armar las tres vistas, con monolito y con microservicios.",
+              descripcion: "Leelo antes de encarar un caso",
               archivos: [
                 { nombre: "Guía del práctico", detalle: "Qué toman, cómo leer el enunciado, subdominios, el checklist de casos de uso para la vista de funcionalidad, el diseño con capas y con microservicios, el despliegue y los controles entre vistas (4 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/practico/guia-del-practico.pdf" }
               ]
@@ -8895,18 +8903,26 @@ const MATERIAS = {
             { bloque: "Clases de práctica", titulo: "Diseño arquitectónico · Bus turístico (simulacro)", detalle: "Clase de práctica grabada · 3K3 (31/08/2021)", url: "https://www.youtube.com/watch?v=L2uefFg3f-o" }
         ] },
         parciales: { material: [
-            { nombre: "Tipo parcial 2025 · Consultorio de Salud Mental, resuelto", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El modelo de la cátedra para el práctico con microservicios: enunciado completo, subdominios, casos de uso justificados, diseño global y detallado, despliegue con la base espejada y patrones aplicados (5 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/parciales/2p-2025-tipo-parcial-consultorio-resuelto.pdf" },
-            { nombre: "Final 21/04/2026 · Sistema de alarma IP CAM (microservicios), resuelto", detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas, glosario, caso de estudio, los 49 casos de uso, los RNF, los subdominios y la vista de funcionalidad (10 hojas). Después, con otro estilo, la resolución: por qué cada caso de uso, microservicios, diseño global y detallado, y despliegue (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resuelto.pdf" },
-            { nombre: "2º parcial 2024 · Sistema de control de acceso, resuelto", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Las seis preguntas del teórico (temas A y B) con respuesta y el práctico del 14/09/2024: lectores RFID y de huella, broker con los dispositivos, base espejada y las tres vistas (6 hojas de parcial + 8 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/parciales/2p-2024-control-de-acceso-resuelto.pdf" },
-            { nombre: "2º parcial 16/09/2023 · App de figuritas, resuelto", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Las cuatro preguntas del teórico con respuesta y el práctico completo (casos de uso y RNF) con las tres vistas: funcionalidad, diseño en capas y despliegue en AWS (6 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/parciales/2p-2023-app-figuritas-resuelto.pdf" }
+            { nombre: "Tipo parcial 2025 · Consultorio de Salud Mental, resuelto", caso: "Consultorio de Salud Mental", resumen: "El tipo parcial de la cátedra", tomaron: ["Estilo: microservicios", "Las tres vistas", "Base espejada"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El modelo de la cátedra para el práctico con microservicios: enunciado completo, subdominios, casos de uso justificados, diseño global y detallado, despliegue con la base espejada y patrones aplicados (5 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/parciales/2p-2025-tipo-parcial-consultorio-resuelto.pdf" },
+            { nombre: "Final 21/04/2026 · Sistema de alarma IP CAM (microservicios), resuelto", caso: "Sistema de alarma IP CAM", resumen: "Cámaras y alarmas", teoria: "Oral", puntos: "— · 20 · 50 · 30", tomaron: ["Estilo: microservicios", "Justificar la funcionalidad", "Diseño y despliegue"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas, glosario, caso de estudio, los 49 casos de uso, los RNF, los subdominios y la vista de funcionalidad (10 hojas). Después, con otro estilo, la resolución: por qué cada caso de uso, microservicios, diseño global y detallado, y despliegue (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resuelto.pdf" },
+            { nombre: "2º parcial 2024 · Sistema de control de acceso, resuelto", resumen: "Lectores RFID y de huella", teoria: "3 de desarrollo", puntos: "40 · 15 · 30 · 15", tomaron: ["Estilo: monolito en capas", "Broker con los dispositivos", "Base espejada"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Las seis preguntas del teórico (temas A y B) con respuesta y el práctico del 14/09/2024: lectores RFID y de huella, broker con los dispositivos, base espejada y las tres vistas (6 hojas de parcial + 8 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/parciales/2p-2024-control-de-acceso-resuelto.pdf" },
+            { nombre: "2º parcial 16/09/2023 · App de figuritas, resuelto", resumen: "Cambio de figuritas", teoria: "3 de 4 de desarrollo", puntos: "40 · 17 · 28 · 15", tomaron: ["Estilo: monolito en capas", "Despliegue en la nube"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Las cuatro preguntas del teórico con respuesta y el práctico completo (casos de uso y RNF) con las tres vistas: funcionalidad, diseño en capas y despliegue en AWS (6 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p2/parciales/2p-2023-app-figuritas-resuelto.pdf" }
         ], videos: [] }
       },
       {
         id: "p3",
         titulo: "3º Parcial · Patrones de diseño",
-        dibujo: "patrones", tono: "verde",
+        sub: "Rediseñar con dos patrones", dibujo: "patrones", tono: "verde",
+        puntos: [["Teoría", "40"], ["Práctico", "60"], ["Patrones", "2"]],
         descripcion: "Teoría de desarrollo y una de modelar con un diagrama de clases; el práctico, rediseñar la realización de análisis de un caso con dos patrones (clases, secuencia y pseudocódigo).",
         quiz: "quiz/dsi-3er-parcial.json",
+        quizPestana: "teorico",       // el quiz (la teoría) en el Teórico, como en el 1º parcial
+        camino: { teorico: "Para los 40 puntos de teoría", practico: "" },
+        parcialesTabla: {
+          titulo: "Siempre toman lo mismo", texto: "Cambia el caso y los dos patrones (60 pts: uno de 35 y otro de 25).",
+          partes: [["quiz", "lila", "Teoría", "40 pts"], ["componentes", "ocre", "Vista de diseño", "Clases con la signatura"], ["secuencia", "verde", "Secuencia", "El escenario rediseñado"], ["principios", "turquesa", "Pseudocódigo", "De los métodos nuevos"]],
+          columnas: [["Teoría", "teoria"], ["Patrones", "Patrones"], ["Puntos", "puntos", "T · P1 · P2"]]
+        },
         quizSecciones: [
           { t: "Diseño y principios", nombre: "Principios", d: "Qué se diseña, SOLID, acoplamiento y cohesión, Demeter, programar hacia la interfaz, herencia, composición y delegación", dib: "principios", tono: "turquesa" },
           { t: "Patrones de diseño (Gamma)", nombre: "Gamma", d: "Qué es un patrón, sus elementos, la clasificación y a qué ayudan", dib: "catalogo", tono: "ocre" },
@@ -8936,11 +8952,11 @@ const MATERIAS = {
         teorico: { material: [
             {
               nivel: "esencial",
-              grupo: "Para estudiar la teoría",
-              descripcion: "El resumen para leer y todas las preguntas que tomaron, respondidas.",
+              grupo: "Para estudiar",
+              descripcion: "El resumen y lo que ya tomaron",
               archivos: [
                 { nombre: "Resumen del 3º parcial", detalle: "Resumen de alumno (2021): principios de diseño y SOLID, patrones (State, Strategy, Template Method, Observer, Builder, Factory Method, Composite y Adapter, con ejemplos de venta digital), mapeo a bases relacionales y modelos de persistencia (93 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/teorico/resumen-3er-parcial.pdf" },
-                { nombre: "Preguntas del teórico, resueltas", detalle: "Las 51 preguntas de desarrollo de los parciales de 2023, 2025 y 2026, de parciales del programa anterior y del preguntero de la cátedra, sin repetir, con respuesta, cuadros, diagramas de clases y en qué parcial salió cada una (20 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/teorico/preguntas-del-teorico-resueltas.pdf", destacado: "Las preguntas se repiten mucho: empezá por acá" }
+                { nombre: "Preguntas del teórico, resueltas", etiqueta: "Lo que ya tomaron", detalle: "Las 51 preguntas de desarrollo de los parciales de 2023, 2025 y 2026, de parciales del programa anterior y del preguntero de la cátedra, sin repetir, con respuesta, cuadros, diagramas de clases y en qué parcial salió cada una (20 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/teorico/preguntas-del-teorico-resueltas.pdf", destacado: "Las preguntas se repiten mucho: empezá por acá" }
               ]
             },
             {
@@ -8964,7 +8980,7 @@ const MATERIAS = {
             {
               nivel: "esencial",
               grupo: "Cómo se resuelve",
-              descripcion: "La plantilla de cada patrón en una hoja: vista estática, dinámica y pseudocódigo.",
+              descripcion: "La plantilla de cada patrón, para tener al lado",
               archivos: [
                 { nombre: "Machete de patrones", detalle: "Iterator, Adapter, State (con y sin historial de estados), Singleton, Strategy, Observer y Template Method, cada uno en una hoja a mano, con notas de qué entra y un par de correcciones (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/practico/machete-de-patrones.pdf", destacado: "Tenelo al lado al resolver: es lo que se repite en todos" }
               ]
@@ -8972,7 +8988,7 @@ const MATERIAS = {
             {
               nivel: "esencial",
               grupo: "Un caso resuelto por patrón",
-              descripcion: "Material de la cátedra con la solución y, escrito a mano encima, el paso a paso: qué leer de la consigna, qué tachar del análisis, dónde está el «enganche» y cómo queda cada diagrama.",
+              descripcion: "De la cátedra, con el paso a paso escrito a mano encima",
               archivos: [
                 { nombre: "State y Observer · Frigorífico", detalle: "El caso de uso 42 (Generar plan de entrega) con sus máquinas de estado y la realización de análisis; el paso a paso de State y la solución de la cátedra (estructura, dinámica y explicación), y después Observer sobre el mismo caso de uso, como en el parcial (19 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/practico/caso-frigorifico-state-y-observer.pdf" },
                 { nombre: "Observer · Publicidad Multipunto", detalle: "Notificar la modificación de una tanda publicitaria a los puntos de emisión y a la vista previa: el caso de uso 11, el paso a paso a mano (buscar el ancla, sujeto y observadores) y la solución de la cátedra (11 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/practico/caso-observer-publicidad-multipunto.pdf" },
@@ -9000,13 +9016,13 @@ const MATERIAS = {
             { bloque: "Clases de práctica", titulo: "Simulacro del 3º parcial · Gestión de eventos", detalle: "Clase de práctica grabada · 3K3 (26/10/2021)", url: "https://www.youtube.com/watch?v=4F6xcdjbFkk" }
         ] },
         parciales: { material: [
-            { nombre: "Final 04/08/2026 · Solicitudes de servicio (State), resuelto", detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas con puntaje y mínimo, glosario, reglas, el caso de uso 05, la máquina de estados y la realización de análisis (10 hojas). Después, con otro estilo, la resolución con State: qué cambia del análisis, la vista de diseño completa, la secuencia rediseñada y el pseudocódigo (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resuelto.pdf" },
-            { nombre: "3º parcial 07/11/2026 · CreditIn, los dos temas, resueltos", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Tema 1: Adapter para consultar las centrales de deudores SENASA (JSON) y AGIP (XML) y Strategy para el recargo por mora, con la realización de análisis que dio la cátedra y lo que marcó al corregir. Tema 2: Observer para avisarle al cliente y State para el préstamo. Cada uno con consigna, caso de uso, vista de diseño, secuencia y pseudocódigo (5 hojas de parcial + 16 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2026-11-07-creditin-resuelto.pdf" },
-            { nombre: "Recuperatorio 16/12/2025 · Fórmula 1, estrategia de neumáticos (Observer y Adapter), resuelto", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El enunciado transcripto (consigna, caso de uso 43 y la realización de análisis que dio la cátedra) y una resolución: Observer para avisar a jefes, estrategas y pilotos por correo y SMS, y Adapter para consultar los compuestos a Pirelli (JSON), Michelin (texto con comas) y Bridgestone (matriz) (2 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-12-16-recuperatorio-neumaticos-resuelto.pdf" },
-            { nombre: "Recuperatorio 29/11/2025 · FIA Fórmula 1 (Observer y State), resuelto", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El enunciado de la cátedra tal cual (dominio, reglas de negocio, el caso de uso 14 Generar orden de traslado, la máquina de estados de OrdenTraslado y la realización de análisis) y una resolución: Observer para avisar al jefe de equipo por mail, SMS o WhatsApp, y State para la orden de traslado, cada uno con la vista de diseño, la secuencia y el pseudocódigo (8 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-11-29-recuperatorio-fia-resuelto.pdf" },
-            { nombre: "3º parcial 01/11/2025 · Cajas de seguridad (Adapter y State), resuelto", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El enunciado pasado en limpio (consigna con puntaje, dominio, regla de negocio 8, el caso de uso 30 por orden judicial, la máquina de estados de CajaDeSeguridad y la realización de análisis) y una resolución: Adapter para consultar las órdenes judiciales de Córdoba (JSON) y de PBA (XML), y State para la caja de seguridad, con la vista de diseño, la secuencia y el pseudocódigo (4 hojas de parcial + 9 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-11-01-cajas-de-seguridad-resuelto.pdf" },
-            { nombre: "Tipo 3º parcial 2025 · Consultorio de Salud Mental (Observer y State), resuelto", detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El ejercicio tipo de la cátedra tal cual (dominio, reglas de negocio, el caso de uso 3 Registrar aceptación de solicitud de ausencia de profesional, la máquina de estados de Turno y la realización de análisis) y una resolución: Observer para avisar a pacientes y profesional por correo y SMS, y State para el turno (8 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-tipo-parcial-consultorio-resuelto.pdf" },
-            { nombre: "3º parcial: teóricos de 2025 y 2026", detalle: "Los teóricos tal como se tomaron: 07/11/2026 (tres temas, 10 + 15 + 15 puntos) y 2025 (tres temas y el del turno mañana), con una respuesta guía para cada pregunta (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-teoricos-2025-2026.pdf" }
+            { nombre: "Final 04/08/2026 · Solicitudes de servicio (State), resuelto", caso: "Solicitudes de servicio", resumen: "Un solo patrón, con mínimo", teoria: "Oral", puntos: "— · 100", tomaron: ["Patrones: State"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas con puntaje y mínimo, glosario, reglas, el caso de uso 05, la máquina de estados y la realización de análisis (10 hojas). Después, con otro estilo, la resolución con State: qué cambia del análisis, la vista de diseño completa, la secuencia rediseñada y el pseudocódigo (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resuelto.pdf" },
+            { nombre: "3º parcial 07/11/2026 · CreditIn, los dos temas, resueltos", caso: "CreditIn, los dos temas", resumen: "Préstamos y cuotas", teoria: "3 de desarrollo", puntos: "40 · 35 · 25", tomaron: ["Patrones: Adapter y Strategy · Observer y State"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. Tema 1: Adapter para consultar las centrales de deudores SENASA (JSON) y AGIP (XML) y Strategy para el recargo por mora, con la realización de análisis que dio la cátedra y lo que marcó al corregir. Tema 2: Observer para avisarle al cliente y State para el préstamo. Cada uno con consigna, caso de uso, vista de diseño, secuencia y pseudocódigo (5 hojas de parcial + 16 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2026-11-07-creditin-resuelto.pdf" },
+            { nombre: "Recuperatorio 16/12/2025 · Fórmula 1, estrategia de neumáticos (Observer y Adapter), resuelto", caso: "Fórmula 1, neumáticos", resumen: "Recuperatorio", puntos: "— · 25 · 35", tomaron: ["Patrones: Observer y Adapter"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El enunciado transcripto (consigna, caso de uso 43 y la realización de análisis que dio la cátedra) y una resolución: Observer para avisar a jefes, estrategas y pilotos por correo y SMS, y Adapter para consultar los compuestos a Pirelli (JSON), Michelin (texto con comas) y Bridgestone (matriz) (2 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-12-16-recuperatorio-neumaticos-resuelto.pdf" },
+            { nombre: "Recuperatorio 29/11/2025 · FIA Fórmula 1 (Observer y State), resuelto", caso: "FIA Fórmula 1, traslados", resumen: "Recuperatorio", puntos: "— · 25 · 35", tomaron: ["Patrones: Observer y State"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El enunciado de la cátedra tal cual (dominio, reglas de negocio, el caso de uso 14 Generar orden de traslado, la máquina de estados de OrdenTraslado y la realización de análisis) y una resolución: Observer para avisar al jefe de equipo por mail, SMS o WhatsApp, y State para la orden de traslado, cada uno con la vista de diseño, la secuencia y el pseudocódigo (8 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-11-29-recuperatorio-fia-resuelto.pdf" },
+            { nombre: "3º parcial 01/11/2025 · Cajas de seguridad (Adapter y State), resuelto", caso: "Cajas de seguridad", resumen: "Acceso por orden judicial", teoria: "2 de desarrollo y 1 opcional", puntos: "40 · 35 · 25", tomaron: ["Patrones: Adapter y State"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El enunciado pasado en limpio (consigna con puntaje, dominio, regla de negocio 8, el caso de uso 30 por orden judicial, la máquina de estados de CajaDeSeguridad y la realización de análisis) y una resolución: Adapter para consultar las órdenes judiciales de Córdoba (JSON) y de PBA (XML), y State para la caja de seguridad, con la vista de diseño, la secuencia y el pseudocódigo (4 hojas de parcial + 9 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-11-01-cajas-de-seguridad-resuelto.pdf" },
+            { nombre: "Tipo 3º parcial 2025 · Consultorio de Salud Mental (Observer y State), resuelto", caso: "Consultorio de Salud Mental", resumen: "El tipo parcial de la cátedra", puntos: "— · 35 · 25", tomaron: ["Patrones: Observer y State"], detalle: "Primero el parcial como lo da la cátedra, en su hoja y anotado a mano; después la resolución. El ejercicio tipo de la cátedra tal cual (dominio, reglas de negocio, el caso de uso 3 Registrar aceptación de solicitud de ausencia de profesional, la máquina de estados de Turno y la realización de análisis) y una resolución: Observer para avisar a pacientes y profesional por correo y SMS, y State para el turno (8 hojas de parcial + 7 de resolución)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-2025-tipo-parcial-consultorio-resuelto.pdf" },
+            { nombre: "3º parcial: teóricos de 2025 y 2026", seccion: "Solo el teórico", caso: "Los teóricos de 2025 y 2026", resumen: "Con una respuesta guía", teoria: "3 temas por año", puntos: "40", detalle: "Los teóricos tal como se tomaron: 07/11/2026 (tres temas, 10 + 15 + 15 puntos) y 2025 (tres temas y el del turno mañana), con una respuesta guía para cada pregunta (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/p3/parciales/3p-teoricos-2025-2026.pdf" }
         ], videos: [] }
       },
       {
@@ -9050,7 +9066,14 @@ const MATERIAS = {
         id: "final",
         titulo: "Final",
         sub: "Práctico y oral", dibujo: "examen", tono: "turquesa",
+        puntos: [["Práctico", "100"], ["Oral", "3 temas"]],
         descripcion: "Un práctico de 100 puntos, con un mínimo en cada consigna, y un teórico oral con tres temas. El práctico es el filtro.",
+        camino: { teorico: "" },
+        parcialesTabla: {
+          titulo: "Siempre toman lo mismo", texto: "El práctico de uno de los tres parciales, entero y con un mínimo en cada consigna; si lo aprobás, el oral.",
+          partes: [["estados", "azul", "Práctico del 1º", "Análisis y secuencia"], ["microservicios", "ocre", "Práctico del 2º", "Las vistas de la arquitectura"], ["patrones", "verde", "Práctico del 3º", "Rediseñar con un patrón"], ["charla", "lila", "Oral", "Tres temas"]],
+          columnas: [["Parcial", "parcial"], ["Pidieron", "pidieron"], ["Puntos", "puntos"]]
+        },
         temas: {
           titulo: "Cómo es el final",
           unidades: [
@@ -9119,18 +9142,18 @@ const MATERIAS = {
             { bloque: "UX/UI", titulo: "Diseño de interacción humano-máquina · Parte 2", detalle: "Clase de teoría grabada · 3K3", url: "https://www.youtube.com/watch?v=IDthF1SiQPI" }
         ] },
         parciales: { material: [
-            { nombre: "Final 04/08/2026 · Solicitudes de servicio (State), resuelto", detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas con puntaje y mínimo, glosario, reglas, el caso de uso 05, la máquina de estados y la realización de análisis (10 hojas). Después, con otro estilo, la resolución con State: qué cambia del análisis, la vista de diseño completa, la secuencia rediseñada y el pseudocódigo (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resuelto.pdf" },
-            { nombre: "Final 21/04/2026 · Sistema de alarma IP CAM (microservicios), resuelto", detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas, glosario, caso de estudio, los 49 casos de uso, los RNF, los subdominios y la vista de funcionalidad (10 hojas). Después, con otro estilo, la resolución: por qué cada caso de uso, microservicios, diseño global y detallado, y despliegue (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resuelto.pdf" },
-            { nombre: "Final 26/11/2024 · Bolsines (1º parcial), resuelto", resumen: "Envío de documentación", hojas: "5 + 3", tomaron: ["Vista con el historial de estados", "Secuencia: generar bolsín"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: la consigna, el dominio (envío de documentación en bolsines entre comisiones médicas), las reglas de negocio y el caso de uso 19 Generar bolsín (5 hojas). Después, con otro estilo, la resolución: la vista de análisis con el historial de estados del bolsín y la secuencia (3 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2024-11-26-bolsines-resuelto.pdf" },
-            { nombre: "Final 03/12/2024 · Concursos docentes (1º parcial), resuelto", resumen: "Control de gestión docente", hojas: "5 + 3", tomaron: ["Vista de análisis", "Secuencia: asignar tribunal"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: la consigna, el dominio (concursos y control de gestión docente de una universidad) y el caso de uso 7 Asignar tribunal docente a un concurso (5 hojas). Después, con otro estilo, la resolución: la vista de análisis y la secuencia, con quién puede ser jurado y la regla de procedencia (3 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2024-12-03-concursos-resuelto.pdf" },
-            { nombre: "Final tipo · Frigorífico: realización de análisis (1º parcial)", detalle: "Ejercicio tipo final de la cátedra con su solución: la vista de la estructura y la secuencia del CU 5 Generar informe de efectividad (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-frigorifico-realizacion-de-analisis.pdf" },
-            { nombre: "Final tipo · IVR: realización de análisis (1º parcial)", detalle: "Ejercicio tipo final de la cátedra con su solución: la vista de la estructura y la secuencia del CU 44 Consultar encuesta, con generación de CSV (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-realizacion-de-analisis.pdf" },
-            { nombre: "Final tipo · Frigorífico: máquina de estados y cambio de requerimientos (1º parcial)", detalle: "Ejercicio tipo final de la cátedra con su solución: la máquina de estados de Remito y los cambios al modelo de dominio por los requerimientos nuevos (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-frigorifico-estados-y-cambio-de-requerimientos.pdf" },
-            { nombre: "Final tipo · IVR: máquina de estados y cambio de requerimientos (1º parcial)", detalle: "Examen final práctico tipo de la cátedra con su solución: la máquina de estados de Llamada, sus clases y el cambio de requerimientos sobre las validaciones (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-estados-y-cambio-de-requerimientos.pdf" },
-            { nombre: "Final tipo · Medidores de agua: máquina de estados, cambios y diseño de interfaces", detalle: "Caso práctico tipo final de la cátedra con su solución: la máquina de estados de Medidor, los cambios al modelo de dominio y el diseño de las pantallas del CU con las reglas de oro de Shneiderman (sirve también para UX) (15 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-medidores-de-agua-estados-cambios-e-interfaces.pdf" },
-            { nombre: "Final tipo · IVR: arquitectura (2º parcial)", detalle: "Ejercicio tipo final de la cátedra con su solución: la vista de funcionalidad con la justificación de cada caso de uso, la de diseño (subsistemas, componentes e interfaces) y la de despliegue, con los RNF (11 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-arquitectura.pdf" },
-            { nombre: "Final tipo · IVR: patrón State (3º parcial)", detalle: "Ejercicio tipo final de la cátedra con su solución: rediseñar la realización de Registrar llamada con State, con la estructura y la dinámica de la finalización de la llamada (9 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-state.pdf" },
-            { nombre: "Final tipo · Administración de campos: patrón Adapter (3º parcial)", detalle: "Ejercicio tipo final de la cátedra con su solución: Adapter para los monitores de rendimiento AGCO, Case IH y Topcon, con la estructura, la dinámica y el pseudocódigo (9 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-administracion-de-campos-adapter.pdf" }
+            { nombre: "Final 04/08/2026 · Solicitudes de servicio (State), resuelto", caso: "Solicitudes de servicio", resumen: "Rediseño con State", parcial: "3º", pidieron: "Clases, secuencia y pseudocódigo", puntos: "35 · 45 · 20", detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas con puntaje y mínimo, glosario, reglas, el caso de uso 05, la máquina de estados y la realización de análisis (10 hojas). Después, con otro estilo, la resolución con State: qué cambia del análisis, la vista de diseño completa, la secuencia rediseñada y el pseudocódigo (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-08-04-state-resuelto.pdf" },
+            { nombre: "Final 21/04/2026 · Sistema de alarma IP CAM (microservicios), resuelto", caso: "Sistema de alarma IP CAM", resumen: "Con microservicios", parcial: "2º", pidieron: "Justificar, diseño y despliegue", puntos: "20 · 50 · 30", detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: consignas, glosario, caso de estudio, los 49 casos de uso, los RNF, los subdominios y la vista de funcionalidad (10 hojas). Después, con otro estilo, la resolución: por qué cada caso de uso, microservicios, diseño global y detallado, y despliegue (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2026-04-21-ipcam-resuelto.pdf" },
+            { nombre: "Final 26/11/2024 · Bolsines (1º parcial), resuelto", resumen: "Envío de documentación", hojas: "5 + 3", parcial: "1º", pidieron: "Vista de análisis y secuencia", puntos: "45 · 55", tomaron: ["Vista con el historial de estados", "Secuencia: generar bolsín"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: la consigna, el dominio (envío de documentación en bolsines entre comisiones médicas), las reglas de negocio y el caso de uso 19 Generar bolsín (5 hojas). Después, con otro estilo, la resolución: la vista de análisis con el historial de estados del bolsín y la secuencia (3 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2024-11-26-bolsines-resuelto.pdf" },
+            { nombre: "Final 03/12/2024 · Concursos docentes (1º parcial), resuelto", resumen: "Control de gestión docente", hojas: "5 + 3", parcial: "1º", pidieron: "Vista de análisis y secuencia", puntos: "45 · 55", tomaron: ["Vista de análisis", "Secuencia: asignar tribunal"], detalle: "Primero el examen como lo da la cátedra, en su hoja y anotado a mano: la consigna, el dominio (concursos y control de gestión docente de una universidad) y el caso de uso 7 Asignar tribunal docente a un concurso (5 hojas). Después, con otro estilo, la resolución: la vista de análisis y la secuencia, con quién puede ser jurado y la regla de procedencia (3 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-2024-12-03-concursos-resuelto.pdf" },
+            { nombre: "Final tipo · Frigorífico: realización de análisis (1º parcial)", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "Frigorífico", parcial: "1º", pidieron: "Vista de análisis y secuencia", detalle: "Ejercicio tipo final de la cátedra con su solución: la vista de la estructura y la secuencia del CU 5 Generar informe de efectividad (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-frigorifico-realizacion-de-analisis.pdf" },
+            { nombre: "Final tipo · IVR: realización de análisis (1º parcial)", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "IVR", parcial: "1º", pidieron: "Vista de análisis y secuencia", detalle: "Ejercicio tipo final de la cátedra con su solución: la vista de la estructura y la secuencia del CU 44 Consultar encuesta, con generación de CSV (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-realizacion-de-analisis.pdf" },
+            { nombre: "Final tipo · Frigorífico: máquina de estados y cambio de requerimientos (1º parcial)", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "Frigorífico", parcial: "1º", pidieron: "Máquina de estados y cambios", detalle: "Ejercicio tipo final de la cátedra con su solución: la máquina de estados de Remito y los cambios al modelo de dominio por los requerimientos nuevos (6 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-frigorifico-estados-y-cambio-de-requerimientos.pdf" },
+            { nombre: "Final tipo · IVR: máquina de estados y cambio de requerimientos (1º parcial)", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "IVR", parcial: "1º", pidieron: "Máquina de estados y cambios", detalle: "Examen final práctico tipo de la cátedra con su solución: la máquina de estados de Llamada, sus clases y el cambio de requerimientos sobre las validaciones (7 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-estados-y-cambio-de-requerimientos.pdf" },
+            { nombre: "Final tipo · Medidores de agua: máquina de estados, cambios y diseño de interfaces", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "Medidores de agua", parcial: "1º", pidieron: "Máquina, cambios e interfaces", detalle: "Caso práctico tipo final de la cátedra con su solución: la máquina de estados de Medidor, los cambios al modelo de dominio y el diseño de las pantallas del CU con las reglas de oro de Shneiderman (sirve también para UX) (15 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-medidores-de-agua-estados-cambios-e-interfaces.pdf" },
+            { nombre: "Final tipo · IVR: arquitectura (2º parcial)", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "IVR", parcial: "2º", pidieron: "Las tres vistas", detalle: "Ejercicio tipo final de la cátedra con su solución: la vista de funcionalidad con la justificación de cada caso de uso, la de diseño (subsistemas, componentes e interfaces) y la de despliegue, con los RNF (11 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-arquitectura.pdf" },
+            { nombre: "Final tipo · IVR: patrón State (3º parcial)", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "IVR", parcial: "3º", pidieron: "State", detalle: "Ejercicio tipo final de la cátedra con su solución: rediseñar la realización de Registrar llamada con State, con la estructura y la dinámica de la finalización de la llamada (9 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-ivr-state.pdf" },
+            { nombre: "Final tipo · Administración de campos: patrón Adapter (3º parcial)", seccion: "Finales tipo de la cátedra, con su solución", anio: "Tipo", caso: "Administración de campos", parcial: "3º", pidieron: "Adapter", detalle: "Ejercicio tipo final de la cátedra con su solución: Adapter para los monitores de rendimiento AGCO, Case IH y Topcon, con la estructura, la dinámica y el pseudocódigo (9 págs.)", tipo: "PDF", url: "material/diseno-de-sistemas-de-informacion/final/final-tipo-administracion-de-campos-adapter.pdf" }
         ], videos: [] }
       }
     ]
@@ -11804,34 +11827,43 @@ function gridExamenes(fs){
   if(!fin.length || !par.length) return grilla(fs);
   return `${grilla(par)}<div class="sec-h xc-fin"><h2>En los finales</h2><span>Lo de este parcial, tomado en la fecha de final</span></div>${grilla(fin)}`;
 }
-/* Los parciales en una tabla (parcialesTabla en la parte; por ahora solo DSI 1º parcial): arriba, lo que toman siempre,
-   con su dibujo y sus puntos; abajo, una fila por examen (año, caso, teoría, máquina, secuencia y puntos) y los finales
-   al pie. La máquina y la secuencia salen de tomaron («Máquina: …», «Secuencia: …»); teoria y puntos, del archivo.
+/* Los parciales en una tabla (parcialesTabla en la parte, en DSI): arriba, lo que toman siempre, con su dibujo y sus
+   puntos; abajo, una fila por examen (año, caso, las columnas de la parte y los botones) y los finales al pie.
+   columnas: [título, fuente, rótulo chico]; la fuente en minúscula es un campo del archivo (teoria, puntos) y con
+   mayúscula, lo que empieza así en tomaron («Máquina: …» o «Máquinas: …»). Por defecto, las del 1º parcial.
+   En cada archivo: caso y anio cambian lo que se ve en esas columnas (si no, salen del nombre) y seccion junta filas
+   aparte al final, con ese rótulo (los finales tipo, los teóricos).
    Las columnas se alinean con subgrid; si no entra a lo ancho, cada fila se apila (año, caso y botones; abajo, lo tomado) */
+const COLUMNAS_TABLA = [["Teoría", "teoria"], ["Máquina", "Máquina"], ["Secuencia", "Secuencia"], ["Puntos", "puntos", "T · M · V · S"]];
 function tablaExamenes(fs, t){
   if(!fs.length || !fs.every(f => esPdfLocal(f) && !f.descargar)) return listaArchivos(fs);
-  const de = (f, re) => { const x = (f.tomaron || []).find(y => re.test(y)); return x ? x.replace(re, "") : ""; };
+  const cols = t.columnas || COLUMNAS_TABLA;
+  const de = (f, k) => { const x = (f.tomaron || []).find(y => y.startsWith(k + ": ") || y.startsWith(k + "s: ")); return x ? x.slice(x.indexOf(": ") + 2) : ""; };
   const may = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : "";
-  const celda = (k, v, c = "") => `<span class="xt-v${c}${v ? "" : " vacio"}" data-k="${k}">${esc(v || "—")}</span>`;
+  const valor = (f, k) => k === k.toLowerCase() ? f[k] : may(de(f, k));
+  const celda = (f, [k, fu]) => { const v = valor(f, fu); return `<span class="xt-v${fu === "puntos" ? " xt-p" : ""}${v ? "" : " vacio"}" data-k="${esc(k)}">${esc(v || "—")}</span>`; };
   const fila = f => {
     const x = partesExamen(f.nombre || ""), sub = [x.fecha, f.resumen || ""].filter(Boolean).join(" · ");
     const tag = f.actual ? `<span class="tag nota">Formato actual</span>` : "";
     return `
       <a class="file xt-f${f.actual ? " actual" : ""}" href="${esc(f.url)}" target="_blank" rel="noopener" data-pdf="${esc(f.nombre)}">
-        <span class="xt-a">${esc(x.anio)}${tag}</span>
-        <span class="xt-c"><b>${esc(x.nombre)}${tag}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
-        ${celda("Teoría", f.teoria)}${celda("Máquina", de(f, /^M[aá]quinas?: /))}${celda("Secuencia", may(de(f, /^Secuencia: /)))}${celda("Puntos", f.puntos, " xt-p")}
+        <span class="xt-a">${esc(f.anio || x.anio)}${tag}</span>
+        <span class="xt-c"><b>${esc(f.caso || x.nombre)}${tag}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</span>
+        ${cols.map(c => celda(f, c)).join("")}
         <span class="xt-b">${botonesPdf()}</span>
       </a>`;
   };
   const esFinal = f => /^final\b/i.test(f.nombre);
-  const par = fs.filter(f => !esFinal(f)), fin = fs.filter(esFinal);
+  const par = fs.filter(f => !esFinal(f) && !f.seccion), fin = fs.filter(f => esFinal(f) && !f.seccion);
+  const aparte = [...new Set(fs.filter(f => f.seccion).map(f => f.seccion))];
+  const sep = tx => `<div class="xt-sep">${esc(tx)}</div>`;
   const rep = (t.partes || []).length ? `
     <div class="xt-rep"><div class="xt-rep-t"><b>${esc(t.titulo || "")}</b>${t.texto ? `<span>${esc(t.texto)}</span>` : ""}</div>
-      <div class="xt-rep-c">${t.partes.map(([d, tono, n, s]) => `<div class="xt-rc"><span class="pr-dib tono-${tono}">${DIBUJOS[d] || ""}</span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></div>`).join("")}</div></div>` : "";
-  return `<div class="xt-w">${rep}<div class="xt">
-    <div class="xt-f xt-cab"><span>Año</span><span>Caso</span><span>Teoría</span><span>Máquina</span><span>Secuencia</span><span>Puntos<br>T · M · V · S</span><span></span></div>
-    ${par.map(fila).join("")}${fin.length && par.length ? `<div class="xt-sep">En los finales</div>` : ""}${fin.map(fila).join("")}</div></div>`;
+      <div class="xt-rep-c" style="--n:${t.partes.length}">${t.partes.map(([d, tono, n, s]) => `<div class="xt-rc"><span class="pr-dib tono-${tono}">${DIBUJOS[d] || ""}</span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></div>`).join("")}</div></div>` : "";
+  return `<div class="xt-w">${rep}<div class="xt" style="--n:${cols.length}">
+    <div class="xt-f xt-cab"><span>Año</span><span>${esc(t.caso || "Caso")}</span>${cols.map(([k, , r]) => `<span>${esc(k)}${r ? `<br>${esc(r)}` : ""}</span>`).join("")}<span></span></div>
+    ${par.map(fila).join("")}${fin.length && par.length ? sep("En los finales") : ""}${fin.map(fila).join("")}
+    ${aparte.map(a => sep(a) + fs.filter(f => f.seccion === a).map(fila).join("")).join("")}</div></div>`;
 }
 const ICON_COSTADO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M13 4v16"/><path d="M16 9h2M16 12h2" stroke-linecap="round"/></svg>';
 const ICON_PESTANA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
@@ -12276,12 +12308,13 @@ function viewSeccion(m, p, k, tab, li = 0){
   }
   // En la sección de parciales (o la que diga herramientasEn), las herramientas para practicar, después de lo que va en
   // grande (salvo que la Práctica tenga su pestaña: practicaAparte)
-  // Con camino (por ahora, DSI 1º parcial), lo esencial va en pasos numerados y «Practicá acá mismo» es el último paso,
-  // al final de la página; el quiz va en la pestaña que diga quizPestana (el de teoría, en Teórico)
+  // Con camino (DSI), lo esencial va en pasos numerados y «Practicá acá mismo» es el último paso, al final de la página;
+  // el quiz va en la pestaña que diga quizPestana (el de teoría, en Teórico). Si camino es un objeto, también las otras
+  // pestañas que nombre llevan los pasos numerados (sin práctica, si no les toca)
   const kh = p.herramientasEn || seccionesDe(p).find(x => esSeccionParcial(p, x));
   const kq = p.quizPestana || kh;
   const op = { examenes: esSeccionParcial(p, k), titulo: nombreSec(p, k), tabla: esSeccionParcial(p, k) && p.parcialesTabla || null };
-  if(p.camino && !p.practicaAparte && (k === kh || k === kq)){
+  if(p.camino && !p.practicaAparte && (k === kh || k === kq || (typeof p.camino === "object" && k in p.camino))){
     const nota = typeof p.camino === "object" ? p.camino[k] : "";
     op.fin = n => parcialBox(m, p, { n, nota, soloQuiz: k !== kh, sinQuiz: k !== kq });
   } else op.medio = !p.practicaAparte && k === kh ? parcialBox(m, p) : "";
