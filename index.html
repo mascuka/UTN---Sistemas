@@ -1277,6 +1277,7 @@
   .mt-general{margin-bottom:22px}
   .mt-lead{font:400 1.1rem/1.65 var(--serif);color:var(--text2);max-width:680px}
   /* Adentro de una parte: el nombre y una línea, y abajo lo de la pestaña */
+  .herr-lead{margin:-6px 0 22px;font-size:.95rem;color:var(--muted)}
   .pt-cab{margin:4px 0 22px}
   .pt-cab h1{margin-bottom:4px}
   .pt-cab-f{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
@@ -16629,12 +16630,15 @@ HERRAMIENTAS.maquina = {
   titulo: "Práctica de máquinas de estado",
   corto: "Estados y transiciones de los parciales, con las reglas al lado y corrección",
   desc: "Elegí una clase de un parcial y armá su máquina arrastrando estados y uniéndolos con flechas: te corrige qué estado o transición falta, cuál sobra y qué evento conviene, con la regla de la que sale. En «Lo básico», las piezas de toda máquina de estados.",
+  // En la página, el encabezado de las pestañas (los 6 casos de ejercicios.py, 3 partes cada uno; 18 pts en el 1º parcial 2025)
+  cab: { tab: "Máquina de estados", dibujo: "estados", tono: "azul", datos: [["Casos", "6"], ["Partes", "18"], ["En el parcial", "≈18 pts"]],
+    lead: "Elegí un caso y armá la máquina: te corrige al instante, con la regla de la que sale." },
   montar(el){
     const ir = () => window.DsiMaquina.montar(el);
     if(window.DsiMaquina) return ir();
     el.innerHTML = `<p class="pt-intro">Cargando la práctica…</p>`;
     const s = document.createElement("script");
-    s.src = "practica/dsi-maquina/maquina.js?v=c64f727";
+    s.src = "practica/dsi-maquina/maquina.js?v=95857a4";
     s.onload = () => { if(el.isConnected) ir(); };
     s.onerror = () => { el.innerHTML = `<div class="empty">No se pudo cargar la práctica. Revisá la conexión y recargá la página.</div>`; };
     document.head.appendChild(s);
@@ -16645,10 +16649,13 @@ function viewHerramienta(m, p, id){
   const h = HERRAMIENTAS[id];
   // Las del parcial (herramientasParcial) vuelven a Parciales
   const kp = ((p.herramientasParcial || []).includes(id) && seccionesDe(p).find(k => esSeccionParcial(p, k))) || p.herramientasEn;
+  // Con «cab», el encabezado de las pestañas: dibujo, «1º Parcial · Máquina de estados», los datos y una línea
+  const cab = h.cab ? `<div class="pt-cab"><div class="pt-cab-f"><span class="pt-dib tono-${h.cab.tono || "azul"}" aria-hidden="true">${DIBUJOS[h.cab.dibujo] || ""}</span><h1>${esc(p.titulo.split(" · ")[0])}<span class="pt-tab"><i aria-hidden="true">·</i>${esc(h.cab.tab)}</span></h1>${(h.cab.datos || []).length ? `<div class="pt-datos">${h.cab.datos.map(([k, v]) => `<span><small>${esc(k)}</small><b>${esc(v)}</b></span>`).join("")}</div>` : ""}</div></div>
+    <p class="herr-lead">${h.cab.lead}</p>` : "";
   if(kp) return `
     <div class="crumbs"><span data-go="m${m.n}/${p.id}/${kp}/material">‹ ${esc(nombreSec(p, kp))}</span></div>
-    <h1>${esc(h.titulo)}</h1>
-    ${h.desc ? `<p class="lead">${h.desc}</p>` : ""}
+    ${cab || `<h1>${esc(h.titulo)}</h1>
+    ${h.desc ? `<p class="lead">${h.desc}</p>` : ""}`}
     <div id="herr" class="herr"></div>`;
   if(p.practicaTemas){
     const temas = p.practicaTemas.filter(t => (t.herramientas || []).includes(id));

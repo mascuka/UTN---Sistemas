@@ -1,6 +1,6 @@
 /* Práctica de máquinas de estado (DSI). Se monta dentro de la web: window.DsiMaquina.montar(elemento).
    Los datos (window.DSM_DATOS) y el corrector (window.CorrectorMaquina) vienen en el mismo archivo, que arma armar.py.
-   Vistas: inicio (lo básico y los casos) › caso (sus partes) › ejercicio; y lo básico.
+   Vistas: inicio (la tira de lo básico y la lista de casos) › caso (sus partes) › ejercicio; y lo básico.
    El lienzo: estados, inicial y final se arrastran desde la paleta; las transiciones se tiran desde el puntito del
    borde de un nodo hasta otro; doble clic para escribir el nombre o el evento; los textos de las flechas se arrastran. */
 (function () {
@@ -153,25 +153,40 @@
     // ───────────── Vistas ─────────────
     const migas = partes => `<nav class="migas">${partes.map(([t, go], k) => k === 0 ? `<button class="miga volver" data-ir="${go}">‹ Todos los casos</button>` : go ? `<button class="miga" data-ir="${go}">${esc(t)}</button>` : `<span>${esc(t)}</span>`).join('<span class="sep">›</span>')}</nav>`;
     const hechos = c => delCaso(c).filter(e => (G.ej[e.id] || {}).ok).length;
+    /* Lo básico en una tira: cada pieza con su dibujito (mismo trazo que los de la web, viewBox 200×100) lleva a su explicación */
+    const PIEZA = {
+      clase: ['Una clase', 'azul', '<rect x="50" y="10" width="100" height="80" rx="6"/><path d="M50 30h100"/><rect x="68" y="46" width="64" height="28" rx="14" fill="currentColor" fill-opacity=".16"/>'],
+      estado: ['Estado', 'ocre', '<rect x="40" y="30" width="120" height="40" rx="20" fill="currentColor" fill-opacity=".14"/><path d="M72 50h56" stroke-opacity=".5"/>'],
+      inicial: ['Inicial', 'verde', '<circle cx="42" cy="50" r="11" fill="currentColor"/><path d="M56 50h46M96 44l6 6-6 6"/><rect x="108" y="32" width="76" height="36" rx="18"/>'],
+      final: ['Final', 'coral', '<rect x="14" y="32" width="76" height="36" rx="18"/><path d="M92 50h44M130 44l6 6-6 6"/><circle cx="158" cy="50" r="16"/><circle cx="158" cy="50" r="8" fill="currentColor"/>'],
+      transicion: ['Transición', 'lila', '<rect x="10" y="52" width="62" height="32" rx="16"/><rect x="128" y="52" width="62" height="32" rx="16"/><path d="M74 68h50M118 62l6 6-6 6"/><path d="M80 44h40" stroke-opacity=".6"/>'],
+      guarda: ['Condición', 'turquesa', '<rect x="10" y="52" width="62" height="32" rx="16"/><rect x="128" y="52" width="62" height="32" rx="16"/><path d="M74 68h50M118 62l6 6-6 6"/><path d="M86 24h-6v24h6M114 24h6v24h-6"/>'],
+      auto: ['Autotransición', 'azul', '<rect x="56" y="50" width="88" height="36" rx="18"/><path d="M84 50c-8-40 40-40 32 0M110 44l6 6 5-6"/>'],
+      automatico: ['Automáticos', 'ocre', '<circle cx="46" cy="50" r="24"/><path d="M46 36v14l10 6"/><path d="M80 50h42M116 44l6 6-6 6"/><rect x="128" y="32" width="62" height="36" rx="18"/>'],
+      idayvuelta: ['Ida y vuelta', 'verde', '<rect x="10" y="34" width="62" height="32" rx="16"/><rect x="128" y="34" width="62" height="32" rx="16"/><path d="M74 43h50M118 37l6 6-6 6"/><path d="M126 58H76M82 52l-6 6 6 6"/>'],
+      historial: ['Historial', 'coral', '<rect x="40" y="22" width="120" height="56" rx="22"/><circle cx="100" cy="50" r="15"/><path d="M94 42v16M106 42v16M94 50h12"/>']
+    };
+    const dibPieza = (id, tono) => `<span class="pz-d tono-${(PIEZA[id] || [])[1] || tono || 'azul'}" aria-hidden="true"><svg viewBox="0 0 200 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${(PIEZA[id] || [])[2] || '<rect x="40" y="30" width="120" height="40" rx="20"/>'}</svg></span>`;
     function vistaInicio() {
-      const casos = Object.keys(D.casos).map(c => {
+      const tira = `<section class="tira-b">
+          <div class="tira-t"><h3>Lo básico</h3><p>Las ${D.reglas.length} reglas de la cátedra y las ${D.basico.length} piezas de toda máquina, cada una con su dibujo.</p><button class="linkv" data-ir="basico">Ver lo básico →</button></div>
+          <div class="pz-fila">${D.basico.map(b => `<button class="pz-b" data-ir="basico:${b.id}" title="${esc(b.titulo)}">${dibPieza(b.id)}<span>${esc((PIEZA[b.id] || [b.titulo])[0])}</span></button>`).join('')}</div>
+        </section>`;
+      const enCurso = (ej() || {}).caso;
+      const filas = Object.keys(D.casos).map((c, n) => {
         const k = D.casos[c], es = delCaso(c), h = hechos(c);
-        const ult = es.find(e => e.id === G.cur && !(G.ej[e.id] || {}).ok);
-        const sig = ult || es.find(e => !(G.ej[e.id] || {}).ok) || es[0];
-        const ne = k.m.nodos.filter(n => n.t === 'e').length, nt = k.m.trans.filter(t => t.ok && !t.opc).length;
-        return `<article class="tarjeta caso" data-ir="caso:${c}">
-          <div class="t-tit"><span class="etq">${esc(k.origen)}</span><h3>${esc(k.corto)}</h3><p class="cu-nom">Clase ${esc(k.clase)} · ${ne} estados, ${nt} transiciones</p></div>
-          <p>${esc(k.resumen)}</p>
-          <div class="avance"><span style="width:${Math.round(100 * h / es.length)}%"></span></div>
-          <div class="t-pie"><span class="muted">${h} de ${es.length} partes resueltas</span><button class="btn prim" data-ir="ej:${sig.id}">${h || ult ? 'Seguir' : 'Empezar'} →</button></div>
-        </article>`;
+        const ne = k.m.nodos.filter(x => x.t === 'e').length, nt = k.m.trans.filter(t => t.ok && !t.opc).length;
+        const puntos = es.map(e => { const st = G.ej[e.id]; return st && st.ok ? 'ok' : e.id === G.cur ? 'va' : ''; });
+        const todo = h === es.length, cur = c === enCurso && !todo;
+        const tam = `${ne} estados · ${nt} transiciones`;
+        return `<button class="fila${todo ? ' hecha' : ''}${cur ? ' cur' : ''}" data-ir="caso:${c}">
+          <span class="fn">${todo ? '✓' : n + 1}</span>
+          <span class="ft"><b>${esc(k.corto)}</b><small class="f-pc">${esc(k.origen)}</small><small class="f-cel">${esc((k.origen.match(/20\d\d/) || [k.origen])[0])} · ${tam}</small></span>
+          <span class="ftam">${tam}</span>
+          <span class="fp" title="${h} de ${es.length} partes resueltas">${puntos.map(x => `<i class="${x}"></i>`).join('')}</span>
+          <span class="fi" aria-hidden="true">›</span></button>`;
       }).join('');
-      return `<div class="tarjetas">
-          <article class="tarjeta basico-t" data-ir="basico"><div class="t-tit"><span class="etq">Para consultar</span><h3>Lo básico</h3></div>
-            <p>Las reglas de la cátedra y las ${D.basico.length} piezas de toda máquina de estados: el estado, el inicial y el final, la transición con su evento, la condición, la autotransición… cada una con su dibujo.</p>
-            <div class="t-pie"><span></span><button class="btn" data-ir="basico">Ver lo básico →</button></div></article>
-          ${casos}
-        </div>`;
+      return `${tira}<div class="lista-c">${filas}</div>`;
     }
     const PRACTICA = { clase: 'estados', estado: 'estados', inicial: 'estados', final: 'estados', transicion: 'transiciones', guarda: 'transiciones', auto: 'transiciones', automatico: 'transiciones', idayvuelta: 'transiciones' };
     function vistaBasico() {
@@ -276,7 +291,10 @@
       else G.vista = v;
       guardar(); render();
       const top = root.getBoundingClientRect().top + window.scrollY - 70;
-      if (window.scrollY > top) window.scrollTo(0, top);
+      // «basico:guarda» abre lo básico en esa pieza
+      const b = v === 'basico' && id && root.querySelector('#dsm-b-' + CSS.escape(id));
+      if (b) { window.scrollTo(0, b.getBoundingClientRect().top + window.scrollY - 90); b.classList.add('resalta'); setTimeout(() => b.classList.remove('resalta'), 1600); }
+      else if (window.scrollY > top) window.scrollTo(0, top);
     };
     function aviso(t) { const a = $('.aviso'); if (!a) return; a.textContent = t; a.classList.add('ver'); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('ver'), 2800); }
     const nuevoId = (st, p) => { st.n = (st.n || 0) + 1; let id = p + st.n; while (st.items.some(x => x.id === id)) { st.n++; id = p + st.n; } return id; };
