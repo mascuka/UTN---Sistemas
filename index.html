@@ -482,11 +482,13 @@
   .qz-fin .qz-acc{justify-content:center}
   /* Quiz con tarjetas (quizTarjetas, por ahora solo en DSI 1º parcial): todo el ancho, los temas con su dibujo, una rayita por pregunta */
   .qz2 .qz-ini,.qz2 .qz-card{max-width:none;border-radius:16px;padding:24px 28px}
-  .qz2 .qz-ini{gap:16px}
+  .qz2 .qz-ini{gap:16px;container-type:inline-size}
   .qz2 .qz-top{max-width:none;gap:16px;margin-bottom:16px}
   .qz2-tit{font:500 1.28rem/1.3 var(--serif);color:var(--text)}
   .qz2-ay{margin:-10px 0 0;font-size:.86rem;color:var(--muted)}
-  .qz2-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .qz2-temas{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:10px}
+  @container (max-width:680px){ .qz2-temas{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @container (max-width:520px){ .qz2-temas{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .qz2-tm{font:inherit;text-align:left;display:flex;gap:12px;align-items:center;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);cursor:pointer}
   .qz2-tm:hover{border-color:var(--accent)}
   .qz2-tm .pr-dib{width:52px;height:40px;border-radius:8px}
@@ -517,12 +519,15 @@
   .qz2 .qz-en{font:500 1.28rem/1.4 var(--serif);margin:12px 0 6px;max-width:900px}
   .qz2 .qz-ayuda{margin:0 0 14px;font-size:.82rem}
   .qz2 .qz-op{gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:none;font-size:.95rem}
+  .qz2 .qz-op.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .qz2 .qz-op.ok{border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+  .qz2 .qz-op.mal{border-color:var(--rojo-l);background:var(--rojo-f)}
   .qz2-bx{flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid var(--line2);border-radius:5px;display:grid;place-items:center;font-size:.72rem;font-weight:700;line-height:1;color:#fff}
   .qz2-bx.ci{border-radius:50%}
   .qz2 .qz-op.sel .qz2-bx{background:var(--accent);border-color:var(--accent)}
   .qz2 .qz-op.sel .qz2-bx::after,.qz2 .qz-op.ok .qz2-bx::after{content:"✓"}
   .qz2 .qz-op.ok .qz2-bx{background:var(--ok);border-color:var(--ok)}
-  .qz2 .qz-op.ok.falto{border-style:dashed;background:none}
+  .qz2 .qz-op.ok.falto{border-style:dashed;border-color:color-mix(in srgb,var(--ok) 65%,transparent);background:none}
   .qz2 .qz-op.falto .qz2-bx{background:none;color:var(--ok)}
   .qz2 .qz-op.mal .qz2-bx{background:var(--rojo);border-color:var(--rojo)}
   .qz2 .qz-op.mal .qz2-bx::after{content:"✗"}
@@ -8792,12 +8797,14 @@ const MATERIAS = {
         descripcion: "Teoría de desarrollo (hasta 2023, tres de cuatro preguntas, 40 puntos) y un práctico (60): las vistas arquitectónicas de un caso, con monolito o con microservicios.",
         quiz: "quiz/dsi-2do-parcial.json",
         quizSecciones: [
-          { t: "Arquitectura y proceso de diseño", nombre: "Arquitectura", d: "Qué es, el arquitecto, RNF y requerimientos significativos, Gorton, validación, documentación, ISO 25000" },
-          { t: "Vistas arquitectónicas", nombre: "Vistas", d: "4+1, vistas del PUD, qué diagrama va en cada una, notación de componentes y despliegue" },
-          { t: "Estilos y patrones arquitectónicos", nombre: "Estilos", d: "Capas, hexagonal, cliente-servidor, P2P, MVC, SOA, EDA, sistemas distribuidos e incompatibilidades entre componentes" },
-          { t: "Monolito y microservicios", nombre: "Microservicios", d: "Características, cuándo usarlos, subdominios, API Gateway, BFF, base por servicio y despliegue" },
-          { t: "El práctico: vistas de un caso", nombre: "El práctico", d: "Qué casos de uso elegir y cómo se cruzan las vistas" }
+          { t: "Arquitectura y proceso de diseño", nombre: "Arquitectura", d: "Qué es, el arquitecto, RNF y requerimientos significativos, Gorton, validación, documentación, ISO 25000", dib: "arquitectura", tono: "turquesa" },
+          { t: "Vistas arquitectónicas", nombre: "Vistas", d: "4+1, vistas del PUD, qué diagrama va en cada una, notación de componentes y despliegue", dib: "vistas", tono: "azul" },
+          { t: "Estilos y patrones arquitectónicos", nombre: "Estilos", d: "Capas, hexagonal, cliente-servidor, P2P, MVC, SOA, EDA, sistemas distribuidos e incompatibilidades entre componentes", dib: "estilos", tono: "ocre" },
+          { t: "Monolito y microservicios", nombre: "Microservicios", d: "Características, cuándo usarlos, subdominios, API Gateway, BFF, base por servicio y despliegue", dib: "microservicios", tono: "verde" },
+          { t: "El práctico: vistas de un caso", nombre: "El práctico", d: "Qué casos de uso elegir y cómo se cruzan las vistas", dib: "componentes", tono: "lila" }
         ],
+        // Quiz con tarjetas, sin puntos: la teoría del 2º parcial es de desarrollo
+        quizTarjetas: { ayuda: "Opción múltiple con una o varias correctas, y el porqué de cada una." },
         quizDetalle: "Opción múltiple con el porqué, en el formato de 2026",
         temas: {
           titulo: "Temas que entran",
@@ -8900,12 +8907,14 @@ const MATERIAS = {
         descripcion: "Teoría de desarrollo y una de modelar con un diagrama de clases; el práctico, rediseñar la realización de análisis de un caso con dos patrones (clases, secuencia y pseudocódigo).",
         quiz: "quiz/dsi-3er-parcial.json",
         quizSecciones: [
-          { t: "Diseño y principios", nombre: "Principios", d: "Qué se diseña, SOLID, acoplamiento y cohesión, Demeter, programar hacia la interfaz, herencia, composición y delegación" },
-          { t: "Patrones de diseño (Gamma)", nombre: "Gamma", d: "Qué es un patrón, sus elementos, la clasificación y a qué ayudan" },
-          { t: "Los patrones que se toman", nombre: "Los cinco patrones", d: "State, Strategy, Observer, Adapter e Iterator, y cuál elegir en cada situación" },
-          { t: "Diseño de persistencia", nombre: "Persistencia", d: "Impedancia, mapeo a tablas, identidad de objetos, Super Objeto Persistente y esquema, framework" },
-          { t: "El práctico: rediseñar con un patrón", nombre: "El práctico", d: "Qué se pide, por dónde empezar y lo que marca la cátedra" }
+          { t: "Diseño y principios", nombre: "Principios", d: "Qué se diseña, SOLID, acoplamiento y cohesión, Demeter, programar hacia la interfaz, herencia, composición y delegación", dib: "principios", tono: "turquesa" },
+          { t: "Patrones de diseño (Gamma)", nombre: "Gamma", d: "Qué es un patrón, sus elementos, la clasificación y a qué ayudan", dib: "catalogo", tono: "ocre" },
+          { t: "Los patrones que se toman", nombre: "Los cinco patrones", d: "State, Strategy, Observer, Adapter e Iterator, y cuál elegir en cada situación", dib: "patrones", tono: "lila" },
+          { t: "Diseño de persistencia", nombre: "Persistencia", d: "Impedancia, mapeo a tablas, identidad de objetos, Super Objeto Persistente y esquema, framework", dib: "persistencia", tono: "azul" },
+          { t: "El práctico: rediseñar con un patrón", nombre: "El práctico", d: "Qué se pide, por dónde empezar y lo que marca la cátedra", dib: "secuencia", tono: "verde" }
         ],
+        // Quiz con tarjetas, sin puntos: la teoría del 3º parcial es de desarrollo
+        quizTarjetas: { ayuda: "Opción múltiple con una o varias correctas, y el porqué de cada una." },
         quizDetalle: "Opción múltiple con el porqué",
         temas: {
           titulo: "Temas que entran",
@@ -11174,7 +11183,39 @@ const DIBUJOS = {
   // UML: una clase con sus compartimentos y una generalización hacia otra
   uml: DIB_SVG(`
     <rect x="28" y="12" width="64" height="76" rx="4" fill="currentColor" fill-opacity=".08"/><path d="M28 32h64M28 60h64M40 46h34M40 72h26" stroke-opacity=".8"/>
-    <rect x="126" y="32" width="50" height="36" rx="4"/><path d="M92 50h22"/><path d="M126 50l-12-6v12z"/>`)
+    <rect x="126" y="32" width="50" height="36" rx="4"/><path d="M92 50h22"/><path d="M126 50l-12-6v12z"/>`),
+  // Arquitectura: el sistema arriba y sus tres partes abajo
+  arquitectura: DIB_SVG(`
+    <rect x="70" y="8" width="60" height="24" rx="4" fill="currentColor" fill-opacity=".14"/><path d="M100 32v12M40 44h120M40 44v14M100 44v14M160 44v14"/>
+    <rect x="14" y="58" width="52" height="28" rx="4"/><rect x="74" y="58" width="52" height="28" rx="4"/><rect x="134" y="58" width="52" height="28" rx="4"/>`),
+  // Vistas arquitectónicas (4+1): cuatro vistas en las esquinas y los casos de uso en el medio
+  vistas: DIB_SVG(`
+    <rect x="14" y="8" width="62" height="30" rx="5"/><rect x="124" y="8" width="62" height="30" rx="5"/><rect x="14" y="62" width="62" height="30" rx="5"/><rect x="124" y="62" width="62" height="30" rx="5"/>
+    <circle cx="100" cy="50" r="15" fill="currentColor" fill-opacity=".14"/><path d="M76 32l11 8M124 32l-11 8M76 68l11-8M124 68l-11-8" stroke-opacity=".6"/>`),
+  // Estilos arquitectónicos: tres capas a la izquierda y el hexágono (puertos y adaptadores) a la derecha
+  estilos: DIB_SVG(`
+    <rect x="14" y="12" width="82" height="20" rx="4"/><rect x="14" y="40" width="82" height="20" rx="4" fill="currentColor" fill-opacity=".14"/><rect x="14" y="68" width="82" height="20" rx="4"/>
+    <path d="M150 12l32 18v40l-32 18-32-18V30z"/><path d="M150 37l12 7v13l-12 7-12-7V44z" fill="currentColor" fill-opacity=".14"/>`),
+  // Diagrama de componentes: dos componentes unidos por una interfaz (la bolita y el enchufe)
+  componentes: DIB_SVG(`
+    <rect x="22" y="28" width="56" height="44" rx="4"/><rect x="15" y="37" width="14" height="8" rx="1.5" style="fill:var(--t-bg)"/><rect x="15" y="55" width="14" height="8" rx="1.5" style="fill:var(--t-bg)"/>
+    <path d="M78 50h20"/><circle cx="104" cy="50" r="6" fill="currentColor" fill-opacity=".14"/><path d="M104 39a11 11 0 0 1 0 22"/><path d="M115 50h15"/>
+    <rect x="130" y="28" width="56" height="44" rx="4"/><rect x="123" y="37" width="14" height="8" rx="1.5" style="fill:var(--t-bg)"/><rect x="123" y="55" width="14" height="8" rx="1.5" style="fill:var(--t-bg)"/>`),
+  // Principios de diseño: dos módulos con mucha cohesión adentro y un solo lazo, flojo, entre ellos
+  principios: DIB_SVG(`
+    <rect x="10" y="14" width="78" height="72" rx="14" fill="currentColor" fill-opacity=".08"/><rect x="112" y="14" width="78" height="72" rx="14" fill="currentColor" fill-opacity=".08"/>
+    <circle cx="32" cy="36" r="7"/><circle cx="66" cy="36" r="7"/><circle cx="49" cy="66" r="7"/><path d="M39 36h20M35 42l10 18M63 42l-10 18"/>
+    <circle cx="134" cy="36" r="7"/><circle cx="168" cy="36" r="7"/><circle cx="151" cy="66" r="7"/><path d="M141 36h20M137 42l10 18M165 42l-10 18"/>
+    <path d="M56 66h88" stroke-dasharray="4 5"/>`),
+  // Patrones de diseño (Gamma): el catálogo, un libro abierto
+  catalogo: DIB_SVG(`
+    <path d="M100 22c-16-10-44-12-74-6v68c30-6 58-4 74 6 16-10 44-12 74-6V16c-30-6-58-4-74 6z"/><path d="M100 22v68"/>
+    <path d="M40 36h44M40 48h44M40 60h30M116 36h44M116 48h44M116 60h30" stroke-opacity=".6"/>`),
+  // Persistencia: una clase que se guarda en una tabla de la base
+  persistencia: DIB_SVG(`
+    <rect x="14" y="18" width="62" height="64" rx="4" fill="currentColor" fill-opacity=".08"/><path d="M14 38h62M14 60h62M26 49h34M26 71h26" stroke-opacity=".8"/>
+    <path d="M86 50h26M106 44l6 6-6 6"/>
+    <ellipse cx="154" cy="24" rx="30" ry="9"/><path d="M124 24v52c0 5 13 9 30 9s30-4 30-9V24"/><path d="M124 42c0 5 13 9 30 9s30-4 30-9M124 60c0 5 13 9 30 9s30-4 30-9" stroke-opacity=".6"/>`)
 };
 const TONOS = ["azul", "ocre", "verde", "coral", "lila", "turquesa"];
 // La tarjeta de una parte: con dibujo, si la parte lo tiene (el título hasta el «·» y abajo «sub»); si no, solo el título
@@ -15040,11 +15081,12 @@ function quizInicio2(){
   const nTodas = enSel(() => true), nReales = enSel(q => !q.practica);
   const dib = (k, t) => `<span class="pr-dib tono-${t || "lila"}" aria-hidden="true">${DIBUJOS[k] || DIBUJOS.quiz}</span>`;
   const tarjeta = (sec, on, nom, cuantas, k, tono, tit) => `<button class="qz2-tm${on ? " on" : ""}${cuantas ? "" : " vacio"}" data-qsec="${sec}"${tit ? ` title="${esc(tit)}"` : ""}>${dib(k, tono)}<span><b>${esc(nom)}</b><small>${cuantas} pregunta${cuantas === 1 ? "" : "s"}</small></span></button>`;
+  const nt = temas.length + 1, cols = nt <= 4 ? nt : nt % 4 === 0 ? 4 : nt % 3 === 0 ? 3 : 4;
   $("#quiz").innerHTML = `
     <div class="qz-ini">
       <div class="qz2-tit">¿Qué querés practicar?</div>
       ${qz.p.quizTarjetas.ayuda ? `<p class="qz2-ay">${esc(qz.p.quizTarjetas.ayuda)}</p>` : ""}
-      ${temas.length ? `<div class="qz2-temas">
+      ${temas.length ? `<div class="qz2-temas" style="--cols:${cols}">
         ${tarjeta("", qz.solo == null, "Todo mezclado", total, "quiz", "lila")}
         ${temas.map(t => tarjeta(t.i, qz.solo === t.i, t.nom, t.n, t.dib, t.tono, t.d)).join("")}
       </div>` : ""}
